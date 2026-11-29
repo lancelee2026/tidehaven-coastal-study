@@ -122,6 +122,8 @@ def living_rug():
             a=V(carpet((j+.5)/95,side));b=a+V((.010*sin(j*14),(.027+.011*sin(j*7))*(side*2-1),-.004))
             rod('Canvas cord',a,b,.0024,.0011,5)
 
+dining_seats=[(-6.39,5.39,-.11),(-6.28,3.94,pi+.09),(-7.43,4.65,pi/2+.06),(-5.18,4.60,-pi/2-.12)]
+
 def dining_suite():
     group('Furniture | turned oak dining suite')
     x,y=-6.30,4.64;w,d=1.66,.90
@@ -133,7 +135,8 @@ def dining_suite():
             spun('Warm oak',(x+sx*.724,y+sy*.328,floor),[(0,.023),(.12,.028),(.25,.033),(.36,.029),(.48,.046),(.53,.051),(.59,.039),(.65,.044),(.718,.043)],18)
         box('Warm oak',(x,y+sx*.337,floor+.672),(w-.19,.048,.103))
         box('Warm oak',(x+sx*.72,y,floor+.672),(.047,d-.14,.105))
-    for xx,yy,a in [(-6.39,5.39,-.11),(-6.28,3.94,pi+.09),(-7.43,4.65,pi/2+.06),(-5.18,4.60,-pi/2-.12)]:
+    if choices['diningChair']!='legacy-spindlebacks':return
+    for xx,yy,a in dining_seats:
         group('Furniture | spindleback chairs')
         walk_blocks.append([xx-.252,xx+.252,yy-.252,yy+.252])
         def chairpos(dx,dy,z):return xx+dx*cos(a)-dy*sin(a),yy+dx*sin(a)+dy*cos(a),floor+z

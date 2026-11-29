@@ -46,6 +46,18 @@ const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:
     console.log('walked to',x,y);
   };
   async function view(name,x,y,z){await page.evaluate(([x,y,z])=>{const s=inspection;s.camera.lookAt(x,z,-y);s.draw()},[x,y,z]);await page.waitForTimeout(130);await page.screenshot({path:path.join(out,name+'.jpg'),quality:85})}
+  if(process.argv[2]==='asset-pilots'){
+    if(!process.env.DOOR_ONLY){await walkTo(2.33,-8.10);await view('rocks',4.03,-7.88,.22);}
+    await walkTo(-6.48,-3.32);await walkTo(-6.48,.71);
+    await walkTo(-6.30,1.36);await view('lever-open-side',-6.97,.91,3.7);
+    await walkTo(-7.52,1.24);await view('lever-other-side',-6.97,.91,3.7);
+    if(!process.env.DOOR_ONLY){
+      await walkTo(-5.17,2.97);await view('dining-chairs',-6.39,4.82,3.40);
+      await walkTo(-5.2,5.64);await walkTo(-8.35,3.69);await walkTo(-9.69,3.72);
+    }
+    if(errors.length)throw Error(errors.join('\n'));
+    console.log(out);return;
+  }
   if(process.argv[2]==='living'){
     await walkTo(-6.48,-3.32);await walkTo(-6.48,.71);await walkTo(-5.57,1.50);
     if(!process.env.DETAIL_ONLY)await view('living',-1.61,4.35,3.65);

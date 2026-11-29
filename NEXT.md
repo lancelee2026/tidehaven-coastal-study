@@ -1,4 +1,4 @@
-# HS09-T01.6.2 海边住宅
+# HS09-T01.6.3 海边住宅
 
 工作包 A 改造海景客厅与开放餐厨。客厅增加橡木书柜、带收纳的茶几、织物和窗边日光，餐厨更新餐桌椅、台面与器皿。
 
@@ -8,4 +8,4 @@
 
 Blender 源文件位于 `art/Tidehaven Cove.blend`。在本目录执行 `tools/rebuild.sh` 可依照生成脚本重建源场景、GLB 和光照图。本机复现依赖 Blender 5.3、Python 3、NumPy、Pillow 和仓库内的原始授权资产。尺寸和洞口定义见 `tools/blender/plan.py`，家具和卧室见 `architecture.py` 与 `residence.py`，资源清单见 `art/credits.json`。Blender 输出的地表三角网格高度和建筑碰撞资料由浏览器直接读取。
 
-当前分支为 `t01.6.2/living-kitchen`。T01.6.1 基线分支为 `t01.6.1/structural-polish`，提交为 `5c0dd84`。工作区干净时，可用 `git switch t01.6.1/structural-polish` 切回旧版，再刷新同一试玩地址。已有 `review/` 中的分区数据和截图属于 T01.6 基线。
+当前分支为 `t01.6.3/pro-asset-library`。T01.6.2 的可恢复基线见 `hs09-t0162-pre-asset-library` 检查点。餐椅、门把手、岩石及两张地毯的独立资产和许可见 `art/asset-manifest.json`。已有 `review/` 中的分区数据和截图属于 T01.6 基线。

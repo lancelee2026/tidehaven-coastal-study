@@ -12,6 +12,13 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 rng=random.Random(916); U=rng.uniform
 scene=bpy.context.scene;scene.unit_settings.system='METRIC'
+choices=json.loads((root/'art/asset-selection.json').read_text())
+for slot,allowed in {
+    'diningChair':{'painted-wooden-chair-01','legacy-spindlebacks'},
+    'frontDoorHandle':{'grab3d-door-handle','legacy-porch-pull'},
+    'tidepoolRocks':{'coast-rocks-05-and-namaqualand-04','legacy-shore-rocks'},
+}.items():
+    if choices.get(slot) not in allowed:raise ValueError(f'Unknown selection for {slot}: {choices.get(slot)}')
 assets=root/'web/assets';tex=root/'art/textures';V=Vector
 def srgb(v):return ((v+.055)/1.055)**2.4 if v>.04045 else v/12.92
 def rgb(s):return tuple(srgb(int(s[i:i+2],16)/255) for i in (0,2,4))
@@ -122,6 +129,7 @@ loadscript('garden.py')
 objs=model_objects()
 loadscript('fittings.py')
 loadscript('sofa_textiles.py')
+loadscript('place_pilot_assets.py')
 bpy.context.view_layer.update()
 loadscript('tree_lod.py')
 loadscript('root_contact.py')

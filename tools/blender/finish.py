@@ -40,7 +40,7 @@ for k,p in anchors.items():
     o=bpy.data.objects.new(k,None);scene.collection.objects.link(o);o.location=p;o.empty_display_size=.35
 walk_blocks.extend([[-8.155,-7.845,-3.095,-2.785],[-4.255,-3.945,-3.095,-2.785],[-8.16,-7.84,-.50,-.18],[-4.26,-3.94,-.50,-.18],[-6.51,-1.42,6.435,7.33],[-9.16,-8.42,4.91,6.73],[-4.55,-1.30,-.60,-.10]])
 (assets/'ground-height.bin').write_bytes(grid_z.astype('<f4').tobytes())
-layout=dict(walls=[west,east,south,north],blocks=walk_blocks,panes=window_panes,eye=eye,bedDoor=[partition_x,sum(bed_door)/2],grid=[xmin,xmax,ymin,ymax,nx,ny],roots=roots)
+layout=dict(walls=[west,east,south,north],blocks=walk_blocks,panes=window_panes,eye=eye,bedDoor=[partition_x,sum(bed_door)/2],grid=[xmin,xmax,ymin,ymax,nx,ny],roots=roots,pilotAssets=choices)
 (assets/'survey.json').write_text(json.dumps(dict(cameras=positions,anchors=anchors,obstacles=obstacles,layout=layout,coordinates='Blender XYZ, Z up, metres',floor=floor),indent=2,default=float))
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'art/Tidehaven Cove.blend'),compress=True)

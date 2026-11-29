@@ -44,13 +44,15 @@ while y>-11.42:
     y-=path_rng.uniform(.47,.64)
 # Layered, sea-worn granite groups with asymmetric fracture planes.
 obstacles=[]
-def boulder(x,y,z,rx,ry,rz):
-    if rz>.22:obstacles.append([x,y,rx*.82,ry*.82])
+def boulder(x,y,z,rx,ry,rz,emit=True):
+    if emit and rz>.22:obstacles.append([x,y,rx*.82,ry*.82])
     n=9;phase=U(0,pi);base=[(cos(j*2*pi/n+phase)*U(.79,1.15),sin(j*2*pi/n+phase)*U(.86,1.13)) for j in range(n)]
     vs=[]
     for level,rad in [(-.38,.80),(.04,1),(.47,.92),(.82,.58),(.92,.31)]:
         for dx,dy in base:
             vs.append((x+(dx*rad+level*.19)*rx,y+(dy*rad-level*.16)*ry,z+rz*(level+U(-.10,.09)+.11*dx)))
+    # Preserve the original random sequence for planting and non-selected rock groups.
+    if not emit:return
     fs=[(k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for k in range(4) for j in range(n)]+[tuple(range(4*n,5*n))]
     # Bury the lowest ring under each local slope sample, including downhill corners.
     for k in range(n):
@@ -68,7 +70,7 @@ for yc,count in [(-19,17),(-7.6,11),(1.4,6),(10,19),(18,7),(30,20),(43,35),(61,1
     group('Rock garden | tide '+str(yc))
     for i in range(count):
         y=yc+U(-2.4,2.4);x=float(shore(y))+U(-3.9,2.4);s=U(.18,1.18)*(1.3 if yc>25 else 1)
-        boulder(x,y,h(x,y),s*U(.78,1.3)*(.62 if yc==-7.6 else 1),s*U(.60,1.25)*(.62 if yc==-7.6 else 1),s*U(.48,.83)*(.58 if yc==-7.6 else 1))
+        boulder(x,y,h(x,y),s*U(.78,1.3)*(.62 if yc==-7.6 else 1),s*U(.60,1.25)*(.62 if yc==-7.6 else 1),s*U(.48,.83)*(.58 if yc==-7.6 else 1),emit=yc!=-7.6 or choices['tidepoolRocks']=='legacy-shore-rocks')
 def leaf(m,p,angle,length,width,tilt,col):
     p=V(p);direction=V((cos(angle),sin(angle),tilt));side=V((-sin(angle)*width,cos(angle)*width,.12*width))
     mid=p+direction*length*.55

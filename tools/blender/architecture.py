@@ -4,6 +4,7 @@ group('Structure | plinth and floor')
 box('Footing',(mid_x,mid_y,floor-.28),(width+.23,depth+.23,.48))
 box('Floor',(mid_x,mid_y,floor-.045),(width+.19,depth+.19,.09))
 def facade(label,p,axis,length,openings,outer):
+    global front_door_leaf
     group('Structure | '+label);p=V((*p,floor));axis=V((*axis,0));out=V((*outer,0))
     def panel(m,s,h,w,d,t,offset=0):
         dims=(w,d,t) if abs(axis.x) else (d,w,t)
@@ -42,8 +43,14 @@ def facade(label,p,axis,length,openings,outer):
             # Inward-open plank door along the west jamb.
             center=p+axis*(l+.05)-out*.50+V((0,0,door_height*.5))
             box('Sea green',center,(.073,.98,door_height-.035))
-            for i in range(3):box('Warm wood',center+V((.066,0,(i-1)*.78)),(.024,.87,.061))
-            rod('Brass',center+V((.09,-.31,-.07)),center+V((.16,-.31,-.07)),.036)
+            for i in range(3):
+                shortened=i==1 and choices['frontDoorHandle']=='grab3d-door-handle'
+                # Keep the latch stile clear of the rebated middle brace.
+                span=.73 if shortened else .87
+                box('Warm wood',center+V((.066,-.050 if shortened else 0,(i-1)*.78)),(.024,span,.061))
+            front_door_leaf=center.copy()
+            if choices['frontDoorHandle']=='legacy-porch-pull':
+                rod('Brass',center+V((.09,-.31,-.07)),center+V((.16,-.31,-.07)),.036)
             continue
         window_panes.append([*(p+axis*mid+V((0,0,(b+t)/2))),w-.10,t-b-.10,0 if abs(axis.x) else pi/2])
         for end in (l-.145,r+.145):
