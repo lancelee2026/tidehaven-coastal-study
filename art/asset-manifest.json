@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "id": "rug-oushak",
+      "version": 1,
+      "category": "textile",
+      "name": "Oushak living-room rug",
+      "status": "archived",
+      "source_url": "art/inputs/northlight/art/oushak.webp",
+      "source_commit": "5c0dd84",
+      "author": "Northlight Watch House project / OpenAI ImageGen",
+      "license": "Project artwork, owner-authorized",
+      "license_url": "art/credits.json",
+      "attribution": "Northlight Watch House",
+      "acquired": "2026-11-29",
+      "original": "art/inputs/northlight/art/oushak.webp",
+      "editable": "art/library/rug-oushak/v1/asset.blend",
+      "runtime": "art/library/rug-oushak/v1/asset.glb",
+      "notes": "Original 3.32 m by 2.32 m living-room model. Origin at floor centre. The historical room placement is preserved in local commit 5c0dd84."
+    },
+    {
+      "id": "rug-tidal-stripe",
+      "version": 1,
+      "category": "textile",
+      "name": "Blue tidal stripe rug",
+      "status": "candidate",
+      "source_url": "tools/blender/living_joinery.py",
+      "source_commit": "675ef7d",
+      "author": "Tidehaven project",
+      "license": "Project artwork, owner-authorized",
+      "license_url": "art/credits.json",
+      "attribution": "Tidehaven",
+      "acquired": "2026-11-29",
+      "original": "art/textures/tidal-rug.jpg",
+      "editable": "art/library/rug-tidal-stripe/v1/asset.blend",
+      "runtime": "art/library/rug-tidal-stripe/v1/asset.glb",
+      "notes": "Existing 3.52 m by 3.65 m living-room rug, excluding tassels. Origin at floor centre. Current scene uses this rug pending review."
+    }
+  ]
+}

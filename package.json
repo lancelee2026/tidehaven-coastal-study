@@ -1,0 +1,8 @@
+{
+  "name": "tidehaven-coastal-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "node tools/serve.mjs"},
+  "devDependencies": {"esbuild": "0.28.2", "playwright": "1.62.1", "three": "0.185.1"}
+}
