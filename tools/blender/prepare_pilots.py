@@ -127,7 +127,8 @@ def archive(baseline):
         rigid(objects)
         write_asset(name,title,objects)
 
-args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-if args:archive(Path(args[0]).resolve())
-else:
-    chair();door();rocks()
+if __name__=='__main__':
+    args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    if args:archive(Path(args[0]).resolve())
+    else:
+        chair();door();rocks()

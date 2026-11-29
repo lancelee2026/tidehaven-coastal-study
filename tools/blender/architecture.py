@@ -67,6 +67,7 @@ def facade(label,p,axis,length,openings,outer):
             split=(l+.073,mid-.032) if j==0 else (mid+.032,r-.073)
             for low,high in ((b+.055,t-.552),(t-.49,t-.055)):
                 panel('Casement glass',sum(split)*.5,(low+high)/2,split[1]-split[0],.006,high-low,.008)
+        if label=='Sea elevation' and choices['seaCurtains']=='sea-open-linen':continue
         if label in ('Sea elevation','Kitchen elevation') or (label=='Porch elevation' and p.x+mid>-6):
             hang_linen(label,p,axis,out,l,r,b,t)
         else:
@@ -148,7 +149,7 @@ def vessel(x,y,z,r,h,m='Ivory'):
 table(-5.0,-1.51,floor,1.13,.73,.75,'breakfast under roses')
 for y,an in [(-2.17,pi),(-.82,0)]:chair(-5.02,y,floor,an)
 vessel(-5.03,-1.53,floor+.80,.127,.23,'Blue paint')
-living_table()
+if choices['coffeeTable']=='legacy-pegged-coffee-table':living_table()
 dining_suite()
 # Sideboard with recessed fronts, plates, shelves, sink and towel.
 group('Cabinet | sea glass kitchen')
@@ -165,7 +166,7 @@ kitchen_shelves()
 for _ in range(4):
     for _ in range(rng.randrange(5,12)):
         rng.choice(['Book blue','Book sage','Book rose','Honey','Warm wood']);U(.19,.37)
-library_wall()
+if choices['bookcase']=='legacy-window-bookcase':library_wall()
 # Rounded upholstered seating with sewn, softly bulging cushions.
 def cushion(m,c,dim,e=.39,angle=0):
     q=Quaternion((0,0,1),angle)
@@ -174,7 +175,7 @@ def cushion(m,c,dim,e=.39,angle=0):
         lon=u*2*pi;lat=(v-.5)*pi
         return tuple(V(c)+q@V((dim[0]*.5*sp(cos(lat))*sp(cos(lon)),dim[1]*.5*sp(cos(lat))*sp(sin(lon)),dim[2]*.5*sp(sin(lat)))))
     sheet(m,12,32,at,lambda u,v:(u*3,v*1.1))
-living_rug()
+if choices['livingRug']=='rug-tidal-stripe':living_rug()
 # Framed seascape and hearth against the west wall, stove pipe and warm opening.
 group('Furniture | hearth and framed seascape')
 box('Footing',(-8.88,5.82,floor+.63),(.58,1.63,1.24))

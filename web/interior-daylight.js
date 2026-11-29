@@ -27,9 +27,10 @@ export function bindInteriorDaylight(material, strength) {
          float fromSea=exp(p.x*.37)*exp(-pow((p.z+3.63)*.46,2.));
          float fromPorch=exp(p.z*.30)*exp(-pow((p.x+3.25)*.35,2.));
          float height=1.-smoothstep(4.9,7.1,p.y);
+         float fromKitchen=exp(-abs(p.z+7.03)*.51)*exp(-pow((p.x+5.10)*.68,2.));
          float irradiance=(.17+.61*max(dot(normal,towardSea),0.))*fromSea
-                          +(.18+.53*max(dot(normal,towardPorch),0.))*fromPorch;
-         reflectedLight.indirectDiffuse+=sillBounce*height*diffuseColor.rgb*vec3(1.,.91,.77)*irradiance;
+                          +(.18+.53*max(dot(normal,towardPorch),0.))*fromPorch+fromKitchen*.088;
+         reflectedLight.indirectDiffuse+=sillBounce*height*diffuseColor.rgb*vec3(1.,.94,.82)*irradiance;
        }`
     );
   };

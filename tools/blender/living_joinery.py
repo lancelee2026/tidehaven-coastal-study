@@ -6,6 +6,8 @@ mat('Cabinet recess','566f72',rough=.80)
 mat('Porcelain','e8dcc1',rough=.33)
 mat('Celadon','a0bbb2',rough=.34)
 mat('Woven rug','cbb391','tidal-rug',1,'linen-normal',.94)
+mat('Honey flax knit','ccb391','flax-knit',.52,'weave-normal',.91)
+next(n for n in materials['Honey flax knit'].node_tree.nodes if n.type=='NORMAL_MAP').inputs['Strength'].default_value=.75
 mat('Flax knit','c4a881','flax-knit',.55,'linen-normal',.91)
 mat('Deck stripe','bbbaa6','deck-stripe',.68,'linen-normal',.91)
 mat('Seafan needlepoint','d8c5a2','sea-fan',.69,'linen-normal',.93)
@@ -125,16 +127,17 @@ def living_rug():
 dining_seats=[(-6.39,5.39,-.11),(-6.28,3.94,pi+.09),(-7.43,4.65,pi/2+.06),(-5.18,4.60,-pi/2-.12)]
 
 def dining_suite():
-    group('Furniture | turned oak dining suite')
-    x,y=-6.30,4.64;w,d=1.66,.90
-    walk_blocks.append([x-w/2,x+w/2,y-d/2,y+d/2])
-    for j in range(5):
-        box('Worn oak',(x,y-d*.5+(j+.5)*d/5,floor+.75),(w,d/5-.003,.072))
-    for sx in [-1,1]:
-        for sy in [-1,1]:
-            spun('Warm oak',(x+sx*.724,y+sy*.328,floor),[(0,.023),(.12,.028),(.25,.033),(.36,.029),(.48,.046),(.53,.051),(.59,.039),(.65,.044),(.718,.043)],18)
-        box('Warm oak',(x,y+sx*.337,floor+.672),(w-.19,.048,.103))
-        box('Warm oak',(x+sx*.72,y,floor+.672),(.047,d-.14,.105))
+    if choices['diningTable']=='legacy-turned-dining-table':
+        group('Furniture | turned oak dining suite')
+        x,y=-6.30,4.64;w,d=1.66,.90
+        walk_blocks.append([x-w/2,x+w/2,y-d/2,y+d/2])
+        for j in range(5):
+            box('Worn oak',(x,y-d*.5+(j+.5)*d/5,floor+.75),(w,d/5-.003,.072))
+        for sx in [-1,1]:
+            for sy in [-1,1]:
+                spun('Warm oak',(x+sx*.724,y+sy*.328,floor),[(0,.023),(.12,.028),(.25,.033),(.36,.029),(.48,.046),(.53,.051),(.59,.039),(.65,.044),(.718,.043)],18)
+            box('Warm oak',(x,y+sx*.337,floor+.672),(w-.19,.048,.103))
+            box('Warm oak',(x+sx*.72,y,floor+.672),(.047,d-.14,.105))
     if choices['diningChair']!='legacy-spindlebacks':return
     for xx,yy,a in dining_seats:
         group('Furniture | spindleback chairs')

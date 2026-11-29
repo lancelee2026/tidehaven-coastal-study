@@ -39,7 +39,7 @@ def drape(u,v):
     x=-2.329-.061*sin(t*pi*.64)-t*(.013+.011*sin(u*19)) + wave*t
     z=arm+.020+wave*(.90-.28*t)-(.267+.040*sin(u*pi)+.027*cos(u*7))*t
     return x,yy,z
-sheet('Flax knit',rows,cuts,drape,lambda u,v:(u*1.20,v*2.25))
+sheet('Honey flax knit',rows,cuts,drape,lambda u,v:(u*1.20,v*2.25))
 for side in (0,1):
     for j in range(42):
         rod('Cushion piping',drape(side,j/42),drape(side,(j+1)/42),.006,n=7)

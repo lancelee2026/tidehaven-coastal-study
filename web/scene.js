@@ -33,6 +33,7 @@ async function boot(){
    if(/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
    materials.set(m.name,m);o.receiveShadow=true;o.castShadow=!['Casement glass','Ground','Far meadow','Blades','Meadow','Petal'].includes(m.name);
+   if(m.name==='curtains_open_fabric_0' && m.transparent){o.renderOrder=4;o.castShadow=false;}
    if(m.name==='Coastal groundcover'){m.transparent=false;m.alphaTest=.36;o.castShadow=false;}
    if(m.alphaTest>0){m.alphaToCoverage=true;m.alphaTest=.44}
    for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k])m[k].anisotropy=maxAniso;
@@ -44,8 +45,8 @@ async function boot(){
    const first=list[0],batch=new T.InstancedMesh(first.geometry,first.material,list.length);
    list.forEach((o,i)=>{batch.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});batch.castShadow=first.castShadow;batch.receiveShadow=true;batch.computeBoundingSphere();scene.add(batch);
  }
- const flooring=materials.get('Floor');
- flooring.onBeforeCompile=shader=>{
+ const receivers=[...materials.values()].filter(m=>['Floor','kilim_0','braided_0'].includes(m.name));
+ for(const flooring of receivers)flooring.onBeforeCompile=shader=>{
    shader.uniforms.floorAO={value:footAO};
    shader.vertexShader='varying vec3 floorPoint;\n'+shader.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n floorPoint=(modelMatrix*vec4(transformed,1.)).xyz;');
    shader.fragmentShader='uniform sampler2D floorAO;varying vec3 floorPoint;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n vec2 uvAO=vec2((floorPoint.x+${-survey.layout.walls[0]})/${survey.layout.walls[1]-survey.layout.walls[0]},-floorPoint.z/${survey.layout.walls[3]});if(min(uvAO.x,uvAO.y)>=0.&&max(uvAO.x,uvAO.y)<=1.)diffuseColor.rgb*=texture2D(floorAO,uvAO).rrr;`);
@@ -58,7 +59,7 @@ async function boot(){
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
  const hemi=new T.HemisphereLight(0xeaf6ff,0xc9ad85,1.32);scene.add(hemi);
  const warm=[];
- for(const [x,y,z] of [[-3.46,3.39,-4.13],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]]){
+ for(const [x,y,z] of [[-3.42,3.34,-4.045],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]]){
    const lamp=new T.PointLight(0xffad60,1,7,2);lamp.position.set(x,y,z);scene.add(lamp);warm.push(lamp);
  }
  // Reflected garden daylight enters the two bedroom windows below the low ceiling.
@@ -78,7 +79,7 @@ async function boot(){
  let storm=false,time=0,fixed=capture,stamp=performance.now(),moved=false,shown='';
  function lighting(){
    gardenFill.visible=!storm;
-   sillBounce.value=storm?0:.68;
+   sillBounce.value=storm?0:.83;
    const lining=materials.get('Interior lime');if(lining){lining.emissive.set(0xe6caaa);lining.emissiveIntensity=storm?.003:.055;}
    flora.update(storm,config);
    scene.backgroundIntensity=storm?.65:1.03;scene.environmentIntensity=storm?.15:.32;

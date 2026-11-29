@@ -58,6 +58,17 @@ const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:
     if(errors.length)throw Error(errors.join('\n'));
     console.log(out);return;
   }
+  if(process.argv[2]==='interior-a'){
+    await walkTo(-6.48,-3.32);await walkTo(-6.48,.71);await walkTo(-5.05,1.80);
+    await view('living-a',-1.70,3.88,3.70);
+    await walkTo(-4.66,3.32);if(!process.env.DETAIL_ONLY)await view('living-library',-.35,.85,3.96);
+    await walkTo(-4.66,5.37);await view('runner-a',-6.29,4.64,3.40);
+    await walkTo(-8.35,3.69);await walkTo(-9.69,3.72);await walkTo(-8.35,3.69);
+    await page.keyboard.press('KeyR');
+    if(!(await page.locator('button').textContent()).includes('晴天'))throw Error('Rain-night switch did not apply');
+    if(errors.length)throw Error(errors.join('\n'));
+    console.log(out);return;
+  }
   if(process.argv[2]==='living'){
     await walkTo(-6.48,-3.32);await walkTo(-6.48,.71);await walkTo(-5.57,1.50);
     if(!process.env.DETAIL_ONLY)await view('living',-1.61,4.35,3.65);

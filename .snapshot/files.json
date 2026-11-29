@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "828c0982db50ce1db6bd7e6f9fb1ab43623b1c09",
+  "sourceCommit": "e21b83437ecaeac22347a1e071fdf1fc416f1381",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -11,35 +11,36 @@
       "bytes": 88
     },
     "NEXT.md": {
-      "sha256": "cdf75cdef41a5da63e893d9542059c9cdf6b2eb6e1557adf8cc6088b97806b13",
-      "bytes": 1499
+      "sha256": "589464d8ac27027ffffb0522850c7bb8f4fb6ba41cfe5c384c26868bdb24eba9",
+      "bytes": 1556
     },
     "RESTORE.md": {
-      "sha256": "d282efb8fd3151098217bc4e5d48c0b77437a0d870fd638f93d2821641037ed0",
-      "bytes": 1446
+      "sha256": "7792a080c4ecf5bc8944ac7614ada9f86b0e8c3bed3daa782358161f961eefb7",
+      "bytes": 1896
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
       "bytes": 116028
     },
     "art/Tidehaven Cove.blend": {
-      "sha256": "c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0",
-      "bytes": 217914687,
+      "sha256": "d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb",
+      "bytes": 281178757,
       "parts": [
-        ".snapshot/parts/c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0/000",
-        ".snapshot/parts/c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0/001",
-        ".snapshot/parts/c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0/002",
-        ".snapshot/parts/c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0/003",
-        ".snapshot/parts/c5c431b2da8cb0837fd3e86fb115497b34b9723054571e8f2b9aecfe77eaabb0/004"
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/000",
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/001",
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/002",
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/003",
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/004",
+        ".snapshot/parts/d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb/005"
       ]
     },
     "art/asset-manifest.json": {
-      "sha256": "7f19fadc69da43dd2c06659c9a2bfd5945a1e6c34824bfb3c41e1f02b06ca576",
-      "bytes": 7886
+      "sha256": "c26d66df8662f01b3c9db66809434c402a91591068a82e4c0c397f0dd423720a",
+      "bytes": 19628
     },
     "art/asset-selection.json": {
-      "sha256": "d70cc0c3d702b430b1a61c261994dbcfec730e4ec71aee7635f5a5f46b7244e3",
-      "bytes": 146
+      "sha256": "dbe8a4c71da55c09350bdd43d33e7f2f95f4d0fb1267831d1e8fb5f9de6e539d",
+      "bytes": 489
     },
     "art/credits.json": {
       "sha256": "2cefc040509dba19ae977d2acd876f74b694fd87a039b3ce9e1241eda9ad3783",
@@ -365,6 +366,10 @@
       "sha256": "16ea0ce11412784dd4c478bd98e4d2a2669d82bd026eed73b8565912cce0104c",
       "bytes": 244258
     },
+    "art/inputs/northlight/art/wool-n.webp": {
+      "sha256": "adff9da42b220885f474dc458be9b00634973f02e7b0a3a8ab02249bb11ba60b",
+      "bytes": 544318
+    },
     "art/inputs/northlight/art/wool.webp": {
       "sha256": "5d8c62103735c2d89aea70b16f472fb02a5fd050e38619357f463e3f7d37ad1f",
       "bytes": 516324
@@ -445,6 +450,14 @@
       "sha256": "15fbeb2939bd186d35dd300ee0e763a346928d0d437ff77edce4154df317735b",
       "bytes": 2729144
     },
+    "art/library/bookcase-vine/v1/asset.blend": {
+      "sha256": "e3215316bd6b386efe7e10bda5540a59b4290847fe50ce07e3c3eaf5c0b0a2fe",
+      "bytes": 605040
+    },
+    "art/library/bookcase-vine/v1/asset.glb": {
+      "sha256": "6621294640d434af0e702634aabe2b3fbdb7c020f53aac176f5cc87174c5b3d8",
+      "bytes": 537020
+    },
     "art/library/coast-rocks-05/v1/asset.blend": {
       "sha256": "c90c3c1edcfe6c6d26461b29f61cf38e6686393ac2278d9a5cf2914659101317",
       "bytes": 39826723
@@ -452,6 +465,30 @@
     "art/library/coast-rocks-05/v1/asset.glb": {
       "sha256": "a0e79bcff78839674fa872e71e48b90163c30e101d85efa80a7e94ff2bf9a67a",
       "bytes": 33892232
+    },
+    "art/library/farmhouse-table-polyhaven/v1/asset.blend": {
+      "sha256": "8ff7d38154147d7843921884727a01f809d547d5db4ea54b0e750a1739d4ef3b",
+      "bytes": 6094594
+    },
+    "art/library/farmhouse-table-polyhaven/v1/asset.glb": {
+      "sha256": "f0f50e66dd9b7eb522bd47c56bf4fe2932620fef4d0052660dd9e37fccf71d8e",
+      "bytes": 6018612
+    },
+    "art/library/field-jug-tevy/v1/asset.blend": {
+      "sha256": "7ee83e9f960e999fd7f48427743b8130bcdaa75f67e8dc21ecc03856e984830b",
+      "bytes": 544151
+    },
+    "art/library/field-jug-tevy/v1/asset.glb": {
+      "sha256": "62e7f87f3f692caf3de2c423f5d86aa9151f8313329489b7b14a789e6e44ab38",
+      "bytes": 637584
+    },
+    "art/library/fitted-striped-table-runner/v1/asset.blend": {
+      "sha256": "bf696a6417c3d17689e3612ade7509a0f3c65af9de6698a118d599507d8dbd04",
+      "bytes": 1104771
+    },
+    "art/library/fitted-striped-table-runner/v1/asset.glb": {
+      "sha256": "357a9add393a3ebafa3a5a77adfc00b4f066e00097e93997aec11a25f2578c00",
+      "bytes": 1161248
     },
     "art/library/grab3d-door-handle/v1/asset.blend": {
       "sha256": "b769fff863d052cef9f6954a01b0d255b862da2b395bab39b33501ca2ffb3825",
@@ -461,6 +498,38 @@
       "sha256": "cc909d66aed666ff786d54f5a3c156ef2a3b3e78f3d36e11093dd29356113924",
       "bytes": 683804
     },
+    "art/library/honey-braided-rug/v1/asset.blend": {
+      "sha256": "823667f521515a01cdbd901042dc87ac6e1130a0c1a2f1fe1a2fcc6541005509",
+      "bytes": 19313579
+    },
+    "art/library/honey-braided-rug/v1/asset.glb": {
+      "sha256": "bafa41db22f794f9b0b9d325f4c7b51c9a6ff35d2d72a6386041144f5ac0473d",
+      "bytes": 17126188
+    },
+    "art/library/honey-flax-chaise-throw/v1/asset.blend": {
+      "sha256": "481152e12970d16ded3c7c9384d2e6ffd1e2cb5cb1504e09f0ae44778948d8a1",
+      "bytes": 1089986
+    },
+    "art/library/honey-flax-chaise-throw/v1/asset.glb": {
+      "sha256": "ec42f3eaa610b97e93111aed854378875766fd4ece1659190aae2da43bce38c9",
+      "bytes": 1091560
+    },
+    "art/library/indigo-coastal-kilim/v1/asset.blend": {
+      "sha256": "11b57d12a15d8d98f8d1a0bcafc1ae35a482e4ca14921363092fc4cbeec39174",
+      "bytes": 21014908
+    },
+    "art/library/indigo-coastal-kilim/v1/asset.glb": {
+      "sha256": "2723fc6c8fcc07b01dec958ccaef3cb967b46cd8ce5d4b286ad47a347485ff53",
+      "bytes": 14986788
+    },
+    "art/library/legacy-pegged-coffee-table/v1/asset.blend": {
+      "sha256": "764630b3064d669e79a8be8397fdfbca5611e66f230d68346573c94fec98bce6",
+      "bytes": 1817835
+    },
+    "art/library/legacy-pegged-coffee-table/v1/asset.glb": {
+      "sha256": "9544ae2adc17474e4682b7eea9fc9cd81a1ea1df579aaba25ee1eb53669eb969",
+      "bytes": 2006080
+    },
     "art/library/legacy-porch-pull/v1/asset.blend": {
       "sha256": "cfabda55c221b7600573aad88633dec86b26c1e8ac8bf7e44b07e7cc2d818967",
       "bytes": 89196
@@ -468,6 +537,14 @@
     "art/library/legacy-porch-pull/v1/asset.glb": {
       "sha256": "b7588e353d3ec79fc17ebceccf2d0f44fb12778c65a863110bbc5186d93387df",
       "bytes": 8640
+    },
+    "art/library/legacy-seaward-curtains/v1/asset.blend": {
+      "sha256": "c5bbbcc7a2d2804ade0151b73cce16802f6b69094f9f7a2ffcd213963da40498",
+      "bytes": 1584388
+    },
+    "art/library/legacy-seaward-curtains/v1/asset.glb": {
+      "sha256": "55a6a42ff32a2c1d767b8021f13ba2f83d1ae1f4cf5eab5f6069d8bd20483607",
+      "bytes": 1612032
     },
     "art/library/legacy-shore-rocks/v1/asset.blend": {
       "sha256": "9752c40110877e9617e14ffa2fa2448de6b6d2f1cd2f35284c19a6aefd2e04ce",
@@ -485,6 +562,22 @@
       "sha256": "67e5e14c867ad54503b32bc6a490d9e458caa7995f6e5a2392eca8d1430702a0",
       "bytes": 3846640
     },
+    "art/library/legacy-turned-dining-table/v1/asset.blend": {
+      "sha256": "a7a0dfd5b1e65144502c11b38d6c0db59b23eafcd7c273a9832e22b6b4a99bb5",
+      "bytes": 3600969
+    },
+    "art/library/legacy-turned-dining-table/v1/asset.glb": {
+      "sha256": "6db46341cdbc839250a76f66cb4cea0997f65ef4c24457ae5047643cba7cf413",
+      "bytes": 4178396
+    },
+    "art/library/legacy-window-bookcase/v1/asset.blend": {
+      "sha256": "4b1aff7e6b7ce80201b33a6732210655a885e1ebd50aa669a216e19bb196c226",
+      "bytes": 1340094
+    },
+    "art/library/legacy-window-bookcase/v1/asset.glb": {
+      "sha256": "f99b1db287eea7653e742f56bca2a8595aa1c81abed33e16de6af959432cc1db",
+      "bytes": 2050924
+    },
     "art/library/namaqualand-boulder-04/v1/asset.blend": {
       "sha256": "a733ac8df6682f6a86d12f1e17cee62ef8e37d431638d343bda71a2d6446625d",
       "bytes": 10822610
@@ -493,6 +586,14 @@
       "sha256": "d84fb9923047758a6cc9a687039992d72c8c00d98adda23423c86568e5af5671",
       "bytes": 10901620
     },
+    "art/library/oak-shelf-tevy/v1/asset.blend": {
+      "sha256": "1e21b01ac65fcd2d3836f776a491f1e869574c897e2bc1c3504915e8dd9d6ce2",
+      "bytes": 2236142
+    },
+    "art/library/oak-shelf-tevy/v1/asset.glb": {
+      "sha256": "a6fea8aac03d3ec1f6b2d607766d4225a9c99f654508a8ce4de7c8e329087a0a",
+      "bytes": 1809436
+    },
     "art/library/painted-wooden-chair-01/v1/asset.blend": {
       "sha256": "d1b7dedc2dcc1e1070d8b7e54c92264a8f56b00b1ac7df44965e42648e820ec7",
       "bytes": 1579209
@@ -500,6 +601,14 @@
     "art/library/painted-wooden-chair-01/v1/asset.glb": {
       "sha256": "c01cf7c3912a91c85c2e2b4c8fa1f0a5a8e0664744ab025308c346fc695eb47b",
       "bytes": 1532520
+    },
+    "art/library/pleated-birch-lamp/v1/asset.blend": {
+      "sha256": "c159d8a40f7964826c4e64b368a3d50b3f56fab801789ea45eb58c46e27a2277",
+      "bytes": 657129
+    },
+    "art/library/pleated-birch-lamp/v1/asset.glb": {
+      "sha256": "d814466844b90101acb768be121d3af82217d4102089820af1fc6d6bfd5433b0",
+      "bytes": 724984
     },
     "art/library/rug-oushak/v1/asset.blend": {
       "sha256": "3ab49230817d0f94e2ccb7e21739fc963c2ae587aede32ba5a4fe4a11e56773b",
@@ -516,6 +625,26 @@
     "art/library/rug-tidal-stripe/v1/asset.glb": {
       "sha256": "2a5051e79d7a190dab2d7960b200acbe78750bb2315b77ba1c9cc47fe09030c1",
       "bytes": 1040832
+    },
+    "art/library/sea-open-linen/v1/asset.blend": {
+      "sha256": "1738a12a0b10c487d8a4829a7e5fe85836f0907f1c7b64d175e7b22240befb28",
+      "bytes": 949264
+    },
+    "art/library/sea-open-linen/v1/asset.glb": {
+      "sha256": "9659ff60c1870ba2f44c8e0d12961ceac51ce82e875faaaac2e15232c037936e",
+      "bytes": 1191452
+    },
+    "art/library/sources/braided-oval-rug/decoded.glb": {
+      "sha256": "55282ed4644b9bdc7cd34d714c076e0e1b849af4b43375a6c04b20a1b8bd764a",
+      "bytes": 20192044
+    },
+    "art/library/sources/braided-oval-rug/provider.json": {
+      "sha256": "f0b65020607176996c48c4556699ff8f302aff7952ed4dc8b85cb526e14833eb",
+      "bytes": 253
+    },
+    "art/library/sources/braided-oval-rug/source.glb": {
+      "sha256": "99f70cf41cfa97b7e87beda6b9bf90fa2bf591201cd0cc9c26dcfbdefb2012f7",
+      "bytes": 8127200
     },
     "art/library/sources/coast-rocks-05/coast_rocks_05.bin": {
       "sha256": "c46b19d62dd5d42d5f03bc7508e22fdc00ec88fa197b4fdf8db8e40929ea13cc",
@@ -540,6 +669,42 @@
     "art/library/sources/coast-rocks-05/textures/coast_rocks_05_nor_gl_2k.jpg": {
       "sha256": "2392a5d3ace4365cb6b7d5fd533c5c214a5e5c0a6e4dbfc84565737888f2c5f0",
       "bytes": 4858393
+    },
+    "art/library/sources/coffee-table/decoded.glb": {
+      "sha256": "69bdb1aa21855a0d6610fc0b5b3729ac9766568e9282f6c6e677a4c94b234288",
+      "bytes": 2192148
+    },
+    "art/library/sources/coffee-table/provider.json": {
+      "sha256": "692e390516857c4b7fdfac0067baaf84af84b064ffc12426000d3d1d6527fb5b",
+      "bytes": 245
+    },
+    "art/library/sources/coffee-table/source.glb": {
+      "sha256": "11d011c54fb3463c8cbb90dda0de4fcc3bdc4f005d839dd5df88e116cb09793b",
+      "bytes": 858304
+    },
+    "art/library/sources/dried-flowers-in-jug/decoded.glb": {
+      "sha256": "89121a24eb19381885a4db6198474aa5b1e5c43bb583758e61b9601c2d58a38e",
+      "bytes": 451596
+    },
+    "art/library/sources/dried-flowers-in-jug/provider.json": {
+      "sha256": "84e570d29cab45e111f6672eed757f9f451425a79534b8cc5f7130374da958a7",
+      "bytes": 261
+    },
+    "art/library/sources/dried-flowers-in-jug/source.glb": {
+      "sha256": "cbc2fdb3826ef6ff7313f8cccff52a0fe7998eac408b263900e5a9045bcc90c9",
+      "bytes": 175868
+    },
+    "art/library/sources/flatweave-kilim-rug/decoded.glb": {
+      "sha256": "967a696fc493197935ff0255ae48a859b19bfaa64d79055cd443b24c3e187e23",
+      "bytes": 22422284
+    },
+    "art/library/sources/flatweave-kilim-rug/provider.json": {
+      "sha256": "129a6c3b47e664368d398615d70124d962769804392034cc51e89553d5294980",
+      "bytes": 259
+    },
+    "art/library/sources/flatweave-kilim-rug/source.glb": {
+      "sha256": "231053c3d1fdb49f6f2792e9906103298d27aba152fa2ce15a587e5872b6eeaf",
+      "bytes": 8001696
     },
     "art/library/sources/grab3d-door-handle/door-handle.glb": {
       "sha256": "c71336308f849c3c134d50e977449c5f68cd2d440807206596c2d9e84acd828c",
@@ -596,6 +761,98 @@
     "art/library/sources/painted-wooden-chair-01/textures/painted_wooden_chair_01_nor_gl_2k.jpg": {
       "sha256": "70e4fbbe62831f7a93c0e821479ee463fef30ef43599589c46a6b5d23a359181",
       "bytes": 499193
+    },
+    "art/library/sources/sheer-linen-curtains-open/decoded.glb": {
+      "sha256": "84fa9d84416d08ca5f555cc5a1bdc8dfd4a1e3feec6dff6d10838593f4c5d9a6",
+      "bytes": 893988
+    },
+    "art/library/sources/sheer-linen-curtains-open/provider.json": {
+      "sha256": "5e35a7683af4c6fd70d60d7a864293152352789db9e33f94f9cb28cf93464c14",
+      "bytes": 271
+    },
+    "art/library/sources/sheer-linen-curtains-open/source.glb": {
+      "sha256": "5901f64893dea08dedbaa309ff629ae22d2cbf75e468e1339fe377d6396e4113",
+      "bytes": 285244
+    },
+    "art/library/sources/short-hanging-vine/decoded.glb": {
+      "sha256": "b85890ae1d60cb4056b667e56b53a558ccccd011a5137eba36979136e948a1d8",
+      "bytes": 524656
+    },
+    "art/library/sources/short-hanging-vine/provider.json": {
+      "sha256": "9dcb1c4f11eb8283ddda5d72220990481e399154c875ac9836ee97ddfe06fd7b",
+      "bytes": 257
+    },
+    "art/library/sources/short-hanging-vine/source.glb": {
+      "sha256": "048b1ee6e6e6092025b93e71e18fd426f6f6f835a839dbad56ecc108efcf318f",
+      "bytes": 325120
+    },
+    "art/library/sources/table-lamp/decoded.glb": {
+      "sha256": "276d129ccf48b4d34e7a224e79670fa0b8fa9d3f763bc8f97c6aee9023795e17",
+      "bytes": 634024
+    },
+    "art/library/sources/table-lamp/provider.json": {
+      "sha256": "f08781c3e9657dfde99206fff65345ab07908f306ccf9f6b47146f67f96d746b",
+      "bytes": 241
+    },
+    "art/library/sources/table-lamp/source.glb": {
+      "sha256": "f4a6986a4e00b76710bb3c0285e2137904d841efb64c9c64d989a4e63604d53b",
+      "bytes": 273204
+    },
+    "art/library/sources/wooden-bookshelf-worn/provider.json": {
+      "sha256": "d23d3a73e3ff900556bac642a588bc715faa67e7a8aaa01cb19c51a296874df5",
+      "bytes": 1352
+    },
+    "art/library/sources/wooden-bookshelf-worn/textures/wooden_bookshelf_worn_arm_2k.jpg": {
+      "sha256": "e61cb355df38ab67feaf9df9e898703cb99d93e33b86028c87d0947f2b7664c0",
+      "bytes": 2749576
+    },
+    "art/library/sources/wooden-bookshelf-worn/textures/wooden_bookshelf_worn_diff_2k.jpg": {
+      "sha256": "2a6b9d7bff3a02aaa07cb9de30f57673bdc4b8c43ed50c95f4bb7eeaed3a5468",
+      "bytes": 3196349
+    },
+    "art/library/sources/wooden-bookshelf-worn/textures/wooden_bookshelf_worn_nor_gl_2k.jpg": {
+      "sha256": "90f575dc0623901240c54a1b617833584f1f18e56b6f1ddd11a6a04e84c62b07",
+      "bytes": 4101268
+    },
+    "art/library/sources/wooden-bookshelf-worn/wooden_bookshelf_worn.bin": {
+      "sha256": "170758113b50132380ab46943f6eab18f2714460dead065aae37241a94abf0f9",
+      "bytes": 267964
+    },
+    "art/library/sources/wooden-bookshelf-worn/wooden_bookshelf_worn.gltf": {
+      "sha256": "32a03942722d9e9d754e15e4239a81bf34e04170891a2ed871c4eb09cd02c658",
+      "bytes": 2849
+    },
+    "art/library/sources/wooden-table-02/provider.json": {
+      "sha256": "154e6abc77a931f137aacc16ba5787df44e0d9ffded2a2707e1134a00050c251",
+      "bytes": 1257
+    },
+    "art/library/sources/wooden-table-02/textures/wooden_table_02_arm_2k.jpg": {
+      "sha256": "39f046a0f452a92f9a0640a2c0436d26e93e77736670e05123a7744782fa68a6",
+      "bytes": 681917
+    },
+    "art/library/sources/wooden-table-02/textures/wooden_table_02_diff_2k.jpg": {
+      "sha256": "cb0a767c4671866a3ae6b85d0d163f814bf95398137e3c4a9d9af5b8e011f191",
+      "bytes": 711929
+    },
+    "art/library/sources/wooden-table-02/textures/wooden_table_02_nor_gl_2k.jpg": {
+      "sha256": "be892284bce8dca4e9a1135e59e801d0db446efdf4fb9ec8db2b63a4b64dbb91",
+      "bytes": 543822
+    },
+    "art/library/sources/wooden-table-02/wooden_table_02.bin": {
+      "sha256": "52ed7cc67b3aa403375cf9bd18050e8cc21bcced6532a0183c1a733f0965df6d",
+      "bytes": 7576
+    },
+    "art/library/sources/wooden-table-02/wooden_table_02.gltf": {
+      "sha256": "5c7551f78030d5c78a525ebd488e1c1db249a4f627591add1f741aa0c43742ac",
+      "bytes": 2687
+    },
+    "art/library/worn-bookcase-polyhaven/v1/asset.blend": {
+      "sha256": "56e9f92a929e64575a619c6b42bea2392788a7e25adbf222116d4202196eaf3e",
+      "bytes": 10358581
+    },
+    "art/library/worn-bookcase-polyhaven/v1/asset.glb": {
+      "sha256": "13e1a3e413585c5cc6af3610413d63b04fcb3a06a590bdcd3581030d8437c41e",
+      "bytes": 10316960
     },
     "art/source/island_tree_01.json": {
       "sha256": "ec032361417c451490f13462cfb7d09ec641427a61b6689fb232085f626c806e",
@@ -817,6 +1074,10 @@
       "sha256": "811593728d8f8de55ea72d1c6990a13d2e8eb2252a31261945327e8b91db70e7",
       "bytes": 257463
     },
+    "art/textures/weave-normal.jpg": {
+      "sha256": "480aa87874af84ba86053868185cd321f3ba8f877af399759e775ebf5d72cebe",
+      "bytes": 436020
+    },
     "art/textures/weave.jpg": {
       "sha256": "87ef8d94ccdae1287aca000531e5828280f559110eef30661e31e7176f285d04",
       "bytes": 459377
@@ -834,8 +1095,8 @@
       "bytes": 28
     },
     "tools/blender/architecture.py": {
-      "sha256": "3110e2a51739d75d1fddf4befc2e296f1b83d25768a2865b0fa5d03c8a4b2c88",
-      "bytes": 12421
+      "sha256": "758ec54aca9bf5b508ad43663c9ba6c8a62738987084d7603a6c412bfc2bff32",
+      "bytes": 12658
     },
     "tools/blender/archive_rug.py": {
       "sha256": "b427c1898c37c60988508a409ac88ed3eaa06917d2f9f2d3abc400291176a886",
@@ -846,16 +1107,20 @@
       "bytes": 692
     },
     "tools/blender/build.py": {
-      "sha256": "2e38103c097ec50bc659be91bb6a86877eec362916db5386cf743f5a453595f1",
-      "bytes": 8890
+      "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
+      "bytes": 9946
     },
     "tools/blender/coast.py": {
       "sha256": "3b1432a1b7b6b6902f3279487d73f078c8e7dd33393e283645cc407854f09ed8",
       "bytes": 2141
     },
     "tools/blender/decode-props.js": {
-      "sha256": "15b01bb5a549e3d29db165f17f1af544929cf1df8021e7555f079577584e0ce6",
-      "bytes": 909
+      "sha256": "70e78ddbbb8ff1012ba87bc47bd096bf6391f0161bf1b3781eead787a69af9fb",
+      "bytes": 937
+    },
+    "tools/blender/fetch_interior_assets.py": {
+      "sha256": "059d704d7919921187e182accf6ca22ad76ff6ea3d0e258718b448c25b9f3acd",
+      "bytes": 2468
     },
     "tools/blender/fetch_pilot_assets.py": {
       "sha256": "198bf71b1944e3b1c0981f166abed283a571f9620f0050024506a1556fbe3065",
@@ -866,12 +1131,12 @@
       "bytes": 3863
     },
     "tools/blender/fittings.py": {
-      "sha256": "ad08fed76ee60ef7a5cd1062ccc3e05545611b3ab55b2ba119e738f57b79e2bc",
-      "bytes": 4763
+      "sha256": "e60252cb34f7aed55bfe1308234368998b9fb7d418a8f33ba7275a8c251ab1c4",
+      "bytes": 5272
     },
     "tools/blender/garden.py": {
-      "sha256": "ebe10a792e41bce748ae303ffd4682beb867339ae66078ee1def2165fc2c2e8b",
-      "bytes": 13781
+      "sha256": "d03662b18be86621c5e5afa7a12be0e19db7cdd8933567589d394888590d4c53",
+      "bytes": 13881
     },
     "tools/blender/groundlight.py": {
       "sha256": "70e982aaebeedeebabe4dcfcdf2cf92540f04935c0726b18746aef0103b9154d",
@@ -881,17 +1146,21 @@
       "sha256": "c67441fc32f1cb4178e8e4b27284cd787feaec1ca6c988fed50a9dd7c074e4eb",
       "bytes": 2073
     },
+    "tools/blender/interior_a.py": {
+      "sha256": "430b341eb25d31a66c1664ada4ae3c287c0a66ec1e03cf6d8d2f9dad2ea4e3e0",
+      "bytes": 6174
+    },
     "tools/blender/living_joinery.py": {
-      "sha256": "5f1f5f4cd840ae2e6a91df4d30489f2206b04434882fba11e75d74c01c62909b",
-      "bytes": 10418
+      "sha256": "8292777ac1eeadabc80e5cbb4591284f3dd6d53d41c05d64820ad8720f387a2e",
+      "bytes": 10709
     },
     "tools/blender/living_styling.py": {
-      "sha256": "f975472f7509558522f159033d5607f1fabf9e3f7aaead2816f3a0172a9c2545",
-      "bytes": 5013
+      "sha256": "37c0c78efc289acc9e77d6cd84e12e605846efc3ecfff0fae44363bb6ab03d4b",
+      "bytes": 5311
     },
     "tools/blender/occlusion.py": {
-      "sha256": "fb07400138f92d9bd4eeb6f46c51c4a7b5a5283186084abbac14af33aa65dee3",
-      "bytes": 2050
+      "sha256": "36860b355c589ee7444d40f852d9a383559dc30c1c8fdce48f9c50680f4128e1",
+      "bytes": 2126
     },
     "tools/blender/place_pilot_assets.py": {
       "sha256": "bdec86f23aa6885b2c30d52df4e639e2e894dbd7f25eed1fda5cd52977301b21",
@@ -901,9 +1170,13 @@
       "sha256": "71cde39b27b0bc0a9a57f7133c988224a97c63f344fac9f0c2c2e6b0ac65364f",
       "bytes": 892
     },
+    "tools/blender/prepare_interiors.py": {
+      "sha256": "a6dc8c0b6422ab6f59777dfc7d1c015262af27b9177316dabf958dd427ec4a0a",
+      "bytes": 5019
+    },
     "tools/blender/prepare_pilots.py": {
-      "sha256": "f058fe8b2110966252deef964760d60d66e4daa9d62fe749ec14879b7f28458e",
-      "bytes": 6119
+      "sha256": "87bfde117c3fec0336963e6d28329a1900efe1a39722d81bf9bc3af2514ec661",
+      "bytes": 6160
     },
     "tools/blender/residence.py": {
       "sha256": "5bac3c4df9ff7f5ab8b07ee9846bedd6ed14ebeead48676ec36fff9b2252a1c8",
@@ -930,16 +1203,16 @@
       "bytes": 918
     },
     "tools/blender/sofa_textiles.py": {
-      "sha256": "8e342d3a7488c8f39d97c84d0c14a484ae5619456137d54056574ff6c584151d",
-      "bytes": 3391
+      "sha256": "70a706d5f7cc36a5ebc267b4cf2e5a070549f9b966a88f67be8ab08ea4cdd8a7",
+      "bytes": 3397
     },
     "tools/blender/sources.py": {
       "sha256": "b4b75648ada9778df913a96a29df81115f92ad3dddd3205ad7cc20852f5e97c7",
       "bytes": 1090
     },
     "tools/blender/surfaces.py": {
-      "sha256": "b8830f46f1c86db15bc1c5d72fbaa3926bc6c93af44207b59ee94c45b6698b96",
-      "bytes": 3259
+      "sha256": "7caddd2aed4378180ccbc5ee2978f1f8b2ae0f35e060cb26e49b8707a74ff3ba",
+      "bytes": 3283
     },
     "tools/blender/textiles.py": {
       "sha256": "f6a24ee03c38c094f899634737574ce95d03177b250e9b104004b5880ecb4e16",
@@ -960,6 +1233,10 @@
     "tools/credits.py": {
       "sha256": "7a17952cd28744e7ab6b4295cea4b6c382db48f4c2891da04d95a6dc1da3bef5",
       "bytes": 2969
+    },
+    "tools/decode-interiors.sh": {
+      "sha256": "93af5aa8f1c045a3ecf13b7b24d149e90d2693efef34bdcbbcc650f6edfe8c10",
+      "bytes": 780
     },
     "tools/decode-props.sh": {
       "sha256": "29a3a86793082b1e68da92a1000841fba2355133143b3c7f8dea7f0c0f41b647",
@@ -985,6 +1262,10 @@
       "sha256": "0839c01074251c4db2fa340c951b848492a6faab758100e01e915e797b958d91",
       "bytes": 5291
     },
+    "tools/visual/decode-interiors.cjs": {
+      "sha256": "697269adec183d23fe3bead8547840b91beadf85f135163d0432fd4ef2af8fb1",
+      "bytes": 835
+    },
     "tools/visual/first-search.json": {
       "sha256": "39573c4408508087559bdeb48e2fb3b17104b6014014d7b254b0a82f37a9e7ce",
       "bytes": 366
@@ -998,8 +1279,8 @@
       "bytes": 4037
     },
     "tools/visual/residence-walk.cjs": {
-      "sha256": "65c1b47ccb2d6dd02b88e6d9407249bd461c007038bff9dbb61130a39d2f307f",
-      "bytes": 5705
+      "sha256": "12ea6cdc1c85b28dfe83f6ba7035bb844fc314255006a6bd56b91e135b70a8a6",
+      "bytes": 6362
     },
     "tools/visual/search.json": {
       "sha256": "8412bdc91b177d6497395ae42ed5928f2a3965c4374bda715496edd8ea77338f",
@@ -1014,19 +1295,20 @@
       "bytes": 667984
     },
     "web/assets/cove.glb": {
-      "sha256": "0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854",
-      "bytes": 222962368,
+      "sha256": "b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73",
+      "bytes": 281835304,
       "parts": [
-        ".snapshot/parts/0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854/000",
-        ".snapshot/parts/0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854/001",
-        ".snapshot/parts/0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854/002",
-        ".snapshot/parts/0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854/003",
-        ".snapshot/parts/0f7e8865c98c119efbe0f94eb9493eac004fb0f8c0f70d3a63144bf5323ee854/004"
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/000",
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/001",
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/002",
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/003",
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/004",
+        ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/005"
       ]
     },
     "web/assets/floor-ao.png": {
-      "sha256": "333f210b77896f336e861783ea791b57da8d8c89dfdbfa045e467917b4ea32e5",
-      "bytes": 15346
+      "sha256": "4ecf16b9b97b1c3edd5a765afe6fc6899f16b02c8d3b387e216873d6a9607851",
+      "bytes": 15548
     },
     "web/assets/ground-height.bin": {
       "sha256": "9f20fbb32a987f252d5f8383999741f30313c89c54dfcceeef3a8ca16fe35b0f",
@@ -1045,8 +1327,8 @@
       "bytes": 145844
     },
     "web/assets/survey.json": {
-      "sha256": "ad0673f4f30724749f22b774fde0cbf414100f9ff15768517a45cb028f1bc926",
-      "bytes": 29807
+      "sha256": "82c77ac5c017bd635263009172c92469d977cfac84832035301dd9836148ff80",
+      "bytes": 30423
     },
     "web/assets/wind-waves.png": {
       "sha256": "d16d9feacfaf886282ead10aca698aff1eb0594731196b0840c1a62877811d60",
@@ -1065,8 +1347,8 @@
       "bytes": 1451
     },
     "web/interior-daylight.js": {
-      "sha256": "23db3ebb5b39ede5327eb38f3be379ade5f6e8878b99d2cf77670cc015541da3",
-      "bytes": 1820
+      "sha256": "54e2de38f95a5cba64a322c26ad1580113115580d8036b25df767b83c8b454bc",
+      "bytes": 1918
     },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
@@ -1077,8 +1359,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "3d6908239de628a97551a1c274f82bcb58c6ce57a9b4bae49ac5bef20af42ccf",
-      "bytes": 10841
+      "sha256": "3edaf11484307f07169e7105c360eb63369aa67883b06cfe8e3d8f683a870380",
+      "bytes": 11031
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",

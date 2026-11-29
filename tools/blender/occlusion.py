@@ -3,7 +3,7 @@ import numpy as np
 from mathutils import Matrix
 geometry=[];faces=[]
 for ob in scene.collection.objects:
-    if ob.type!='MESH' or ob.name.startswith(('Land','Rock','Meadow','Landmark','Coastal trees','Botanical','Garden','Wind-pruned','Roses','Hydrangeas')):continue
+    if ob.type!='MESH' or ob.name.startswith(('Land','Rock','Meadow','Landmark','Coastal trees','Botanical','Garden','Wind-pruned','Roses','Hydrangeas','Furniture | library indigo kilim','Furniture | library braided dining rug')):continue
     meshdata=ob.data;off=len(geometry)
     geometry.extend(ob.matrix_world@v.co for v in meshdata.vertices)
     faces.extend([tuple(off+i for i in p.vertices) for p in meshdata.polygons])

@@ -13,6 +13,21 @@ bpy.context.preferences.filepaths.save_version=0
 rng=random.Random(916); U=rng.uniform
 scene=bpy.context.scene;scene.unit_settings.system='METRIC'
 choices=json.loads((root/'art/asset-selection.json').read_text())
+# The authored floor plan and garden can still be rebuilt with the previous furniture.
+interior_slots={
+    'coffeeTable':('legacy-pegged-coffee-table','oak-shelf-tevy'),
+    'bookcase':('legacy-window-bookcase','worn-bookcase-polyhaven'),
+    'diningTable':('legacy-turned-dining-table','farmhouse-table-polyhaven'),
+    'seaCurtains':('legacy-seaward-curtains','sea-open-linen'),
+    'livingRug':('rug-tidal-stripe','rug-oushak','indigo-coastal-kilim'),
+    'diningRug':('none','honey-braided-rug'),
+    'bookcaseVine':('none','bookcase-vine'),
+    'readingLamp':('none','pleated-birch-lamp'),
+    'diningFlowers':('none','field-jug-tevy')
+}
+for slot,allowed in interior_slots.items():
+    choices.setdefault(slot,allowed[0])
+    if choices[slot] not in allowed:raise ValueError(f'Unknown asset for {slot}: {choices[slot]}')
 for slot,allowed in {
     'diningChair':{'painted-wooden-chair-01','legacy-spindlebacks'},
     'frontDoorHandle':{'grab3d-door-handle','legacy-porch-pull'},
@@ -115,6 +130,8 @@ def model_objects():
         if cs:
             layer=data.color_attributes.new(name='Tint',type='FLOAT_COLOR',domain='POINT');layer.data.foreach_set('color',np.asarray(cs,dtype='f').reshape(-1))
         obj=bpy.data.objects.new(label+' · '+m,data);scene.collection.objects.link(obj);data.materials.append(materials[m]);made.append(obj)
+        if label=='Furniture | fitted dining runner' and m=='Deck stripe':
+            cloth=obj.modifiers.new('Woven textile and finished underside','SOLIDIFY');cloth.thickness=.0017;cloth.offset=-.4
         if label.startswith(('Joinery','Cabinet','Sash','Pergola','Furniture','Structure')) and m in ('Oak','Sea green','Blue paint','Ivory','Warm wood','Floor','Brass','Sash oak','Cabinet oak','Warm oak','Painted dresser','Worn oak','Porcelain'):
             mod=obj.modifiers.new('Soft milled edges','BEVEL');mod.width=.012;mod.segments=2
             mod=obj.modifiers.new('Face weighted normals','WEIGHTED_NORMAL')
@@ -130,6 +147,7 @@ objs=model_objects()
 loadscript('fittings.py')
 loadscript('sofa_textiles.py')
 loadscript('place_pilot_assets.py')
+loadscript('interior_a.py')
 bpy.context.view_layer.update()
 loadscript('tree_lod.py')
 loadscript('root_contact.py')

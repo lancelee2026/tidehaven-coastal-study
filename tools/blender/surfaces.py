@@ -8,7 +8,7 @@ local=root/'art/inputs/northlight/art'
 scans=root/'art/inputs/coast'
 def convert(file,name,size=1024):
     im=Image.open(file).convert('RGB');im.thumbnail((size,size));im.save(out/(name+'.jpg'),quality=93)
-for name,src in {'floral':'floral-c','oak':'timber-c','floor':'floor-c','linen':'linen-c','plaster':'plaster-c','stonework':'fieldstone','rug':'oushak','weave':'wool','picture':'northeaster','tiles':'delft','timber-normal':'timber-n','linen-normal':'linen-n','plaster-normal':'plaster-n'}.items():convert(local/(src+'.webp'),name)
+for name,src in {'floral':'floral-c','oak':'timber-c','floor':'floor-c','linen':'linen-c','plaster':'plaster-c','stonework':'fieldstone','rug':'oushak','weave':'wool','weave-normal':'wool-n','picture':'northeaster','tiles':'delft','timber-normal':'timber-n','linen-normal':'linen-n','plaster-normal':'plaster-n'}.items():convert(local/(src+'.webp'),name)
 convert(scans/'roof_slates_03.jpg','slates')
 convert(scans/'coast_land_rocks_01.jpg','granite')
 convert(scans/'ground/coast_sand_01_nor.jpg','sand-normal')

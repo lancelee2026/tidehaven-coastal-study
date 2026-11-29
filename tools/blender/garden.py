@@ -144,8 +144,9 @@ for i in range(115):
     for j in range(rng.randint(3,10)):
         xx=x+rng.gauss(0,.42);yy=y+rng.gauss(0,.39)
         if clear(xx,yy):stems(xx,yy,h(xx,yy)-.02,kind,U(.75,1.26))
+coffee_bouquet=(-2.89,3.93) if choices['coffeeTable']=='oak-shelf-tevy' else (-2.69,3.66)
 # Sea thrift, campanula and marguerites at the porch and on both tables.
-for x,y,z,s in [(-5,-1.53,floor+1.01,.62),(-2.69,3.66,floor+.69,.7)]:
+for x,y,z,s in [(-5,-1.53,floor+1.01,.62),(*coffee_bouquet,floor+.69,.7)]:
     group('Furniture | cut flowers');stems(x,y,z,'daisy',s);stems(x,y,z,'salvia',s)
 for x,y in [(-3.82,-2.8),(-2.30,-.48),(-7.93,-3.12),(.50,.50)]:
     group('Garden pots');z=h(x,y);vessel(x,y,z,.235,.36,'Earthenware')
@@ -190,7 +191,7 @@ def hydrangea(x,y,z,s):
             b=i*2.4;f=(i+.45)/23;rad=math.sqrt(f)*.111*s
             pt=top+V((cos(b)*rad,sin(b)*rad,(1-f)*.077*s))
             blossom(pt,.030*s,['9b9aca','ada7cd','868db7','dad6e9','baaaca'],4)
-for x,y,z,s in [(-3.95,-.55,h(-3.95,-.55),1.3),(-4.4,-3.5,h(-4.4,-3.5),1.42),(-7.6,-3.4,h(-7.6,-3.4),1.3),(-1.4,-.56,h(-1.4,-.56),1.32),(-5.03,-1.52,floor+1.00,.72),(-2.69,3.66,floor+.70,.62)]:
+for x,y,z,s in [(-3.95,-.55,h(-3.95,-.55),1.3),(-4.4,-3.5,h(-4.4,-3.5),1.42),(-7.6,-3.4,h(-7.6,-3.4),1.3),(-1.4,-.56,h(-1.4,-.56),1.32),(-5.03,-1.52,floor+1.00,.72),(*coffee_bouquet,floor+.70,.62)]:
     group('Hydrangeas | '+str(round(y)));hydrangea(x,y,z,s)
 # Crossed photographic foliage, anchored to the beach terrace and the path verges.
 m=bpy.data.materials.new('Coastal groundcover');materials[m.name]=m;uvscale[m.name]=1;m.use_nodes=True
