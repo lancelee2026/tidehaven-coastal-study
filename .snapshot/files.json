@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "e21b83437ecaeac22347a1e071fdf1fc416f1381",
+  "sourceCommit": "4724fabe9c59e1bae396c1f886e8f0a5f7b428cd",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -18,9 +18,17 @@
       "sha256": "7792a080c4ecf5bc8944ac7614ada9f86b0e8c3bed3daa782358161f961eefb7",
       "bytes": 1896
     },
+    "art/ART_DIRECTION.md": {
+      "sha256": "d305fd1df5465175c3b310f04437b1790a6e7009e96d65ebc7ef2a5df403446b",
+      "bytes": 2267
+    },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
       "bytes": 116028
+    },
+    "art/Tidehaven Cove A3.blend": {
+      "sha256": "8b62e6f0537d61394ce20c1f2d74fc7e8b7eac8ff7741cfdbd4a84c341096c7b",
+      "bytes": 33910202
     },
     "art/Tidehaven Cove.blend": {
       "sha256": "d6826ad4a1ac1e91411909471e483a2e0eb58d0e8daaf51429366af5c14020eb",
@@ -35,12 +43,12 @@
       ]
     },
     "art/asset-manifest.json": {
-      "sha256": "c26d66df8662f01b3c9db66809434c402a91591068a82e4c0c397f0dd423720a",
-      "bytes": 19628
+      "sha256": "b1c690043d04e1c8f0d0476e98a42ab761ddbd016c519e1d1e5295ce7d2ee3ba",
+      "bytes": 27203
     },
     "art/asset-selection.json": {
-      "sha256": "dbe8a4c71da55c09350bdd43d33e7f2f95f4d0fb1267831d1e8fb5f9de6e539d",
-      "bytes": 489
+      "sha256": "4f9abf5dd3bde987e709a97f239fb9d25bdda86137f560b076e8af5904999ad5",
+      "bytes": 797
     },
     "art/credits.json": {
       "sha256": "2cefc040509dba19ae977d2acd876f74b694fd87a039b3ce9e1241eda9ad3783",
@@ -522,6 +530,38 @@
       "sha256": "2723fc6c8fcc07b01dec958ccaef3cb967b46cd8ce5d4b286ad47a347485ff53",
       "bytes": 14986788
     },
+    "art/library/innerscene-ivory-range/v1/asset.blend": {
+      "sha256": "1b979560e724a5615d9dd3fe1e0832ff4de7420ed452fdee4ed040be97429491",
+      "bytes": 333244
+    },
+    "art/library/innerscene-ivory-range/v1/asset.glb": {
+      "sha256": "b9a3f678ea4da88e7e8bd624918afd3d55580f488c53fed05a7c4fa2aabac404",
+      "bytes": 588524
+    },
+    "art/library/legacy-a-bookshelf-styling/v1/asset.blend": {
+      "sha256": "c3a877732e334cb44ec6f938340ff605f61f1eaa181d1dd5fea87ea4be3496e3",
+      "bytes": 37615114
+    },
+    "art/library/legacy-a-bookshelf-styling/v1/asset.glb": {
+      "sha256": "2e51910e7effeb803900dfd0b0003801975194e429247ccbddc35a1f04538b3f",
+      "bytes": 3339152
+    },
+    "art/library/legacy-a-kitchen-plant/v1/asset.blend": {
+      "sha256": "aa1c67dbe2bfd9d670636429245595aa0b43fc8fd09833c7cb789211d7226c8e",
+      "bytes": 36215018
+    },
+    "art/library/legacy-a-kitchen-plant/v1/asset.glb": {
+      "sha256": "428a7f72a1cc1d97e904cfbd747a67050d1247beb8b7d35ef521d879375ca70d",
+      "bytes": 1654580
+    },
+    "art/library/legacy-a-kitchen/v1/asset.blend": {
+      "sha256": "235091f5fb02eab9e06e76b6d9580c56b08b247eea75b7da959b4e0e1640273f",
+      "bytes": 36689626
+    },
+    "art/library/legacy-a-kitchen/v1/asset.glb": {
+      "sha256": "735bbec3823353cd224e6e859e0e25344a8966891552d306bd82b10fbc0a1eae",
+      "bytes": 2597776
+    },
     "art/library/legacy-pegged-coffee-table/v1/asset.blend": {
       "sha256": "764630b3064d669e79a8be8397fdfbca5611e66f230d68346573c94fec98bce6",
       "bytes": 1817835
@@ -610,6 +650,14 @@
       "sha256": "d814466844b90101acb768be121d3af82217d4102089820af1fc6d6bfd5433b0",
       "bytes": 724984
     },
+    "art/library/polyhaven-floral-tea-set/v1/asset.blend": {
+      "sha256": "fc81ff07eba681de4ff7512e2b73b8189ea49da4726e98eb42879e48fb9d7e38",
+      "bytes": 5577990
+    },
+    "art/library/polyhaven-floral-tea-set/v1/asset.glb": {
+      "sha256": "8e949c2b9bdb3dc44804d5a38489974a31ec61c77f26df2a0d86137a2e7bd094",
+      "bytes": 5174784
+    },
     "art/library/rug-oushak/v1/asset.blend": {
       "sha256": "3ab49230817d0f94e2ccb7e21739fc963c2ae587aede32ba5a4fe4a11e56773b",
       "bytes": 436962
@@ -682,6 +730,18 @@
       "sha256": "11d011c54fb3463c8cbb90dda0de4fcc3bdc4f005d839dd5df88e116cb09793b",
       "bytes": 858304
     },
+    "art/library/sources/cream-dome-kettle/decoded.glb": {
+      "sha256": "531a2e01b82957b0d3d2f7dc0283fa71e9ab97f3df0dd9da92c3e5a3f0b1eacf",
+      "bytes": 212216
+    },
+    "art/library/sources/cream-dome-kettle/provider.json": {
+      "sha256": "34bb6983c7752f1d94680dc4d9fa2f04345073d2bf231fa60d3109c500e55fcc",
+      "bytes": 255
+    },
+    "art/library/sources/cream-dome-kettle/source.glb": {
+      "sha256": "d4ccbb5fd0b875563e961cdc4ef62ed54ae056d98d6ca9ec6546a77626437ba6",
+      "bytes": 86248
+    },
     "art/library/sources/dried-flowers-in-jug/decoded.glb": {
       "sha256": "89121a24eb19381885a4db6198474aa5b1e5c43bb583758e61b9601c2d58a38e",
       "bytes": 451596
@@ -713,6 +773,38 @@
     "art/library/sources/grab3d-door-handle/provider.json": {
       "sha256": "ce35970293453316adec4d0744a67ca0e455bcee9883c92704d34fbfb052295e",
       "bytes": 256
+    },
+    "art/library/sources/innerscene-ivory-range/provider.json": {
+      "sha256": "25e777b50c936d38517c08ae1525bd9d5bb81fa2ee1c93a8d45f2bf22a9f4c5e",
+      "bytes": 363
+    },
+    "art/library/sources/innerscene-ivory-range/source.glb": {
+      "sha256": "50478a47a2478aba7d3fbadd38437c2e1488263e97cc105d0106e3259939e276",
+      "bytes": 567232
+    },
+    "art/library/sources/kitchen-base-unit-sink/decoded.glb": {
+      "sha256": "87c721ed1371745b9c8e37e891611f47e6f5693b23fc75f4e51209530131e07f",
+      "bytes": 2043748
+    },
+    "art/library/sources/kitchen-base-unit-sink/provider.json": {
+      "sha256": "3b9ebed1404f1a71d95f66bfdfe2ed42c2cd4f0717f36b2d996de56d05eb089f",
+      "bytes": 265
+    },
+    "art/library/sources/kitchen-base-unit-sink/source.glb": {
+      "sha256": "de2d09fe534d72ffd115486da43ed5c54ffe50b0bdeb9c338d0040d8086a2a3a",
+      "bytes": 877496
+    },
+    "art/library/sources/lying-book-stack/decoded.glb": {
+      "sha256": "4a004f117c3fddd5d3a6f6d69205309a122deab4c77d62775196e45899bf71b2",
+      "bytes": 269784
+    },
+    "art/library/sources/lying-book-stack/provider.json": {
+      "sha256": "d35221ba2d3cc2f6c5830e726809ff9c36234e0cfa0dda2295258db29da46d1f",
+      "bytes": 253
+    },
+    "art/library/sources/lying-book-stack/source.glb": {
+      "sha256": "8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c",
+      "bytes": 123264
     },
     "art/library/sources/namaqualand-boulder-04/namaqualand_boulder_04.bin": {
       "sha256": "99ba28ddc8da9ba24e1a419e69ed05f14c4b483bf06268a8a77495545985318a",
@@ -762,6 +854,30 @@
       "sha256": "70e4fbbe62831f7a93c0e821479ee463fef30ef43599589c46a6b5d23a359181",
       "bytes": 499193
     },
+    "art/library/sources/pine-bread-board/decoded.glb": {
+      "sha256": "c2da416b7978f575eaf1f0902a8ba5634a4a6b48d9f9347ddb3cab2773db5c4a",
+      "bytes": 203416
+    },
+    "art/library/sources/pine-bread-board/provider.json": {
+      "sha256": "e7045d082bf389576aef31b35a7ab27626226ce27f65258f46b73bb1110172ca",
+      "bytes": 253
+    },
+    "art/library/sources/pine-bread-board/source.glb": {
+      "sha256": "2cb842457cb55997ec0e2594b61802ec8fa8ff4d3c5fa91ab1173fbdf600e911",
+      "bytes": 115604
+    },
+    "art/library/sources/potted-aspidistra/decoded.glb": {
+      "sha256": "e0561d1878d392531e5cd9c31a4db7acf2adf03c4b3ca103c686fd30510b7d51",
+      "bytes": 433744
+    },
+    "art/library/sources/potted-aspidistra/provider.json": {
+      "sha256": "e3f9976ac4c010e4df327ee8c3808e24bc2d6d75d0f9ffa48c967f563445460e",
+      "bytes": 255
+    },
+    "art/library/sources/potted-aspidistra/source.glb": {
+      "sha256": "06d0002a0c51369c33f8a74dd0bd69a972ef642f8d0322d43cb87cdc1cb4817a",
+      "bytes": 278232
+    },
     "art/library/sources/sheer-linen-curtains-open/decoded.glb": {
       "sha256": "84fa9d84416d08ca5f555cc5a1bdc8dfd4a1e3feec6dff6d10838593f4c5d9a6",
       "bytes": 893988
@@ -797,6 +913,30 @@
     "art/library/sources/table-lamp/source.glb": {
       "sha256": "f4a6986a4e00b76710bb3c0285e2137904d841efb64c9c64d989a4e63604d53b",
       "bytes": 273204
+    },
+    "art/library/sources/tea-set-01/provider.json": {
+      "sha256": "9d06c122fb2cc46a427cf04170a90d8330ff7be2605c3b9a8d1d3cc396072b87",
+      "bytes": 1265
+    },
+    "art/library/sources/tea-set-01/tea_set_01.bin": {
+      "sha256": "5ddd90f031a71832842f9030c2f7f0aa07b2c96f3d3cc4aa5cfaa5dbb14aa7b0",
+      "bytes": 941776
+    },
+    "art/library/sources/tea-set-01/tea_set_01.gltf": {
+      "sha256": "c75b639cc1327c9bf44fee11b1e50ac7fd1c4ea8b56eb0ff98c5bc93d9d76c26",
+      "bytes": 15836
+    },
+    "art/library/sources/tea-set-01/textures/tea_set_01_arm_2k.jpg": {
+      "sha256": "f74ea16141becbcea8ab9aad02dd7e077c8acab307d126ff73750cf127e62bc7",
+      "bytes": 1741151
+    },
+    "art/library/sources/tea-set-01/textures/tea_set_01_diff_2k.jpg": {
+      "sha256": "3ee0b64baddfe9fe19883a323629785a4914d64313a0b9eb4375058f4786fcc4",
+      "bytes": 1677311
+    },
+    "art/library/sources/tea-set-01/textures/tea_set_01_nor_gl_2k.jpg": {
+      "sha256": "79aa99b7e50d47cc2854f57ca57979722d110b998d126d5b058239ae61a85bef",
+      "bytes": 805167
     },
     "art/library/sources/wooden-bookshelf-worn/provider.json": {
       "sha256": "d23d3a73e3ff900556bac642a588bc715faa67e7a8aaa01cb19c51a296874df5",
@@ -846,6 +986,46 @@
       "sha256": "5c7551f78030d5c78a525ebd488e1c1db249a4f627591add1f741aa0c43742ac",
       "bytes": 2687
     },
+    "art/library/tevy-cream-kettle/v1/asset.blend": {
+      "sha256": "1e6ee0c3fe5249e31cb27549b001a411b6fac35df58487aacabb822a8950a539",
+      "bytes": 264043
+    },
+    "art/library/tevy-cream-kettle/v1/asset.glb": {
+      "sha256": "e34a07907cbb47546fa96bb156051224a963353062eee893af3aabd35a2cb3c3",
+      "bytes": 246832
+    },
+    "art/library/tevy-kitchen-sink-inset/v1/asset.blend": {
+      "sha256": "2a71f83c38e1c49c2a22225965e117202cfcdf3dfaf4e411ea617f659d93967f",
+      "bytes": 2116441
+    },
+    "art/library/tevy-kitchen-sink-inset/v1/asset.glb": {
+      "sha256": "1165db924a28a543ec1a31ab2f5f3e7d96c9499b869e3bc63544b72e8ab12640",
+      "bytes": 1798032
+    },
+    "art/library/tevy-lying-book-stack/v1/asset.blend": {
+      "sha256": "1a89a4ec4cbc6c34cd91b4ee8e546abd211d8222b2c3da6dc5a368d68be33b60",
+      "bytes": 308026
+    },
+    "art/library/tevy-lying-book-stack/v1/asset.glb": {
+      "sha256": "da99bd0aeb6f67968ff0f76094936d19c041b89675af8e025d94eb6f1f688dba",
+      "bytes": 245924
+    },
+    "art/library/tevy-pine-bread-board/v1/asset.blend": {
+      "sha256": "3b07ba9c9c9e2987e2e7fb61f69624cb0bd635b154655e55d92e64660d75223a",
+      "bytes": 261421
+    },
+    "art/library/tevy-pine-bread-board/v1/asset.glb": {
+      "sha256": "ef7fa0583ad451eca62028579c8d19a09d51f60802106764af64921e604de9b7",
+      "bytes": 170800
+    },
+    "art/library/tevy-potted-aspidistra/v1/asset.blend": {
+      "sha256": "c3cfe1aba8e423d3787dbe3056fb063f0f763a96473f3e5625e9b2ffb1e88c1a",
+      "bytes": 533826
+    },
+    "art/library/tevy-potted-aspidistra/v1/asset.glb": {
+      "sha256": "98395715015164b334e01c4795e482155157f49991123b79aa739a9f496dbd9e",
+      "bytes": 453680
+    },
     "art/library/worn-bookcase-polyhaven/v1/asset.blend": {
       "sha256": "56e9f92a929e64575a619c6b42bea2392788a7e25adbf222116d4202196eaf3e",
       "bytes": 10358581
@@ -853,6 +1033,18 @@
     "art/library/worn-bookcase-polyhaven/v1/asset.glb": {
       "sha256": "13e1a3e413585c5cc6af3610413d63b04fcb3a06a590bdcd3581030d8437c41e",
       "bytes": 10316960
+    },
+    "art/lighting-a3/apertures.json": {
+      "sha256": "0a0a144107fda117698461466612cf6b026881c35a419b5355bc1ef6f4868626",
+      "bytes": 279
+    },
+    "art/lighting-a3/kloofendal.hdr": {
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "bytes": 5451493
+    },
+    "art/lighting-a3/source.json": {
+      "sha256": "571eb545bf45f02de8c2d6feadcd9655295cdc43d0b3c3356bf9b3008c53cc96",
+      "bytes": 570
     },
     "art/source/island_tree_01.json": {
       "sha256": "ec032361417c451490f13462cfb7d09ec641427a61b6689fb232085f626c806e",
@@ -1094,6 +1286,10 @@
       "sha256": "2cedaaa93ff577a2ff050416932f6955bdbc0a749f12ceefa80a1ad437ed7ad6",
       "bytes": 28
     },
+    "tools/blender/a3_assets.py": {
+      "sha256": "ead0414eea157bb4888c893890fddb473f461432c480c9ccd2b832b35f420636",
+      "bytes": 2039
+    },
     "tools/blender/architecture.py": {
       "sha256": "758ec54aca9bf5b508ad43663c9ba6c8a62738987084d7603a6c412bfc2bff32",
       "bytes": 12658
@@ -1117,6 +1313,10 @@
     "tools/blender/decode-props.js": {
       "sha256": "70e78ddbbb8ff1012ba87bc47bd096bf6391f0161bf1b3781eead787a69af9fb",
       "bytes": 937
+    },
+    "tools/blender/export_a3.py": {
+      "sha256": "2ef3a216f067210f1102b71b1c324877dfb76e40fa73b8847b26b3f0f70043dd",
+      "bytes": 584
     },
     "tools/blender/fetch_interior_assets.py": {
       "sha256": "059d704d7919921187e182accf6ca22ad76ff6ea3d0e258718b448c25b9f3acd",
@@ -1151,8 +1351,8 @@
       "bytes": 6174
     },
     "tools/blender/living_joinery.py": {
-      "sha256": "8292777ac1eeadabc80e5cbb4591284f3dd6d53d41c05d64820ad8720f387a2e",
-      "bytes": 10709
+      "sha256": "7d9fc093d1ff4031d7be1f261894c19c9268a9a85876c1edf06719e10d6063c1",
+      "bytes": 10959
     },
     "tools/blender/living_styling.py": {
       "sha256": "37c0c78efc289acc9e77d6cd84e12e605846efc3ecfff0fae44363bb6ab03d4b",
@@ -1170,6 +1370,10 @@
       "sha256": "71cde39b27b0bc0a9a57f7133c988224a97c63f344fac9f0c2c2e6b0ac65364f",
       "bytes": 892
     },
+    "tools/blender/prepare_a3.py": {
+      "sha256": "fcf4ba9ee922ac0439352672e1c307fdbb56c0757451cfacb135efbca6913695",
+      "bytes": 2093
+    },
     "tools/blender/prepare_interiors.py": {
       "sha256": "a6dc8c0b6422ab6f59777dfc7d1c015262af27b9177316dabf958dd427ec4a0a",
       "bytes": 5019
@@ -1177,6 +1381,10 @@
     "tools/blender/prepare_pilots.py": {
       "sha256": "87bfde117c3fec0336963e6d28329a1900efe1a39722d81bf9bc3af2514ec661",
       "bytes": 6160
+    },
+    "tools/blender/render_a3.py": {
+      "sha256": "0ed55f58b5c2ccf14d336425306a2e268a1b86fcb8e7e45c845b1683a649da82",
+      "bytes": 7940
     },
     "tools/blender/residence.py": {
       "sha256": "5bac3c4df9ff7f5ab8b07ee9846bedd6ed14ebeead48676ec36fff9b2252a1c8",
@@ -1210,6 +1418,10 @@
       "sha256": "b4b75648ada9778df913a96a29df81115f92ad3dddd3205ad7cc20852f5e97c7",
       "bytes": 1090
     },
+    "tools/blender/stage_a3.py": {
+      "sha256": "15452806202382bad0823acd21329c96049a71b78bf68b4736689bccce060cdf",
+      "bytes": 5716
+    },
     "tools/blender/surfaces.py": {
       "sha256": "7caddd2aed4378180ccbc5ee2978f1f8b2ae0f35e060cb26e49b8707a74ff3ba",
       "bytes": 3283
@@ -1235,8 +1447,8 @@
       "bytes": 2969
     },
     "tools/decode-interiors.sh": {
-      "sha256": "93af5aa8f1c045a3ecf13b7b24d149e90d2693efef34bdcbbcc650f6edfe8c10",
-      "bytes": 780
+      "sha256": "3c4c46df8071342a884416a601282f3775d27ef09c5dd140dcc7a93cff7d74b4",
+      "bytes": 806
     },
     "tools/decode-props.sh": {
       "sha256": "29a3a86793082b1e68da92a1000841fba2355133143b3c7f8dea7f0c0f41b647",
@@ -1247,12 +1459,20 @@
       "bytes": 619
     },
     "tools/serve.mjs": {
-      "sha256": "033ad9736648f23a5f60391c5edb9b4dea1b3b2a21af91e61d69f28d2859533e",
-      "bytes": 1032
+      "sha256": "40709c66bdafc33fc0c3148ca598fc30ce440e1cdfeed5ab840ccb798c2f076f",
+      "bytes": 1091
+    },
+    "tools/visual/a3-cameras.json": {
+      "sha256": "695e4f82029a1884468ddbea4334f26313ef54e5f58188306ff027e7af63d3e3",
+      "bytes": 2179
     },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
       "bytes": 491
+    },
+    "tools/visual/capture-a3.cjs": {
+      "sha256": "182cffdeec3a1d697aa79c880d7ec93a931bc3334f804bea46a0f45848a403d4",
+      "bytes": 2639
     },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
@@ -1263,8 +1483,8 @@
       "bytes": 5291
     },
     "tools/visual/decode-interiors.cjs": {
-      "sha256": "697269adec183d23fe3bead8547840b91beadf85f135163d0432fd4ef2af8fb1",
-      "bytes": 835
+      "sha256": "f975ef08c6915356b7ee292a6332be3442f71f812f89448cf903088f8dbfe5be",
+      "bytes": 919
     },
     "tools/visual/first-search.json": {
       "sha256": "39573c4408508087559bdeb48e2fb3b17104b6014014d7b254b0a82f37a9e7ce",
@@ -1289,6 +1509,14 @@
     "tools/visual/study.cjs": {
       "sha256": "0a843815915e10995e3f0b7b7cd80561560ceb09cfa001719c778590739d4053",
       "bytes": 498
+    },
+    "web/assets/a3-interior.glb": {
+      "sha256": "4dd91e6ef00bde7b105c0adec39d659249f4f0387593b3e3672dee99319d97cb",
+      "bytes": 9638232
+    },
+    "web/assets/a3-interior.json": {
+      "sha256": "bc3f55290e09760584981fc9657d5afa9c5c1c188b933f61131ea57c60e991a8",
+      "bytes": 2786
     },
     "web/assets/clouds.jpg": {
       "sha256": "325c32d1e6ddf666d6185503131e854c8f3e0417a2f99dd3b60611d0ca10a6e7",
@@ -1359,8 +1587,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "3edaf11484307f07169e7105c360eb63369aa67883b06cfe8e3d8f683a870380",
-      "bytes": 11031
+      "sha256": "441ab0524ec6f40d51d2879f8e3f55bca78c0b86726097455a3fef2af07994fd",
+      "bytes": 11787
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",

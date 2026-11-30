@@ -17,12 +17,28 @@ async function boot(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(59,1,.055,620);
  function resize(){renderer.setPixelRatio(capture?1.5:Math.min(2,Math.max(1.5,devicePixelRatio)));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  onresize=resize;resize();
- const loader=new T.TextureLoader();
- const [gltf,sky,waves,survey,defaults,squall]=await Promise.all([
-   new GLTFLoader().loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg')]);
+ const loader=new T.TextureLoader(), models=new GLTFLoader();
+ const interior=flags.get('interior')!=='a' ? Promise.all([
+   models.loadAsync('assets/a3-interior.glb'),
+   fetch('assets/a3-interior.json').then(r=>r.json())
+ ]) : Promise.resolve(null);
+ const [gltf,sky,waves,survey,defaults,squall,interiorLayer]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior]);
  const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
  const config={...defaults};sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;scene.backgroundRotation.y=.0;
  squall.colorSpace=T.SRGBColorSpace;squall.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
+ if(interiorLayer) {
+   const [replacement,selection]=interiorLayer;
+   const pending=new Set(selection.removeNodes), removed=[];
+   gltf.scene.traverse(o=>{
+     // GLTFLoader keeps the source label in userData.name before sanitizing the
+     // display name used by animation paths.
+     if(pending.delete(o.userData.name)) removed.push(o);
+   });
+   if(pending.size) throw Error('A3 is missing '+pending.size+' original mesh labels');
+   for(const o of removed) o.removeFromParent();
+   gltf.scene.add(replacement.scene);
+ }
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
  const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
  const flora=botany();

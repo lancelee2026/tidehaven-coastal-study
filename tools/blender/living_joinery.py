@@ -166,11 +166,15 @@ def dining_suite():
         for side in [-1,1]:
             for k in range(5):rod('Warm oak',back(.210*side,k/5),back(.210*side,(k+1)/5),.024,.019,10)
 
-def kitchen_joinery():
+def kitchen_joinery(range_bay=None, sink_bays=()):
     group('Cabinet | blue inset fronts')
     for i in range(5):
         x=-5.95+i*.99
-        box('Painted dresser',(x,6.91,floor+.475),(.976,.70,.80))
+        if i == range_bay:
+            continue
+        # Lower only the cabinets beneath a deep basin.
+        body_height=.68 if i in sink_bays else .80
+        box('Painted dresser',(x,6.91,floor+.075+body_height/2),(.976,.70,body_height))
         box('Cabinet recess',(x,6.61,floor+.057),(.982,.106,.114))
         if i==3:continue
         pulls=[(.239,.245),(.560,.295)] if i in (0,4) else [(.458,.632)]
@@ -183,7 +187,7 @@ def kitchen_joinery():
         for side in [-1,1]:
             box('Painted dresser',(x+side*.456,6.518,floor+.46),(.038,.044,.774))
 
-def kitchen_shelves():
+def kitchen_shelves(styled=True):
     group('Cabinet | open racks and brackets')
     for i,h in enumerate((1.46,1.97,2.43)):
         x=-1.49+i*.080;span=2.10-i*.15
@@ -191,6 +195,8 @@ def kitchen_shelves():
         for side in [-1,1]:
             xx=x+side*(span/2-.15)
             bar('Worn oak',(xx,7.18,floor+h-.215),(xx,6.91,floor+h-.029),.046,.054)
+    if not styled:
+        return
     for x,z,r,h,m in [(-2.24,1.49,.115,.168,'Porcelain'),(-1.91,1.49,.092,.229,'Celadon'),(-.85,1.49,.102,.180,'Earthenware'),(-1.96,2.0,.115,.235,'Porcelain'),(-1.51,2.0,.083,.164,'Porcelain'),(-.74,2.0,.118,.166,'Celadon'),(-2.01,2.46,.090,.21,'Celadon')]:
         vessel(x,7.06,floor+z,r,h,m)
         if m in ('Porcelain','Celadon'):

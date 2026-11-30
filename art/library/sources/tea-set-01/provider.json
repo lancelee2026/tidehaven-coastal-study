@@ -1,0 +1,35 @@
+{
+  "author": {
+    "James Ray Cock": "texturing",
+    "Rico Cilliers": "modeling",
+    "Jurita Burger": "graphic design"
+  },
+  "name": "Tea Set 01",
+  "model": {
+    "include": {
+      "tea_set_01.bin": {
+        "size": 941776,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tea_set_01/tea_set_01.bin",
+        "md5": "9f26672d452e5d155da484951b6277ae"
+      },
+      "textures/tea_set_01_arm_2k.jpg": {
+        "size": 1741151,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tea_set_01/tea_set_01_arm_2k.jpg",
+        "md5": "3a61bf7581a4abc90be65741fd49f7f8"
+      },
+      "textures/tea_set_01_diff_2k.jpg": {
+        "size": 1677311,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tea_set_01/tea_set_01_diff_2k.jpg",
+        "md5": "2f62fae5df67eab5733f5bd62a81f61e"
+      },
+      "textures/tea_set_01_nor_gl_2k.jpg": {
+        "size": 805167,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tea_set_01/tea_set_01_nor_gl_2k.jpg",
+        "md5": "fd5102090119134edf3f86ff058dab3f"
+      }
+    },
+    "size": 15836,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/tea_set_01/tea_set_01_2k.gltf",
+    "md5": "57728b8f9b0a9fbf46b4f07ef49255d2"
+  }
+}
