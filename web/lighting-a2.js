@@ -21,19 +21,28 @@ async function loadAtlas() {
   return {map, charts};
 }
 
-function movableFurniture(o) {
-  return /^(Furniture \| library (oak coffee|farmhouse (table|chair)|indigo kilim|braided dining)|Collected \| (coastal-sofa|Rockingchair_01)|Furniture \| sewn sea-blue)/.test(o.name);
+function sourceNodeName(object) {
+  // GLTFLoader sanitizes Object3D.name for animation paths. userData.name
+  // preserves the glTF node label, including on a multi-primitive parent.
+  for (let node=object; node; node=node.parent) {
+    if (typeof node.userData.name==='string') return node.userData.name;
+  }
+  return object.name;
 }
 
-function indoorDetail(o) {
-  if (!/^(Collected \||Cabinet \||Furniture \||Curtains \||Joinery \| (window seat|woven pendants))/.test(o.name)) return false;
-  if (/cut flowers|breakfast under roses|Porch elevation|Garden elevation/.test(o.name)) return false;
+function movableFurniture(label) {
+  return /^(Furniture \| library (oak coffee|farmhouse (table|chair)|indigo kilim|braided dining)|Collected \| (coastal-sofa|Rockingchair_01)|Furniture \| sewn sea-blue)/.test(label);
+}
+
+function indoorDetail(o, label) {
+  if (!/^(Collected \||Cabinet \||Furniture \||Curtains \||Joinery \| (window seat|woven pendants))/.test(label)) return false;
+  if (/cut flowers|breakfast under roses|Porch elevation|Garden elevation/.test(label)) return false;
   o.geometry.computeBoundingBox();
   const bounds = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
   return bounds.min.z > -7.36 && bounds.max.z < .04 && bounds.min.x > -9.16 && bounds.max.x < .04;
 }
 
-function contactShadows(renderer) {
+function contactShadows(renderer, labelFor) {
   // A floor-facing depth capture tracks the actual undersides/feet. Props can
   // move without leaving a shape in the architectural irradiance texture.
   const scene = new T.Scene(), actors = [];
@@ -51,7 +60,8 @@ function contactShadows(renderer) {
       void main(){gl_FragColor=vec4(vec3(clamp((h-${room.floor.toFixed(2)})/.42,0.,1.)),1.);}`
   });
   function add(object) {
-    if (!movableFurniture(object) || /kilim|braided dining/.test(object.name)) return;
+    const label=labelFor(object);
+    if (!movableFurniture(label) || /kilim|braided dining/.test(label)) return;
     const proxy = new T.Mesh(object.geometry, height);
     proxy.matrixAutoUpdate = false;
     scene.add(proxy);
@@ -84,7 +94,7 @@ function contactShadows(renderer) {
   return {add, update, texture:target.texture};
 }
 
-function shaderLogic(charts) {
+function shaderLogic(charts, windowLighting) {
   const number = n => Number(n).toFixed(6);
   const pair = a => 'vec2(' + a.map(number).join(',') + ')';
   const uv = (domain, axis, i) => {
@@ -118,20 +128,20 @@ float a2ContactShade() {
   float a=.24*a2Visibility(vec2(0.));
   a+=.12*(a2Visibility(vec2(.045,0.))+a2Visibility(vec2(-.045,0.))+a2Visibility(vec2(0.,.045))+a2Visibility(vec2(0.,-.045)));
   a+=.07*(a2Visibility(vec2(.065,.065))+a2Visibility(vec2(-.065,.065))+a2Visibility(vec2(.065,-.065))+a2Visibility(vec2(-.065,-.065)));
-  return mix(.59,1.,a);
+  return mix(${windowLighting ? '.72' : '.59'},1.,a);
 }
 `;
 }
 
-function bindAtlas(material, atlases, weather, contact, surface) {
+function bindAtlas(material, atlases, weather, contact, surface, windowLighting) {
   const previous = material.onBeforeCompile;
-  const source = shaderLogic(atlases.charts);
+  const source = shaderLogic(atlases.charts, windowLighting);
   const chart = {floor:'0', south:'1', north:'2', east:'3', roof:'(a2World.z>-3.675?4:5)'}[surface];
   const normals = {floor:'n.y>.95', south:'n.z<-.95', north:'n.z>.95', east:'n.x<-.95', roof:'n.y<-.8'};
   const condition = chart === undefined ? 'true' : 'a2InRoom() && '+normals[surface];
   const isFixed = chart !== undefined;
   const floorContact = surface === 'floor' || surface === 'rug';
-  material.customProgramCacheKey = () => 'Tidehaven-A2/' + surface;
+  material.customProgramCacheKey = () => 'Tidehaven-A2/' + (windowLighting ? 'a21/' : '') + surface;
   material.onBeforeCompile = function(shader, renderer) {
     previous.call(this,shader,renderer);
     Object.assign(shader.uniforms, {a2Day:{value:atlases.map}, a2Contact:{value:contact.texture},a2Weather:weather});
@@ -141,7 +151,8 @@ function bindAtlas(material, atlases, weather, contact, surface) {
         a2Point=instanceMatrix*a2Point;
       #endif
       a2World=(modelMatrix*a2Point).xyz;`);
-    shader.fragmentShader = source + shader.fragmentShader;
+    shader.fragmentShader = source + (windowLighting?.indirect ?? '') + shader.fragmentShader;
+    if(windowLighting) shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>',windowLighting.direct);
     if(isFixed) {
       shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `
         vec3 unoccluded = diffuseColor.rgb;
@@ -156,18 +167,30 @@ function bindAtlas(material, atlases, weather, contact, surface) {
         if(a2Weather<.5) {
           // Cycles' white Lambert indirect response is divided by pi. Three's
           // physical diffuse function expects irradiance before the Lambert BRDF.
-          ${isFixed
-            ? `irradiance = irradiance*.41 + a2Sample(${chart})*PI*1.8; iblIrradiance *= .18;`
-            : `if(a2InRoom()) { irradiance = irradiance*.64 + a2Sample(0)*PI*(.50+.72*max(0.,-n.y)); iblIrradiance *= .27; }`}
+          ${windowLighting
+            ? isFixed
+              ? `irradiance = irradiance*.41 + a2Sample(${chart})*PI*2.5; iblIrradiance *= .18;`
+              : `if(a2InRoom()) { irradiance = irradiance*.60 + a2Sample(0)*PI*(1.05+.72*max(0.,-n.y)); iblIrradiance *= .27; }`
+            : isFixed
+              ? `irradiance = irradiance*.41 + a2Sample(${chart})*PI*1.8; iblIrradiance *= .18;`
+              : `if(a2InRoom()) { irradiance = irradiance*.64 + a2Sample(0)*PI*(.50+.72*max(0.,-n.y)); iblIrradiance *= .27; }`}
         }
         ${floorContact ? 'if(a2InRoom()) { float a2Shade=a2ContactShade(); irradiance*=a2Shade; iblIrradiance*=a2Shade; }' : ''}
       }
+      ${windowLighting ? `if(a2InRoom()) {
+        vec3 normalWorld = transformNormalByInverseViewMatrix(normal,viewMatrix);
+        irradiance += a2Weather<.5 ? windowIrradiance(normalWorld) : floorLampBounce(normalWorld);
+      }` : ''}
       #include <lights_fragment_end>`);
   };
 }
 
 export async function createInteriorLighting(renderer, squall, mode) {
-  const atlases = mode === 'a2' ? await loadAtlas() : null;
+  const a21 = mode === 'a21';
+  const [atlases, windowLighting] = await Promise.all([
+    mode === 'a2' || a21 ? loadAtlas() : null,
+    a21 ? import('./lighting-a21.js').then(m=>m.loadWindowLighting()) : null
+  ]);
   const hdr = await new HDRLoader().setDataType(T.FloatType).loadAsync(assetPath + 'kloofendal.hdr');
   // Preserve multi-stop sky luminance. The sun is already a shadow-casting
   // directional light, so suppress the solar hotspot before convolution.
@@ -195,18 +218,21 @@ export async function createInteriorLighting(renderer, squall, mode) {
   sky.dispose();
   hdr.dispose();
 
-  const contact = atlases ? contactShadows(renderer) : null;
+  const labelFor = a21 ? sourceNodeName : o=>o.name;
+  const contact = atlases ? contactShadows(renderer,labelFor) : null;
   const weather = {value:0}, indoor = [], clones = new Map();
   function assign(object, original) {
-    const label=object.name, name=original.name;
+    const label=labelFor(object), name=original.name;
     let surface;
     if (label.startsWith('Structure') && name==='Interior lime') {
       surface = label.includes('Porch elevation')?'south':label.includes('Kitchen elevation')?'north':label.includes('Sea elevation')?'east':undefined;
     }
     if (label.startsWith('Structure') && name==='Floor') surface='floor';
     if (label.startsWith('Structure | roof and') && name==='Roof lining') surface='roof';
+    if (a21 && !surface && label.startsWith('Structure | sleeping room') && name==='Interior lime') surface='partition';
+    if (a21 && /^(Joinery \| roof beams|Structure \| roof and gables)/.test(label) && (name==='Oak'||name==='Warm wood')) surface='timber';
     if (name==='kilim_0' || name==='braided_0') surface='rug';
-    const detail = indoorDetail(object) && !/^(Structure|Sash)/.test(label);
+    const detail = indoorDetail(object,label) && !/^(Structure|Sash)/.test(label);
     if ((!atlases || !surface) && !detail) return original;
     // GLTFLoader's PBR values and textures are shared; shader and environment
     // overrides remain local to the selected scene nodes.
@@ -218,7 +244,7 @@ export async function createInteriorLighting(renderer, squall, mode) {
         mat.envMapIntensity=.65;
         indoor.push(mat);
       }
-      if (atlases) bindAtlas(mat,atlases,weather,contact,surface ?? 'detail');
+      if (atlases) bindAtlas(mat,atlases,weather,contact,surface ?? 'detail',windowLighting);
       clones.set(key,mat);
     }
     return clones.get(key);
@@ -230,5 +256,5 @@ export async function createInteriorLighting(renderer, squall, mode) {
       mat.envMapIntensity=storm?.48:.65;
     }
   }
-  return {assign, setWeather, contact, movableFurniture};
+  return {assign, setWeather, contact, movableFurniture:o=>movableFurniture(labelFor(o))};
 }

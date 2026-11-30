@@ -11,7 +11,7 @@ const canvas=document.querySelector('canvas'),status=document.querySelector('#lo
 async function boot(){
  const flags=new URLSearchParams(location.search),capture=flags.has('capture');
  if(capture)document.body.dataset.capture='';
- const lightingMode=flags.get('lighting') ?? 'base', a2=lightingMode==='a2';
+ const lightingMode=flags.get('lighting') ?? 'base', a21=lightingMode==='a21', a2=lightingMode==='a2'||a21;
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -68,10 +68,10 @@ async function boot(){
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
  const hemi=new T.HemisphereLight(0xeaf6ff,0xc9ad85,1.32);scene.add(hemi);
  const warm=[];
- const candidateLampPower=[.95,12,8,8.2,11,8,6];
+ const candidateLampPower=[.95,12,8,8.2,11,8,a21?7.8:6];
  for(const [x,y,z] of [[-3.42,3.34,-4.045],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]]){
    const i=warm.length;
-   const range=a2?[2.1,5.2,4.8,7,7,7,4.4][i]:7;
+   const range=a2?[2.1,5.2,4.8,7,7,7,a21?5.1:4.4][i]:7;
    const lamp=new T.PointLight(a2&&[0,1,6].includes(i)?0xffc58d:0xffad60,1,range,a2&&i===0?1.6:2);
    lamp.position.set(x,a2&&i===0?3.30:y,z);scene.add(lamp);warm.push(lamp);
  }

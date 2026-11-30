@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "c0f1174bb5d0159750bdabcfca63ac65ccf65047",
+  "sourceCommit": "a80d661d2fb6b2d2c0569d39b44acee91a708860",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -871,6 +871,22 @@
       "sha256": "5178d7fe77a7d78621fca08fb3306da6ebc19e131466e57ca0a1abf72d3bc9cb",
       "bytes": 587
     },
+    "art/lighting-a21/Cycles sunny benchmark.blend": {
+      "sha256": "c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686",
+      "bytes": 287720784,
+      "parts": [
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/000",
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/001",
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/002",
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/003",
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/004",
+        ".snapshot/parts/c2d068d6a0510a9d8291ab6f1ab0b4102272a8bf3aef1acc6ac5e79106e59686/005"
+      ]
+    },
+    "art/lighting-a21/README.md": {
+      "sha256": "efbc6b9695f4b144404ee7a999ddd9cfd2f0aabe490219971477b6cc015afa27",
+      "bytes": 1744
+    },
     "art/source/island_tree_01.json": {
       "sha256": "ec032361417c451490f13462cfb7d09ec641427a61b6689fb232085f626c806e",
       "bytes": 83768
@@ -1199,6 +1215,10 @@
       "sha256": "87bfde117c3fec0336963e6d28329a1900efe1a39722d81bf9bc3af2514ec661",
       "bytes": 6160
     },
+    "tools/blender/render_a21.py": {
+      "sha256": "d778e5c347b7aa449dd704075fd1edce44ad2811877c29734207a5cb65cf4acf",
+      "bytes": 8116
+    },
     "tools/blender/residence.py": {
       "sha256": "5bac3c4df9ff7f5ab8b07ee9846bedd6ed14ebeead48676ec36fff9b2252a1c8",
       "bytes": 10616
@@ -1280,8 +1300,8 @@
       "bytes": 491
     },
     "tools/visual/capture-a2.cjs": {
-      "sha256": "7cdd356e9c1f9caf744964313deb1242ab8b5a1802ce3c50b03ff07303ae3564",
-      "bytes": 2579
+      "sha256": "a5341e801ade3701e03bd2d62872ae5c615153879cfbc213cd2709a44868dc82",
+      "bytes": 3706
     },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
@@ -1359,6 +1379,10 @@
       "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
       "bytes": 5451493
     },
+    "web/assets/lighting-a21/apertures.json": {
+      "sha256": "0a0a144107fda117698461466612cf6b026881c35a419b5355bc1ef6f4868626",
+      "bytes": 279
+    },
     "web/assets/squall.jpg": {
       "sha256": "64b884f12ccbd0da28856d80a3107eb23be05875d6c3cef790b33a75949bcfdc",
       "bytes": 248083
@@ -1392,8 +1416,12 @@
       "bytes": 1918
     },
     "web/lighting-a2.js": {
-      "sha256": "1911aa42085e9d1e97944621b327c0de4146f426afd4460cf89fcd311f0c7b0c",
-      "bytes": 10966
+      "sha256": "e6b43423eec241475f634b004c8d306cd7a5ed82443b69e0c2a0587dfae11186",
+      "bytes": 12687
+    },
+    "web/lighting-a21.js": {
+      "sha256": "3dc4ab6746f4126a6f9b8c2e15c650cfd51a771432289bf6d318fc3c7bc94cbc",
+      "bytes": 1928
     },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
@@ -1404,8 +1432,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "a2c6eefd1f74c3a97cf9461eeb838be08548993f25837bf40cf62816fd25cd98",
-      "bytes": 12024
+      "sha256": "57d1d558493505a00696e2a63856364e1cb18698d3781cb55560245d70aec162",
+      "bytes": 12071
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",
