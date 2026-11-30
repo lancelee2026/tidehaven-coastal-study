@@ -3,6 +3,7 @@ import { createReadStream, statSync } from 'node:fs';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../web/',import.meta.url));
+const port=Number(process.env.TIDEHAVEN_PORT || 4196);
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm','.webp':'image/webp'};
 createServer((req,res)=>{
   try {
@@ -12,4 +13,4 @@ createServer((req,res)=>{
     res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Content-Length':statSync(path).size});
     createReadStream(path).pipe(res);
   }catch{res.writeHead(404).end();}
-}).listen(4196,'127.0.0.1',()=>console.log('http://127.0.0.1:4196/'));
+}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/'));

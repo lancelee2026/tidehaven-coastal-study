@@ -1,0 +1,11 @@
+{
+  "asset": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": ["Greg Zaal", "Jarod Guest"],
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "file": "web/assets/lighting-a2/kloofendal.hdr",
+  "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "usage": "Original RGBE, scene-linear. Limit solar hotspot before prefiltering or baking; direction light remains the sun."
+}

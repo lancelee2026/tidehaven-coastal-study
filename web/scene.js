@@ -11,6 +11,7 @@ const canvas=document.querySelector('canvas'),status=document.querySelector('#lo
 async function boot(){
  const flags=new URLSearchParams(location.search),capture=flags.has('capture');
  if(capture)document.body.dataset.capture='';
+ const lightingMode=flags.get('lighting') ?? 'base', a2=lightingMode==='a2';
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -23,12 +24,19 @@ async function boot(){
  const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
  const config={...defaults};sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;scene.backgroundRotation.y=.0;
  squall.colorSpace=T.SRGBColorSpace;squall.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
+ const interior=lightingMode==='hdri'||a2
+   ?await (await import('./lighting-a2.js')).createInteriorLighting(renderer,squall,lightingMode)
+   :null;
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
  const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
- const flora=botany();
+ const flora=botany(), limeMaterials=new Set(), lampMaterials=new Set(), flameMaterials=new Set();
  const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map();
  gltf.scene.traverse(o=>{if(!o.isMesh)return;
    let m=o.material;
+   if(interior) m=o.material=interior.assign(o,m);
+   if(m.name==='Interior lime')limeMaterials.add(m);
+   if(m.name==='Glass lamp')lampMaterials.add(m);
+   if(m.name==='vintage_oil_lamp_flame')flameMaterials.add(m);
    if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora);}
    if(/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
@@ -37,7 +45,8 @@ async function boot(){
    if(m.name==='Coastal groundcover'){m.transparent=false;m.alphaTest=.36;o.castShadow=false;}
    if(m.alphaTest>0){m.alphaToCoverage=true;m.alphaTest=.44}
    for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k])m[k].anisotropy=maxAniso;
-   if(o.userData.treeLevel)return;
+   interior?.contact?.add(o);
+   if(o.userData.treeLevel||(a2&&interior.movableFurniture(o)))return;
    const id=o.geometry.uuid+':'+m.uuid;
    if(!instances.has(id))instances.set(id,[]);instances.get(id).push(o);
  });
@@ -46,21 +55,25 @@ async function boot(){
    list.forEach((o,i)=>{batch.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});batch.castShadow=first.castShadow;batch.receiveShadow=true;batch.computeBoundingSphere();scene.add(batch);
  }
  const receivers=[...materials.values()].filter(m=>['Floor','kilim_0','braided_0'].includes(m.name));
- for(const flooring of receivers)flooring.onBeforeCompile=shader=>{
+ if(!a2)for(const flooring of receivers)flooring.onBeforeCompile=shader=>{
    shader.uniforms.floorAO={value:footAO};
    shader.vertexShader='varying vec3 floorPoint;\n'+shader.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n floorPoint=(modelMatrix*vec4(transformed,1.)).xyz;');
    shader.fragmentShader='uniform sampler2D floorAO;varying vec3 floorPoint;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n vec2 uvAO=vec2((floorPoint.x+${-survey.layout.walls[0]})/${survey.layout.walls[1]-survey.layout.walls[0]},-floorPoint.z/${survey.layout.walls[3]});if(min(uvAO.x,uvAO.y)>=0.&&max(uvAO.x,uvAO.y)<=1.)diffuseColor.rgb*=texture2D(floorAO,uvAO).rrr;`);
  };
  const sillBounce={value:0};
  for(const material of materials.values()) {
-   if(material.isMeshStandardMaterial && material.name!=='Casement glass')bindInteriorDaylight(material,sillBounce);
+   if(!a2 && material.isMeshStandardMaterial && material.name!=='Casement glass')bindInteriorDaylight(material,sillBounce);
  }
  const sun=new T.DirectionalLight(0xffeed1,2.4);sun.position.set(9.5,16,14);sun.target.position.set(-3,1,-2);
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
  const hemi=new T.HemisphereLight(0xeaf6ff,0xc9ad85,1.32);scene.add(hemi);
  const warm=[];
+ const candidateLampPower=[.95,12,8,8.2,11,8,6];
  for(const [x,y,z] of [[-3.42,3.34,-4.045],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]]){
-   const lamp=new T.PointLight(0xffad60,1,7,2);lamp.position.set(x,y,z);scene.add(lamp);warm.push(lamp);
+   const i=warm.length;
+   const range=a2?[2.1,5.2,4.8,7,7,7,4.4][i]:7;
+   const lamp=new T.PointLight(a2&&[0,1,6].includes(i)?0xffc58d:0xffad60,1,range,a2&&i===0?1.6:2);
+   lamp.position.set(x,a2&&i===0?3.30:y,z);scene.add(lamp);warm.push(lamp);
  }
  // Reflected garden daylight enters the two bedroom windows below the low ceiling.
  const gardenFill=new T.PointLight(0xffe6c5,4.3,4.2,2);
@@ -75,20 +88,23 @@ async function boot(){
  const rainMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0}},vertexShader:`
  uniform float uTime;void main(){vec3 p=position;float anchor=position.y-(gl_VertexID%2==1?.20:0.);p.y=mod(anchor-uTime*7.,13.)+(position.y-anchor);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`void main(){gl_FragColor=vec4(.61,.72,.84,.31);}`});
  const rain=new T.LineSegments(rg,rainMat);scene.add(rain);
- const glass=materials.get('Glass lamp'),flame=materials.get('vintage_oil_lamp_flame');
  let storm=false,time=0,fixed=capture,stamp=performance.now(),moved=false,shown='';
  function lighting(){
    gardenFill.visible=!storm;
    sillBounce.value=storm?0:.83;
-   const lining=materials.get('Interior lime');if(lining){lining.emissive.set(0xe6caaa);lining.emissiveIntensity=storm?.003:.055;}
+   for (const lining of limeMaterials) {
+     lining.emissive.set(0xe6caaa);
+     lining.emissiveIntensity=storm?.003:a2&&lining.customProgramCacheKey().startsWith('Tidehaven-A2/')?0:.055;
+   }
+   interior?.setWeather(storm);
    flora.update(storm,config);
    scene.backgroundIntensity=storm?.65:1.03;scene.environmentIntensity=storm?.15:.32;
    scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;wet.group.visible=storm;fire.uniforms.night.value=Number(storm);scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
    sun.color.set(storm?0x9cb5e0:0xffeed5);sun.intensity=storm?.22:config.sun;
    hemi.color.set(storm?0x7997b4:0xf2f6fc);hemi.groundColor.set(storm?0x8b685a:0xc9ad87);hemi.intensity=storm?.53:config.ambient;
    renderer.toneMappingExposure=storm?1.04:config.exposure;
-   warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?[4.1,15,10,8.2,11,8,9.5][i]:0;});
-   if(glass){glass.emissive.set(storm?0xffa246:0xffce85);glass.emissiveIntensity=storm?1.25:.12}
+   warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?(a2?candidateLampPower:[4.1,15,10,8.2,11,8,9.5])[i]:0;});
+   for (const glass of lampMaterials) {glass.emissive.set(storm?0xffa246:0xffce85);glass.emissiveIntensity=storm?1.25:.12}
    rain.visible=storm;uniforms.storm.value=Number(storm);uniforms.seaTint.value=config.seaTint;button.textContent=storm?'切换晴天 · R':'切换雨夜 · R';
    renderer.shadowMap.needsUpdate=true;
  }
@@ -102,7 +118,13 @@ async function boot(){
  }
  pose('A1',!capture);time=capture?16.8:0;
  function draw(){wet.glass.uniforms.uTime.value=time;fire.uniforms.uTime.value=time;uniforms.clock.value=time;rainMat.uniforms.uTime.value=time;
-   if(storm){const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);warm[2].intensity=10*f;if(flame)flame.emissiveIntensity=f*1.6;glass.emissiveIntensity=f*1.25;}
+   if(storm){
+     const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);
+     warm[2].intensity=(a2?candidateLampPower[2]:10)*f;
+     for(const flame of flameMaterials)flame.emissiveIntensity=f*1.6;
+     for(const glass of lampMaterials)glass.emissiveIntensity=f*1.25;
+   }
+   interior?.contact?.update();
    renderer.render(scene,camera);
  }
  setWeather(true);await renderer.compileAsync(scene,camera);draw();setWeather(false);await renderer.compileAsync(scene,camera);draw();status.hidden=true;document.body.dataset.ready='';

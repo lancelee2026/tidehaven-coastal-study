@@ -1,0 +1,88 @@
+{
+  "coordinates": "Three.js world metres: [x, height, -Blender y]; quaternion [x,y,z,w], camera local forward -Z",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "jpegQuality": 90,
+  "source": "http://127.0.0.1:4196/",
+  "sourceCommit": "e21b83437ecaeac22347a1e071fdf1fc416f1381",
+  "capture": "Normal gameplay route via the existing residence-walk controller. Only screen HUD hidden at capture. Dynamic weather animations continue running.",
+  "cameras": [
+    {
+      "file": "01_livingroom_ocean.jpg",
+      "weather": "sun",
+      "position": [
+        -5.0333712610630865,
+        4.32,
+        -1.7026174070503326
+      ],
+      "quaternionXYZW": [
+        -0.054897884723571766,
+        -0.47505772985552147,
+        -0.029712365233067473,
+        0.8777377460891452
+      ],
+      "direction": [
+        0.8306899101283637,
+        -0.1246020687571775,
+        -0.5426127511147916
+      ],
+      "verticalFovDeg": 59,
+      "aspect": 1.7777777777777777,
+      "near": 0.055,
+      "far": 620,
+      "eyeHeightM": 1.64
+    },
+    {
+      "file": "03_sofa_details.jpg",
+      "weather": "sun",
+      "position": [
+        -4.553371261063087,
+        4.32,
+        -3.302617407050334
+      ],
+      "quaternionXYZW": [
+        -0.13825415958918272,
+        -0.6419980033089062,
+        -0.11919400046957948,
+        0.744659077266721
+      ],
+      "direction": [
+        0.9231811487761861,
+        -0.35894905043167524,
+        -0.13744870220733285
+      ],
+      "verticalFovDeg": 59,
+      "aspect": 1.7777777777777777,
+      "near": 0.055,
+      "far": 620,
+      "eyeHeightM": 1.64
+    },
+    {
+      "file": "08_storm_livingroom.jpg",
+      "weather": "storm",
+      "position": [
+        -5.033371261063088,
+        4.32,
+        -1.702617407050334
+      ],
+      "quaternionXYZW": [
+        -0.054897884723571745,
+        -0.4750577298555217,
+        -0.029712365233067483,
+        0.877737746089145
+      ],
+      "direction": [
+        0.8306899101283639,
+        -0.12460206875717747,
+        -0.5426127511147911
+      ],
+      "verticalFovDeg": 59,
+      "aspect": 1.7777777777777777,
+      "near": 0.055,
+      "far": 620,
+      "eyeHeightM": 1.64
+    }
+  ]
+}

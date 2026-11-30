@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "e21b83437ecaeac22347a1e071fdf1fc416f1381",
+  "sourceCommit": "c0f1174bb5d0159750bdabcfca63ac65ccf65047",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -854,6 +854,23 @@
       "sha256": "13e1a3e413585c5cc6af3610413d63b04fcb3a06a590bdcd3581030d8437c41e",
       "bytes": 10316960
     },
+    "art/lighting-a2/Cycles indirect daylight.blend": {
+      "sha256": "d7aad389776ad5ecd5bf7aef5088d52da1e8874361876feb641338d4587d095a",
+      "bytes": 119659390,
+      "parts": [
+        ".snapshot/parts/d7aad389776ad5ecd5bf7aef5088d52da1e8874361876feb641338d4587d095a/000",
+        ".snapshot/parts/d7aad389776ad5ecd5bf7aef5088d52da1e8874361876feb641338d4587d095a/001",
+        ".snapshot/parts/d7aad389776ad5ecd5bf7aef5088d52da1e8874361876feb641338d4587d095a/002"
+      ]
+    },
+    "art/lighting-a2/README.md": {
+      "sha256": "2326d07f90c8bc879d98c52d5794c1d83051fecb28c1d548e0c4eeee16848965",
+      "bytes": 2285
+    },
+    "art/lighting-a2/source.json": {
+      "sha256": "5178d7fe77a7d78621fca08fb3306da6ebc19e131466e57ca0a1abf72d3bc9cb",
+      "bytes": 587
+    },
     "art/source/island_tree_01.json": {
       "sha256": "ec032361417c451490f13462cfb7d09ec641427a61b6689fb232085f626c806e",
       "bytes": 83768
@@ -1106,6 +1123,10 @@
       "sha256": "5bc943316dfbd34c939bf039144dbde1df4ac01dc5ebe4edc5fbf1e518d4b739",
       "bytes": 692
     },
+    "tools/blender/bake_a2.py": {
+      "sha256": "14d4c4db8e93415de3227409c7afc67aa4448d5637e1f57c5c519d69b3d2e9e3",
+      "bytes": 9700
+    },
     "tools/blender/build.py": {
       "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
       "bytes": 9946
@@ -1247,12 +1268,20 @@
       "bytes": 619
     },
     "tools/serve.mjs": {
-      "sha256": "033ad9736648f23a5f60391c5edb9b4dea1b3b2a21af91e61d69f28d2859533e",
-      "bytes": 1032
+      "sha256": "40709c66bdafc33fc0c3148ca598fc30ce440e1cdfeed5ab840ccb798c2f076f",
+      "bytes": 1091
+    },
+    "tools/visual/a2-cameras.json": {
+      "sha256": "07d9a1d313e5d105be896abf0d5c075e301917e422ab74159c10119ab7f441cb",
+      "bytes": 2175
     },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
       "bytes": 491
+    },
+    "tools/visual/capture-a2.cjs": {
+      "sha256": "7cdd356e9c1f9caf744964313deb1242ab8b5a1802ce3c50b03ff07303ae3564",
+      "bytes": 2579
     },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
@@ -1318,6 +1347,18 @@
       "sha256": "a66f6340636004b7655d4682bd8f66d08c26a80484ab2f539c23b2907d10e412",
       "bytes": 37294
     },
+    "web/assets/lighting-a2/charts.json": {
+      "sha256": "e0b77c78d3bd9a674d83c79d7ef7ff9e2be93447ff0032f0932bfbe0ef47f94a",
+      "bytes": 897
+    },
+    "web/assets/lighting-a2/daylight.rgba16f": {
+      "sha256": "2d1377ad944c4e22d25773b4f7529c0e821386e574ab38e0317948531ede46fb",
+      "bytes": 3145728
+    },
+    "web/assets/lighting-a2/kloofendal.hdr": {
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "bytes": 5451493
+    },
     "web/assets/squall.jpg": {
       "sha256": "64b884f12ccbd0da28856d80a3107eb23be05875d6c3cef790b33a75949bcfdc",
       "bytes": 248083
@@ -1350,6 +1391,10 @@
       "sha256": "54e2de38f95a5cba64a322c26ad1580113115580d8036b25df767b83c8b454bc",
       "bytes": 1918
     },
+    "web/lighting-a2.js": {
+      "sha256": "1911aa42085e9d1e97944621b327c0de4146f426afd4460cf89fcd311f0c7b0c",
+      "bytes": 10966
+    },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
       "bytes": 76
@@ -1359,8 +1404,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "3edaf11484307f07169e7105c360eb63369aa67883b06cfe8e3d8f683a870380",
-      "bytes": 11031
+      "sha256": "a2c6eefd1f74c3a97cf9461eeb838be08548993f25837bf40cf62816fd25cd98",
+      "bytes": 12024
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",
@@ -1377,6 +1422,10 @@
     "web/vendor/addons/loaders/GLTFLoader.js": {
       "sha256": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2",
       "bytes": 114959
+    },
+    "web/vendor/addons/loaders/HDRLoader.js": {
+      "sha256": "26128bee7f57b893634bb77d438c0036b5b235ba140ed6cf0e89046fd86413ba",
+      "bytes": 12077
     },
     "web/vendor/addons/utils/BufferGeometryUtils.js": {
       "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
