@@ -1,18 +1,30 @@
 import {Data3DTexture} from 'three';
 
 const ASSETS = 'assets/lighting-a41/';
+const ART_ASSETS = 'assets/lighting-a5/';
 const num = n => n.toFixed(6);
 
-export async function loadHouseProbes(halfFloats, linearHalfTexture) {
+export async function loadHouseProbes(halfFloats, linearHalfTexture, artPass) {
   const response = await fetch(ASSETS + 'probes.json');
   if (!response.ok) throw Error('A4.1 全屋探针索引缺失');
   const layout = await response.json();
   const [x, y, z] = layout.size;
-  const volumes = await Promise.all(['day', 'night'].map(async weather => {
-    const data = await halfFloats(ASSETS + weather + '.rgba16f', x*y*z*4);
-    return linearHalfTexture(new Data3DTexture(data, x, y, z));
-  }));
-  return {layout, texture:volumes[0], nightTexture:volumes[1]};
+  const count = x*y*z*4;
+  const [day, night] = await Promise.all([
+    halfFloats(ASSETS + 'day.rgba16f', count),
+    halfFloats((artPass ? ART_ASSETS : ASSETS) + 'night.rgba16f', count),
+  ]);
+  if (artPass) {
+    const offset = x*y*layout.main.height.length*layout.directions.length*4;
+    const [bedroom, calibration] = await Promise.all([
+      halfFloats(ART_ASSETS+'bedroom-day.rgba16f', count-offset),
+      fetch(ART_ASSETS+'calibration.json').then(r=>r.json()),
+    ]);
+    day.set(bedroom,offset);
+    Object.assign(layout,calibration);
+  }
+  const texture = data => linearHalfTexture(new Data3DTexture(data,x,y,z));
+  return {layout, texture:texture(day), nightTexture:texture(night)};
 }
 
 // A short nonuniform axis keeps the A4 living-room sample positions and adds
@@ -25,7 +37,7 @@ function gridAxis(name, points) {
   return `float ${name}(float v) { ${intervals.join('\n')} return ${num(points.length-.5)}; }`;
 }
 
-export function houseProbeSource(layout) {
+export function houseProbeSource(layout, artPass) {
   const {main, bedroom, partition, frontDoor} = layout;
   const [west, east, south, north] = layout.envelope;
   const [doorLow, doorHigh, doorTop] = partition.door;
@@ -122,6 +134,18 @@ vec3 a4Irradiance(vec3 normal) {
 }
 
 ${nightVisibility(layout)}
+${artPass ? fixtureVisibility(layout.nightLights) : ''}
+`;
+}
+
+function fixtureVisibility(profiles) {
+  const center = i => 'vec3('+profiles[i].position.map(num).join(', ')+')';
+  return `
+float a5FixtureVisibility(vec3 lamp) {
+  if (distance(lamp, ${center(1)}) > .04 && distance(lamp, ${center(3)}) > .04) return 1.;
+  vec3 ray = a4World - lamp;
+  return 1. - .88 * smoothstep(-.18, .43, ray.y / max(length(ray), .001));
+}
 `;
 }
 

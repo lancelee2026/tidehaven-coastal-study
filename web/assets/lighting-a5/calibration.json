@@ -1,0 +1,78 @@
+{
+  "nightGain": 0.69,
+  "nightLights": [
+    {
+      "position": [
+        -3.42,
+        3.39,
+        -4.045
+      ],
+      "intensity": 1.48,
+      "color": 16758904,
+      "bake": false
+    },
+    {
+      "position": [
+        -6.3,
+        5.127,
+        -4.64
+      ],
+      "intensity": 8.6,
+      "color": 16769729,
+      "bake": true,
+      "radius": 0.045
+    },
+    {
+      "position": [
+        -8.33,
+        3.18,
+        -5.82
+      ],
+      "intensity": 7.6,
+      "color": 16760198,
+      "bake": false
+    },
+    {
+      "position": [
+        -5.0,
+        4.8811,
+        1.55
+      ],
+      "intensity": 6.2,
+      "color": 16770502,
+      "bake": true,
+      "radius": 0.045
+    },
+    {
+      "position": [
+        -12.34,
+        3.6902,
+        -6.28
+      ],
+      "intensity": 5.1,
+      "color": 16770247,
+      "bake": true,
+      "radius": 0.055
+    },
+    {
+      "position": [
+        -10.22,
+        3.9,
+        -0.51
+      ],
+      "intensity": 4.9,
+      "color": 16770761,
+      "bake": true
+    },
+    {
+      "position": [
+        -0.71,
+        4.12,
+        -5.8
+      ],
+      "intensity": 6.1,
+      "color": 16770246,
+      "bake": true
+    }
+  ]
+}

@@ -79,8 +79,9 @@ def wall_openings():
     return openings
 
 
-def add_west_apertures(scene):
-    requested = {'Porch elevation': .78, 'Kitchen elevation': .76, 'Garden elevation': .79}
+def add_west_apertures(scene, bedroom_scale=1.):
+    requested = {'Porch elevation': .78, 'Kitchen elevation': .76*bedroom_scale,
+                 'Garden elevation': .79*bedroom_scale}
     for name, (x, y), (dx, dy), _, openings, (ox, oy) in elevations:
         if name not in requested:
             continue
@@ -174,18 +175,22 @@ def samples(scene, data):
     return cells, points
 
 
-def write_volume(file, data, cells, values):
+def pack_volume(data, cells, values):
     nx, ny, nz = data['size']
     packed = np.zeros((nz, ny, nx, 4), dtype='<f2')
     values = values.reshape(len(cells), len(AXES), 3)
     for (offset, count, k, j, i), rgb in zip(cells, values):
         packed[offset+k:offset+count*len(AXES):count, j, i, :3] = rgb.clip(0, None)
         packed[offset+k:offset+count*len(AXES):count, j, i, 3] = 1
+    return packed
+
+
+def write_volume(file, data, cells, values):
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    packed.tofile(OUTPUT / file)
+    pack_volume(data, cells, values).tofile(OUTPUT / file)
 
 
-def night_stage(scene):
+def night_stage(scene, profiles=NIGHT_LIGHTS):
     for obj in scene.objects:
         if obj.type == 'LIGHT':
             obj.hide_render = True
@@ -204,12 +209,12 @@ def night_stage(scene):
         return ((v+.055)/1.055)**2.4 if v > .04045 else v/12.92
 
     baked_lights = []
-    for i, profile in enumerate(NIGHT_LIGHTS):
+    for i, profile in enumerate(profiles):
         if not profile['bake']:
             continue
         light = bpy.data.lights.new('A4.1 fixed luminaire '+str(i), 'POINT')
         light.energy = profile['intensity']*4*np.pi
-        light.shadow_soft_size = .12
+        light.shadow_soft_size = profile.get('radius', .12)
         light.color = tuple(linear((profile['color'] >> n) & 255) for n in (16, 8, 0))
         obj = bpy.data.objects.new(light.name, light)
         scene.collection.objects.link(obj)

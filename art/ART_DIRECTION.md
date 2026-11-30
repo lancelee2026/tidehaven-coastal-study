@@ -41,6 +41,37 @@ TIDEHAVEN_PORT=4201 node tools/serve.mjs
 node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4201/ 09_room_transition 01_livingroom_ocean 10_bedroom 08_storm_livingroom
 ```
 
+## A5 室内美术
+
+在 A3 Blender 实际房间里布景，新增可编辑的 `art/Tidehaven Cove A5 Interior.blend` 和单一实机替换层。床组按原双人床占地适配，保留床品的褶皱、垂坠和各自的 PBR 贴图；床边采用实扫床头柜与复用的褶皱亚麻灯，书桌布置打开的书与搪瓷杯。餐椅保留原模型并调整漆面。原水槽、龙头和炉灶继续使用，水槽供件的木边被连续橡木台面替代。
+
+餐厨共享一盏哑光吊灯，门外廊架使用搪瓷吊灯。两盏灯各对应一个原有动态点光位置，安装长度随实际梁高适配。卧室灯罩和灯泡分别响应夜间灯光。新家具仍用 A4.1 的动态接触阴影；晴天客餐厅的数据沿用 A4.1，卧室围绕实际窗洞更新其探针片段。雨夜按新灯泡位置重烘焙固定灯具、窗洞冷光和厨房反射，桌灯与炉火保持实时。新增实机 GLB 约 7.4 MiB，复用原 A3 房屋与资产层。
+
+本地 4202 默认载入 A5。`?interior=a41` 加载 A4.1 资产及光照，`?lighting=a4`、`?lighting=a3`、`?interior=a` 复现旧版。新增机位 `11_dining_transition` 拍到吊灯和旧接缝区域，卧室雨夜与 `10_bedroom` 使用同一视角。
+
+```sh
+TIDEHAVEN_PORT=4202 node tools/serve.mjs
+```
+
+服务运行后，在工程根目录执行下列命令。下载来源、版本、作者和许可随原始文件记录，解码中间件可重建。
+
+```sh
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+python3 tools/blender/fetch_a5.py
+mkdir -p web/conversion/a5-decoded
+TIDEHAVEN_PORT=4202 TIDEHAVEN_DECODE_DIR="$PWD/web/conversion/a5-decoded" \
+  TIDEHAVEN_DECODE_TEXTURE_SIZE=1024 sh tools/decode-interiors.sh \
+  rumpled-single-bed cupboard scholars-writing-desk wooden-chair open-book blue-enamel-mug \
+  dome-pendant-lamp green-enamel-pendant-lamp cream-two-slice-toaster
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/stage_a5.py
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/bake_a5.py -- day
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/bake_a5.py -- night
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4202/ \
+  10_bedroom 10_bedroom_storm 06_kitchen_details 11_dining_transition 08_storm_livingroom
+```
+
+给布景命令追加 `-- --preview /tmp/a5-cycles` 可输出 Cycles 检查小样。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

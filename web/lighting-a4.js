@@ -2,9 +2,10 @@ import * as T from 'three';
 
 const ASSETS = 'assets/lighting-a4/';
 const ROOM = {west: -9.12, east: 0, south: 0, north: 7.35};
-const REFLECTORS = /^(kitchen_base_0|Satin galvanized steel|Blackened steel mounting hardware|Warm ivory satin cabinet enamel|Dark inactive display glass|kettle_0|tea_set_01)$/;
+const REFLECTORS = /^(kitchen_base_0|Satin galvanized steel|Blackened steel mounting hardware|Warm ivory satin cabinet enamel|Dark inactive display glass|kettle_0|tea_set_01|toaster_0)$/;
 const CONTACT_ACTORS = /^(Collected \| (coastal-sofa|Rockingchair_01|open bookcase)|Furniture \| (library (oak coffee table|farmhouse table|farmhouse chair)|night reading standard)|Cabinet \| blue inset fronts|A3 \| (inset sink|range \||range fillers))/;
 const WEST_CONTACT_ACTORS = /^(Furniture \| (turned double bed|bedside table|bedroom writing desk|front reading table|south window settle|chair)|Cabinet \| linen armoire)/;
+const A5_CONTACT_ACTORS = /^A5 \| (bed \||nightstand|writing desk|desk chair|cabin cupboard|dining chair)/;
 const FABRICS = /^(sofa_fabric|sofa_velvet|sofa_herringbone)$/;
 const WOOD = /^(coffee_table_0|sofa_oak|Sash oak|Cabinet oak)$/;
 const SUN_SHADOWS = T.ShaderChunk.lights_fragment_begin.replace(
@@ -69,7 +70,7 @@ function sourceLabel(object) {
 
 // Adapt the A2 floor-facing depth capture. It tracks the real undersides,
 // and redraws only when the source transforms or visibility change.
-function floorContact(renderer, floor, room, wholeHouse) {
+function floorContact(renderer, floor, room, wholeHouse, artPass) {
   const scene = new T.Scene();
   const actors = [];
   const width = room.east - room.west, depth = room.north - room.south;
@@ -93,7 +94,8 @@ function floorContact(renderer, floor, room, wholeHouse) {
 
   function add(object) {
     const label = sourceLabel(object);
-    if (!CONTACT_ACTORS.test(label) && !(wholeHouse && WEST_CONTACT_ACTORS.test(label))) return false;
+    if (!CONTACT_ACTORS.test(label) && !(wholeHouse && WEST_CONTACT_ACTORS.test(label)) &&
+        !(artPass && A5_CONTACT_ACTORS.test(label))) return false;
     const proxy = new T.Mesh(object.geometry, height);
     proxy.matrixAutoUpdate = false;
     scene.add(proxy);
@@ -202,7 +204,7 @@ float a4FloorVisibility() {
 `;
 }
 
-function bindProbes(material, volume, contact, day, floorReceiver, shaderSource, room, wholeHouse) {
+function bindProbes(material, volume, contact, day, floorReceiver, shaderSource, room, wholeHouse, artPass) {
   const previous = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
   const walls = material.name === 'Interior lime';
@@ -231,7 +233,8 @@ function bindProbes(material, volume, contact, day, floorReceiver, shaderSource,
       '#include <common>\n' + shaderSource + (floorReceiver ? contactSource(room) : '')
     );
     shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>',
-      wholeHouse ? HOUSE_SHADOWS : SUN_SHADOWS);
+      artPass ? HOUSE_SHADOWS.replace('a41LampVisibility(lampWorld)',
+        'a41LampVisibility(lampWorld) * a5FixtureVisibility(lampWorld)') : wholeHouse ? HOUSE_SHADOWS : SUN_SHADOWS);
     shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `
       float a4Weight = ${weight};
       if (a4Weight > 0.) {
@@ -301,17 +304,17 @@ function bindProbes(material, volume, contact, day, floorReceiver, shaderSource,
   };
 }
 
-export async function createA4Lighting(renderer, wholeHouse) {
+export async function createA4Lighting(renderer, wholeHouse, artPass) {
   const house = wholeHouse ? await import('./lighting-house.js') : null;
   const [probes, reflection, nightReflection] = await Promise.all([
-    house ? house.loadHouseProbes(halfFloats, linearHalfTexture) : loadProbes(),
+    house ? house.loadHouseProbes(halfFloats, linearHalfTexture, artPass) : loadProbes(),
     loadReflection(renderer, ASSETS + 'kitchen.rgba16f', 256, 128),
-    house ? loadReflection(renderer, 'assets/lighting-a41/kitchen-night.rgba16f', 128, 64) : null
+    house ? loadReflection(renderer, 'assets/'+(artPass?'lighting-a5':'lighting-a41')+'/kitchen-night.rgba16f', 128, 64) : null
   ]);
   const [west, east, south, north] = house ? probes.layout.envelope : [ROOM.west, ROOM.east, ROOM.south, ROOM.north];
   const room = {west, east, south, north};
-  const shaderSource = house ? house.houseProbeSource(probes.layout) : probeSource(probes.layout);
-  const contact = floorContact(renderer, probes.layout.floor, room, wholeHouse);
+  const shaderSource = house ? house.houseProbeSource(probes.layout, artPass) : probeSource(probes.layout);
+  const contact = floorContact(renderer, probes.layout.floor, room, wholeHouse, artPass);
   const volume = {value: probes.texture};
   const day = {value: 1};
   const surfaces = new Set(), reflectors = new Set(), kitchenClones = new Map();
@@ -327,7 +330,7 @@ export async function createA4Lighting(renderer, wholeHouse) {
     if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
     bounds.copy(object.geometry.boundingBox).applyMatrix4(object.matrixWorld);
     if (!bounds.intersectsBox(region)) return false;
-    const inKitchen = /^A3 \|/.test(sourceLabel(object)) && bounds.max.z < -6.25;
+    const inKitchen = /^(A3|A5) \|/.test(sourceLabel(object)) && bounds.max.z < -6.25;
     if (REFLECTORS.test(material.name) && (!house || inKitchen)) {
       if (house) {
         if (!kitchenClones.has(material)) kitchenClones.set(material, material.clone());
@@ -343,7 +346,7 @@ export async function createA4Lighting(renderer, wholeHouse) {
     for (const material of surfaces) {
       const floorReceiver = ['Floor', 'kilim_0', 'braided_0'].includes(material.name) ||
         (wholeHouse && material.name === 'Tapestry');
-      bindProbes(material, volume, contact, day, floorReceiver, shaderSource, room, wholeHouse);
+      bindProbes(material, volume, contact, day, floorReceiver, shaderSource, room, wholeHouse, artPass);
     }
   }
 

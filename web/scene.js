@@ -8,6 +8,13 @@ import {wetWindows,firebox} from './weather.js';
 import {bindInteriorDaylight} from './interior-daylight.js';
 import {ground,walk,setSurvey} from './walk.js';
 const canvas=document.querySelector('canvas'),status=document.querySelector('#loading'),button=document.querySelector('button');
+function applyInteriorLayer(scene, [replacement, selection], label){
+ const pending=new Set(selection.removeNodes),removed=[];
+ scene.traverse(o=>{if(pending.delete(o.userData.name))removed.push(o)});
+ if(pending.size)throw Error(label+' is missing '+pending.size+' original mesh labels');
+ for(const object of removed)object.removeFromParent();
+ scene.add(replacement.scene);
+}
 async function boot(){
  const flags=new URLSearchParams(location.search),capture=flags.has('capture');
  if(capture)document.body.dataset.capture='';
@@ -21,39 +28,37 @@ async function boot(){
  const useA3Assets=flags.get('interior')!=='a';
  const lightingMode=flags.get('lighting');
  const wholeHouse=useA3Assets && lightingMode!=='a3' && lightingMode!=='a4';
+ const artPass=wholeHouse && flags.get('interior')!=='a41';
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
  ]) : Promise.resolve(null);
+ const artLayer=artPass ? Promise.all([
+   models.loadAsync('assets/a5-interior.glb'),
+   fetch('assets/a5-interior.json').then(r=>r.json())
+ ]) : null;
  const lightingA4=useA3Assets && lightingMode!=='a3'
-   ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer,wholeHouse)) : null;
- const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4]=await Promise.all([
-   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4]);
+   ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer,wholeHouse,artPass)) : null;
+ const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4,a5]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4,artLayer]);
  const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
  const config={...defaults};sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;scene.backgroundRotation.y=.0;
  squall.colorSpace=T.SRGBColorSpace;squall.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
- if(interiorLayer) {
-   const [replacement,selection]=interiorLayer;
-   const pending=new Set(selection.removeNodes), removed=[];
-   gltf.scene.traverse(o=>{
-     // GLTFLoader keeps the source label in userData.name before sanitizing the
-     // display name used by animation paths.
-     if(pending.delete(o.userData.name)) removed.push(o);
-   });
-   if(pending.size) throw Error('A3 is missing '+pending.size+' original mesh labels');
-   for(const o of removed) o.removeFromParent();
-   gltf.scene.add(replacement.scene);
- }
+ // The original glTF labels survive as userData.name.
+ if(interiorLayer)applyInteriorLayer(gltf.scene,interiorLayer,'A3');
+ if(a5)applyInteriorLayer(gltf.scene,a5,'A5');
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
  const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
  const flora=botany();
- const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map();
+ const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map(),fixtureMaterials=new Set();
  gltf.scene.traverse(o=>{if(!o.isMesh)return;
    let m=o.material;
    if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora);}
    if(/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
    materials.set(m.name,m);o.receiveShadow=true;o.castShadow=!['Casement glass','Ground','Far meadow','Blades','Meadow','Petal'].includes(m.name);
+   if(m.name.startsWith('A5 light ')){o.castShadow=false;fixtureMaterials.add(m);}
+   if(m.name==='A5 bedside linen'){m.emissiveMap=m.map;fixtureMaterials.add(m);}
    if(m.name==='curtains_open_fabric_0' && m.transparent){o.renderOrder=4;o.castShadow=false;}
    if(m.name==='Coastal groundcover'){m.transparent=false;m.alphaTest=.36;o.castShadow=false;}
    if(m.alphaTest>0){m.alphaToCoverage=true;m.alphaTest=.44}
@@ -118,6 +123,11 @@ async function boot(){
    renderer.toneMappingExposure=storm?1.04:config.exposure;
    warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?(nightLights?.[i].intensity??[a4?2.5:4.1,15,10,8.2,11,8,9.5][i]):0;});
    if(glass){glass.emissive.set(storm?0xffa246:0xffce85);glass.emissiveIntensity=storm?1.25:.12}
+   for(const material of fixtureMaterials){
+     const linen=material.name==='A5 bedside linen';
+     material.emissive.set(linen?0xffe5c8:0xffe2c1);
+     material.emissiveIntensity=storm?(linen?.68:.96):0;
+   }
    rain.visible=storm;uniforms.storm.value=Number(storm);uniforms.seaTint.value=config.seaTint;button.textContent=storm?'切换晴天 · R':'切换雨夜 · R';
    renderer.shadowMap.needsUpdate=true;
  }
@@ -131,14 +141,15 @@ async function boot(){
  }
  pose('A1',!capture);time=capture?16.8:0;
  function draw(){wet.glass.uniforms.uTime.value=time;fire.uniforms.uTime.value=time;uniforms.clock.value=time;rainMat.uniforms.uTime.value=time;
-   if(storm){const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);warm[2].intensity=10*f;if(flame)flame.emissiveIntensity=f*1.6;glass.emissiveIntensity=f*1.25;}
+   if(storm){const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);warm[2].intensity=(artPass?nightLights[2].intensity:10)*f;if(flame)flame.emissiveIntensity=f*1.6;glass.emissiveIntensity=f*1.25;}
    a4?.update();
    renderer.render(scene,camera);
  }
  setWeather(true);await renderer.compileAsync(scene,camera);draw();setWeather(false);await renderer.compileAsync(scene,camera);draw();status.hidden=true;document.body.dataset.ready='';
  const frames=[];let sampling=false;
- renderer.setAnimationLoop(now=>{const dt=Math.max(0,(now-stamp)/1000);stamp=now;if(!document.hidden)controller.step(Math.min(dt,.5));if(!fixed)time+=Math.min(dt,.5);draw();if(sampling&&dt<1)frames.push(dt*1000)});
- document.addEventListener('visibilitychange',()=>{stamp=performance.now();controller.keys.clear()});
+ function animate(now){const dt=Math.max(0,(now-stamp)/1000);stamp=now;controller.step(Math.min(dt,.5));if(!fixed)time+=Math.min(dt,.5);draw();if(sampling&&dt<1)frames.push(dt*1000)}
+ function syncVisibility(){stamp=performance.now();controller.keys.clear();renderer.setAnimationLoop(document.hidden?null:animate)}
+ document.addEventListener('visibilitychange',syncVisibility);syncVisibility();
  const mask=capture?(await import('./masks.js')).createMask(scene,renderer,camera,sea,wet.group,rain):null;
  if(capture||flags.has('probe'))window.slice={mask,
    pose:(id)=>{pose(id);time=16.8;draw()},apply:(values)=>{Object.assign(config,values);lighting();draw()},poseData:()=>({shown,position:camera.position.toArray(),yaw:camera.rotation.y}),

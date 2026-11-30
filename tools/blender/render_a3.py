@@ -15,11 +15,11 @@ SUN_DIRECTION = (12.5, -16.0, 15.0)  # Three.js light position minus target, Z-u
 SKY_LIMIT = 12.0
 
 
-def locked_camera(scene):
+def locked_camera(scene, camera_id='01_livingroom_ocean'):
     camera = bpy.data.objects.new('01 livingroom ocean | player view', bpy.data.cameras.new('Player 59° vertical'))
     scene.collection.objects.link(camera)
     pose_file = ROOT / 'tools/visual/a3-cameras.json'
-    pose = next(p for p in json.loads(pose_file.read_text())['cameras'] if p['file'] == '01_livingroom_ocean.jpg')
+    pose = next(p for p in json.loads(pose_file.read_text())['cameras'] if p['file'] == camera_id+'.jpg')
     x, height, depth = pose['position']
     qx, qy, qz, qw = pose['quaternionXYZW']
     three_to_blender = Quaternion((1, 0, 0), math.pi / 2)
