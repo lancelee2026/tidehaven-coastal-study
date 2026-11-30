@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "435c411734595bcc312579d0abb4d4db1f507cf5",
+  "sourceCommit": "dc615bcc269acd0f85712c4904d694a23561277c",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -23,8 +23,8 @@
       "bytes": 1896
     },
     "art/ART_DIRECTION.md": {
-      "sha256": "d305fd1df5465175c3b310f04437b1790a6e7009e96d65ebc7ef2a5df403446b",
-      "bytes": 2267
+      "sha256": "0342b9782d2e82489919601f06bafc18d2e84214de5b96e1272ad1502be670fd",
+      "bytes": 3880
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
@@ -1279,28 +1279,32 @@
       "bytes": 459377
     },
     "handoff/REVIEW.md": {
-      "sha256": "fd60ca9ca7829943f36cc36e652347ec64fec917ac7277f15c930221ae8f6d5c",
-      "bytes": 944
+      "sha256": "12d8015f92b83735b16012aefcd88cab64f3173caed40543d87dfce7d3581ee0",
+      "bytes": 1045
     },
     "handoff/review.json": {
-      "sha256": "55063b44f52c6b75636971b60a0f75e5cbd731d460c4811b8c38cfac1053b4c7",
-      "bytes": 1156
+      "sha256": "e3464effd5f7f95e878e3a5701567af889e4f56c629357beef505686b72acb5e",
+      "bytes": 2295
     },
     "handoff/screenshots/01_cycles_day.jpg": {
       "sha256": "5fabd958c6167a981c90888d59f0fd215d3fb5990a66acaf89f8979a25c0c175",
       "bytes": 292209
     },
-    "handoff/screenshots/02_game_day.jpg": {
+    "handoff/screenshots/02_a3_game_day.jpg": {
       "sha256": "30986d62269eea00aab63b0adffed4c8a8b8793ba8b5642e9fa83fd19f158764",
       "bytes": 402810
     },
-    "handoff/screenshots/03_game_kitchen.jpg": {
-      "sha256": "458e80a46a59a131d6248a07442342c823669fb5cda19d3c608c0d223236260e",
-      "bytes": 325645
+    "handoff/screenshots/03_a4_game_day.jpg": {
+      "sha256": "306aa2ac64bbf04a3d41885502ece65e7fd5c182eae257f92eb4c607770ac277",
+      "bytes": 407798
     },
-    "handoff/screenshots/04_game_storm.jpg": {
-      "sha256": "edec5418cf0c474dea495294d3d369af1d0d7b492d4cfb9caf2afae54c1b1484",
-      "bytes": 370535
+    "handoff/screenshots/04_a4_game_secondary.jpg": {
+      "sha256": "32872faadf53cf89c841e8d4b4f7d94358be28f4aa43801ac8778a2c01f610b5",
+      "bytes": 348104
+    },
+    "handoff/screenshots/05_a4_game_storm.jpg": {
+      "sha256": "95719cb82f14424c6699356b9d5cedb9647cc9ad6dff0aaaf6094298bfd5f66f",
+      "bytes": 362640
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1329,6 +1333,10 @@
     "tools/blender/atlas.py": {
       "sha256": "5bc943316dfbd34c939bf039144dbde1df4ac01dc5ebe4edc5fbf1e518d4b739",
       "bytes": 692
+    },
+    "tools/blender/bake_a4.py": {
+      "sha256": "b6d1b2002963ebda139fb011ef4bcc144f05c9d05da8789cc9aa142e152cd4fb",
+      "bytes": 9385
     },
     "tools/blender/build.py": {
       "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
@@ -1499,8 +1507,8 @@
       "bytes": 491
     },
     "tools/visual/capture-a3.cjs": {
-      "sha256": "182cffdeec3a1d697aa79c880d7ec93a931bc3334f804bea46a0f45848a403d4",
-      "bytes": 2639
+      "sha256": "84c65571d81ce2a83c853590b2875b5af6efd6ed8918796ed538d33493938e4f",
+      "bytes": 2681
     },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
@@ -1574,6 +1582,18 @@
       "sha256": "a66f6340636004b7655d4682bd8f66d08c26a80484ab2f539c23b2907d10e412",
       "bytes": 37294
     },
+    "web/assets/lighting-a4/daylight.rgba16f": {
+      "sha256": "02cfdbddedd505329b15439a66d3694c279536de0599eac0805022a3f6aedc8b",
+      "bytes": 26880
+    },
+    "web/assets/lighting-a4/kitchen.rgba16f": {
+      "sha256": "0ac220103d5db557e4ebf406671925fb3b83ee114c8aa19d1af4b17f7b49ad86",
+      "bytes": 262144
+    },
+    "web/assets/lighting-a4/probes.json": {
+      "sha256": "041a13e4d4bfa7666fab4bade57757e07f54a8b752fa36fbc1e142e2965eedd1",
+      "bytes": 388
+    },
     "web/assets/squall.jpg": {
       "sha256": "64b884f12ccbd0da28856d80a3107eb23be05875d6c3cef790b33a75949bcfdc",
       "bytes": 248083
@@ -1606,6 +1626,10 @@
       "sha256": "54e2de38f95a5cba64a322c26ad1580113115580d8036b25df767b83c8b454bc",
       "bytes": 1918
     },
+    "web/lighting-a4.js": {
+      "sha256": "f21e5e17390c6f7f6b8327077b6b790abd8a6c84826e4fde45d4e02ba1c53cdd",
+      "bytes": 14236
+    },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
       "bytes": 76
@@ -1615,8 +1639,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "441ab0524ec6f40d51d2879f8e3f55bca78c0b86726097455a3fef2af07994fd",
-      "bytes": 11787
+      "sha256": "07ade32825f15df4456ac1b6f3fff85f401cd00f73d6fa3937f56b67e4f772e6",
+      "bytes": 12159
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",

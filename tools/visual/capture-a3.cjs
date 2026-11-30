@@ -6,6 +6,7 @@ const poses = require('./a3-cameras.json');
 async function main() {
   const out = process.argv[2];
   if (!out) throw Error('Pass a destination directory.');
+  const entry = process.argv[3] || 'http://127.0.0.1:4199/';
   const names={
     '01_livingroom_ocean.jpg':'02_game_day.jpg',
     '06_kitchen_details.jpg':'03_game_kitchen.jpg',
@@ -24,7 +25,7 @@ async function main() {
       const body=(await response.text()).replace(' const frames=[];', ' window.inspection={camera,draw,renderer,controller};const frames=[];');
       await route.fulfill({response,body});
     });
-    await page.goto('http://127.0.0.1:4199/');
+    await page.goto(entry);
     await page.waitForFunction(()=>window.inspection || document.querySelector('#loading').textContent.includes('失败'),null,{timeout:120000});
     if (!await page.evaluate(()=>!!window.inspection)) throw Error(errors.join('\n') || await page.locator('#loading').textContent());
     await fs.mkdir(out,{recursive:true});

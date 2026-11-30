@@ -1,0 +1,30 @@
+{
+  "grid": [
+    10,
+    8,
+    7
+  ],
+  "x": [
+    -8.86,
+    -0.28
+  ],
+  "planY": [
+    0.29,
+    6.38
+  ],
+  "floor": 2.68,
+  "bottom": 2.77,
+  "depth": 7.35,
+  "wall": 3.04,
+  "ridge": 4.63,
+  "clearance": 0.19,
+  "directions": [
+    "+X",
+    "-X",
+    "+planY",
+    "-planY",
+    "+up",
+    "-up"
+  ],
+  "encoding": "little-endian linear RGB half float with alpha 1, X fastest"
+}
