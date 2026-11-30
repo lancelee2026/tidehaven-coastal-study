@@ -1,0 +1,23 @@
+{
+  "task": "HS09-T01.6.4-A3",
+  "review_status": "pending_owner_acceptance",
+  "local_source_commit": "4724fabe9c59e1bae396c1f886e8f0a5f7b428cd",
+  "previous_accepted_version": {
+    "task": "HS09-T01.6.4-A",
+    "scope": "professional asset replacements, stage-level acceptance",
+    "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
+  },
+  "play_url": "http://127.0.0.1:4199/",
+  "rollback_play_url": "http://127.0.0.1:4199/?interior=a",
+  "render_modes": {
+    "offline": "Blender Cycles / AgX",
+    "runtime": "Three.js r185 / WebGL / ACES Filmic / A lighting"
+  },
+  "camera_poses": "tools/visual/a3-cameras.json",
+  "screenshots": [
+    {"path": "handoff/screenshots/01_cycles_day.jpg", "mode": "offline", "weather": "day", "camera": "01_livingroom_ocean"},
+    {"path": "handoff/screenshots/02_game_day.jpg", "mode": "runtime", "weather": "day", "camera": "01_livingroom_ocean"},
+    {"path": "handoff/screenshots/03_game_kitchen.jpg", "mode": "runtime", "weather": "day", "camera": "06_kitchen_details"},
+    {"path": "handoff/screenshots/04_game_storm.jpg", "mode": "runtime", "weather": "storm", "camera": "08_storm_livingroom"}
+  ]
+}

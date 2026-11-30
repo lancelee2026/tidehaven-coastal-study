@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "4724fabe9c59e1bae396c1f886e8f0a5f7b428cd",
+  "sourceCommit": "435c411734595bcc312579d0abb4d4db1f507cf5",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -9,6 +9,10 @@
     ".gitignore": {
       "sha256": "510b1cea5ab2b7cff64a2757c4a3e679cc67bdee1dcfa9cd403e05a88a1033d0",
       "bytes": 88
+    },
+    "AGENTS.md": {
+      "sha256": "c023b35b103c22aaee418f088a6e7784af2f0b8235ae2e32e41c9fe840f499bb",
+      "bytes": 1467
     },
     "NEXT.md": {
       "sha256": "589464d8ac27027ffffb0522850c7bb8f4fb6ba41cfe5c384c26868bdb24eba9",
@@ -1273,6 +1277,30 @@
     "art/textures/weave.jpg": {
       "sha256": "87ef8d94ccdae1287aca000531e5828280f559110eef30661e31e7176f285d04",
       "bytes": 459377
+    },
+    "handoff/REVIEW.md": {
+      "sha256": "fd60ca9ca7829943f36cc36e652347ec64fec917ac7277f15c930221ae8f6d5c",
+      "bytes": 944
+    },
+    "handoff/review.json": {
+      "sha256": "55063b44f52c6b75636971b60a0f75e5cbd731d460c4811b8c38cfac1053b4c7",
+      "bytes": 1156
+    },
+    "handoff/screenshots/01_cycles_day.jpg": {
+      "sha256": "5fabd958c6167a981c90888d59f0fd215d3fb5990a66acaf89f8979a25c0c175",
+      "bytes": 292209
+    },
+    "handoff/screenshots/02_game_day.jpg": {
+      "sha256": "30986d62269eea00aab63b0adffed4c8a8b8793ba8b5642e9fa83fd19f158764",
+      "bytes": 402810
+    },
+    "handoff/screenshots/03_game_kitchen.jpg": {
+      "sha256": "458e80a46a59a131d6248a07442342c823669fb5cda19d3c608c0d223236260e",
+      "bytes": 325645
+    },
+    "handoff/screenshots/04_game_storm.jpg": {
+      "sha256": "edec5418cf0c474dea495294d3d369af1d0d7b492d4cfb9caf2afae54c1b1484",
+      "bytes": 370535
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
