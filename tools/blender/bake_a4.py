@@ -62,14 +62,15 @@ def samples():
                 yield Vector((x, y, BOTTOM + z * (roof - ROOF_CLEARANCE - BOTTOM)))
 
 
-def receivers():
+def receivers(points=None):
     # Each 8 px tile holds one 4 x 4 px quad. All tiles are disjoint, with
     # two unused texels on every edge. They are only an offline measurement grid.
     tile, columns = 8, 64
-    count = math.prod(GRID) * len(AXES)
+    points = list(samples() if points is None else points)
+    count = len(points) * len(AXES)
     width, height = columns * tile, math.ceil(count / columns) * tile
     vertices, faces, cells = [], [], []
-    for point in samples():
+    for point in points:
         for axis in AXES:
             cell = len(faces)
             cells.append(((cell % columns) * tile, (cell // columns) * tile))
@@ -118,7 +119,7 @@ def receivers():
     return obj, image, cells
 
 
-def measure(scene, image, cells, *, indirect):
+def measure(scene, image, cells, *, indirect, min_peak=.03):
     bake = scene.render.bake
     bake.use_pass_color = False
     bake.use_pass_direct = not indirect
@@ -129,7 +130,7 @@ def measure(scene, image, cells, *, indirect):
     pixels = np.empty((height, width, 4), dtype=np.float32)
     image.pixels.foreach_get(pixels.reshape(-1))
     values = np.array([pixels[y+2:y+6, x+2:x+6, :3].mean(axis=(0, 1)) for x, y in cells])
-    if not np.isfinite(values).all() or np.max(values) < .03:
+    if not np.isfinite(values).all() or np.max(values) < min_peak:
         raise RuntimeError('Expected finite, nonzero linear irradiance')
     print('Linear Lambert response p05/50/95/100:', np.percentile(values, [5, 50, 95, 100]), flush=True)
     return values
@@ -152,7 +153,7 @@ def write_probes(indirect, sky):
     }, indent=2) + '\n')
 
 
-def bake_reflections(scene):
+def bake_reflections(scene, output=OUTPUT / 'kitchen.rgba16f', size=(256, 128), min_peak=1):
     # A single broad reflection capture near the sink, shared by the nearby
     # metals and ceramics. The centre looks along Three's +X; image right is
     # Three's +Z and image up is Three's +Y.
@@ -166,7 +167,8 @@ def bake_reflections(scene):
     scene.camera = obj
     scene.cycles.samples = 48
     scene.cycles.use_denoising = True
-    scene.render.resolution_x, scene.render.resolution_y = 256, 128
+    width, height = size
+    scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'OPEN_EXR'
     scene.render.image_settings.color_mode = 'RGBA'
@@ -176,12 +178,12 @@ def bake_reflections(scene):
         bpy.ops.render.render(write_still=True)
         image = bpy.data.images.load(scene.render.filepath)
         image.colorspace_settings.name = 'Linear Rec.709'
-        pixels = np.empty((128, 256, 4), dtype=np.float32)
+        pixels = np.empty((height, width, 4), dtype=np.float32)
         image.pixels.foreach_get(pixels.reshape(-1))
-        if not np.isfinite(pixels).all() or pixels[..., :3].max() < 1:
+        if not np.isfinite(pixels).all() or pixels[..., :3].max() < min_peak:
             raise RuntimeError('Reflection panorama must preserve linear HDR highlights')
         pixels[..., 3] = 1
-        pixels.clip(0, None).astype('<f2').tofile(OUTPUT / 'kitchen.rgba16f')
+        pixels.clip(0, None).astype('<f2').tofile(output)
 
 
 def main():

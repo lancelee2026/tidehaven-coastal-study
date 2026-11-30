@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "dc615bcc269acd0f85712c4904d694a23561277c",
+  "sourceCommit": "f021f21fe8ea5c9c11942ab9f7726ae27ac15631",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -23,8 +23,8 @@
       "bytes": 1896
     },
     "art/ART_DIRECTION.md": {
-      "sha256": "0342b9782d2e82489919601f06bafc18d2e84214de5b96e1272ad1502be670fd",
-      "bytes": 3880
+      "sha256": "09d22aa0b07025534ffae9401232b6fcdc3b9da4654923ad7f74b937dee4e4dc",
+      "bytes": 5938
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
@@ -1279,32 +1279,32 @@
       "bytes": 459377
     },
     "handoff/REVIEW.md": {
-      "sha256": "12d8015f92b83735b16012aefcd88cab64f3173caed40543d87dfce7d3581ee0",
-      "bytes": 1045
+      "sha256": "270d0f45d8fae24595d3b622cf7c499d3dba1f17b9e24a82c198a92d810fcff6",
+      "bytes": 1130
     },
     "handoff/review.json": {
-      "sha256": "e3464effd5f7f95e878e3a5701567af889e4f56c629357beef505686b72acb5e",
-      "bytes": 2295
+      "sha256": "4f964b67be4e62dbd4423c6339cf576c03a5ab6678b4c57a32de1c8260d37d90",
+      "bytes": 3109
     },
-    "handoff/screenshots/01_cycles_day.jpg": {
-      "sha256": "5fabd958c6167a981c90888d59f0fd215d3fb5990a66acaf89f8979a25c0c175",
-      "bytes": 292209
+    "handoff/screenshots/01_a4_transition_day.jpg": {
+      "sha256": "04bcfe695ed451cc21821b54f57705026c5f67cb984f306edfc4171921b63327",
+      "bytes": 331147
     },
-    "handoff/screenshots/02_a3_game_day.jpg": {
-      "sha256": "30986d62269eea00aab63b0adffed4c8a8b8793ba8b5642e9fa83fd19f158764",
-      "bytes": 402810
+    "handoff/screenshots/02_a41_transition_day.jpg": {
+      "sha256": "fc03512e90b32691989fc3305855602ab589ce1864a7a6d984367018a3902d89",
+      "bytes": 327069
     },
-    "handoff/screenshots/03_a4_game_day.jpg": {
-      "sha256": "306aa2ac64bbf04a3d41885502ece65e7fd5c182eae257f92eb4c607770ac277",
-      "bytes": 407798
+    "handoff/screenshots/03_a41_livingroom_day.jpg": {
+      "sha256": "599ef627857603b3e6b9176f4d9bc016f0c1ad40a107ab14d351e82837932c42",
+      "bytes": 407269
     },
-    "handoff/screenshots/04_a4_game_secondary.jpg": {
-      "sha256": "32872faadf53cf89c841e8d4b4f7d94358be28f4aa43801ac8778a2c01f610b5",
-      "bytes": 348104
+    "handoff/screenshots/04_a41_bedroom_day.jpg": {
+      "sha256": "bf2b363b4ec3fac7fb941e671b9ecca8c389da020b09c08ff0178ead490c4f78",
+      "bytes": 282161
     },
-    "handoff/screenshots/05_a4_game_storm.jpg": {
-      "sha256": "95719cb82f14424c6699356b9d5cedb9647cc9ad6dff0aaaf6094298bfd5f66f",
-      "bytes": 362640
+    "handoff/screenshots/05_a41_livingroom_storm.jpg": {
+      "sha256": "368babb6f084765b9900ceff267e40c962e2084d10bd3f7f0118cd7e99c5ef1c",
+      "bytes": 376411
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1335,8 +1335,12 @@
       "bytes": 692
     },
     "tools/blender/bake_a4.py": {
-      "sha256": "b6d1b2002963ebda139fb011ef4bcc144f05c9d05da8789cc9aa142e152cd4fb",
-      "bytes": 9385
+      "sha256": "cffc2f4b7a8eccdc1d61b7a03a5f59d4655f86868926b851a7b280042bd5a762",
+      "bytes": 9553
+    },
+    "tools/blender/bake_a41.py": {
+      "sha256": "b77e639937ceeffa3309d0d88d6aeecc49de683f57204c0d6ff4186f2ad31d59",
+      "bytes": 11319
     },
     "tools/blender/build.py": {
       "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
@@ -1499,16 +1503,16 @@
       "bytes": 1091
     },
     "tools/visual/a3-cameras.json": {
-      "sha256": "695e4f82029a1884468ddbea4334f26313ef54e5f58188306ff027e7af63d3e3",
-      "bytes": 2179
+      "sha256": "58a0a24db4da6bb66f44129b930cd47b8efc813b40a3ccf83baece01885a8e10",
+      "bytes": 3257
     },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
       "bytes": 491
     },
     "tools/visual/capture-a3.cjs": {
-      "sha256": "84c65571d81ce2a83c853590b2875b5af6efd6ed8918796ed538d33493938e4f",
-      "bytes": 2681
+      "sha256": "426d9c027a449f709ad731ad84ac14d2a3271870a33f1b9dabf31e8cbb759966",
+      "bytes": 3087
     },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
@@ -1594,6 +1598,22 @@
       "sha256": "041a13e4d4bfa7666fab4bade57757e07f54a8b752fa36fbc1e142e2965eedd1",
       "bytes": 388
     },
+    "web/assets/lighting-a41/day.rgba16f": {
+      "sha256": "a03d596874c6b1e22abda67967281753648731bcefa7903a69013d63e13c0315",
+      "bytes": 182784
+    },
+    "web/assets/lighting-a41/kitchen-night.rgba16f": {
+      "sha256": "ea60a1382906351ded71542c347b7a77d46849be69694b26add63891a742a464",
+      "bytes": 65536
+    },
+    "web/assets/lighting-a41/night.rgba16f": {
+      "sha256": "c5d0cb92cbcb504d916ff9369bb129ffa8188926da18a0cd97915e125dc8b4b3",
+      "bytes": 182784
+    },
+    "web/assets/lighting-a41/probes.json": {
+      "sha256": "6d70354996701f8418da1a323c4eae67f851ebf9b9781643a399e593a3bafaf3",
+      "bytes": 3533
+    },
     "web/assets/squall.jpg": {
       "sha256": "64b884f12ccbd0da28856d80a3107eb23be05875d6c3cef790b33a75949bcfdc",
       "bytes": 248083
@@ -1627,8 +1647,12 @@
       "bytes": 1918
     },
     "web/lighting-a4.js": {
-      "sha256": "f21e5e17390c6f7f6b8327077b6b790abd8a6c84826e4fde45d4e02ba1c53cdd",
-      "bytes": 14236
+      "sha256": "bc3f5ce5e40036afdb08a1bd74f4385d10d61bafd1296564ba50a5693420453e",
+      "bytes": 16733
+    },
+    "web/lighting-house.js": {
+      "sha256": "774e805faadafbea17d9135548451a3b338579d164f57c6cbd3f76082a1a75c7",
+      "bytes": 8442
     },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
@@ -1639,8 +1663,8 @@
       "bytes": 2774
     },
     "web/scene.js": {
-      "sha256": "07ade32825f15df4456ac1b6f3fff85f401cd00f73d6fa3937f56b67e4f772e6",
-      "bytes": 12159
+      "sha256": "249ce45f806f5fba1e09ce478861248d10598875cea2a85bdef785e189ee3a90",
+      "bytes": 12574
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",

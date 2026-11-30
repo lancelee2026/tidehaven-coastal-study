@@ -1,48 +1,54 @@
 {
-  "task": "HS09-T01.6.5-A4",
+  "task": "HS09-T01.6.5-A4.1",
   "review_status": "READY_FOR_OWNER_REVIEW",
-  "local_source_commit": "8891da0f9259e16ada9efb81964f3d85f92617eb",
+  "p0_daylight_status": "READY_FOR_OWNER_REVIEW",
+  "p1_storm_status": "READY_FOR_OWNER_REVIEW",
+  "local_source_commit": "ccaa48f4e1dc4566c5b0ba7df5a57d2ebcfa3d3e",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
-  "a3_development_baseline": {
+  "a4_baseline": {
+    "task": "HS09-T01.6.5-A4",
+    "review_status": "owner acknowledged living room improvement; whole-house continuity did not pass owner review",
+    "remote_commit": "a9e71d550c4b0faf88729ef42b23ec91ba3d285d",
+    "local_source_commit": "8891da0f9259e16ada9efb81964f3d85f92617eb",
+    "original_play_url": "http://127.0.0.1:4200/",
+    "existing_livingroom_runtime": "handoff/screenshots/03_a4_game_day.jpg",
+    "existing_livingroom_cycles_agx": "handoff/screenshots/01_cycles_day.jpg",
+    "existing_kitchen_runtime": "handoff/screenshots/04_a4_game_secondary.jpg",
+    "existing_storm_runtime": "handoff/screenshots/05_a4_game_storm.jpg"
+  },
+  "a3_baseline": {
     "task": "HS09-T01.6.4-A3",
     "review_status": "pending_owner_acceptance",
-    "local_source_commit": "4724fabe9c59e1bae396c1f886e8f0a5f7b428cd",
-    "remote_commit": "3699e5b830505e6d9931740fd911dc9a7c0235b2",
-    "original_play_url": "http://127.0.0.1:4199/"
+    "remote_commit": "3699e5b830505e6d9931740fd911dc9a7c0235b2"
   },
-  "play_url": "http://127.0.0.1:4200/",
-  "a3_comparison_play_url": "http://127.0.0.1:4200/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4200/?interior=a",
+  "play_url": "http://127.0.0.1:4201/",
+  "a4_comparison_play_url": "http://127.0.0.1:4201/?lighting=a4",
+  "a3_comparison_play_url": "http://127.0.0.1:4201/?lighting=a3",
+  "rollback_play_url": "http://127.0.0.1:4201/?interior=a",
   "render_modes": {
-    "offline": "Blender Cycles / AgX",
-    "a3_runtime": "Three.js r185 / WebGL / ACES Filmic / A lighting",
-    "a4_day_runtime": "Three.js r185 / WebGL / ACES Filmic / Cycles directional diffuse probes, live sunlight and contact shadows, local kitchen PMREM",
-    "a4_storm_runtime": "Three.js r185 / WebGL / ACES Filmic / A3 storm with local lamp calibration, daylight probes and PMREM disabled"
+    "a41_day_runtime": "Three.js r185 / WebGL / ACES Filmic / A3 assets / connected daylight probes with occluded bedroom field / live sun and floor contact / A4 kitchen reflection",
+    "a41_storm_runtime": "Three.js r185 / WebGL / ACES Filmic / A3 assets / separate Cycles night probes, storm sky and kitchen reflection / live lamps and floor contact",
+    "a4_runtime": "Three.js r185 / WebGL / ACES Filmic / A3 assets / A4 living-room probes and original A4 rain lighting",
+    "a3_runtime": "Three.js r185 / WebGL / ACES Filmic / A3 assets / original lighting",
+    "a_runtime": "Three.js r185 / WebGL / ACES Filmic / A assets and original lighting"
   },
   "camera_poses": "tools/visual/a3-cameras.json",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_cycles_day.jpg",
-      "mode": "offline",
+      "path": "handoff/screenshots/01_a4_transition_day.jpg",
+      "mode": "a4_runtime",
+      "camera": "09_room_transition",
       "weather": "day",
-      "camera": "01_livingroom_ocean",
-      "source_commit": "3699e5b830505e6d9931740fd911dc9a7c0235b2",
-      "source_path": "handoff/screenshots/01_cycles_day.jpg"
+      "source_commit": "a9e71d550c4b0faf88729ef42b23ec91ba3d285d",
+      "source_play_url": "http://127.0.0.1:4200/"
     },
-    {
-      "path": "handoff/screenshots/02_a3_game_day.jpg",
-      "mode": "a3_runtime",
-      "weather": "day",
-      "camera": "01_livingroom_ocean",
-      "source_commit": "3699e5b830505e6d9931740fd911dc9a7c0235b2",
-      "source_path": "handoff/screenshots/02_game_day.jpg"
-    },
-    {"path": "handoff/screenshots/03_a4_game_day.jpg", "mode": "a4_day_runtime", "weather": "day", "camera": "01_livingroom_ocean"},
-    {"path": "handoff/screenshots/04_a4_game_secondary.jpg", "mode": "a4_day_runtime", "weather": "day", "camera": "06_kitchen_details"},
-    {"path": "handoff/screenshots/05_a4_game_storm.jpg", "mode": "a4_storm_runtime", "weather": "storm", "camera": "08_storm_livingroom"}
+    {"path": "handoff/screenshots/02_a41_transition_day.jpg", "mode": "a41_day_runtime", "camera": "09_room_transition", "weather": "day"},
+    {"path": "handoff/screenshots/03_a41_livingroom_day.jpg", "mode": "a41_day_runtime", "camera": "01_livingroom_ocean", "weather": "day"},
+    {"path": "handoff/screenshots/04_a41_bedroom_day.jpg", "mode": "a41_day_runtime", "camera": "10_bedroom", "weather": "day"},
+    {"path": "handoff/screenshots/05_a41_livingroom_storm.jpg", "mode": "a41_storm_runtime", "camera": "08_storm_livingroom", "weather": "storm"}
   ]
 }

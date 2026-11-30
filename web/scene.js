@@ -19,12 +19,14 @@ async function boot(){
  onresize=resize;resize();
  const loader=new T.TextureLoader(), models=new GLTFLoader();
  const useA3Assets=flags.get('interior')!=='a';
+ const lightingMode=flags.get('lighting');
+ const wholeHouse=useA3Assets && lightingMode!=='a3' && lightingMode!=='a4';
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
  ]) : Promise.resolve(null);
- const lightingA4=useA3Assets && flags.get('lighting')!=='a3'
-   ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer)) : null;
+ const lightingA4=useA3Assets && lightingMode!=='a3'
+   ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer,wholeHouse)) : null;
  const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4]=await Promise.all([
    models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4]);
  const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
@@ -57,7 +59,7 @@ async function boot(){
    if(m.alphaTest>0){m.alphaToCoverage=true;m.alphaTest=.44}
    for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k])m[k].anisotropy=maxAniso;
    if(o.userData.treeLevel||a4?.register(o))return;
-   const id=o.geometry.uuid+':'+m.uuid;
+   const id=o.geometry.uuid+':'+o.material.uuid;
    if(!instances.has(id))instances.set(id,[]);instances.get(id).push(o);
  });
  for(const list of instances.values())if(list.length>2){
@@ -79,11 +81,14 @@ async function boot(){
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
  const hemi=new T.HemisphereLight(0xeaf6ff,0xc9ad85,1.32);scene.add(hemi);
  const warm=[];
- for(const [x,y,z] of [[-3.42,3.34,-4.045],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]]){
-   const lamp=new T.PointLight(0xffad60,1,7,2);lamp.position.set(x,y,z);scene.add(lamp);warm.push(lamp);
+ const lampPositions=[[-3.42,3.34,-4.045],[-6.30,4.86,-4.64],[-8.33,3.18,-5.82],[-5,4.78,1.55],[-12.28,3.74,-6.27],[-10.22,3.86,-.51],[-.71,4.12,-5.80]];
+ const nightLights=a4?.nightLights;
+ for(const [index,position] of lampPositions.entries()){
+   const lamp=new T.PointLight(nightLights?.[index].color??0xffad60,1,7,2);
+   lamp.position.fromArray(nightLights?.[index].position??position);scene.add(lamp);warm.push(lamp);
  }
- // Centre the rain-night reading light on the tabletop lamp's flame.
- if(a4)warm[0].position.y=3.39;
+ // The A4 comparison uses its original tabletop emitter position.
+ if(a4&&!wholeHouse)warm[0].position.y=3.39;
  // Reflected garden daylight enters the two bedroom windows below the low ceiling.
  const gardenFill=new T.PointLight(0xffe6c5,4.3,4.2,2);
  gardenFill.position.set(-11.26,4.48,-6.83);scene.add(gardenFill);
@@ -100,17 +105,18 @@ async function boot(){
  const glass=materials.get('Glass lamp'),flame=materials.get('vintage_oil_lamp_flame');
  let storm=false,time=0,fixed=capture,stamp=performance.now(),moved=false,shown='';
  function lighting(){
-   gardenFill.visible=!storm;
+   gardenFill.visible=!storm&&!wholeHouse;
    sillBounce.value=storm||a4?0:.83;
    a4?.setWeather(storm);
    const lining=materials.get('Interior lime');if(lining){lining.emissive.set(0xe6caaa);lining.emissiveIntensity=storm?.003:.055;}
    flora.update(storm,config);
    scene.backgroundIntensity=storm?.65:1.03;scene.environmentIntensity=storm?.15:.32;
+   if(wholeHouse)scene.environment=storm?squall:sky;
    scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;wet.group.visible=storm;fire.uniforms.night.value=Number(storm);scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
-   sun.color.set(storm?0x9cb5e0:0xffeed5);sun.intensity=storm?.22:config.sun;
+   sun.color.set(storm?0x9cb5e0:0xffeed5);sun.intensity=storm?(wholeHouse?0:.22):config.sun;
    hemi.color.set(storm?0x7997b4:0xf2f6fc);hemi.groundColor.set(storm?0x8b685a:0xc9ad87);hemi.intensity=storm?.53:config.ambient;
    renderer.toneMappingExposure=storm?1.04:config.exposure;
-   warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?[a4?2.5:4.1,15,10,8.2,11,8,9.5][i]:0;});
+   warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?(nightLights?.[i].intensity??[a4?2.5:4.1,15,10,8.2,11,8,9.5][i]):0;});
    if(glass){glass.emissive.set(storm?0xffa246:0xffce85);glass.emissiveIntensity=storm?1.25:.12}
    rain.visible=storm;uniforms.storm.value=Number(storm);uniforms.seaTint.value=config.seaTint;button.textContent=storm?'切换晴天 · R':'切换雨夜 · R';
    renderer.shadowMap.needsUpdate=true;

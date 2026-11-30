@@ -23,6 +23,24 @@ TIDEHAVEN_PORT=4200 node tools/serve.mjs
 node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4200/
 ```
 
+## A4.1 全屋光照
+
+A4 在 X = −9.12 m 附近把共享地板、前门内墙和屋顶从探针切回旧填充。A4.1 按实际外墙和坡屋顶界定室内，客餐厅、厨房、玄关和前部阅读角共用一组连续探针。卧室使用独立的平顶探针。插值跳过隔墙和屋顶外的采样点，两组光场只在卧室门洞周围混合。前门门槛使用实际开口附近的采样，庭院和外墙平面留给室外光照。
+
+沿用 A4 的六方向线性烘焙、校准曝光和太阳方向。移开落在固定橱柜、木梁附近的探针，从同侧空气中测量；半浮点纹理的 alpha 记录采样有效性。晴天场由 Cycles 间接光和关掉太阳后的天光组成。西侧三扇小窗跟随实际开口，玻璃及软帘以开口衰减近似。动态接触阴影覆盖卧室和餐区，旧地面家具 AO 在新光场内淡出。
+
+雨夜使用单独的线性探针，记录固定灯具的反弹与雨夜天光；桌灯火焰、炉火闪烁及灯具直射仍由实机处理。点光可见性依据墙体和门窗近似计算。厨房金属晴天沿用 A4 环境图，雨夜使用本房间的低分辨率全景，其他材质用雨夜天空反射。两张漫反射点阵及雨夜厨房全景合计约 421 KiB。探针保留低频光照，细部遮挡和近距离镜面反射仍有空间误差。
+
+本地 4201 默认 A4.1，`?lighting=a4`、`?lighting=a3` 依次回看 A4、A3，`?interior=a` 返回 A 批。固定机位新增 `09_room_transition` 和 `10_bedroom`。复现时使用同一份 A3 Blender 工程。
+
+```sh
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/bake_a41.py -- --weather day
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/bake_a41.py -- --weather night --samples 72
+TIDEHAVEN_PORT=4201 node tools/serve.mjs
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4201/ 09_room_transition 01_livingroom_ocean 10_bedroom 08_storm_livingroom
+```
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：
