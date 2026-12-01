@@ -33,7 +33,10 @@ async function boot(){
  const oceanPass=wetGlass && flags.get('interior')!=='a6';
  const outdoorPass=oceanPass && flags.get('interior')!=='a7';
  const detailPass=outdoorPass && flags.get('interior')!=='a8';
+ const vegetationPass=detailPass && flags.get('interior')!=='a85';
  const detailModule=detailPass ? import('./details-a85.js') : null;
+ const vegetationLoad=vegetationPass ? import('./vegetation-a87.js')
+   .then(async module=>({module,data:await module.loadVegetation(models,loader)})) : null;
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
@@ -53,8 +56,8 @@ async function boot(){
  const skies=coastLoad ? coastLoad.then(coast=>coast.skies) : Promise.all([
    loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/squall.jpg')
  ]);
- const [gltf,[sky,squall],waves,survey,defaults,interiorLayer,a4,a5,a6,weatherFX,coast,waterModule,a8,details]=await Promise.all([
-   models.loadAsync('assets/cove.glb'),skies,loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),interior,lightingA4,artLayer,a6Load,rainLoad,coastLoad,waterLoad,outdoorLoad,detailsLoad]);
+ const [gltf,[sky,squall],waves,survey,defaults,interiorLayer,a4,a5,a6,weatherFX,coast,waterModule,a8,details,vegetation]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),skies,loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),interior,lightingA4,artLayer,a6Load,rainLoad,coastLoad,waterLoad,outdoorLoad,detailsLoad,vegetationLoad]);
  const heights=new Float32Array(await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer()));
  setSurvey(survey.layout,heights);
  const config={...defaults};
@@ -67,14 +70,16 @@ async function boot(){
  if(a5)applyInteriorLayer(gltf.scene,a5,'A5');
  const glassStorm={value:0};
  const cotton=a6?.module.fitA6Textiles(gltf.scene,a6.data,glassStorm);
- const outdoor=a8?.module.mountOutdoors(gltf.scene,a8.data,coast.uniforms);
+ const outdoor=a8?.module.mountOutdoors(gltf.scene,a8.data,coast.uniforms,vegetation);
  if(details){
    details.module.fitDetails(gltf.scene,details.data);
    applyInteriorLayer(gltf.scene,[details.data.modelsLayer,details.data.layout],'A8.5');
  }
+ vegetation?.module.fitVegetation(gltf.scene,vegetation.data);
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene,a8?29:19);
- const [footAO,groundSun]=await Promise.all([loader.loadAsync('assets/floor-ao.png'),a8?.data.shadows??loader.loadAsync('assets/ground-sun.png')]);
- const flora=botany(coast?.uniforms,a8?.data.cutouts);
+ const field=vegetation?.data.groundLight;
+ const [footAO,groundSun]=await Promise.all([loader.loadAsync('assets/floor-ao.png'),field??a8?.data.shadows??loader.loadAsync('assets/ground-sun.png')]);
+ const flora=botany(coast?.uniforms,a8?.data.cutouts,field);
  let porchEnamel,diningEnamel;
  const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map(),fixtureMaterials=new Set();
  gltf.scene.traverse(o=>{if(!o.isMesh)return;
@@ -85,8 +90,8 @@ async function boot(){
    if(details && o.userData.name==='A5 | dining pendant | mesh_1'){
      m=o.material=m.clone();m.name='A85 dining enamel';diningEnamel=m;
    }
-   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora,coast?.uniforms,a8?.data);}
-   if(m.name.startsWith('A8 plant ')||/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
+   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora,coast?.uniforms,a8?.data,Boolean(field));}
+   if(/^(?:A87 (?:plant |meadow blades|ivy leaf)|A8 plant |Petal$|Vine$|Meadow$|Blades$|Coastal groundcover$|island_tree_.*leaves$|searsia_lucida_leaves$|fern_02$|shrub_sorrel_01$)/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
    materials.set(m.name,m);o.receiveShadow=true;o.castShadow=!['Casement glass','Ground','Far meadow','Blades','Meadow','Petal'].includes(m.name);
    if(o.userData.a8SmallPlant)o.castShadow=false;
@@ -135,7 +140,9 @@ async function boot(){
    const lamp=new T.PointLight(p?.color??0xffad60,1,p?.aim?3.8:7,2);
    const id=p?.id??legacyLightIds[index];
    lamp.name=id;lampById.set(id,lamp);
-   lamp.position.fromArray(position);scene.add(lamp);warm.push(lamp);
+   lamp.position.fromArray(position);
+   if(vegetation && id==='bedside'){lamp.position.x+=.086;lamp.position.z-=.025;}
+   scene.add(lamp);warm.push(lamp);
  }
  if(porchEnamel)waterModule.bindPorchEnamel(porchEnamel,lampById.get('porch').position,details ? .21 : 1);
  if(diningEnamel)waterModule.bindPorchEnamel(diningEnamel,lampById.get('dining').position,.27);

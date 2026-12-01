@@ -160,6 +160,29 @@ node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4206/ \
 
 `?interior=a8` 还原 A8 资产与探针。基线与改版均以 `19_whole_house_storm` 在普通实机路线截图。Blender 命令可追加 `-- --preview /tmp/a85-cycles` 生成离线雨夜宽景用于生产对照。新增运行资源共 5.50 MiB，其中细节 GLB 约 4.8 MiB，其余为两张床品底色图、探针与布局。A8 回退不请求这批资源。各项遗留范围见 [质量待办](QUALITY_BACKLOG.md)。
 
+## A8.7 植被与近景道具
+
+用同部位对照橄榄树源 GLB、A8 Blender 导出和 A8.5 Chrome。树皮黑裂网在源底色里已出现。源叶片卡在导出时缩小并丢失部分细节，旧植物着色未使用地表可见度，缩小贴图的边缘采样会混入浅色。沿用橄榄树原树形，用归档的 CC0 树枝照片按世界尺度投影树皮。保持透明遮罩形状，在生成 mipmap 前用邻近叶色扩展低透明区域。旧海岸树保留原树干和远层，近层的叶枝按实际木质支撑点重新布置。
+
+用 A7、A8 和 A8.5 同视角确认草地覆盖和接地问题已有历史。按原地形三角网落地，在屋前、坡肩和步道两侧分簇放置三种草丛。保留潮线、湿沙、踏石和岸岩。在原阳光可见度旁增加常驻接地遮蔽通道，晴雨共用。藤蔓以木质茎攀附廊柱，绣球近景拆散球形轮廓。替换外窗、卧室书桌及主书架的黑盆栽，删除外窗断条织物、窗座上的旧灯和线，以及柜顶悬空毯。床头局部校正残余底色强反差，床单头侧收边，保留枕头、光场及投影。
+
+```sh
+TIDEHAVEN_PORT=4207 node tools/serve.mjs
+```
+
+```sh
+mkdir -p web/conversion/a87-decoded
+TIDEHAVEN_PORT=4207 TIDEHAVEN_DECODE_DIR="$PWD/web/conversion/a87-decoded" \
+  TIDEHAVEN_DECODE_TEXTURE_SIZE=768 sh tools/decode-interiors.sh olive-tree olive-tree-lod1
+python3 tools/blender/finishes_a87.py
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/stage_a87.py
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4207/ \
+  24_slope_house_day 25_olive_bark_day 26_path_olive_crown_day 27_sill_planting_day 28_headboard_storm
+```
+
+若缺少归档的源 GLB，沿用 A8 的 `tools/blender/fetch_a8.py`。Blender 命令可追加 `-- --preview /tmp/a87-cycles` 检查植被及橄榄树皮。A8.7 新增约 4.29 MiB 运行资源，主要为树叶贴图和空间批次布局。既有入口不加载该层。加 `?interior=a85` 还原 A8.5。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

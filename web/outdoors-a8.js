@@ -73,7 +73,7 @@ function stoneMaterial(source,weather) {
   return material;
 }
 
-export function mountOutdoors(root,outdoors,weather) {
+export function mountOutdoors(root,outdoors,weather,vegetation) {
   const materials=new Map(), retired=[],pruned=new Set();
   const {manifest,prefabs,cutouts,normal}=outdoors;
   const forest=manifest.trees;
@@ -88,6 +88,10 @@ export function mountOutdoors(root,outdoors,weather) {
     if(Object.hasOwn(propFits,label))o.applyMatrix4(matrix.fromArray(propFits[label]));
     if(!o.isMesh)return;
     materials.set(o.material.name,o.material);
+    if(cutouts.has(o.material.name) && vegetation?.data.layer.canopies[o.parent?.userData.name]){
+      retired.push(o);
+      return;
+    }
     // The main node owns the near/distance marker, with separate material primitives.
     const near=o.userData.range_variant==='near'?o:o.parent;
     const cut=near?.userData.range_variant==='near' && forest[near.userData.name];
@@ -105,17 +109,28 @@ export function mountOutdoors(root,outdoors,weather) {
     return stones.get(m);
   };
   const depthPatches=new Map();
+  const legacyCanopy=new Map();
   root.traverse(o=>{
     if(!o.isMesh)return;
     const label=o.userData.name||'';
     if(TIDE_SCAN.test(label))o.material=stone(o.material);
-    const mask=cutouts.get(o.material.name);
+    const source=o.material;
+    const mask=cutouts.get(source.name);
     if(mask){
-      if(!depthPatches.has(mask)){
-        depthPatches.set(mask,new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,
-          side:T.DoubleSide,alphaMap:mask,alphaTest:.42}));
+      let leafMap=vegetation?.data.leafMaps.get(source.name);
+      if(leafMap){
+        if(!legacyCanopy.has(source)){
+          const m=vegetation.module.leafMaterial(source,leafMap);
+          m.name='A87 plant '+source.name;legacyCanopy.set(source,m);
+        }
+        o.material=legacyCanopy.get(source);
       }
-      o.customDepthMaterial=depthPatches.get(mask);
+      const key=leafMap??mask;
+      if(!depthPatches.has(key)){
+        depthPatches.set(key,new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,
+          side:T.DoubleSide,...(leafMap?{map:leafMap,alphaTest:.53}:{alphaMap:mask,alphaTest:.42})}));
+      }
+      o.customDepthMaterial=depthPatches.get(key);
     }
   });
   if(beacon) {
@@ -131,6 +146,7 @@ export function mountOutdoors(root,outdoors,weather) {
     return node;
   };
   const oliveMaterial=new Map();
+  const oliveWood=new Map();
   for(const [label,m] of Object.entries(olives)){
     const tree=new T.LOD();
     tree.name='A8 sheltered olive '+label.split(' | ')[1];
@@ -142,12 +158,17 @@ export function mountOutdoors(root,outdoors,weather) {
         o.userData.treeLevel=true;
         if(o.material.name.includes('olive_leaves')){
           if(!oliveMaterial.has(o.material)){
-            const m=o.material.clone();m.name='A8 plant '+m.name;
+            const map=vegetation?.data.leafMaps.get(o.material.name);
+            const m=map?vegetation.module.leafMaterial(o.material,map):o.material.clone();
+            m.name=(map?'A87':'A8')+' plant '+m.name;
             oliveMaterial.set(o.material,m);
           }
           o.material=oliveMaterial.get(o.material);
           o.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,
-            side:T.DoubleSide,map:o.material.map,alphaTest:.76});
+            side:T.DoubleSide,map:o.material.map,alphaTest:vegetation?.data ? .53 : .76});
+        }else if(vegetation){
+          if(!oliveWood.has(o.material))oliveWood.set(o.material,vegetation.module.treeBark(o.material,vegetation.data.bark));
+          o.material=oliveWood.get(o.material);
         }
       });
       tree.addLevel(level,distance,.10);
@@ -155,6 +176,7 @@ export function mountOutdoors(root,outdoors,weather) {
     placed.add(tree);
   }
   for(const [kind,mats] of Object.entries(manifest.instances)){
+    if(vegetation && (kind==='ivy'||kind==='grass-mat'))continue;
     const template=prototype(kind);
     const templates=[];
     template.traverse(o=>{if(o.isMesh)templates.push(o);});
@@ -180,17 +202,32 @@ export function mountOutdoors(root,outdoors,weather) {
         material=material.clone();
         material.name='A8 '+(kind.startsWith('cut-')?'cut ':'plant ')+kind+' '+material.name;
         if(kind==='hydrangea'||kind==='cut-blue')material.color.multiply(new T.Color(.73,.81,.83));
+        if(vegetation && (kind==='hydrangea'||kind==='cut-blue')){
+          const petals=/flower|petal|bloom/i.test(source.material.name);
+          if(petals)material.color.multiply(new T.Color(1.03,.93,.67));
+        }
+      }
+      let geometry=source.geometry;
+      if(vegetation && (kind==='hydrangea'||kind==='cut-blue')){
+        geometry=geometry.clone();
+        const p=geometry.attributes.position;
+        for(let i=0;i<p.count;i++){
+          const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+          const v=T.MathUtils.smoothstep(y,.13,.42);
+          p.setXYZ(i,x*(1+.10*v*Math.cos(y*22+z*7)),y+v*.079*Math.sin(x*9+z*6),z+v*.032*Math.sin(x*16+y*11));
+        }
+        geometry.computeVertexNormals();
       }
       for(const items of cells.values()){
         if(kind.startsWith('cut-')){
           for(const m of items){
-            const mesh=new T.Mesh(source.geometry,material);
+            const mesh=new T.Mesh(geometry,material);
             mesh.name='A8 '+kind;
             mesh.applyMatrix4(matrix.fromArray(m).multiply(source.matrixWorld));
             placed.add(mesh);
           }
         }else{
-          const batch=new T.InstancedMesh(source.geometry,material,items.length);
+          const batch=new T.InstancedMesh(geometry,material,items.length);
           batch.name='A8 '+kind;
           batch.userData.a8SmallPlant=kind.startsWith('grass');
           items.forEach((m,i)=>batch.setMatrixAt(i,matrix.fromArray(m).multiply(source.matrixWorld)));

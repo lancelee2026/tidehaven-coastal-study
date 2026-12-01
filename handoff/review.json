@@ -1,30 +1,33 @@
 {
-  "task": "HS09-T01.6.9-A8.5",
+  "task": "HS09-T01.6.9-A8.7",
   "review_status": "PARTIAL",
-  "local_source_commit": "0b2763f7500a974feee31a1b390fa464f4414661",
+  "local_source_commit": "f18b9cc1375044afb7bd9d8b7113309ae83c1700",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
   "development_baseline": {
-    "task": "HS09-T01.6.9-A8",
-    "remote_commit": "76ccb820c80dc793eb49238907a88e75db27da92",
-    "local_source_commit": "21607ec460d236863047c920b08c2798153ce4e7",
-    "review_status": "PARTIAL; owner acceptance pending",
-    "play_url": "http://127.0.0.1:4205/",
+    "task": "HS09-T01.6.9-A8.5",
+    "remote_commit": "6234c892a26f6941aa989f8af0912bec2462f7ca",
+    "local_source_commit": "0b2763f7500a974feee31a1b390fa464f4414661",
+    "review_status": "PARTIAL. Owner acceptance pending",
+    "play_url": "http://127.0.0.1:4206/",
     "screenshots": "handoff/review.json"
   },
-  "play_url": "http://127.0.0.1:4206/",
-  "a8_comparison_play_url": "http://127.0.0.1:4206/?interior=a8",
-  "a7_comparison_play_url": "http://127.0.0.1:4206/?interior=a7",
-  "a6_comparison_play_url": "http://127.0.0.1:4206/?interior=a6",
-  "a5_comparison_play_url": "http://127.0.0.1:4206/?interior=a5",
-  "a41_comparison_play_url": "http://127.0.0.1:4206/?interior=a41",
-  "a4_comparison_play_url": "http://127.0.0.1:4206/?lighting=a4",
-  "a3_comparison_play_url": "http://127.0.0.1:4206/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4206/?interior=a",
+  "play_url": "http://127.0.0.1:4207/",
+  "a85_comparison_play_url": "http://127.0.0.1:4207/?interior=a85",
+  "a8_comparison_play_url": "http://127.0.0.1:4207/?interior=a8",
+  "a7_comparison_play_url": "http://127.0.0.1:4207/?interior=a7",
+  "a6_comparison_play_url": "http://127.0.0.1:4207/?interior=a6",
+  "a5_comparison_play_url": "http://127.0.0.1:4207/?interior=a5",
+  "a41_comparison_play_url": "http://127.0.0.1:4207/?interior=a41",
+  "a4_comparison_play_url": "http://127.0.0.1:4207/?lighting=a4",
+  "a3_comparison_play_url": "http://127.0.0.1:4207/?lighting=a3",
+  "rollback_play_url": "http://127.0.0.1:4207/?interior=a",
   "render_modes": {
+    "a87_day_runtime": "Three.js r185 / WebGL / fitted temperate understory, scanned bark, supported legacy canopies and local props",
+    "a87_storm_runtime": "A8.7 fitted props and vegetation / A8.5 Cycles rain-night probes and fixtures / original A6 wet glazing and A7 storm sea",
     "a85_day_runtime": "Three.js r185 / WebGL / fitted A8.5 details / A8 daytime, coast, sky and weather",
     "a85_storm_runtime": "Three.js r185 / WebGL / Cycles-calibrated A8.5 night probes, near-field fixture reflections and layered hearth / A6 glazing and A8 coast",
     "a8_day_runtime": "Three.js r185 / WebGL / A7 daylight and sea / A8 native coastal plants, tree LOD, scan rocks and local terrain",
@@ -41,34 +44,34 @@
   "camera_poses": "tools/visual/a3-cameras.json",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_a8_whole_house_storm.jpg",
-      "mode": "a8_storm_runtime",
-      "camera": "19_whole_house_storm",
-      "weather": "storm"
-    },
-    {
-      "path": "handoff/screenshots/02_a85_whole_house_storm.jpg",
-      "mode": "a85_storm_runtime",
-      "camera": "19_whole_house_storm",
-      "weather": "storm"
-    },
-    {
-      "path": "handoff/screenshots/03_a85_hearth_storm.jpg",
-      "mode": "a85_storm_runtime",
-      "camera": "20_hearth_side_storm",
-      "weather": "storm"
-    },
-    {
-      "path": "handoff/screenshots/04_a85_desk_day.jpg",
-      "mode": "a85_day_runtime",
-      "camera": "21_desk_detail_day",
+      "path": "handoff/screenshots/01_a87_slope_house_day.jpg",
+      "mode": "a87_day_runtime",
+      "camera": "24_slope_house_day",
       "weather": "day"
     },
     {
-      "path": "handoff/screenshots/05_a85_shutters_day.jpg",
-      "mode": "a85_day_runtime",
-      "camera": "22_shutters_day",
+      "path": "handoff/screenshots/02_a87_olive_bark_day.jpg",
+      "mode": "a87_day_runtime",
+      "camera": "25_olive_bark_day",
       "weather": "day"
+    },
+    {
+      "path": "handoff/screenshots/03_a87_path_olive_crown_day.jpg",
+      "mode": "a87_day_runtime",
+      "camera": "26_path_olive_crown_day",
+      "weather": "day"
+    },
+    {
+      "path": "handoff/screenshots/04_a87_sill_and_plants_day.jpg",
+      "mode": "a87_day_runtime",
+      "camera": "27_sill_planting_day",
+      "weather": "day"
+    },
+    {
+      "path": "handoff/screenshots/05_a87_headboard_storm.jpg",
+      "mode": "a87_storm_runtime",
+      "camera": "28_headboard_storm",
+      "weather": "storm"
     }
   ]
 }

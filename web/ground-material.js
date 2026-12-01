@@ -1,5 +1,5 @@
 import * as T from 'three';
-export function groundSurface(source,shadows,flora,weather,detail){
+export function groundSurface(source,shadows,flora,weather,detail,plantContact=false){
  const m=new T.ShaderMaterial({
   uniforms:{surface:{value:source.map},shadows:{value:shadows},day:flora.day,sun:flora.sun,sky:flora.sky,
    ...(weather?{fogDensity:weather.fogDensity,horizon:weather.horizon,sunDirection:weather.sunDirection}:{}),
@@ -28,6 +28,11 @@ export function groundSurface(source,shadows,flora,weather,detail){
       float coast=1.-smoothstep(.36,1.55,groundPoint.y+.09*sin(p.x*2.8+p.y*1.3));
       vec2 turn=mat2(.838,.546,-.546,.838)*p;
       vec3 grass=texture2D(grassTile,turn*.73).rgb;
+      ${plantContact?`
+      vec3 litter=texture2D(grassTile,turn*2.48+vec2(7.2,-4.6)).rgb;
+      float dry=.5+.29*sin(p.x*.86+p.y*.48)+.19*sin(p.y*1.60-p.x*.43);
+      grass=mix(grass,litter,.27)*mix(vec3(.62,.91,.57),vec3(.97,1.,.76),dry);
+      `:''}
       vec3 sand=texture2D(sandTile,p*.63).rgb;
       vec3 gravel=texture2D(trailTile,turn*.88).rgb;
       vec3 surface=mix(mix(grass,gravel,exposed),sand,coast);
@@ -36,13 +41,14 @@ export function groundSurface(source,shadows,flora,weather,detail){
       float wetEdge=.105+.067*sin(p.y*.85+groundTime*1.44);
       float wet=max(1.-smoothstep(wetEdge,wetEdge+.47,groundPoint.y), (1.-day)*.62);
       float near=1.-smoothstep(6.,23.,distance(cameraPosition,groundPoint));
-      vec3 ground=mix(base,surface,.66*near)*mix(1.,.58,wet);
+      vec3 ground=mix(base,surface,${plantContact?'mix(.66,.88,1.-max(exposed,coast))':'.66'}*near)*mix(1.,.58,wet);
       return ground*(1.+shading*coast*near*mix(.42,1.,day));
     }`:''}
    void main(){
     vec3 base=texture2D(surface,atlas).rgb;
     ${detail?'base=detailSurface(base);':''}
-    vec3 c=base*mix(vec3(.09,.12,.17),irradiance*texture2D(shadows,lightUV).r,day);
+    vec2 visibility=texture2D(shadows,lightUV).rg;
+    vec3 c=base*mix(vec3(.09,.12,.17),irradiance*visibility.r,day)${plantContact?'*visibility.y':''};
     float haze=1.-exp(-pow(max(0.,depth)*${weather?'fogDensity':'mix(.016,.0048,day)'},2.));
     gl_FragColor=vec4(mix(c,${weather?'horizon':'mix(vec3(.032,.062,.101),vec3(.48,.64,.72),day)'},haze),1.);
     #include <tonemapping_fragment>
