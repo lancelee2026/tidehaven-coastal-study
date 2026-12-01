@@ -39,3 +39,22 @@ export function legacyComparison(environment, olive) {
   }
   return {select,refresh};
 }
+
+export async function addTransportRig(parent,binding){
+  const response=await fetch('/assets/te02/lab-rig.json');
+  if(!response.ok)throw new Error('Missing Lab reference rig');
+  const fixtures=await response.json();
+  const assembly=new T.Group();
+  assembly.name='Lab diffuse and specular reference';
+  for(const item of fixtures){
+    const geometry=item.shape==='box' ? new T.BoxGeometry(...item.size) : new T.SphereGeometry(item.radius,32,24);
+    const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({
+      color:item.color,roughness:item.roughness,metalness:item.metalness
+    }));
+    mesh.position.fromArray(item.at);
+    mesh.name=item.id;
+    binding.bind(mesh,{materialClass:'opaque'});
+    assembly.add(mesh);
+  }
+  parent.add(assembly);
+}

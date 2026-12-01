@@ -1,15 +1,26 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
-export async function createAssetStore(binding) {
+export async function createAssetStore(binding, assetHashes) {
   const response = await fetch('/assets/te01/catalog.json');
   if (!response.ok) throw new Error('Asset catalog unavailable');
   const catalog = await response.json();
   const loader = new GLTFLoader();
   const packs = new Map(), sources = new Map();
   const mounted = [];
+  async function readPack(file){
+    const expected=assetHashes[file.split('/').at(-1)];
+    if(!expected)throw new Error('Bake has no digest for '+file);
+    const response=await fetch(file);
+    if(!response.ok)throw new Error('Asset pack unavailable: '+file);
+    const bytes=await response.arrayBuffer();
+    const binary=await crypto.subtle.digest('SHA-256',bytes);
+    const hash=Array.from(new Uint8Array(binary),v=>v.toString(16).padStart(2,'0')).join('');
+    if(hash!==expected)throw new Error('Asset pack changed; rebake transport: '+file);
+    return loader.parseAsync(bytes,file.slice(0,file.lastIndexOf('/')+1));
+  }
   function getPack(file) {
-    if (!packs.has(file)) packs.set(file, loader.loadAsync(file).then(gltf => {
+    if (!packs.has(file)) packs.set(file, readPack(file).then(gltf => {
       for (const group of gltf.scene.children) {
         const id = group.userData.assetId;
         if (!id || sources.has(id)) throw new Error('Missing or duplicate asset identifier in ' + file);

@@ -6,8 +6,17 @@ export async function loadEnvironment(scene, renderer) {
   if (!response.ok) throw new Error('Environment presets unavailable');
   const config = await response.json();
   const loader = new T.TextureLoader();
+  const skyHashes = {};
   const skies = new Map(await Promise.all([...new Set(Object.values(config.modes).map(x => x.sky))].map(async id => {
-    const image = await loader.loadAsync(path + id);
+    const picture = await fetch(path + id);
+    if (!picture.ok) throw new Error('Environment image unavailable: '+id);
+    const blob = await picture.blob();
+    const bytes = await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+    skyHashes[id] = Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+    const url = URL.createObjectURL(blob);
+    let image;
+    try { image = await loader.loadAsync(url); }
+    finally { URL.revokeObjectURL(url); }
     image.mapping = T.EquirectangularReflectionMapping;
     image.colorSpace = T.SRGBColorSpace;
     return [id, image];
@@ -35,14 +44,16 @@ export async function loadEnvironment(scene, renderer) {
     horizon: {value: new T.Color()}, fogDensity: {value: 0}, preset: null,
   };
   const direct = {value: true}, indirect = {value: true};
+  let groupEnabled = true;
   let fixtures = [];
+  const fixtureLevel = () => groupEnabled ? state.preset.fixture : 0;
   function refresh() {
     const p = state.preset;
     sun.intensity = direct.value ? p.sun : 0;
     sun.castShadow = direct.value && p.sun > .25;
     hemi.intensity = indirect.value ? p.hemisphere : 0;
     scene.environmentIntensity = indirect.value ? p.environment : 0;
-    for (const {light, intensity} of fixtures) light.intensity = direct.value ? intensity * p.fixture : 0;
+    for (const {light, intensity} of fixtures) light.intensity = direct.value ? intensity * fixtureLevel() : 0;
     renderer.shadowMap.needsUpdate = true;
   }
   function select(id) {
@@ -86,5 +97,9 @@ export async function loadEnvironment(scene, renderer) {
     return fixtures;
   }
   select('day');
-  return {state, select, refresh, mountFixtures, direct, indirect, modes: Object.keys(config.modes)};
+  function setFixtures(enabled) {
+    groupEnabled=Boolean(enabled);
+    refresh();
+  }
+  return {state,config,skyHashes,select,refresh,mountFixtures,direct,indirect,fixtureLevel,setFixtures,modes:Object.keys(config.modes)};
 }

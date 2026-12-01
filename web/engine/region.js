@@ -1,58 +1,162 @@
 import * as T from 'three';
 
-const vec = a => new T.Vector3().fromArray(a);
-const channel = (values, a, b, t) => values[a].clone().lerp(values[b], t);
+const ENCODING = 'white-lambert-linear-srgb-rgba16f-le';
+const COMPONENTS = ['day','overcast','night','sun','fixtures'];
+const vec = x => new T.Vector3().fromArray(x);
+const layoutURL = '/assets/te02/';
 
-export async function loadRegion(definition, url, localFromWorld) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Local Cycles probes unavailable: ' + url);
-  const pack = await response.json();
-  const modes = new Map();
-  for (const [mode, field] of Object.entries(pack.modes)) {
-    if (field.length !== 8 || field.some(rgb => rgb.length !== 3 || rgb.some(x => !Number.isFinite(x) || x < 0))) {
-      throw new Error('Invalid probe field: ' + mode);
-    }
-    modes.set(mode, field.map(vec));
+function canonical(input) {
+  if (Array.isArray(input)) return '[' + input.map(canonical).join(',') + ']';
+  if (input && typeof input === 'object') {
+    return '{' + Object.keys(input).sort().map(k => JSON.stringify(k)+':'+canonical(input[k])).join(',') + '}';
   }
-  if (pack.version !== 1) throw new Error('Unsupported probe volume');
-  const uniforms = {
-    teLocal: {value: localFromWorld}, teCorners: {value: []},
-    teRegionMin: {value: vec(definition.min)}, teRegionMax: {value: vec(definition.max)},
-    teSampleMin: {value: vec(definition.sampleMin)}, teSampleMax: {value: vec(definition.sampleMax)},
-    tePortal: {value: new T.Vector2().fromArray(definition.portal)},
-    teProbeOn: {value: 1},
+  return JSON.stringify(input);
+}
+
+export async function resolveTransport(def, variant) {
+  const response = await fetch('/worlds/transport.json');
+  if (!response.ok) throw new Error('Transport layout definitions unavailable');
+  const source = (await response.json())[def.id];
+  const layout = source?.layouts[variant ?? 'default'];
+  if (!layout) throw new Error('Transport layout unavailable: '+def.id+'/'+variant);
+  const transform = layout.transform ?? (variant ? def.variants?.[variant] : def.root);
+  if (!transform || !Number.isFinite(transform.scale ?? 1) || (transform.scale ?? 1)<=0) {
+    throw new Error('A positive uniform building scale is required');
+  }
+  const instances = def.instances.slice();
+  for (const edit of layout.replace ?? []) {
+    const matches = instances.map((inst,i)=>inst.asset===edit.from && canonical(inst.at)===canonical(edit.at) ? i : -1)
+      .filter(i=>i>=0);
+    if(matches.length!==1) throw new Error('Non-unique transport geometry edit');
+    const i=matches[0];
+    instances[i]={...instances[i],asset:edit.to};
+  }
+  const fixed = instances.filter(i=>['architecture','canopy','terrain'].includes(i.purpose) || source.fixed.includes(i.id));
+  return {def:{...def,instances},transform,fixed,file:layout.file,grid:source.grid,roof:source.roof,
+    min:source.sampleMin,max:source.sampleMax,portalHeight:source.portalHeight};
+}
+
+export async function loadRegion(layout, localFromWorld, worldFromLocal, environment) {
+  const response = await fetch(layoutURL+layout.file+'.json');
+  if (!response.ok) throw new Error('Directional bake index unavailable: '+layout.file);
+  const b = await response.json();
+  const expected = {
+    grid:layout.grid, roof:layout.roof, transform:layout.transform, fixed:layout.fixed,
+    region:layout.def.region, skiesSHA256:environment.skyHashes,
+    min:layout.min, max:layout.max, portalHeight:layout.portalHeight,
+    fixtures:layout.def.fixtures, sunDirection:environment.config.sunDirection, environment:environment.config.modes,
+    components:COMPONENTS
   };
+  for(const [key,value] of Object.entries(expected)) {
+    if(canonical(b[key])!==canonical(value))throw new Error('Directional bake is stale: '+key);
+  }
+  if(b.version!==2 || b.encoding!==ENCODING || !(b.validProbes>0))throw new Error('Unsupported transport pack');
+  const [nx,ny,nz] = b.grid;
+  const depth=nz*6*COMPONENTS.length;
+  const binary = await fetch(layoutURL+b.file);
+  if(!binary.ok)throw new Error('Directional texture unavailable');
+  const buffer=await binary.arrayBuffer();
+  if(buffer.byteLength!==nx*ny*depth*8)throw new Error('Invalid directional texture length');
+  const values=new Uint16Array(buffer);
+  if(values.some(v=>(v&0x8000)!==0 || (v&0x7c00)===0x7c00))throw new Error('Invalid radiance values');
+  const field=new T.Data3DTexture(values,nx,ny,depth);
+  field.format=T.RGBAFormat;
+  field.type=T.HalfFloatType;
+  field.minFilter=field.magFilter=T.LinearFilter;
+  field.colorSpace=T.NoColorSpace;
+  field.unpackAlignment=1;
+  field.needsUpdate=true;
+  const def=layout.def.region;
+  const uniforms = {
+    teField:{value:field}, teLocal:{value:localFromWorld},
+    teNormalLocal:{value:new T.Matrix3().setFromMatrix4(worldFromLocal).transpose()},
+    teGrid:{value:vec(b.grid)}, teSampleMin:{value:vec(b.min)}, teSampleMax:{value:vec(b.max)},
+    teRegionMin:{value:vec(def.min)}, teRegionMax:{value:vec(def.max)},
+    teRoof:{value:new T.Vector2().fromArray(b.roof)},
+    tePortal:{value:new T.Vector2().fromArray(def.portal)},
+    tePortalHeight:{value:new T.Vector2().fromArray(layout.portalHeight)},
+    teSkyComponent:{value:0}, teSunRGB:{value:new T.Color(0)}, teFixture:{value:0}, teProbeOn:{value:1},
+  };
+
   function select(id) {
-    if (!modes.has(id)) throw new Error('Missing Cycles field ' + id);
-    uniforms.teCorners.value = modes.get(id);
+    if(!Object.hasOwn(environment.config.modes,id))throw new Error('No field for '+id);
+    const mode=environment.config.modes[id];
+    uniforms.teSkyComponent.value=COMPONENTS.indexOf(id);
+    uniforms.teSunRGB.value.set(mode.sunColor).multiplyScalar(mode.sun);
+    uniforms.teFixture.value=environment.fixtureLevel();
   }
   select('day');
-  function sample(point) {
-    const {teLocal, teSampleMin, teSampleMax, teCorners} = uniforms;
-    const f = point.clone().applyMatrix4(teLocal.value).sub(teSampleMin.value)
-      .divide(teSampleMax.value.clone().sub(teSampleMin.value)).clampScalar(0, 1);
-    const v = teCorners.value;
-    return channel(v, 0, 1, f.z).lerp(channel(v, 2, 3, f.z), f.y)
-      .lerp(channel(v, 4, 5, f.z).lerp(channel(v, 6, 7, f.z), f.y), f.x);
+
+  // Same coordinates, normal weights and valid-corner normalization as GLSL.
+  function sample(worldPoint, worldNormal=new T.Vector3(0,1,0), only=null) {
+    const p=worldPoint.clone().applyMatrix4(localFromWorld);
+    const fractions=p.sub(uniforms.teSampleMin.value)
+      .divide(uniforms.teSampleMax.value.clone().sub(uniforms.teSampleMin.value)).clampScalar(0,1)
+      .multiply(new T.Vector3(nx-1,ny-1,nz-1)).toArray();
+    const n=worldNormal.clone().applyMatrix3(uniforms.teNormalLocal.value).normalize().toArray();
+    const low=fractions.map(Math.floor);
+    const f=fractions.map((v,i)=>v-low[i]);
+    const channels=only!==null ? [[COMPONENTS.indexOf(only),[1,1,1]]] : [
+      [uniforms.teSkyComponent.value,[1,1,1]], [3,uniforms.teSunRGB.value.toArray()],
+      [4,Array(3).fill(uniforms.teFixture.value)]
+    ];
+    const result=new T.Vector3();
+    for (const [component,gain] of channels) {
+      if(component<0)throw new Error('Unknown light transport component');
+      for(let a=0;a<3;a++){
+        if(n[a]===0)continue;
+        const layer=(component*6+2*a+Number(n[a]<0))*nz;
+        const rgb=[0,0,0];let valid=0;
+        for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+          const w=(i?f[0]:1-f[0])*(j?f[1]:1-f[1])*(k?f[2]:1-f[2]);
+          if(!w)continue;
+          const offset=(((layer+low[2]+k)*ny+low[1]+j)*nx+low[0]+i)*4;
+          valid+=T.DataUtils.fromHalfFloat(values[offset+3])*w;
+          for(let c=0;c<3;c++)rgb[c]+=T.DataUtils.fromHalfFloat(values[offset+c])*w;
+        }
+        result.addScaledVector(vec(rgb.map((v,i)=>v*gain[i])),n[a]*n[a]/Math.max(.001,valid));
+      }
+    }
+    return result;
   }
-  return {uniforms, select, sample};
+  return {uniforms, select, sample, bytes:buffer.byteLength, metadata:b};
 }
 
 export const regionGLSL = `
-  uniform vec3 teCorners[8],teRegionMin,teRegionMax,teSampleMin,teSampleMax;
-  uniform vec2 tePortal;
-  uniform float teProbeOn;
+  uniform highp sampler3D teField;
+  uniform vec3 teGrid,teRegionMin,teRegionMax,teSampleMin,teSampleMax,teSunRGB;
+  uniform mat3 teNormalLocal;
+  uniform vec2 tePortal,tePortalHeight,teRoof;
+  uniform float teSkyComponent,teFixture,teProbeOn;
   varying vec3 teRoomPoint;
-  vec4 teRegion() {
-    vec3 margin=min(teRoomPoint-teRegionMin,teRegionMax-teRoomPoint);
-    float side=min(margin.x,margin.y);
-    float portal=1.-smoothstep(tePortal.y-.03,tePortal.y+.19,abs(teRoomPoint.x-tePortal.x));
+  float teRegionWeight(){
+    vec3 border=min(teRoomPoint-teRegionMin,teRegionMax-teRoomPoint);
+    float roof=teRoof.x-teRoof.y*abs(teRoomPoint.z)-teRoomPoint.y;
+    float side=min(border.x,min(teRoomPoint.y-teRegionMin.y,roof));
+    float portal=1.-smoothstep(tePortal.y-.03,tePortal.y+.14,abs(teRoomPoint.x-tePortal.x));
+    portal*=1.-smoothstep(tePortalHeight.x,tePortalHeight.y,teRoomPoint.y);
     float front=teRegionMax.z-teRoomPoint.z;
     float back=teRoomPoint.z-teRegionMin.z;
-    float threshold=mix(smoothstep(-.035,.094,front),smoothstep(-.18,.47,front),portal);
-    float blend=smoothstep(-.035,.094,min(side,back))*threshold*teProbeOn;
-    vec3 t=clamp((teRoomPoint-teSampleMin)/(teSampleMax-teSampleMin),0.,1.);
-    vec3 left=mix(mix(teCorners[0],teCorners[1],t.z),mix(teCorners[2],teCorners[3],t.z),t.y);
-    vec3 right=mix(mix(teCorners[4],teCorners[5],t.z),mix(teCorners[6],teCorners[7],t.z),t.y);
-    return vec4(mix(left,right,t.x),blend);
+    float threshold=mix(smoothstep(-.035,.094,front),smoothstep(-.19,.36,front),portal);
+    return smoothstep(-.035,.094,min(side,back))*threshold;
+  }
+  vec3 teProbe(vec3 at,float layer){
+    vec3 uv=(at+vec3(.5,.5,.5+teGrid.z*layer))/(teGrid*vec3(1.,1.,30.));
+    vec4 v=texture(teField,uv);
+    return v.rgb/max(v.a,.001);
+  }
+  vec3 teDirection(vec3 at,vec3 n,float component){
+    vec3 weights=n*n;
+    float layer=component*6.;
+    return weights.x*teProbe(at,layer+(n.x<0.?1.:0.))+
+      weights.y*teProbe(at,layer+(n.y<0.?3.:2.))+
+      weights.z*teProbe(at,layer+(n.z<0.?5.:4.));
+  }
+  vec3 teRadiance(vec3 worldNormal){
+    vec3 n=normalize(teNormalLocal*worldNormal);
+    vec3 at=clamp((teRoomPoint-teSampleMin)/(teSampleMax-teSampleMin),0.,1.)*(teGrid-1.);
+    vec3 L=teDirection(at,n,teSkyComponent);
+    if(max(max(teSunRGB.r,teSunRGB.g),teSunRGB.b)>0.)L+=teSunRGB*teDirection(at,n,3.);
+    if(teFixture>0.)L+=teFixture*teDirection(at,n,4.);
+    return L;
   }`;

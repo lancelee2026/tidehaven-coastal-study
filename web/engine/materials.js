@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {regionGLSL} from './region.js';
+import {contactGLSL} from './contact.js';
 
 export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
-export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe']);
+export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact']);
 
-export function createMaterialBinding(environment, region) {
+export function createMaterialBinding(environment, region, contact) {
   const diagnostic = {value: 0};
   const materials = new Set();
   const emitters = [];
@@ -49,9 +50,9 @@ export function createMaterialBinding(environment, region) {
       emitters.push(material);
     }
 
-    material.customProgramCacheKey = () => 'te01-pbr-region-' + kind;
+    material.customProgramCacheKey = () => 'te02-pbr-transport-' + kind;
     material.onBeforeCompile = shader => {
-      Object.assign(shader.uniforms, region.uniforms, {teWet: environment.state.wet, teDebug: diagnostic});
+      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, {teWet: environment.state.wet, teDebug: diagnostic});
       shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', `
           #include <begin_vertex>
@@ -61,19 +62,26 @@ export function createMaterialBinding(environment, region) {
           #endif
           teRoomPoint=(teLocal*modelMatrix*tePosition).xyz;
         `);
-      shader.fragmentShader = 'uniform float teWet,teDebug;\n' + regionGLSL + '\n' + shader.fragmentShader;
-      // The local field replaces outdoor diffuse irradiance inside. AO is
-      // applied later by Three.js once, and specular IBL is left intact.
+      shader.fragmentShader = 'uniform float teWet,teDebug;\n' + regionGLSL + '\n' + contactGLSL + '\n' + shader.fragmentShader;
+      // A white Lambert bake returns L=E/pi. Reconstruct E here and let
+      // Three's standard BRDF apply the material diffuse and 1/pi once.
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <roughnessmap_fragment>', `
           #include <roughnessmap_fragment>
-          roughnessFactor=mix(roughnessFactor,max(.18,roughnessFactor*.72),teWet*${kind==='water'?'1.':'(1.-teRegion().w)*.75'});
+          roughnessFactor=mix(roughnessFactor,max(.18,roughnessFactor*.72),teWet*${kind==='water'?'1.':'(1.-teRegionWeight())*.75'});
         `)
         .replace('#include <lights_fragment_end>', `
+          float teWeight=teProbeOn*${kind==='water'||kind==='glass'?'0.':'teRegionWeight()'};
+          if(teWeight>0.){
+            vec3 teWorldNormal=transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30));
+            vec3 teIncoming=PI*teRadiance(teWorldNormal);
+            #ifndef USE_AOMAP
+              if(teDebug!=9.)teIncoming*=teContactVisibility(normalize(teNormalLocal*teWorldNormal));
+            #endif
+            irradiance=mix(irradiance,teIncoming,teWeight);
+            iblIrradiance*=1.-teWeight;
+          }
           #include <lights_fragment_end>
-          vec4 teField=teRegion();
-          if(teDebug!=4.) reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,
-            diffuseColor.rgb*teField.rgb*.85,teField.a*${kind==='water'?'0.':'1.'});
         `)
         .replace('#include <opaque_fragment>', `
           if(teDebug==1.) outgoingLight=diffuseColor.rgb;
@@ -85,6 +93,9 @@ export function createMaterialBinding(environment, region) {
             outgoingLight=vec3(1.);
             #endif
           }
+          if(teDebug==4.) outgoingLight=reflectedLight.directDiffuse+reflectedLight.directSpecular;
+          if(teDebug==5.) outgoingLight=reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular;
+          if(teDebug==8.) outgoingLight=reflectedLight.indirectDiffuse;
           #include <opaque_fragment>
         `);
     };
@@ -92,13 +103,13 @@ export function createMaterialBinding(environment, region) {
     return material;
   }
   function refresh() {
-    for (const o of emitters) o.emissiveIntensity = environment.state.preset.fixture * .63;
+    for (const o of emitters) o.emissiveIntensity = environment.fixtureLevel() * .63;
   }
   function inspect(mode) {
     if (!diagnostics.includes(mode)) throw new Error('Unknown diagnostics mode');
     diagnostic.value = diagnostics.indexOf(mode);
     region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' ? 0 : 1;
-    environment.direct.value = mode !== 'indirect';
+    environment.direct.value = mode !== 'indirect' && mode !== 'diffuse-only';
     environment.indirect.value = mode !== 'direct';
     environment.refresh();
   }

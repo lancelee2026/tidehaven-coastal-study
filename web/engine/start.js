@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {loadEnvironment} from './environment.js';
-import {loadRegion} from './region.js';
+import {loadRegion,resolveTransport} from './region.js';
 import {createMaterialBinding} from './materials.js';
 import {createAssetStore} from './assets.js';
 import {createWalk} from './walk.js';
 import {attachWeather} from './effects.js';
+import {createContactCapture} from './contact.js';
 
 const WORLD_FILES={lab:'rendering_lab_01',cafe:'coastal_cafe_01'};
 const MODES={day:'晴天',overcast:'阴雨',night:'雨夜'};
@@ -16,9 +17,7 @@ const getJSON=async url=>{
   return r.json();
 };
 
-function worldSpace(def, variant) {
-  const transform=variant ? def.variants?.[variant] : def.root;
-  if(!transform)throw new Error('Unknown layout variant: '+variant);
+function worldSpace(def, transform) {
   const group=new T.Group();
   group.name=def.id;
   group.position.fromArray(transform.at);
@@ -40,7 +39,8 @@ async function start(){
     getJSON('/worlds/'+id+'.json'), getJSON('/engine/build.json').catch(()=>fallback),
   ]);
   const variant=flags.get('layout')||null;
-  const world=worldSpace(def,variant);
+  const layout=await resolveTransport(def,variant);
+  const world=worldSpace(layout.def,layout.transform);
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(58,1,.055,380);
@@ -52,13 +52,16 @@ async function start(){
   resize();
   addEventListener('resize',resize);
   scene.add(world.group);
-  const [env,region]=await Promise.all([
-    loadEnvironment(scene,renderer),loadRegion(def.region,def.probe,world.localFromWorld),
-  ]);
-  const material=createMaterialBinding(env,region);
-  const store=await createAssetStore(material);
-  const all=await Promise.all(def.instances.map(i=>store.instantiate(i)));
-  for(const model of all)world.group.add(model);
+  const env=await loadEnvironment(scene,renderer);
+  const region=await loadRegion(layout,world.localFromWorld,world.group.matrixWorld,env);
+  const contact=createContactCapture(renderer,world);
+  const material=createMaterialBinding(env,region,contact);
+  const store=await createAssetStore(material,region.metadata.assetsSHA256);
+  const all=await Promise.all(world.def.instances.map(i=>store.instantiate(i)));
+  all.forEach((model,i)=>{
+    world.group.add(model);
+    if(!layout.fixed.includes(world.def.instances[i]))contact.register(model);
+  });
   const fixtures=env.mountFixtures(def.fixtures,world.point,world.point([0,1.2,0]),world.scale);
   const effects=attachWeather(world,material,env.state);
   const walk=createWalk(camera,canvas,world);
@@ -69,11 +72,14 @@ async function start(){
   const legacySelect=document.querySelector('#leaf-method');
   const viewSelect=document.querySelector('#view');
   const toggle=document.querySelector('#weather');
+  const fixtureToggle=document.querySelector('#fixtures');
+  let fixturesEnabled=true;
   let legacy,station=0,clones=0;
   if(def.stations){
     document.querySelector('#lab-tools').hidden=false;
     const lab=await import('../lab/diagnostics.js');
     lab.addNeutralSamples(world.group,material);
+    await lab.addTransportRig(world.group,material);
     legacy=lab.legacyComparison(env,world.group.getObjectByName('olive'));
     const label=['室内','门洞','廊下','室外'];
     const samples=['chair','pot','rock','linen'].map(id=>world.group.getObjectByName(id));
@@ -96,6 +102,7 @@ async function start(){
       const object=await store.instantiate({id:'duplicate-'+n,asset:n===1?'shared_cove_aspidistra':'shared_cove_olive_near',at,yaw:1.23*n,
         ...(n===1?{color:'#d9eac7'}:{lod:{asset:'shared_cove_olive_mid',distance:18}})});
       world.group.add(object);
+      contact.register(object);
       renderer.shadowMap.needsUpdate=true;
       if(n<2)cloneButton.disabled=false;
     };
@@ -109,11 +116,20 @@ async function start(){
     toggle.textContent=MODES[id]+' · R';
     document.body.dataset.weather=id;
   }
+  function toggleFixtures(){
+    fixturesEnabled=!fixturesEnabled;
+    env.setFixtures(fixturesEnabled);
+    region.select(env.state.id);
+    material.refresh();
+    fixtureToggle.setAttribute('aria-pressed',String(fixturesEnabled));
+    fixtureToggle.textContent=fixturesEnabled?'灯组开启 · L':'灯组关闭 · L';
+  }
   function cycle(){
     const modes=env.modes;
     setWeather(modes[(modes.indexOf(env.state.id)+1)%modes.length]);
   }
   toggle.onclick=()=>{cycle();canvas.focus();};
+  fixtureToggle.onclick=()=>{toggleFixtures();canvas.focus();};
   viewSelect.onchange=()=>{
     material.inspect(viewSelect.value);
     renderer.shadowMap.enabled=viewSelect.value!=='no-shadow';
@@ -121,17 +137,20 @@ async function start(){
   };
   document.addEventListener('keydown',e=>{
     if(e.code==='KeyR'&&!e.repeat)cycle();
+    if(e.code==='KeyL'&&!e.repeat)toggleFixtures();
   });
   document.querySelector('#world-title').textContent=def.label;
-  document.querySelector('#identity').textContent='TE01 / '+def.id+(variant?' · '+variant:'')+' / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
-  document.title=def.label+' · Tidehaven TE01';
+  document.querySelector('#identity').textContent='TE02 / '+def.id+(variant?' · '+variant:'')+' / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
+  document.title=def.label+' · Tidehaven TE02';
   document.querySelector('#'+name+'-link').setAttribute('aria-current','page');
   if(name==='cafe')document.querySelector('#variant-link').hidden=false;
+  if(name==='lab')document.querySelector('#sealed-link').hidden=false;
   setWeather(env.modes.includes(flags.get('weather'))?flags.get('weather'):'day');
   await renderer.compileAsync(scene,camera);
   let last=performance.now(), frame=0, shadows=0;
   function draw(){
     effects.update(camera);
+    contact.update();
     renderer.render(scene,camera);
     frame++;
   }
@@ -156,7 +175,7 @@ async function start(){
   document.querySelector('#loading').hidden=true;
   document.body.dataset.ready='';
   if(flags.has('inspect')){
-    window.te01={world,scene,renderer,camera,env,region,store,walk,effects,fixtures,material,setWeather,draw,get frame(){return frame;}};
+    window.te01={world,scene,renderer,camera,env,region,store,walk,effects,fixtures,material,contact,setWeather,draw,get frame(){return frame;}};
   }
 }
 
