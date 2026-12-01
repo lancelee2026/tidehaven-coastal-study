@@ -1,0 +1,317 @@
+{
+  "coastal_lime_wall": {
+    "pack": "kit",
+    "purpose": "2.4 m wall bay with dressed stone skirt",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.4,
+      3.12,
+      0.299
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_window_bay": {
+    "pack": "kit",
+    "purpose": "Sea-facing timber casement bay",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.4,
+      3.12,
+      0.34
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_entry_bay": {
+    "pack": "kit",
+    "purpose": "Open café entrance",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.4,
+      3.12,
+      1.453
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_oak_floor": {
+    "pack": "kit",
+    "purpose": "2.4 m reversible floor module",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.4,
+      0.154,
+      2.4
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_stone_paving": {
+    "pack": "kit",
+    "purpose": "2.4 m porch paving module",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.385,
+      0.052,
+      2.385
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_roof_bay": {
+    "pack": "kit",
+    "purpose": "2.4 m bay, 5.34 m roof span, terracotta and oak",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.416,
+      3.296,
+      5.489
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_pitched_gable": {
+    "pack": "kit",
+    "purpose": "Infills the roof pitch at the end of a two-bay wall",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      0.228,
+      0.898,
+      4.829
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_porch_shade": {
+    "pack": "kit",
+    "purpose": "Timber porch bay with exhibition-grade terracotta canopy",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.489,
+      2.967,
+      2.309
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "cafe_service_counter": {
+    "pack": "kit",
+    "purpose": "2.35 m order counter with inset tiled face and clean surface",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      2.49,
+      1.05,
+      0.985
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "cafe_bistro_table": {
+    "pack": "kit",
+    "purpose": "Two-person bistro table, 72 cm top",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      0.738,
+      0.758,
+      0.738
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "cafe_window_bench": {
+    "pack": "kit",
+    "purpose": "Window bench with a warm fabric seat",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      1.87,
+      0.506,
+      0.56
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_opal_pendant": {
+    "pack": "kit",
+    "purpose": "Enamel pendant, origin at the bulb",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      0.47,
+      0.805,
+      0.47
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "coastal_gravel_terrain": {
+    "pack": "kit",
+    "purpose": "Archival coastal sand tile for common grounds",
+    "file": "/assets/te01/kit.glb",
+    "size": [
+      1.0,
+      0.12,
+      1.0
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_chair": {
+    "pack": "props",
+    "purpose": "Cove dining chair fit for all dining scenes",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      0.717,
+      0.955,
+      0.658
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_coastal_rock": {
+    "pack": "props",
+    "purpose": "A8 budgeted coastal scan with matching source PBR maps",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      2.858,
+      0.939,
+      2.661
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_linen": {
+    "pack": "props",
+    "purpose": "Draped cove throw for the lab sample",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      1.087,
+      0.144,
+      0.339
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_aspidistra": {
+    "pack": "props",
+    "purpose": "A87 fitted pot with separate soil and leaves",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      0.388,
+      0.331,
+      0.406
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_stoneware": {
+    "pack": "props",
+    "purpose": "Cove stoneware and coffee sample",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      0.1,
+      0.066,
+      0.09
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_grass": {
+    "pack": "props",
+    "purpose": "Existing coastal grass test cluster",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      0.119,
+      0.157,
+      0.12
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_olive_near": {
+    "pack": "props",
+    "purpose": "Cove olive LOD used for installation and material comparison",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      3.971,
+      3.131,
+      3.715
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  },
+  "shared_cove_olive_mid": {
+    "pack": "props",
+    "purpose": "Cove olive LOD used for installation and material comparison",
+    "file": "/assets/te01/props.glb",
+    "size": [
+      3.938,
+      3.013,
+      3.809
+    ],
+    "revision": "TE01.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0"
+  }
+}

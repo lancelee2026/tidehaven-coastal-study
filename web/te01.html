@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#172524"/>
+<link rel="icon" href="data:,"/>
+<title>Tidehaven TE01</title>
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;overflow:hidden;background:#152421;color:#edf1eb;font:13px/1.5 system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;outline:none} button,select,a{font:inherit}
+header{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.intro,nav,aside,.controls,.tools{background:#101b1ae8;border:1px solid #d8e4d92f;backdrop-filter:blur(8px);border-radius:9px}
+.intro{padding:10px 14px} h1{margin:0;font-size:20px;line-height:1.32;font-weight:590;letter-spacing:.01em} #identity{font-size:11px;color:#b8c5bd;margin-top:3px;overflow-wrap:anywhere}
+nav,.controls,.tools{pointer-events:auto;display:flex;flex-wrap:wrap;gap:5px;padding:5px}
+a,button,select{color:#edf2eb;background:#263c36;border:1px solid #ffffff20;border-radius:5px;padding:5px 9px;text-decoration:none}
+a[aria-current=page]{color:#152721;background:#c2ddbf} button:disabled{opacity:.48} a:hover,button:hover,select:hover{border-color:#bbcebd}
+footer{position:absolute;bottom:16px;left:16px;right:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;pointer-events:none}
+aside{padding:7px 10px;color:#cbd8ce} .right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+#loading{position:absolute;inset:0;display:grid;place-content:center;background:#172524;color:#edf1eb;letter-spacing:.06em}
+@media(max-width:800px){header,footer{flex-wrap:wrap}.intro{max-width:100%}.right{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" aria-label="Tidehaven 自由行走场景"></canvas></main>
+<header><div class="intro"><h1 id="world-title">Tidehaven</h1><div id="identity">TE01</div></div>
+<nav aria-label="场景"><a id="lab-link" href="/te01.html?world=lab">Rendering Lab</a><a id="cafe-link" href="/te01.html?world=cafe">海边咖啡馆</a><a id="variant-link" href="/te01.html?world=cafe&amp;layout=rotated" hidden>旋转布局</a></nav></header>
+<footer><aside>WASD 行走 · 点击画面后环顾 · Esc 释放鼠标</aside>
+<div class="right"><div class="tools" id="lab-tools" hidden>
+<button id="move-sample" type="button">样本位置</button><button id="duplicate" type="button">复制植物</button>
+<select id="leaf-method" aria-label="叶片渲染对照"><option value="pbr">公共 PBR 叶片</option><option value="legacy">A8.7 叶片着色</option></select>
+</div><div class="controls">
+<select id="view" aria-label="诊断分量"><option value="beauty">完整画面</option><option value="albedo">底色</option><option value="normal">法线</option><option value="ao">AO 通道</option><option value="direct">直射光</option><option value="indirect">间接光</option><option value="no-shadow">关闭实时阴影</option><option value="no-probe">关闭局部探针</option></select>
+<button id="weather" type="button">晴天 · R</button>
+</div></div></footer>
+<div id="loading" role="status">正在载入 Tidehaven</div>
+<script type="module" src="/engine/start.js"></script>
+</body>
+</html>

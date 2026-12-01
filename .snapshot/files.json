@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "a68f754a31896553f0ca8175efed646337fca48e",
+  "sourceCommit": "69074b32de7c7d2b315a75a2f7beebe6139d05d3",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -11,8 +11,8 @@
       "bytes": 88
     },
     "AGENTS.md": {
-      "sha256": "c023b35b103c22aaee418f088a6e7784af2f0b8235ae2e32e41c9fe840f499bb",
-      "bytes": 1467
+      "sha256": "9df767bdf0a8f45797c11a2a14e70de1a212cf12fe5e46d42b558e4fe47d261c",
+      "bytes": 2602
     },
     "NEXT.md": {
       "sha256": "589464d8ac27027ffffb0522850c7bb8f4fb6ba41cfe5c384c26868bdb24eba9",
@@ -23,16 +23,16 @@
       "bytes": 1896
     },
     "art/ART_DIRECTION.md": {
-      "sha256": "5e3651e5640b7d143c45fd1e31a534a478c2f0a005a986f565e5ba53c0e2d1a2",
-      "bytes": 18785
+      "sha256": "16d7615b9e0fb76fcee8174d7aa808f94129f516992f341c873a5c7e514fce91",
+      "bytes": 19107
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
       "bytes": 116028
     },
     "art/QUALITY_BACKLOG.md": {
-      "sha256": "42c36fb34834caca324081bda7c88eb553220884d009faa47120a364194240f5",
-      "bytes": 11054
+      "sha256": "c613e4d9ff67e648b929062c249bd8c8d16606c0ae3e472a9adfed83a5872f73",
+      "bytes": 13108
     },
     "art/Tidehaven Cove A3.blend": {
       "sha256": "8b62e6f0537d61394ce20c1f2d74fc7e8b7eac8ff7741cfdbd4a84c341096c7b",
@@ -55,12 +55,12 @@
       ]
     },
     "art/asset-manifest.json": {
-      "sha256": "f02e39ce88e607155a4599975e85d304eecb2e38789a950805b778934daf6e46",
-      "bytes": 52467
+      "sha256": "635aed0881779333efa0488d74597a6b424a563e1b7fe03541f5ad45053dc91d",
+      "bytes": 61045
     },
     "art/asset-selection.json": {
-      "sha256": "c3938d21e056fd8c9b1ac904098c488b3754a7ef40865de1c1978b6cb8733940",
-      "bytes": 2380
+      "sha256": "653eb9222e3e04a37354d661fffbaf5d82dc2fea6ed24b913dbeb74f485181fe",
+      "bytes": 2453
     },
     "art/credits.json": {
       "sha256": "2cefc040509dba19ae977d2acd876f74b694fd87a039b3ce9e1241eda9ad3783",
@@ -1454,33 +1454,37 @@
       "sha256": "87ef8d94ccdae1287aca000531e5828280f559110eef30661e31e7176f285d04",
       "bytes": 459377
     },
+    "docs/engine/TE01-AUDIT.md": {
+      "sha256": "eb9b81e0eb439dc1d3fa66bc13bcdcfecc8d2347900eba10ec81938d6c952123",
+      "bytes": 11348
+    },
     "handoff/REVIEW.md": {
-      "sha256": "fa958200a9f748454e3c12f2c846f9d9e7df5db2280ebf1db10642173c3fbecd",
-      "bytes": 1049
+      "sha256": "421275f83ada35edec6a848d9864e743012dde1778dcbe4d9c89ed729f5d07b9",
+      "bytes": 805
     },
     "handoff/review.json": {
-      "sha256": "5c7d8e25862ebe1511f5f1de628ec1391097c08b887067e98b81fddc907f8822",
-      "bytes": 3758
+      "sha256": "0bb2d55620f1cb4d03a6f50ce5d738c04c1baa0b6f3b09b6f6cad4b45a871bf8",
+      "bytes": 2436
     },
-    "handoff/screenshots/01_a87_slope_house_day.jpg": {
-      "sha256": "e6a7f88de8dcd19069242ff199d57d55bdb3da5ac34fa1ea05b131dacdb4d2ef",
-      "bytes": 627172
+    "handoff/screenshots/01_lab_day.jpg": {
+      "sha256": "890c30593aefa9f8104bd3ce544172c20e6ecc7006c104e2d97c7f405dc9ed72",
+      "bytes": 505276
     },
-    "handoff/screenshots/02_a87_olive_bark_day.jpg": {
-      "sha256": "0ec1faad5c700d816fca992dad0b4d69d2f329453f6afbf97fbd9c39cd84fb94",
-      "bytes": 580768
+    "handoff/screenshots/02_lab_night.jpg": {
+      "sha256": "116086cd5f873afd3ab3ef41c360a01ef479ae5e5ab112682c970d40acc31fb0",
+      "bytes": 165390
     },
-    "handoff/screenshots/03_a87_path_olive_crown_day.jpg": {
-      "sha256": "daab4005b1e8bdfc400c3aba5823f1973ce8d2f8cb53585bab1c29fd952ab4cf",
-      "bytes": 567106
+    "handoff/screenshots/03_cafe_day.jpg": {
+      "sha256": "a604518f390f6ecc72a5d80092456503dc86d138b520096f69704222cbf331e6",
+      "bytes": 142411
     },
-    "handoff/screenshots/04_a87_sill_and_plants_day.jpg": {
-      "sha256": "da55fa5e58dff2ebdf28a51165cb5280f76d9bf6e486857af43130415f99cfe2",
-      "bytes": 550026
+    "handoff/screenshots/04_cafe_night.jpg": {
+      "sha256": "43c74c9d49d47c686a7dbeb69798127ff16fe0dee690452529ba4b54502bf3f5",
+      "bytes": 184041
     },
-    "handoff/screenshots/05_a87_headboard_storm.jpg": {
-      "sha256": "eef168bcdc90dab4d0cc79974d2f891db10fa28c664780e04e1fcecc88c19d39",
-      "bytes": 266959
+    "handoff/screenshots/05_cafe_rotated.jpg": {
+      "sha256": "15b79a98352520396ed077a49c6e0b0cb90068254952806623d2c57ad2a22798",
+      "bytes": 128335
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1614,6 +1618,10 @@
       "sha256": "36860b355c589ee7444d40f852d9a383559dc30c1c8fdce48f9c50680f4128e1",
       "bytes": 2126
     },
+    "tools/blender/pack_te01.py": {
+      "sha256": "49c55c250d6f77f9fcb65f63a314c0764d9f725d544bb9483f14877c8c1805cd",
+      "bytes": 2244
+    },
     "tools/blender/place_pilot_assets.py": {
       "sha256": "bdec86f23aa6885b2c30d52df4e639e2e894dbd7f25eed1fda5cd52977301b21",
       "bytes": 3573
@@ -1706,6 +1714,10 @@
       "sha256": "e299ef36f11179e2f87caaf28ab335846df8e9fb38f43e050a47213b295cb1f2",
       "bytes": 17155
     },
+    "tools/blender/stage_te01.py": {
+      "sha256": "8b5df865cc94d770a83b248e0682d96a07ba337c70048706808b256beefab7b2",
+      "bytes": 12631
+    },
     "tools/blender/surfaces.py": {
       "sha256": "7caddd2aed4378180ccbc5ee2978f1f8b2ae0f35e060cb26e49b8707a74ff3ba",
       "bytes": 3283
@@ -1713,6 +1725,10 @@
     "tools/blender/surfaces_a8.py": {
       "sha256": "d589e2b1b9207c1fce52366c88e9313353a3d246343b5f659fb319408e626f57",
       "bytes": 3732
+    },
+    "tools/blender/te01_kit.py": {
+      "sha256": "ca2a12fb6f677d5f1dd01cb96e6a44ae795e5d9c0dd34ec387046446a4232111",
+      "bytes": 16778
     },
     "tools/blender/textiles.py": {
       "sha256": "f6a24ee03c38c094f899634737574ce95d03177b250e9b104004b5880ecb4e16",
@@ -1747,8 +1763,8 @@
       "bytes": 619
     },
     "tools/serve.mjs": {
-      "sha256": "40709c66bdafc33fc0c3148ca598fc30ce440e1cdfeed5ab840ccb798c2f076f",
-      "bytes": 1091
+      "sha256": "4e51443937720cdf98ac76e18ab312d70cf041fbccf7b23c9292dada97484497",
+      "bytes": 1663
     },
     "tools/visual/a3-cameras.json": {
       "sha256": "ac1d51902d425ae759e53d5c4f0b164131d4ae59d8538272537aaa955a14974f",
@@ -1797,6 +1813,10 @@
     "tools/visual/study.cjs": {
       "sha256": "0a843815915e10995e3f0b7b7cd80561560ceb09cfa001719c778590739d4053",
       "bytes": 498
+    },
+    "tools/visual/verify-te01.cjs": {
+      "sha256": "ca29cd9f8a916df1c95ca6c557f27f531c18625afb8a464d10a943cebe139274",
+      "bytes": 13173
     },
     "web/assets/a3-interior.glb": {
       "sha256": "4dd91e6ef00bde7b105c0adec39d659249f4f0387593b3e3672dee99319d97cb",
@@ -1990,6 +2010,26 @@
       "sha256": "82c77ac5c017bd635263009172c92469d977cfac84832035301dd9836148ff80",
       "bytes": 30423
     },
+    "web/assets/te01/catalog.json": {
+      "sha256": "bef497d922fec602cf7ac605c908009f8153953f5fcc7f359f06fda9fa4781d0",
+      "bytes": 6900
+    },
+    "web/assets/te01/coastal_cafe_01-probes.json": {
+      "sha256": "055598f76def435ffb8bee80878dae2f4f2337bb6c9a542c3352e9903f0196fc",
+      "bytes": 2746
+    },
+    "web/assets/te01/kit.glb": {
+      "sha256": "2d9051803035574f0657af98c599fa3879a37003b939b45d454b7e46f756fb56",
+      "bytes": 2921488
+    },
+    "web/assets/te01/props.glb": {
+      "sha256": "093004757a4ab253b5371ef0d7d9ca751931f273d645edae2cdba0afdbd9e2d3",
+      "bytes": 5053872
+    },
+    "web/assets/te01/rendering_lab_01-probes.json": {
+      "sha256": "3b8c12297c85399834198d4e5f5a5cc1db129da572a6ded7a2195c10a2584413",
+      "bytes": 2599
+    },
     "web/assets/vegetation-a87/bark.jpg": {
       "sha256": "9fc64e3f2c5612300a7c21ed551d38a2d0c1ffb4ecdb6eb078313d8a50ea6339",
       "bytes": 99789
@@ -2062,6 +2102,38 @@
       "sha256": "960ef8b4e04a332a88d7c7e3d64f34f796eb2071be3b4d32690bd1f2bdb32c50",
       "bytes": 5260
     },
+    "web/engine/assets.js": {
+      "sha256": "2dc5523c08ee64e5ea71b5b14f366d30e68f39d251f4c71affafc7f48fc56fd3",
+      "bytes": 2592
+    },
+    "web/engine/effects.js": {
+      "sha256": "c5766707e8be46718c26092b0ec738af0fb4e7864cd578057e4cd74018676b8a",
+      "bytes": 2906
+    },
+    "web/engine/environment-presets.json": {
+      "sha256": "60c2177b8081e36ed80a5f1c6685a4ce8e3bade5f75744ff45d174cfba06b14c",
+      "bytes": 844
+    },
+    "web/engine/environment.js": {
+      "sha256": "f6e8c1e06f8105ec34e9db626a9dfb1cf54f795ce3f9804bdc29f119391a222e",
+      "bytes": 3790
+    },
+    "web/engine/materials.js": {
+      "sha256": "2946fa0831e5736beedcb693f7829403c17134e37b1ce1193679103e70c6c630",
+      "bytes": 4814
+    },
+    "web/engine/region.js": {
+      "sha256": "9b83fcbd0ce3f64a0762359aab6d2b2d1f2a49a277d14da180ab265ca37f1447",
+      "bytes": 2738
+    },
+    "web/engine/start.js": {
+      "sha256": "ab1c444656bea7bb0b908dfd5c3ceef79cbbcbedf4f188c7d035a8dcc1eb4440",
+      "bytes": 6928
+    },
+    "web/engine/walk.js": {
+      "sha256": "5af723c41e37d7d87237c97be63b25e0dd87154d1415ddbde8a2c296076cc6e6",
+      "bytes": 2597
+    },
     "web/ground-material.js": {
       "sha256": "f6b2fb18bf5a012e77e2781863f45e402911c8c412ff59dd403e7c7ce35e4ca4",
       "bytes": 3508
@@ -2073,6 +2145,10 @@
     "web/interior-daylight.js": {
       "sha256": "54e2de38f95a5cba64a322c26ad1580113115580d8036b25df767b83c8b454bc",
       "bytes": 1918
+    },
+    "web/lab/diagnostics.js": {
+      "sha256": "58deb490e70591770672573e2ca5e4ffc242e8325871e68c5dc76f14e3aa3d31",
+      "bytes": 1546
     },
     "web/lighting-a4.js": {
       "sha256": "4222135e20a2cca7abeddcba7e645fe632557a7e960aa7439c19f7294c623303",
@@ -2105,6 +2181,10 @@
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",
       "bytes": 1200
+    },
+    "web/te01.html": {
+      "sha256": "bb82833db52c0f1807837b0eac252fd43e6577dda2e6061054eabc863d1d022b",
+      "bytes": 3472
     },
     "web/tree-distance.js": {
       "sha256": "044c0d3273db4cc3889707de35a24f253b1ee25373d8002191a5a556775469be",
@@ -2157,6 +2237,14 @@
     "web/windows-a6.js": {
       "sha256": "0476adcaed45cfd411e96a7ea4d63bd2fbcf48c10eb864cba05c88517efe413e",
       "bytes": 13120
+    },
+    "web/worlds/coastal_cafe_01.json": {
+      "sha256": "b253451c888744d718648467fbd6f38829f863e3405dc79110eff5697d17c3b8",
+      "bytes": 13051
+    },
+    "web/worlds/rendering_lab_01.json": {
+      "sha256": "72e5da0c214cc67d11dced96e0f2178c70a36824e3716ce60f913f67fd629551",
+      "bytes": 10762
     },
     "启动试玩.command": {
       "sha256": "12e29e4c51c2324872586acd8886b43e2c6c15817454aab75fcb744f3ef32b0d",

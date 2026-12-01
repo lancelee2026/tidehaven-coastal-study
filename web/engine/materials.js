@@ -1,0 +1,106 @@
+import * as T from 'three';
+import {regionGLSL} from './region.js';
+
+export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
+export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe']);
+
+export function createMaterialBinding(environment, region) {
+  const diagnostic = {value: 0};
+  const materials = new Set();
+  const emitters = [];
+  const colourKeys = ['map','emissiveMap'];
+  const dataKeys = ['normalMap','roughnessMap','metalnessMap','aoMap','alphaMap'];
+  function bind(mesh, config = {}) {
+    const original = mesh.material;
+    const kind = original.userData.materialClass ?? mesh.userData.materialClass ?? config.materialClass;
+    if (!classes.includes(kind)) throw new Error('Unregistered material class on ' + mesh.name + ': ' + kind);
+    if (!original.isMeshStandardMaterial) throw new Error('Expected glTF metal/rough material on ' + mesh.name);
+    const material = original.clone();
+    mesh.material = material;
+    mesh.userData.materialClass = kind;
+    if (config.color) material.color.multiply(new T.Color(config.color));
+    if (config.uvRepeat && material.map) {
+      material.map=material.map.clone();
+      material.map.wrapS=material.map.wrapT=T.RepeatWrapping;
+      material.map.repeat.fromArray(config.uvRepeat);
+      material.map.needsUpdate=true;
+    }
+    for (const key of colourKeys) if (material[key]) material[key].colorSpace = T.SRGBColorSpace;
+    for (const key of dataKeys) if (material[key]) material[key].colorSpace = T.NoColorSpace;
+    for (const key of [...colourKeys, ...dataKeys]) if (material[key]) material[key].anisotropy = 4;
+    mesh.castShadow = !['glass','water','emissive'].includes(kind);
+    mesh.receiveShadow = kind !== 'water';
+    if (kind === 'foliage') {
+      material.emissive.set(0);
+      material.emissiveIntensity = 0;
+      material.side = T.DoubleSide;
+      if (material.alphaTest) {
+        material.alphaTest = .53;
+        material.alphaToCoverage = true;
+      }
+    }
+    if (kind === 'glass') {
+      material.transparent = false;
+      material.depthWrite = true;
+      mesh.castShadow = false;
+    }
+    if (kind === 'emissive' && config.id) {
+      material.emissive.set('#ffdcb4');
+      emitters.push(material);
+    }
+
+    material.customProgramCacheKey = () => 'te01-pbr-region-' + kind;
+    material.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, region.uniforms, {teWet: environment.state.wet, teDebug: diagnostic});
+      shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
+        shader.vertexShader.replace('#include <begin_vertex>', `
+          #include <begin_vertex>
+          vec4 tePosition=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+          tePosition=instanceMatrix*tePosition;
+          #endif
+          teRoomPoint=(teLocal*modelMatrix*tePosition).xyz;
+        `);
+      shader.fragmentShader = 'uniform float teWet,teDebug;\n' + regionGLSL + '\n' + shader.fragmentShader;
+      // The local field replaces outdoor diffuse irradiance inside. AO is
+      // applied later by Three.js once, and specular IBL is left intact.
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <roughnessmap_fragment>', `
+          #include <roughnessmap_fragment>
+          roughnessFactor=mix(roughnessFactor,max(.18,roughnessFactor*.72),teWet*${kind==='water'?'1.':'(1.-teRegion().w)*.75'});
+        `)
+        .replace('#include <lights_fragment_end>', `
+          #include <lights_fragment_end>
+          vec4 teField=teRegion();
+          if(teDebug!=4.) reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,
+            diffuseColor.rgb*teField.rgb*.85,teField.a*${kind==='water'?'0.':'1.'});
+        `)
+        .replace('#include <opaque_fragment>', `
+          if(teDebug==1.) outgoingLight=diffuseColor.rgb;
+          if(teDebug==2.) outgoingLight=normal*.5+.5;
+          if(teDebug==3.){
+            #ifdef USE_AOMAP
+            outgoingLight=vec3(texture2D(aoMap,vAoMapUv).r);
+            #else
+            outgoingLight=vec3(1.);
+            #endif
+          }
+          #include <opaque_fragment>
+        `);
+    };
+    materials.add(material);
+    return material;
+  }
+  function refresh() {
+    for (const o of emitters) o.emissiveIntensity = environment.state.preset.fixture * .63;
+  }
+  function inspect(mode) {
+    if (!diagnostics.includes(mode)) throw new Error('Unknown diagnostics mode');
+    diagnostic.value = diagnostics.indexOf(mode);
+    region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' ? 0 : 1;
+    environment.direct.value = mode !== 'indirect';
+    environment.indirect.value = mode !== 'direct';
+    environment.refresh();
+  }
+  return {bind, refresh, inspect, materials};
+}

@@ -197,3 +197,7 @@ TIDEHAVEN_PORT=4199 node tools/serve.mjs
 ```
 
 同机位实机：`node tools/visual/capture-a3.cjs /path/to/acceptance`。
+
+## TE01 正式建筑复用
+
+A8.7 保留为独立技术预研基线。正式咖啡馆组件通过 `tools/blender/te01_kit.py` 与 `stage_te01.py` 复现，Blender 与实机使用同一组建筑局部尺寸和环境约定。场景编排及海边小镇复用见 [TE01 审计与运行契约](../docs/engine/TE01-AUDIT.md)。

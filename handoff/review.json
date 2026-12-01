@@ -1,77 +1,66 @@
 {
-  "task": "HS09-T01.6.9-A8.7",
+  "task": "TE01",
   "review_status": "PARTIAL",
-  "local_source_commit": "f18b9cc1375044afb7bd9d8b7113309ae83c1700",
+  "local_source_commit": "c588ff23ea27a9b74d45f9a54ad9a2eb61fb5a30",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
   "development_baseline": {
-    "task": "HS09-T01.6.9-A8.5",
-    "remote_commit": "6234c892a26f6941aa989f8af0912bec2462f7ca",
-    "local_source_commit": "0b2763f7500a974feee31a1b390fa464f4414661",
+    "task": "HS09-T01.6.9-A8.7",
+    "remote_commit": "a450565a0c39e6c2e99e14a1d66f107cbfd2afd3",
+    "local_source_commit": "f18b9cc1375044afb7bd9d8b7113309ae83c1700",
     "review_status": "PARTIAL. Owner acceptance pending",
-    "play_url": "http://127.0.0.1:4206/",
-    "screenshots": "handoff/review.json"
+    "play_url": "http://127.0.0.1:4207/",
+    "independent_worktree": "HS09-T01.6-A8.7"
   },
-  "play_url": "http://127.0.0.1:4207/",
-  "a85_comparison_play_url": "http://127.0.0.1:4207/?interior=a85",
-  "a8_comparison_play_url": "http://127.0.0.1:4207/?interior=a8",
-  "a7_comparison_play_url": "http://127.0.0.1:4207/?interior=a7",
-  "a6_comparison_play_url": "http://127.0.0.1:4207/?interior=a6",
-  "a5_comparison_play_url": "http://127.0.0.1:4207/?interior=a5",
-  "a41_comparison_play_url": "http://127.0.0.1:4207/?interior=a41",
-  "a4_comparison_play_url": "http://127.0.0.1:4207/?lighting=a4",
-  "a3_comparison_play_url": "http://127.0.0.1:4207/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4207/?interior=a",
+  "play_url": "http://127.0.0.1:4208/te01.html?world=lab",
+  "rendering_lab_play_url": "http://127.0.0.1:4208/te01.html?world=lab",
+  "coastal_cafe_play_url": "http://127.0.0.1:4208/te01.html?world=cafe",
+  "rotated_cafe_play_url": "http://127.0.0.1:4208/te01.html?world=cafe&layout=rotated",
+  "a87_baseline_play_url": "http://127.0.0.1:4207/",
   "render_modes": {
-    "a87_day_runtime": "Three.js r185 / WebGL / fitted temperate understory, scanned bark, supported legacy canopies and local props",
-    "a87_storm_runtime": "A8.7 fitted props and vegetation / A8.5 Cycles rain-night probes and fixtures / original A6 wet glazing and A7 storm sea",
-    "a85_day_runtime": "Three.js r185 / WebGL / fitted A8.5 details / A8 daytime, coast, sky and weather",
-    "a85_storm_runtime": "Three.js r185 / WebGL / Cycles-calibrated A8.5 night probes, near-field fixture reflections and layered hearth / A6 glazing and A8 coast",
-    "a8_day_runtime": "Three.js r185 / WebGL / A7 daylight and sea / A8 native coastal plants, tree LOD, scan rocks and local terrain",
-    "a8_storm_runtime": "Three.js r185 / WebGL / A6 wet glazing and sheltered rain / A7 storm / A8 wet sand, darkened rock and weather landmarks",
-    "a7_runtime": "Original A7 ocean, sky and weather; original outdoor placements, ground, porch and props",
-    "a6_runtime": "A6 art, lighting, wet glazing and sheltered rain, with the original A6 ocean, sky, fog and porch lighting",
-    "a5_runtime": "A5 art, A5 day/storm lighting and original window and rain effects",
-    "a41_runtime": "A3 assets and unchanged A4.1 day/storm data",
-    "a4_runtime": "A3 assets and original A4 living-room probes, original A4 storm",
-    "a3_runtime": "A3 assets with original A lighting",
-    "a_runtime": "A assets with original lighting"
+    "te01_webgl2_runtime": "Three.js r185 WebGL2, Three PBR and shadow maps, local Cycles sky field for day, overcast and rain-night"
   },
+  "production_manifest": "art/asset-manifest.json",
   "quality_backlog": "art/QUALITY_BACKLOG.md",
-  "camera_poses": "tools/visual/a3-cameras.json",
+  "audit": "docs/engine/TE01-AUDIT.md",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_a87_slope_house_day.jpg",
-      "mode": "a87_day_runtime",
-      "camera": "24_slope_house_day",
-      "weather": "day"
+      "path": "handoff/screenshots/01_lab_day.jpg",
+      "mode": "te01_webgl2_runtime",
+      "world": "rendering_lab_01",
+      "weather": "day",
+      "camera": "lab porch from walked path"
     },
     {
-      "path": "handoff/screenshots/02_a87_olive_bark_day.jpg",
-      "mode": "a87_day_runtime",
-      "camera": "25_olive_bark_day",
-      "weather": "day"
+      "path": "handoff/screenshots/02_lab_night.jpg",
+      "mode": "te01_webgl2_runtime",
+      "world": "rendering_lab_01",
+      "weather": "night",
+      "camera": "lab porch from walked path"
     },
     {
-      "path": "handoff/screenshots/03_a87_path_olive_crown_day.jpg",
-      "mode": "a87_day_runtime",
-      "camera": "26_path_olive_crown_day",
-      "weather": "day"
+      "path": "handoff/screenshots/03_cafe_day.jpg",
+      "mode": "te01_webgl2_runtime",
+      "world": "coastal_cafe_01",
+      "weather": "day",
+      "camera": "inside entry looking to bar and sea windows"
     },
     {
-      "path": "handoff/screenshots/04_a87_sill_and_plants_day.jpg",
-      "mode": "a87_day_runtime",
-      "camera": "27_sill_planting_day",
-      "weather": "day"
+      "path": "handoff/screenshots/04_cafe_night.jpg",
+      "mode": "te01_webgl2_runtime",
+      "world": "coastal_cafe_01",
+      "weather": "night",
+      "camera": "inside entry looking to bar and sea windows"
     },
     {
-      "path": "handoff/screenshots/05_a87_headboard_storm.jpg",
-      "mode": "a87_storm_runtime",
-      "camera": "28_headboard_storm",
-      "weather": "storm"
+      "path": "handoff/screenshots/05_cafe_rotated.jpg",
+      "mode": "te01_webgl2_runtime",
+      "world": "coastal_cafe_01",
+      "weather": "day",
+      "camera": "same local position, rotated data variant"
     }
   ]
 }

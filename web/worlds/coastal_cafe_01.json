@@ -1,0 +1,843 @@
+{
+  "id": "coastal_cafe_01",
+  "label": "海边咖啡馆",
+  "root": {
+    "at": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "spawn": [
+    4.4,
+    1.64,
+    8.7
+  ],
+  "lookAt": [
+    0.05,
+    1.48,
+    0
+  ],
+  "probe": "/assets/te01/coastal_cafe_01-probes.json",
+  "metrics": {
+    "walkBounds": [
+      -15,
+      15,
+      -5.5,
+      13
+    ],
+    "floorHeight": 0
+  },
+  "region": {
+    "min": [
+      -3.6,
+      -0.42,
+      -2.4
+    ],
+    "max": [
+      3.6,
+      3.31,
+      2.4
+    ],
+    "sampleMin": [
+      -2.9000000000000004,
+      0.5,
+      -1.7
+    ],
+    "sampleMax": [
+      2.9000000000000004,
+      2.35,
+      1.7
+    ],
+    "occluder": [
+      [
+        -3.6,
+        -2.4
+      ],
+      [
+        3.6,
+        2.4
+      ],
+      4.08
+    ],
+    "canopy": [
+      [
+        1.2,
+        2.44
+      ],
+      [
+        3.5999999999999996,
+        4.08
+      ],
+      2.91
+    ],
+    "portal": [
+      2.4,
+      0.62
+    ]
+  },
+  "instances": [
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -2.4,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        -2.4,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        -2.4,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        -2.4,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        -2.4,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        0,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        0,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        0,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        0,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_entry_bay",
+      "at": [
+        2.4,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        2.4,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        2.4,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        2.4,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        2.4,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -3.6,
+        0,
+        -1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -3.6,
+        0,
+        1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_pitched_gable",
+      "at": [
+        -3.6,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        3.6,
+        0,
+        -1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        3.6,
+        0,
+        1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_pitched_gable",
+      "at": [
+        3.6,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_stone_paving",
+      "at": [
+        0,
+        0,
+        3.5
+      ]
+    },
+    {
+      "asset": "coastal_stone_paving",
+      "at": [
+        2.4,
+        0,
+        3.5
+      ]
+    },
+    {
+      "asset": "coastal_porch_shade",
+      "at": [
+        2.4,
+        0,
+        2.78
+      ],
+      "purpose": "canopy"
+    },
+    {
+      "asset": "coastal_gravel_terrain",
+      "at": [
+        0,
+        -0.015,
+        5.0
+      ],
+      "scale": [
+        30,
+        0.8,
+        21
+      ],
+      "uvRepeat": [
+        27,
+        19
+      ]
+    },
+    {
+      "asset": "shared_cove_olive_near",
+      "at": [
+        -5.32,
+        -0.085,
+        3.65
+      ],
+      "yaw": -0.56,
+      "id": "olive",
+      "lod": {
+        "asset": "shared_cove_olive_mid",
+        "distance": 18
+      }
+    },
+    {
+      "asset": "shared_cove_olive_near",
+      "at": [
+        -7.5,
+        -0.09,
+        -0.65
+      ],
+      "yaw": 2.22,
+      "scale": 0.84,
+      "lod": {
+        "asset": "shared_cove_olive_mid",
+        "distance": 18
+      }
+    },
+    {
+      "asset": "shared_coastal_rock",
+      "at": [
+        -4.35,
+        -0.11,
+        4.18
+      ],
+      "yaw": 0.34,
+      "id": "rock"
+    },
+    {
+      "asset": "shared_coastal_rock",
+      "at": [
+        5.6,
+        -0.13,
+        -4.45
+      ],
+      "yaw": -0.94,
+      "scale": 0.56
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -5.3,
+        -0.025,
+        4.93
+      ],
+      "scale": 0.76
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        6.276873827951503,
+        -0.025,
+        5.227726138284277
+      ],
+      "yaw": 0.75,
+      "scale": 0.94
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -6.601735214759838,
+        -0.025,
+        5.287519463717434
+      ],
+      "yaw": 1.5,
+      "scale": 1.12
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        6.057756091348541,
+        -0.025,
+        5.656009710443746
+      ],
+      "yaw": 2.25,
+      "scale": 1.3
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -5.008014212528676,
+        -0.025,
+        6.542480222410359
+      ],
+      "yaw": 3.0,
+      "scale": 0.76
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        4.153157651158159,
+        -0.025,
+        7.590161491659805
+      ],
+      "yaw": 3.75,
+      "scale": 0.94
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -4.063758673028223,
+        -0.025,
+        8.266111644140095
+      ],
+      "yaw": 4.5,
+      "scale": 1.12
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        4.799486443488952,
+        -0.025,
+        4.523619453778174
+      ],
+      "yaw": 5.25,
+      "scale": 1.3
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -5.869280964914185,
+        -0.025,
+        4.620675353250405
+      ],
+      "yaw": 6.0,
+      "scale": 0.76
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        6.559110069097772,
+        -0.025,
+        5.143188246739827
+      ],
+      "yaw": 6.75,
+      "scale": 0.94
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -6.408548729469473,
+        -0.025,
+        6.132124335034265
+      ],
+      "yaw": 7.5,
+      "scale": 1.12
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        5.518088804633674,
+        -0.025,
+        7.118738933524476
+      ],
+      "yaw": 8.25,
+      "scale": 1.3
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -4.482065952604524,
+        -0.025,
+        7.636824299667416
+      ],
+      "yaw": 9.0,
+      "scale": 0.76
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        3.9919715098304027,
+        -0.025,
+        7.732185070480136
+      ],
+      "yaw": 9.75,
+      "scale": 0.94
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -4.374918011093769,
+        -0.025,
+        3.9925825998941535
+      ],
+      "yaw": 10.5,
+      "scale": 1.12
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        5.375308596317451,
+        -0.025,
+        4.672849412398698
+      ],
+      "yaw": 11.25,
+      "scale": 1.3
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        -6.325434612751357,
+        -0.025,
+        5.721557002361237
+      ],
+      "yaw": 12.0,
+      "scale": 0.76
+    },
+    {
+      "asset": "shared_cove_grass",
+      "at": [
+        6.591136391415727,
+        -0.025,
+        6.604641924493191
+      ],
+      "yaw": 12.75,
+      "scale": 0.94
+    },
+    {
+      "asset": "shared_cove_aspidistra",
+      "at": [
+        3.2399999999999998,
+        0.003,
+        3.91
+      ],
+      "yaw": 0.6,
+      "id": "pot"
+    },
+    {
+      "asset": "shared_cove_aspidistra",
+      "at": [
+        -0.3,
+        0.004,
+        -1.39
+      ],
+      "yaw": 1.32,
+      "scale": 1.24
+    },
+    {
+      "asset": "shared_cove_chair",
+      "at": [
+        1.97,
+        0,
+        3.29
+      ],
+      "yaw": 1.43,
+      "id": "chair"
+    },
+    {
+      "asset": "cafe_bistro_table",
+      "at": [
+        1.55,
+        0,
+        -1.03
+      ]
+    },
+    {
+      "asset": "shared_cove_chair",
+      "at": [
+        2.1100000000000003,
+        0,
+        -0.9500000000000001
+      ],
+      "yaw": 1.5393804002589986
+    },
+    {
+      "asset": "shared_cove_chair",
+      "at": [
+        1.05,
+        0,
+        -0.73
+      ],
+      "yaw": -1.288052987971815
+    },
+    {
+      "asset": "shared_cove_stoneware",
+      "at": [
+        1.625,
+        0.761,
+        -1.1
+      ],
+      "yaw": 0.25
+    },
+    {
+      "asset": "cafe_bistro_table",
+      "at": [
+        -0.59,
+        0,
+        -1.37
+      ]
+    },
+    {
+      "asset": "shared_cove_chair",
+      "at": [
+        -0.029999999999999916,
+        0,
+        -1.29
+      ],
+      "yaw": 1.5393804002589986
+    },
+    {
+      "asset": "shared_cove_chair",
+      "at": [
+        -1.0899999999999999,
+        0,
+        -1.07
+      ],
+      "yaw": -1.288052987971815
+    },
+    {
+      "asset": "shared_cove_stoneware",
+      "at": [
+        -0.515,
+        0.761,
+        -1.4400000000000002
+      ],
+      "yaw": 0.25
+    },
+    {
+      "asset": "cafe_window_bench",
+      "at": [
+        3.24,
+        0,
+        -1.2
+      ],
+      "yaw": -1.5707963267948966
+    },
+    {
+      "asset": "cafe_service_counter",
+      "at": [
+        -2.32,
+        0,
+        -0.48
+      ],
+      "yaw": -1.5707963267948966,
+      "id": "counter"
+    },
+    {
+      "asset": "shared_cove_stoneware",
+      "at": [
+        -2.15,
+        1.056,
+        -0.75
+      ],
+      "yaw": -0.45
+    },
+    {
+      "asset": "shared_cove_stoneware",
+      "at": [
+        -2.44,
+        1.056,
+        -0.56
+      ],
+      "yaw": 1.07
+    },
+    {
+      "asset": "coastal_opal_pendant",
+      "at": [
+        -2.1,
+        2.67,
+        -0.68
+      ],
+      "id": "pendant-0"
+    },
+    {
+      "asset": "coastal_opal_pendant",
+      "at": [
+        1.1,
+        2.72,
+        -0.68
+      ],
+      "id": "pendant-1"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "pendant-0",
+      "type": "spot",
+      "at": [
+        -2.1,
+        2.67,
+        -0.68
+      ],
+      "target": [
+        -1.98,
+        0.76,
+        -0.68
+      ],
+      "intensity": 32,
+      "color": "#ffdab2",
+      "angle": 0.95,
+      "shadow": true
+    },
+    {
+      "id": "pendant-1",
+      "type": "spot",
+      "at": [
+        1.1,
+        2.72,
+        -0.68
+      ],
+      "target": [
+        1.2200000000000002,
+        0.76,
+        -0.68
+      ],
+      "intensity": 32,
+      "color": "#ffdab2",
+      "angle": 0.95,
+      "shadow": true
+    }
+  ],
+  "colliders": [
+    [
+      -3.5999999999999996,
+      -1.2,
+      2.3,
+      2.53
+    ],
+    [
+      -3.5999999999999996,
+      -1.2,
+      -2.53,
+      -2.29
+    ],
+    [
+      -1.2,
+      1.2,
+      2.3,
+      2.53
+    ],
+    [
+      -1.2,
+      1.2,
+      -2.53,
+      -2.29
+    ],
+    [
+      1.2,
+      1.8439999999999999,
+      2.3,
+      2.52
+    ],
+    [
+      2.956,
+      3.5999999999999996,
+      2.3,
+      2.52
+    ],
+    [
+      1.75,
+      1.91,
+      1.29,
+      2.38
+    ],
+    [
+      1.2,
+      3.5999999999999996,
+      -2.53,
+      -2.29
+    ],
+    [
+      -3.732,
+      -3.468,
+      -2.4,
+      2.4
+    ],
+    [
+      3.468,
+      3.732,
+      -2.4,
+      2.4
+    ],
+    [
+      1.15,
+      1.3900000000000001,
+      3.66,
+      3.9
+    ],
+    [
+      3.4099999999999997,
+      3.65,
+      3.66,
+      3.9
+    ],
+    [
+      1.26,
+      1.84,
+      -1.32,
+      -0.74
+    ],
+    [
+      -0.8799999999999999,
+      -0.3,
+      -1.6600000000000001,
+      -1.08
+    ],
+    [
+      -2.73,
+      -1.85,
+      -1.71,
+      0.75
+    ]
+  ],
+  "variants": {
+    "rotated": {
+      "at": [
+        7.7,
+        0,
+        4.2
+      ],
+      "yaw": 0.97,
+      "scale": 1.06
+    }
+  }
+}
