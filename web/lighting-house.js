@@ -4,7 +4,7 @@ const ASSETS = 'assets/lighting-a41/';
 const ART_ASSETS = 'assets/lighting-a5/';
 const num = n => n.toFixed(6);
 
-export async function loadHouseProbes(halfFloats, linearHalfTexture, artPass) {
+export async function loadHouseProbes(halfFloats, linearHalfTexture, artPass, detailAssets) {
   const response = await fetch(ASSETS + 'probes.json');
   if (!response.ok) throw Error('A4.1 全屋探针索引缺失');
   const layout = await response.json();
@@ -12,13 +12,13 @@ export async function loadHouseProbes(halfFloats, linearHalfTexture, artPass) {
   const count = x*y*z*4;
   const [day, night] = await Promise.all([
     halfFloats(ASSETS + 'day.rgba16f', count),
-    halfFloats((artPass ? ART_ASSETS : ASSETS) + 'night.rgba16f', count),
+    halfFloats((detailAssets ?? (artPass ? ART_ASSETS : ASSETS)) + 'night.rgba16f', count),
   ]);
   if (artPass) {
     const offset = x*y*layout.main.height.length*layout.directions.length*4;
     const [bedroom, calibration] = await Promise.all([
       halfFloats(ART_ASSETS+'bedroom-day.rgba16f', count-offset),
-      fetch(ART_ASSETS+'calibration.json').then(r=>r.json()),
+      fetch((detailAssets??ART_ASSETS)+'calibration.json').then(r=>r.json()),
     ]);
     day.set(bedroom,offset);
     Object.assign(layout,calibration);
@@ -140,8 +140,15 @@ ${artPass ? fixtureVisibility(layout.nightLights) : ''}
 
 function fixtureVisibility(profiles) {
   const center = i => 'vec3('+profiles[i].position.map(num).join(', ')+')';
+  const aimed=profiles.filter(p=>p.aim).map(p=>`
+  if (distance(lamp, vec3(${p.position.map(num).join(',')})) < .04) {
+    vec3 ray = a4World-lamp;
+    return smoothstep(.10,.73,dot(normalize(ray), normalize(vec3(${p.aim.map(num).join(',')}))))
+        ${p.nearLimit ? `* mix(.18,1.,smoothstep(.17,${num(p.nearLimit)},length(ray)))` : ''};
+  }`).join('');
   return `
 float a5FixtureVisibility(vec3 lamp) {
+  ${aimed}
   if (distance(lamp, ${center(1)}) > .04 && distance(lamp, ${center(3)}) > .04) return 1.;
   vec3 ray = a4World - lamp;
   return 1. - .88 * smoothstep(-.18, .43, ray.y / max(length(ray), .001));

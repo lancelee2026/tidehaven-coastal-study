@@ -134,6 +134,32 @@ node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4205/ \
 
 给布景命令追加 `-- --preview /tmp/a8-cycles` 可生成花境和切花 Cycles 检查图。交接图取自 Three.js 实机。
 
+## A8.5 室内细节与雨夜照明
+
+从餐桌后沿向海窗的同机位先复核暗部。右窗座的壁灯照向书页和坐垫，也补给书架与通行区。厨房设置两段带扩散罩的工作灯，贴合窗框上沿和原备餐架。复用 A4.1 探针网格与混合权重。按实际灯位重烘 Cycles 雨夜间接光，并更新厨房、客餐厅玻璃和卧室玻璃三个局部反射。实时光源用语义 ID，炉火闪烁只调壁炉灯。晴天沿用原数据；海天、遮雨、玻璃水滴和 A8 植被继续使用原路径。
+
+壁炉在原石构和壁板范围内开出火膛。铸铁炉箅、分层火砖、柴薪和灰烬共同遮挡不同朝向的火焰。床头分量实机诊断确认底色图带烘入暗斑，修复两张底色图，复用原木纹细节、法线、A6 枕头及投影。卧室保留一本带原创文字的书，搪瓷杯有实体杯底；三处拿铁统一为杯内液面和一张奶泡纹理。窗台陶罐沿用 A8 净空位置。护窗按建筑测量的六扇窗重建开缝百叶。烟囱新增交错石砌、压顶、有开口的陶管和泛水，卧室门在原开口追加凹槽和嵌入拉手。
+
+```sh
+TIDEHAVEN_PORT=4206 node tools/serve.mjs
+```
+
+```sh
+python3 tools/blender/fetch_a85.py
+python3 tools/blender/finishes_a85.py
+mkdir -p web/conversion/a85-decoded
+TIDEHAVEN_PORT=4206 TIDEHAVEN_DECODE_DIR="$PWD/web/conversion/a85-decoded" \
+  TIDEHAVEN_DECODE_TEXTURE_SIZE=768 sh tools/decode-interiors.sh \
+  split-firewood-stack book-row-with-leaning-book upright-book-row
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/stage_a85.py
+PYTHONPATH=tools/blender python3 -c 'from pathlib import Path; from surfaces_a8 import compact_glb; compact_glb(Path("web/assets/details-a85/details.glb"))'
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4206/ \
+  19_whole_house_storm 20_hearth_side_storm 21_desk_detail_day 22_shutters_day
+```
+
+`?interior=a8` 还原 A8 资产与探针。基线与改版均以 `19_whole_house_storm` 在普通实机路线截图。Blender 命令可追加 `-- --preview /tmp/a85-cycles` 生成离线雨夜宽景用于生产对照。新增运行资源共 5.50 MiB，其中细节 GLB 约 4.8 MiB，其余为两张床品底色图、探针与布局。A8 回退不请求这批资源。各项遗留范围见 [质量待办](QUALITY_BACKLOG.md)。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "3153307343ef204bb025e356803440b9d28d6f56",
+  "sourceCommit": "20b4c2a48ad27ca3ac4390a66cd54cc24bbcafa2",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -23,16 +23,16 @@
       "bytes": 1896
     },
     "art/ART_DIRECTION.md": {
-      "sha256": "f9dbf1d7b8c70daddbc45528fa5c02424f7b6addd97ba82ee5c6b285f9137530",
-      "bytes": 14267
+      "sha256": "72d91f603607fef340f8fb7a309faf6fd4443aa14601d6874d996ab498f0021b",
+      "bytes": 16703
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
       "bytes": 116028
     },
     "art/QUALITY_BACKLOG.md": {
-      "sha256": "368eef15190c637b861f06424f04871275e34b50289c5a5bfc5c121a88a62f9b",
-      "bytes": 4806
+      "sha256": "4b973a37842db4c1f0a129d9f0e58efb3ba8a8ba8b63bdcae7a5ea9af212ed41",
+      "bytes": 7694
     },
     "art/Tidehaven Cove A3.blend": {
       "sha256": "8b62e6f0537d61394ce20c1f2d74fc7e8b7eac8ff7741cfdbd4a84c341096c7b",
@@ -55,12 +55,12 @@
       ]
     },
     "art/asset-manifest.json": {
-      "sha256": "b35cb4b0aafbd4f902c03b1eae17fce226e2d3cc133ad8404ba03eaf6393d63b",
-      "bytes": 46722
+      "sha256": "99beab58cf1770ff852ee5370d3d2005cb5fa0584c12a9e35dd34c06899aaddb",
+      "bytes": 49833
     },
     "art/asset-selection.json": {
-      "sha256": "88216e0ef8d9e84fffbb43329f15225ccdf2be8fb33f7593072f9516091309eb",
-      "bytes": 1984
+      "sha256": "e3f36b2f763c2f3c1951032529095540d5148a63b0980cebd026b4e2240c6568",
+      "bytes": 2195
     },
     "art/credits.json": {
       "sha256": "2cefc040509dba19ae977d2acd876f74b694fd87a039b3ce9e1241eda9ad3783",
@@ -710,6 +710,14 @@
       "sha256": "b9d2899e3907b27fa12dec6811ea043d0ffd6a6b829dd35ef98c520fc9b94073",
       "bytes": 371724
     },
+    "art/library/sources/book-row-with-leaning-book/provider.json": {
+      "sha256": "7a141709c99a6ba503e1189f85794eccb63c2ba9e3f21eecbb8a3e09df1382ec",
+      "bytes": 289
+    },
+    "art/library/sources/book-row-with-leaning-book/source.glb": {
+      "sha256": "8c725cd24fae56ee4313161e8cb4f32bb0aefe1aa098c15ae792303b912c93d6",
+      "bytes": 167360
+    },
     "art/library/sources/braided-oval-rug/decoded.glb": {
       "sha256": "55282ed4644b9bdc7cd34d714c076e0e1b849af4b43375a6c04b20a1b8bd764a",
       "bytes": 20192044
@@ -1042,6 +1050,14 @@
       "sha256": "048b1ee6e6e6092025b93e71e18fd426f6f6f835a839dbad56ecc108efcf318f",
       "bytes": 325120
     },
+    "art/library/sources/split-firewood-stack/provider.json": {
+      "sha256": "d549110526ac97bb2027679a3ccbaaf4322d735b002255905fbc1e3ce0440da5",
+      "bytes": 277
+    },
+    "art/library/sources/split-firewood-stack/source.glb": {
+      "sha256": "adaa732aea61895eac65a1bd48e7205e3a94ddd8db59881dad62c23df66fdabf",
+      "bytes": 404432
+    },
     "art/library/sources/table-lamp/decoded.glb": {
       "sha256": "276d129ccf48b4d34e7a224e79670fa0b8fa9d3f763bc8f97c6aee9023795e17",
       "bytes": 634024
@@ -1077,6 +1093,14 @@
     "art/library/sources/tea-set-01/textures/tea_set_01_nor_gl_2k.jpg": {
       "sha256": "79aa99b7e50d47cc2854f57ca57979722d110b998d126d5b058239ae61a85bef",
       "bytes": 805167
+    },
+    "art/library/sources/upright-book-row/provider.json": {
+      "sha256": "7ea146dfed5b268da2854daa016c7371c77d7cc9bcc27610232ff6fc5f1b7a1c",
+      "bytes": 269
+    },
+    "art/library/sources/upright-book-row/source.glb": {
+      "sha256": "1c4756f5387cd56eea649d07390c20432edf1741ba5e00eada0ae4effd1741ae",
+      "bytes": 200700
     },
     "art/library/sources/wildflower-patch/provider.json": {
       "sha256": "1b2261d817220b880ca98ed73e0d4044e86bdb372e3d1f1a622b92ed00650d29",
@@ -1431,32 +1455,32 @@
       "bytes": 459377
     },
     "handoff/REVIEW.md": {
-      "sha256": "2a7dd930cb143f1e1b4c5d9795a609a05c4fca11bc4f6e0d3092e98bd974eced",
-      "bytes": 1043
+      "sha256": "8cfd9c972630b929902f7edf4cc070b55434990b8509d7e4d8c00ec2f7e270b3",
+      "bytes": 1023
     },
     "handoff/review.json": {
-      "sha256": "c7320a612f3b92d0e6a65c8cad391683eaca3f771423e6d8956af1cbf70096d6",
-      "bytes": 3043
+      "sha256": "72c7a1c4230b31a01065312265bdfc93205c55cdbd7f5e1368fae06f31c0aa36",
+      "bytes": 3390
     },
-    "handoff/screenshots/01_a8_garden_close_day.jpg": {
-      "sha256": "86f272c4879ee760e8a85f60f2a183fa2086009fd1e984b17721904d9f0298b1",
-      "bytes": 632014
+    "handoff/screenshots/01_a8_whole_house_storm.jpg": {
+      "sha256": "617b791687a3e2202c63de04f9d855e4b4febcaf75ed4a5af561c3bac1644a0b",
+      "bytes": 357207
     },
-    "handoff/screenshots/02_a8_tree_up_day.jpg": {
-      "sha256": "a9062047952ab97f682654c37cb5ec9d3494b6fbc7ae28c288080a10779f509e",
-      "bytes": 692018
+    "handoff/screenshots/02_a85_whole_house_storm.jpg": {
+      "sha256": "599bf675720a25666935704ee993f6e012087177e7bc1c2971577e9a72dc172b",
+      "bytes": 378085
     },
-    "handoff/screenshots/03_a8_coast_close_day.jpg": {
-      "sha256": "27e96c2542946b786aa1bb3e879c1ee1e2e167e593cdd601f3618c2a4849a7d1",
-      "bytes": 456838
+    "handoff/screenshots/03_a85_hearth_storm.jpg": {
+      "sha256": "62b8f2dc838db96c674591da73cf2fdcccbc143e34828369a8a7c2138f0ee93a",
+      "bytes": 446355
     },
-    "handoff/screenshots/04_a8_porch_storm.jpg": {
-      "sha256": "ccbb2f2023e80a4ff74d333c666425cbaa5f03839d8c996928bc691ba99d7de1",
-      "bytes": 307589
+    "handoff/screenshots/04_a85_desk_day.jpg": {
+      "sha256": "d29c5ef5db3f70dc7da3dfad9249ebc0a8be053b243a1344c33557a754e9b1a8",
+      "bytes": 260306
     },
-    "handoff/screenshots/05_a8_livingroom_day.jpg": {
-      "sha256": "f20cfce7b89137d6f498e27be07b2a71444e683ce2d7eaf4f025f5d3c6797239",
-      "bytes": 419430
+    "handoff/screenshots/05_a85_shutters_day.jpg": {
+      "sha256": "1e9d1f7b5128b10e1093ccaf0c20011cfb471098f08f7bee84baa1ec3610bb8b",
+      "bytes": 295137
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1477,6 +1501,10 @@
     "tools/blender/architecture.py": {
       "sha256": "758ec54aca9bf5b508ad43663c9ba6c8a62738987084d7603a6c412bfc2bff32",
       "bytes": 12658
+    },
+    "tools/blender/architecture_a85.py": {
+      "sha256": "d8873cc61b7255145bf22ad0eaf59dbc5e09541a2d3aa93616de3a24523b8a55",
+      "bytes": 5251
     },
     "tools/blender/archive_rug.py": {
       "sha256": "b427c1898c37c60988508a409ac88ed3eaa06917d2f9f2d3abc400291176a886",
@@ -1510,6 +1538,10 @@
       "sha256": "70e78ddbbb8ff1012ba87bc47bd096bf6391f0161bf1b3781eead787a69af9fb",
       "bytes": 937
     },
+    "tools/blender/detail_a85.py": {
+      "sha256": "cc884d1cb20ea74a942654152cea758fa3e82c3bdcddfdf77cdc348b45ce4b77",
+      "bytes": 4823
+    },
     "tools/blender/export_a3.py": {
       "sha256": "2ef3a216f067210f1102b71b1c324877dfb76e40fa73b8847b26b3f0f70043dd",
       "bytes": 584
@@ -1522,6 +1554,10 @@
       "sha256": "de969069497217994f8ed41fdf77a985084e3699b942358285f8ad619891b4df",
       "bytes": 716
     },
+    "tools/blender/fetch_a85.py": {
+      "sha256": "ac629d36f0b6b84c4e90eb5a2fc51bc9f0c05f9a225333029dd37be33f3d9cf7",
+      "bytes": 404
+    },
     "tools/blender/fetch_interior_assets.py": {
       "sha256": "059d704d7919921187e182accf6ca22ad76ff6ea3d0e258718b448c25b9f3acd",
       "bytes": 2468
@@ -1533,6 +1569,10 @@
     "tools/blender/finish.py": {
       "sha256": "6fa59c4ce2b88306c3ead70a4fccb2a6975980bd962af186faeff3495f8a85f1",
       "bytes": 3863
+    },
+    "tools/blender/finishes_a85.py": {
+      "sha256": "becd331507f7d51f368e443d18cb9b52ec467a01613cafb7674dccc616a43b0d",
+      "bytes": 5774
     },
     "tools/blender/fittings.py": {
       "sha256": "e60252cb34f7aed55bfe1308234368998b9fb7d418a8f33ba7275a8c251ab1c4",
@@ -1594,6 +1634,10 @@
       "sha256": "42135344f929bddb795c344a1647e82640c198b8bfaf9b748d099fa9541f7e61",
       "bytes": 2607
     },
+    "tools/blender/props_a85.py": {
+      "sha256": "2f02dca0936a0263bc0eeaeb87eda1a2a885c786e8ebc7c83b5c6a080d31f6f0",
+      "bytes": 11366
+    },
     "tools/blender/render_a3.py": {
       "sha256": "1eab2915e9dd4b230d78e607668f3b4a18cfa34f9abbac1edc901c2930c02ad8",
       "bytes": 7964
@@ -1650,6 +1694,10 @@
       "sha256": "484c9d8cf5b635dae3a55cd46ae3b9d8d728cb8fd2c3fbf476478de6291fea47",
       "bytes": 18802
     },
+    "tools/blender/stage_a85.py": {
+      "sha256": "ac13dc686865afe9ce7117c8dab1c1972507580e72a4641b7c74828ef330fc2b",
+      "bytes": 11856
+    },
     "tools/blender/surfaces.py": {
       "sha256": "7caddd2aed4378180ccbc5ee2978f1f8b2ae0f35e060cb26e49b8707a74ff3ba",
       "bytes": 3283
@@ -1695,8 +1743,8 @@
       "bytes": 1091
     },
     "tools/visual/a3-cameras.json": {
-      "sha256": "1fcb239417df3cdd54d7cf7709b5e8b397a7592377469ff4c74611256306eb66",
-      "bytes": 8667
+      "sha256": "7dc5c01c494ff09da1320dd93a8c283732f797c9b0a7ceae8278655b57b9ae9a",
+      "bytes": 11410
     },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
@@ -1785,6 +1833,50 @@
         ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/004",
         ".snapshot/parts/b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73/005"
       ]
+    },
+    "web/assets/details-a85/bed-frame.jpg": {
+      "sha256": "9d916815404e54d3f16337fe87fb432edc52df262daeeb94ee5753ae7b08b6d5",
+      "bytes": 202521
+    },
+    "web/assets/details-a85/bed-sheet.jpg": {
+      "sha256": "a3f9c4ad9978b0c2f9e289e8c64c3626c5c465f890b67833e23f26e177bc01fc",
+      "bytes": 84698
+    },
+    "web/assets/details-a85/bedroom-storm.rgba16f": {
+      "sha256": "60f65d22d3ae7c2fa022faa897a6fc62de746d3095ad651cbb1e4f06725cebcf",
+      "bytes": 65536
+    },
+    "web/assets/details-a85/calibration.json": {
+      "sha256": "8347973919655a03c6e7d5ed23d4d84ccce08226ff759cf93ae846da257b38b6",
+      "bytes": 2235
+    },
+    "web/assets/details-a85/coffee.jpg": {
+      "sha256": "5e50ebb0126382f1954628e123b72e3f1881419821ca0e7c4578b0dc1f6adea7",
+      "bytes": 47422
+    },
+    "web/assets/details-a85/details.glb": {
+      "sha256": "e1e0fb4dc81c12b507a80f95d630844a49f0ccb1d631fe7d4a9af2e53bbc12d8",
+      "bytes": 5095920
+    },
+    "web/assets/details-a85/kitchen-night.rgba16f": {
+      "sha256": "18e3ae60ad7346558e7f570c815ca918434b59fb738ab045a9ea295d0beddbaa",
+      "bytes": 65536
+    },
+    "web/assets/details-a85/layout.json": {
+      "sha256": "7dbe4238c4adc8c0fd4be901c5663a5321a8077eabf2ecd3d18bd85c4ce909d3",
+      "bytes": 3826
+    },
+    "web/assets/details-a85/main-storm.rgba16f": {
+      "sha256": "d16a6d74ec8da6de4d6134badf06f6971f51cc864b1b46f746340f99c31ea616",
+      "bytes": 65536
+    },
+    "web/assets/details-a85/night.rgba16f": {
+      "sha256": "750ae1986e013a0a88f48a334ef66a23e57c68656aacdcda6e4e068dcfd85fa6",
+      "bytes": 182784
+    },
+    "web/assets/details-a85/pages.jpg": {
+      "sha256": "802b55c57eb02f63c6612f37617fac062e427f76ca7ef0298983188da13c8c5a",
+      "bytes": 80426
     },
     "web/assets/floor-ao.png": {
       "sha256": "4ecf16b9b97b1c3edd5a765afe6fc6899f16b02c8d3b387e216873d6a9607851",
@@ -1926,6 +2018,10 @@
       "sha256": "d99149cb8df943351c04793ce4720f351b0ec035192e41145e54bb119bbfcc6d",
       "bytes": 2574
     },
+    "web/details-a85.js": {
+      "sha256": "960ef8b4e04a332a88d7c7e3d64f34f796eb2071be3b4d32690bd1f2bdb32c50",
+      "bytes": 5260
+    },
     "web/ground-material.js": {
       "sha256": "59502af1980f570e12c850cebd83d0fdc45faf9b453a0b4df091a04d1ac653be",
       "bytes": 3111
@@ -1939,12 +2035,12 @@
       "bytes": 1918
     },
     "web/lighting-a4.js": {
-      "sha256": "8386c8cda2b0735e446c30c2736c390a410dafea43e764e38e8870f0ca66e087",
-      "bytes": 17143
+      "sha256": "4222135e20a2cca7abeddcba7e645fe632557a7e960aa7439c19f7294c623303",
+      "bytes": 17194
     },
     "web/lighting-house.js": {
-      "sha256": "4fa7dbbfb58ce1dab28e78d2fa89c9da0c34ae05d2a80510c2f3246e75c612e4",
-      "bytes": 9338
+      "sha256": "a3010b67d43e6efcddcfffde830f36c0b9455ba95d8c141dc04dc559152c1961",
+      "bytes": 9753
     },
     "web/look.json": {
       "sha256": "930eb9fe0c0db69c8e4abdb0d08a84717a94abf951090fea1ead30977d2c4663",
@@ -1963,8 +2059,8 @@
       "bytes": 3843
     },
     "web/scene.js": {
-      "sha256": "7da7e050d543934ab605b6236395707804cfbfa4031ce97673ffe60f787b9b90",
-      "bytes": 15497
+      "sha256": "da6e44d67846797c4051f5ff7500e636336f58951b79cfff853349f45b830bdd",
+      "bytes": 16898
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",
@@ -2003,8 +2099,8 @@
       "bytes": 3246
     },
     "web/water-a7.js": {
-      "sha256": "1c07e7c408233c4bb83df1d627822c76534d63c882a96677bf10e0ad26a3c7d9",
-      "bytes": 11229
+      "sha256": "631963f984a748ce1b63ebd807b65c34655e4a74498357656880265b4378cc76",
+      "bytes": 11350
     },
     "web/water.js": {
       "sha256": "82988973dbfc20917a904774ecdf70876de038de9d3d9860704c2f13340e38af",
@@ -2015,8 +2111,8 @@
       "bytes": 2891
     },
     "web/windows-a6.js": {
-      "sha256": "a1cbf5852f192e9d3dc3a174bcd12dafb74093e273e8dfc3d3c1fe6e48cd91ab",
-      "bytes": 12839
+      "sha256": "0476adcaed45cfd411e96a7ea4d63bd2fbcf48c10eb864cba05c88517efe413e",
+      "bytes": 13120
     },
     "启动试玩.command": {
       "sha256": "12e29e4c51c2324872586acd8886b43e2c6c15817454aab75fcb744f3ef32b0d",

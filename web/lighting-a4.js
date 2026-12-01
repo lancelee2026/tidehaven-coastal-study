@@ -304,12 +304,12 @@ function bindProbes(material, volume, contact, day, floorReceiver, shaderSource,
   };
 }
 
-export async function createA4Lighting(renderer, wholeHouse, artPass) {
+export async function createA4Lighting(renderer, wholeHouse, artPass, detailAssets) {
   const house = wholeHouse ? await import('./lighting-house.js') : null;
   const [probes, reflection, nightReflection] = await Promise.all([
-    house ? house.loadHouseProbes(halfFloats, linearHalfTexture, artPass) : loadProbes(),
+    house ? house.loadHouseProbes(halfFloats, linearHalfTexture, artPass, detailAssets) : loadProbes(),
     loadReflection(renderer, ASSETS + 'kitchen.rgba16f', 256, 128),
-    house ? loadReflection(renderer, 'assets/'+(artPass?'lighting-a5':'lighting-a41')+'/kitchen-night.rgba16f', 128, 64) : null
+    house ? loadReflection(renderer, (detailAssets??'assets/'+(artPass?'lighting-a5':'lighting-a41')+'/')+'kitchen-night.rgba16f', 128, 64) : null
   ]);
   const [west, east, south, north] = house ? probes.layout.envelope : [ROOM.west, ROOM.east, ROOM.south, ROOM.north];
   const room = {west, east, south, north};
@@ -330,7 +330,7 @@ export async function createA4Lighting(renderer, wholeHouse, artPass) {
     if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
     bounds.copy(object.geometry.boundingBox).applyMatrix4(object.matrixWorld);
     if (!bounds.intersectsBox(region)) return false;
-    const inKitchen = /^(A3|A5) \|/.test(sourceLabel(object)) && bounds.max.z < -6.25;
+    const inKitchen = /^(A3|A5|A85) \|/.test(sourceLabel(object)) && bounds.max.z < -6.25;
     if (REFLECTORS.test(material.name) && (!house || inKitchen)) {
       if (house) {
         if (!kitchenClones.has(material)) kitchenClones.set(material, material.clone());

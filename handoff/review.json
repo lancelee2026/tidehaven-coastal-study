@@ -1,28 +1,32 @@
 {
-  "task": "HS09-T01.6.9-A8",
+  "task": "HS09-T01.6.9-A8.5",
   "review_status": "PARTIAL",
-  "local_source_commit": "21607ec460d236863047c920b08c2798153ce4e7",
+  "local_source_commit": "0b2763f7500a974feee31a1b390fa464f4414661",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
   "development_baseline": {
-    "task": "HS09-T01.6.8-A7",
-    "remote_commit": "d894b321afd70c2f018337648e7c31dee68f6174",
-    "local_source_commit": "9fb68fc79b7df890b4e90f510cc5e8955301a3dd",
-    "review_status": "external review recognized major ocean, sky, horizon and storm improvements; final owner acceptance pending",
+    "task": "HS09-T01.6.9-A8",
+    "remote_commit": "76ccb820c80dc793eb49238907a88e75db27da92",
+    "local_source_commit": "21607ec460d236863047c920b08c2798153ce4e7",
+    "review_status": "PARTIAL; owner acceptance pending",
+    "play_url": "http://127.0.0.1:4205/",
     "screenshots": "handoff/review.json"
   },
-  "play_url": "http://127.0.0.1:4205/",
-  "a7_comparison_play_url": "http://127.0.0.1:4205/?interior=a7",
-  "a6_comparison_play_url": "http://127.0.0.1:4205/?interior=a6",
-  "a5_comparison_play_url": "http://127.0.0.1:4205/?interior=a5",
-  "a41_comparison_play_url": "http://127.0.0.1:4205/?interior=a41",
-  "a4_comparison_play_url": "http://127.0.0.1:4205/?lighting=a4",
-  "a3_comparison_play_url": "http://127.0.0.1:4205/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4205/?interior=a",
+  "play_url": "http://127.0.0.1:4206/",
+  "a8_comparison_play_url": "http://127.0.0.1:4206/?interior=a8",
+  "a7_comparison_play_url": "http://127.0.0.1:4206/?interior=a7",
+  "a6_comparison_play_url": "http://127.0.0.1:4206/?interior=a6",
+  "a5_comparison_play_url": "http://127.0.0.1:4206/?interior=a5",
+  "a41_comparison_play_url": "http://127.0.0.1:4206/?interior=a41",
+  "a4_comparison_play_url": "http://127.0.0.1:4206/?lighting=a4",
+  "a3_comparison_play_url": "http://127.0.0.1:4206/?lighting=a3",
+  "rollback_play_url": "http://127.0.0.1:4206/?interior=a",
   "render_modes": {
+    "a85_day_runtime": "Three.js r185 / WebGL / fitted A8.5 details / A8 daytime, coast, sky and weather",
+    "a85_storm_runtime": "Three.js r185 / WebGL / Cycles-calibrated A8.5 night probes, near-field fixture reflections and layered hearth / A6 glazing and A8 coast",
     "a8_day_runtime": "Three.js r185 / WebGL / A7 daylight and sea / A8 native coastal plants, tree LOD, scan rocks and local terrain",
     "a8_storm_runtime": "Three.js r185 / WebGL / A6 wet glazing and sheltered rain / A7 storm / A8 wet sand, darkened rock and weather landmarks",
     "a7_runtime": "Original A7 ocean, sky and weather; original outdoor placements, ground, porch and props",
@@ -37,33 +41,33 @@
   "camera_poses": "tools/visual/a3-cameras.json",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_a8_garden_close_day.jpg",
-      "mode": "a8_day_runtime",
-      "camera": "15_garden_close",
-      "weather": "day"
-    },
-    {
-      "path": "handoff/screenshots/02_a8_tree_up_day.jpg",
-      "mode": "a8_day_runtime",
-      "camera": "16_tree_up",
-      "weather": "day"
-    },
-    {
-      "path": "handoff/screenshots/03_a8_coast_close_day.jpg",
-      "mode": "a8_day_runtime",
-      "camera": "17_coast_close",
-      "weather": "day"
-    },
-    {
-      "path": "handoff/screenshots/04_a8_porch_storm.jpg",
+      "path": "handoff/screenshots/01_a8_whole_house_storm.jpg",
       "mode": "a8_storm_runtime",
-      "camera": "13_porch_storm",
+      "camera": "19_whole_house_storm",
       "weather": "storm"
     },
     {
-      "path": "handoff/screenshots/05_a8_livingroom_day.jpg",
-      "mode": "a8_day_runtime",
-      "camera": "18_bouquet_close",
+      "path": "handoff/screenshots/02_a85_whole_house_storm.jpg",
+      "mode": "a85_storm_runtime",
+      "camera": "19_whole_house_storm",
+      "weather": "storm"
+    },
+    {
+      "path": "handoff/screenshots/03_a85_hearth_storm.jpg",
+      "mode": "a85_storm_runtime",
+      "camera": "20_hearth_side_storm",
+      "weather": "storm"
+    },
+    {
+      "path": "handoff/screenshots/04_a85_desk_day.jpg",
+      "mode": "a85_day_runtime",
+      "camera": "21_desk_detail_day",
+      "weather": "day"
+    },
+    {
+      "path": "handoff/screenshots/05_a85_shutters_day.jpg",
+      "mode": "a85_day_runtime",
+      "camera": "22_shutters_day",
       "weather": "day"
     }
   ]

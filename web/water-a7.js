@@ -225,13 +225,14 @@ export function bindMarineFog(material, horizon) {
   };
 }
 
-export function bindPorchEnamel(material, position) {
+export function bindPorchEnamel(material, position, strength=1) {
   const key = material.customProgramCacheKey();
   const previous = material.onBeforeCompile;
   material.customProgramCacheKey=()=>key+'|A7 porch self-light';
   material.onBeforeCompile=function(shader,renderer) {
     previous.call(this,shader,renderer);
     shader.uniforms.porchLamp={value:position};
+    shader.uniforms.porchSelfStrength={value:strength};
     const pointLight='getPointLightInfo( pointLight, geometryPosition, directLight );';
     const lights=T.ShaderChunk.lights_fragment_begin.replace(pointLight,`
       ${pointLight}
@@ -239,10 +240,10 @@ export function bindPorchEnamel(material, position) {
         // Approximate the bulb's finite size and occlusion by the socket.
         // Only the enamel receives this correction. The pergola stays lit.
         float fixtureDistance=length(geometryPosition-pointLight.position);
-        directLight.color*=min(1.,.027+.46*fixtureDistance*fixtureDistance);
+        directLight.color*=min(1.,(.027+.46*fixtureDistance*fixtureDistance)*porchSelfStrength);
       }
     `);
-    shader.fragmentShader='uniform vec3 porchLamp;\n'+shader.fragmentShader.replace('#include <lights_fragment_begin>',lights);
+    shader.fragmentShader='uniform vec3 porchLamp; uniform float porchSelfStrength;\n'+shader.fragmentShader.replace('#include <lights_fragment_begin>',lights);
   };
 }
 

@@ -3,8 +3,8 @@ import * as T from 'three';
 const PATH = 'assets/windows-a6/';
 const WIDTH = 128, HEIGHT = 64;
 
-async function panorama(file) {
-  const response = await fetch(PATH+file);
+async function panorama(file, path=PATH) {
+  const response = await fetch(path+file);
   if (!response.ok) throw Error('Missing window reflection: '+file);
   const bytes = new DataView(await response.arrayBuffer());
   const count = WIDTH*HEIGHT*4;
@@ -24,11 +24,11 @@ async function layout() {
   return response.json();
 }
 
-export async function loadA6Windows(models) {
+export async function loadA6Windows(models, detailAssets) {
   const [survey,textiles,mainDay,mainStorm,bedDay,bedStorm] = await Promise.all([
     layout(),models.loadAsync(PATH+'textiles.glb'),
-    panorama('main-day.rgba16f'),panorama('main-storm.rgba16f'),
-    panorama('bedroom-day.rgba16f'),panorama('bedroom-storm.rgba16f'),
+    panorama('main-day.rgba16f'),panorama('main-storm.rgba16f',detailAssets),
+    panorama('bedroom-day.rgba16f'),panorama('bedroom-storm.rgba16f',detailAssets),
   ]);
   return {survey,textiles:textiles.scene,
     reflections:{main:[mainDay,mainStorm],bedroom:[bedDay,bedStorm]}};
@@ -117,7 +117,7 @@ varying float vKey;
 varying vec3 vWorld;
 uniform vec3 outward, tangent, probe, roomLow, roomHigh;
 uniform sampler2D localReflection, outdoorReflection;
-uniform vec3 lightPos[4], lightColor[4];
+uniform vec3 lightPos[REFLECTION_LIGHTS], lightColor[REFLECTION_LIGHTS];
 uniform float storm, clock;
 
 float h(vec2 v) {
@@ -198,7 +198,7 @@ void main() {
     if (storm>.5) {
       // Broadened reflections of the actual fixtures. Tiny droplet normals
       // see a different part of these lobes than the flat dry surface.
-      for (int i=0;i<4;i++) {
+      for (int i=0;i<REFLECTION_LIGHTS;i++) {
         vec3 delta = lightPos[i]-vWorld;
         float facing = max(0.,dot(ray,normalize(delta)));
         color += lightColor[i]*exp2(-56.*(1.-facing))/(1.+.52*dot(delta,delta));
@@ -261,14 +261,16 @@ function bindSheer(material) {
 export function windowSurfaces(scene,a6,sky,squall,storm,fixtures) {
   const group = new T.Group();
   const panesById = new Map();
-  const reflectedLights=[1,3,4,6].map(index=>fixtures[index]);
+  const reflectedLights=fixtures[0].id ? fixtures.filter(p=>p.reflect || ['dining','porch','bedside','floor'].includes(p.id)):
+    [1,3,4,6].map(index=>fixtures[index]);
   const lightPos={value:reflectedLights.map(light=>new T.Vector3().fromArray(light.position))};
-  const lightColor={value:reflectedLights.map(light=>new T.Color(light.color).multiplyScalar(light.intensity*.48))};
+  const lightColor={value:reflectedLights.map(light=>new T.Color(light.color).multiplyScalar(light.intensity*(light.reflect??.48)))};
   a6.survey.windows.forEach((window,i)=>{
     if (!window.closed) return;
     const reflection = a6.survey.probes[window.room];
     const outward = new T.Vector3().fromArray(window.normal);
     const material = new T.ShaderMaterial({
+      defines:{REFLECTION_LIGHTS:reflectedLights.length},
       transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
       vertexShader:vertex,fragmentShader:fragment,
       uniforms:{outward:{value:outward}, tangent:{value:new T.Vector3(outward.z,0,-outward.x)},
