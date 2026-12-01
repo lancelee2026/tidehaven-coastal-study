@@ -52,20 +52,11 @@ export async function loadRegion(layout, localFromWorld, worldFromLocal, environ
   }
   if(b.version!==2 || b.encoding!==ENCODING || !(b.validProbes>0))throw new Error('Unsupported transport pack');
   const [nx,ny,nz] = b.grid;
-  const depth=nz*6*COMPONENTS.length;
   const binary = await fetch(layoutURL+b.file);
   if(!binary.ok)throw new Error('Directional texture unavailable');
   const buffer=await binary.arrayBuffer();
-  if(buffer.byteLength!==nx*ny*depth*8)throw new Error('Invalid directional texture length');
-  const values=new Uint16Array(buffer);
-  if(values.some(v=>(v&0x8000)!==0 || (v&0x7c00)===0x7c00))throw new Error('Invalid radiance values');
-  const field=new T.Data3DTexture(values,nx,ny,depth);
-  field.format=T.RGBAFormat;
-  field.type=T.HalfFloatType;
-  field.minFilter=field.magFilter=T.LinearFilter;
-  field.colorSpace=T.NoColorSpace;
-  field.unpackAlignment=1;
-  field.needsUpdate=true;
+  const field=createDirectionTexture(b.grid,buffer);
+  const values=field.image.data;
   const def=layout.def.region;
   const uniforms = {
     teField:{value:field}, teLocal:{value:localFromWorld},
@@ -122,6 +113,23 @@ export async function loadRegion(layout, localFromWorld, worldFromLocal, environ
   return {uniforms, select, sample, bytes:buffer.byteLength, metadata:b};
 }
 
+export function createDirectionTexture(grid, buffer, zones=1) {
+  const [nx,ny,nz] = grid;
+  if (!Number.isInteger(zones) || zones<1 || zones>4) throw new Error('Unsupported transport zone count');
+  const depth=nz*6*COMPONENTS.length*zones;
+  if(buffer.byteLength!==nx*ny*depth*8)throw new Error('Invalid directional texture length');
+  const values=new Uint16Array(buffer);
+  if(values.some(v=>(v&0x8000)!==0 || (v&0x7c00)===0x7c00))throw new Error('Invalid radiance values');
+  const field=new T.Data3DTexture(values,nx,ny,depth);
+  field.format=T.RGBAFormat;
+  field.type=T.HalfFloatType;
+  field.minFilter=field.magFilter=T.LinearFilter;
+  field.colorSpace=T.NoColorSpace;
+  field.unpackAlignment=1;
+  field.needsUpdate=true;
+  return field;
+}
+
 export const regionGLSL = `
   uniform highp sampler3D teField;
   uniform vec3 teGrid,teRegionMin,teRegionMax,teSampleMin,teSampleMax,teSunRGB;
@@ -129,7 +137,30 @@ export const regionGLSL = `
   uniform vec2 tePortal,tePortalHeight,teRoof;
   uniform float teSkyComponent,teFixture,teProbeOn;
   varying vec3 teRoomPoint;
+  #ifdef TE_ZONES
+    uniform vec3 teZoneMin[TE_ZONES],teZoneMax[TE_ZONES],teZoneSampleMin[TE_ZONES],teZoneSampleMax[TE_ZONES];
+    uniform vec3 teJoinMin,teJoinMax;
+    uniform vec2 teJoinZones;
+    uniform int teJoinAxis;
+    uniform float teJoinFade;
+    int teZone(){
+      for(int i=0;i<TE_ZONES;i++){
+        vec3 side=min(teRoomPoint-teZoneMin[i],teZoneMax[i]-teRoomPoint);
+        if(min(min(side.x,side.y),side.z)>=0.)return i;
+      }
+      return -1;
+    }
+    bool teInJoin(){
+      return teJoinFade>0. && all(greaterThanEqual(teRoomPoint,teJoinMin)) && all(lessThanEqual(teRoomPoint,teJoinMax));
+    }
+  #endif
   float teRegionWeight(){
+    #ifdef TE_ZONES
+      if(teInJoin())return 1.;
+      int i=teZone();
+      if(i<0)return 0.;
+      return smoothstep(0.,.22,teZoneMax[i].z-teRoomPoint.z);
+    #else
     vec3 border=min(teRoomPoint-teRegionMin,teRegionMax-teRoomPoint);
     float roof=teRoof.x-teRoof.y*abs(teRoomPoint.z)-teRoomPoint.y;
     float side=min(border.x,min(teRoomPoint.y-teRegionMin.y,roof));
@@ -139,9 +170,14 @@ export const regionGLSL = `
     float back=teRoomPoint.z-teRegionMin.z;
     float threshold=mix(smoothstep(-.035,.094,front),smoothstep(-.19,.36,front),portal);
     return smoothstep(-.035,.094,min(side,back))*threshold;
+    #endif
   }
   vec3 teProbe(vec3 at,float layer){
-    vec3 uv=(at+vec3(.5,.5,.5+teGrid.z*layer))/(teGrid*vec3(1.,1.,30.));
+    float extent=30.;
+    #ifdef TE_ZONES
+      extent*=float(TE_ZONES);
+    #endif
+    vec3 uv=(at+vec3(.5,.5,.5+teGrid.z*layer))/(teGrid*vec3(1.,1.,extent));
     vec4 v=texture(teField,uv);
     return v.rgb/max(v.a,.001);
   }
@@ -152,11 +188,28 @@ export const regionGLSL = `
       weights.y*teProbe(at,layer+(n.y<0.?3.:2.))+
       weights.z*teProbe(at,layer+(n.z<0.?5.:4.));
   }
+  vec3 teCompose(vec3 at,vec3 n,float componentOffset){
+    vec3 L=teDirection(at,n,teSkyComponent+componentOffset);
+    if(max(max(teSunRGB.r,teSunRGB.g),teSunRGB.b)>0.)L+=teSunRGB*teDirection(at,n,3.+componentOffset);
+    if(teFixture>0.)L+=teFixture*teDirection(at,n,4.+componentOffset);
+    return L;
+  }
+  #ifdef TE_ZONES
+    vec3 teInZone(int zone,vec3 n){
+      vec3 at=clamp((teRoomPoint-teZoneSampleMin[zone])/(teZoneSampleMax[zone]-teZoneSampleMin[zone]),0.,1.)*(teGrid-1.);
+      return teCompose(at,n,float(zone)*5.);
+    }
+  #endif
   vec3 teRadiance(vec3 worldNormal){
     vec3 n=normalize(teNormalLocal*worldNormal);
-    vec3 at=clamp((teRoomPoint-teSampleMin)/(teSampleMax-teSampleMin),0.,1.)*(teGrid-1.);
-    vec3 L=teDirection(at,n,teSkyComponent);
-    if(max(max(teSunRGB.r,teSunRGB.g),teSunRGB.b)>0.)L+=teSunRGB*teDirection(at,n,3.);
-    if(teFixture>0.)L+=teFixture*teDirection(at,n,4.);
-    return L;
+    #ifdef TE_ZONES
+      if(teInJoin()){
+        float blend=smoothstep(teJoinMin[teJoinAxis],teJoinMax[teJoinAxis],teRoomPoint[teJoinAxis]);
+        return mix(teInZone(int(teJoinZones.x),n),teInZone(int(teJoinZones.y),n),blend);
+      }
+      return teInZone(max(0,teZone()),n);
+    #else
+      vec3 at=clamp((teRoomPoint-teSampleMin)/(teSampleMax-teSampleMin),0.,1.)*(teGrid-1.);
+      return teCompose(at,n,0.);
+    #endif
   }`;

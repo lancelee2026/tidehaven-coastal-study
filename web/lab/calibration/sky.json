@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "resolution": [128, 64],
+  "sunDirection": [-2, 4, 3],
+  "groundReflectance": [0.15, 0.17, 0.14],
+  "modes": {
+    "day": {"model":"clear-relative","skyHorizontal":[1.05,1.27,1.65],"sunNormal":[3.15,2.82,2.44]},
+    "overcast": {"model":"cie-traditional-overcast","skyHorizontal":[0.74,0.82,0.93],"sunNormal":[0,0,0]},
+    "night": {"model":"uniform-moonless","skyHorizontal":[0.0032,0.0040,0.0055],"sunNormal":[0,0,0]}
+  }
+}

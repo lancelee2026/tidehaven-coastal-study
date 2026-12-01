@@ -3,7 +3,7 @@ import {regionGLSL} from './region.js';
 import {contactGLSL} from './contact.js';
 
 export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
-export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact']);
+export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse']);
 
 export function createMaterialBinding(environment, region, contact) {
   const diagnostic = {value: 0};
@@ -50,8 +50,9 @@ export function createMaterialBinding(environment, region, contact) {
       emitters.push(material);
     }
 
-    material.customProgramCacheKey = () => 'te02-pbr-transport-' + kind;
+    material.customProgramCacheKey = () => 'te02-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0);
     material.onBeforeCompile = shader => {
+      if (region.zoneCount) shader.defines = {...shader.defines, TE_ZONES:region.zoneCount};
       Object.assign(shader.uniforms, region.uniforms, contact.uniforms, {teWet: environment.state.wet, teDebug: diagnostic});
       shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', `
@@ -96,6 +97,7 @@ export function createMaterialBinding(environment, region, contact) {
           if(teDebug==4.) outgoingLight=reflectedLight.directDiffuse+reflectedLight.directSpecular;
           if(teDebug==5.) outgoingLight=reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular;
           if(teDebug==8.) outgoingLight=reflectedLight.indirectDiffuse;
+          if(teDebug==10.) outgoingLight=reflectedLight.directDiffuse;
           #include <opaque_fragment>
         `);
     };
@@ -108,9 +110,9 @@ export function createMaterialBinding(environment, region, contact) {
   function inspect(mode) {
     if (!diagnostics.includes(mode)) throw new Error('Unknown diagnostics mode');
     diagnostic.value = diagnostics.indexOf(mode);
-    region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' ? 0 : 1;
+    region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' || mode === 'direct-diffuse' ? 0 : 1;
     environment.direct.value = mode !== 'indirect' && mode !== 'diffuse-only';
-    environment.indirect.value = mode !== 'direct';
+    environment.indirect.value = mode !== 'direct' && mode !== 'direct-diffuse';
     environment.refresh();
   }
   return {bind, refresh, inspect, materials};

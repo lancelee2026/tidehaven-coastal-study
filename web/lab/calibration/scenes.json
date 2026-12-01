@@ -1,0 +1,159 @@
+{
+  "resolution": [600, 360],
+  "relativeTolerance": 0.05,
+  "absoluteTolerance": 0.0002,
+  "colorTolerance": 0.002,
+  "scenes": {
+    "analytic": {
+      "label": "解析照明",
+      "caseColors":{"white-hdr":{"lambert":[1,1,1]}},
+      "camera": {"at":[0,0,7],"target":[0,0,0],"fov":40},
+      "objects": [{"id":"lambert","shape":"plane","size":[7,4.4],"at":[0,0,0],"color":[0.18,0.18,0.18],"lambert":true}],
+      "cases": {
+        "dark": [],
+        "normal": [{"kind":"sun","at":[0,0,2],"strength":5}],
+        "cosine": [{"kind":"sun","at":[1.732050808,0,1],"strength":5}],
+        "point-near": [{"kind":"point","at":[0,0,1],"strength":5}],
+        "point-far": [{"kind":"point","at":[0,0,2],"strength":5}],
+        "spot-axis": [{"kind":"spot","at":[0,0,2],"target":[0,0,0],"strength":5,"angle":0.8}],
+        "spot-shoulder": [{"kind":"spot","at":[0,0,2],"target":[1.12928495,0,0.34932877],"strength":5,"angle":0.8,"penumbra":0.49}],
+        "spot-outside": [{"kind":"spot","at":[0,0,2],"target":[1.69366369,0,0.93627856],"strength":5,"angle":0.8,"penumbra":0.49}],
+        "white-hdr": [{"kind":"sun","at":[0,0,2],"strength":30}],
+        "source-a": [{"kind":"sun","at":[0,0,2],"strength":4,"color":[1,0.25,0.1]}],
+        "source-b": [{"kind":"point","at":[0,0,2],"strength":7,"color":[0.15,0.35,1]}],
+        "sum": [{"kind":"sun","at":[0,0,2],"strength":4,"color":[1,0.25,0.1]},{"kind":"point","at":[0,0,2],"strength":7,"color":[0.15,0.35,1]}]
+      }
+    },
+    "color": {
+      "label": "线性色卡",
+      "camera": {"at":[0,0,7],"target":[0,0,0],"fov":40},
+      "objects": [
+        {"id":"black","shape":"plane","size":[0.95,3],"at":[-3,0,0],"color":[0,0,0],"constant":true},
+        {"id":"linear-gray","shape":"plane","size":[0.95,3],"at":[-1.8,0,0],"color":[0.18,0.18,0.18],"constant":true},
+        {"id":"srgb-gray","shape":"plane","size":[0.95,3],"at":[-0.6,0,0],"color":[1,1,1],"constant":true,"texel":[128,128,128],"textureSpace":"srgb"},
+        {"id":"data-gray","shape":"plane","size":[0.95,3],"at":[0.6,0,0],"color":[1,1,1],"constant":true,"texel":[128,128,128],"textureSpace":"linear"},
+        {"id":"white","shape":"plane","size":[0.95,3],"at":[1.8,0,0],"color":[1,1,1],"constant":true},
+        {"id":"hdr","shape":"plane","size":[0.95,3],"at":[3,0,0],"color":[4,2,0.25],"constant":true}
+      ],
+      "cases":{"display":[]}
+    },
+    "cornell": {
+      "label":"Cornell 漫反射盒",
+      "defaultChannel":"beauty",
+      "camera":{"at":[0,1.3,5.8],"target":[0,1.2,0],"fov":43},
+      "objects":[
+        {"id":"floor","shape":"box","at":[0,-0.08,0],"size":[4.1,0.16,4],"color":[0.72,0.72,0.72],"lambert":true},
+        {"id":"ceiling","shape":"box","at":[0,2.8,0],"size":[4.1,0.1,4],"color":[0.72,0.72,0.72],"lambert":true},
+        {"id":"back","shape":"box","at":[0,1.4,-2],"size":[4.1,2.8,0.12],"color":[0.72,0.72,0.72],"lambert":true},
+        {"id":"left","shape":"box","at":[-2,1.4,0],"size":[0.12,2.8,4],"color":[0.59,0.04,0.032],"lambert":true},
+        {"id":"right","shape":"box","at":[2,1.4,0],"size":[0.12,2.8,4],"color":[0.048,0.45,0.11],"lambert":true},
+        {"id":"tall","shape":"box","at":[-0.68,0.63,-0.55],"size":[0.84,1.26,0.84],"yaw":0.2,"color":[0.55,0.55,0.55],"lambert":true},
+        {"id":"short","shape":"box","at":[0.73,0.38,0.35],"size":[0.9,0.76,0.86],"yaw":-0.33,"color":[0.55,0.55,0.55],"lambert":true}
+      ],
+      "shadows":true, "bounces":6,
+      "cases":{"on":[{"kind":"point","at":[0,2.56,-0.12],"strength":8,"radius":0.15,"shadow":true}],"off":[]},
+      "transport":{"grid":[7,5,7],"min":[-1.83,0.13,-1.83],"max":[1.83,2.63,1.83],
+        "bounds":[[-2.3,-0.25,-2.3],[2.3,3.1,2.3]],"bakeCase":"on"}
+    },
+    "matrix": {
+      "label":"PBR 球体与白炉",
+      "camera":{"at":[0,0,8.1],"target":[0,0,0],"fov":38},
+      "environment":[0.7,0.7,0.7],
+      "objects":[
+        {"id":"dielectric-gloss","shape":"sphere","at":[-3,0,0],"radius":0.62,"color":[0.4,0.4,0.4],"roughness":0.1,"metalness":0},
+        {"id":"dielectric-rough","shape":"sphere","at":[-1.5,0,0],"radius":0.62,"color":[0.4,0.4,0.4],"roughness":0.75,"metalness":0},
+        {"id":"metal-gloss","shape":"sphere","at":[0,0,0],"radius":0.62,"color":[0.71,0.32,0.1],"roughness":0.1,"metalness":1},
+        {"id":"metal-rough","shape":"sphere","at":[1.5,0,0],"radius":0.62,"color":[0.71,0.32,0.1],"roughness":0.75,"metalness":1},
+        {"id":"mirror","shape":"sphere","at":[3,0,0],"radius":0.62,"color":[1,1,1],"roughness":0.035,"metalness":1}
+      ],
+      "bounces":6,
+      "cases":{"furnace":[],"direct":[{"kind":"sun","at":[0.3,1,1],"strength":3}]}
+    },
+    "shadows": {
+      "label":"遮挡距离与半影",
+      "camera":{"at":[5,5,7],"target":[0,0,0],"fov":39},
+      "objects":[
+        {"id":"surface","shape":"box","at":[0,-0.08,0],"size":[8,0.16,5],"color":[0.55,0.55,0.55],"lambert":true},
+        {"id":"touch","shape":"box","at":[-1.6,0.33,0],"size":[0.59,0.66,0.78],"color":[0.14,0.14,0.14],"lambert":true},
+        {"id":"raised","shape":"box","at":[0,0.82,0],"size":[0.59,0.36,0.78],"color":[0.14,0.14,0.14],"lambert":true},
+        {"id":"high","shape":"box","at":[1.6,1.33,0],"size":[0.59,0.36,0.78],"color":[0.14,0.14,0.14],"lambert":true}
+      ],
+      "shadows":true,
+      "cases":{"small":[{"kind":"point","at":[-0.2,4,2],"strength":25,"radius":0.025,"shadow":true}],
+               "large":[{"kind":"point","at":[-0.2,4,2],"strength":25,"radius":0.32,"shadow":true}]}
+    },
+    "transmission": {
+      "label":"玻璃与反射样件",
+      "camera":{"at":[0,0.65,7.8],"target":[0,0,0],"fov":38},
+      "environment":[0.46,0.54,0.65],
+      "objects":[
+        {"id":"skywall","shape":"plane","at":[0,0,-1.5],"size":[7.5,2.8],"color":[0.05,0.36,0.65],"constant":true},
+        {"id":"reference-light","shape":"plane","at":[0,-0.33,-1.45],"size":[7.4,0.42],"color":[0.9,0.62,0.24],"constant":true},
+        {"id":"clear","shape":"box","at":[-2.25,0,0],"size":[1.25,1.7,0.055],"color":[1,1,1],"roughness":0.0,"transmission":1,"ior":1.5},
+        {"id":"frost","shape":"box","at":[-0.75,0,0],"size":[1.25,1.7,0.055],"color":[1,1,1],"roughness":0.42,"transmission":1,"ior":1.5},
+        {"id":"metal","shape":"sphere","at":[0.75,0,0],"radius":0.63,"color":[0.45,0.35,0.28],"roughness":0.16,"metalness":1},
+        {"id":"wet","shape":"sphere","at":[2.25,0,0],"radius":0.63,"color":[0.15,0.1,0.06],"roughness":0.24,"coat":1,"coatRoughness":0.12}
+      ],
+      "bounces":8,
+      "cases":{"normal":[],"oblique":[]},
+      "cameraCases":{"oblique":{"at":[5.8,0.65,5.8],"target":[0,0,0],"fov":38}}
+    },
+    "sky-axes": {
+      "label":"物理天空方向",
+      "camera":{"at":[0,1,0],"target":[-2,2.8,3],"fov":40},
+      "objects":[],
+      "cases":{"day-toward":[],"day-away":[],"overcast":[],"night":[]},
+      "cameraCases":{"day-away":{"at":[0,1,0],"target":[2,2.8,-3],"fov":40}},
+      "skyCases":{
+        "day-toward":{"weather":"day","visible":true},
+        "day-away":{"weather":"day","visible":true},
+        "overcast":{"weather":"overcast","visible":true},
+        "night":{"weather":"night","visible":true}
+      }
+    },
+    "aperture": {
+      "defaultChannel":"beauty",
+      "label":"相邻空间与开口",
+      "camera":{"at":[0,1.75,7.6],"target":[0,1.25,0],"fov":41},
+      "environment":[0.45,0.54,0.73],
+      "objects":[
+        {"id":"slab","shape":"box","at":[0,-0.08,0],"size":[7.4,0.16,5.2],"color":[0.68,0.68,0.68],"lambert":true},
+        {"id":"roof","shape":"box","at":[0,2.8,-0.45],"size":[7.1,0.16,4.25],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"rear","shape":"box","at":[0,1.4,-2.5],"size":[7,2.8,0.14],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"left","shape":"box","at":[-3.5,1.4,-0.58],"size":[0.14,2.8,4],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"right","shape":"box","at":[3.5,1.4,-0.58],"size":[0.14,2.8,4],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"partition-rear","shape":"box","at":[0,1.4,-1.35],"size":[0.15,2.8,2.35],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"partition-front","shape":"box","at":[0,1.4,1.06],"size":[0.15,2.8,0.8],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"lintel","shape":"box","at":[0,2.55,0.24],"size":[0.15,0.5,1.3],"color":[0.65,0.65,0.65],"lambert":true},
+        {"id":"door","shape":"box","at":[0,1.15,0.24],"size":[0.15,2.3,1.3],"color":[0.65,0.65,0.65],"lambert":true,"only":["sealed","sky-sealed","lamp-sealed","lamp-off"]}
+      ],
+      "shadows":true, "bounces":6,
+      "transport":{
+        "grid":[7,5,6],
+        "bakeCases":["sky-open","sky-sealed","lamp","lamp-sealed"],
+        "zones":[
+          {"min":[-3.55,-0.1,-2.55],"max":[0,2.9,1.59],"sampleMin":[-3.28,0.14,-2.27],"sampleMax":[-0.21,2.56,1.45]},
+          {"min":[0,-0.1,-2.55],"max":[3.55,2.9,1.59],"sampleMin":[0.21,0.14,-2.27],"sampleMax":[3.28,2.56,1.45]}
+        ],
+        "join":{"axis":0,"min":[-0.28,0,-0.38],"max":[0.28,2.3,0.88],"zones":[0,1],"cases":["sky-open","lamp"]}
+      },
+      "skyCases":{
+        "sky-open":{"weather":"day","environment":true},
+        "sky-sealed":{"weather":"day","environment":true},
+        "sun-only":{"weather":"day","sun":true},
+        "clear-both":{"weather":"day","environment":true,"sun":true},
+        "cal-overcast":{"weather":"overcast","environment":true},
+        "moonless":{"weather":"night","environment":true},
+        "lamp":{"weather":"night","environment":false},
+        "lamp-sealed":{"weather":"night","environment":false},
+        "lamp-off":{"weather":"night","environment":false}
+      },
+      "cases":{"sky-open":[],"sky-sealed":[],"sun-only":[],"clear-both":[],"cal-overcast":[],"moonless":[],
+               "open":[{"kind":"sun","at":[-2,4,3],"strength":3,"shadow":true}],
+               "sealed":[{"kind":"sun","at":[-2,4,3],"strength":3,"shadow":true}],
+               "lamp":[{"kind":"spot","at":[-2.3,2.6,-0.45],"target":[-2.15,0,0],"strength":16,"angle":0.86,"shadow":true}],
+               "lamp-sealed":[{"kind":"spot","at":[-2.3,2.6,-0.45],"target":[-2.15,0,0],"strength":16,"angle":0.86,"shadow":true}],
+               "lamp-off":[]}
+    }
+  }
+}

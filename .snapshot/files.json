@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "e0dea107a4c178fe40cf240518763f9c80e06def",
+  "sourceCommit": "064624a3ee87757dd334962b0c7881a39dd86492",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -11,8 +11,8 @@
       "bytes": 88
     },
     "AGENTS.md": {
-      "sha256": "fda0d5dc3d8881a5750f9faf6c7f7fe66e3b4111b0c591578c58c74d775a09c3",
-      "bytes": 3291
+      "sha256": "91e539c8e3f024f081c442cbfc6c534ba3a644575e8763298c6edb209b548bb7",
+      "bytes": 4246
     },
     "NEXT.md": {
       "sha256": "589464d8ac27027ffffb0522850c7bb8f4fb6ba41cfe5c384c26868bdb24eba9",
@@ -1455,16 +1455,20 @@
       "bytes": 459377
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "sha256": "6948bfb0a5aeaa038307a47b1f461412aff47385fe1b36caf00549f974bd9de1",
-      "bytes": 3921
+      "sha256": "a99aac2abcd654f7b6873014bc35ffed20c9184b491da41a9eaa9aed1a60cb77",
+      "bytes": 5574
+    },
+    "docs/engine/RENDERING_CONTRACT.md": {
+      "sha256": "45e6557d2b6967149d9b3a105b4f47230733dad4a2877cb38ed8b86557588461",
+      "bytes": 4187
     },
     "docs/engine/TE01-AUDIT.md": {
       "sha256": "eb9b81e0eb439dc1d3fa66bc13bcdcfecc8d2347900eba10ec81938d6c952123",
       "bytes": 11348
     },
     "docs/engine/TE02-AUDIT.md": {
-      "sha256": "b4b2c5ee2dd018efa8bf70dbe9b21146670c90e2df94542979041153197efce3",
-      "bytes": 9258
+      "sha256": "95c88c59561366ea64f163faca4b91bc282abd2ad6f3515ec9f62aacbce16d1c",
+      "bytes": 9354
     },
     "docs/engine/TE02-BROWSER.json": {
       "sha256": "bc98d4c1c558beff763de122e5922c10f93d57320076574612ccab4181d4dff9",
@@ -1474,125 +1478,217 @@
       "sha256": "2cf8a4cdb4427247f4013d723bbaf254bad4ec63fb51120b75e88afaca844ac2",
       "bytes": 17173
     },
+    "docs/engine/TE03-AUDIT.md": {
+      "sha256": "137423c93e6f87576ad82e4145266f240a5267b5987479747a8240ddc12ee180",
+      "bytes": 9121
+    },
+    "docs/engine/TE03-CAFE-LINEAR.json": {
+      "sha256": "716809d59b61ea4b2788e1a5f9f2bd788b58ee72a039ce91eb943d1d8fa448c7",
+      "bytes": 7845
+    },
+    "docs/engine/TE03-LINEAR.json": {
+      "sha256": "958104a09dfb0de0da8d74b10d75b74818bb41c25acee55d396cc31b051440ca",
+      "bytes": 60970
+    },
+    "docs/engine/TE03-PERF.json": {
+      "sha256": "06bca12545d17ec34bcf13953d7b7d91819b78d38c6f8dc010b5eb9cc3a73b2c",
+      "bytes": 6502
+    },
+    "docs/engine/TE03-STRESS.json": {
+      "sha256": "8740e42610dfe02090dcb5a940e7168c730c3e436e4f5a396f6d9997bd9689f5",
+      "bytes": 1805
+    },
+    "docs/engine/TE03-TE02-REGRESSION.json": {
+      "sha256": "ed1340aee183da4ef34afa80763ac0c24164cba845dcacc57d41d9be9f7fb6da",
+      "bytes": 8144
+    },
     "handoff/REVIEW.md": {
-      "sha256": "a4c98fdb8fcd124223f76bb467e358bfdb4069d6b1cfbdb0f9a5ae3aaebd13a9",
-      "bytes": 634
+      "sha256": "f7c61c1d965a57dccf0348780c2a9497304d4424c584025b9a68128a5fcf6036",
+      "bytes": 734
     },
     "handoff/TE02_RESUME.md": {
-      "sha256": "68d95f8edec4ec1b11b5101d06e3835c9f6be5e6191078d758601979bbb503d0",
-      "bytes": 7591
+      "sha256": "b548f3beae1d9ffedfed9edfb66495e613522f37657369d2ff5e7cb68febbc21",
+      "bytes": 7701
+    },
+    "handoff/TE03_RESUME.md": {
+      "sha256": "43552ee067f1cec8610c5d23f9731284bdc0ad90a0291bd0da4ee03c1ac7a7e5",
+      "bytes": 8930
     },
     "handoff/review.json": {
-      "sha256": "a5264f4dd5a407ba7f49b8e9699a66a20c52294d93ec056e1c6bb5ff29de469d",
-      "bytes": 3186
+      "sha256": "2b9553f6f44ad6dc4bd11894acb88cfcdec9ec353ecf9e80ec6762cb52ef4d60",
+      "bytes": 3121
     },
-    "handoff/screenshots/te02/INDEX.md": {
-      "sha256": "a4f219d94809c2ae6abd3e49dfd6f96f099c9fb9828b00c4d89c513e8c8257bb",
-      "bytes": 1742
+    "handoff/screenshots/te03/INDEX.md": {
+      "sha256": "e83314fbc2615780715c456148d64dec2f4ea219159f9137e0915f3804073659",
+      "bytes": 3089
     },
-    "handoff/screenshots/te02/cycles-cafe-day.jpg": {
-      "sha256": "bfdeb681c9e8a47a79e9c4e6f129665b5c9de9103222c34e3b5944542e101748",
-      "bytes": 50612
+    "handoff/screenshots/te03/cycles-analytic-white-hdr-shared.png": {
+      "sha256": "92afce2988b25bdf26898ecf40ef34fd55293b9fd72c28878493520506121df1",
+      "bytes": 3005
     },
-    "handoff/screenshots/te02/cycles-cafe-night.jpg": {
-      "sha256": "0ce523d32e64a3307ad8b1cfd92834faec4fa5085f3d07158b010bcc8c86c2c1",
-      "bytes": 69665
+    "handoff/screenshots/te03/cycles-aperture-lamp-off-shared.png": {
+      "sha256": "1e1d19f95b4179dd291909d197929ac02c719827b6786159e89f2f074df616bf",
+      "bytes": 709
     },
-    "handoff/screenshots/te02/cycles-cafe-overcast.jpg": {
-      "sha256": "b5d32d5f85591b96ceb0a07d8c4f50781ceed3bb3337e1e1ef2f7c5639403673",
-      "bytes": 67431
+    "handoff/screenshots/te03/cycles-aperture-lamp-sealed-shared.png": {
+      "sha256": "c7a4967848e6532cf73503464030c0169073e07764d7c189de813afb7b1cf3da",
+      "bytes": 117837
     },
-    "handoff/screenshots/te02/cycles-cafe-rotated.jpg": {
-      "sha256": "076c8b47a2286de7289ee96448edd47e9a9325bc9036cd9903007771e8b5c169",
-      "bytes": 49656
+    "handoff/screenshots/te03/cycles-aperture-lamp-shared.png": {
+      "sha256": "d59f6efe4ef107cc3d6172a927e14ba551bbe8cf8b58097e810cf184c1a954b5",
+      "bytes": 159392
     },
-    "handoff/screenshots/te02/cycles-lab-day.jpg": {
-      "sha256": "5ca534207d4db7495f5176a8ba995984de17b8b0cb6c8e0ade6ad02b4ffad4d6",
-      "bytes": 75522
+    "handoff/screenshots/te03/cycles-aperture-sky-open-shared.png": {
+      "sha256": "94e3b69da6caa72d7241f725cad930da940893a00fadfe8a260dc855130ca61a",
+      "bytes": 236375
     },
-    "handoff/screenshots/te02/cycles-lab-direct.jpg": {
-      "sha256": "8dc63ac8cd05889ee8164a5a19f151b0560ce5b5a9ff8cd492b0bbee6dc3ab33",
-      "bytes": 55496
+    "handoff/screenshots/te03/cycles-aperture-sky-sealed-shared.png": {
+      "sha256": "e37e56da47c0c554695593073b182d909e27236b12668b261cc94795c6575671",
+      "bytes": 237224
     },
-    "handoff/screenshots/te02/cycles-lab-indirect.jpg": {
-      "sha256": "aa4149ba6b58051fca00d738d6367a5dc787ca2c12ed2bfeda4366800602bb20",
-      "bytes": 232375
+    "handoff/screenshots/te03/cycles-cafe-day-shared.png": {
+      "sha256": "020de4eafba743ce434d63e455e3e926e0428657899cc05f2e3ce12611c236c7",
+      "bytes": 337816
     },
-    "handoff/screenshots/te02/cycles-lab-night.jpg": {
-      "sha256": "025814ff4be97ac22110826a6edff4bbf6f1ab24222dcceb54fce01f749080b2",
-      "bytes": 60924
+    "handoff/screenshots/te03/cycles-cafe-night-shared.png": {
+      "sha256": "1c8efa284c0d1c09dc9f20bb9be7550ec0dcd45a4678421f413c657ae2a77bf4",
+      "bytes": 412402
     },
-    "handoff/screenshots/te02/cycles-lab-sealed.jpg": {
-      "sha256": "ae4a793696d78b7c815f19457989f874bfb810eeac08faff971efcec5538e611",
-      "bytes": 45963
+    "handoff/screenshots/te03/cycles-cafe-overcast-shared.png": {
+      "sha256": "967d1c0ee3225496e794b0be6a5488257a716124a56e0d30ff006d40b6f219f4",
+      "bytes": 395428
     },
-    "handoff/screenshots/te02/cycles-lab-window.jpg": {
-      "sha256": "f3fa43a7cd43ba6df5292f3416fbbb7b1f399c614da178d4945e2f19d66d9b76",
-      "bytes": 50055
+    "handoff/screenshots/te03/cycles-color-display-shared.png": {
+      "sha256": "322293ba983c0238fa1de7ab1a855f84d8c874f8c508a0d5c3b40802f4f5740a",
+      "bytes": 3648
     },
-    "handoff/screenshots/te02/te01-cafe-day.jpg": {
-      "sha256": "004abf3d6c8537585c3cce5b730ca056a3d8eb04699190c0f8b107f349ab3274",
-      "bytes": 76445
+    "handoff/screenshots/te03/cycles-cornell-on-shared.png": {
+      "sha256": "1dbda7bb2021c684cad89e94ff7f50c1859494ef8df046d2deefb1830f50c10c",
+      "bytes": 352679
     },
-    "handoff/screenshots/te02/te01-cafe-night.jpg": {
-      "sha256": "7f4c1dc8604df4a96fa49560e2de6f4634854dafb263edfb4c728ad378c839da",
-      "bytes": 95423
+    "handoff/screenshots/te03/cycles-matrix-furnace-shared.png": {
+      "sha256": "63c773d00e4f7cb4d77048798178d9f4bac00bdb21b6e77aee893bc59fab7b6c",
+      "bytes": 26760
     },
-    "handoff/screenshots/te02/te01-cafe-overcast.jpg": {
-      "sha256": "a1d57062dfb6f0f0966862db4e56061ef356a1e96f6522522c3159408cabb49c",
-      "bytes": 104777
+    "handoff/screenshots/te03/cycles-shadows-large-shared.png": {
+      "sha256": "f7e51fbeaa66a6bbbc50223e9fd26e209ca505a47528b538b3481b6477c93e94",
+      "bytes": 17847
     },
-    "handoff/screenshots/te02/te01-lab-day.jpg": {
-      "sha256": "8a5f4fc53a29be28731e1c3d012224cfef2e210156dc7b09133043f4c1f638b7",
-      "bytes": 69089
+    "handoff/screenshots/te03/cycles-sky-axes-day-toward-shared.png": {
+      "sha256": "30c2d144862133e967077756aae1448d58bd79400b64ac1fdc26eac82aa9caad",
+      "bytes": 19110
     },
-    "handoff/screenshots/te02/te01-lab-night.jpg": {
-      "sha256": "9579a33e7049ad5134bc4a2dc50193081533f7938c0ce0bb87eba30ece7004ea",
-      "bytes": 88909
+    "handoff/screenshots/te03/cycles-sky-axes-night-shared.png": {
+      "sha256": "92df794917a9120d2e384c8eb1c198577e4d8662fb54637e13d13fd3932deefd",
+      "bytes": 1437
     },
-    "handoff/screenshots/te02/webgl-cafe-day.jpg": {
-      "sha256": "1d0281daa4319ff70df71a922e726773f2b8fa4f66a1093a0d93c480570c94c8",
-      "bytes": 84283
+    "handoff/screenshots/te03/cycles-sky-axes-overcast-shared.png": {
+      "sha256": "65e90adaffbd4c0755bd380bca14fd4f6ccad9b0662187c15bfbd3782dd87b7c",
+      "bytes": 13095
     },
-    "handoff/screenshots/te02/webgl-cafe-night.jpg": {
-      "sha256": "373ba6cbdb7ead076cf595421db55526c1bbfced301b5f5bc995a5c7a0922ebd",
-      "bytes": 111796
+    "handoff/screenshots/te03/cycles-transmission-normal-shared.png": {
+      "sha256": "b81d12c1d904b277b47300f8f5e36f7955dad8082c319476320105845536097d",
+      "bytes": 44182
     },
-    "handoff/screenshots/te02/webgl-cafe-overcast.jpg": {
-      "sha256": "f55ff0df5382d214d09ea0f1f32a7d73b820230bd87bb16bcfb3d795476e1c32",
-      "bytes": 106774
+    "handoff/screenshots/te03/cycles-transmission-oblique-shared.png": {
+      "sha256": "f3ce0d200bf019e807ba8dc4185c929e4ed6cd2f9e47876e51d86218a33fa31d",
+      "bytes": 35533
     },
-    "handoff/screenshots/te02/webgl-cafe-rotated.jpg": {
-      "sha256": "0bec24611b34182cfa3026708d79a3f08e8dc5dc73fe9869e3fac87b2013478e",
-      "bytes": 81366
+    "handoff/screenshots/te03/linear/cycles-analytic-normal-passes.exr": {
+      "sha256": "7a8c6f886411160f77c797deb2cee96ede250f16a0538ce8dd3af9e0c17300c6",
+      "bytes": 68365
     },
-    "handoff/screenshots/te02/webgl-lab-day.jpg": {
-      "sha256": "b17ee013da4624c6ba64c1a353f28bfca7d67f8682a09f8217a09424a41d5764",
-      "bytes": 85965
+    "handoff/screenshots/te03/linear/cycles-color-display.exr": {
+      "sha256": "2638f364774688d3c1066aa0a1d696c212d59bf4ba7eb82d2131270d4ea557ae",
+      "bytes": 47236
     },
-    "handoff/screenshots/te02/webgl-lab-direct.jpg": {
-      "sha256": "09fa3884a71e37a66a516749e6158e0dfe5ceb63a17a2e50f12824d9e21bfe44",
-      "bytes": 78633
+    "handoff/screenshots/te03/linear/index.json": {
+      "sha256": "04993e52edce662fe05e9b5f9962bbbf33828945a34f1d0647badaeb19786dcd",
+      "bytes": 431
     },
-    "handoff/screenshots/te02/webgl-lab-fixtures-off.jpg": {
-      "sha256": "53270ad2ddc48f49f71f055dac3b4c04d4a8e82bf25de6b7f9b6a50f00358f09",
-      "bytes": 13038
+    "handoff/screenshots/te03/linear/webgl-color-display.rgba32f.gz": {
+      "sha256": "f3fcf0724d58bca319a4ea3d1e14a0d096c7015f3e9d7eca52f235b40a1d9b3f",
+      "bytes": 9781
     },
-    "handoff/screenshots/te02/webgl-lab-indirect.jpg": {
-      "sha256": "eeb1e9c8ef0c94a57266449c91a1bb7d597b6c5ad4e9c1e04bd8383a912984d4",
-      "bytes": 75079
+    "handoff/screenshots/te03/webgl-analytic-white-hdr.png": {
+      "sha256": "097489c756fe93537f505a5c5fdc95e2ae2d5dc1bc220d4968eaadfce710dd48",
+      "bytes": 5803
     },
-    "handoff/screenshots/te02/webgl-lab-night.jpg": {
-      "sha256": "e22768c2c10325d202dfa208fd582bc70f5edcdc2a003983bdafcf5b29877502",
-      "bytes": 99237
+    "handoff/screenshots/te03/webgl-aperture-lamp-off.png": {
+      "sha256": "36d413c6918d57dbc85c59c4ea32c02d59d00f3b06122103a838524fb71c24af",
+      "bytes": 5780
     },
-    "handoff/screenshots/te02/webgl-lab-sealed.jpg": {
-      "sha256": "f7266e1dbc85f5c12eb14ef5a17ab9c98cdca985f5c7b93e43d31a4d7c8d0a76",
-      "bytes": 76699
+    "handoff/screenshots/te03/webgl-aperture-lamp-sealed.jpg": {
+      "sha256": "d371ab282aee4c31cccd7a65bb7cfcd6b4878b98ca58c86e849d31757409b141",
+      "bytes": 10547
     },
-    "handoff/screenshots/te02/webgl-lab-window.jpg": {
-      "sha256": "95bf61ec216345bafaa1c6598491970580e2b3a1c54f836f6288330000abeb07",
-      "bytes": 83547
+    "handoff/screenshots/te03/webgl-aperture-lamp.png": {
+      "sha256": "cbdc5ba246ae589311108be3ea7f41a9261e63257e1d76d4b88b79730019e4fd",
+      "bytes": 41697
+    },
+    "handoff/screenshots/te03/webgl-aperture-sky-open.png": {
+      "sha256": "25a936ec70479a0734cade37075a30c014369d4452b4e0316e95c315e46c1941",
+      "bytes": 56512
+    },
+    "handoff/screenshots/te03/webgl-aperture-sky-sealed.png": {
+      "sha256": "dfc1b342fe12dca6800d8ea60182a5ae0dda02e4deb22c09f7cdf63936d926ec",
+      "bytes": 56053
+    },
+    "handoff/screenshots/te03/webgl-cafe-day.jpg": {
+      "sha256": "4fe0c49782d506c89de5486955e969791349178427f761a273a08e3da246b40d",
+      "bytes": 84691
+    },
+    "handoff/screenshots/te03/webgl-cafe-night.jpg": {
+      "sha256": "d118f6ce7687fd780cd2290cdd3da1facd550f5a5bef669092bb59f9e55c5326",
+      "bytes": 107248
+    },
+    "handoff/screenshots/te03/webgl-cafe-overcast.png": {
+      "sha256": "5567a567eb5b589614b76481ff31990ec0886df190f9e5560ec499a248ccc13c",
+      "bytes": 519264
+    },
+    "handoff/screenshots/te03/webgl-cafe-rotated.jpg": {
+      "sha256": "4b8a27650cd8f887ff971be3a8f0872bfe75373f5be9e5d3ae7e62967d6d5905",
+      "bytes": 81419
+    },
+    "handoff/screenshots/te03/webgl-color-display.jpg": {
+      "sha256": "43258ab9bf8f65d9194eeedbc87f160ed79e200337a7409578da6cc63b79fb51",
+      "bytes": 8018
+    },
+    "handoff/screenshots/te03/webgl-cornell-on.jpg": {
+      "sha256": "bd706428dbb7df7e449683ac9059af7a2cd84481af2b54f1d0679669a56d9e41",
+      "bytes": 25568
+    },
+    "handoff/screenshots/te03/webgl-lab-sealed.jpg": {
+      "sha256": "182a106ab467b3744b8ff5ec546101950a62662e834927435c61b6622b4eb3f9",
+      "bytes": 76714
+    },
+    "handoff/screenshots/te03/webgl-matrix-furnace.png": {
+      "sha256": "3ff56206b3782f1e3081cd31b14e6743fe2c95775655229044db2604e3094671",
+      "bytes": 20640
+    },
+    "handoff/screenshots/te03/webgl-shadows-large.png": {
+      "sha256": "b7ec18bbfd7a18fef27696c6366ffe742cb0cac23c272d287bf521abfd07478b",
+      "bytes": 30336
+    },
+    "handoff/screenshots/te03/webgl-sky-axes-day-toward.png": {
+      "sha256": "a856be6e8aec59eafbbc72c0fc2ae979af88aec6247f69021b07213032ec4046",
+      "bytes": 64578
+    },
+    "handoff/screenshots/te03/webgl-sky-axes-night.png": {
+      "sha256": "71d6a5a5864216e71589561659bc8f528f9d79ac2fb776410ee3f11221e52e10",
+      "bytes": 5780
+    },
+    "handoff/screenshots/te03/webgl-sky-axes-overcast.png": {
+      "sha256": "af5007723dc981d068f2a782c90f1061e9197bdd4853825e048fb01dcd9e8ff9",
+      "bytes": 39783
+    },
+    "handoff/screenshots/te03/webgl-transmission-normal.png": {
+      "sha256": "5bc177b1c4cc24d537a0869b9b8b7e41ab48e4f1eb5207a36c1daef5091fa068",
+      "bytes": 18857
+    },
+    "handoff/screenshots/te03/webgl-transmission-oblique.png": {
+      "sha256": "ec9002e714f05305822fee386ce2810467066be431eece351bd1a08f70ea95be",
+      "bytes": 26775
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1639,12 +1735,16 @@
       "bytes": 4382
     },
     "tools/blender/bake_te02.py": {
-      "sha256": "7faeb44f4c52158ddcf45db01307af4ad83743f6baf55307aca73690208aafdf",
-      "bytes": 20064
+      "sha256": "30b38722d4c5d6e3328596e2b2d0f5c794913f60f4b4ad91069d2599686ee972",
+      "bytes": 22223
     },
     "tools/blender/build.py": {
       "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
       "bytes": 9946
+    },
+    "tools/blender/calibrate_te03.py": {
+      "sha256": "404179a089f7236866a749bd3d54db24da0644f054f18195bb3bb51bfa9df32e",
+      "bytes": 11322
     },
     "tools/blender/coast.py": {
       "sha256": "3b1432a1b7b6b6902f3279487d73f078c8e7dd33393e283645cc407854f09ed8",
@@ -1702,6 +1802,10 @@
       "sha256": "d03662b18be86621c5e5afa7a12be0e19db7cdd8933567589d394888590d4c53",
       "bytes": 13881
     },
+    "tools/blender/generate_te03_sky.py": {
+      "sha256": "16bbcfac66870cb3d1c4e55af4a9e08340dd7831e106c13fb1c77dc6162d89b6",
+      "bytes": 2840
+    },
     "tools/blender/groundlight.py": {
       "sha256": "70e982aaebeedeebabe4dcfcdf2cf92540f04935c0726b18746aef0103b9154d",
       "bytes": 1613
@@ -1733,6 +1837,10 @@
     "tools/blender/pack_te01.py": {
       "sha256": "49c55c250d6f77f9fcb65f63a314c0764d9f725d544bb9483f14877c8c1805cd",
       "bytes": 2244
+    },
+    "tools/blender/physical_sky.py": {
+      "sha256": "c6df90dd3194489d4b6b1328bb6727d3ad11a42b9135ba51a2eef7d6b8d03e61",
+      "bytes": 2261
     },
     "tools/blender/place_pilot_assets.py": {
       "sha256": "bdec86f23aa6885b2c30d52df4e639e2e894dbd7f25eed1fda5cd52977301b21",
@@ -1882,6 +1990,10 @@
       "sha256": "ac1d51902d425ae759e53d5c4f0b164131d4ae59d8538272537aaa955a14974f",
       "bytes": 14184
     },
+    "tools/visual/benchmark-te03.cjs": {
+      "sha256": "4b032345a2dfc43927e9fcf52da91b4ae84809a5ee5a5de18077b7d86eed18a9",
+      "bytes": 5323
+    },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
       "bytes": 491
@@ -1890,6 +2002,14 @@
       "sha256": "426d9c027a449f709ad731ad84ac14d2a3271870a33f1b9dabf31e8cbb759966",
       "bytes": 3087
     },
+    "tools/visual/capture-te03-cafe.cjs": {
+      "sha256": "f9f3bd44d880ed30a85ee829f61d6433524ef2edb553a36c0cc8f857301b0062",
+      "bytes": 2344
+    },
+    "tools/visual/capture-te03.cjs": {
+      "sha256": "e236e0804ccb054d15fccbf816b42f1128e60babad868da41086be1497206da6",
+      "bytes": 2516
+    },
     "tools/visual/capture.cjs": {
       "sha256": "42fe9ff269320d5da7ff2c135d969266caa3f3931ea96baffa9a7a9ff291bc73",
       "bytes": 2740
@@ -1897,6 +2017,10 @@
     "tools/visual/compare.py": {
       "sha256": "0839c01074251c4db2fa340c951b848492a6faab758100e01e915e797b958d91",
       "bytes": 5291
+    },
+    "tools/visual/compare_te03.py": {
+      "sha256": "f268e80d17b50ed929a500878379aca3000bf50409ae42a96c4a4b5e2e39c65f",
+      "bytes": 9736
     },
     "tools/visual/decode-interiors.cjs": {
       "sha256": "7cd64427d12e35569dc43ffe20b26ec7b97cdd42a44be7c5d708da4e9501264e",
@@ -1925,6 +2049,10 @@
     "tools/visual/search.json": {
       "sha256": "8412bdc91b177d6497395ae42ed5928f2a3965c4374bda715496edd8ea77338f",
       "bytes": 448
+    },
+    "tools/visual/stress-te03.cjs": {
+      "sha256": "3640ca4997b7d368a58aa4e7d85bb21bf7cb888013ac26137b347f2f933a7c62",
+      "bytes": 3345
     },
     "tools/visual/study.cjs": {
       "sha256": "0a843815915e10995e3f0b7b7cd80561560ceb09cfa001719c778590739d4053",
@@ -2282,13 +2410,21 @@
       "sha256": "1a9239ae1d3cd526461aad0e658151599cbf7018234d26ed3e4d04c690997d2b",
       "bytes": 4474
     },
+    "web/engine/linear-capture.js": {
+      "sha256": "61a7cd13d3c09b52cce64829abe4e7793e8203fa19fcda01b0d1563575a5fad0",
+      "bytes": 1926
+    },
     "web/engine/materials.js": {
-      "sha256": "fdb7315bbee0caba458490408fa53a8d4b3f52167d3bfeb0ae740a3dd63c71a7",
-      "bytes": 5568
+      "sha256": "604df1ce586acefbb038cd31e7c12586aa8ac8e03fe81d0bcdc981379ecabbdd",
+      "bytes": 5839
+    },
+    "web/engine/physical-sky.js": {
+      "sha256": "c58162d0606fb6e80e2f2413a2d25cd43cf09421ecd19f8134cd1d2ce1c3f4ca",
+      "bytes": 1435
     },
     "web/engine/region.js": {
-      "sha256": "c5ad249bbc841aa38e42a132435daa9bf25af297352de4482b31f174fa9c7495",
-      "bytes": 8063
+      "sha256": "1abe6c71f94a62932a19bc7dde36841d54d7c5f9e138442df1da3130cd87408d",
+      "bytes": 9946
     },
     "web/engine/start.js": {
       "sha256": "9f7dae3d9ae0afc19216ef43ce37e5065db09f6804679d805dce68d64950f8eb",
@@ -2309,6 +2445,90 @@
     "web/interior-daylight.js": {
       "sha256": "54e2de38f95a5cba64a322c26ad1580113115580d8036b25df767b83c8b454bc",
       "bytes": 1918
+    },
+    "web/lab/calibration/aperture-lamp-field.json": {
+      "sha256": "79f39bbbc27639bbff50b4852c55f074c6109516bc5312265eeb3e54ec57ddbd",
+      "bytes": 283
+    },
+    "web/lab/calibration/aperture-lamp-field.rgba16f": {
+      "sha256": "2051072db8a2524a71c1e98b676ae89492e74dc2bb3b0e9f678f76e4d0f878b1",
+      "bytes": 100800
+    },
+    "web/lab/calibration/aperture-lamp-sealed-field.json": {
+      "sha256": "464e9df38ef38563a218e67aac99c66d49308fc372d246cb55197e971ff400a3",
+      "bytes": 283
+    },
+    "web/lab/calibration/aperture-lamp-sealed-field.rgba16f": {
+      "sha256": "ad0d0ee092caba0d2ed51398956d3ccd93d3148861e8107e1cd02399839f02c5",
+      "bytes": 100800
+    },
+    "web/lab/calibration/aperture-sky-open-field.json": {
+      "sha256": "d2ea2d4dd006e1dc08fc524d869f6b4bbdcb7d00fc55ab1b61d22e4aa020c8c3",
+      "bytes": 345
+    },
+    "web/lab/calibration/aperture-sky-open-field.rgba16f": {
+      "sha256": "314e056c27437cec39d045ffe0c1f542dd174514c21d27201fc2279a3e29c554",
+      "bytes": 100800
+    },
+    "web/lab/calibration/aperture-sky-sealed-field.json": {
+      "sha256": "4fca2501391ddc69be3ae5e049269ae1cd7059a612512d65bc409b4bf7bbf861",
+      "bytes": 345
+    },
+    "web/lab/calibration/aperture-sky-sealed-field.rgba16f": {
+      "sha256": "e02e85b95d2216111d7f4633111b3ab6310bf96aead1bdff4699ac887267911a",
+      "bytes": 100800
+    },
+    "web/lab/calibration/cornell-field.json": {
+      "sha256": "d08c5a0c258475c7830ea4180ff7bc98332b05ba34555fc1a953875c14dd2d3a",
+      "bytes": 283
+    },
+    "web/lab/calibration/cornell-field.rgba16f": {
+      "sha256": "da71496a527e4deb8d7c9dcc4e28c72624b46d47ceb52250cb28541a376dcfd1",
+      "bytes": 58800
+    },
+    "web/lab/calibration/fixtures.js": {
+      "sha256": "4fef153c027fe7b2b0c76b818973429825bbc18e69a47d66684322dffd895a66",
+      "bytes": 7186
+    },
+    "web/lab/calibration/main.js": {
+      "sha256": "0d52ae429f7b56b0fe3be2f238739e6766bb129f3e2088651c38a194595d8bb5",
+      "bytes": 4381
+    },
+    "web/lab/calibration/physical-day.exr": {
+      "sha256": "e9e1a8ec4c29af43fe352c5c805722eacfc7dc8430c4504dcc138e60748a091f",
+      "bytes": 12401
+    },
+    "web/lab/calibration/physical-day.rgba16f": {
+      "sha256": "c822ba62e5932962f72b0ffbf379a022c4a2fe3649c55a04833cdc72eaaabb27",
+      "bytes": 65536
+    },
+    "web/lab/calibration/physical-night.exr": {
+      "sha256": "5d4e0ec7b11006640cd69946d980f551a72d9cfcb5c84033ee50343f140f336e",
+      "bytes": 1543
+    },
+    "web/lab/calibration/physical-night.rgba16f": {
+      "sha256": "0958e249884ec9daac88e0c1ea4a0c9253f3bbb73ea83887f4c23262405c0f51",
+      "bytes": 65536
+    },
+    "web/lab/calibration/physical-overcast.exr": {
+      "sha256": "24361e8e51ae6590b39e35e341a32f32c81bc7897ca9f8d6780b2a26c23e7626",
+      "bytes": 1473
+    },
+    "web/lab/calibration/physical-overcast.rgba16f": {
+      "sha256": "7666958c9be5f5b0c0f75f2a08cb09d658e9ea23c876d47b654764782e74c561",
+      "bytes": 65536
+    },
+    "web/lab/calibration/scenes.json": {
+      "sha256": "38b4fd3216fc31b939d607d97439021f2a50953d2edccfc0030489aabac85462",
+      "bytes": 10151
+    },
+    "web/lab/calibration/sky-index.json": {
+      "sha256": "f7177986f6c47a227d0efb7eb554ec1a5fd7368c82458c52041b7db0df811585",
+      "bytes": 3203
+    },
+    "web/lab/calibration/sky.json": {
+      "sha256": "7aba1dcb995b2f9cdac2e9b9f3b8d279c614a54ed1d5ec0749b8241ea9bc4068",
+      "bytes": 446
     },
     "web/lab/diagnostics.js": {
       "sha256": "d775542b621e57bb1ec124f02638d22a3d85bab157d92c8a62116aaab3e93a77",
@@ -2349,6 +2569,10 @@
     "web/te01.html": {
       "sha256": "40e22e9ed57b3a2e8d0dc6cb00aef2e0dfdec665611a3d7a79037e25b97bb6b0",
       "bytes": 3763
+    },
+    "web/te03.html": {
+      "sha256": "b25589463c7d3b98048a51ed8893306f77f8e03cedee3a85bcb0a84b7c6bfdce",
+      "bytes": 2101
     },
     "web/tree-distance.js": {
       "sha256": "044c0d3273db4cc3889707de35a24f253b1ee25373d8002191a5a556775469be",

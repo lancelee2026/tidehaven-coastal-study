@@ -48,7 +48,7 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 python3 tools/visual/measure_te02.py /tmp/te02-runtime /tmp/te02-cycles
 ```
 
-[实机与 Cycles 图索引](../../handoff/screenshots/te02/INDEX.md) 包含变体、分量及 TE01 同机位图。TE01、A8.7 原验收图保留在各自的冻结快照。
+[实机与 Cycles 图索引](https://github.com/lancelee2026/tidehaven-coastal-study/blob/7e1bb2a202eb8a87aa62a7c912c5441558767d90/handoff/screenshots/te02/INDEX.md) 包含变体、分量及 TE01 同机位图。TE01、A8.7 原验收图保留在各自的冻结快照。
 
 ## 性能
 

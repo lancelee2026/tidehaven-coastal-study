@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TE03 · 物理渲染实验室</title>
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#131818;color:#f2efdf;font:15px system-ui,sans-serif}
+  header,main{width:min(92vw,960px);margin:auto}header{display:flex;align-items:center;gap:24px;justify-content:space-between;padding:20px 0}
+  h1{font-size:20px;margin:0}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#a2ddd1}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;border-top:1px solid #35453f}
+  label{display:flex;align-items:center;gap:8px}select{background:#25302c;color:inherit;border:1px solid #59665f;border-radius:4px;padding:6px;font:inherit}
+  canvas{width:100%;aspect-ratio:5/3;background:#000;display:block;border:1px solid #59665f}
+  #status{color:#b5c6be;min-height:24px;margin:12px 0} @media(max-width:620px){header{display:grid}}
+</style>
+</head>
+<body>
+<header><h1>TE03 物理渲染实验室</h1><nav><a href="/te01.html?world=lab">Rendering Lab</a><a href="/te01.html?world=cafe">海边咖啡馆</a></nav></header>
+<main>
+<div class="controls">
+<label>标准件 <select id="scene"></select></label>
+<label>条件 <select id="condition"></select></label>
+<label>分量 <select id="channel"><option value="default">标准输出</option><option value="beauty">完整 PBR</option><option value="direct-diffuse">直接漫反射</option><option value="diffuse-only">间接漫反射</option></select></label>
+</div>
+<canvas width="600" height="360" id="display" aria-label="标准件实际 WebGL2 渲染，经共同显示映射"></canvas>
+<p id="status" role="status">载入标准件</p>
+</main>
+<script type="module">
+import('/lab/calibration/main.js').catch(error => {
+  document.body.dataset.failed = '';
+  document.querySelector('#status').textContent = '载入失败 · ' + error.message;
+  console.error(error);
+});
+</script>
+</body>
+</html>

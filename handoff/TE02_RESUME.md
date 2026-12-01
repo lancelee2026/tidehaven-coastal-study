@@ -37,7 +37,7 @@
   - `TIDEHAVEN_PORT=4208 node tools/serve.mjs`。早期 TE01 走相同 `/te01.html?world=lab` 或 `/te01.html?world=cafe`。
   - `TIDEHAVEN_PORT=4207 node tools/serve.mjs`，路径 `/` 为独立冻结 A8.7。
 - 最后成功的全矩阵命令为 `node tools/visual/verify-te02.cjs http://127.0.0.1:4209 /tmp/hs09-te02-evidence`，需系统 Chrome 和已有 Playwright，参考 `tools/visual/browser.cjs`。四个布局/探针可从 `tools/blender/bake_te02.py` 单独用 `--only <布局文件名>` 复算。完整 Blender 命令、三种天气的单位约定和 ROI 坐标见 [审计](../docs/engine/TE02-AUDIT.md)。
-- [实机和 Cycles](screenshots/te02/INDEX.md)、[Chrome 测点与性能](../docs/engine/TE02-BROWSER.json)、[同机位 ROI](../docs/engine/TE02-ROI.json) 随交接提交。验证机是 Apple M4、Chrome 158 的 headless WebGL2，1280×720，DPR 1。样本不足以判断移动性能。未单独计工时和 GPU 时长。
+- [实机和 Cycles](https://github.com/lancelee2026/tidehaven-coastal-study/blob/7e1bb2a202eb8a87aa62a7c912c5441558767d90/handoff/screenshots/te02/INDEX.md)、[Chrome 测点与性能](../docs/engine/TE02-BROWSER.json)、[同机位 ROI](../docs/engine/TE02-ROI.json) 随交接提交。验证机是 Apple M4、Chrome 158 的 headless WebGL2，1280×720，DPR 1。样本不足以判断移动性能。未单独计工时和 GPU 时长。
 - 自评 PARTIAL，负责人未验收。L02、L05、L09 保持部分通过。下一位从 `tools/blender/bake_te02.py:set_sky/lighting` 对比天空及灯锥，再检查 `web/engine/region.js:teRegionWeight` 的可见性边界和 `contact.js` 对吧台附近地板的影响。使用 `te01.html` 分量选择及固定 ROI 定出残差来源。跨房间分区/可见性与中低端 GPU 开销需验证后再迁移原屋。
 - 已排除的失败实验包括原图中灯罩错误遮光、Cycles 组件渲染默认 GPU 合成不可用、浏览器脚本同时用真实帧和手动步进导致重复移动。当前版本修正罩壳的射线职责、使用 CPU 合成并在手动步骤暂挂帧循环。浏览器脚本第一个参数是 URL，输出目录为第二个参数。
 - 禁止恢复八点各向同性、经验增益、对象级亮度补偿或将实时直接光再写入太阳/灯组探针。继续保留正式资产生产链、A8.7.1/A8.8 待办和冻结入口。后续玻璃、局部反射与水雨能力的归属见能力台账。

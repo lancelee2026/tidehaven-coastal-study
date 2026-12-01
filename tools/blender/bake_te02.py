@@ -4,6 +4,7 @@ from hashlib import sha256
 from itertools import product
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -253,7 +254,7 @@ def calibrate(scene):
     dispose([receiver])
 
 
-def bake(s,entry,samples):
+def bake(s,entry,samples,out=OUT):
     identifier,key,file,world,items,fixed,transform,transport=entry
     model=mount(s,fixed,transform)
     lo,hi,points,indices,obj,img,tiles=lattice(s,model,world,transform,transport)
@@ -276,7 +277,7 @@ def bake(s,entry,samples):
     pack_values(3,pass_values(s,img,tiles,indirect=True));dispose(lights)
     lights=lighting(s,world,transform,fixture=1)
     pack_values(4,pass_values(s,img,tiles,indirect=True));dispose(lights)
-    path=OUT/f'{file}.rgba16f'
+    path=out/f'{file}.rgba16f'
     pack.tofile(path)
     index={'version':2,'encoding':'white-lambert-linear-srgb-rgba16f-le',
            'grid':[nx,ny,nz],'min':lo,'max':hi,'roof':transport['roof'],'validProbes':len(points),
@@ -287,7 +288,7 @@ def bake(s,entry,samples):
            'skiesSHA256':{name:sha256((ROOT/'assets/coast-a7'/name).read_bytes()).hexdigest()
                           for name in {m['sky'] for m in ENV['modes'].values()}},
            'samples':samples,'transport':'sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows'}
-    (OUT/f'{file}.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
+    (out/f'{file}.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
     dispose([obj]);dispose(model)
 
 
@@ -366,7 +367,7 @@ def component_view(scene,component):
     graph.links.new(add.outputs[0],ret.inputs[0])
 
 
-def reference(s,entry,view,dest):
+def reference(s,entry,view,dest,linear=False):
     identifier,key,file,world,items,fixed,transform,transport=entry
     mode=ENV['modes'][view['weather']]
     if world.get('stations'):
@@ -389,8 +390,14 @@ def reference(s,entry,view,dest):
     s.render.resolution_x=960;s.render.resolution_y=540;s.render.resolution_percentage=100
     s.cycles.samples=24;s.cycles.use_denoising=True
     s.view_settings.view_transform='AgX';s.view_settings.exposure=0
-    s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=90
-    s.render.filepath=str(dest/f"cycles-{view['id']}.jpg")
+    if linear:
+        s.render.image_settings.file_format='OPEN_EXR'
+        s.render.image_settings.color_depth='32'
+        s.render.image_settings.exr_codec='ZIP'
+        s.render.filepath=str(dest/f"cycles-{view['id']}.exr")
+    else:
+        s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=90
+        s.render.filepath=str(dest/f"cycles-{view['id']}.jpg")
     component_view(s,view.get('mode'))
     bpy.ops.render.render(write_still=True)
     s.compositing_node_group=None
@@ -401,7 +408,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only',nargs='*')
     parser.add_argument('--samples',type=int,default=96)
+    parser.add_argument('--output',type=Path,default=OUT)
+    parser.add_argument('--validate-only',action='store_true')
     parser.add_argument('--references',type=Path)
+    parser.add_argument('--linear-references',action='store_true')
     parser.add_argument('--views',nargs='*')
     parser.add_argument('--skip-bake',action='store_true')
     parser.add_argument('--calibrate',action='store_true')
@@ -416,16 +426,41 @@ def main():
     archive=bpy.data.collections.new('Detached source GLBs')
     setup_geometry(archive)
     entries=list(plans())
-    OUT.mkdir(exist_ok=True)
+    available = {entry[2] for entry in entries}
+    selected = set(options.only) if options.only is not None else available
+    if not selected or not selected <= available:
+        raise ValueError('Unknown or empty transport layout: ' + ', '.join(sorted(selected - available)))
+    for _,key,file,world,instances,_,transform,layout in entries:
+        if file not in selected:
+            continue
+        if not re.fullmatch('[a-z0-9-]+',file):
+            raise ValueError('Invalid pack name: ' + file)
+        if len(layout['grid']) != 3 or any(type(v) is not int or v < 2 or v > 64 for v in layout['grid']):
+            raise ValueError('Invalid grid dimensions: ' + file)
+        if len(transform['at']) != 3 or not all(math.isfinite(v) for v in (*transform['at'],transform['yaw'],transform.get('scale',1))) or transform.get('scale',1) <= 0:
+            raise ValueError('Invalid building transform: ' + file)
+        ids = [fixture['id'] for fixture in world['fixtures']]
+        if len(ids) != len(set(ids)):
+            raise ValueError('Duplicate fixture ID: ' + file)
+        for fixture in world['fixtures']:
+            if fixture['type'] != 'spot' or not 0 < fixture['angle'] < math.pi/2 or fixture['intensity'] < 0 or fixture['at']==fixture['target']:
+                raise ValueError('Invalid fixture ' + fixture['id'] + ': ' + file)
+        for i in instances:
+            if i['asset'] not in ASSET_GROUPS:
+                raise ValueError('Unknown asset ' + i['asset'] + ': ' + file)
+        print('Validated layout',file,'with',len(instances),'instances and',len(ids),'fixtures',flush=True)
+    if options.validate_only:
+        return
+    options.output.mkdir(parents=True,exist_ok=True)
     for entry in entries:
-        if not options.skip_bake and (options.only is None or entry[2] in options.only):
-            bake(s,entry,options.samples)
+        if not options.skip_bake and entry[2] in selected:
+            bake(s,entry,options.samples,options.output)
     if options.references:
         options.references.mkdir(parents=True,exist_ok=True)
         for view in json.loads((OUT/'views.json').read_text()):
             if options.views is not None and view['id'] not in options.views:continue
             entry=next(e for e in entries if e[:2]==(WORLD_IDS[view['world']],view.get('layout','default')))
-            reference(s,entry,view,options.references)
+            reference(s,entry,view,options.references,options.linear_references)
 
 
 if __name__=='__main__':main()
