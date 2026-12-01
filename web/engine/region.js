@@ -145,32 +145,37 @@ export const regionGLSL = `
   uniform vec2 tePortal,tePortalHeight,teRoof;
   uniform float teSkyComponent,teSkyOn,teFixture,teProbeOn;
   varying vec3 teRoomPoint;
+  float teEdgeForm(vec3 a,vec3 b,vec3 n){
+    vec3 ua=normalize(a),ub=normalize(b);
+    vec3 c=cross(ua,ub);
+    float cl=length(c);
+    return cl>1e-5 ? acos(clamp(dot(ua,ub),-1.,1.))*dot(c/cl,n) : 0.;
+  }
   float teQuadFormFactor(vec3 p,vec3 n,vec3 q0,vec3 q1,vec3 q2,vec3 q3){
-    vec3 src[4];
-    src[0]=q0-p;src[1]=q1-p;src[2]=q2-p;src[3]=q3-p;
-    vec3 clipped[5];
-    int count=0;
-    for(int i=0;i<4;i++){
-      vec3 a=src[i];
-      vec3 b=src[(i+1)&3];
-      float da=dot(a,n),db=dot(b,n);
-      if(da>=0.)clipped[count++]=a;
-      if((da>=0.)!=(db>=0.)){
-        clipped[count++]=a+(b-a)*(da/(da-db));
-      }
-    }
-    if(count<3)return 0.;
+    vec3 v0=q0-p,v1=q1-p,v2=q2-p,v3=q3-p;
+    float d0=dot(v0,n),d1=dot(v1,n),d2=dot(v2,n),d3=dot(v3,n);
+    if(max(max(d0,d1),max(d2,d3))<=0.)return 0.;
     float acc=0.;
-    for(int i=0;i<5;i++){
-      if(i>=count)break;
-      vec3 a=normalize(clipped[i]);
-      vec3 b=normalize(clipped[(i+1==count)?0:i+1]);
-      vec3 c=cross(a,b);
-      float cl=length(c);
-      if(cl>1e-5){
-        acc+=acos(clamp(dot(a,b),-1.,1.))*dot(c/cl,n);
+    vec3 pExit=vec3(0.),pEnter=vec3(0.);
+    bool hasExit=false,hasEnter=false;
+    for(int i=0;i<4;i++){
+      vec3 a=i==0?v0:(i==1?v1:(i==2?v2:v3));
+      vec3 b=i==0?v1:(i==1?v2:(i==2?v3:v0));
+      float da=i==0?d0:(i==1?d1:(i==2?d2:d3));
+      float db=i==0?d1:(i==1?d2:(i==2?d3:d0));
+      if(da>=0. && db>=0.){
+        acc+=teEdgeForm(a,b,n);
+      }else if(da>=0. && db<0.){
+        vec3 m=a+(b-a)*(da/(da-db));
+        acc+=teEdgeForm(a,m,n);
+        pExit=m;hasExit=true;
+      }else if(da<0. && db>=0.){
+        vec3 m=a+(b-a)*(da/(da-db));
+        acc+=teEdgeForm(m,b,n);
+        pEnter=m;hasEnter=true;
       }
     }
+    if(hasExit && hasEnter)acc+=teEdgeForm(pExit,pEnter,n);
     return abs(acc)/6.28318530718;
   }
   float teBoxSkyOcclusion(vec3 p,vec3 n,vec3 bmin,vec3 bmax,bool ceilingOnly){
@@ -195,6 +200,9 @@ export const regionGLSL = `
   }
   float teSkyVisibility(vec3 p,vec3 n){
     if(teOccMax.y<=teOccMin.y && teCanMax.y<=teCanMin.y)return 1.;
+    vec3 c=.5*(teOccMin+teOccMax);
+    vec3 d=p-c;
+    if(dot(d,d)>225.)return 1.;
     float occ=teBoxSkyOcclusion(p,n,teOccMin,teOccMax,false)
              +teBoxSkyOcclusion(p,n,teCanMin,teCanMax,true);
     return clamp(1.-occ,0.,1.);

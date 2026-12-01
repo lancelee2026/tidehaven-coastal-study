@@ -14,6 +14,7 @@ export async function loadEnvironment(scene, renderer) {
   );
   const sun = new T.DirectionalLight();
   sun.castShadow = true;
+  sun.userData.angularDiameter = config.sunAngularDiameter ?? 0.00918;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {left: -17, right: 17, top: 17, bottom: -17, near: .5, far: 65});
   sun.shadow.normalBias = .022;
@@ -23,7 +24,7 @@ export async function loadEnvironment(scene, renderer) {
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.type = T.BasicShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.transmissionResolutionScale = .5;
 
@@ -78,10 +79,12 @@ export async function loadEnvironment(scene, renderer) {
       ids.add(spec.id);
       const light = new T.SpotLight(spec.color, 0, 7 * scale, spec.angle, .49, 2);
       light.name = spec.id;
+      light.userData.lightRadius = (spec.radius ?? 0.015) * scale;
       light.position.copy(getWorldPoint(spec.at));
       light.target.position.copy(getWorldPoint(spec.target));
       light.castShadow = spec.shadow;
       light.shadow.mapSize.set(512, 512);
+      light.shadow.camera.near = 0.2 * scale;
       light.shadow.bias = -.0007;
       light.shadow.normalBias = .014;
       scene.add(light, light.target);

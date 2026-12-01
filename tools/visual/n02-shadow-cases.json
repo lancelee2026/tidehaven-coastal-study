@@ -1,0 +1,21 @@
+{
+  "resolution": [600, 360],
+  "camera": {"at": [5, 5, 7], "target": [0, 0, 0], "fov": 39},
+  "objects": [
+    {"id": "surface", "shape": "box", "at": [0, -0.08, 0], "size": [8, 0.16, 5], "color": [0.55, 0.55, 0.55], "lambert": true},
+    {"id": "touch", "shape": "box", "at": [-1.6, 0.33, 0], "size": [0.59, 0.66, 0.78], "color": [0.14, 0.14, 0.14], "lambert": true},
+    {"id": "raised", "shape": "box", "at": [0, 0.82, 0], "size": [0.59, 0.36, 0.78], "color": [0.14, 0.14, 0.14], "lambert": true},
+    {"id": "high", "shape": "box", "at": [1.6, 1.33, 0], "size": [0.59, 0.36, 0.78], "color": [0.14, 0.14, 0.14], "lambert": true}
+  ],
+  "shadows": true,
+  "cases": {
+    "point-r0025": [{"kind": "point", "at": [-0.2, 4, 2], "strength": 25, "radius": 0.025, "shadow": true}],
+    "point-r012": [{"kind": "point", "at": [-0.2, 4, 2], "strength": 25, "radius": 0.12, "shadow": true}],
+    "point-r032": [{"kind": "point", "at": [-0.2, 4, 2], "strength": 25, "radius": 0.32, "shadow": true}],
+    "point-r045": [{"kind": "point", "at": [-0.2, 4, 2], "strength": 25, "radius": 0.45, "shadow": true}],
+    "spot-r002": [{"kind": "spot", "at": [-0.2, 4, 2], "target": [0.3, 0, -0.2], "strength": 25, "angle": 0.95, "penumbra": 0.35, "radius": 0.02, "shadow": true}],
+    "spot-r024": [{"kind": "spot", "at": [-0.2, 4, 2], "target": [0.3, 0, -0.2], "strength": 25, "angle": 0.95, "penumbra": 0.35, "radius": 0.24, "shadow": true}],
+    "sun-r0009": [{"kind": "sun", "at": [-1.2, 4.2, 2.0], "strength": 2.2, "angularDiameter": 0.00918, "shadow": true}],
+    "sun-r010": [{"kind": "sun", "at": [-1.2, 4.2, 2.0], "strength": 2.2, "angularDiameter": 0.10, "shadow": true}]
+  }
+}

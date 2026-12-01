@@ -1,12 +1,15 @@
 import * as T from 'three';
 import {regionGLSL} from './region.js';
 import {contactGLSL} from './contact.js';
+import {shadowGLSL, patchShadowCalls} from './shadows.js';
 
 export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
-export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse']);
+export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse','no-sky-occ','no-spec-approx']);
 
-export function createMaterialBinding(environment, region, contact) {
+export function createMaterialBinding(environment, region, contact, shadows = null) {
   const diagnostic = {value: 0};
+  const skyOccOn = {value: 1};
+  const specApproxOn = {value: 1};
   const materials = new Set();
   const emitters = [];
   const colourKeys = ['map','emissiveMap'];
@@ -50,10 +53,12 @@ export function createMaterialBinding(environment, region, contact) {
       emitters.push(material);
     }
 
-    material.customProgramCacheKey = () => 'te02-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0);
+    material.customProgramCacheKey = () => 'te03-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0) + (shadows ? '-pcss' : '');
     material.onBeforeCompile = shader => {
       if (region.zoneCount) shader.defines = {...shader.defines, TE_ZONES:region.zoneCount};
-      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, {teWet: environment.state.wet, teDebug: diagnostic});
+      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, shadows ? shadows.uniforms : {}, {
+        teWet: environment.state.wet, teDebug: diagnostic, teSkyOccOn: skyOccOn, teSpecApproxOn: specApproxOn,
+      });
       shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', `
           #include <begin_vertex>
@@ -63,7 +68,12 @@ export function createMaterialBinding(environment, region, contact) {
           #endif
           teRoomPoint=(teLocal*modelMatrix*tePosition).xyz;
         `);
-      shader.fragmentShader = 'uniform float teWet,teDebug;\n' + regionGLSL + '\n' + contactGLSL + '\n' + shader.fragmentShader;
+      shader.fragmentShader = 'uniform float teWet,teDebug,teSkyOccOn,teSpecApproxOn;\n' + regionGLSL + '\n' + contactGLSL + '\n' + shader.fragmentShader;
+      if (shadows) {
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + shadowGLSL)
+          .replace('#include <lights_fragment_begin>', '#if defined(SHADOWMAP_TYPE_BASIC)\n' + patchShadowCalls(T.ShaderChunk.lights_fragment_begin) + '\n#else\n#include <lights_fragment_begin>\n#endif');
+      }
       // A white Lambert bake returns L=E/pi. Reconstruct E here and let
       // Three's standard BRDF apply the material diffuse and 1/pi once.
       shader.fragmentShader = shader.fragmentShader
@@ -76,7 +86,7 @@ export function createMaterialBinding(environment, region, contact) {
           if(teProbeOn>0.){
             vec3 teWorldNormal=normalize(transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30)));
             vec3 teLocalNormal=normalize(teNormalLocal*teWorldNormal);
-            if(teWeight<1. && ${kind==='water'||kind==='glass'?'false':'true'}){
+            if(teSkyOccOn>0. && teWeight<1. && ${kind==='water'||kind==='glass'?'false':'true'}){
               float teExtVis=teSkyVisibility(teRoomPoint,teLocalNormal);
               iblIrradiance*=teExtVis;
               #if defined( RE_IndirectSpecular )
@@ -89,9 +99,12 @@ export function createMaterialBinding(environment, region, contact) {
             if(teWeight>0.){
               vec3 teIncoming=PI*teRadiance(teWorldNormal);
               #if defined( RE_IndirectSpecular )
-                vec3 teWorldView=normalize(transpose(mat3(viewMatrix))*geometryViewDir);
-                vec3 teWorldSpecNormal=normalize(transpose(mat3(viewMatrix))*normal);
-                vec3 teSpecIncoming=teRadiance(reflect(-teWorldView,teWorldSpecNormal));
+                vec3 teSpecIncoming=vec3(0.);
+                if(teSpecApproxOn>0.){
+                  vec3 teWorldView=normalize(transpose(mat3(viewMatrix))*geometryViewDir);
+                  vec3 teWorldSpecNormal=normalize(transpose(mat3(viewMatrix))*normal);
+                  teSpecIncoming=teRadiance(reflect(-teWorldView,teWorldSpecNormal));
+                }
               #endif
               #ifndef USE_AOMAP
                 if(teDebug!=9.){
@@ -105,10 +118,12 @@ export function createMaterialBinding(environment, region, contact) {
               irradiance=mix(irradiance,teIncoming,teWeight);
               iblIrradiance*=1.-teWeight;
               #if defined( RE_IndirectSpecular )
-                radiance=mix(radiance,teSpecIncoming,teWeight);
-                #ifdef USE_CLEARCOAT
-                  clearcoatRadiance=mix(clearcoatRadiance,teSpecIncoming,teWeight);
-                #endif
+                if(teSpecApproxOn>0.){
+                  radiance=mix(radiance,teSpecIncoming,teWeight);
+                  #ifdef USE_CLEARCOAT
+                    clearcoatRadiance=mix(clearcoatRadiance,teSpecIncoming,teWeight);
+                  #endif
+                }
               #endif
             }
           }
@@ -141,6 +156,8 @@ export function createMaterialBinding(environment, region, contact) {
     if (!diagnostics.includes(mode)) throw new Error('Unknown diagnostics mode');
     diagnostic.value = diagnostics.indexOf(mode);
     region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' || mode === 'direct-diffuse' ? 0 : 1;
+    skyOccOn.value = mode === 'no-sky-occ' ? 0 : 1;
+    specApproxOn.value = mode === 'no-spec-approx' ? 0 : 1;
     environment.direct.value = mode !== 'indirect' && mode !== 'diffuse-only';
     environment.indirect.value = mode !== 'direct' && mode !== 'direct-diffuse';
     environment.refresh();

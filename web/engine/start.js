@@ -6,6 +6,7 @@ import {createAssetStore} from './assets.js';
 import {createWalk} from './walk.js';
 import {attachWeather} from './effects.js';
 import {createContactCapture} from './contact.js';
+import {createShadowSystem} from './shadows.js';
 
 const WORLD_FILES={lab:'rendering_lab_01',cafe:'coastal_cafe_01'};
 const MODES={day:'晴天',overcast:'阴雨',night:'雨夜'};
@@ -55,7 +56,8 @@ async function start(){
   const env=await loadEnvironment(scene,renderer);
   const region=await loadRegion(layout,world.localFromWorld,world.group.matrixWorld,env);
   const contact=createContactCapture(renderer,world);
-  const material=createMaterialBinding(env,region,contact);
+  const shadowSystem=createShadowSystem(flags.get('shadowQuality')||'medium');
+  const material=createMaterialBinding(env,region,contact,shadowSystem);
   const store=await createAssetStore(material,region.metadata.assetsSHA256);
   const all=await Promise.all(world.def.instances.map(i=>store.instantiate(i)));
   all.forEach((model,i)=>{
@@ -151,6 +153,7 @@ async function start(){
   function draw(){
     effects.update(camera);
     contact.update();
+    shadowSystem.sync(scene);
     renderer.render(scene,camera);
     frame++;
   }
@@ -175,7 +178,7 @@ async function start(){
   document.querySelector('#loading').hidden=true;
   document.body.dataset.ready='';
   if(flags.has('inspect')){
-    window.te01={world,scene,renderer,camera,env,region,store,walk,effects,fixtures,material,contact,setWeather,draw,get frame(){return frame;}};
+    window.te01={world,scene,renderer,camera,env,region,store,walk,effects,fixtures,material,contact,shadowSystem,setWeather,draw,get frame(){return frame;}};
   }
 }
 

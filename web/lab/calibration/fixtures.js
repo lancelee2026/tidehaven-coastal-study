@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {createDirectionTexture} from '../../engine/region.js';
 import {createMaterialBinding} from '../../engine/materials.js';
+import {createShadowSystem} from '../../engine/shadows.js';
 
 const linear = rgb => new T.Color().setRGB(...rgb, T.LinearSRGBColorSpace);
 const uniform = value => ({value});
@@ -67,7 +68,8 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
     teContactFloor: uniform(-100),
   }};
   const env = {state: {wet: uniform(0)}, direct: uniform(true), indirect: uniform(true), refresh() {}};
-  const binding = createMaterialBinding(env, region, contact);
+  const shadowSystem = createShadowSystem('medium');
+  const binding = createMaterialBinding(env, region, contact, shadowSystem);
   const chosen = channel === 'default' ? (definition.defaultChannel ?? (definition.objects.length && definition.objects.every(x => x.lambert) ? 'direct-diffuse' : 'beauty')) : channel;
   binding.inspect(chosen);
   if (!transportBuffer) region.uniforms.teProbeOn.value = 0;
@@ -124,7 +126,7 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
     }
   }
   renderer.shadowMap.enabled = Boolean(definition.shadows);
-  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.type = T.BasicShadowMap;
   const inputs = [...definition.cases[key]];
   if (skyCase?.sun && weather.sun) inputs.push(weather.sun);
   for (const spec of env.direct.value ? inputs : []) {
@@ -133,6 +135,8 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
       spec.kind === 'spot' ? new T.SpotLight(tint, spec.strength, 0, spec.angle, spec.penumbra ?? .49, 2) :
       new T.PointLight(tint, spec.strength, 0, 2);
     light.position.fromArray(spec.at);
+    if (light.isDirectionalLight) light.userData.angularDiameter = spec.angularDiameter ?? 0;
+    else light.userData.lightRadius = spec.radius ?? 0;
     if (light.target) {
       light.target.position.fromArray(spec.target ?? [0, 0, 0]);
       scene.add(light.target);
@@ -144,11 +148,20 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
       light.shadow.bias = -.00016;
       if (light.isDirectionalLight) {
         Object.assign(light.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5, near: .1, far: 20});
+      } else if (light.isPointLight) {
+        light.shadow.camera.near = 0.25;
+        light.shadow.camera.far = 25;
+      } else if (light.isSpotLight) {
+        light.shadow.camera.near = 0.25;
+        light.shadow.camera.far = 25;
+        light.shadow.camera.fov = (spec.angle * 2 * 180) / Math.PI;
+        light.shadow.camera.updateProjectionMatrix();
       }
     }
     scene.add(light);
     lights.push(light);
   }
+  shadowSystem.sync(scene);
   return {scene, camera, samples, dispose() {
     for (const mesh of meshes) { mesh.geometry.dispose(); mesh.material.dispose(); }
     for (const light of lights) { light.shadow?.dispose(); light.dispose(); }

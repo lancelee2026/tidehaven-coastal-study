@@ -80,3 +80,14 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - `cafe` 三天气：`day` `indoor_floor 0.963x`、`out_of_cone_wall 1.735x -> 1.355x`；`overcast` 去除假太阳、`chair_back 1.059x`；`night` `chair_back 0.998x`、`indoor_floor 0.952x`。
   - 无并行 Blender 短测（20 s 1280×720 DPR 1）：`4211` GPU P95 `14.19 ms`（对比 `4210` `14.25 ms`，无 GPU 退化），rAF P95 `16.80 ms`，传输 `-65 KiB`。
 - **门禁与下一步**：状态仍为 **PARTIAL**，正式美术继续冻结，R13 未启动；R08 仍为 **FAIL**、R06 仍为 **NOT_RUN**。详细数据见 [TE03-NEON-AUDIT.md](../docs/engine/TE03-NEON-AUDIT.md) 与 [te03-n01 图集](screenshots/te03-n01/INDEX.md)。下一步进入 **N02（R08 尺寸感知阴影）**。
+
+## 检查点 N02 · 公共尺寸感知阴影（PCSS）与长尾性能拆解
+
+- 起点：`TE03-N01`（本地 `2e9c417` / 公开 `5b18ef6`），分支 `te03/neon-continuation`，端口 `4211`。保留全部 N01 与冻结基线产物（`4207–4210` 未改）。
+- **公共阴影实现**：新增 `web/engine/shadows.js` 并切至 `BasicShadowMap` 原生深度纹理路径，在共享片元层为 **Directional（角直径）**、**Spot（线性深度半径）**、**Point（立方体欧氏距离半径）** 实现统一 WebGL2 PCSS 与接收平面防自阴影偏移；明确声明不支持 `RectAreaLight` 阴影；新增 `high/medium/low/hard` 四档质量与 `no-sky-occ`/`no-spec-approx` 独立诊断开关；移除 `region.js` 中 `teQuadFormFactor` 的局部可变索引数组。
+- **关键实测**：
+  - 原 R08（`0.025 -> 0.32 m`）：WebGL 像素变化 `> 0.01` 从 `0.00%` 升至 **`1.12%`**（Cycles `1.27%`），`high` 遮挡 10%→90% 半影宽度 `17.26 / 20.78 px`，亮区地面值零漂移。
+  - 未见泛化矩阵：`point-r012`（`0.42% / 0.47%`）、`point-r045`（`1.55% / 1.78%`）、`spot 0.02 -> 0.24 m`（`0.81% / 0.96%`）、`sun 0.00918 -> 0.10 rad`（`0.40% / 0.53%`），全部随光源尺寸和遮挡距离单调增长。
+  - 生产验证：透明橄榄叶投影、移动道具投影、接触层分离、36 组标准件（`Failures: []`）、Cafe 三天气及 `verify-te02.cjs` 全项通过。
+  - 13 组无并行 Blender 隔离性能实测定位了 N01/N02 `submit P99` 阻塞背压阈值（~14.2 ms GPU）；默认切至 `medium`（8 blocker / 12 PCF）后 `cafe-day` GPU P50/P95/P99 为 **`10.19 / 12.34 / 13.19 ms`**、Submit P50/P95/P99 为 **`4.0 / 4.7 / 5.3 ms`**（优于冻结 4210 `11.10 / 13.26 / 14.18 ms`）。
+- **门禁与下一步**：整体仍为 **PARTIAL**，正式美术与 R13 继续冻结，A8.7.1/A8.8 保留；R08 推进至 `PARTIAL`（核心缺陷修复，面积光不支持及宽角太阳 1px 根部细节已如实记录，待负责人验收）；R06 仍为 `NOT_RUN`（当前六向场镜面仅为过渡近似）。详细见 [TE03-N02-AUDIT.md](../docs/engine/TE03-N02-AUDIT.md) 与 [te03-n02 图集](screenshots/te03-n02/INDEX.md)。下一步进入 **N03（R05/R06/R07/R11 继承 A4/A6 公共局部反射与盒投影）**。

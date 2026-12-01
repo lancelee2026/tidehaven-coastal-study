@@ -1,0 +1,352 @@
+{
+  "runtime": {
+    "lab": {
+      "calls": 118,
+      "triangles": 218144,
+      "rgba16fBytes": 58800,
+      "exposure": 1,
+      "weather": "day",
+      "drawSubmitMedianMs": 2.5,
+      "drawSubmitP95Ms": 3,
+      "rafMedianMs": 16.69999999999709,
+      "rafP95Ms": 16.700000000000728,
+      "elapsedMs": 497.5,
+      "samples": 30,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "transferBytes": 13879885,
+      "uniqueRequests": 54
+    },
+    "lab-field": {
+      "byMode": {
+        "day": {
+          "rgb": [
+            0.1744525629931144,
+            0.19429673562569333,
+            0.19660769519960133
+          ],
+          "rain": false
+        },
+        "overcast": {
+          "rgb": [
+            0.06757676936804036,
+            0.0632067061744353,
+            0.0637052538380573
+          ],
+          "rain": true
+        },
+        "night": {
+          "rgb": [
+            0.04878467646269924,
+            0.018643769865573714,
+            0.007539329117751923
+          ],
+          "rain": true
+        }
+      },
+      "point": [
+        1.2,
+        1.1,
+        -1.87
+      ],
+      "sun": [
+        0.0276540531223365,
+        0.030362646937209973,
+        0.028819037661325136
+      ]
+    },
+    "cafe": {
+      "calls": 198,
+      "triangles": 300260,
+      "rgba16fBytes": 75600,
+      "exposure": 1,
+      "weather": "day",
+      "drawSubmitMedianMs": 9.700000002980232,
+      "drawSubmitP95Ms": 12.5,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000273,
+      "elapsedMs": 494.5,
+      "samples": 30,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "transferBytes": 13893052,
+      "uniqueRequests": 51
+    },
+    "cafe-field": {
+      "byMode": {
+        "day": {
+          "rgb": [
+            0.06354127435471342,
+            0.06971782868796911,
+            0.07447647946292262
+          ],
+          "rain": false
+        },
+        "overcast": {
+          "rgb": [
+            0.06168827041102283,
+            0.0402009424669482,
+            0.03525994138451783
+          ],
+          "rain": true
+        },
+        "night": {
+          "rgb": [
+            0.07995994790923461,
+            0.024697375600069155,
+            0.008958399723654175
+          ],
+          "rain": true
+        }
+      },
+      "point": [
+        1.7,
+        1.22,
+        -1.53
+      ],
+      "sun": [
+        0.006380272330814551,
+        0.006046997029993208,
+        0.005126744198244055
+      ]
+    },
+    "cafe-rotated-field": {
+      "byMode": {
+        "day": {
+          "rgb": [
+            0.06545703719250541,
+            0.06587546564290889,
+            0.07148523678782603
+          ],
+          "rain": false
+        },
+        "overcast": {
+          "rgb": [
+            0.0633472551941993,
+            0.04264034803538423,
+            0.03751023272837049
+          ],
+          "rain": true
+        },
+        "night": {
+          "rgb": [
+            0.08055417299461769,
+            0.026282410727971866,
+            0.00963832025996135
+          ],
+          "rain": true
+        }
+      },
+      "point": [
+        1.7,
+        1.22,
+        -1.53
+      ],
+      "sun": [
+        0.00685296744514269,
+        0.004835358884737519,
+        0.0038582130260021805
+      ]
+    },
+    "lab-sealed-window-field": {
+      "byMode": {
+        "day": {
+          "rgb": [
+            0.23021711618820823,
+            0.22017823407982273,
+            0.18581800510865226
+          ],
+          "rain": false
+        },
+        "overcast": {
+          "rgb": [
+            0.06438830397620676,
+            0.03921873101535318,
+            0.028575484693583283
+          ],
+          "rain": true
+        },
+        "night": {
+          "rgb": [
+            0.0996168885361382,
+            0.03992535074244812,
+            0.015360110100194613
+          ],
+          "rain": true
+        }
+      },
+      "point": [
+        1.2,
+        1.1,
+        -1.87
+      ],
+      "sun": [
+        0.04992167825341512,
+        0.05071423595330641,
+        0.045098610263476877
+      ]
+    }
+  },
+  "baseline": {
+    "lab": {
+      "calls": 112,
+      "triangles": 218072,
+      "rgba16fBytes": 0,
+      "exposure": 1,
+      "weather": "day",
+      "drawSubmitMedianMs": 2.5,
+      "drawSubmitP95Ms": 3.9000000059604645,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000045,
+      "elapsedMs": 496.19999999403944,
+      "samples": 30,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "transferBytes": 13850421,
+      "uniqueRequests": 46
+    },
+    "cafe": {
+      "calls": 198,
+      "triangles": 300260,
+      "rgba16fBytes": 0,
+      "exposure": 1,
+      "weather": "day",
+      "drawSubmitMedianMs": 3.5,
+      "drawSubmitP95Ms": 3.800000011920929,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000273,
+      "elapsedMs": 495.29999999701977,
+      "samples": 30,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "transferBytes": 13847279,
+      "uniqueRequests": 44
+    }
+  },
+  "cases": {
+    "L01": {
+      "pos": [
+        0.3,
+        0.95,
+        0.55
+      ],
+      "positiveX": [
+        0.1579467777332037,
+        0.1529233889796477,
+        0.1317458775559855
+      ],
+      "negativeX": [
+        0.10438683183801489,
+        0.07486399532585214,
+        0.05159002165756353
+      ],
+      "skyUp": [
+        0.02644891687806321,
+        0.03185940217654932,
+        0.038017419944808915
+      ],
+      "skyDown": [
+        0.015462163390523096,
+        0.013378307321077526,
+        0.011415294063588979
+      ]
+    },
+    "L03": {
+      "on": [
+        0.07458399604395079,
+        0.028225443138576823,
+        0.011468061388174498
+      ],
+      "off": [
+        0.0000913281155442993,
+        0.00011361410364761818,
+        0.00014604912856894085
+      ],
+      "meterOn": {
+        "direct": [
+          27
+        ],
+        "bounce": 1,
+        "exposure": 1
+      },
+      "meterOff": {
+        "direct": [
+          0
+        ],
+        "bounce": 0,
+        "exposure": 1
+      }
+    },
+    "L08": {
+      "before": {
+        "count": 5480,
+        "checksum": 4183352704
+      },
+      "after": {
+        "count": 4405,
+        "checksum": 3664578900
+      }
+    },
+    "L09": {
+      "leaves": 40,
+      "glazing": 3,
+      "near": [
+        true,
+        false
+      ],
+      "far": [
+        false,
+        true
+      ],
+      "returnNear": [
+        true,
+        false
+      ],
+      "rainProof": [
+        true,
+        false
+      ]
+    },
+    "L06": {
+      "base": [
+        0.006380272330814551,
+        0.006046997029993208,
+        0.005126744198244055
+      ],
+      "reoriented": [
+        0.00685296744514269,
+        0.004835358884737519,
+        0.0038582130260021805
+      ]
+    },
+    "L07": {
+      "open": [
+        0.1744525629931144,
+        0.19429673562569333,
+        0.19660769519960133
+      ],
+      "sealed": [
+        0.23021711618820823,
+        0.22017823407982273,
+        0.18581800510865226
+      ]
+    },
+    "L10": {
+      "frozenA87": true,
+      "passesLOD": true,
+      "pausedClock": true
+    }
+  }
+}

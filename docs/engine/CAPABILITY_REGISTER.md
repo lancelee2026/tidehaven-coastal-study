@@ -24,8 +24,8 @@
 | 线性 HDR、输入量纲及共同显示 | TE02 的线性白 Lambert、标定与独立显示 | VERIFIED（标准件），R01/R02，float WebGL、EXR、IEC sRGB 与独立解析量。绝对自然光量纲待实测 |
 | 统一天空及太阳能量 | A7 天候分类、TE02 天空与太阳分烘 | PARTIAL（N01 进阶），R03/R10，无太阳盘线性 HDR 天空与独立线性太阳已统一进入标准件和生产 Lab/Cafe，移除 `HemisphereLight` 双重叠加并补齐 `occluder/canopy` 解析天空可见度；绝对 lux 标定待实测 |
 | 固定灯配光与烘焙组 | A8.5 立体灯照、TE02 固定灯组 | PARTIAL，R02/R04，标准灯轴和锥肩、Cornell 色反弹、双室开封门与生产 5 分量场已测。实际生产范围与有限体积光未校准 |
-| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | PARTIAL/DEFERRED，R06（NOT_RUN）。N01 已阻断室内穿顶户外镜面漏光并回退至局部方向场；A4/A6 局部 HDR 探针、盒投影与玻璃多层反射待 N03 |
+| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | DEFERRED，R06（NOT_RUN）。N01 仅以六向漫反射场作为临时过渡近似阻断室内穿顶天空镜面漏光（非最终方案）；N03 必须完成公共局部 HDR 探针、盒投影与玻璃多层反射 |
 | 相邻房间可见性 | A4.1 单屋体门户、TE02 单开间连续区域 | PARTIAL，R09，双区独立烘焙、位置寻址、指定门户插值与关灯回归；生产 GLB 多室待接 |
-| 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL。R08 中 PCF 对点源半径无响应，面积/软影方案未通过 |
+| 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL（N02 进阶），R08。`web/engine/shadows.js` 已实现公共 WebGL2 PCSS（支持 Directional 角直径、Spot/Point 半径，4 档画质默认 `medium`），修复 `0.025->0.32m` 零变化并验证未见尺寸、植被与移动道具；不支持 `RectAreaLight` 阴影，待负责人验收 |
 | 生产预检和失效 | TE01 资产 ID 与再现源，TE02 布局和 SHA | PARTIAL，R12，对四个布局预检、隔离重烘封窗并复测；批量独立建筑与探针反射未完成 |
-| 质量等级与性能 | TE02 Chrome 测量 | PARTIAL，R14，60 s 同机位 GPU 对照、分量 A/B 和 1/5/10/20 几何压力。无正式质量分级、移动回归或组织调度 |
+| 质量等级与性能 | TE02 Chrome 测量 | PARTIAL（N02 进阶），R14。已完成 13 组无并行 Blender 隔离短测（4 档阴影 + 5 项分量独立开关 + P50/P95/P99 长尾定位）；3×60 s 三轮长测、真机移动与多建筑调度待 N04 |

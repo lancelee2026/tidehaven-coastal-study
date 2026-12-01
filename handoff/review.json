@@ -1,7 +1,14 @@
 {
-  "task": "TE03-N01",
+  "task": "TE03-N02",
   "review_status": "PARTIAL",
   "continuation_branch": "te03/neon-continuation",
+  "previous_n01_checkpoint": {
+    "task": "TE03-N01",
+    "remote_commit": "5b18ef6070c5ed946c76d534096d29e1e6b246e2",
+    "local_source_commit": "2e9c417205f0005c46295a142c65a24db71c5133",
+    "audit": "docs/engine/TE03-NEON-AUDIT.md",
+    "screenshots_index": "handoff/screenshots/te03-n01/INDEX.md"
+  },
   "previous_te03_baseline": {
     "task": "TE03",
     "remote_commit": "fcb7dbddfbdb956f8845bbf2d20319b00cb7e861",
@@ -29,49 +36,50 @@
   "rotated_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=rotated",
   "a87_baseline_play_url": "http://127.0.0.1:4207/",
   "render_modes": {
-    "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV",
+    "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV, shared PCSS",
     "te03_cycles_linear": "Blender 5.3 Cycles 32-bit EXR Linear Rec.709, same display mapping",
-    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified calibrated physical sky"
+    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified physical sky + PCSS (default medium tier)"
   },
   "production_manifest": "art/asset-manifest.json",
   "quality_backlog": "art/QUALITY_BACKLOG.md",
-  "audit": "docs/engine/TE03-NEON-AUDIT.md",
+  "audit": "docs/engine/TE03-N02-AUDIT.md",
+  "n01_audit": "docs/engine/TE03-NEON-AUDIT.md",
   "historical_audit": "docs/engine/TE03-AUDIT.md",
   "screenshots": [
     {
-      "path": "handoff/screenshots/te03-n01/webgl-aperture-sky-open.png",
+      "path": "handoff/screenshots/te03-n02/webgl-point-r032.png",
       "mode": "te03_webgl2_linear",
-      "world": "calibration",
-      "weather": "day",
-      "camera": "aperture-sky-open"
+      "world": "n02_shadow_matrix",
+      "weather": "controlled",
+      "camera": "point-r032"
     },
     {
-      "path": "handoff/screenshots/te03-n01/webgl-lab-day.png",
+      "path": "handoff/screenshots/te03-n02/webgl-spot-r024.png",
       "mode": "te03_webgl2_linear",
+      "world": "n02_shadow_matrix",
+      "weather": "controlled",
+      "camera": "spot-r024"
+    },
+    {
+      "path": "handoff/screenshots/te03-n02/webgl-sun-r010.png",
+      "mode": "te03_webgl2_linear",
+      "world": "n02_shadow_matrix",
+      "weather": "controlled",
+      "camera": "sun-r010"
+    },
+    {
+      "path": "handoff/screenshots/te03-n02/webgl-lab-foliage-shadow.jpg",
+      "mode": "te03_production_display",
       "world": "rendering_lab_01",
       "weather": "day",
-      "camera": "lab-day"
+      "camera": "lab-foliage-shadow"
     },
     {
-      "path": "handoff/screenshots/te03-n01/webgl-cafe-day.png",
-      "mode": "te03_webgl2_linear",
-      "world": "coastal_cafe_01",
+      "path": "handoff/screenshots/te03-n02/webgl-lab-moved-props-shadow.jpg",
+      "mode": "te03_production_display",
+      "world": "rendering_lab_01",
       "weather": "day",
-      "camera": "cafe-day"
-    },
-    {
-      "path": "handoff/screenshots/te03-n01/webgl-cafe-overcast.png",
-      "mode": "te03_webgl2_linear",
-      "world": "coastal_cafe_01",
-      "weather": "overcast",
-      "camera": "cafe-overcast"
-    },
-    {
-      "path": "handoff/screenshots/te03-n01/webgl-cafe-night.png",
-      "mode": "te03_webgl2_linear",
-      "world": "coastal_cafe_01",
-      "weather": "night",
-      "camera": "cafe-night"
+      "camera": "lab-moved-props-shadow"
     }
   ],
   "frozen_a87": {
@@ -84,10 +92,11 @@
   },
   "resume": "handoff/TE03_RESUME.md",
   "capability_register": "docs/engine/CAPABILITY_REGISTER.md",
-  "browser_results": "docs/engine/TE03-NEON-LINEAR.json",
+  "browser_results": "docs/engine/TE03-N02-LINEAR.json",
+  "shadow_matrix_results": "docs/engine/TE03-N02-SHADOWS.json",
   "roi_results": "docs/engine/TE03-NEON-CAFE-LINEAR.json",
-  "diagnostic_evidence": "handoff/screenshots/te03-n01/INDEX.md",
+  "diagnostic_evidence": "handoff/screenshots/te03-n02/INDEX.md",
   "rendering_contract": "docs/engine/RENDERING_CONTRACT.md",
-  "performance": "docs/engine/TE03-NEON-PERF.json",
-  "regression": "docs/engine/TE03-NEON-TE02-REGRESSION.json"
+  "performance": "docs/engine/TE03-N02-PERF.json",
+  "regression": "docs/engine/TE03-N02-TE02-REGRESSION.json"
 }
