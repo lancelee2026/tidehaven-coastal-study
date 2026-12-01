@@ -106,6 +106,34 @@ node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4204/ \
 
 Cycles 小样使用同一海岸相机与天空，实机采纳其材质和天气关系。`?interior=a6` 可回看 A6 的海天、窗雨和灯罩，原有回退参数继续有效。
 
+## A8 庭院与海岸近景
+
+以温带至暖温带的海边乡居作为本轮布景假设。砾石上方以低草、耐盐雾的 *Searsia lucida* 和较低的风剪树形成防护层。*Searsia lucida* 有耐盐雾、干旱和风的野外依据。以 tevy 的 *Olea europaea* 作为避风向阳处的主树，放在屋后及草坡内侧。海岸两种 Island Tree 保留原名和造型，未指定实际物种。矮花和薰衣草放在排水较好的路径边，蓝绣球留在避风区及花盆附近。室内和门廊切花从同组网格裁剪，茎部合拢到原花瓶内。廊架常春藤贴合柱面、横梁和两根格栅。 [SANBI *Searsia lucida*](https://pza.sanbi.org/searsia-lucida) · [RHS 橄榄树](https://www.rhs.org.uk/plants/olives) · [RHS 海岸植物](https://www.rhs.org.uk/garden-design/sustainable-planting-combinations/problem-solving/coastal-foliage-flower)
+
+两棵橄榄树各采用 0 m 和 32 m 两级同源 LOD，根部落在原碰撞实测位置。恢复旧树叶原始遮罩并剪除部分离枝碎片。重烘庭院、岸岩与树冠的日照可见度。近地表使用草、沙、步道三种米制贴图与沙粒法线，依据原地形高程做湿沙过渡。两类已有扫描覆盖旧礁石群，调整埋入、湿色与近岸碰撞范围。踏石沿原布置修圆边缘。晴天缩减浅水回流白网和外海白沫，保留岸边破浪和 A7 天气。窗台陶罐和茶几小碟只作有支撑和净空的局部摆放调整。
+
+Blender 导出共用网格及放置矩阵。Three.js 按空间格网合批草丛、花卉和岩石，共用原有石材贴图。A8 运行时资源约 7.9 MiB，只在 A8 入口加载。`?interior=a7` 完整回看 A7。室内道具、构造、照明与雨窗余项见 [质量待办](QUALITY_BACKLOG.md)。
+
+```sh
+TIDEHAVEN_PORT=4205 node tools/serve.mjs
+```
+
+```sh
+python3 tools/blender/fetch_a8.py
+python3 tools/blender/surfaces_a8.py
+mkdir -p web/conversion/a8-decoded
+TIDEHAVEN_PORT=4205 TIDEHAVEN_DECODE_DIR="$PWD/web/conversion/a8-decoded" \
+  TIDEHAVEN_DECODE_TEXTURE_SIZE=768 sh tools/decode-interiors.sh \
+  wildflower-patch lavender-clump blue-hydrangea creeping-ivy olive-tree olive-tree-lod1
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove.blend' -t 8 --python-exit-code 1 -P tools/blender/stage_a8.py
+python3 tools/blender/surfaces_a8.py --compact
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4205/ \
+  15_garden_close 16_tree_up 17_coast_close 13_porch_storm 18_bouquet_close
+```
+
+给布景命令追加 `-- --preview /tmp/a8-cycles` 可生成花境和切花 Cycles 检查图。交接图取自 Three.js 实机。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

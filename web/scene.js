@@ -31,6 +31,7 @@ async function boot(){
  const artPass=wholeHouse && flags.get('interior')!=='a41';
  const wetGlass=artPass && flags.get('interior')!=='a5';
  const oceanPass=wetGlass && flags.get('interior')!=='a6';
+ const outdoorPass=oceanPass && flags.get('interior')!=='a7';
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
@@ -45,11 +46,12 @@ async function boot(){
  const rainLoad=wetGlass ? import('./rain-a6.js') : null;
  const coastLoad=oceanPass ? import('./coast-weather-a7.js').then(m=>m.loadCoastalWeather(loader)) : null;
  const waterLoad=oceanPass ? import('./water-a7.js') : null;
+ const outdoorLoad=outdoorPass ? import('./outdoors-a8.js').then(async module=>({module,data:await module.loadOutdoors(loader,models)})) : null;
  const skies=coastLoad ? coastLoad.then(coast=>coast.skies) : Promise.all([
    loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/squall.jpg')
  ]);
- const [gltf,[sky,squall],waves,survey,defaults,interiorLayer,a4,a5,a6,weatherFX,coast,waterModule]=await Promise.all([
-   models.loadAsync('assets/cove.glb'),skies,loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),interior,lightingA4,artLayer,a6Load,rainLoad,coastLoad,waterLoad]);
+ const [gltf,[sky,squall],waves,survey,defaults,interiorLayer,a4,a5,a6,weatherFX,coast,waterModule,a8]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),skies,loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),interior,lightingA4,artLayer,a6Load,rainLoad,coastLoad,waterLoad,outdoorLoad]);
  const heights=new Float32Array(await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer()));
  setSurvey(survey.layout,heights);
  const config={...defaults};
@@ -62,9 +64,10 @@ async function boot(){
  if(a5)applyInteriorLayer(gltf.scene,a5,'A5');
  const glassStorm={value:0};
  const cotton=a6?.module.fitA6Textiles(gltf.scene,a6.data,glassStorm);
- scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
- const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
- const flora=botany(coast?.uniforms);
+ const outdoor=a8?.module.mountOutdoors(gltf.scene,a8.data,coast.uniforms);
+ scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene,a8?29:19);
+ const [footAO,groundSun]=await Promise.all([loader.loadAsync('assets/floor-ao.png'),a8?.data.shadows??loader.loadAsync('assets/ground-sun.png')]);
+ const flora=botany(coast?.uniforms,a8?.data.cutouts);
  let porchEnamel;
  const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map(),fixtureMaterials=new Set();
  gltf.scene.traverse(o=>{if(!o.isMesh)return;
@@ -72,17 +75,18 @@ async function boot(){
    if(coast && o.userData.name==='A5 | porch pendant | mesh_1'){
      m=o.material=m.clone();m.name='A7 porch enamel';porchEnamel=m;
    }
-   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora,coast?.uniforms);}
-   if(/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
+   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora,coast?.uniforms,a8?.data);}
+   if(m.name.startsWith('A8 plant ')||/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
    materials.set(m.name,m);o.receiveShadow=true;o.castShadow=!['Casement glass','Ground','Far meadow','Blades','Meadow','Petal'].includes(m.name);
+   if(o.userData.a8SmallPlant)o.castShadow=false;
    if(m.name.startsWith('A5 light ')){o.castShadow=false;fixtureMaterials.add(m);}
    if(m.name==='A5 bedside linen'){m.emissiveMap=m.map;fixtureMaterials.add(m);}
    if(m.name==='curtains_open_fabric_0' && m.transparent){o.renderOrder=4;o.castShadow=false;}
    if(m.name==='Coastal groundcover'){m.transparent=false;m.alphaTest=.36;o.castShadow=false;}
    if(m.alphaTest>0){m.alphaToCoverage=true;m.alphaTest=.44}
    for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k])m[k].anisotropy=maxAniso;
-   if(o.userData.treeLevel||a4?.register(o))return;
+   if(o.isInstancedMesh||o.userData.treeLevel||a4?.register(o))return;
    const id=o.geometry.uuid+':'+o.material.uuid;
    if(!instances.has(id))instances.set(id,[]);instances.get(id).push(o);
  });
@@ -125,7 +129,7 @@ async function boot(){
  gardenFill.position.set(-11.26,4.48,-6.83);scene.add(gardenFill);
  const wet=a6?a6.module.windowSurfaces(scene,a6.data,sky,squall,glassStorm,nightLights):wetWindows(scene,survey.layout.panes);
  const fire=firebox(scene);
- const {sea,uniforms}=coast?waterModule.coastalWater(scene,waves,coast,heights,survey.layout.grid):ocean(waves,sky);
+ const {sea,uniforms}=coast?waterModule.coastalWater(scene,waves,coast,heights,survey.layout.grid,outdoorPass):ocean(waves,sky);
  const backdrop=coast?waterModule.marineBackdrop(scene,uniforms):null;
  if(!coast)scene.add(sea);
  const rideSwell=coast?waterModule.fitLandmark(scene,uniforms):null;
@@ -153,6 +157,7 @@ async function boot(){
    }
    glassStorm.value=Number(storm);
    if(a6)wet.setWeather(storm);else wet.group.visible=storm;
+   outdoor?.setWeather(storm);
    fire.uniforms.night.value=Number(storm);
    sun.color.set(coastal?.sunColor??(storm?0x9cb5e0:0xffeed5));sun.intensity=storm?(wholeHouse?0:.22):config.sun;
    if(coast) sun.position.copy(sun.target.position).addScaledVector(uniforms.sunDirection.value,Math.hypot(12.5,15,16));
@@ -173,7 +178,7 @@ async function boot(){
  }
  function setWeather(v){storm=v;lighting()}
  button.onclick=()=>{setWeather(!storm);canvas.focus()};
- const controller=walk(camera,canvas,()=>setWeather(!storm),()=>{if(!moved){moved=true;document.querySelector('aside').style.display='none'}},survey.obstacles);
+ const controller=walk(camera,canvas,()=>setWeather(!storm),()=>{if(!moved){moved=true;document.querySelector('aside').style.display='none'}},a8?.data.manifest.obstacles??survey.obstacles);
  function pose(id,play=false){
    const [p,t,fov]=survey.cameras[id],v=(a)=>new T.Vector3(a[0],a[2],-a[1]);
    camera.position.copy(v(p));camera.lookAt(v(t));if(play)camera.position.y=ground(p[0],p[1])+survey.layout.eye;

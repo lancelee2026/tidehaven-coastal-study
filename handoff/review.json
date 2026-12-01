@@ -1,29 +1,31 @@
 {
-  "task": "HS09-T01.6.8-A7",
-  "review_status": "READY_FOR_OWNER_REVIEW",
-  "local_source_commit": "9fb68fc79b7df890b4e90f510cc5e8955301a3dd",
+  "task": "HS09-T01.6.9-A8",
+  "review_status": "PARTIAL",
+  "local_source_commit": "21607ec460d236863047c920b08c2798153ce4e7",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
   "development_baseline": {
-    "task": "HS09-T01.6.7-A6",
-    "remote_commit": "c9c9ec910930a458251dee3b31b1b6d8b7d3b795",
-    "local_source_commit": "318e18e08d92c39b0b586947f2f8553993834af5",
-    "review_status": "external screenshots and code review recognized the glazing, rain, shelter and pillow improvements; final owner playthrough pending",
+    "task": "HS09-T01.6.8-A7",
+    "remote_commit": "d894b321afd70c2f018337648e7c31dee68f6174",
+    "local_source_commit": "9fb68fc79b7df890b4e90f510cc5e8955301a3dd",
+    "review_status": "external review recognized major ocean, sky, horizon and storm improvements; final owner acceptance pending",
     "screenshots": "handoff/review.json"
   },
-  "play_url": "http://127.0.0.1:4204/",
-  "a6_comparison_play_url": "http://127.0.0.1:4204/?interior=a6",
-  "a5_comparison_play_url": "http://127.0.0.1:4204/?interior=a5",
-  "a41_comparison_play_url": "http://127.0.0.1:4204/?interior=a41",
-  "a4_comparison_play_url": "http://127.0.0.1:4204/?lighting=a4",
-  "a3_comparison_play_url": "http://127.0.0.1:4204/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4204/?interior=a",
+  "play_url": "http://127.0.0.1:4205/",
+  "a7_comparison_play_url": "http://127.0.0.1:4205/?interior=a7",
+  "a6_comparison_play_url": "http://127.0.0.1:4205/?interior=a6",
+  "a5_comparison_play_url": "http://127.0.0.1:4205/?interior=a5",
+  "a41_comparison_play_url": "http://127.0.0.1:4205/?interior=a41",
+  "a4_comparison_play_url": "http://127.0.0.1:4205/?lighting=a4",
+  "a3_comparison_play_url": "http://127.0.0.1:4205/?lighting=a3",
+  "rollback_play_url": "http://127.0.0.1:4205/?interior=a",
   "render_modes": {
-    "a7_day_runtime": "Three.js r185 / WebGL / ACES Filmic / A6 interior / sun-registered sky, depth-based coastal waves and shared airlight",
-    "a7_storm_runtime": "Three.js r185 / WebGL / ACES Filmic / A6 interior, wet glazing and sheltered rain / dedicated low cloud and storm sea / local porch enamel exposure fix",
+    "a8_day_runtime": "Three.js r185 / WebGL / A7 daylight and sea / A8 native coastal plants, tree LOD, scan rocks and local terrain",
+    "a8_storm_runtime": "Three.js r185 / WebGL / A6 wet glazing and sheltered rain / A7 storm / A8 wet sand, darkened rock and weather landmarks",
+    "a7_runtime": "Original A7 ocean, sky and weather; original outdoor placements, ground, porch and props",
     "a6_runtime": "A6 art, lighting, wet glazing and sheltered rain, with the original A6 ocean, sky, fog and porch lighting",
     "a5_runtime": "A5 art, A5 day/storm lighting and original window and rain effects",
     "a41_runtime": "A3 assets and unchanged A4.1 day/storm data",
@@ -31,37 +33,38 @@
     "a3_runtime": "A3 assets with original A lighting",
     "a_runtime": "A assets with original lighting"
   },
+  "quality_backlog": "art/QUALITY_BACKLOG.md",
   "camera_poses": "tools/visual/a3-cameras.json",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_a7_livingroom_day.jpg",
-      "mode": "a7_day_runtime",
-      "camera": "01_livingroom_ocean",
+      "path": "handoff/screenshots/01_a8_garden_close_day.jpg",
+      "mode": "a8_day_runtime",
+      "camera": "15_garden_close",
       "weather": "day"
     },
     {
-      "path": "handoff/screenshots/02_a7_livingroom_storm.jpg",
-      "mode": "a7_storm_runtime",
-      "camera": "08_storm_livingroom",
-      "weather": "storm"
-    },
-    {
-      "path": "handoff/screenshots/03_a7_coast_day.jpg",
-      "mode": "a7_day_runtime",
-      "camera": "14_coast_day",
+      "path": "handoff/screenshots/02_a8_tree_up_day.jpg",
+      "mode": "a8_day_runtime",
+      "camera": "16_tree_up",
       "weather": "day"
     },
     {
-      "path": "handoff/screenshots/04_a7_coast_storm.jpg",
-      "mode": "a7_storm_runtime",
-      "camera": "14_coast_storm",
-      "weather": "storm"
+      "path": "handoff/screenshots/03_a8_coast_close_day.jpg",
+      "mode": "a8_day_runtime",
+      "camera": "17_coast_close",
+      "weather": "day"
     },
     {
-      "path": "handoff/screenshots/05_a7_porch_storm.jpg",
-      "mode": "a7_storm_runtime",
+      "path": "handoff/screenshots/04_a8_porch_storm.jpg",
+      "mode": "a8_storm_runtime",
       "camera": "13_porch_storm",
       "weather": "storm"
+    },
+    {
+      "path": "handoff/screenshots/05_a8_livingroom_day.jpg",
+      "mode": "a8_day_runtime",
+      "camera": "18_bouquet_close",
+      "weather": "day"
     }
   ]
 }

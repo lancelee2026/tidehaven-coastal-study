@@ -67,7 +67,7 @@ function seaGrid() {
   return geometry;
 }
 
-export function coastalWater(scene,ripples,weather,heightSamples,grid) {
+export function coastalWater(scene,ripples,weather,heightSamples,grid,shoreRefinement=false) {
   const [xMin,xMax,yMin,yMax,nx,ny] = grid;
   const heights = new T.DataTexture(heightSamples,nx,ny,T.RedFormat,T.FloatType);
   heights.needsUpdate = true;
@@ -148,6 +148,13 @@ export function coastalWater(scene,ripples,weather,heightSamples,grid) {
         float foam = detail * (breakLine*broken*.76+wash*tendrils*broken*.38);
         float windCrest = smoothstep(.058,.12,vWorld.y-.034)*smoothstep(.57,.79,riffle.b)*detail;
         foam += windCrest*(.12+.30*storm)*smoothstep(.4,2.,depth);
+        ${shoreRefinement?`
+        float daylightBreak=breakLine*broken*(.69+.08*bands.a);
+        float washPatches=smoothstep(.34,.67,bands.a+.18*lace.a);
+        float daylightWash=wash*tendrils*broken*washPatches*.085;
+        float daylightCrests=windCrest*.035*smoothstep(.42,1.8,depth);
+        foam=mix(detail*(daylightBreak+daylightWash)+daylightCrests,foam,storm);
+        `:''}
         color = mix(color,mix(vec3(.62,.68,.66),vec3(.103,.134,.156),storm),min(.78,foam));
 
         float distanceHaze = 1.-exp(-extinction*distanceToWater);

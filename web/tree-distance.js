@@ -1,5 +1,5 @@
 import * as T from 'three';
-export function attachTreeLevels(root){
+export function attachTreeLevels(root,nearDistance=19){
  const groups=new Map();
  root.traverse(obj=>{
   const kind=obj.userData.range_variant;if(!kind)return;
@@ -10,7 +10,7 @@ export function attachTreeLevels(root){
  for(const {near,distance} of groups.values()){
   if(!near||!distance)throw Error('Tree distance mesh missing');
   const level=new T.LOD();level.position.copy(near.position);root.add(level);level.updateWorldMatrix(true,false);
-  level.attach(near);level.attach(distance);level.addLevel(near,0);level.addLevel(distance,19,.09);
+  level.attach(near);level.attach(distance);level.addLevel(near,0);level.addLevel(distance,nearDistance,.09);
   level.traverse(o=>{o.userData.treeLevel=true});
  }
 }
