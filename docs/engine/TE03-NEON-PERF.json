@@ -1,0 +1,113 @@
+{
+  "note": "N01 short same-machine perf check (no parallel Blender; thermal state unlogged)",
+  "runs": [
+    {
+      "build": "TE03-frozen-4210",
+      "mode": "beauty",
+      "elapsedMs": 20015.899999999998,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.5999999940395355,
+        "p95": 4.0999999940395355,
+        "p99": 4.399999991059303
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 12.473708,
+        "p95": 14.2515,
+        "p99": 14.76525
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 34,
+      "probeBytes": 75600,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 10652476
+    },
+    {
+      "build": "TE03-N01-4211",
+      "mode": "beauty",
+      "elapsedMs": 20015.8,
+      "rafMs": {
+        "samples": 1197,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1198,
+        "p50": 3.7000000029802322,
+        "p95": 9.600000008940697,
+        "p99": 16.80000001192093
+      },
+      "gpuMs": {
+        "samples": 120,
+        "p50": 10.621333,
+        "p95": 14.191666,
+        "p99": 18.089041
+      },
+      "gpuQueries": 120,
+      "disjoint": 0,
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 34,
+      "probeBytes": 75600,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 10587195
+    },
+    {
+      "build": "TE03-N01-4211",
+      "mode": "no-probe",
+      "elapsedMs": 15016.099999999999,
+      "rafMs": {
+        "samples": 901,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 902,
+        "p50": 3.6000000089406967,
+        "p95": 5.600000008940697,
+        "p99": 9.899999991059303
+      },
+      "gpuMs": {
+        "samples": 91,
+        "p50": 11.627791,
+        "p95": 14.294125,
+        "p99": 15.93475
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 34,
+      "probeBytes": 75600,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 10587195
+    }
+  ]
+}

@@ -58,3 +58,25 @@ node tools/visual/verify-te02.cjs http://127.0.0.1:4210 /tmp/te03-regression
 node tools/visual/benchmark-te03.cjs /tmp/te03-perf.json
 node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
 ```
+
+## 检查点 N00/N01 · 复现基线、室外/室内残差归因与统一物理天空接入生产（Antigravity）
+
+- 执行者：Antigravity（具体模型/推理档/Token 消耗由使用者确认，未知不编造）。时间：2026-12-02 01:37 – 02:12 (+08:00)。环境：Apple M4、Chrome 158 WebGL2 ANGLE/Metal、Node v22.22.1、Blender 5.3.0、Python 3.14.7。
+- 起点基线：本地 `064624a`（原实质源码 `b615a90`）/ 公开 `fcb7dbddfbdb956f8845bbf2d20319b00cb7e861`。新建独立工作树 `HS09-TE03-NEON`、分支 `te03/neon-continuation`、端口 `4211`；冻结入口 `4207`（A8.7）、`4208`（TE01）、`4209`（TE02）、`4210`（TE03）均保持未改且独立运行。
+- **N00 复现**：36 组标准件 WebGL RGBA32F 与 `docs/engine/TE03-LINEAR.json` SHA-256 **36/36 一致**；Cafe 三天气线性 ROI 与 `TE03-CAFE-LINEAR.json` 复现一致；`verify-te02.cjs` 全项通过；R08（点光半径 `0.025 -> 0.32m` WebGL 零差）确切复现。
+- **N01 根因定位与消融**：
+  1. 无遮挡水平板实测 PMREM 为解析值的 `0.937x–0.967x`，证伪“PMREM 缩放偏亮”。
+  2. 证实室内未遮挡全局镜面 IBL（`radiance`/`clearcoatRadiance`）穿透屋顶漏光（`aperture-sky-sealed` `+0.0056`，`cafe-day` `counter_front` `+0.0041` 占全部残差）。
+  3. 证实 `outside-floor` 位于屋顶挑檐下 `z=1.497` 且室外缺乏建筑/挑檐天空可见度遮挡，同时 `aperture` 缺少多天气与太阳反弹通道、且 `fixtures.js` 忽略了 `spec.lambert`。
+  4. 证实旧生产 `environment-presets.json` 存在 `JPEG + HemisphereLight` 双重叠加、阴雨虚假太阳、夜间过亮（~30x 无月夜）及端墙 X 采样夹紧 `58 cm`。
+- **N01 公共改动与验证**：
+  - 以 `generate_te03_sky.py --config web/engine/environment-presets.json --out web/assets/te03` 生成生产物理天空（`.rgba16f` + `.exr` + SHA-256 索引），`environment.js` 与 `bake_te02.py` 共享同源天空与线性 `sunNormal`，移除 `HemisphereLight`；
+  - `materials.js` 在 `teWeight > 0` 内以局部方向场 `teRadiance(reflect(-V,N))` 替代户外 `radiance`/`clearcoatRadiance`；
+  - `region.js` 新增基于建筑通用 `occluder/canopy` 的解析多边形余弦天空可见度 `teSkyVisibility` 并在室外/过渡区衰减全局 IBL；
+  - `calibrate_te03.py` 补全 5 分量场、`bake_te02.py -- --samples 64` 重烘全部 4 套生产包，SHA-256 失效校验保持严格通过。
+- **关键实测结果**：
+  - `aperture-sky-open`：`outside-floor` `1.379x -> 0.973x`，`room-left` `1.110x -> 1.015x`；`aperture-cal-overcast` `room-left` `2.793x -> 1.004x`，`outside-floor` `1.761x -> 1.032x`；`aperture-sun-only` `room-left` `0 -> 0.930x`；36 组标准件 0 失败，白炉 `0.69971` 无退化。
+  - `lab-day` 门洞同屏：室内背光墙 `0.985x`，室外碎石 `1.032x`，室内外亮度比 `3.84x` 对 Cycles `3.67x`。
+  - `cafe` 三天气：`day` `indoor_floor 0.963x`、`out_of_cone_wall 1.735x -> 1.355x`；`overcast` 去除假太阳、`chair_back 1.059x`；`night` `chair_back 0.998x`、`indoor_floor 0.952x`。
+  - 无并行 Blender 短测（20 s 1280×720 DPR 1）：`4211` GPU P95 `14.19 ms`（对比 `4210` `14.25 ms`，无 GPU 退化），rAF P95 `16.80 ms`，传输 `-65 KiB`。
+- **门禁与下一步**：状态仍为 **PARTIAL**，正式美术继续冻结，R13 未启动；R08 仍为 **FAIL**、R06 仍为 **NOT_RUN**。详细数据见 [TE03-NEON-AUDIT.md](../docs/engine/TE03-NEON-AUDIT.md) 与 [te03-n01 图集](screenshots/te03-n01/INDEX.md)。下一步进入 **N02（R08 尺寸感知阴影）**。

@@ -35,7 +35,10 @@ export function legacyComparison(environment, olive) {
   }
   function refresh(){
     const {state}=environment;
-    legacy.update(state.id==='night',{sun:state.preset.sun,ambient:state.preset.hemisphere});
+    const p=state.preset;
+    const sun=p.sunNormal ? Math.max(...p.sunNormal) : (p.sun ?? 0);
+    const ambient=p.skyHorizontal ? Math.max(...p.skyHorizontal) : (p.hemisphere ?? 0);
+    legacy.update(state.id==='night',{sun,ambient});
   }
   return {select,refresh};
 }

@@ -24,6 +24,16 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
     field.type=T.FloatType;
     field.needsUpdate=true;
   }
+  const skyCase = definition.skyCases?.[key];
+  const weather = skyCase && skies[skyCase.weather];
+  const weatherIndex = {day:0, overcast:1, night:2};
+  const occ = transport?.occluder;
+  const can = transport?.canopy;
+  const occMin = occ ? new T.Vector3(occ[0][0], 0, occ[0][1]) : new T.Vector3();
+  const occMax = occ ? new T.Vector3(occ[1][0], occ[2], occ[1][1]) : new T.Vector3();
+  const canMin = can ? new T.Vector3(can[0][0], 0, can[0][1]) : new T.Vector3();
+  const canMax = can ? new T.Vector3(can[1][0], can[2], can[1][1]) : new T.Vector3();
+  const sunRGB = skyCase?.sun && weather?.sunNormal ? new T.Color().setRGB(...weather.sunNormal, T.LinearSRGBColorSpace) : new T.Color(0);
   const region = {zoneCount:zones?.length,uniforms: {
     teField: uniform(field), teLocal: uniform(new T.Matrix4()), teNormalLocal: uniform(new T.Matrix3()),
     teGrid: uniform(vec(transport?.grid ?? [1,1,1])),
@@ -31,10 +41,15 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
     teSampleMax: uniform(vec(transport?.max ?? [1,1,1])),
     teRegionMin: uniform(vec(transport?.bounds?.[0] ?? [0,0,0])),
     teRegionMax: uniform(vec(transport?.bounds?.[1] ?? [0,0,0])),
+    teOccMin: uniform(occMin), teOccMax: uniform(occMax),
+    teCanMin: uniform(canMin), teCanMax: uniform(canMax),
     teRoof: uniform(new T.Vector2(transport?.bounds?.[1][1] ?? 0,0)),
     tePortal: uniform(new T.Vector2()), tePortalHeight: uniform(new T.Vector2()),
-    teSkyComponent: uniform(0), teSunRGB: uniform(new T.Color(0)),
-    teFixture: uniform(Number(key===transport?.bakeCase || (zones && !definition.skyCases?.[key]?.environment))), teProbeOn: uniform(Number(Boolean(transportBuffer))),
+    teSkyComponent: uniform(skyCase ? (weatherIndex[skyCase.weather] ?? 0) : 0),
+    teSkyOn: uniform(Number(Boolean(skyCase?.environment))),
+    teSunRGB: uniform(sunRGB),
+    teFixture: uniform(Number(key===transport?.bakeCase || (zones && !skyCase?.environment && !skyCase?.sun && definition.cases[key].length > 0))),
+    teProbeOn: uniform(Number(Boolean(transportBuffer))),
   }};
   if (zones) {
     const join=transport.join;
@@ -56,8 +71,6 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
   const chosen = channel === 'default' ? (definition.defaultChannel ?? (definition.objects.length && definition.objects.every(x => x.lambert) ? 'direct-diffuse' : 'beauty')) : channel;
   binding.inspect(chosen);
   if (!transportBuffer) region.uniforms.teProbeOn.value = 0;
-  const skyCase = definition.skyCases?.[key];
-  const weather = skyCase && skies[skyCase.weather];
   if (skyCase?.environment && env.indirect.value) scene.environment = weather.sky;
   if (skyCase?.visible) scene.background = weather.sky;
   const textures = [field], meshes = [], lights = [], samples = {};
@@ -85,10 +98,11 @@ export function mountFixture(definition, key, renderer, width, height, channel, 
       map.needsUpdate = true;
       textures.push(map);
     }
-    const parameters = {color, map, roughness: spec.roughness ?? .8, metalness: spec.metalness ?? 0};
+    const parameters = {color, map, roughness: spec.lambert ? 1 : (spec.roughness ?? .8), metalness: spec.metalness ?? 0};
     const material = spec.constant ? new T.MeshBasicMaterial({color, map, toneMapped: false}) :
       new T.MeshPhysicalMaterial({
-        ...parameters, ior: spec.ior ?? 1.5, transmission: spec.transmission ?? 0,
+        ...parameters, ior: spec.ior ?? 1.5, specularIntensity: spec.lambert ? 0 : 1,
+        transmission: spec.transmission ?? 0,
         thickness: spec.transmission ? spec.size[2] : 0,
         clearcoat: spec.coat ?? 0, clearcoatRoughness: spec.coatRoughness ?? 0,
       });

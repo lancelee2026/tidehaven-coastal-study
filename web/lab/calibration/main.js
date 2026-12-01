@@ -55,7 +55,8 @@ let latest;
 function measure(scene, condition, component = 'default') {
   const definition = config.scenes[scene];
   if (!definition?.cases[condition]) throw new Error('Unknown fixture: ' + scene + '/' + condition);
-  const laboratoryField = fields[scene+'-'+condition] ?? fields[scene];
+  const fieldCase = definition.transport?.fieldForCase?.[condition] ?? condition;
+  const laboratoryField = fields[scene+'-'+fieldCase] ?? fields[scene];
   const fixture = mountFixture(definition, condition, renderer, width, height, component, skies, laboratoryField);
   try {
     const pixels = captureLinear(renderer, fixture.scene, fixture.camera, width, height);

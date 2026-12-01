@@ -124,16 +124,33 @@ def bake_transport(scene, definition, name, condition):
             indices.append((zone_id,k,j,i))
     _, target, cells = receivers(locations)
     scene.cycles.samples = 96
-    colors = measure(scene,target,cells,indirect=True,min_peak=.001)
     zoned = bool(transport.get('zones'))
     diffuse_sky = definition.get('skyCases',{}).get(condition,{}).get('environment',False)
-    if diffuse_sky:
-        colors += measure(scene,target,cells,indirect=False,min_peak=.001)
-    colors = colors.reshape(len(locations),6,3)[:,AXIS_ORDER,:]
     values = np.zeros((len(zones),5,6,nz,ny,nx,4),dtype='<f2')
-    for row,(zone,k,j,i) in enumerate(indices):
-        values[zone,:,:,k,j,i,3] = 1
-        values[zone,0 if diffuse_sky else 4,:,k,j,i,:3] = np.maximum(colors[row],0)
+    def store_channel(ch, linear):
+        faces = linear.reshape(len(locations),6,3)[:,AXIS_ORDER,:]
+        for row,(zone,k,j,i) in enumerate(indices):
+            values[zone,:,:,k,j,i,3] = 1
+            values[zone,ch,:,k,j,i,:3] = np.maximum(faces[row],0)
+    if diffuse_sky:
+        for ch, mode in enumerate(('day', 'overcast', 'night')):
+            setup_sky(scene.world, FIXTURES.parent, mode, True)
+            mp = .00001 if mode == 'night' else .001
+            c_dir = measure(scene, target, cells, indirect=False, min_peak=mp)
+            c_ind = measure(scene, target, cells, indirect=True, min_peak=mp)
+            store_channel(ch, c_dir + c_ind)
+        sun_spec = setup_sky(scene.world, FIXTURES.parent, 'day', False)
+        if sun_spec:
+            before = set(scene.objects)
+            add_light(scene, dict(sun_spec, strength=1.0, color=[1.0, 1.0, 1.0]))
+            added = list(set(scene.objects) - before)
+            c_sun = measure(scene, target, cells, indirect=True, min_peak=.0001)
+            store_channel(3, c_sun)
+            for obj in added:
+                bpy.data.objects.remove(obj, do_unlink=True)
+    else:
+        colors = measure(scene,target,cells,indirect=True,min_peak=.001)
+        store_channel(4, colors)
     folder = FIXTURES.parent
     stem = f'{name}-{condition}' if zoned else name
     binary = folder/f'{stem}-field.rgba16f'

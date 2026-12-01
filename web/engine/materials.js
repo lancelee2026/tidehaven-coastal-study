@@ -73,14 +73,44 @@ export function createMaterialBinding(environment, region, contact) {
         `)
         .replace('#include <lights_fragment_end>', `
           float teWeight=teProbeOn*${kind==='water'||kind==='glass'?'0.':'teRegionWeight()'};
-          if(teWeight>0.){
-            vec3 teWorldNormal=transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30));
-            vec3 teIncoming=PI*teRadiance(teWorldNormal);
-            #ifndef USE_AOMAP
-              if(teDebug!=9.)teIncoming*=teContactVisibility(normalize(teNormalLocal*teWorldNormal));
-            #endif
-            irradiance=mix(irradiance,teIncoming,teWeight);
-            iblIrradiance*=1.-teWeight;
+          if(teProbeOn>0.){
+            vec3 teWorldNormal=normalize(transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30)));
+            vec3 teLocalNormal=normalize(teNormalLocal*teWorldNormal);
+            if(teWeight<1. && ${kind==='water'||kind==='glass'?'false':'true'}){
+              float teExtVis=teSkyVisibility(teRoomPoint,teLocalNormal);
+              iblIrradiance*=teExtVis;
+              #if defined( RE_IndirectSpecular )
+                radiance*=teExtVis;
+                #ifdef USE_CLEARCOAT
+                  clearcoatRadiance*=teExtVis;
+                #endif
+              #endif
+            }
+            if(teWeight>0.){
+              vec3 teIncoming=PI*teRadiance(teWorldNormal);
+              #if defined( RE_IndirectSpecular )
+                vec3 teWorldView=normalize(transpose(mat3(viewMatrix))*geometryViewDir);
+                vec3 teWorldSpecNormal=normalize(transpose(mat3(viewMatrix))*normal);
+                vec3 teSpecIncoming=teRadiance(reflect(-teWorldView,teWorldSpecNormal));
+              #endif
+              #ifndef USE_AOMAP
+                if(teDebug!=9.){
+                  float teVis=teContactVisibility(teLocalNormal);
+                  teIncoming*=teVis;
+                  #if defined( RE_IndirectSpecular )
+                    teSpecIncoming*=teVis;
+                  #endif
+                }
+              #endif
+              irradiance=mix(irradiance,teIncoming,teWeight);
+              iblIrradiance*=1.-teWeight;
+              #if defined( RE_IndirectSpecular )
+                radiance=mix(radiance,teSpecIncoming,teWeight);
+                #ifdef USE_CLEARCOAT
+                  clearcoatRadiance=mix(clearcoatRadiance,teSpecIncoming,teWeight);
+                #endif
+              #endif
+            }
           }
           #include <lights_fragment_end>
         `)

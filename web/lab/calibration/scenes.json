@@ -131,11 +131,13 @@
       "transport":{
         "grid":[7,5,6],
         "bakeCases":["sky-open","sky-sealed","lamp","lamp-sealed"],
+        "fieldForCase":{"cal-overcast":"sky-open","moonless":"sky-open","sun-only":"sky-open","clear-both":"sky-open"},
+        "canopy":[[-3.55,-2.575],[3.55,1.675],2.72],
         "zones":[
           {"min":[-3.55,-0.1,-2.55],"max":[0,2.9,1.59],"sampleMin":[-3.28,0.14,-2.27],"sampleMax":[-0.21,2.56,1.45]},
           {"min":[0,-0.1,-2.55],"max":[3.55,2.9,1.59],"sampleMin":[0.21,0.14,-2.27],"sampleMax":[3.28,2.56,1.45]}
         ],
-        "join":{"axis":0,"min":[-0.28,0,-0.38],"max":[0.28,2.3,0.88],"zones":[0,1],"cases":["sky-open","lamp"]}
+        "join":{"axis":0,"min":[-0.28,0,-0.38],"max":[0.28,2.3,0.88],"zones":[0,1],"cases":["sky-open","cal-overcast","moonless","sun-only","clear-both","lamp"]}
       },
       "skyCases":{
         "sky-open":{"weather":"day","environment":true},

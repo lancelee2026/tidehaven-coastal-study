@@ -7,15 +7,21 @@ import math
 def setup_sky(world, folder, mode, enabled):
     index = json.loads((folder/'sky-index.json').read_text())
     source = index['model']
+    world.use_nodes = True
     graph = world.node_tree
-    background = graph.nodes.get('Background')
+    graph.nodes.clear()
+    output = graph.nodes.new('ShaderNodeOutputWorld')
+    background = graph.nodes.new('ShaderNodeBackground')
+    background.inputs['Color'].default_value = (0, 0, 0, 1)
+    background.inputs['Strength'].default_value = 1 if enabled else 0
+    graph.links.new(background.outputs[0], output.inputs['Surface'])
     if enabled:
         filename = folder/f'physical-{mode}.exr'
         if sha256(filename.read_bytes()).hexdigest() != index['modes'][mode]['sha256']['.exr']:
             raise ValueError('Invalid sky EXR ' + mode)
         import bpy
         env = graph.nodes.new('ShaderNodeTexImage')
-        env.image = bpy.data.images.load(str(filename))
+        env.image = bpy.data.images.load(str(filename), check_existing=True)
         env.image.colorspace_settings.name = 'Linear Rec.709'
         incoming = graph.nodes.new('ShaderNodeNewGeometry')
         vector = graph.nodes.new('ShaderNodeVectorMath')

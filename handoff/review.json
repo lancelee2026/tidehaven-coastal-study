@@ -1,7 +1,15 @@
 {
-  "task": "TE03",
+  "task": "TE03-N01",
   "review_status": "PARTIAL",
-  "local_source_commit": "b615a9020931201a26f84cda4b2a9aa1d24a717b",
+  "continuation_branch": "te03/neon-continuation",
+  "previous_te03_baseline": {
+    "task": "TE03",
+    "remote_commit": "fcb7dbddfbdb956f8845bbf2d20319b00cb7e861",
+    "local_source_commit": "064624a3ee87757dd334962b0c7881a39dd86492",
+    "substantive_source_commit": "b615a9020931201a26f84cda4b2a9aa1d24a717b",
+    "independent_worktree": "HS09-TE03",
+    "play_url": "http://127.0.0.1:4210/te03.html"
+  },
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
@@ -14,49 +22,52 @@
     "independent_worktree": "HS09-TE02",
     "play_url": "http://127.0.0.1:4209/te01.html?world=lab"
   },
-  "play_url": "http://127.0.0.1:4210/te03.html",
-  "rendering_lab_play_url": "http://127.0.0.1:4210/te01.html?world=lab",
-  "coastal_cafe_play_url": "http://127.0.0.1:4210/te01.html?world=cafe",
-  "rotated_cafe_play_url": "http://127.0.0.1:4210/te01.html?world=cafe&layout=rotated",
+  "play_url": "http://127.0.0.1:4211/te03.html",
+  "rendering_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab",
+  "sealed_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab&layout=sealed-window",
+  "coastal_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe",
+  "rotated_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=rotated",
   "a87_baseline_play_url": "http://127.0.0.1:4207/",
   "render_modes": {
     "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV",
-    "te03_cycles_linear": "Blender 5.3 Cycles 32-bit EXR Linear Rec.709, same display mapping"
+    "te03_cycles_linear": "Blender 5.3 Cycles 32-bit EXR Linear Rec.709, same display mapping",
+    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified calibrated physical sky"
   },
   "production_manifest": "art/asset-manifest.json",
   "quality_backlog": "art/QUALITY_BACKLOG.md",
-  "audit": "docs/engine/TE03-AUDIT.md",
+  "audit": "docs/engine/TE03-NEON-AUDIT.md",
+  "historical_audit": "docs/engine/TE03-AUDIT.md",
   "screenshots": [
     {
-      "path": "handoff/screenshots/te03/webgl-color-display.jpg",
+      "path": "handoff/screenshots/te03-n01/webgl-aperture-sky-open.png",
       "mode": "te03_webgl2_linear",
       "world": "calibration",
-      "weather": "controlled",
-      "camera": "color-display"
+      "weather": "day",
+      "camera": "aperture-sky-open"
     },
     {
-      "path": "handoff/screenshots/te03/webgl-cornell-on.jpg",
+      "path": "handoff/screenshots/te03-n01/webgl-lab-day.png",
       "mode": "te03_webgl2_linear",
-      "world": "calibration",
-      "weather": "controlled",
-      "camera": "cornell-on"
+      "world": "rendering_lab_01",
+      "weather": "day",
+      "camera": "lab-day"
     },
     {
-      "path": "handoff/screenshots/te03/webgl-aperture-lamp-sealed.jpg",
-      "mode": "te03_webgl2_linear",
-      "world": "calibration",
-      "weather": "controlled",
-      "camera": "aperture-lamp-sealed"
-    },
-    {
-      "path": "handoff/screenshots/te03/webgl-cafe-day.jpg",
+      "path": "handoff/screenshots/te03-n01/webgl-cafe-day.png",
       "mode": "te03_webgl2_linear",
       "world": "coastal_cafe_01",
       "weather": "day",
       "camera": "cafe-day"
     },
     {
-      "path": "handoff/screenshots/te03/webgl-cafe-night.jpg",
+      "path": "handoff/screenshots/te03-n01/webgl-cafe-overcast.png",
+      "mode": "te03_webgl2_linear",
+      "world": "coastal_cafe_01",
+      "weather": "overcast",
+      "camera": "cafe-overcast"
+    },
+    {
+      "path": "handoff/screenshots/te03-n01/webgl-cafe-night.png",
       "mode": "te03_webgl2_linear",
       "world": "coastal_cafe_01",
       "weather": "night",
@@ -71,12 +82,12 @@
     "play_url": "http://127.0.0.1:4207/",
     "independent_worktree": "HS09-T01.6-A8.7"
   },
-  "sealed_lab_play_url": "http://127.0.0.1:4210/te01.html?world=lab&layout=sealed-window",
   "resume": "handoff/TE03_RESUME.md",
   "capability_register": "docs/engine/CAPABILITY_REGISTER.md",
-  "browser_results": "docs/engine/TE03-LINEAR.json",
-  "roi_results": "docs/engine/TE03-CAFE-LINEAR.json",
-  "diagnostic_evidence": "handoff/screenshots/te03/INDEX.md",
+  "browser_results": "docs/engine/TE03-NEON-LINEAR.json",
+  "roi_results": "docs/engine/TE03-NEON-CAFE-LINEAR.json",
+  "diagnostic_evidence": "handoff/screenshots/te03-n01/INDEX.md",
   "rendering_contract": "docs/engine/RENDERING_CONTRACT.md",
-  "performance": "docs/engine/TE03-PERF.json"
+  "performance": "docs/engine/TE03-NEON-PERF.json",
+  "regression": "docs/engine/TE03-NEON-TE02-REGRESSION.json"
 }

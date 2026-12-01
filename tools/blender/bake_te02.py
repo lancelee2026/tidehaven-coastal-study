@@ -15,11 +15,14 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from bake_a4 import receivers, measure
+from physical_sky import setup_sky
 from stage_te01 import color
 
 ROOT=Path(__file__).resolve().parents[2]/'web'
 OUT=ROOT/'assets/te02'
 ENV=json.loads((ROOT/'engine/environment-presets.json').read_text())
+SKY_DIR=ROOT/ENV['skyFolder'].lstrip('/')
+SKY_INDEX=json.loads((SKY_DIR/'sky-index.json').read_text())
 DEFS=json.loads((ROOT/'worlds/transport.json').read_text())
 PACKS=[ROOT/'assets/te01'/f'{name}.glb' for name in ('kit','props')]
 AXIS_ORDER=(0,1,4,5,3,2)  # A4 Blender axes -> web +X,-X,+Y,-Y,+Z,-Z.
@@ -131,50 +134,16 @@ def dispose(items):
     for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
 
 
-def set_sky(scene,mode=None,visible=False):
-    scene.world=scene.world or bpy.data.worlds.new('TE02 sky')
-    scene.world.use_nodes=True
-    nt=scene.world.node_tree
-    nt.nodes.clear()
-    output=nt.nodes.new('ShaderNodeOutputWorld')
-    out=nt.nodes.new('ShaderNodeBackground')
-    if mode is None:
-        out.inputs['Strength'].default_value=0
-        nt.links.new(out.outputs[0],output.inputs[0]);return
-    sky=nt.nodes.new('ShaderNodeTexEnvironment')
-    sky.image=bpy.data.images.load(str(ROOT/'assets/coast-a7'/mode['sky']),check_existing=True)
-    photo=nt.nodes.new('ShaderNodeVectorMath');photo.operation='SCALE'
-    photo.inputs['Scale'].default_value=mode['environment']
-    nt.links.new(sky.outputs['Color'],photo.inputs[0])
-    geom=nt.nodes.new('ShaderNodeNewGeometry')
-    split=nt.nodes.new('ShaderNodeSeparateXYZ')
-    nt.links.new(geom.outputs['Incoming'],split.inputs[0])
-    ramp=nt.nodes.new('ShaderNodeMapRange')
-    ramp.inputs['From Min'].default_value=-.28;ramp.inputs['From Max'].default_value=.28
-    ramp.inputs['To Min'].default_value=0;ramp.inputs['To Max'].default_value=1
-    nt.links.new(split.outputs['Z'],ramp.inputs[0])
-    hemi=nt.nodes.new('ShaderNodeMixRGB')
-    nt.links.new(ramp.outputs[0],hemi.inputs[0])
-    gain=mode['hemisphere']/math.pi
-    for index,key in ((1,'skyColor'),(2,'groundColor')):
-        hemi.inputs[index].default_value=(*(gain*v for v in color(mode[key])),1)
-    combine=nt.nodes.new('ShaderNodeVectorMath');combine.operation='ADD'
-    nt.links.new(photo.outputs[0],combine.inputs[0]);nt.links.new(hemi.outputs[0],combine.inputs[1])
-    nt.links.new(combine.outputs[0],out.inputs['Color'])
-    if visible:
-        view=nt.nodes.new('ShaderNodeBackground');view.inputs['Strength'].default_value=mode['skyDisplay']
-        nt.links.new(sky.outputs['Color'],view.inputs['Color'])
-        path=nt.nodes.new('ShaderNodeLightPath')
-        mix=nt.nodes.new('ShaderNodeMixShader')
-        nt.links.new(path.outputs['Is Camera Ray'],mix.inputs[0]);nt.links.new(out.outputs[0],mix.inputs[1]);nt.links.new(view.outputs[0],mix.inputs[2])
-        nt.links.new(mix.outputs[0],output.inputs[0])
-    else:nt.links.new(out.outputs[0],output.inputs[0])
+def set_sky(scene,mode_name=None,visible=False):
+    scene.world=scene.world or bpy.data.worlds.new('TE03 physical sky')
+    setup_sky(scene.world, SKY_DIR, mode_name or 'day', enabled=mode_name is not None)
 
 
-def lighting(s,world,transform,sun=0,suncolor=(1,1,1),fixture=0):
+def lighting(s,world,transform,sun_normal=None,fixture=0):
     lights=[]
-    if sun:
-        data=bpy.data.lights.new('World sun','SUN');data.energy=sun;data.color=suncolor
+    if sun_normal and max(sun_normal)>0:
+        power=max(sun_normal)
+        data=bpy.data.lights.new('World sun','SUN');data.energy=power;data.color=[v/power for v in sun_normal]
         data.angle=.00918
         o=bpy.data.objects.new(data.name,data);s.collection.objects.link(o)
         o.rotation_euler=(-Vector(web(ENV['sunDirection']))).to_track_quat('-Z','Y').to_euler()
@@ -228,8 +197,8 @@ def lattice(s,model,world,transform,transport):
     return lo,hi,points,indices,probes,image,cells
 
 
-def pass_values(scene,image,cells,*,indirect):
-    return measure(scene,image,cells,indirect=indirect,min_peak=.00005)
+def pass_values(scene,image,cells,*,indirect,min_peak=.00005):
+    return measure(scene,image,cells,indirect=indirect,min_peak=min_peak)
 
 
 def calibrate(scene):
@@ -269,11 +238,12 @@ def bake(s,entry,samples,out=OUT):
             pack[channel,:,k,j,i,3]=1.
         print(file,channel,'white-Lambert mean and max',float(faces.mean()),float(faces.max()),flush=True)
     for m,(key_mode,mode) in enumerate(ENV['modes'].items()):
-        set_sky(s,mode)
-        diffuse=pass_values(s,img,tiles,indirect=False)
-        pack_values(m,diffuse+pass_values(s,img,tiles,indirect=True))
+        set_sky(s,key_mode)
+        mp=.00001 if key_mode=='night' else .00005
+        diffuse=pass_values(s,img,tiles,indirect=False,min_peak=mp)
+        pack_values(m,diffuse+pass_values(s,img,tiles,indirect=True,min_peak=mp))
     set_sky(s)
-    lights=lighting(s,world,transform,sun=1)
+    lights=lighting(s,world,transform,sun_normal=(1.0,1.0,1.0))
     pack_values(3,pass_values(s,img,tiles,indirect=True));dispose(lights)
     lights=lighting(s,world,transform,fixture=1)
     pack_values(4,pass_values(s,img,tiles,indirect=True));dispose(lights)
@@ -285,9 +255,8 @@ def bake(s,entry,samples,out=OUT):
            'portalHeight':transport['portalHeight'],
            'transform':transform,'fixed':fixed,'region':world['region'],'fixtures':world['fixtures'],'sunDirection':ENV['sunDirection'],
            'environment':ENV['modes'],'assetsSHA256':{p.name:sha256(p.read_bytes()).hexdigest() for p in PACKS},
-           'skiesSHA256':{name:sha256((ROOT/'assets/coast-a7'/name).read_bytes()).hexdigest()
-                          for name in {m['sky'] for m in ENV['modes'].values()}},
-           'samples':samples,'transport':'sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows'}
+           'skiesSHA256':{key_mode:SKY_INDEX['modes'][key_mode]['sha256']['.rgba16f'] for key_mode in ENV['modes']},
+           'samples':samples,'transport':'calibrated physical sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows'}
     (out/f'{file}.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
     dispose([obj]);dispose(model)
 
@@ -379,8 +348,8 @@ def reference(s,entry,view,dest,linear=False):
     model=mount(s,items,transform)
     model+=add_reference_shapes(transform, bool(world.get('stations')))
     reference_materials(model,mode)
-    set_sky(s,mode,visible=True)
-    lights=lighting(s,world,transform,sun=mode['sun'],suncolor=color(mode['sunColor']),fixture=mode['fixture'])
+    set_sky(s,view['weather'],visible=True)
+    lights=lighting(s,world,transform,sun_normal=mode['sunNormal'],fixture=mode['fixture'])
     camera=bpy.data.objects.new('TE02 locked reference',bpy.data.cameras.new('TE02 locked reference'))
     s.collection.objects.link(camera);s.camera=camera
     matrix=root_matrix(transform)

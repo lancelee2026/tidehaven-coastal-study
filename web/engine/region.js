@@ -58,22 +58,29 @@ export async function loadRegion(layout, localFromWorld, worldFromLocal, environ
   const field=createDirectionTexture(b.grid,buffer);
   const values=field.image.data;
   const def=layout.def.region;
+  const occMin = def.occluder ? new T.Vector3(def.occluder[0][0], def.min[1], def.occluder[0][1]) : new T.Vector3();
+  const occMax = def.occluder ? new T.Vector3(def.occluder[1][0], def.occluder[2], def.occluder[1][1]) : new T.Vector3();
+  const canMin = def.canopy ? new T.Vector3(def.canopy[0][0], 0, def.canopy[0][1]) : new T.Vector3();
+  const canMax = def.canopy ? new T.Vector3(def.canopy[1][0], def.canopy[2], def.canopy[1][1]) : new T.Vector3();
   const uniforms = {
     teField:{value:field}, teLocal:{value:localFromWorld},
     teNormalLocal:{value:new T.Matrix3().setFromMatrix4(worldFromLocal).transpose()},
     teGrid:{value:vec(b.grid)}, teSampleMin:{value:vec(b.min)}, teSampleMax:{value:vec(b.max)},
     teRegionMin:{value:vec(def.min)}, teRegionMax:{value:vec(def.max)},
+    teOccMin:{value:occMin}, teOccMax:{value:occMax},
+    teCanMin:{value:canMin}, teCanMax:{value:canMax},
     teRoof:{value:new T.Vector2().fromArray(b.roof)},
     tePortal:{value:new T.Vector2().fromArray(def.portal)},
     tePortalHeight:{value:new T.Vector2().fromArray(layout.portalHeight)},
-    teSkyComponent:{value:0}, teSunRGB:{value:new T.Color(0)}, teFixture:{value:0}, teProbeOn:{value:1},
+    teSkyComponent:{value:0}, teSkyOn:{value:1}, teSunRGB:{value:new T.Color(0)}, teFixture:{value:0}, teProbeOn:{value:1},
   };
 
   function select(id) {
     if(!Object.hasOwn(environment.config.modes,id))throw new Error('No field for '+id);
     const mode=environment.config.modes[id];
     uniforms.teSkyComponent.value=COMPONENTS.indexOf(id);
-    uniforms.teSunRGB.value.set(mode.sunColor).multiplyScalar(mode.sun);
+    uniforms.teSkyOn.value=1;
+    uniforms.teSunRGB.value.setRGB(...mode.sunNormal, T.LinearSRGBColorSpace);
     uniforms.teFixture.value=environment.fixtureLevel();
   }
   select('day');
@@ -133,10 +140,65 @@ export function createDirectionTexture(grid, buffer, zones=1) {
 export const regionGLSL = `
   uniform highp sampler3D teField;
   uniform vec3 teGrid,teRegionMin,teRegionMax,teSampleMin,teSampleMax,teSunRGB;
+  uniform vec3 teOccMin,teOccMax,teCanMin,teCanMax;
   uniform mat3 teNormalLocal;
   uniform vec2 tePortal,tePortalHeight,teRoof;
-  uniform float teSkyComponent,teFixture,teProbeOn;
+  uniform float teSkyComponent,teSkyOn,teFixture,teProbeOn;
   varying vec3 teRoomPoint;
+  float teQuadFormFactor(vec3 p,vec3 n,vec3 q0,vec3 q1,vec3 q2,vec3 q3){
+    vec3 src[4];
+    src[0]=q0-p;src[1]=q1-p;src[2]=q2-p;src[3]=q3-p;
+    vec3 clipped[5];
+    int count=0;
+    for(int i=0;i<4;i++){
+      vec3 a=src[i];
+      vec3 b=src[(i+1)&3];
+      float da=dot(a,n),db=dot(b,n);
+      if(da>=0.)clipped[count++]=a;
+      if((da>=0.)!=(db>=0.)){
+        clipped[count++]=a+(b-a)*(da/(da-db));
+      }
+    }
+    if(count<3)return 0.;
+    float acc=0.;
+    for(int i=0;i<5;i++){
+      if(i>=count)break;
+      vec3 a=normalize(clipped[i]);
+      vec3 b=normalize(clipped[(i+1==count)?0:i+1]);
+      vec3 c=cross(a,b);
+      float cl=length(c);
+      if(cl>1e-5){
+        acc+=acos(clamp(dot(a,b),-1.,1.))*dot(c/cl,n);
+      }
+    }
+    return abs(acc)/6.28318530718;
+  }
+  float teBoxSkyOcclusion(vec3 p,vec3 n,vec3 bmin,vec3 bmax,bool ceilingOnly){
+    if(bmax.y<=bmin.y)return 0.;
+    float F=0.;
+    if(ceilingOnly){
+      if(p.y<bmax.y-1e-3){
+        F+=teQuadFormFactor(p,n,
+          vec3(bmin.x,bmax.y,bmin.z),vec3(bmax.x,bmax.y,bmin.z),
+          vec3(bmax.x,bmax.y,bmax.z),vec3(bmin.x,bmax.y,bmax.z));
+      }
+      return min(1.,F);
+    }
+    float yb=max(bmin.y,p.y);
+    if(yb<bmax.y-1e-3){
+      if(p.z>bmax.z+1e-3)F+=teQuadFormFactor(p,n,vec3(bmin.x,yb,bmax.z),vec3(bmax.x,yb,bmax.z),vec3(bmax.x,bmax.y,bmax.z),vec3(bmin.x,bmax.y,bmax.z));
+      if(p.z<bmin.z-1e-3)F+=teQuadFormFactor(p,n,vec3(bmin.x,yb,bmin.z),vec3(bmin.x,bmax.y,bmin.z),vec3(bmax.x,bmax.y,bmin.z),vec3(bmax.x,yb,bmin.z));
+      if(p.x>bmax.x+1e-3)F+=teQuadFormFactor(p,n,vec3(bmax.x,yb,bmin.z),vec3(bmax.x,bmax.y,bmin.z),vec3(bmax.x,bmax.y,bmax.z),vec3(bmax.x,yb,bmax.z));
+      if(p.x<bmin.x-1e-3)F+=teQuadFormFactor(p,n,vec3(bmin.x,yb,bmin.z),vec3(bmin.x,yb,bmax.z),vec3(bmin.x,bmax.y,bmax.z),vec3(bmin.x,bmax.y,bmin.z));
+    }
+    return min(1.,F);
+  }
+  float teSkyVisibility(vec3 p,vec3 n){
+    if(teOccMax.y<=teOccMin.y && teCanMax.y<=teCanMin.y)return 1.;
+    float occ=teBoxSkyOcclusion(p,n,teOccMin,teOccMax,false)
+             +teBoxSkyOcclusion(p,n,teCanMin,teCanMax,true);
+    return clamp(1.-occ,0.,1.);
+  }
   #ifdef TE_ZONES
     uniform vec3 teZoneMin[TE_ZONES],teZoneMax[TE_ZONES],teZoneSampleMin[TE_ZONES],teZoneSampleMax[TE_ZONES];
     uniform vec3 teJoinMin,teJoinMax;
@@ -189,7 +251,7 @@ export const regionGLSL = `
       weights.z*teProbe(at,layer+(n.z<0.?5.:4.));
   }
   vec3 teCompose(vec3 at,vec3 n,float componentOffset){
-    vec3 L=teDirection(at,n,teSkyComponent+componentOffset);
+    vec3 L=teSkyOn>0. ? teSkyOn*teDirection(at,n,teSkyComponent+componentOffset) : vec3(0.);
     if(max(max(teSunRGB.r,teSunRGB.g),teSunRGB.b)>0.)L+=teSunRGB*teDirection(at,n,3.+componentOffset);
     if(teFixture>0.)L+=teFixture*teDirection(at,n,4.+componentOffset);
     return L;

@@ -7,12 +7,12 @@
     7
   ],
   "min": [
-    -1.7,
+    -2.12,
     0.13,
     -2.205
   ],
   "max": [
-    1.7,
+    2.12,
     3.7,
     2.205
   ],
@@ -20,7 +20,7 @@
     4.0,
     0.335
   ],
-  "validProbes": 193,
+  "validProbes": 199,
   "components": [
     "day",
     "overcast",
@@ -29,6 +29,10 @@
     "fixtures"
   ],
   "file": "lab.rgba16f",
+  "portalHeight": [
+    2.34,
+    2.53
+  ],
   "transform": {
     "at": [
       0,
@@ -199,6 +203,7 @@
     },
     {
       "asset": "coastal_gravel_terrain",
+      "purpose": "terrain",
       "at": [
         0,
         -0.015,
@@ -212,103 +217,9 @@
       "uvRepeat": [
         27,
         19
-      ],
-      "purpose": "terrain"
+      ]
     }
   ],
-  "fixtures": [
-    {
-      "id": "pendant-0",
-      "type": "spot",
-      "at": [
-        1.11,
-        2.68,
-        -0.04
-      ],
-      "target": [
-        1.23,
-        0.76,
-        -0.04
-      ],
-      "intensity": 27,
-      "color": "#ffdab2",
-      "angle": 0.95,
-      "shadow": true
-    }
-  ],
-  "sunDirection": [
-    12.5,
-    15,
-    16
-  ],
-  "environment": {
-    "day": {
-      "sky": "day.jpg",
-      "skyDisplay": 0.84,
-      "environment": 0.36,
-      "sun": 3.1,
-      "sunColor": "#fff0d9",
-      "hemisphere": 1.2,
-      "skyColor": "#e4eeff",
-      "groundColor": "#c4a988",
-      "fogColor": "#a8c4d2",
-      "fog": 0.007,
-      "wind": [
-        0.12,
-        0.06
-      ],
-      "wet": 0,
-      "rain": 0,
-      "exposure": 1.0,
-      "fixture": 0
-    },
-    "overcast": {
-      "sky": "storm.jpg",
-      "skyDisplay": 1.8,
-      "environment": 0.28,
-      "sun": 0.5,
-      "sunColor": "#d6e5fb",
-      "hemisphere": 0.87,
-      "skyColor": "#cfdeef",
-      "groundColor": "#a89d87",
-      "fogColor": "#9daeb9",
-      "fog": 0.017,
-      "wind": [
-        0.29,
-        0.17
-      ],
-      "wet": 0.69,
-      "rain": 0.5,
-      "exposure": 1.0,
-      "fixture": 0.46
-    },
-    "night": {
-      "sky": "storm.jpg",
-      "skyDisplay": 0.29,
-      "environment": 0.18,
-      "sun": 0,
-      "sunColor": "#9db8df",
-      "hemisphere": 0.2,
-      "skyColor": "#8ca8cb",
-      "groundColor": "#8a7963",
-      "fogColor": "#263747",
-      "fog": 0.023,
-      "wind": [
-        0.48,
-        0.22
-      ],
-      "wet": 1,
-      "rain": 1,
-      "exposure": 1.0,
-      "fixture": 1
-    }
-  },
-  "assetsSHA256": {
-    "kit.glb": "2d9051803035574f0657af98c599fa3879a37003b939b45d454b7e46f756fb56",
-    "props.glb": "093004757a4ab253b5371ef0d7d9ca751931f273d645edae2cdba0afdbd9e2d3"
-  },
-  "samples": 88,
-  "transport": "sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows",
   "region": {
     "min": [
       -2.4,
@@ -357,12 +268,111 @@
       0.62
     ]
   },
-  "skiesSHA256": {
-    "day.jpg": "511765d47b2b2b4c1a9c3a0affe44887c6bae7f4387ee72234d1b8713f60b8f6",
-    "storm.jpg": "ddbc18e2e6a1661d7ac8942a2db1ada2dc8f95087b8f2d1b9a890d6d3d7d68b4"
+  "fixtures": [
+    {
+      "id": "pendant-0",
+      "type": "spot",
+      "at": [
+        1.11,
+        2.68,
+        -0.04
+      ],
+      "target": [
+        1.23,
+        0.76,
+        -0.04
+      ],
+      "intensity": 27,
+      "color": "#ffdab2",
+      "angle": 0.95,
+      "shadow": true
+    }
+  ],
+  "sunDirection": [
+    12.5,
+    15,
+    16
+  ],
+  "environment": {
+    "day": {
+      "model": "clear-relative",
+      "skyHorizontal": [
+        1.05,
+        1.27,
+        1.65
+      ],
+      "sunNormal": [
+        3.94,
+        3.53,
+        3.05
+      ],
+      "fogColor": "#a8c4d2",
+      "fog": 0.007,
+      "wind": [
+        0.12,
+        0.06
+      ],
+      "wet": 0,
+      "rain": 0,
+      "exposure": 1.0,
+      "fixture": 0
+    },
+    "overcast": {
+      "model": "cie-traditional-overcast",
+      "skyHorizontal": [
+        0.74,
+        0.82,
+        0.93
+      ],
+      "sunNormal": [
+        0,
+        0,
+        0
+      ],
+      "fogColor": "#9daeb9",
+      "fog": 0.017,
+      "wind": [
+        0.29,
+        0.17
+      ],
+      "wet": 0.69,
+      "rain": 0.5,
+      "exposure": 1.0,
+      "fixture": 0.46
+    },
+    "night": {
+      "model": "uniform-moonless",
+      "skyHorizontal": [
+        0.0032,
+        0.004,
+        0.0055
+      ],
+      "sunNormal": [
+        0,
+        0,
+        0
+      ],
+      "fogColor": "#141d26",
+      "fog": 0.023,
+      "wind": [
+        0.48,
+        0.22
+      ],
+      "wet": 1,
+      "rain": 1,
+      "exposure": 1.0,
+      "fixture": 1
+    }
   },
-  "portalHeight": [
-    2.34,
-    2.53
-  ]
+  "assetsSHA256": {
+    "kit.glb": "2d9051803035574f0657af98c599fa3879a37003b939b45d454b7e46f756fb56",
+    "props.glb": "093004757a4ab253b5371ef0d7d9ca751931f273d645edae2cdba0afdbd9e2d3"
+  },
+  "skiesSHA256": {
+    "day": "1fec34a51ca3fa6670521c02d0be5e3f6811db7d2c876ef4efc404fe7983b982",
+    "overcast": "7666958c9be5f5b0c0f75f2a08cb09d658e9ea23c876d47b654764782e74c561",
+    "night": "0958e249884ec9daac88e0c1ea4a0c9253f3bbb73ea83887f4c23262405c0f51"
+  },
+  "samples": 64,
+  "transport": "calibrated physical sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows"
 }

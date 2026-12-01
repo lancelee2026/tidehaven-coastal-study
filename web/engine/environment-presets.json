@@ -1,8 +1,45 @@
 {
+  "version": 2,
+  "resolution": [128, 64],
+  "skyFolder": "/assets/te03/",
   "sunDirection": [12.5, 15, 16],
+  "groundReflectance": [0.15, 0.17, 0.14],
   "modes": {
-    "day": {"sky":"day.jpg","skyDisplay":0.84,"environment":0.36,"sun":3.1,"sunColor":"#fff0d9","hemisphere":1.20,"skyColor":"#e4eeff","groundColor":"#c4a988","fogColor":"#a8c4d2","fog":0.007,"wind":[0.12,0.06],"wet":0,"rain":0,"exposure":1.0,"fixture":0},
-    "overcast": {"sky":"storm.jpg","skyDisplay":1.80,"environment":0.28,"sun":0.50,"sunColor":"#d6e5fb","hemisphere":0.87,"skyColor":"#cfdeef","groundColor":"#a89d87","fogColor":"#9daeb9","fog":0.017,"wind":[0.29,0.17],"wet":0.69,"rain":0.50,"exposure":1.0,"fixture":0.46},
-    "night": {"sky":"storm.jpg","skyDisplay":0.29,"environment":0.18,"sun":0,"sunColor":"#9db8df","hemisphere":0.20,"skyColor":"#8ca8cb","groundColor":"#8a7963","fogColor":"#263747","fog":0.023,"wind":[0.48,0.22],"wet":1,"rain":1,"exposure":1.0,"fixture":1}
+    "day": {
+      "model": "clear-relative",
+      "skyHorizontal": [1.05, 1.27, 1.65],
+      "sunNormal": [3.94, 3.53, 3.05],
+      "fogColor": "#a8c4d2",
+      "fog": 0.007,
+      "wind": [0.12, 0.06],
+      "wet": 0,
+      "rain": 0,
+      "exposure": 1.0,
+      "fixture": 0
+    },
+    "overcast": {
+      "model": "cie-traditional-overcast",
+      "skyHorizontal": [0.74, 0.82, 0.93],
+      "sunNormal": [0, 0, 0],
+      "fogColor": "#9daeb9",
+      "fog": 0.017,
+      "wind": [0.29, 0.17],
+      "wet": 0.69,
+      "rain": 0.50,
+      "exposure": 1.0,
+      "fixture": 0.46
+    },
+    "night": {
+      "model": "uniform-moonless",
+      "skyHorizontal": [0.0032, 0.0040, 0.0055],
+      "sunNormal": [0, 0, 0],
+      "fogColor": "#141d26",
+      "fog": 0.023,
+      "wind": [0.48, 0.22],
+      "wet": 1,
+      "rain": 1,
+      "exposure": 1.0,
+      "fixture": 1
+    }
   }
 }

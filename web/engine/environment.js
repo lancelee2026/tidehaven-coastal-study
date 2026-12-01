@@ -1,34 +1,24 @@
 import * as T from 'three';
+import {loadPhysicalSkies} from './physical-sky.js';
 
 export async function loadEnvironment(scene, renderer) {
-  const path = '/assets/coast-a7/';
   const response = await fetch('/engine/environment-presets.json');
   if (!response.ok) throw new Error('Environment presets unavailable');
   const config = await response.json();
-  const loader = new T.TextureLoader();
-  const skyHashes = {};
-  const skies = new Map(await Promise.all([...new Set(Object.values(config.modes).map(x => x.sky))].map(async id => {
-    const picture = await fetch(path + id);
-    if (!picture.ok) throw new Error('Environment image unavailable: '+id);
-    const blob = await picture.blob();
-    const bytes = await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
-    skyHashes[id] = Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
-    const url = URL.createObjectURL(blob);
-    let image;
-    try { image = await loader.loadAsync(url); }
-    finally { URL.revokeObjectURL(url); }
-    image.mapping = T.EquirectangularReflectionMapping;
-    image.colorSpace = T.SRGBColorSpace;
-    return [id, image];
-  })));
+  const physical = await loadPhysicalSkies(config.skyFolder);
+  const skyHashes = Object.fromEntries(
+    Object.keys(config.modes).map(id => {
+      if (!physical[id]) throw new Error('Physical sky missing for weather mode: ' + id);
+      return [id, physical[id].sha256];
+    })
+  );
   const sun = new T.DirectionalLight();
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {left: -17, right: 17, top: 17, bottom: -17, near: .5, far: 65});
   sun.shadow.normalBias = .022;
   sun.shadow.bias = -.00025;
-  const hemi = new T.HemisphereLight();
-  scene.add(sun, sun.target, hemi);
+  scene.add(sun, sun.target);
   scene.fog = new T.FogExp2();
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -49,16 +39,18 @@ export async function loadEnvironment(scene, renderer) {
   const fixtureLevel = () => groupEnabled ? state.preset.fixture : 0;
   function refresh() {
     const p = state.preset;
-    sun.intensity = direct.value ? p.sun : 0;
-    sun.castShadow = direct.value && p.sun > .25;
-    hemi.intensity = indirect.value ? p.hemisphere : 0;
-    scene.environmentIntensity = indirect.value ? p.environment : 0;
+    const sunSpec = physical[state.id].sun;
+    const sunStrength = sunSpec ? sunSpec.strength : 0;
+    sun.intensity = direct.value ? sunStrength : 0;
+    sun.castShadow = direct.value && sunStrength > .25;
+    scene.environmentIntensity = indirect.value ? 1.0 : 0;
     for (const {light, intensity} of fixtures) light.intensity = direct.value ? intensity * fixtureLevel() : 0;
     renderer.shadowMap.needsUpdate = true;
   }
   function select(id) {
     const p = config.modes[id];
-    if (!p) throw new Error('Unknown environment preset: ' + id);
+    const weather = physical[id];
+    if (!p || !weather) throw new Error('Unknown environment preset: ' + id);
     state.id = id;
     state.preset = p;
     state.wet.value = p.wet;
@@ -67,11 +59,13 @@ export async function loadEnvironment(scene, renderer) {
     state.fogDensity.value = p.fog;
     scene.fog.color.copy(state.horizon.value);
     scene.fog.density = p.fog;
-    scene.background = scene.environment = skies.get(p.sky);
-    scene.backgroundIntensity = p.skyDisplay;
-    hemi.color.set(p.skyColor);
-    hemi.groundColor.set(p.groundColor);
-    sun.color.set(p.sunColor);
+    scene.background = scene.environment = weather.sky;
+    scene.backgroundIntensity = 1.0;
+    if (weather.sun) {
+      sun.color.setRGB(...weather.sun.color, T.LinearSRGBColorSpace);
+    } else {
+      sun.color.setRGB(0, 0, 0, T.LinearSRGBColorSpace);
+    }
     renderer.toneMappingExposure = p.exposure;
     refresh();
   }

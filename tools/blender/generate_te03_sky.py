@@ -1,4 +1,5 @@
 """Generate reproducible relative radiance sky/ground maps, without a solar disk."""
+import argparse
 from hashlib import sha256
 import json
 import math
@@ -12,8 +13,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2] / 'web/lab/calibration'
 
 
-def build(root):
-    config = json.loads((root/'sky.json').read_text())
+def build(root, config_path=None):
+    config_file = Path(config_path) if config_path else (root / 'sky.json')
+    config = json.loads(config_file.read_text())
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
     width,height = config['resolution']
     sun = np.array(config['sunDirection'], dtype=float)
     sun /= np.linalg.norm(sun)
@@ -56,4 +60,8 @@ def build(root):
 
 
 if __name__ == '__main__':
-    build(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, default=None)
+    parser.add_argument('--out', type=Path, default=ROOT)
+    args = parser.parse_args()
+    build(args.out, args.config)

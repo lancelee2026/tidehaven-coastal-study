@@ -25,7 +25,8 @@ export async function loadPhysicalSkies(folder) {
     const sun = data.model.modes[key].sunNormal;
     const strength = Math.max(...sun);
     return [key,{
-      sky, sun:strength ? {kind:'sun',at:data.model.sunDirection,strength,color:sun.map(c=>c/strength),shadow:true} : null,
+      sky, sha256:sha, sunNormal:sun,
+      sun:strength ? {kind:'sun',at:data.model.sunDirection,strength,color:sun.map(c=>c/strength),shadow:true} : null,
     }];
   }));
   return Object.fromEntries(feeds);

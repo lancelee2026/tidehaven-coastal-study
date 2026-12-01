@@ -22,9 +22,9 @@
 | 能力 | 沿用来源 | TE03 状态与证据 |
 |---|---|---|
 | 线性 HDR、输入量纲及共同显示 | TE02 的线性白 Lambert、标定与独立显示 | VERIFIED（标准件），R01/R02，float WebGL、EXR、IEC sRGB 与独立解析量。绝对自然光量纲待实测 |
-| 统一天空及太阳能量 | A7 天候分类、TE02 天空与太阳分烘 | PARTIAL，R03，共源生成天空和独立太阳已过定向检查；外场照明与生产建筑仍待接入 |
-| 固定灯配光与烘焙组 | A8.5 立体灯照、TE02 固定灯组 | PARTIAL，R02/R04，标准灯轴和锥肩、Cornell 色反弹、双室开封门已测。实际生产范围与有限体积光未校准 |
-| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | DEFERRED，R06。运行采用标准天空 IBL，新的通用位置探针和玻璃多层回归待做 |
+| 统一天空及太阳能量 | A7 天候分类、TE02 天空与太阳分烘 | PARTIAL（N01 进阶），R03/R10，无太阳盘线性 HDR 天空与独立线性太阳已统一进入标准件和生产 Lab/Cafe，移除 `HemisphereLight` 双重叠加并补齐 `occluder/canopy` 解析天空可见度；绝对 lux 标定待实测 |
+| 固定灯配光与烘焙组 | A8.5 立体灯照、TE02 固定灯组 | PARTIAL，R02/R04，标准灯轴和锥肩、Cornell 色反弹、双室开封门与生产 5 分量场已测。实际生产范围与有限体积光未校准 |
+| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | PARTIAL/DEFERRED，R06（NOT_RUN）。N01 已阻断室内穿顶户外镜面漏光并回退至局部方向场；A4/A6 局部 HDR 探针、盒投影与玻璃多层反射待 N03 |
 | 相邻房间可见性 | A4.1 单屋体门户、TE02 单开间连续区域 | PARTIAL，R09，双区独立烘焙、位置寻址、指定门户插值与关灯回归；生产 GLB 多室待接 |
 | 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL。R08 中 PCF 对点源半径无响应，面积/软影方案未通过 |
 | 生产预检和失效 | TE01 资产 ID 与再现源，TE02 布局和 SHA | PARTIAL，R12，对四个布局预检、隔离重烘封窗并复测；批量独立建筑与探针反射未完成 |

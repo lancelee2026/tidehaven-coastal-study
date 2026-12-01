@@ -1,8 +1,8 @@
 {
   "rendering_lab_01": {
     "grid": [7,5,7],
-    "sampleMin": [-1.7, 0.13, -2.205],
-    "sampleMax": [1.7, 3.7, 2.205],
+    "sampleMin": [-2.12, 0.13, -2.205],
+    "sampleMax": [2.12, 3.7, 2.205],
     "portalHeight": [2.34,2.53],
     "roof": [4.00,0.335],
     "fixed": [],
@@ -17,8 +17,8 @@
   },
   "coastal_cafe_01": {
     "grid": [9,5,7],
-    "sampleMin": [-2.9000000000000004, 0.13, -2.205],
-    "sampleMax": [2.9000000000000004, 3.7, 2.205],
+    "sampleMin": [-3.32, 0.13, -2.205],
+    "sampleMax": [3.32, 3.7, 2.205],
     "portalHeight": [2.34,2.53],
     "roof": [4.00,0.335],
     "fixed": ["counter"],
