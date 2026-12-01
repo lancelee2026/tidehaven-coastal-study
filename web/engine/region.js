@@ -33,7 +33,7 @@ export async function resolveTransport(def, variant) {
   }
   const fixed = instances.filter(i=>['architecture','canopy','terrain'].includes(i.purpose) || source.fixed.includes(i.id));
   return {def:{...def,instances},transform,fixed,file:layout.file,grid:source.grid,roof:source.roof,
-    min:source.sampleMin,max:source.sampleMax,portalHeight:source.portalHeight};
+    min:source.sampleMin,max:source.sampleMax,portalHeight:source.portalHeight,reflection:source.reflection??null};
 }
 
 export async function loadRegion(layout, localFromWorld, worldFromLocal, environment) {
@@ -224,23 +224,28 @@ export const regionGLSL = `
       return teJoinFade>0. && all(greaterThanEqual(teRoomPoint,teJoinMin)) && all(lessThanEqual(teRoomPoint,teJoinMax));
     }
   #endif
-  float teRegionWeight(){
+  float teRegionWeightAt(vec3 p){
     #ifdef TE_ZONES
-      if(teInJoin())return 1.;
-      int i=teZone();
-      if(i<0)return 0.;
-      return smoothstep(0.,.22,teZoneMax[i].z-teRoomPoint.z);
+      if(teJoinFade>0. && all(greaterThanEqual(p,teJoinMin)) && all(lessThanEqual(p,teJoinMax)))return 1.;
+      for(int i=0;i<TE_ZONES;i++){
+        vec3 side=min(p-teZoneMin[i],teZoneMax[i]-p);
+        if(min(min(side.x,side.y),side.z)>=0.)return smoothstep(0.,.22,teZoneMax[i].z-p.z);
+      }
+      return 0.;
     #else
-    vec3 border=min(teRoomPoint-teRegionMin,teRegionMax-teRoomPoint);
-    float roof=teRoof.x-teRoof.y*abs(teRoomPoint.z)-teRoomPoint.y;
-    float side=min(border.x,min(teRoomPoint.y-teRegionMin.y,roof));
-    float portal=1.-smoothstep(tePortal.y-.03,tePortal.y+.14,abs(teRoomPoint.x-tePortal.x));
-    portal*=1.-smoothstep(tePortalHeight.x,tePortalHeight.y,teRoomPoint.y);
-    float front=teRegionMax.z-teRoomPoint.z;
-    float back=teRoomPoint.z-teRegionMin.z;
+    vec3 border=min(p-teRegionMin,teRegionMax-p);
+    float roof=teRoof.x-teRoof.y*abs(p.z)-p.y;
+    float side=min(border.x,min(p.y-teRegionMin.y,roof));
+    float portal=1.-smoothstep(tePortal.y-.03,tePortal.y+.14,abs(p.x-tePortal.x));
+    portal*=1.-smoothstep(tePortalHeight.x,tePortalHeight.y,p.y);
+    float front=teRegionMax.z-p.z;
+    float back=p.z-teRegionMin.z;
     float threshold=mix(smoothstep(-.035,.094,front),smoothstep(-.19,.36,front),portal);
     return smoothstep(-.035,.094,min(side,back))*threshold;
     #endif
+  }
+  float teRegionWeight(){
+    return teRegionWeightAt(teRoomPoint);
   }
   vec3 teProbe(vec3 at,float layer){
     float extent=30.;

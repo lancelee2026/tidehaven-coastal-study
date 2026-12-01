@@ -1,6 +1,6 @@
 {
   "originalBaseline": "fcb7dbddfbdb956f8845bbf2d20319b00cb7e861",
-  "sourceCommit": "7c8d55dcf52aec9070fba8e893edec8922687daa",
+  "sourceCommit": "376cca3cbfa7870ac138affbbcb6935906f580ba",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -31,8 +31,8 @@
       "bytes": 116028
     },
     "art/QUALITY_BACKLOG.md": {
-      "sha256": "c613e4d9ff67e648b929062c249bd8c8d16606c0ae3e472a9adfed83a5872f73",
-      "bytes": 13108
+      "sha256": "2c8b65cf2b15c6439ef94779121873e9bdef9f4488fe7c503d08cc0c05472df5",
+      "bytes": 14497
     },
     "art/Tidehaven Cove A3.blend": {
       "sha256": "8b62e6f0537d61394ce20c1f2d74fc7e8b7eac8ff7741cfdbd4a84c341096c7b",
@@ -1455,8 +1455,8 @@
       "bytes": 459377
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "sha256": "e0b604dda49d6f575a9c4eac0332c5fbc94f3458e3b2a2cc066534037ce027b1",
-      "bytes": 6147
+      "sha256": "37a692ef2d4f936065d172785e605bb5c8a4a666f497d1b63075175461e02163",
+      "bytes": 6636
     },
     "docs/engine/RENDERING_CONTRACT.md": {
       "sha256": "45e6557d2b6967149d9b3a105b4f47230733dad4a2877cb38ed8b86557588461",
@@ -1510,6 +1510,30 @@
       "sha256": "00f87eefc600b095158af67d566fde605abaa42d733f81c8437877fa706ddcac",
       "bytes": 8067
     },
+    "docs/engine/TE03-N03-AUDIT.md": {
+      "sha256": "39fc8765cdd564e78c5ffdcf81540899e8dfa0d1d16d81e397f7978a435deaf3",
+      "bytes": 15343
+    },
+    "docs/engine/TE03-N03-CAFE-LINEAR.json": {
+      "sha256": "f2762ae45093fe586d49db931b99d80c12cc621cd68a9c77c8deefb3b67731c3",
+      "bytes": 7834
+    },
+    "docs/engine/TE03-N03-LINEAR.json": {
+      "sha256": "6bf876c103c5dd154faaf324d8d73b6ff240baa7bb85a012f23423d426034770",
+      "bytes": 61149
+    },
+    "docs/engine/TE03-N03-PERF.json": {
+      "sha256": "619451a78b8594bd6b88ac06e7fb797e64dd8c12b6005b61dbcae264e9ade853",
+      "bytes": 15521
+    },
+    "docs/engine/TE03-N03-REFLECTIONS.json": {
+      "sha256": "deb8fee577b1bbba99a37f779c7c6eea0e76abf321a9407b67180c886d288932",
+      "bytes": 18247
+    },
+    "docs/engine/TE03-N03-TE02-REGRESSION.json": {
+      "sha256": "886f16a490e39d7e75eb85054579c075d9c69cf3696af7cf922e0a2c1e6adf66",
+      "bytes": 8168
+    },
     "docs/engine/TE03-NEON-AUDIT.md": {
       "sha256": "5cff9e6adf827b69a2928e1f1b92f0c1a57e7fbf168f3713809d6c57f42c4e99",
       "bytes": 17761
@@ -1543,20 +1567,20 @@
       "bytes": 8144
     },
     "handoff/REVIEW.md": {
-      "sha256": "0a2c7e0abf72039bf223cfe99a584f36cc26e0c42ab3943a887d765c2b13a790",
-      "bytes": 1648
+      "sha256": "8f025a88748ac0c16e5fc9fd058131a1d20347be04bf0490f501d82308c23417",
+      "bytes": 1800
     },
     "handoff/TE02_RESUME.md": {
       "sha256": "b548f3beae1d9ffedfed9edfb66495e613522f37657369d2ff5e7cb68febbc21",
       "bytes": 7701
     },
     "handoff/TE03_RESUME.md": {
-      "sha256": "048c40d29ee3d46075b17e6df5ffc5d2ad1420d5e42594274c47ef9f1be85e94",
-      "bytes": 14821
+      "sha256": "a93704257e9b90f23ed43242aa6c8a22c101f9323b0b4c85ac2e0b25a7e6d721",
+      "bytes": 17723
     },
     "handoff/review.json": {
-      "sha256": "ca1aab9e75489e576172e5df0c20ce0ae37740ed68f69da50627e1431a7b1fe5",
-      "bytes": 4230
+      "sha256": "285d0e511d3afa064554c9a3b4331a58f2a1d46790e1966ec4667a313da07f1e",
+      "bytes": 5190
     },
     "handoff/screenshots/te03-n01/INDEX.md": {
       "sha256": "a3f61c86380c67ef73088b32f20faa1234a0a91c0acc5708a8fc35ff12367280",
@@ -1673,6 +1697,66 @@
     "handoff/screenshots/te03-n02/webgl-sun-r010.png": {
       "sha256": "76b572e8797647a23f1d744af5b19c5b075ab268b69e6666ad451e5a863772c6",
       "bytes": 5152
+    },
+    "handoff/screenshots/te03-n03/INDEX.md": {
+      "sha256": "939600b3c33f2fb65ef42b48e15186f9f4a66188f1a23a573d0e3a6c7d9eeeaf",
+      "bytes": 2949
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-default-mirror.jpg": {
+      "sha256": "7b5b0b2c7beb47b70bfbfe0cc94cc476d90c7fe4fc95fb4b73f777dae10dc9d9",
+      "bytes": 96081
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-night-beauty.jpg": {
+      "sha256": "5846ca58619fa354507f7e2e91e424801f53cdd5adcd44fead77c96660f28b8f",
+      "bytes": 126265
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-night-fixtures-off.jpg": {
+      "sha256": "7508640008dd190fbca5793bbf27972aa40c5a2139e88c13bcb6fd20646e1cf7",
+      "bytes": 7157
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-night-no-local-refl.jpg": {
+      "sha256": "36ac2109f10f5b5072ea71e266d079f0b2ae588129a3a7e3627467cc5dfee134",
+      "bytes": 125818
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-rotated-mirror.jpg": {
+      "sha256": "05f3b6872b882e04fff01d32b7bf67acbc5a5602af72cfe0e654dc5c91175395",
+      "bytes": 94052
+    },
+    "handoff/screenshots/te03-n03/n03-cafe-window-exterior-day.jpg": {
+      "sha256": "bbe0fd365a430dda521b79afb7285d770a1e42fc6628cb179f2ca5bbbf4a84a9",
+      "bytes": 101241
+    },
+    "handoff/screenshots/te03-n03/n03-lab-open-mirror.jpg": {
+      "sha256": "74823a47a6742a56f7f6d3723d53364e14526e1afab6b01341a4aaff42c04ea9",
+      "bytes": 106961
+    },
+    "handoff/screenshots/te03-n03/n03-lab-rack-doorway-day.jpg": {
+      "sha256": "3b35ae2cb33ecd18786e8748bd1ace2e455188c904c89c086e2a0157d199e6a2",
+      "bytes": 82797
+    },
+    "handoff/screenshots/te03-n03/n03-lab-rack-indoor-day-no-local-refl.jpg": {
+      "sha256": "cbd6bead81e951682016f29b632ef7f899fba2a2b016e4def9321c89b3ec9a6a",
+      "bytes": 94695
+    },
+    "handoff/screenshots/te03-n03/n03-lab-rack-indoor-day.jpg": {
+      "sha256": "b72c17f83b3db4a66db175cd9431f40846aa91140683ed878341f8336252a182",
+      "bytes": 97139
+    },
+    "handoff/screenshots/te03-n03/n03-lab-rack-indoor-night-on.jpg": {
+      "sha256": "b06ee43830ff65067d4f6adb3386efb84317f241c70baff40fbf644b5a3e20b9",
+      "bytes": 100896
+    },
+    "handoff/screenshots/te03-n03/n03-lab-sealed-mirror.jpg": {
+      "sha256": "df0a2ced773295388d75330ab5946f8e803eb57d215cd9e612152ac372def1bc",
+      "bytes": 107637
+    },
+    "handoff/screenshots/te03-n03/webgl-cafe-day.jpg": {
+      "sha256": "57b32df2e335c3218c76da0bdcd221f615e8ff727407bdb3f82880e1abba34b4",
+      "bytes": 84504
+    },
+    "handoff/screenshots/te03-n03/webgl-cafe-overcast.jpg": {
+      "sha256": "236f75290a0cda9be85b4563b20a6bc3722cd694cc12bcc7d4d24e6aabcc5040",
+      "bytes": 105882
     },
     "handoff/screenshots/te03/INDEX.md": {
       "sha256": "e83314fbc2615780715c456148d64dec2f4ea219159f9137e0915f3804073659",
@@ -1891,8 +1975,8 @@
       "bytes": 4382
     },
     "tools/blender/bake_te02.py": {
-      "sha256": "6c12b2498421e59ce466d1b521fc6591cc9fe82d5646335f18a371090a592f9c",
-      "bytes": 20509
+      "sha256": "e051bc2a50fc1350082bb0d8da04b35b405eb322926d112c2bbf715f32a0619e",
+      "bytes": 26029
     },
     "tools/blender/build.py": {
       "sha256": "6fd276690eab875e39625177787957584231a3e68b0a57a63b3faa91a6e265e8",
@@ -2230,6 +2314,10 @@
       "sha256": "92c8a68e4a7ecc865c604f666672a684e7a7e83c7eed441955c6ddeda7d90084",
       "bytes": 3570
     },
+    "tools/visual/verify-n03-reflections.cjs": {
+      "sha256": "b6073c8c6aad6add65fddddc8bd583a72023d6055ce0a64a36c3a6faa9dd7079",
+      "bytes": 25341
+    },
     "tools/visual/verify-te01.cjs": {
       "sha256": "ca29cd9f8a916df1c95ca6c557f27f531c18625afb8a464d10a943cebe139274",
       "bytes": 13173
@@ -2450,6 +2538,22 @@
       "sha256": "3b8c12297c85399834198d4e5f5a5cc1db129da572a6ded7a2195c10a2584413",
       "bytes": 2599
     },
+    "web/assets/te02/cafe-refl.json": {
+      "sha256": "12821125866e62759633a522cba2a8a9aa7c325a8996e2409a2b6d5ec13764a5",
+      "bytes": 7335
+    },
+    "web/assets/te02/cafe-refl.rgba16f": {
+      "sha256": "da89051b258337f9a10d9611771e0498c44f6b9474e702a0b55d356ba69f71c7",
+      "bytes": 1310720
+    },
+    "web/assets/te02/cafe-rotated-refl.json": {
+      "sha256": "ab0829a8f4fe9f31dc08784f7f80156e689db23e88623ff2fa1a583925a9d8a2",
+      "bytes": 7369
+    },
+    "web/assets/te02/cafe-rotated-refl.rgba16f": {
+      "sha256": "0dd2213f41c716626f77a73f95884aad0a09184c8944784752185834d63e1d98",
+      "bytes": 1310720
+    },
     "web/assets/te02/cafe-rotated.json": {
       "sha256": "bbd97f32a91cb437647e1693d263c70c147774bc647e4d134910c6c1f33e24c9",
       "bytes": 7293
@@ -2466,9 +2570,25 @@
       "sha256": "3593d1339c0fbab4b3037813efc05e1a5d0ecd94f522835395158a94cfc0582f",
       "bytes": 75600
     },
+    "web/assets/te02/lab-refl.json": {
+      "sha256": "5854b595c66aca2e166eb7eb0acf43aaf2bc66e3258367b694944a408c2f5649",
+      "bytes": 6099
+    },
+    "web/assets/te02/lab-refl.rgba16f": {
+      "sha256": "b25e93ee7ddea664ba6832c1099f0bfee7e01e79f740a0cfd27dd9d0df285d07",
+      "bytes": 1310720
+    },
     "web/assets/te02/lab-rig.json": {
       "sha256": "be505361a640b5dadfcfaf3e4f36d9f49081fc591901b4676355dbfb104a19e4",
       "bytes": 677
+    },
+    "web/assets/te02/lab-sealed-refl.json": {
+      "sha256": "8e7a76eb695b0624cf98f7a6f5e7a97155c844814462653407e200109be31941",
+      "bytes": 6105
+    },
+    "web/assets/te02/lab-sealed-refl.rgba16f": {
+      "sha256": "8e3160651d41f91b97a71c0c829abc4217f7b294836f814fc992c62c0b5969b1",
+      "bytes": 1310720
     },
     "web/assets/te02/lab-sealed.json": {
       "sha256": "4eb4207921a68fa99997f95f31b923cb30a41ea983b4db616854e7a10271d4c1",
@@ -2615,24 +2735,28 @@
       "bytes": 1926
     },
     "web/engine/materials.js": {
-      "sha256": "274a635ef56314c15d91d6ec6b4e89a0fe4c4efcd1b4190d843eb0ff9e32a5f6",
-      "bytes": 8202
+      "sha256": "141fc4503fd4b994aee976d77ff309b6be1b889767b21dff21a9cedbdb54ba9e",
+      "bytes": 11878
     },
     "web/engine/physical-sky.js": {
       "sha256": "c89f6cc8e1f989dc4835c58e4d42507ac35659157df5e96e08b9452ad9132ad8",
       "bytes": 1468
     },
+    "web/engine/reflections.js": {
+      "sha256": "d1a8de92d7e307a3c2389d61f89859ea56156e5793a4a188391a9057ab8a8550",
+      "bytes": 11615
+    },
     "web/engine/region.js": {
-      "sha256": "b4ce8f334d35a2ec4948af02fcdff14e323378ae58bafbe082b0eea6532aca5b",
-      "bytes": 13253
+      "sha256": "d7f0a5f4c5106090d7f1e49354c055ea77de5f9aedadbc04cbb78e696811f5fa",
+      "bytes": 13452
     },
     "web/engine/shadows.js": {
       "sha256": "8e30a373273a91b9de2d31562a7495d2b8fd4ee75e5a2a06227c04ae871e9b2d",
       "bytes": 13724
     },
     "web/engine/start.js": {
-      "sha256": "9c6e8c741f7e347fee9d118e5640064e4d3f52e333a24bf47af855d3776a06f7",
-      "bytes": 8022
+      "sha256": "1d12000cc502dcfad5574e52c4bdb6664c09a571e1f37875a6a65dab12492982",
+      "bytes": 8257
     },
     "web/engine/walk.js": {
       "sha256": "5af723c41e37d7d87237c97be63b25e0dd87154d1415ddbde8a2c296076cc6e6",
@@ -2771,8 +2895,8 @@
       "bytes": 1200
     },
     "web/te01.html": {
-      "sha256": "ace7fe0274ca9a2b549bc3d2105f141993a6e41356729eea84b2d7199285ad99",
-      "bytes": 3887
+      "sha256": "74445152b2fdb57e0b32083136ca349377f44198b1f68aa8c7359608165bdfce",
+      "bytes": 3880
     },
     "web/te03.html": {
       "sha256": "b25589463c7d3b98048a51ed8893306f77f8e03cedee3a85bcb0a84b7c6bfdce",

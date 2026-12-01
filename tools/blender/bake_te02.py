@@ -7,6 +7,7 @@ import math
 import re
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 import numpy as np
@@ -261,6 +262,118 @@ def bake(s,entry,samples,out=OUT):
     dispose([obj]);dispose(model)
 
 
+def reflection_spec(world, transport):
+    if transport.get('reflection'):
+        return transport['reflection']
+    r = world['region']
+    inset_x = min(0.06, (r['max'][0] - r['min'][0]) * 0.05)
+    inset_z = min(0.06, (r['max'][2] - r['min'][2]) * 0.05)
+    floor_y = world.get('metrics', {}).get('floorHeight', 0)
+    roof = transport.get('roof')
+    ceil_y = roof[0] if roof and roof[0] > r['max'][1] else r['max'][1]
+    return {
+        'resolution': [256, 128],
+        'probe': [(r['min'][0] + r['max'][0]) * 0.5, floor_y + 1.5, (r['min'][2] + r['max'][2]) * 0.5],
+        'boxMin': [r['min'][0] + inset_x, floor_y, r['min'][2] + inset_z],
+        'boxMax': [r['max'][0] - inset_x, ceil_y, r['max'][2] - inset_z],
+    }
+
+
+def render_panorama(s, width, height, directory, tag):
+    s.render.resolution_x, s.render.resolution_y = width, height
+    s.render.resolution_percentage = 100
+    s.render.image_settings.file_format = 'OPEN_EXR'
+    s.render.image_settings.color_mode = 'RGBA'
+    s.render.image_settings.color_depth = '32'
+    s.render.filepath = str(Path(directory) / f'{tag}.exr')
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(s.render.filepath)
+    img.colorspace_settings.name = 'Linear Rec.709'
+    pixels = np.empty((height, width, 4), dtype=np.float32)
+    img.pixels.foreach_get(pixels.reshape(-1))
+    bpy.data.images.remove(img)
+    if not np.isfinite(pixels).all():
+        raise RuntimeError('Non-finite reflection panorama values: ' + tag)
+    pixels[..., 3] = 1.0
+    return pixels.clip(0.0, 65000.0)
+
+
+def bake_reflection(s, entry, samples, out=OUT):
+    identifier, key, file, world, items, fixed, transform, transport = entry
+    spec = reflection_spec(world, transport)
+    width, height = spec['resolution']
+    fixture_ids = {f['id'] for f in world['fixtures']}
+    refl_items = list(fixed) + [i for i in items if i.get('id') in fixture_ids and i not in fixed]
+    model = mount(s, refl_items, transform)
+    model += add_reference_shapes(transform, False)
+    for o in model:
+        if o.type == 'MESH' and 'glass' in categories(o):
+            o.hide_render = True
+    matrix = root_matrix(transform)
+    loc_rot = matrix.to_3x3().normalized().to_4x4()
+    cam_local_rot = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_matrix().to_4x4()
+    cam_data = bpy.data.cameras.new(f'TE03 reflection {file}')
+    cam_data.type = 'PANO'
+    cam_data.panorama_type = 'EQUIRECTANGULAR'
+    cam_obj = bpy.data.objects.new(cam_data.name, cam_data)
+    s.collection.objects.link(cam_obj)
+    cam_obj.matrix_world = Matrix.Translation(matrix @ Vector(web(spec['probe']))) @ loc_rot @ cam_local_rot
+    s.camera = cam_obj
+    s.cycles.samples = samples
+    s.cycles.use_denoising = False
+    pack = np.zeros((5, height, width, 4), dtype='<f2')
+
+    with TemporaryDirectory(prefix='tidehaven-te03-refl-') as directory:
+        reference_materials(model, {'fixture': 0})
+        for m, key_mode in enumerate(ENV['modes'].keys()):
+            set_sky(s, key_mode, visible=True)
+            px = render_panorama(s, width, height, directory, f'{file}-{key_mode}')
+            pack[m] = px.astype('<f2')
+            print(f'{file}-refl', key_mode, 'mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+
+        set_sky(s, None)
+        lights = lighting(s, world, transform, sun_normal=(1.0, 1.0, 1.0))
+        px = render_panorama(s, width, height, directory, f'{file}-sun')
+        pack[3] = px.astype('<f2')
+        print(f'{file}-refl sun mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+        dispose(lights)
+
+        reference_materials(model, {'fixture': 1})
+        lights = lighting(s, world, transform, fixture=1)
+        px = render_panorama(s, width, height, directory, f'{file}-fixtures')
+        pack[4] = px.astype('<f2')
+        print(f'{file}-refl fixtures mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+        dispose(lights)
+
+    path = out / f'{file}-refl.rgba16f'
+    pack.tofile(path)
+    digest = sha256(path.read_bytes()).hexdigest()
+    index = {
+        'version': 1,
+        'encoding': 'equirect-linear-srgb-rgba16f-le',
+        'resolution': [width, height],
+        'probe': spec['probe'],
+        'boxMin': spec['boxMin'],
+        'boxMax': spec['boxMax'],
+        'components': ['day', 'overcast', 'night', 'sun', 'fixtures'],
+        'file': path.name,
+        'sha256': digest,
+        'transform': transform,
+        'fixed': fixed,
+        'region': world['region'],
+        'fixtures': world['fixtures'],
+        'sunDirection': ENV['sunDirection'],
+        'environment': ENV['modes'],
+        'assetsSHA256': {p.name: sha256(p.read_bytes()).hexdigest() for p in PACKS},
+        'skiesSHA256': {key_mode: SKY_INDEX['modes'][key_mode]['sha256']['.rgba16f'] for key_mode in ENV['modes']},
+        'samples': samples,
+        'transport': 'linear 5-component building-local equirectangular HDR reflection probe; glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel',
+    }
+    (out / f'{file}-refl.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+    dispose([cam_obj])
+    dispose(model)
+
+
 def reference_materials(objects,mode):
     for o in objects:
         if o.type!='MESH':continue
@@ -377,6 +490,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only',nargs='*')
     parser.add_argument('--samples',type=int,default=96)
+    parser.add_argument('--reflection-samples',type=int,default=64)
+    parser.add_argument('--reflections-only',action='store_true')
     parser.add_argument('--output',type=Path,default=OUT)
     parser.add_argument('--validate-only',action='store_true')
     parser.add_argument('--references',type=Path)
@@ -423,7 +538,9 @@ def main():
     options.output.mkdir(parents=True,exist_ok=True)
     for entry in entries:
         if not options.skip_bake and entry[2] in selected:
-            bake(s,entry,options.samples,options.output)
+            if not options.reflections_only:
+                bake(s,entry,options.samples,options.output)
+            bake_reflection(s,entry,options.reflection_samples,options.output)
     if options.references:
         options.references.mkdir(parents=True,exist_ok=True)
         for view in json.loads((OUT/'views.json').read_text()):

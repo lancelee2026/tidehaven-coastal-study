@@ -2,14 +2,15 @@ import * as T from 'three';
 import {regionGLSL} from './region.js';
 import {contactGLSL} from './contact.js';
 import {shadowGLSL, patchShadowCalls} from './shadows.js';
+import {createNoopReflections, reflectionGLSL} from './reflections.js';
 
 export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
-export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse','no-sky-occ','no-spec-approx']);
+export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse','no-sky-occ','no-local-refl']);
 
-export function createMaterialBinding(environment, region, contact, shadows = null) {
+export function createMaterialBinding(environment, region, contact, shadows = null, reflections = null) {
+  const refl = reflections ?? createNoopReflections();
   const diagnostic = {value: 0};
   const skyOccOn = {value: 1};
-  const specApproxOn = {value: 1};
   const materials = new Set();
   const emitters = [];
   const colourKeys = ['map','emissiveMap'];
@@ -53,11 +54,11 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
       emitters.push(material);
     }
 
-    material.customProgramCacheKey = () => 'te03-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0) + (shadows ? '-pcss' : '');
+    material.customProgramCacheKey = () => 'te03-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0) + (shadows ? '-pcss' : '') + (refl.available ? '-lrefl' : '');
     material.onBeforeCompile = shader => {
       if (region.zoneCount) shader.defines = {...shader.defines, TE_ZONES:region.zoneCount};
-      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, shadows ? shadows.uniforms : {}, {
-        teWet: environment.state.wet, teDebug: diagnostic, teSkyOccOn: skyOccOn, teSpecApproxOn: specApproxOn,
+      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, refl.uniforms, shadows ? shadows.uniforms : {}, {
+        teWet: environment.state.wet, teDebug: diagnostic, teSkyOccOn: skyOccOn,
       });
       shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', `
@@ -68,25 +69,65 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
           #endif
           teRoomPoint=(teLocal*modelMatrix*tePosition).xyz;
         `);
-      shader.fragmentShader = 'uniform float teWet,teDebug,teSkyOccOn,teSpecApproxOn;\n' + regionGLSL + '\n' + contactGLSL + '\n' + shader.fragmentShader;
+      shader.fragmentShader = 'uniform float teWet,teDebug,teSkyOccOn;\n' + regionGLSL + '\n' + contactGLSL + '\n' + reflectionGLSL + '\n' + shader.fragmentShader;
       if (shadows) {
         shader.fragmentShader = shader.fragmentShader
           .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + shadowGLSL)
           .replace('#include <lights_fragment_begin>', '#if defined(SHADOWMAP_TYPE_BASIC)\n' + patchShadowCalls(T.ShaderChunk.lights_fragment_begin) + '\n#else\n#include <lights_fragment_begin>\n#endif');
       }
       // A white Lambert bake returns L=E/pi. Reconstruct E here and let
-      // Three's standard BRDF apply the material diffuse and 1/pi once.
+      // Three's standard BRDF apply diffuse, Fresnel energy conservation,
+      // and multi-scattering once. Specular IBL comes from the shared local
+      // box-projected PMREM, keeping diffuse and specular responsibilities separate.
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <roughnessmap_fragment>', `
           #include <roughnessmap_fragment>
-          roughnessFactor=mix(roughnessFactor,max(.18,roughnessFactor*.72),teWet*${kind==='water'?'1.':'(1.-teRegionWeight())*.75'});
+          ${kind === 'glass' ? '' : `roughnessFactor=mix(roughnessFactor,max(.18,roughnessFactor*.72),teWet*${kind==='water'?'1.':'(1.-teRegionWeight())*.75'});`}
         `)
         .replace('#include <lights_fragment_end>', `
-          float teWeight=teProbeOn*${kind==='water'||kind==='glass'?'0.':'teRegionWeight()'};
-          if(teProbeOn>0.){
-            vec3 teWorldNormal=normalize(transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30)));
-            vec3 teLocalNormal=normalize(teNormalLocal*teWorldNormal);
-            if(teSkyOccOn>0. && teWeight<1. && ${kind==='water'||kind==='glass'?'false':'true'}){
+          vec3 teWorldNormal=normalize(transpose(mat3(viewMatrix))*normalize(mix(nonPerturbedNormal,normal,.30)));
+          vec3 teLocalNormal=normalize(teNormalLocal*teWorldNormal);
+          ${kind === 'glass' ? `
+            vec3 teWorldFaceNormal=normalize(transpose(mat3(viewMatrix))*nonPerturbedNormal);
+            vec3 teLocalFaceNormal=normalize(teNormalLocal*teWorldFaceNormal);
+            float teGlassWeight=teRegionWeightAt(teRoomPoint+teLocalFaceNormal*.15);
+            if(teSkyOccOn>0. && teGlassWeight<1.){
+              float teExtVis=teSkyVisibility(teRoomPoint,teLocalFaceNormal);
+              iblIrradiance*=teExtVis;
+              #if defined( RE_IndirectSpecular )
+                radiance*=teExtVis;
+                #ifdef USE_CLEARCOAT
+                  clearcoatRadiance*=teExtVis;
+                #endif
+              #endif
+            }
+            if(teGlassWeight>0.){
+              if(teProbeOn>0.){
+                vec3 teGlassIrr=PI*teRadiance(teWorldFaceNormal);
+                iblIrradiance=mix(iblIrradiance,teGlassIrr,teGlassWeight);
+              }else if(teReflOn>0.){
+                iblIrradiance*=1.-teGlassWeight;
+              }
+              #if defined( RE_IndirectSpecular )
+                if(teReflOn>0.){
+                  vec3 teViewRefl=normalize(mix(reflect(-geometryViewDir,geometryNormal),geometryNormal,pow4(material.roughness)));
+                  vec3 teWorldRefl=transformDirectionByInverseViewMatrix(teViewRefl,viewMatrix);
+                  vec3 teLocalRefl=normalize(teNormalLocal*teWorldRefl);
+                  vec3 teLocalSpec=teSampleLocalRefl(teBoxProject(teRoomPoint,teLocalRefl),material.roughness);
+                  radiance=mix(radiance,teLocalSpec,teGlassWeight);
+                  #ifdef USE_CLEARCOAT
+                    vec3 teCCViewRefl=normalize(mix(reflect(-geometryViewDir,geometryClearcoatNormal),geometryClearcoatNormal,pow4(material.clearcoatRoughness)));
+                    vec3 teCCWorldRefl=transformDirectionByInverseViewMatrix(teCCViewRefl,viewMatrix);
+                    vec3 teCCLocalRefl=normalize(teNormalLocal*teCCWorldRefl);
+                    vec3 teCCLocalSpec=teSampleLocalRefl(teBoxProject(teRoomPoint,teCCLocalRefl),material.clearcoatRoughness);
+                    clearcoatRadiance=mix(clearcoatRadiance,teCCLocalSpec,teGlassWeight);
+                  #endif
+                }
+              #endif
+            }
+          ` : kind === 'water' ? '' : `
+            float teRegionW=teRegionWeight();
+            if(teSkyOccOn>0. && teRegionW<1.){
               float teExtVis=teSkyVisibility(teRoomPoint,teLocalNormal);
               iblIrradiance*=teExtVis;
               #if defined( RE_IndirectSpecular )
@@ -96,37 +137,50 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
                 #endif
               #endif
             }
-            if(teWeight>0.){
-              vec3 teIncoming=PI*teRadiance(teWorldNormal);
-              #if defined( RE_IndirectSpecular )
-                vec3 teSpecIncoming=vec3(0.);
-                if(teSpecApproxOn>0.){
-                  vec3 teWorldView=normalize(transpose(mat3(viewMatrix))*geometryViewDir);
-                  vec3 teWorldSpecNormal=normalize(transpose(mat3(viewMatrix))*normal);
-                  teSpecIncoming=teRadiance(reflect(-teWorldView,teWorldSpecNormal));
-                }
-              #endif
+            if(teRegionW>0.){
+              float teVis=1.;
               #ifndef USE_AOMAP
-                if(teDebug!=9.){
-                  float teVis=teContactVisibility(teLocalNormal);
-                  teIncoming*=teVis;
-                  #if defined( RE_IndirectSpecular )
-                    teSpecIncoming*=teVis;
-                  #endif
-                }
+                if(teDebug!=9.) teVis=teContactVisibility(teLocalNormal);
               #endif
-              irradiance=mix(irradiance,teIncoming,teWeight);
-              iblIrradiance*=1.-teWeight;
+              if(teProbeOn>0.){
+                vec3 teIncoming=PI*teRadiance(teWorldNormal)*teVis;
+                #if defined( RE_IndirectSpecular )
+                  iblIrradiance=mix(iblIrradiance,teIncoming,teRegionW);
+                #else
+                  irradiance=mix(irradiance,teIncoming,teRegionW);
+                  iblIrradiance*=1.-teRegionW;
+                #endif
+              }
               #if defined( RE_IndirectSpecular )
-                if(teSpecApproxOn>0.){
-                  radiance=mix(radiance,teSpecIncoming,teWeight);
+                if(teReflOn>0.){
+                  vec3 teViewRefl=normalize(mix(reflect(-geometryViewDir,geometryNormal),geometryNormal,pow4(material.roughness)));
+                  vec3 teWorldRefl=transformDirectionByInverseViewMatrix(teViewRefl,viewMatrix);
+                  vec3 teLocalRefl=normalize(teNormalLocal*teWorldRefl);
+                  vec3 teLocalSpec=teSampleLocalRefl(teBoxProject(teRoomPoint,teLocalRefl),material.roughness);
+                  #ifndef USE_AOMAP
+                    if(teDebug!=9.){
+                      float teDotNV=saturate(dot(geometryNormal,geometryViewDir));
+                      teLocalSpec*=computeSpecularOcclusion(teDotNV,teVis,material.roughness);
+                    }
+                  #endif
+                  radiance=mix(radiance,teLocalSpec,teRegionW);
                   #ifdef USE_CLEARCOAT
-                    clearcoatRadiance=mix(clearcoatRadiance,teSpecIncoming,teWeight);
+                    vec3 teCCViewRefl=normalize(mix(reflect(-geometryViewDir,geometryClearcoatNormal),geometryClearcoatNormal,pow4(material.clearcoatRoughness)));
+                    vec3 teCCWorldRefl=transformDirectionByInverseViewMatrix(teCCViewRefl,viewMatrix);
+                    vec3 teCCLocalRefl=normalize(teNormalLocal*teCCWorldRefl);
+                    vec3 teCCLocalSpec=teSampleLocalRefl(teBoxProject(teRoomPoint,teCCLocalRefl),material.clearcoatRoughness);
+                    #ifndef USE_AOMAP
+                      if(teDebug!=9.){
+                        float teDotNVcc=saturate(dot(geometryClearcoatNormal,geometryViewDir));
+                        teCCLocalSpec*=computeSpecularOcclusion(teDotNVcc,teVis,material.clearcoatRoughness);
+                      }
+                    #endif
+                    clearcoatRadiance=mix(clearcoatRadiance,teCCLocalSpec,teRegionW);
                   #endif
                 }
               #endif
             }
-          }
+          `}
           #include <lights_fragment_end>
         `)
         .replace('#include <opaque_fragment>', `
@@ -155,11 +209,12 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
   function inspect(mode) {
     if (!diagnostics.includes(mode)) throw new Error('Unknown diagnostics mode');
     diagnostic.value = diagnostics.indexOf(mode);
-    region.uniforms.teProbeOn.value = mode === 'no-probe' || mode === 'direct' || mode === 'direct-diffuse' ? 0 : 1;
-    skyOccOn.value = mode === 'no-sky-occ' ? 0 : 1;
-    specApproxOn.value = mode === 'no-spec-approx' ? 0 : 1;
+    const indirectOn = mode !== 'direct' && mode !== 'direct-diffuse';
+    region.uniforms.teProbeOn.value = mode === 'no-probe' || !indirectOn ? 0 : 1;
+    skyOccOn.value = mode === 'no-sky-occ' || !indirectOn ? 0 : 1;
+    refl.uniforms.teReflOn.value = !refl.available || mode === 'no-local-refl' || !indirectOn ? 0 : 1;
     environment.direct.value = mode !== 'indirect' && mode !== 'diffuse-only';
-    environment.indirect.value = mode !== 'direct' && mode !== 'direct-diffuse';
+    environment.indirect.value = indirectOn;
     environment.refresh();
   }
   return {bind, refresh, inspect, materials};

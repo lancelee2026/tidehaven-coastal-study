@@ -91,3 +91,15 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - 生产验证：透明橄榄叶投影、移动道具投影、接触层分离、36 组标准件（`Failures: []`）、Cafe 三天气及 `verify-te02.cjs` 全项通过。
   - 13 组无并行 Blender 隔离性能实测定位了 N01/N02 `submit P99` 阻塞背压阈值（~14.2 ms GPU）；默认切至 `medium`（8 blocker / 12 PCF）后 `cafe-day` GPU P50/P95/P99 为 **`10.19 / 12.34 / 13.19 ms`**、Submit P50/P95/P99 为 **`4.0 / 4.7 / 5.3 ms`**（优于冻结 4210 `11.10 / 13.26 / 14.18 ms`）。
 - **门禁与下一步**：整体仍为 **PARTIAL**，正式美术与 R13 继续冻结，A8.7.1/A8.8 保留；R08 推进至 `PARTIAL`（核心缺陷修复，面积光不支持及宽角太阳 1px 根部细节已如实记录，待负责人验收）；R06 仍为 `NOT_RUN`（当前六向场镜面仅为过渡近似）。详细见 [TE03-N02-AUDIT.md](../docs/engine/TE03-N02-AUDIT.md) 与 [te03-n02 图集](screenshots/te03-n02/INDEX.md)。下一步进入 **N03（R05/R06/R07/R11 继承 A4/A6 公共局部反射与盒投影）**。
+
+## 检查点 N03 · 公共局部反射、盒投影视差与玻璃材质响应
+
+- 起点：`TE03-N02`（本地 `7c8d55d` / 公开 `00ef531`），分支 `te03/neon-continuation`，端口 `4211`。保留全部 N01/N02 与冻结基线产物（`4207–4210` 未改）。
+- **公共反射与材质改动**：
+  - 继承并通用化 A4 局部 HDR/PMREM 与 A6 盒投影/玻璃内外反射：新增 `web/engine/reflections.js`、扩展 `tools/blender/bake_te02.py:bake_reflection`，在建筑局部空间烘焙 5 分量线性 HDR 全景（`256×128`，`[day, overcast, night, sun, fixtures]`，排除玻璃与可移动道具，带 SHA-256 校验），天气 `R` 与灯组 `L` 切换时线性合成并复用 `PMREMGenerator` CubeUV（`0.4–2.1 ms` 一次性开销）；
+  - `web/engine/materials.js` 移除 N01 六向漫反射场镜面临时近似，明确分离漫反射/多散射/织物 sheen（六向光场 -> `iblIrradiance`）与镜面/清漆反射（局部盒投影 + 坡屋顶视差 PMREM -> `radiance`/`clearcoatRadiance`，加 Lagarde `computeSpecularOcclusion`）；公共 `glass` 类通过 `teRegionWeightAt(teRoomPoint + teLocalFaceNormal * 0.15)` 自动区分内侧室内倒影与外侧天空反射；同步完成 `ENG-03` 诊断解耦（`no-probe` 不再关闭 `teSkyVisibility`，新增 `no-local-refl`）。
+- **关键实测**：
+  - Cafe 夜间北窗反射由 N02 `0.00314`（`0.28×` Cycles）提升至 **`0.01196`（`1.06×` Cycles `0.01132`）**，斜视左窗 `1.04×`；`L` 关灯下降 `14.7×`；晴天釉面吧台 `1.03×` Cycles；同一扇窗外侧正确反映室外天空。
+  - Lab 6 材质探针（金属 0.08/0.35/0.70、釉面陶瓷、清漆木、玻璃）证实屋顶零蓝天穿漏（`mirror-top` 相对 `no-local-refl` 降低 `18.2×`）、粗糙度对比单调平滑且多散射守恒；门洞 `indirect` 穿行单调连续（`0.0635 -> 0.1522`，最大步差 `0.0195`）；平板旋转 4.3× 方向响应；`cafe-rotated` 反射跟随建筑与日光正确转向；`lab-sealed` 封窗去除蓝天窗口倒影（`B/R` `1.581 -> 0.629`）。
+  - 回归与性能：原 36 组标准件 `Failures: []`（白炉 `0.69971`）、N02 11 组阴影 SHA-256 位级一致、`verify-te02.cjs` 全通过；单进程 M4 性能测得局部反射净 GPU 增量 `+0.15–0.33 ms`、`+0 calls`、`+1.16 MiB` VRAM、`+1.22 MiB` 传输；偶发 `GPU P99 ~15 ms` 仍触发 `submit P99` 尖刺如实保留待 N04。
+- **技术待办与下一步**：N02 外审 4 项发现已登记至 `art/QUALITY_BACKLOG.md`（`ENG-01`–`ENG-04`，其中 `ENG-03` 已修复待复核）；整体维持 **PARTIAL**、正式美术与 R13 继续冻结、A8.7.1/A8.8 保留。详细见 [TE03-N03-AUDIT.md](../docs/engine/TE03-N03-AUDIT.md) 与 [te03-n03 图集](screenshots/te03-n03/INDEX.md)。下一步进入 **N04**（生产多室探针/光场接线、阴影/反射预算调度与 3×60 s 正式性能门禁）。

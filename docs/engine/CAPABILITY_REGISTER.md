@@ -24,8 +24,8 @@
 | 线性 HDR、输入量纲及共同显示 | TE02 的线性白 Lambert、标定与独立显示 | VERIFIED（标准件），R01/R02，float WebGL、EXR、IEC sRGB 与独立解析量。绝对自然光量纲待实测 |
 | 统一天空及太阳能量 | A7 天候分类、TE02 天空与太阳分烘 | PARTIAL（N01 进阶），R03/R10，无太阳盘线性 HDR 天空与独立线性太阳已统一进入标准件和生产 Lab/Cafe，移除 `HemisphereLight` 双重叠加并补齐 `occluder/canopy` 解析天空可见度；绝对 lux 标定待实测 |
 | 固定灯配光与烘焙组 | A8.5 立体灯照、TE02 固定灯组 | PARTIAL，R02/R04，标准灯轴和锥肩、Cornell 色反弹、双室开封门与生产 5 分量场已测。实际生产范围与有限体积光未校准 |
-| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | DEFERRED，R06（NOT_RUN）。N01 仅以六向漫反射场作为临时过渡近似阻断室内穿顶天空镜面漏光（非最终方案）；N03 必须完成公共局部 HDR 探针、盒投影与玻璃多层反射 |
+| 局部镜面环境 | A4 的 `bake_a4.py:bake_reflections`、A4 `lighting-a4.js` 的 PMREM，A6 `windows-a6.js` 的室内视差与天空混合 | PARTIAL（N03 推进），R05/R06/R07/R11。已移除 N01 六向场镜面临时近似，新增 `web/engine/reflections.js` 实现建筑局部 5 分量线性 HDR 烘焙、天气/灯组 `L` 实时线性合成 + `PMREMGenerator` CubeUV、盒投影与坡屋顶视差修正，以及 `materials.js` 公共漫/镜分离与玻璃内外双面反射。已实测金属/陶瓷/漆木/玻璃、移动穿门洞、旋转与封窗，Cafe 雨夜窗反与 Cycles 达 `1.04–1.06×`；局限：静态探针不含动态道具、多室生产探针待 N04、待负责人验收 |
 | 相邻房间可见性 | A4.1 单屋体门户、TE02 单开间连续区域 | PARTIAL，R09，双区独立烘焙、位置寻址、指定门户插值与关灯回归；生产 GLB 多室待接 |
-| 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL（N02 进阶），R08。`web/engine/shadows.js` 已实现公共 WebGL2 PCSS（支持 Directional 角直径、Spot/Point 半径，4 档画质默认 `medium`），修复 `0.025->0.32m` 零变化并验证未见尺寸、植被与移动道具；不支持 `RectAreaLight` 阴影，待负责人验收 |
-| 生产预检和失效 | TE01 资产 ID 与再现源，TE02 布局和 SHA | PARTIAL，R12，对四个布局预检、隔离重烘封窗并复测；批量独立建筑与探针反射未完成 |
-| 质量等级与性能 | TE02 Chrome 测量 | PARTIAL（N02 进阶），R14。已完成 13 组无并行 Blender 隔离短测（4 档阴影 + 5 项分量独立开关 + P50/P95/P99 长尾定位）；3×60 s 三轮长测、真机移动与多建筑调度待 N04 |
+| 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL（N02 保持），R08。`web/engine/shadows.js` 公共 WebGL2 PCSS（Directional/Spot/Point，默认 `medium`），11 组阴影回归在 N03 下 SHA-256 位级一致；不支持 `RectAreaLight` 阴影，4 槽上限与时间稳定性已记入 `ENG-01`/`ENG-02`，待负责人验收 |
+| 生产预检和失效 | TE01 资产 ID 与再现源，TE02 布局和 SHA | PARTIAL（N03 扩展），R12，4 套布局同时校验漫反射场与局部反射包 SHA-256；批量独立建筑与多探针调度待 N04 |
+| 质量等级与性能 | TE02 Chrome 测量 | PARTIAL（N03 复测），R14。单进程隔离复测显示局部反射净 GPU 增量仅 `+0.15–0.33 ms`、`+1.16 MiB` VRAM、切换 `0.4–2.1 ms`，并已解耦 `no-probe`/`no-sky-occ`/`no-local-refl`（`ENG-03`）；但 `cafe` 偶发 `GPU P99 ~15 ms` 仍触发 Metal `submit P99` 尖刺，3×60 s 正式三轮长测与多建筑调度待 N04 |

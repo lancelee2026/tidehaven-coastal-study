@@ -1,0 +1,577 @@
+{
+  "browserTarget": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1
+  },
+  "thermal": "not logged",
+  "isolation": "solo browser run, no concurrent Blender or WebGL tasks",
+  "runs": [
+    {
+      "build": "TE03-frozen",
+      "weather": "day",
+      "mode": "beauty",
+      "sample": 1,
+      "elapsedMs": 20015.899999999998,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.5,
+        "p95": 4.200000002980232,
+        "p99": 4.5999999940395355
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 11.019625,
+        "p95": 13.170125,
+        "p99": 13.359999
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 34,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 0,
+      "reflectionVramBytes": 0,
+      "reflectionPmremResolution": null,
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 10652476
+    },
+    {
+      "build": "TE03-frozen",
+      "weather": "day",
+      "mode": "beauty",
+      "sample": 2,
+      "elapsedMs": 20015.899999999998,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.6000000089406967,
+        "p95": 4.299999997019768,
+        "p99": 4.800000011920929
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 12.277666,
+        "p95": 13.942416,
+        "p99": 14.202125
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 34,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 0,
+      "reflectionVramBytes": 0,
+      "reflectionPmremResolution": null,
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 10652476
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "beauty",
+      "sample": 1,
+      "elapsedMs": 20015.800000000003,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.699999988079071,
+        "p95": 5.700000002980232,
+        "p99": 9.200000002980232
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 12.666208,
+        "p95": 13.76375,
+        "p99": 14.331875
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "beauty",
+      "sample": 2,
+      "elapsedMs": 20015.8,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.9000000059604645,
+        "p95": 4.5999999940395355,
+        "p99": 5
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 11.236124,
+        "p95": 12.163166,
+        "p99": 12.226999
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "beauty",
+      "sample": 3,
+      "elapsedMs": 20015.9,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.7000000029802322,
+        "p95": 4.4000000059604645,
+        "p99": 4.799999997019768
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 12.609791,
+        "p95": 14.723916,
+        "p99": 14.886125
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "night",
+      "mode": "beauty",
+      "sample": 1,
+      "elapsedMs": 20015.9,
+      "rafMs": {
+        "samples": 1197,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1198,
+        "p50": 3.5999999940395355,
+        "p95": 5.300000011920929,
+        "p99": 16.799999997019768
+      },
+      "gpuMs": {
+        "samples": 120,
+        "p50": 12.391625,
+        "p95": 13.650833,
+        "p99": 15.092875
+      },
+      "gpuQueries": 120,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 199,
+      "triangles": 300260,
+      "peakTextureCount": 35,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "night",
+      "mode": "beauty",
+      "sample": 2,
+      "elapsedMs": 20015.8,
+      "rafMs": {
+        "samples": 1201,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 1202,
+        "p50": 3.6000000089406967,
+        "p95": 4.299999997019768,
+        "p99": 5
+      },
+      "gpuMs": {
+        "samples": 121,
+        "p50": 10.92825,
+        "p95": 13.114,
+        "p99": 13.447375
+      },
+      "gpuQueries": 121,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 199,
+      "triangles": 300260,
+      "peakTextureCount": 35,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "no-local-refl",
+      "sample": 1,
+      "elapsedMs": 15015.999999999998,
+      "rafMs": {
+        "samples": 901,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 902,
+        "p50": 3.7999999970197678,
+        "p95": 4.4000000059604645,
+        "p99": 4.800000011920929
+      },
+      "gpuMs": {
+        "samples": 90,
+        "p50": 12.459125,
+        "p95": 13.432749,
+        "p99": 13.71025
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "no-probe",
+      "sample": 1,
+      "elapsedMs": 15016,
+      "rafMs": {
+        "samples": 901,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 902,
+        "p50": 3.7999999970197678,
+        "p95": 4.5,
+        "p99": 5
+      },
+      "gpuMs": {
+        "samples": 90,
+        "p50": 10.546,
+        "p95": 12.677791,
+        "p99": 13.536708
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "no-sky-occ",
+      "sample": 1,
+      "elapsedMs": 15016,
+      "rafMs": {
+        "samples": 900,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 901,
+        "p50": 3.7999999970197678,
+        "p95": 4.700000002980232,
+        "p99": 11.5
+      },
+      "gpuMs": {
+        "samples": 90,
+        "p50": 12.364833,
+        "p95": 13.788791,
+        "p99": 15.650749
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 519,
+      "triangles": 698178,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "no-shadow",
+      "sample": 1,
+      "elapsedMs": 15016.1,
+      "rafMs": {
+        "samples": 901,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 902,
+        "p50": 4,
+        "p95": 4.799999997019768,
+        "p99": 5.5
+      },
+      "gpuMs": {
+        "samples": 91,
+        "p50": 10.20275,
+        "p95": 11.73625,
+        "p99": 13.222041
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    },
+    {
+      "build": "TE03-N03",
+      "weather": "day",
+      "mode": "no-contact",
+      "sample": 1,
+      "elapsedMs": 15016.100000000002,
+      "rafMs": {
+        "samples": 901,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 902,
+        "p50": 3.7999999970197678,
+        "p95": 4.399999991059303,
+        "p99": 4.799999997019768
+      },
+      "gpuMs": {
+        "samples": 91,
+        "p50": 11.148333,
+        "p95": 14.342416,
+        "p99": 14.541583
+      },
+      "gpuQueries": 91,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "calls": 198,
+      "triangles": 300260,
+      "peakTextureCount": 37,
+      "probeBytes": 75600,
+      "reflectionPackBytes": 1310720,
+      "reflectionVramBytes": 1212416,
+      "reflectionPmremResolution": [
+        336,
+        256
+      ],
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 11936724
+    }
+  ],
+  "reflectionSwitches": [
+    {
+      "transition": "day->overcast",
+      "totalMs": 2.0999999940395355,
+      "composeMs": 1.5999999940395355,
+      "pmremMs": 0.30000001192092896
+    },
+    {
+      "transition": "overcast->night",
+      "totalMs": 1,
+      "composeMs": 0.7000000029802322,
+      "pmremMs": 0.20000000298023224
+    },
+    {
+      "transition": "night_L_off",
+      "totalMs": 0.4000000059604645,
+      "composeMs": 0.29999999701976776,
+      "pmremMs": 0.10000000894069672
+    },
+    {
+      "transition": "night_L_on",
+      "totalMs": 0.5999999940395355,
+      "composeMs": 0.5,
+      "pmremMs": 0.09999999403953552
+    },
+    {
+      "transition": "night->day",
+      "totalMs": 0.5,
+      "composeMs": 0.29999999701976776,
+      "pmremMs": 0.20000000298023224
+    }
+  ]
+}
