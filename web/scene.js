@@ -4,7 +4,7 @@ import {ocean} from './water.js';
 import {attachTreeLevels} from './tree-distance.js';
 import {groundSurface} from './ground-material.js';
 import {botany} from './botany.js';
-import {wetWindows,firebox} from './weather.js';
+import {wetWindows,firebox,legacyRain} from './weather.js';
 import {bindInteriorDaylight} from './interior-daylight.js';
 import {ground,walk,setSurvey} from './walk.js';
 const canvas=document.querySelector('canvas'),status=document.querySelector('#loading'),button=document.querySelector('button');
@@ -29,6 +29,7 @@ async function boot(){
  const lightingMode=flags.get('lighting');
  const wholeHouse=useA3Assets && lightingMode!=='a3' && lightingMode!=='a4';
  const artPass=wholeHouse && flags.get('interior')!=='a41';
+ const wetGlass=artPass && flags.get('interior')!=='a5';
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
@@ -39,14 +40,18 @@ async function boot(){
  ]) : null;
  const lightingA4=useA3Assets && lightingMode!=='a3'
    ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer,wholeHouse,artPass)) : null;
- const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4,a5]=await Promise.all([
-   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4,artLayer]);
+ const a6Load=wetGlass ? import('./windows-a6.js').then(async module=>({module,data:await module.loadA6Windows(models)})) : null;
+ const rainLoad=wetGlass ? import('./rain-a6.js') : null;
+ const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4,a5,a6,weatherFX]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4,artLayer,a6Load,rainLoad]);
  const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
  const config={...defaults};sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;scene.backgroundRotation.y=.0;
  squall.colorSpace=T.SRGBColorSpace;squall.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
  // The original glTF labels survive as userData.name.
  if(interiorLayer)applyInteriorLayer(gltf.scene,interiorLayer,'A3');
  if(a5)applyInteriorLayer(gltf.scene,a5,'A5');
+ const glassStorm={value:0};
+ const cotton=a6?.module.fitA6Textiles(gltf.scene,a6.data,glassStorm);
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
  const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
  const flora=botany();
@@ -81,6 +86,7 @@ async function boot(){
  for(const material of materials.values()) {
    if(material.isMeshStandardMaterial && material.name!=='Casement glass')bindInteriorDaylight(material,sillBounce);
  }
+ if(cotton)for(const [material,weather] of cotton)a6.module.bindCotton(material,weather);
  a4?.bind();
  const sun=new T.DirectionalLight(0xffeed1,2.4);sun.position.set(9.5,16,14);sun.target.position.set(-3,1,-2);
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
@@ -97,16 +103,11 @@ async function boot(){
  // Reflected garden daylight enters the two bedroom windows below the low ceiling.
  const gardenFill=new T.PointLight(0xffe6c5,4.3,4.2,2);
  gardenFill.position.set(-11.26,4.48,-6.83);scene.add(gardenFill);
- const wet=wetWindows(scene,survey.layout.panes),fire=firebox(scene);
+ const wet=a6?a6.module.windowSurfaces(scene,a6.data,sky,squall,glassStorm,nightLights):wetWindows(scene,survey.layout.panes);
+ const fire=firebox(scene);
  const {sea,uniforms}=ocean(waves,sky);scene.add(sea);
- // Rain streaks move in world space. The cottage and the covered patio have dry interiors.
- const pos=[],rand=T.MathUtils.seededRandom;
- rand(916);
- for(let i=0;i<4400;i++){const x=rand()*67-28,z=rand()*84-52,y=rand()*13; if(x>survey.layout.walls[0]-.35&&x<.35&&z> -survey.layout.walls[3]-.35&&z<.35)continue;pos.push(x,y,z,x,y+.20,z+.047);}
- const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(pos,3));
- const rainMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0}},vertexShader:`
- uniform float uTime;void main(){vec3 p=position;float anchor=position.y-(gl_VertexID%2==1?.20:0.);p.y=mod(anchor-uTime*7.,13.)+(position.y-anchor);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`void main(){gl_FragColor=vec4(.61,.72,.84,.31);}`});
- const rain=new T.LineSegments(rg,rainMat);scene.add(rain);
+ const rainSystem=weatherFX?weatherFX.outdoorRain(scene,survey.layout.walls):legacyRain(scene,survey.layout.walls);
+ const {rain}=rainSystem;
  const glass=materials.get('Glass lamp'),flame=materials.get('vintage_oil_lamp_flame');
  let storm=false,time=0,fixed=capture,stamp=performance.now(),moved=false,shown='';
  function lighting(){
@@ -117,7 +118,9 @@ async function boot(){
    flora.update(storm,config);
    scene.backgroundIntensity=storm?.65:1.03;scene.environmentIntensity=storm?.15:.32;
    if(wholeHouse)scene.environment=storm?squall:sky;
-   scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;wet.group.visible=storm;fire.uniforms.night.value=Number(storm);scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
+   glassStorm.value=Number(storm);
+   if(a6)wet.setWeather(storm);else wet.group.visible=storm;
+   scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;fire.uniforms.night.value=Number(storm);scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
    sun.color.set(storm?0x9cb5e0:0xffeed5);sun.intensity=storm?(wholeHouse?0:.22):config.sun;
    hemi.color.set(storm?0x7997b4:0xf2f6fc);hemi.groundColor.set(storm?0x8b685a:0xc9ad87);hemi.intensity=storm?.53:config.ambient;
    renderer.toneMappingExposure=storm?1.04:config.exposure;
@@ -140,7 +143,10 @@ async function boot(){
    camera.fov=play?59:fov;camera.updateProjectionMatrix();shown=id;setWeather(id==='C1');
  }
  pose('A1',!capture);time=capture?16.8:0;
- function draw(){wet.glass.uniforms.uTime.value=time;fire.uniforms.uTime.value=time;uniforms.clock.value=time;rainMat.uniforms.uTime.value=time;
+ function draw(){
+   if(a6)wet.update(time,camera);else wet.glass.uniforms.uTime.value=time;
+   if(storm)rainSystem.update(time,camera);
+   fire.uniforms.uTime.value=time;uniforms.clock.value=time;
    if(storm){const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);warm[2].intensity=(artPass?nightLights[2].intensity:10)*f;if(flame)flame.emissiveIntensity=f*1.6;glass.emissiveIntensity=f*1.25;}
    a4?.update();
    renderer.render(scene,camera);

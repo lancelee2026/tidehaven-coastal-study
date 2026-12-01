@@ -1,0 +1,453 @@
+{
+  "windows": [
+    {
+      "id": "front-alcove",
+      "label": "Porch elevation",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -11.4695,
+            4.0865,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.9830000000000001
+          ]
+        },
+        {
+          "center": [
+            -11.4695,
+            4.8575,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -10.6705,
+            4.0865,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.9830000000000001
+          ]
+        },
+        {
+          "center": [
+            -10.6705,
+            4.8575,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.43499999999999983
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-living",
+      "label": "Porch elevation",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -3.7569999999999997,
+            4.1215,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            1.1929999999999996
+          ]
+        },
+        {
+          "center": [
+            -3.7569999999999997,
+            4.9975000000000005,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            0.43500000000000005
+          ]
+        },
+        {
+          "center": [
+            -2.173,
+            4.1215,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            1.1929999999999996
+          ]
+        },
+        {
+          "center": [
+            -2.173,
+            4.9975000000000005,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            0.43500000000000005
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "label": "Sea elevation",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            0.008,
+            4.1315,
+            -2.5205
+          ],
+          "size": [
+            2.215,
+            1.2730000000000001
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            5.0475,
+            -2.5205
+          ],
+          "size": [
+            2.215,
+            0.4349999999999996
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            4.1315,
+            -4.7995
+          ],
+          "size": [
+            2.215,
+            1.2730000000000001
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            5.0475,
+            -4.7995
+          ],
+          "size": [
+            2.215,
+            0.4349999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom-north",
+      "label": "Kitchen elevation",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "closed": true,
+      "room": "bedroom",
+      "panes": [
+        {
+          "center": [
+            -11.512,
+            4.3065,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.6230000000000002
+          ]
+        },
+        {
+          "center": [
+            -11.512,
+            4.897500000000001,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.43500000000000005
+          ]
+        },
+        {
+          "center": [
+            -10.818,
+            4.3065,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.6230000000000002
+          ]
+        },
+        {
+          "center": [
+            -10.818,
+            4.897500000000001,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.43500000000000005
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen elevation",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -5.6845,
+            4.2615,
+            -7.358
+          ],
+          "size": [
+            1.085,
+            0.6730000000000003
+          ]
+        },
+        {
+          "center": [
+            -5.6845,
+            4.8775,
+            -7.358
+          ],
+          "size": [
+            1.085,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -4.535500000000001,
+            4.2615,
+            -7.358
+          ],
+          "size": [
+            1.084999999999999,
+            0.6730000000000003
+          ]
+        },
+        {
+          "center": [
+            -4.535500000000001,
+            4.8775,
+            -7.358
+          ],
+          "size": [
+            1.084999999999999,
+            0.43499999999999983
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom-west",
+      "label": "Garden elevation",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "closed": true,
+      "room": "bedroom",
+      "panes": [
+        {
+          "center": [
+            -12.857999999999999,
+            4.1215,
+            -3.9755
+          ],
+          "size": [
+            0.9249999999999998,
+            0.9729999999999999
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.8875,
+            -3.9755
+          ],
+          "size": [
+            0.9249999999999998,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.1215,
+            -4.964499999999999
+          ],
+          "size": [
+            0.9249999999999998,
+            0.9729999999999999
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.8875,
+            -4.964499999999999
+          ],
+          "size": [
+            0.9249999999999998,
+            0.43499999999999983
+          ]
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "main": {
+      "position": [
+        -3.35,
+        4.34,
+        -3.72
+      ],
+      "box": [
+        [
+          -12.72,
+          2.68,
+          -7.22
+        ],
+        [
+          -0.12,
+          6.62,
+          -0.12
+        ]
+      ]
+    },
+    "bedroom": {
+      "position": [
+        -10.93,
+        4.05,
+        -4.38
+      ],
+      "box": [
+        [
+          -12.72,
+          2.68,
+          -7.22
+        ],
+        [
+          -9.2,
+          5.43,
+          -2.25
+        ]
+      ]
+    }
+  },
+  "retire": [
+    "A5 | bed | pillows",
+    "Cabinet | kitchen work wall · Channel quilt",
+    "Curtains | Garden elevation · Linen",
+    "Curtains | Kitchen elevation · Cushion piping",
+    "Curtains | Kitchen elevation · Linen lining",
+    "Curtains | Porch elevation · Cushion piping",
+    "Curtains | Porch elevation · Linen",
+    "Curtains | Porch elevation · Linen lining"
+  ],
+  "patches": {
+    "A6 | cotton front-alcove 1": {
+      "materialFrom": "Curtains | Porch elevation · Linen",
+      "kind": "cotton"
+    },
+    "A6 | cotton front-alcove 2": {
+      "materialFrom": "Curtains | Porch elevation · Linen",
+      "kind": "cotton"
+    },
+    "A6 | cotton front-living 1": {
+      "materialFrom": "Curtains | Porch elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton front-living 2": {
+      "materialFrom": "Curtains | Porch elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton bedroom-north 1": {
+      "materialFrom": "Curtains | Kitchen elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton bedroom-north 2": {
+      "materialFrom": "Curtains | Kitchen elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton kitchen 1": {
+      "materialFrom": "Curtains | Kitchen elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton kitchen 2": {
+      "materialFrom": "Curtains | Kitchen elevation · Linen lining",
+      "kind": "cotton"
+    },
+    "A6 | cotton bedroom-west 1": {
+      "materialFrom": "Curtains | Garden elevation · Linen",
+      "kind": "cotton"
+    },
+    "A6 | cotton bedroom-west 2": {
+      "materialFrom": "Curtains | Garden elevation · Linen",
+      "kind": "cotton"
+    },
+    "A6 | settled pillows": {
+      "materialFrom": "A5 | bed | pillows"
+    },
+    "A6 | rail towel": {
+      "materialFrom": "Cabinet | kitchen work wall · Channel quilt"
+    },
+    "A6 | towel rail": {
+      "materialFrom": "Cabinet | kitchen work wall · Weathered brass"
+    },
+    "A6 | towel mount 1": {
+      "materialFrom": "Cabinet | kitchen work wall · Weathered brass"
+    },
+    "A6 | towel mount 2": {
+      "materialFrom": "Cabinet | kitchen work wall · Weathered brass"
+    }
+  }
+}

@@ -72,6 +72,22 @@ node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4202/ \
 
 给布景命令追加 `-- --preview /tmp/a5-cycles` 可输出 Cycles 检查小样。
 
+## A6 玻璃、窗帘与雨水
+
+按建筑窗框导出六扇窗的 24 块实际玻璃。客餐厅和卧室各用一组晴天、雨夜 Cycles 全景。实机按视角混合玻璃反射，用房间边界近似反射视差，并以 A5 的灯位补充近处灯具高光。雨夜水珠按窗格分布，附着水珠与滑落水痕共用玻璃材质，通过法线和粗糙度表现水滴。透射保留真实窗外画面，目前采用近似透射。
+
+重新塑造厨房和卧室短帘的褶皱与下缘，保留客厅原纱帘造型。调整玻璃、纱帘和世界雨的深度与内外遮挡。世界雨使用一组共享雨线，按斜屋顶、出檐和廊架实木位置挡雨，雨仍穿过开放的格栅。调整左枕接触面，在台面下增加固定挂布的短杆。复用现有织物和金属材质，新增运行时资产约 0.73 MiB。
+
+```sh
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove A3.blend' -t 8 --python-exit-code 1 -P tools/blender/stage_a6.py
+TIDEHAVEN_PORT=4203 node tools/serve.mjs
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4203/ \
+  01_livingroom_ocean 08_storm_livingroom 12_sea_glass_oblique 10_bedroom_storm 13_porch_storm
+```
+
+`?interior=a5` 可原样回看 A5。相同端口也保留 A4.1、A4、A3 和 A 的入口。布景命令可追加 `-- --preview /tmp/a6-cycles`，生成卧室雨夜 Cycles 小样。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

@@ -153,7 +153,8 @@ def write_probes(indirect, sky):
     }, indent=2) + '\n')
 
 
-def bake_reflections(scene, output=OUTPUT / 'kitchen.rgba16f', size=(256, 128), min_peak=1):
+def bake_reflections(scene, output=OUTPUT / 'kitchen.rgba16f', size=(256, 128), min_peak=1,
+                     position=(-4.68, 6.06, 4.06)):
     # A single broad reflection capture near the sink, shared by the nearby
     # metals and ceramics. The centre looks along Three's +X; image right is
     # Three's +Z and image up is Three's +Y.
@@ -162,7 +163,7 @@ def bake_reflections(scene, output=OUTPUT / 'kitchen.rgba16f', size=(256, 128), 
     camera.panorama_type = 'EQUIRECTANGULAR'
     obj = bpy.data.objects.new(camera.name, camera)
     scene.collection.objects.link(obj)
-    obj.location = (-4.68, 6.06, 4.06)
+    obj.location = position
     obj.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler()
     scene.camera = obj
     scene.cycles.samples = 48

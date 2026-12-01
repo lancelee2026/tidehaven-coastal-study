@@ -866,6 +866,23 @@
       "editable": "art/Tidehaven Cove A5 Interior.blend",
       "scene_runtime": "web/assets/a5-interior.glb",
       "notes": "A3 stainless basin, drainboard and mixer at the same coordinates. Excludes donor wood rails so the A5 oak top has one grain."
+    },
+    {
+      "id": "a6-window-textiles-and-fits",
+      "version": "v1",
+      "category": "textile",
+      "name": "Short curtain, pillow and kitchen towel refinements",
+      "status": "candidate",
+      "in_scene": true,
+      "review": "pending",
+      "source_url": "tools/blender/stage_a6.py",
+      "author": "Tidehaven project; pillow derived from tevy",
+      "license": "Project artwork, owner-authorized; pillow donor CC0 1.0",
+      "license_url": "art/credits.json",
+      "attribution": "Tidehaven; tevy (a5-tevy-rumpled-single-bed)",
+      "editable": "tools/blender/stage_a6.py",
+      "scene_runtime": "web/assets/windows-a6/textiles.glb",
+      "notes": "Rounded short curtains, settled left pillow derived from the A5 bed, and a fitted kitchen towel and rail. Reuses existing A3 and A5 materials. The sea-facing sheers retain their existing mesh and material source."
     }
   ],
   "selections": "art/asset-selection.json",

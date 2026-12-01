@@ -1,4 +1,19 @@
 import * as T from 'three';
+export function legacyRain(scene, walls){
+ const pos=[],rand=T.MathUtils.seededRandom;
+ rand(916);
+ for(let i=0;i<4400;i++){
+  const x=rand()*67-28,z=rand()*84-52,y=rand()*13;
+  if(x>walls[0]-.35&&x<.35&&z>-walls[3]-.35&&z<.35)continue;
+  pos.push(x,y,z,x,y+.20,z+.047);
+ }
+ const geometry=new T.BufferGeometry();
+ geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ const material=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0}},vertexShader:`
+ uniform float uTime;void main(){vec3 p=position;float anchor=position.y-(gl_VertexID%2==1?.20:0.);p.y=mod(anchor-uTime*7.,13.)+(position.y-anchor);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`void main(){gl_FragColor=vec4(.61,.72,.84,.31);}`});
+ const rain=new T.LineSegments(geometry,material);scene.add(rain);
+ return {rain,update:time=>{material.uniforms.uTime.value=time}};
+}
 export function wetWindows(scene,panes){
  const glass=new T.ShaderMaterial({uniforms:{uTime:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,
  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
