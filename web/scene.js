@@ -30,6 +30,7 @@ async function boot(){
  const wholeHouse=useA3Assets && lightingMode!=='a3' && lightingMode!=='a4';
  const artPass=wholeHouse && flags.get('interior')!=='a41';
  const wetGlass=artPass && flags.get('interior')!=='a5';
+ const oceanPass=wetGlass && flags.get('interior')!=='a6';
  const interior=useA3Assets ? Promise.all([
    models.loadAsync('assets/a3-interior.glb'),
    fetch('assets/a3-interior.json').then(r=>r.json())
@@ -42,11 +43,20 @@ async function boot(){
    ? import('./lighting-a4.js').then(m=>m.createA4Lighting(renderer,wholeHouse,artPass)) : null;
  const a6Load=wetGlass ? import('./windows-a6.js').then(async module=>({module,data:await module.loadA6Windows(models)})) : null;
  const rainLoad=wetGlass ? import('./rain-a6.js') : null;
- const [gltf,sky,waves,survey,defaults,squall,interiorLayer,a4,a5,a6,weatherFX]=await Promise.all([
-   models.loadAsync('assets/cove.glb'),loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),loader.loadAsync('assets/squall.jpg'),interior,lightingA4,artLayer,a6Load,rainLoad]);
- const heights=await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer());setSurvey(survey.layout,new Float32Array(heights));
- const config={...defaults};sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;scene.backgroundRotation.y=.0;
- squall.colorSpace=T.SRGBColorSpace;squall.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
+ const coastLoad=oceanPass ? import('./coast-weather-a7.js').then(m=>m.loadCoastalWeather(loader)) : null;
+ const waterLoad=oceanPass ? import('./water-a7.js') : null;
+ const skies=coastLoad ? coastLoad.then(coast=>coast.skies) : Promise.all([
+   loader.loadAsync('assets/clouds.jpg'),loader.loadAsync('assets/squall.jpg')
+ ]);
+ const [gltf,[sky,squall],waves,survey,defaults,interiorLayer,a4,a5,a6,weatherFX,coast,waterModule]=await Promise.all([
+   models.loadAsync('assets/cove.glb'),skies,loader.loadAsync('assets/wind-waves.png'),fetch('assets/survey.json').then(r=>r.json()),fetch('look.json').then(r=>r.json()),interior,lightingA4,artLayer,a6Load,rainLoad,coastLoad,waterLoad]);
+ const heights=new Float32Array(await fetch('assets/ground-height.bin').then(r=>r.arrayBuffer()));
+ setSurvey(survey.layout,heights);
+ const config={...defaults};
+ if(!coast)for(const texture of [sky,squall]){
+   texture.colorSpace=T.SRGBColorSpace;texture.mapping=T.EquirectangularReflectionMapping;
+ }
+ scene.background=coast?null:sky;scene.environment=sky;scene.fog=new T.FogExp2(0xb8d6df,.0055);
  // The original glTF labels survive as userData.name.
  if(interiorLayer)applyInteriorLayer(gltf.scene,interiorLayer,'A3');
  if(a5)applyInteriorLayer(gltf.scene,a5,'A5');
@@ -54,11 +64,15 @@ async function boot(){
  const cotton=a6?.module.fitA6Textiles(gltf.scene,a6.data,glassStorm);
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);attachTreeLevels(gltf.scene);
  const [footAO,groundSun]=await Promise.all(['floor-ao','ground-sun'].map(n=>loader.loadAsync('assets/'+n+'.png')));
- const flora=botany();
+ const flora=botany(coast?.uniforms);
+ let porchEnamel;
  const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()),materials=new Map(),instances=new Map(),fixtureMaterials=new Set();
  gltf.scene.traverse(o=>{if(!o.isMesh)return;
    let m=o.material;
-   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora);}
+   if(coast && o.userData.name==='A5 | porch pendant | mesh_1'){
+     m=o.material=m.clone();m.name='A7 porch enamel';porchEnamel=m;
+   }
+   if(m.name==='Ground'){m.map.anisotropy=maxAniso;m=o.material=groundSurface(m,groundSun,flora,coast?.uniforms);}
    if(/^(Petal|Vine|Meadow|Blades|Coastal groundcover|island_tree_.*leaves|searsia_lucida_leaves|fern_02|shrub_sorrel_01)$/.test(m.name))m=o.material=flora.material(m);
    if(m.name==='Casement glass'){m.depthWrite=false;m.envMapIntensity=.72;o.renderOrder=3;}
    materials.set(m.name,m);o.receiveShadow=true;o.castShadow=!['Casement glass','Ground','Far meadow','Blades','Meadow','Petal'].includes(m.name);
@@ -88,6 +102,11 @@ async function boot(){
  }
  if(cotton)for(const [material,weather] of cotton)a6.module.bindCotton(material,weather);
  a4?.bind();
+ if(coast){
+   const receivers=new Set();
+   scene.traverse(o=>{if(o.isMesh && o.material.isMeshStandardMaterial)receivers.add(o.material);});
+   for(const material of receivers)waterModule.bindMarineFog(material,coast.uniforms.horizon);
+ }
  const sun=new T.DirectionalLight(0xffeed1,2.4);sun.position.set(9.5,16,14);sun.target.position.set(-3,1,-2);
  sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:74});sun.shadow.mapSize.set(3072,3072);sun.shadow.normalBias=.022;sun.shadow.bias=-.00021;scene.add(sun,sun.target);
  const hemi=new T.HemisphereLight(0xeaf6ff,0xc9ad85,1.32);scene.add(hemi);
@@ -98,6 +117,7 @@ async function boot(){
    const lamp=new T.PointLight(nightLights?.[index].color??0xffad60,1,7,2);
    lamp.position.fromArray(nightLights?.[index].position??position);scene.add(lamp);warm.push(lamp);
  }
+ if(porchEnamel)waterModule.bindPorchEnamel(porchEnamel,warm[3].position);
  // The A4 comparison uses its original tabletop emitter position.
  if(a4&&!wholeHouse)warm[0].position.y=3.39;
  // Reflected garden daylight enters the two bedroom windows below the low ceiling.
@@ -105,8 +125,11 @@ async function boot(){
  gardenFill.position.set(-11.26,4.48,-6.83);scene.add(gardenFill);
  const wet=a6?a6.module.windowSurfaces(scene,a6.data,sky,squall,glassStorm,nightLights):wetWindows(scene,survey.layout.panes);
  const fire=firebox(scene);
- const {sea,uniforms}=ocean(waves,sky);scene.add(sea);
- const rainSystem=weatherFX?weatherFX.outdoorRain(scene,survey.layout.walls):legacyRain(scene,survey.layout.walls);
+ const {sea,uniforms}=coast?waterModule.coastalWater(scene,waves,coast,heights,survey.layout.grid):ocean(waves,sky);
+ const backdrop=coast?waterModule.marineBackdrop(scene,uniforms):null;
+ if(!coast)scene.add(sea);
+ const rideSwell=coast?waterModule.fitLandmark(scene,uniforms):null;
+ const rainSystem=weatherFX?weatherFX.outdoorRain(scene,survey.layout.walls,coast?.uniforms):legacyRain(scene,survey.layout.walls);
  const {rain}=rainSystem;
  const glass=materials.get('Glass lamp'),flame=materials.get('vintage_oil_lamp_flame');
  let storm=false,time=0,fixed=capture,stamp=performance.now(),moved=false,shown='';
@@ -116,22 +139,36 @@ async function boot(){
    a4?.setWeather(storm);
    const lining=materials.get('Interior lime');if(lining){lining.emissive.set(0xe6caaa);lining.emissiveIntensity=storm?.003:.055;}
    flora.update(storm,config);
-   scene.backgroundIntensity=storm?.65:1.03;scene.environmentIntensity=storm?.15:.32;
-   if(wholeHouse)scene.environment=storm?squall:sky;
+   const coastal=coast?.apply(storm,storm?0:config.sun/2.98);
+   scene.environmentIntensity=coastal?.environmentIntensity??(storm?.15:.32);
+   if(coastal){
+     scene.environment=uniforms.skyMap.value;
+     scene.fog.color.copy(uniforms.horizon.value);
+     scene.fog.density=coastal.fog;
+   }else{
+     scene.backgroundIntensity=storm?.65:1.03;
+     if(wholeHouse)scene.environment=storm?squall:sky;
+     scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;
+     scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
+   }
    glassStorm.value=Number(storm);
    if(a6)wet.setWeather(storm);else wet.group.visible=storm;
-   scene.background=storm?squall:sky;uniforms.skyMap.value=storm?squall:sky;fire.uniforms.night.value=Number(storm);scene.fog.color.set(storm?0x32475b:0xb6d2dd);scene.fog.density=storm?.016:.0048;
-   sun.color.set(storm?0x9cb5e0:0xffeed5);sun.intensity=storm?(wholeHouse?0:.22):config.sun;
-   hemi.color.set(storm?0x7997b4:0xf2f6fc);hemi.groundColor.set(storm?0x8b685a:0xc9ad87);hemi.intensity=storm?.53:config.ambient;
+   fire.uniforms.night.value=Number(storm);
+   sun.color.set(coastal?.sunColor??(storm?0x9cb5e0:0xffeed5));sun.intensity=storm?(wholeHouse?0:.22):config.sun;
+   if(coast) sun.position.copy(sun.target.position).addScaledVector(uniforms.sunDirection.value,Math.hypot(12.5,15,16));
+   hemi.color.set(coastal?.hemisphereSky??(storm?0x7997b4:0xf2f6fc));
+   hemi.groundColor.set(coastal?.hemisphereGround??(storm?0x8b685a:0xc9ad87));hemi.intensity=storm?.53:config.ambient;
    renderer.toneMappingExposure=storm?1.04:config.exposure;
    warm.forEach((l,i)=>{l.visible=storm;l.intensity=storm?(nightLights?.[i].intensity??[a4?2.5:4.1,15,10,8.2,11,8,9.5][i]):0;});
    if(glass){glass.emissive.set(storm?0xffa246:0xffce85);glass.emissiveIntensity=storm?1.25:.12}
    for(const material of fixtureMaterials){
      const linen=material.name==='A5 bedside linen';
      material.emissive.set(linen?0xffe5c8:0xffe2c1);
-     material.emissiveIntensity=storm?(linen?.68:.96):0;
+     material.emissiveIntensity=storm?(coast && material.name==='A5 light porch'?.56:linen?.68:.96):0;
    }
-   rain.visible=storm;uniforms.storm.value=Number(storm);uniforms.seaTint.value=config.seaTint;button.textContent=storm?'切换晴天 · R':'切换雨夜 · R';
+   rain.visible=coast?uniforms.rainStrength.value>0:storm;
+   if(!coast){uniforms.storm.value=Number(storm);uniforms.seaTint.value=config.seaTint;}
+   button.textContent=storm?'切换晴天 · R':'切换雨夜 · R';
    renderer.shadowMap.needsUpdate=true;
  }
  function setWeather(v){storm=v;lighting()}
@@ -147,6 +184,7 @@ async function boot(){
    if(a6)wet.update(time,camera);else wet.glass.uniforms.uTime.value=time;
    if(storm)rainSystem.update(time,camera);
    fire.uniforms.uTime.value=time;uniforms.clock.value=time;
+   rideSwell?.(time);
    if(storm){const f=1+.11*Math.sin(time*7.8)+.07*Math.sin(time*11.3);warm[2].intensity=(artPass?nightLights[2].intensity:10)*f;if(flame)flame.emissiveIntensity=f*1.6;glass.emissiveIntensity=f*1.25;}
    a4?.update();
    renderer.render(scene,camera);
@@ -156,7 +194,7 @@ async function boot(){
  function animate(now){const dt=Math.max(0,(now-stamp)/1000);stamp=now;controller.step(Math.min(dt,.5));if(!fixed)time+=Math.min(dt,.5);draw();if(sampling&&dt<1)frames.push(dt*1000)}
  function syncVisibility(){stamp=performance.now();controller.keys.clear();renderer.setAnimationLoop(document.hidden?null:animate)}
  document.addEventListener('visibilitychange',syncVisibility);syncVisibility();
- const mask=capture?(await import('./masks.js')).createMask(scene,renderer,camera,sea,wet.group,rain):null;
+ const mask=capture?(await import('./masks.js')).createMask(scene,renderer,camera,sea,wet.group,rain,backdrop):null;
  if(capture||flags.has('probe'))window.slice={mask,
    pose:(id)=>{pose(id);time=16.8;draw()},apply:(values)=>{Object.assign(config,values);lighting();draw()},poseData:()=>({shown,position:camera.position.toArray(),yaw:camera.rotation.y}),
    measure:(on)=>{sampling=on;if(on)frames.length=0;return frames.slice()},

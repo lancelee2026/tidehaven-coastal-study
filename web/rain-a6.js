@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 // The building roof and the pergola strips mirror tools/blender/architecture.py.
-export function outdoorRain(scene, walls) {
+export function outdoorRain(scene, walls, weather) {
   const anchors=[],parameters=[],ends=[];
   let state=471286;
   const random=()=>((state=Math.imul(1664525,state)+1013904223|0)>>>0)/4294967296;
@@ -22,7 +22,8 @@ export function outdoorRain(scene, walls) {
   geo.setAttribute('trail',new T.Float32BufferAttribute(ends,1));
   const material=new T.ShaderMaterial({
     transparent:true,depthWrite:false,
-    uniforms:{uTime:{value:0},walls:{value:new T.Vector4(...walls)}},
+    uniforms:{uTime:{value:0},walls:{value:new T.Vector4(...walls)},
+      wind:weather?.wind??{value:new T.Vector2(.164,.105)},rainStrength:weather?.rainStrength??{value:1}},
     vertexShader:`
     uniform float uTime;
     uniform vec4 walls;
@@ -31,7 +32,7 @@ export function outdoorRain(scene, walls) {
     varying float alpha;
     varying float vTrail;
     varying float depth;
-    const vec2 wind=vec2(.164,.105);
+    uniform vec2 wind;
     float roof(float z) { return 7.31-1.59*abs((-z-3.675)/3.675)+.19; }
     float exposed(vec3 p) {
       float h=roof(p.z);
@@ -68,11 +69,12 @@ export function outdoorRain(scene, walls) {
     varying float alpha;
     varying float vTrail;
     varying float depth;
+    uniform float rainStrength;
     void main() {
       float profile = 1.-smoothstep(.20,1.,vTrail);
       float nearStreak = 1.-smoothstep(4.,20.,depth);
       vec3 skyScatter = mix(vec3(.082,.104,.139),vec3(.184,.216,.251),nearStreak);
-      gl_FragColor=vec4(skyScatter,alpha*profile*mix(.24,.45,nearStreak));
+      gl_FragColor=vec4(skyScatter,alpha*profile*mix(.24,.45,nearStreak)*rainStrength);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`,

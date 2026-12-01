@@ -1,8 +1,9 @@
 import * as T from 'three';
 // One sun/sky diffuse evaluation per vertex for rough foliage, with MSAA coverage.
 // Preserve the scanned silhouettes, UVs, leaf colour and per-petal tints.
-export function botany(){
- const cache=new Map(),day={value:1},sun={value:2.6},sky={value:1.32},direction={value:new T.Vector3(12.5,15,16).normalize()};
+export function botany(weather){
+ const cache=new Map(),day={value:1},sun={value:2.6},sky={value:1.32};
+ const direction=weather?.sunDirection??{value:new T.Vector3(12.5,15,16).normalize()};
  function material(source){
   if(cache.has(source))return cache.get(source);
   const tex=source.map||null;
@@ -10,7 +11,8 @@ export function botany(){
   const m=new T.ShaderMaterial({side:source.side,alphaToCoverage:cut,forceSinglePass:true,
    defines:{...(source.name==='Coastal groundcover'?{PORTRAIT:1}:{}),...(tex?{LEAF_MAP:1}:{}),...(source.vertexColors?{HERB_TINT:1}:{}),...(cut?{CUTOUT:1}:{})},
    vertexColors:!!source.vertexColors,
-   uniforms:{leafMap:{value:tex},colour:{value:source.color},day,sun,sky,direction},
+   uniforms:{leafMap:{value:tex},colour:{value:source.color},day,sun,sky,direction,
+    ...(weather?{fogDensity:weather.fogDensity,horizon:weather.horizon}:{})},
    vertexShader:`varying vec2 vUv;varying vec3 shade;varying float depth;uniform vec3 colour,direction;uniform float day,sun,sky;
     void main(){
      vUv=uv;vec4 p=vec4(position,1.);vec3 n=normal;
@@ -27,6 +29,7 @@ export function botany(){
      vec4 view=modelViewMatrix*p;depth=-view.z;gl_Position=projectionMatrix*view;
     }`,
    fragmentShader:`varying vec2 vUv;varying vec3 shade;varying float depth;uniform sampler2D leafMap;uniform float day;
+    ${weather?'uniform float fogDensity;uniform vec3 horizon;':''}
     void main(){vec4 albedo=vec4(1.);
      #ifdef LEAF_MAP
      albedo=texture2D(leafMap,vUv);
@@ -37,8 +40,8 @@ export function botany(){
      #ifdef CUTOUT
      float coverage=(albedo.a-.33)/max(.06,fwidth(albedo.a))+.5;if(coverage<=0.)discard;albedo.a=clamp(coverage,0.,1.);
      #endif
-     vec3 c=albedo.rgb*shade;float fog=1.-exp(-pow(max(0.,depth)*mix(.016,.0048,day),2.));
-     gl_FragColor=vec4(mix(c,mix(vec3(.032,.062,.101),vec3(.48,.64,.72),day),fog),albedo.a);
+     vec3 c=albedo.rgb*shade;float fog=1.-exp(-pow(max(0.,depth)*${weather?'fogDensity':'mix(.016,.0048,day)'},2.));
+     gl_FragColor=vec4(mix(c,${weather?'horizon':'mix(vec3(.032,.062,.101),vec3(.48,.64,.72),day)'},fog),albedo.a);
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }`});

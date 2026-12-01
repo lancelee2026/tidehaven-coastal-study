@@ -1,0 +1,31 @@
+{
+  "sunDirection": [12.5, 15, 16],
+  "day": {
+    "sky": "day.jpg",
+    "horizon": [0.38, 0.49, 0.55],
+    "fog": 0.0048,
+    "marineExtinction": 0.006,
+    "environmentIntensity": 0.32,
+    "sunColor": "#ffeed5",
+    "hemisphereSky": "#f2f6fc",
+    "hemisphereGround": "#c9ad87",
+    "wind": [0.07, 0.045],
+    "swell": 0.74,
+    "roughness": 0.18,
+    "rain": 0
+  },
+  "storm": {
+    "sky": "storm.jpg",
+    "horizon": [0.056, 0.068, 0.089],
+    "fog": 0.0128,
+    "marineExtinction": 0.0155,
+    "environmentIntensity": 0.21,
+    "sunColor": "#9cb5e0",
+    "hemisphereSky": "#7997b4",
+    "hemisphereGround": "#8b685a",
+    "wind": [0.164, 0.105],
+    "swell": 1.22,
+    "roughness": 0.29,
+    "rain": 1
+  }
+}

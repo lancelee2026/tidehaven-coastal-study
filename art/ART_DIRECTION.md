@@ -88,6 +88,24 @@ node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4203/ \
 
 `?interior=a5` 可原样回看 A5。相同端口也保留 A4.1、A4、A3 和 A 的入口。布景命令可追加 `-- --preview /tmp/a6-cycles`，生成卧室雨夜 Cycles 小样。
 
+## A7 海洋、天空与天气
+
+晴天沿用 Kloofendal 多云摄影原片，将摄影太阳对准室内烘焙和实机直射光使用的方向。雨夜采用同地点的独立阴天原片，在线性色彩空间校准。每种天气共用一张全景供天空、环境反射、海水和玻璃取样。海平线按视线方向延续，远水和岸上景观向同一天空低空色散射。保留 A5 室内探针、局部环境反射与灯光能量基线。门廊搪瓷灯局部限制自身灯泡的近场受光，门廊和室内受到的照明能量沿用原值。
+
+近岸复用实机地形高程，按水深估算吸收、沙底可见度、破浪前缘和回流泡沫。海面使用多方向世界坐标波组。细浪、粗糙度和原有降雨由同一风场控制。远处衰减高频法线与天空高光，以背景中的海面延续有限网格。留下的近似包括水下透射、泡沫流动和远海空气透视。两张全景与天气配置共约 266 KiB，只有 A7 默认入口请求，新旧实机共用波纹和高程资源。
+
+```sh
+python3 tools/blender/sky_a7.py /tmp/kloofendal_overcast_puresky.jpg
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+"$BLENDER" -b 'art/Tidehaven Cove.blend' -t 8 --python-exit-code 1 -P tools/blender/preview_a7.py -- /tmp/a7-cycles day
+"$BLENDER" -b 'art/Tidehaven Cove.blend' -t 8 --python-exit-code 1 -P tools/blender/preview_a7.py -- /tmp/a7-cycles storm
+TIDEHAVEN_PORT=4204 node tools/serve.mjs
+node tools/visual/capture-a3.cjs /path/to/acceptance http://127.0.0.1:4204/ \
+  01_livingroom_ocean 08_storm_livingroom 14_coast_day 14_coast_storm 13_porch_storm
+```
+
+Cycles 小样使用同一海岸相机与天空，实机采纳其材质和天气关系。`?interior=a6` 可回看 A6 的海天、窗雨和灯罩，原有回退参数继续有效。
+
 ## 本地复现
 
 原料均已归档。若需从压缩原件重新解码，在本地服务开启后用 `TIDEHAVEN_PORT=4199 sh tools/decode-interiors.sh kitchen-base-unit-sink cream-dome-kettle pine-bread-board potted-aspidistra lying-book-stack`。在工程根目录执行：

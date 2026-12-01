@@ -1,28 +1,30 @@
 {
-  "task": "HS09-T01.6.7-A6",
+  "task": "HS09-T01.6.8-A7",
   "review_status": "READY_FOR_OWNER_REVIEW",
-  "local_source_commit": "318e18e08d92c39b0b586947f2f8553993834af5",
+  "local_source_commit": "9fb68fc79b7df890b4e90f510cc5e8955301a3dd",
   "previous_accepted_version": {
     "task": "HS09-T01.6.4-A",
     "scope": "professional asset replacements, stage-level owner acceptance",
     "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
   },
   "development_baseline": {
-    "task": "HS09-T01.6.6-A5",
-    "remote_commit": "cdd755330e0df04bcb95ad5cb0a64c0c2bb6c2dc",
-    "local_source_commit": "4c61acdbbd9f4b183fd7dbd087c87bcdf35b736e",
-    "review_status": "external review recognized major A5 interior improvements; final owner acceptance pending",
+    "task": "HS09-T01.6.7-A6",
+    "remote_commit": "c9c9ec910930a458251dee3b31b1b6d8b7d3b795",
+    "local_source_commit": "318e18e08d92c39b0b586947f2f8553993834af5",
+    "review_status": "external screenshots and code review recognized the glazing, rain, shelter and pillow improvements; final owner playthrough pending",
     "screenshots": "handoff/review.json"
   },
-  "play_url": "http://127.0.0.1:4203/",
-  "a5_comparison_play_url": "http://127.0.0.1:4203/?interior=a5",
-  "a41_comparison_play_url": "http://127.0.0.1:4203/?interior=a41",
-  "a4_comparison_play_url": "http://127.0.0.1:4203/?lighting=a4",
-  "a3_comparison_play_url": "http://127.0.0.1:4203/?lighting=a3",
-  "rollback_play_url": "http://127.0.0.1:4203/?interior=a",
+  "play_url": "http://127.0.0.1:4204/",
+  "a6_comparison_play_url": "http://127.0.0.1:4204/?interior=a6",
+  "a5_comparison_play_url": "http://127.0.0.1:4204/?interior=a5",
+  "a41_comparison_play_url": "http://127.0.0.1:4204/?interior=a41",
+  "a4_comparison_play_url": "http://127.0.0.1:4204/?lighting=a4",
+  "a3_comparison_play_url": "http://127.0.0.1:4204/?lighting=a3",
+  "rollback_play_url": "http://127.0.0.1:4204/?interior=a",
   "render_modes": {
-    "a6_day_runtime": "Three.js r185 / WebGL / ACES Filmic / A5 day lighting and contact shadows / A6 dry glazing and room reflection probes",
-    "a6_storm_runtime": "Three.js r185 / WebGL / ACES Filmic / A5 night probes and kitchen reflection / A6 wet glazing and world rain with roof, eave and slat shelter",
+    "a7_day_runtime": "Three.js r185 / WebGL / ACES Filmic / A6 interior / sun-registered sky, depth-based coastal waves and shared airlight",
+    "a7_storm_runtime": "Three.js r185 / WebGL / ACES Filmic / A6 interior, wet glazing and sheltered rain / dedicated low cloud and storm sea / local porch enamel exposure fix",
+    "a6_runtime": "A6 art, lighting, wet glazing and sheltered rain, with the original A6 ocean, sky, fog and porch lighting",
     "a5_runtime": "A5 art, A5 day/storm lighting and original window and rain effects",
     "a41_runtime": "A3 assets and unchanged A4.1 day/storm data",
     "a4_runtime": "A3 assets and original A4 living-room probes, original A4 storm",
@@ -32,32 +34,32 @@
   "camera_poses": "tools/visual/a3-cameras.json",
   "screenshots": [
     {
-      "path": "handoff/screenshots/01_a6_livingroom_day.jpg",
-      "mode": "a6_day_runtime",
+      "path": "handoff/screenshots/01_a7_livingroom_day.jpg",
+      "mode": "a7_day_runtime",
       "camera": "01_livingroom_ocean",
       "weather": "day"
     },
     {
-      "path": "handoff/screenshots/02_a6_livingroom_storm.jpg",
-      "mode": "a6_storm_runtime",
+      "path": "handoff/screenshots/02_a7_livingroom_storm.jpg",
+      "mode": "a7_storm_runtime",
       "camera": "08_storm_livingroom",
       "weather": "storm"
     },
     {
-      "path": "handoff/screenshots/03_a6_sea_glass_oblique.jpg",
-      "mode": "a6_storm_runtime",
-      "camera": "12_sea_glass_oblique",
+      "path": "handoff/screenshots/03_a7_coast_day.jpg",
+      "mode": "a7_day_runtime",
+      "camera": "14_coast_day",
+      "weather": "day"
+    },
+    {
+      "path": "handoff/screenshots/04_a7_coast_storm.jpg",
+      "mode": "a7_storm_runtime",
+      "camera": "14_coast_storm",
       "weather": "storm"
     },
     {
-      "path": "handoff/screenshots/04_a6_bedroom_storm.jpg",
-      "mode": "a6_storm_runtime",
-      "camera": "10_bedroom_storm",
-      "weather": "storm"
-    },
-    {
-      "path": "handoff/screenshots/05_a6_porch_storm.jpg",
-      "mode": "a6_storm_runtime",
+      "path": "handoff/screenshots/05_a7_porch_storm.jpg",
+      "mode": "a7_storm_runtime",
       "camera": "13_porch_storm",
       "weather": "storm"
     }

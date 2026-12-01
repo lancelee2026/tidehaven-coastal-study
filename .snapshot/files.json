@@ -1,6 +1,6 @@
 {
   "originalBaseline": "675ef7d",
-  "sourceCommit": "7a0ea4cdd59628f8d300019f91a88bb1df431abd",
+  "sourceCommit": "9b4783ea444ea21ded19afe80606d1a8445cdb8d",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -23,8 +23,8 @@
       "bytes": 1896
     },
     "art/ART_DIRECTION.md": {
-      "sha256": "3864d5e878b4fe2ee5db774810049e4213c2720a4925be589ed1618d36d6ab15",
-      "bytes": 9791
+      "sha256": "958cb18020d470ea5d9a62b0f6e95bd23918133041195e5fb765f1d37211680e",
+      "bytes": 11600
     },
     "art/Material study.blend": {
       "sha256": "fd4427a745acc9537b7ba18fe7625c540412ad9c43bb1d1fc6c1fd303cf7e248",
@@ -51,12 +51,12 @@
       ]
     },
     "art/asset-manifest.json": {
-      "sha256": "42e9936830e96c2781ef5ddf93320c75d37f0f8e9c88c6327581acbaffbd1f4c",
-      "bytes": 38062
+      "sha256": "b0b3cf3b9a546c512c545e3154982ab9285cfe729896dd02b830c449ba28e272",
+      "bytes": 39680
     },
     "art/asset-selection.json": {
-      "sha256": "de1b46963f4a7367e59cd40f9a1988ca579fc2fd5804f0955ad5369790c69ff3",
-      "bytes": 1524
+      "sha256": "59facfeb3cad804f93135d3feb1f872c50e487ea4ca37a16a36406196d88337f",
+      "bytes": 1601
     },
     "art/credits.json": {
       "sha256": "2cefc040509dba19ae977d2acd876f74b694fd87a039b3ce9e1241eda9ad3783",
@@ -1379,32 +1379,32 @@
       "bytes": 459377
     },
     "handoff/REVIEW.md": {
-      "sha256": "f48c7a1303003fda03038242701fc1d2033d1edf87c4daa03c071a0ef3e978dd",
-      "bytes": 1006
+      "sha256": "d4c5982c5e23ff00dd7ab5a59c963e2d1a1994aabb61832377bb73fee14736bc",
+      "bytes": 1001
     },
     "handoff/review.json": {
-      "sha256": "a6207407d17694e3cce19f49a94f4fa36c08156c285ff8b5a1737009daab58bc",
-      "bytes": 2688
+      "sha256": "34f89188f3c0ed53af24d854da2211ff161703b4f8c6b09694f32962e76974b1",
+      "bytes": 2909
     },
-    "handoff/screenshots/01_a6_livingroom_day.jpg": {
-      "sha256": "592b71f2ce09a15059b7ad1a4351a4161afb13c295a7e4a1e1715fb910722b9a",
-      "bytes": 407901
+    "handoff/screenshots/01_a7_livingroom_day.jpg": {
+      "sha256": "1029a6b68d6887681d59aa82ed1dd8094e8ac0750c558c9724a1049a69fbc15a",
+      "bytes": 402109
     },
-    "handoff/screenshots/02_a6_livingroom_storm.jpg": {
-      "sha256": "56c92233a57c1945c74ed3fa13f93a8fa9a8d285d90b6d23afcb561144edbb72",
-      "bytes": 345012
+    "handoff/screenshots/02_a7_livingroom_storm.jpg": {
+      "sha256": "bc5884bbb6eb5c5478dae131b12f5a804a8d8d8995f9449f90a6b4686a1483c4",
+      "bytes": 342860
     },
-    "handoff/screenshots/03_a6_sea_glass_oblique.jpg": {
-      "sha256": "cad80c8b429876d2bca32096b44a17122916b4be297c6490f94904c4be1b5d46",
-      "bytes": 315666
+    "handoff/screenshots/03_a7_coast_day.jpg": {
+      "sha256": "3c0fb92aa143cc3ae2cd18d2797fc85ec4afa0a28d1c76cdab305e211344e687",
+      "bytes": 346909
     },
-    "handoff/screenshots/04_a6_bedroom_storm.jpg": {
-      "sha256": "e115bd1d13f1df1d6f9ea53b58ce12acb3c20f08b877d0151bc880868361f497",
-      "bytes": 291259
+    "handoff/screenshots/04_a7_coast_storm.jpg": {
+      "sha256": "1c77869acb336a3281824a7b9bba637abc812e66d55fea5ab4ffa29feea7d073",
+      "bytes": 208657
     },
-    "handoff/screenshots/05_a6_porch_storm.jpg": {
-      "sha256": "99aa7f63caf383ebc7dd7d361fd03dc6c7d9a585553d654ef9fe4e6b5bb1c232",
-      "bytes": 321812
+    "handoff/screenshots/05_a7_porch_storm.jpg": {
+      "sha256": "116aaf9762145d72e25da5dd8dbc119ac255de2776fe98a60dee34e69bd87960",
+      "bytes": 320608
     },
     "package-lock.json": {
       "sha256": "024a919a14624ed3a8d1e9b2c399b69bd4cc675ba5ed7232839ceed56d8c9d8c",
@@ -1530,6 +1530,10 @@
       "sha256": "87bfde117c3fec0336963e6d28329a1900efe1a39722d81bf9bc3af2514ec661",
       "bytes": 6160
     },
+    "tools/blender/preview_a7.py": {
+      "sha256": "42135344f929bddb795c344a1647e82640c198b8bfaf9b748d099fa9541f7e61",
+      "bytes": 2607
+    },
     "tools/blender/render_a3.py": {
       "sha256": "1eab2915e9dd4b230d78e607668f3b4a18cfa34f9abbac1edc901c2930c02ad8",
       "bytes": 7964
@@ -1549,6 +1553,10 @@
     "tools/blender/rose_detail.py": {
       "sha256": "96ea21e4c33853d228ac55d97615eaa5d732b9a55897b6fc3b5589e93e478504",
       "bytes": 2096
+    },
+    "tools/blender/sky_a7.py": {
+      "sha256": "30e6407751d8af66f131c6bd9bc52c4dfd8e1d0fbd551c7fd5898a0fb136fa65",
+      "bytes": 3537
     },
     "tools/blender/skylight.py": {
       "sha256": "d56df6a134ec1c1192a63edae5334b4824a8729d6fe47ea29a5e4906c47bb8a6",
@@ -1619,8 +1627,8 @@
       "bytes": 1091
     },
     "tools/visual/a3-cameras.json": {
-      "sha256": "d718382aaffd227f2db0101728801f4800ef740eb22af2148a453cbbf06777aa",
-      "bytes": 5430
+      "sha256": "a5184de583a98bccfc29e967c3ff78c4eb7f62d8288561a6ae3df41fdeb19f74",
+      "bytes": 6514
     },
     "tools/visual/browser.cjs": {
       "sha256": "2a401ec261842e6a037d0af9c463c24e115c4ac8f15a01ecebc7931eb1b6cc43",
@@ -1685,6 +1693,18 @@
     "web/assets/clouds.jpg": {
       "sha256": "325c32d1e6ddf666d6185503131e854c8f3e0417a2f99dd3b60611d0ca10a6e7",
       "bytes": 667984
+    },
+    "web/assets/coast-a7/day.jpg": {
+      "sha256": "511765d47b2b2b4c1a9c3a0affe44887c6bae7f4387ee72234d1b8713f60b8f6",
+      "bytes": 191215
+    },
+    "web/assets/coast-a7/storm.jpg": {
+      "sha256": "ddbc18e2e6a1661d7ac8942a2db1ada2dc8f95087b8f2d1b9a890d6d3d7d68b4",
+      "bytes": 79901
+    },
+    "web/assets/coast-a7/weather.json": {
+      "sha256": "e78810ce7b5740de772bb04c5c5495e2535bec78b46aa62fb92e4e638f2a5086",
+      "bytes": 714
     },
     "web/assets/cove.glb": {
       "sha256": "b2eaafecc01082cd864a4bb227321b28d737719db982dd9d849c8ced113eee73",
@@ -1795,12 +1815,16 @@
       "bytes": 485084
     },
     "web/botany.js": {
-      "sha256": "a2e1c05f9b467821e765ab3e3ac4cd53d5c2ec4c48a627e6efe753f758e00d59",
-      "bytes": 2584
+      "sha256": "5abe258cb09f10d809a2b6255ae7c2aa988922eb7ea9c6496c758dbc3bbd5173",
+      "bytes": 2815
+    },
+    "web/coast-weather-a7.js": {
+      "sha256": "d99149cb8df943351c04793ce4720f351b0ec035192e41145e54bb119bbfcc6d",
+      "bytes": 2574
     },
     "web/ground-material.js": {
-      "sha256": "877848b7105f5d1327afc48968d9b81dc6bbd9f0197be9f27cd2c7c2967f83ed",
-      "bytes": 1234
+      "sha256": "7da833a7234c5d71331754905e5adf511bb3ee90fa5d68fc916ef37658fae40c",
+      "bytes": 1546
     },
     "web/index.html": {
       "sha256": "87d45a83356dd60bcc7d46532e3c133bc4b2599a6fcbb267028b65347aa0cab2",
@@ -1823,16 +1847,16 @@
       "bytes": 76
     },
     "web/masks.js": {
-      "sha256": "13abca90f4d73323e8653a5f1754a8f51e1775a22a06efcda4799103508dc274",
-      "bytes": 2774
+      "sha256": "270a75ff11c0154e982c8f98b9df3581f6967db007b78b998f0fef6de86a1dc4",
+      "bytes": 2836
     },
     "web/rain-a6.js": {
-      "sha256": "a362230453c0392762d7007e58a7aa4e0e05c3a8bc218fc8c122276323c74577",
-      "bytes": 3697
+      "sha256": "b33065b383c7efc2fcce8cd3be2664e02a59757d9edabc35198be174ea9b3f4b",
+      "bytes": 3843
     },
     "web/scene.js": {
-      "sha256": "75067e902990ea1fa2b7bf1bd69926adb41d2de383893787ff45d4440a2cc459",
-      "bytes": 13282
+      "sha256": "a5eb06d97f79596602a85851ece0a0ec9cdecf3a9cd391048d8f4f5889b8d7be",
+      "bytes": 14960
     },
     "web/study.html": {
       "sha256": "af2676c3c3d9974f73ceeb8745f136a590a79c325675179a3ee19cd8a5e68995",
@@ -1869,6 +1893,10 @@
     "web/walk.js": {
       "sha256": "1cd48dba606a4dee2789fa618c59837758c1a5bc863c5de1eccbf0dd4022bb1b",
       "bytes": 3246
+    },
+    "web/water-a7.js": {
+      "sha256": "1919ff637f33e5c10dcb0934b52e94b9b4e3174474c3730455dc5cee6506a76b",
+      "bytes": 10817
     },
     "web/water.js": {
       "sha256": "82988973dbfc20917a904774ecdf70876de038de9d3d9860704c2f13340e38af",
