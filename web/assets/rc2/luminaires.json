@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "contract": "tidehaven-portable-luminaire-v1",
+  "units": {
+    "length": "m",
+    "up": "+Y",
+    "intensity": "relative-candela-equivalent (RENDERING_CONTRACT.md: Cycles W = 4*pi*I)",
+    "colorSpace": "Linear-sRGB / sRGB hex"
+  },
+  "luminaires": {
+    "coastal_opal_pendant": {
+      "assetId": "coastal_opal_pendant",
+      "label": "海岸乳白玻璃吊灯",
+      "category": "overhead-pendant",
+      "pack": "/assets/te01/kit.glb",
+      "localEmitterAnchor": [0.0, -0.02, 0.0],
+      "localDirection": [0.0, -1.0, 0.0],
+      "lightType": "shaded-pendant",
+      "physicalRadiusM": 0.14,
+      "intensity": 20.0,
+      "kelvin": 2850,
+      "color": "#ffdcb4",
+      "beam": {
+        "angle": 1.24,
+        "penumbra": 0.78,
+        "distance": 8.5,
+        "upwardFillRatio": 0.24
+      },
+      "shade": {
+        "class": "translucent-opal",
+        "translucencyTint": "#ffe6c8",
+        "shadeEmissiveGain": 0.45
+      },
+      "emissiveMeshHints": ["Opal globe"],
+      "shadowPolicy": {
+        "castShadow": true,
+        "priority": 0.9,
+        "mapSize": 1024
+      },
+      "indirectPolicy": {
+        "enabled": true,
+        "bounceGain": 0.28,
+        "bounceRadiusM": 6.5,
+        "ceilingBounceBias": 0.35
+      }
+    },
+    "shared_coastal_table_lamp": {
+      "assetId": "shared_coastal_table_lamp",
+      "label": "陶釉亚麻台灯",
+      "category": "table-lamp",
+      "pack": "/assets/rc2/luminaires.glb",
+      "localEmitterAnchor": [0.0, 0.33, 0.0],
+      "localDirection": [0.0, -1.0, 0.0],
+      "lightType": "shaded-table",
+      "physicalRadiusM": 0.13,
+      "intensity": 9.5,
+      "kelvin": 2700,
+      "color": "#ffd19e",
+      "beam": {
+        "angle": 1.18,
+        "penumbra": 0.82,
+        "distance": 6.5,
+        "upwardFillRatio": 0.42
+      },
+      "shade": {
+        "class": "translucent-drum",
+        "translucencyTint": "#ffdfb2",
+        "shadeMeshHint": "table_lamp_linen_shade",
+        "shadeEmissiveGain": 0.34
+      },
+      "emissiveMeshHints": ["table_lamp_bulb"],
+      "shadowPolicy": {
+        "castShadow": true,
+        "priority": 1.0,
+        "mapSize": 1024
+      },
+      "indirectPolicy": {
+        "enabled": true,
+        "bounceGain": 0.28,
+        "bounceRadiusM": 5.2,
+        "ceilingBounceBias": 0.55
+      }
+    },
+    "shared_coastal_floor_lamp": {
+      "assetId": "shared_coastal_floor_lamp",
+      "label": "橡木黄铜落地灯",
+      "category": "floor-lamp",
+      "pack": "/assets/rc2/luminaires.glb",
+      "localEmitterAnchor": [0.0, 1.36, 0.0],
+      "localDirection": [0.0, -1.0, 0.0],
+      "lightType": "shaded-floor",
+      "physicalRadiusM": 0.18,
+      "intensity": 13.5,
+      "kelvin": 2750,
+      "color": "#ffd5a4",
+      "beam": {
+        "angle": 1.22,
+        "penumbra": 0.80,
+        "distance": 7.8,
+        "upwardFillRatio": 0.48
+      },
+      "shade": {
+        "class": "translucent-drum",
+        "translucencyTint": "#ffe3ba",
+        "shadeMeshHint": "floor_lamp_linen_shade",
+        "shadeEmissiveGain": 0.32
+      },
+      "emissiveMeshHints": ["floor_lamp_bulb"],
+      "shadowPolicy": {
+        "castShadow": true,
+        "priority": 0.95,
+        "mapSize": 1024
+      },
+      "indirectPolicy": {
+        "enabled": true,
+        "bounceGain": 0.32,
+        "bounceRadiusM": 6.4,
+        "ceilingBounceBias": 0.62
+      }
+    },
+    "shared_coastal_flashlight": {
+      "assetId": "shared_coastal_flashlight",
+      "label": "海风金属手电筒",
+      "category": "flashlight",
+      "pack": "/assets/rc2/luminaires.glb",
+      "localEmitterAnchor": [0.0, 0.030, 0.125],
+      "localDirection": [0.0, 0.0, 1.0],
+      "lightType": "flashlight-beam",
+      "physicalRadiusM": 0.026,
+      "intensity": 24.0,
+      "kelvin": 4600,
+      "color": "#fff4e0",
+      "beam": {
+        "angle": 0.38,
+        "penumbra": 0.48,
+        "distance": 11.5,
+        "upwardFillRatio": 0.0
+      },
+      "shade": {
+        "class": "directional-beam",
+        "translucencyTint": "#fff4e0",
+        "shadeEmissiveGain": 0.0
+      },
+      "emissiveMeshHints": ["flashlight_emitter"],
+      "shadowPolicy": {
+        "castShadow": true,
+        "priority": 1.15,
+        "mapSize": 1024
+      },
+      "indirectPolicy": {
+        "enabled": true,
+        "bounceGain": 0.22,
+        "bounceRadiusM": 5.5,
+        "ceilingBounceBias": 0.18
+      }
+    },
+    "shared_coastal_candlestick": {
+      "assetId": "shared_coastal_candlestick",
+      "label": "陶碟蜂蜡烛台",
+      "category": "candlestick",
+      "pack": "/assets/rc2/luminaires.glb",
+      "localEmitterAnchor": [0.0, 0.205, 0.0],
+      "localDirection": [0.0, 1.0, 0.0],
+      "lightType": "candle-omni",
+      "physicalRadiusM": 0.025,
+      "intensity": 4.5,
+      "kelvin": 2050,
+      "color": "#ffaa52",
+      "beam": {
+        "angle": 3.14159,
+        "penumbra": 1.0,
+        "distance": 4.4,
+        "upwardFillRatio": 1.0
+      },
+      "shade": {
+        "class": "open-omni",
+        "translucencyTint": "#ffbd6b",
+        "shadeEmissiveGain": 0.0
+      },
+      "emissiveMeshHints": ["candlestick_flame_bead"],
+      "shadowPolicy": {
+        "castShadow": true,
+        "priority": 0.72,
+        "mapSize": 512
+      },
+      "indirectPolicy": {
+        "enabled": true,
+        "bounceGain": 0.28,
+        "bounceRadiusM": 3.6,
+        "ceilingBounceBias": 0.45
+      }
+    }
+  }
+}

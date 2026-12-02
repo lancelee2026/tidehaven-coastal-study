@@ -25,9 +25,20 @@ ENV=json.loads((ROOT/'engine/environment-presets.json').read_text())
 SKY_DIR=ROOT/ENV['skyFolder'].lstrip('/')
 SKY_INDEX=json.loads((SKY_DIR/'sky-index.json').read_text())
 DEFS=json.loads((ROOT/'worlds/transport.json').read_text())
-PACKS=[ROOT/'assets/te01'/f'{name}.glb' for name in ('kit','props')]
+CATALOG=json.loads((ROOT/'assets/te01/catalog.json').read_text())
+CORE_PACKS=[ROOT/'assets/te01'/f'{name}.glb' for name in ('kit','props')]
+ALL_PACKS=list(CORE_PACKS)
+for _rec in CATALOG.values():
+    _fp=(ROOT/_rec['file'].lstrip('/')).resolve()
+    if _fp not in [p.resolve() for p in ALL_PACKS] and _fp.exists():
+        ALL_PACKS.append(_fp)
+PACKS=CORE_PACKS
 AXIS_ORDER=(0,1,4,5,3,2)  # A4 Blender axes -> web +X,-X,+Y,-Y,+Z,-Z.
-WORLD_IDS={'lab':'rendering_lab_01','cafe':'coastal_cafe_01'}
+_WORLDS_REG=ROOT/'worlds/worlds.json'
+WORLD_IDS=(
+    {k:v['file'] for k,v in json.loads(_WORLDS_REG.read_text())['worlds'].items()}
+    if _WORLDS_REG.exists() else {'lab':'rendering_lab_01','cafe':'coastal_cafe_01'}
+)
 GEOMETRIC_STATES={}
 WET_MAP={}
 ASSET_GROUPS={}
@@ -95,7 +106,7 @@ def preset_uv(material,scale):
 
 
 def setup_geometry(collection):
-    for file in PACKS:
+    for file in ALL_PACKS:
         before=set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=str(file))
         imported=set(bpy.data.objects)-before

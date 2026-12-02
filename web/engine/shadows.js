@@ -76,12 +76,22 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
       }
       if (!obj.userData.wantsShadow) return;
       if (!isEffectivelyVisible(obj) || obj.intensity <= 0) {
+        // Keep directional sun & fixed building spot shadows structurally stable across weather
+        // switches (RC-02) so NUM_DIR_LIGHT_SHADOWS / NUM_SPOT_LIGHT_SHADOWS never flip and
+        // trigger synchronous GLSL recompiles; pause shadow rasterization via autoUpdate=false.
+        if ((kind === 'dir' || obj.userData.keepShadowSlot) && isEffectivelyVisible(obj)) {
+          obj.castShadow = true;
+          if (obj.shadow) obj.shadow.autoUpdate = false;
+          groups[kind].push(obj);
+          return;
+        }
         if (obj.castShadow) {
           obj.castShadow = false;
           releaseShadowMap(obj);
         }
         return;
       }
+      if (obj.shadow) obj.shadow.autoUpdate = true;
       groups[kind].push(obj);
     });
 
@@ -104,7 +114,8 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
         }
       } else {
         const scored = list.map((l, order) => {
-          let score = l.intensity;
+          const prio = l.userData.priority ?? 1.0;
+          let score = l.intensity * prio;
           if (camera && kind !== 'dir') {
             l.getWorldPosition(lightPos);
             const dist = lightPos.distanceTo(camPos);
@@ -112,7 +123,7 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
             boundSphere.set(lightPos, reach);
             const inView = dist <= reach || frustum.intersectsSphere(boundSphere);
             const hysteresis = activeSet.has(l) ? 1.18 : 1.0;
-            score = (l.intensity / (1 + dist * dist * 0.25)) * (inView ? 1.0 : 0.04) * hysteresis;
+            score = (l.intensity * prio / (1 + dist * dist * 0.25)) * (inView ? 1.0 : 0.04) * hysteresis;
           } else if (activeSet.has(l)) {
             score *= 1.18;
           }
@@ -136,6 +147,7 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
 
     // Populate shader uniform slots in exact scene traversal order matching Three.js WebGLShadowMap.
     let di = 0, si = 0, pi = 0;
+    let activeDir = 0, activeSpot = 0, activePoint = 0;
     const slots = {dir: [], spot: [], point: []};
     scene.traverse(obj => {
       if (!obj.isLight || !obj.castShadow || !isEffectivelyVisible(obj)) return;
@@ -145,6 +157,10 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
       const mapSize = Math.max(1, sh.mapSize?.x ?? 1024);
       if (obj.isDirectionalLight) {
         if (di >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.dir++; return; }
+        if (obj.intensity <= 0) {
+          dirParams[di++].set(0, 0, -1.0, 0); // Early-out in shader (0 texture fetches when sun is OFF!)
+          return;
+        }
         const ang = Math.max(0, obj.userData.angularDiameter ?? 0);
         const halfTan = Math.tan(ang * 0.5);
         const orthoW = Math.max(1e-3, Math.abs(cam.right - cam.left));
@@ -154,19 +170,27 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
         const texel = 1.0 / mapSize;
         const searchUV = ang > 0 ? Math.min(0.08, Math.max(2.0 * texel, halfTan * maxBlockerDist / orthoW)) : 1.5 * texel;
         dirParams[di++].set(kUV, searchUV, 0.75 * texel, 0.08);
-        slots.dir.push(obj.name || obj.uuid);
+        activeDir++; slots.dir.push(obj.name || obj.uuid);
       } else if (obj.isSpotLight) {
         if (si >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.spot++; return; }
+        if (obj.intensity <= 0) {
+          spotParams[si++].set(0, 0.5, 20, -1.0); // Early-out in shader (0 texture fetches when spot is OFF!)
+          return;
+        }
         const radius = Math.max(0, obj.userData.lightRadius ?? 0);
         const halfFovRad = (cam.fov * Math.PI / 180) * 0.5;
         const projScale = radius / Math.max(1e-3, 2.0 * Math.tan(halfFovRad));
         spotParams[si++].set(projScale, cam.near, cam.far, 1.0 / mapSize);
-        slots.spot.push(obj.name || obj.uuid);
+        activeSpot++; slots.spot.push(obj.name || obj.uuid);
       } else if (obj.isPointLight) {
         if (pi >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.point++; return; }
+        if (obj.intensity <= 0) {
+          pointParams[pi++].set(0, 0.5, 25, -1.0);
+          return;
+        }
         const radius = Math.max(0, obj.userData.lightRadius ?? 0);
         pointParams[pi++].set(radius, cam.near, cam.far, 2.0 / mapSize);
-        slots.point.push(obj.name || obj.uuid);
+        activePoint++; slots.point.push(obj.name || obj.uuid);
       }
     });
 
@@ -178,8 +202,12 @@ export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
     lastKey = nextKey;
     lastStats = {
       budget: {...budget},
-      candidates: {dir: groups.dir.length, spot: groups.spot.length, point: groups.point.length},
-      active: {dir: di, spot: si, point: pi},
+      candidates: {
+        dir: groups.dir.filter(l => l.intensity > 0).length,
+        spot: groups.spot.filter(l => l.intensity > 0).length,
+        point: groups.point.filter(l => l.intensity > 0).length,
+      },
+      active: {dir: activeDir, spot: activeSpot, point: activePoint},
       demoted,
       swaps: swapCount,
       slots,
@@ -232,18 +260,32 @@ export const shadowGLSL = `
     return clamp(dz, vec2(-1.0), vec2(1.0));
   }
   void teShadowTaps(out int blockerTaps, out int pcfTaps){
-    if(teShadowQuality >= 2.5){ blockerTaps = 12; pcfTaps = 16; }
-    else if(teShadowQuality >= 1.5){ blockerTaps = 8; pcfTaps = 12; }
-    else { blockerTaps = 6; pcfTaps = 8; }
+    if(teShadowQuality >= 2.5){ blockerTaps = 8; pcfTaps = 6; }
+    else if(teShadowQuality >= 1.5){ blockerTaps = 6; pcfTaps = 4; }
+    else { blockerTaps = 4; pcfTaps = 3; }
+  }
+  // Lean 2x2 bilinear depth-comparison PCF: 4 Vogel bilinear taps = 16 cached fetches (same
+  // budget as old nearest PCF, zero Metal unroll bloat, silky anti-aliased wall/foliage edges).
+  float teSampleShadowBilinear(sampler2D shadowMap, vec2 uv, vec2 mapSize, float zCompare){
+    vec2 texelPos = uv * mapSize - 0.5;
+    vec2 f = fract(texelPos);
+    vec2 base = (floor(texelPos) + 0.5) / mapSize;
+    vec2 invSize = 1.0 / mapSize;
+    float s00 = step(zCompare, texture2D(shadowMap, clamp(base, vec2(0.0), vec2(1.0))).r);
+    float s10 = step(zCompare, texture2D(shadowMap, clamp(base + vec2(invSize.x, 0.0), vec2(0.0), vec2(1.0))).r);
+    float s01 = step(zCompare, texture2D(shadowMap, clamp(base + vec2(0.0, invSize.y), vec2(0.0), vec2(1.0))).r);
+    float s11 = step(zCompare, texture2D(shadowMap, clamp(base + invSize, vec2(0.0), vec2(1.0))).r);
+    return mix(mix(s00, s10, f.x), mix(s01, s11, f.x), f.y);
   }
 
   #if defined(SHADOWMAP_TYPE_BASIC)
     #if NUM_DIR_LIGHT_SHADOWS > 0
       float teGetDirShadow(int idx, sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord){
+        vec4 param = teDirShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
+        if(param.z < 0.0) return 1.0;
         if(teShadowQuality < 0.5) return getShadow(shadowMap, shadowMapSize, shadowIntensity, shadowBias, shadowRadius, shadowCoord);
         vec3 sc = shadowCoord.xyz / shadowCoord.w;
         if(sc.x < 0.0 || sc.x > 1.0 || sc.y < 0.0 || sc.y > 1.0 || sc.z > 1.0) return 1.0;
-        vec4 param = teDirShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
         float kUV = param.x;
         float searchUV = param.y;
         float minUV = param.z;
@@ -257,7 +299,7 @@ export const shadowGLSL = `
         int blockers = 0;
         float zBias = sc.z + shadowBias;
         if(kUV > 0.0){
-          for(int i = 0; i < 12; i++){
+          for(int i = 0; i < 8; i++){
             if(i >= blockerTaps) break;
             vec2 off = teVogel(i, blockerTaps, phi) * searchUV;
             vec2 uv = clamp(sc.xy + off, vec2(0.0), vec2(1.0));
@@ -275,26 +317,25 @@ export const shadowGLSL = `
           float avgBlocker = blockerSum / float(blockers);
           filterUV = clamp(max(sc.z - avgBlocker, 0.0) * kUV, minUV, maxUV);
         }
-        int taps = (filterUV <= minUV * 1.8) ? min(pcfTaps, 5) : pcfTaps;
         float lit = 0.0;
-        for(int i = 0; i < 16; i++){
-          if(i >= taps) break;
-          vec2 off = teVogel(i, taps, phi + 1.13) * filterUV;
+        for(int i = 0; i < 6; i++){
+          if(i >= pcfTaps) break;
+          vec2 off = teVogel(i, pcfTaps, phi + 1.13) * filterUV;
           vec2 uv = clamp(sc.xy + off, vec2(0.0), vec2(1.0));
-          float d = texture2D(shadowMap, uv).r;
           float zPlane = zBias + clamp(dot(slope, off), -0.003, 0.003);
-          lit += step(zPlane, d);
+          lit += teSampleShadowBilinear(shadowMap, uv, shadowMapSize, zPlane);
         }
-        return mix(1.0, lit / float(taps), shadowIntensity);
+        return mix(1.0, lit / float(pcfTaps), shadowIntensity);
       }
     #endif
 
     #if NUM_SPOT_LIGHT_SHADOWS > 0
       float teGetSpotShadow(int idx, sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord){
+        vec4 param = teSpotShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
+        if(param.w < 0.0) return 1.0;
         if(teShadowQuality < 0.5) return getShadow(shadowMap, shadowMapSize, shadowIntensity, shadowBias, shadowRadius, shadowCoord);
         vec3 sc = shadowCoord.xyz / shadowCoord.w;
         if(sc.x < 0.0 || sc.x > 1.0 || sc.y < 0.0 || sc.y > 1.0 || sc.z > 1.0) return 1.0;
-        vec4 param = teSpotShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
         float projK = param.x;
         float nearZ = param.y;
         float farZ = param.z;
@@ -311,7 +352,7 @@ export const shadowGLSL = `
         int blockers = 0;
         if(projK > 0.0){
           float searchUV = clamp(1.35 * projK / max(dR, nearZ), 2.0 * texel, 0.12);
-          for(int i = 0; i < 12; i++){
+          for(int i = 0; i < 8; i++){
             if(i >= blockerTaps) break;
             vec2 off = teVogel(i, blockerTaps, phi) * searchUV;
             vec2 uv = clamp(sc.xy + off, vec2(0.0), vec2(1.0));
@@ -329,22 +370,22 @@ export const shadowGLSL = `
           float avgDB = dBlockerSum / float(blockers);
           filterUV = clamp(projK * max(dR - avgDB, 0.0) / max(avgDB * dR, 1e-4), minUV, 0.12);
         }
-        int taps = (filterUV <= minUV * 1.8) ? min(pcfTaps, 5) : pcfTaps;
         float lit = 0.0;
-        for(int i = 0; i < 16; i++){
-          if(i >= taps) break;
-          vec2 off = teVogel(i, taps, phi + 1.13) * filterUV;
+        for(int i = 0; i < 6; i++){
+          if(i >= pcfTaps) break;
+          vec2 off = teVogel(i, pcfTaps, phi + 1.13) * filterUV;
           vec2 uv = clamp(sc.xy + off, vec2(0.0), vec2(1.0));
-          float d = texture2D(shadowMap, uv).r;
           float zPlane = zBias + clamp(dot(slope, off), -0.003, 0.003);
-          lit += step(zPlane, d);
+          lit += teSampleShadowBilinear(shadowMap, uv, shadowMapSize, zPlane);
         }
-        return mix(1.0, lit / float(taps), shadowIntensity);
+        return mix(1.0, lit / float(pcfTaps), shadowIntensity);
       }
     #endif
 
     #if NUM_POINT_LIGHT_SHADOWS > 0
       float teGetPointShadow(int idx, samplerCube shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord, float shadowCameraNear, float shadowCameraFar, vec3 worldNormal){
+        vec4 param = tePointShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
+        if(param.w < 0.0) return 1.0;
         if(teShadowQuality < 0.5) return getPointShadow(shadowMap, shadowMapSize, shadowIntensity, shadowBias, shadowRadius, shadowCoord, shadowCameraNear, shadowCameraFar);
         vec3 v = shadowCoord.xyz;
         vec3 absVec = abs(v);
@@ -353,7 +394,6 @@ export const shadowGLSL = `
 
         float distR = length(v);
         vec3 bd3D = v / max(distR, 1e-5);
-        vec4 param = tePointShadowParam[min(idx, ${MAX_SHADOW_LIGHTS - 1})];
         float lightRadius = param.x;
         float texelAng = param.w;
         float minAng = 0.75 * texelAng;

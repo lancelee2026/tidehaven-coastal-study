@@ -1,0 +1,1031 @@
+{
+  "origin": "http://127.0.0.1:4212",
+  "timestamp": "2026-12-02T09:39:51.997Z",
+  "weatherSwitchHitch": {
+    "cafe-solo": {
+      "events": [
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 29,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 1.9,
+          "pmremMs": 0.3,
+          "composeMs": 1.4,
+          "firstFrameMs": 11.7,
+          "maxFrameMs": 383.4,
+          "rafDeltas": [
+            9.8,
+            383.4,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.8
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.6,
+          "pmremMs": 0.2,
+          "composeMs": 0.2,
+          "firstFrameMs": 12.1,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            11.5,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 1.4,
+          "pmremMs": 0.2,
+          "composeMs": 1.1,
+          "firstFrameMs": 12.2,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            10.8,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.7,
+          "pmremMs": 0.3,
+          "composeMs": 0.4,
+          "firstFrameMs": 12.4,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            11.7,
+            16.6,
+            16.8,
+            16.5,
+            16.7,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.7,
+          "pmremMs": 0.3,
+          "composeMs": 0.3,
+          "firstFrameMs": 12.1,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            11.4,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.8,
+          "pmremMs": 0.2,
+          "composeMs": 0.4,
+          "firstFrameMs": 10.7,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            9.9,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.5,
+          "pmremMs": 0.3,
+          "composeMs": 0.1,
+          "firstFrameMs": 11.8,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            11.3,
+            16.8,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.6,
+          "pmremMs": 0.1,
+          "composeMs": 0.3,
+          "firstFrameMs": 11.9,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            11.3,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 65,
+          "syncSetWeatherMs": 0.7,
+          "pmremMs": 0.2,
+          "composeMs": 0.3,
+          "firstFrameMs": 12.8,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            12.1,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7
+          ]
+        }
+      ],
+      "coldMaxMs": 383.4,
+      "warmP95MaxMs": 16.8,
+      "warmWorstMaxMs": 16.8
+    },
+    "grocery-solo": {
+      "events": [
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 31,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 2,
+          "pmremMs": 0.4,
+          "composeMs": 1.6,
+          "firstFrameMs": 10.2,
+          "maxFrameMs": 449.9,
+          "rafDeltas": [
+            8.2,
+            449.9,
+            16.8,
+            16.6,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.6,
+            16.7
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 1.3,
+          "pmremMs": 0.4,
+          "composeMs": 0.8,
+          "firstFrameMs": 11,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            9.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.9,
+          "pmremMs": 0.4,
+          "composeMs": 0.5,
+          "firstFrameMs": 10.8,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            9.9,
+            16.7,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 1.1,
+          "pmremMs": 0.3,
+          "composeMs": 0.6,
+          "firstFrameMs": 10.8,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            9.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.8,
+          "pmremMs": 0.3,
+          "composeMs": 0.4,
+          "firstFrameMs": 10.6,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            9.8,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.6,
+          "pmremMs": 0.2,
+          "composeMs": 0.4,
+          "firstFrameMs": 12.1,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            11.5,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.8,
+          "pmremMs": 0.3,
+          "composeMs": 0.3,
+          "firstFrameMs": 10.9,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            10.1,
+            16.6,
+            16.7,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.7,
+          "pmremMs": 0.2,
+          "composeMs": 0.3,
+          "firstFrameMs": 10.9,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            10.2,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 69,
+          "syncSetWeatherMs": 0.6,
+          "pmremMs": 0.2,
+          "composeMs": 0.3,
+          "firstFrameMs": 10.4,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            9.8,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7
+          ]
+        }
+      ],
+      "coldMaxMs": 449.9,
+      "warmP95MaxMs": 16.8,
+      "warmWorstMaxMs": 16.8
+    },
+    "r13-coexist-3bld": {
+      "events": [
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 57,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 3.4,
+          "pmremMs": 0.7,
+          "composeMs": 2.5,
+          "firstFrameMs": 7.6,
+          "maxFrameMs": 866.6,
+          "rafDeltas": [
+            4.2,
+            866.6,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            33.3,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 2.4,
+          "pmremMs": 0.7,
+          "composeMs": 1.5,
+          "firstFrameMs": -12,
+          "maxFrameMs": 50,
+          "rafDeltas": [
+            -14.4,
+            50,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 1,
+          "phase": "cold",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.7,
+          "pmremMs": 0.6,
+          "composeMs": 0.9,
+          "firstFrameMs": 7,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            5.3,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.5,
+          "pmremMs": 0.6,
+          "composeMs": 0.9,
+          "firstFrameMs": 8.1,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            6.6,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.6,
+          "pmremMs": 0.2,
+          "composeMs": 1.2,
+          "firstFrameMs": 7.5,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            5.9,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 2,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.5,
+          "pmremMs": 0.3,
+          "composeMs": 1.1,
+          "firstFrameMs": 7.5,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            6,
+            16.7,
+            16.6,
+            16.8,
+            16.6,
+            16.7,
+            16.7,
+            16.6,
+            16.6,
+            16.8
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "overcast",
+          "sunShadowFlip": "true->false",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.7,
+          "pmremMs": 0.4,
+          "composeMs": 1,
+          "firstFrameMs": 7.9,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            6.2,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "night",
+          "sunShadowFlip": "false->false",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.6,
+          "pmremMs": 0.2,
+          "composeMs": 1.1,
+          "firstFrameMs": 7.3,
+          "maxFrameMs": 16.8,
+          "rafDeltas": [
+            5.7,
+            16.8,
+            16.6,
+            16.6,
+            16.7,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.7
+          ]
+        },
+        {
+          "cycle": 3,
+          "phase": "warm",
+          "toWeather": "day",
+          "sunShadowFlip": "false->true",
+          "programsDelta": 0,
+          "totalPrograms": 121,
+          "syncSetWeatherMs": 1.5,
+          "pmremMs": 0.3,
+          "composeMs": 1,
+          "firstFrameMs": 7,
+          "maxFrameMs": 16.7,
+          "rafDeltas": [
+            5.5,
+            16.7,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.6,
+            16.7,
+            16.7
+          ]
+        }
+      ],
+      "coldMaxMs": 866.6,
+      "warmP95MaxMs": 16.8,
+      "warmWorstMaxMs": 16.8
+    }
+  },
+  "shadowStability": {
+    "staticFoliageLive": {
+      "sunMapSize": [
+        2048,
+        2048
+      ],
+      "sunOrthoSpanM": 34,
+      "sunTexelCm": 1.66,
+      "worstPixelJump": 0.31517,
+      "maxPixelsOver002": 8,
+      "frameDiffs": [
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.00401,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.0059,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.000002,
+          "maxAbsY": 0.06038,
+          "pixelsOver002": 1
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.00943,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.000002,
+          "maxAbsY": 0.08345,
+          "pixelsOver002": 1
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.00483,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.01012,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.00875,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0.00001,
+          "maxAbsY": 0.17047,
+          "pixelsOver002": 8
+        },
+        {
+          "meanAbsY": 0.00001,
+          "maxAbsY": 0.31517,
+          "pixelsOver002": 2
+        },
+        {
+          "meanAbsY": 0.000001,
+          "maxAbsY": 0.03387,
+          "pixelsOver002": 1
+        }
+      ]
+    },
+    "staticFoliageFrozen": {
+      "sunMapSize": [
+        2048,
+        2048
+      ],
+      "sunOrthoSpanM": 34,
+      "sunTexelCm": 1.66,
+      "worstPixelJump": 0,
+      "maxPixelsOver002": 0,
+      "frameDiffs": [
+        {
+          "meanAbsY": 0,
+          "maxAbsY": 0,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0,
+          "maxAbsY": 0,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0,
+          "maxAbsY": 0,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0,
+          "maxAbsY": 0,
+          "pixelsOver002": 0
+        },
+        {
+          "meanAbsY": 0,
+          "maxAbsY": 0,
+          "pixelsOver002": 0
+        }
+      ]
+    },
+    "slowWalkWallShadow": {
+      "sunMapSize": [
+        2048,
+        2048
+      ],
+      "sunOrthoSpanM": 34,
+      "sunTexelCm": 1.66,
+      "worstPixelJump": 0.81421,
+      "maxPixelsOver002": 5894,
+      "frameDiffs": [
+        {
+          "meanAbsY": 0.009782,
+          "maxAbsY": 0.80299,
+          "pixelsOver002": 5866
+        },
+        {
+          "meanAbsY": 0.00956,
+          "maxAbsY": 0.7593,
+          "pixelsOver002": 5709
+        },
+        {
+          "meanAbsY": 0.009733,
+          "maxAbsY": 0.76066,
+          "pixelsOver002": 5857
+        },
+        {
+          "meanAbsY": 0.009573,
+          "maxAbsY": 0.73892,
+          "pixelsOver002": 5750
+        },
+        {
+          "meanAbsY": 0.009873,
+          "maxAbsY": 0.79579,
+          "pixelsOver002": 5894
+        },
+        {
+          "meanAbsY": 0.009471,
+          "maxAbsY": 0.79837,
+          "pixelsOver002": 5674
+        },
+        {
+          "meanAbsY": 0.009875,
+          "maxAbsY": 0.79953,
+          "pixelsOver002": 5874
+        },
+        {
+          "meanAbsY": 0.009597,
+          "maxAbsY": 0.80213,
+          "pixelsOver002": 5694
+        },
+        {
+          "meanAbsY": 0.009803,
+          "maxAbsY": 0.81421,
+          "pixelsOver002": 5774
+        }
+      ]
+    }
+  },
+  "glassAudit": {
+    "glassMaterials": [
+      {
+        "mesh": "Window_glazing",
+        "color": "#d6ecea",
+        "roughness": 0.14000000059604645,
+        "metalness": 0,
+        "transmission": 0.9599999785423279,
+        "opacity": 1,
+        "ior": 1.4700000286102295,
+        "thickness": 0,
+        "transparent": false,
+        "hasRoughnessMap": false,
+        "hasNormalMap": false,
+        "hasMap": false
+      },
+      {
+        "mesh": "Window_glazing",
+        "color": "#d6ecea",
+        "roughness": 0.14000000059604645,
+        "metalness": 0,
+        "transmission": 0.9599999785423279,
+        "opacity": 1,
+        "ior": 1.4700000286102295,
+        "thickness": 0,
+        "transparent": false,
+        "hasRoughnessMap": false,
+        "hasNormalMap": false,
+        "hasMap": false
+      },
+      {
+        "mesh": "Window_glazing",
+        "color": "#d6ecea",
+        "roughness": 0.14000000059604645,
+        "metalness": 0,
+        "transmission": 0.9599999785423279,
+        "opacity": 1,
+        "ior": 1.4700000286102295,
+        "thickness": 0,
+        "transparent": false,
+        "hasRoughnessMap": false,
+        "hasNormalMap": false,
+        "hasMap": false
+      },
+      {
+        "mesh": "Window_glazing",
+        "color": "#d6ecea",
+        "roughness": 0.14000000059604645,
+        "metalness": 0,
+        "transmission": 0.9599999785423279,
+        "opacity": 1,
+        "ior": 1.4700000286102295,
+        "thickness": 0,
+        "transparent": false,
+        "hasRoughnessMap": false,
+        "hasNormalMap": false,
+        "hasMap": false
+      },
+      {
+        "mesh": "Window_glazing",
+        "color": "#d6ecea",
+        "roughness": 0.14000000059604645,
+        "metalness": 0,
+        "transmission": 0.9599999785423279,
+        "opacity": 1,
+        "ior": 1.4700000286102295,
+        "thickness": 0,
+        "transparent": false,
+        "hasRoughnessMap": false,
+        "hasNormalMap": false,
+        "hasMap": false
+      }
+    ],
+    "foliageMaterials": [
+      {
+        "mesh": "Mesh_0065_2",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.78
+      },
+      {
+        "mesh": "Mesh_0075_1",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.78
+      },
+      {
+        "mesh": "Mesh_0065_2",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.78
+      },
+      {
+        "mesh": "Mesh_0075_1",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.78
+      },
+      {
+        "mesh": "A8_grass-a_isolated",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.5
+      },
+      {
+        "mesh": "A8_grass-a_isolated",
+        "alphaTest": 0.53,
+        "alphaToCoverage": true,
+        "side": 2,
+        "roughness": 0.5
+      }
+    ]
+  },
+  "lightingHotspotAndIndirect": {
+    "cafeDayIndoor": {
+      "beauty": {
+        "meanY": 0.0417,
+        "p50Y": 0.02667,
+        "p95Y": 0.14291,
+        "p99Y": 0.25782,
+        "maxY": 0.40999
+      },
+      "direct": {
+        "meanY": 0.00552,
+        "p50Y": 0.00042,
+        "p95Y": 0.00099,
+        "p99Y": 0.20991,
+        "maxY": 0.34127
+      },
+      "indirect": {
+        "meanY": 0.02594,
+        "p50Y": 0.02587,
+        "p95Y": 0.043,
+        "p99Y": 0.07663,
+        "maxY": 0.32935
+      }
+    },
+    "cafeNightIndoor": {
+      "beauty": {
+        "meanY": 0.12249,
+        "p50Y": 0.0711,
+        "p95Y": 0.47302,
+        "p99Y": 0.63976,
+        "maxY": 1.80602
+      },
+      "direct": {
+        "meanY": 0.06946,
+        "p50Y": 0.00013,
+        "p95Y": 0.37853,
+        "p99Y": 0.61211,
+        "maxY": 1.74334
+      },
+      "indirect": {
+        "meanY": 0.06594,
+        "p50Y": 0.06913,
+        "p95Y": 0.13417,
+        "p99Y": 0.16414,
+        "maxY": 0.24848
+      }
+    }
+  }
+}

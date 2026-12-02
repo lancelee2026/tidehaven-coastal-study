@@ -1,0 +1,58 @@
+{
+  "wholeFrame": {
+    "cyclesMeanY": 0.18209,
+    "webglMeanY": 0.14579,
+    "cyclesP50P95": [
+      0.09322,
+      0.53807
+    ],
+    "webglP50P95": [
+      0.06065,
+      0.47848
+    ]
+  },
+  "rois": [
+    {
+      "roi": "table_lamp_floor_pool",
+      "cyclesY": 0.09707,
+      "webglY": 0.13183,
+      "absDiffY": 0.03476,
+      "relErr": 0.3581
+    },
+    {
+      "roi": "floor_lamp_bench_wall",
+      "cyclesY": 0.39336,
+      "webglY": 0.30319,
+      "absDiffY": -0.09018,
+      "relErr": 0.2292
+    },
+    {
+      "roi": "candlestick_left_table",
+      "cyclesY": 0.74734,
+      "webglY": 0.97212,
+      "absDiffY": 0.22478,
+      "relErr": 0.3008
+    },
+    {
+      "roi": "left_wall_indirect",
+      "cyclesY": 0.01898,
+      "webglY": 0.00846,
+      "absDiffY": -0.01052,
+      "relErr": 0.5544
+    },
+    {
+      "roi": "center_floor_bounce",
+      "cyclesY": 0.08259,
+      "webglY": 0.05979,
+      "absDiffY": -0.0228,
+      "relErr": 0.276
+    },
+    {
+      "roi": "upper_wall_bounce",
+      "cyclesY": 0.15942,
+      "webglY": 0.08733,
+      "absDiffY": -0.07209,
+      "relErr": 0.4522
+    }
+  ]
+}

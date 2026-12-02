@@ -1,11 +1,13 @@
-# R13 复核 · Tidehaven Engine 1.0 RC1 独立建筑生产验证（海边小镇杂货铺）
+# TE-RC2 复核 · 产品级照明、可摆放发光物品与引擎路线决策（Plan A）
 
-**`READY_FOR_OWNER_REVIEW`（引擎整体维持 `PARTIAL`，不自动宣告 `PASS`，不启动 TE04 / N05，正式全量美术继续冻结，A8.7.1/A8.8 与 ENG-01–05 全部保留）。**
+**G1：`PARTIAL / READY_FOR_OWNER_REVIEW` · G2（灯具候选）：`READY_FOR_OWNER_REVIEW`（全量场景 G2 冻结）· G3：`PARTIAL / READY_FOR_OWNER_REVIEW` · 路线建议：保留 Plan A（Three.js WebGL2），由负责人实机交互走动最终签收。**
 
-- **冻结零改动证明（F01）**：在独立工作树 `HS09-R13-GROCERY`（分支 `te03/r13-grocery`，端口 `4212`）基于 N04 RC1（`cc645d8` / 公开 `2bebb01`）执行；全部 `70` 个冻结文件 SHA-256 逐字节一致，`git diff` = `0 B`；先提交验收预登记 `d969c33`，再首次烘焙与渲染。
-- **新建筑生产与烘焙（F02 / F07）**：搭建双室三灯 `coastal_grocery_01`（西 2 开间营业区 + 东 1 开间储藏间，`70` 实例、`3` 吊灯、`21/21` 目录资产 ID `100%` 复用、许可齐全）；未修改的冻结 `bake_te02.py` 预检 `2.6 s` 一次通过、双态烘焙（`grocery` / `grocery-closed`）耗时 `64.93 s`，重烘 SHA-256 逐字节一致，陈旧包明确拒绝，零运行报错。
-- **线性对照、隔离、迁移与共存（F03–F06）**：12 视图 × 46 预登记 3D 锚点 ROI（Chrome RGBA32F vs Cycles 32-bit EXR 64 spp），41 个有意义亮度 ROI 中位相对误差 `12.86%`、均值 `18.38%`，`35/41` 落在 `30%` 观察线内（6 项超线含夜间盆栽叶片 `146.7%` 偏亮逐项保留）；双室门洞平滑过渡（最大步差 `11.1%`）、封门独立隔离；同道具四站零材质改动迁移；三栋共存（杂货铺 + 咖啡馆 + Lab）独立灯组零串扰（`0.000000`），淘汰/恢复窗面与曝光差值 `0.0` 且多轮无纹理泄漏。
-- **正式性能与零回归（F08 / F09）**：M4 `1280×720 DPR 1` 默认 `medium` 独立跑满 `3×60 s` 晴天 + `1×60 s` 雨夜均 **`60.00 fps`**（`rAF P95 = 16.70 ms <= 16.9 ms`，GPU `P95 = 12.68–14.56 ms`，全程 `Nominal`），三栋共存 30 s 晴/夜亦 `60.00 fps`；原 36 组标准件（`36/36` 位级一致、`Failures: []`）、N02 11 组阴影（`11/11` 位级一致）、修复后 N03、TE02 与 N04 全量零退化。
-- **如实暴露的 RC1 边界**：`ENG-06`（`start.js` 硬编码 `WORLD_FILES` 阻断 `/te01.html?world=grocery`）、`ENG-07`（`bake_te02.py` 硬编码 `PACKS` + 全局 `assetsSHA256` 阻断独立新增 `grocery.glb`）、`ENG-08`（`WORLD_IDS` 硬编码）。
+- **A0→A1 核心问题根治**：
+  - **天气切换卡顿归零（RC-02）**：保持方向光与固定灯阴影槽位恒定 + 零光强片元 PCSS 提前返回 + PMREM 按状态缓存预热，使 `cafe`/`grocery`/`coexist` 冷切换最大帧间隔从 **`383.4 / 449.9 / 866.6 ms`** 全部降至 **`16.8 ms`**（`programsDelta = 0`，暖态 P95 `16.7–16.8 ms`）。
+  - **阴影锯齿与静态蠕动根治（RC-01）**：升级 2×2 双线性深度比较 PCSS + 太阳世界纹素对齐 + 移除盲目 4 Hz 静态重绘，墙面雨棚影与石板椅影平滑抗锯齿，纯阴影静态测区帧间跳变 **`0.000000`**。
+  - **清晰窗玻璃与 5 类可摆放正式灯具（RC-03）**：修正透明建筑玻璃粗糙度（`0.14 → 0.035`）；建立可移植声明式灯具契约 [luminaires.json](../web/assets/rc2/luminaires.json) 与公共运行层 [luminaires.js](../web/engine/luminaires.js)，Blender 产出 4 款正式灯具 `web/assets/rc2/luminaires.glb`（台灯、落地灯、手电、烛台）+ 升级既有吊灯，支持自由摆放、移动、旋转、开关、移除、跨室、跨建筑、房间级墙体隔离实时局部间接反弹（封墙穿透 `0.000000`、移除残光 `0.000000`）、0/1/3/6/8 超预算降级与最小状态保存/恢复。
+- **性能与回归实证**：
+  - M4 `1280×720 DPR 1` 默认 `medium`：带 4 盏动态灯 + 2 盏固定吊灯的 `cafe` 3×60s 雨夜与 60s 晴天均稳锁 **`60.00 fps`**（GPU `P95 = 12.71–14.09 ms`，`Nominal`）；7 灯双室杂货铺 `55.35 fps`；三栋共存含动态灯 `38.05–41.31 fps`（受 `ENG-05` 未合批 892 calls 限制，低于 45 fps 预登记线，已登记 `ENG-09`）；移动端 `NOT_RUN`。
+  - `ENG-06`/`ENG-07`/`ENG-08a` 已修复（`/te01.html?world=grocery` 原生可用，新包零破坏旧包），`ENG-08b` 夜间盆栽如实保留 `OPEN`；36 组标准件（`Failures: []`）、N02 11 组尺寸阴影、N03 反射、TE02 与 N04 全量通过。
 
-[R13 审计报告](../docs/engine/R13-AUDIT.md) · [R13 预登记](../docs/engine/R13-PREREGISTRATION.md) · [R13 真实截图集](screenshots/r13/INDEX.md) · [线性比对 JSON](../docs/engine/R13-LINEAR-COMPARISON.json) · [M4 性能 JSON](../docs/engine/R13-PERF-M4.json) · [N04 基线审计](../docs/engine/TE03-N04-AUDIT.md) · [质量待办](../art/QUALITY_BACKLOG.md) · [接力](TE03_RESUME.md)
+[RC2 审计与路线决策](../docs/engine/RC2-AUDIT.md) · [RC2 预登记](../docs/engine/RC2-PREREGISTRATION.md) · [RC2 实机图集](screenshots/rc2/INDEX.md) · [可移植灯具契约](../web/assets/rc2/luminaires.json) · [M4 性能 JSON](../docs/engine/RC2-PERF-M4.json) · [质量待办](../art/QUALITY_BACKLOG.md) · [接力](TE03_RESUME.md)

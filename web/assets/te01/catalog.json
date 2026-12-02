@@ -313,5 +313,77 @@
     "up": "+Y",
     "origin": "floor-centre",
     "representation": "GLB 2.0"
+  },
+  "shared_coastal_table_lamp": {
+    "pack": "luminaires",
+    "purpose": "Glazed stoneware coastal table lamp with warm linen drum shade",
+    "file": "/assets/rc2/luminaires.glb",
+    "sha256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+    "size": [
+      0.284,
+      0.478,
+      0.284
+    ],
+    "revision": "RC2.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0",
+    "source": "tools/blender/build_rc2_luminaires.py",
+    "license": "Project-original procedural (MIT)"
+  },
+  "shared_coastal_floor_lamp": {
+    "pack": "luminaires",
+    "purpose": "Turned oak and brushed brass floor lamp with wide linen shade",
+    "file": "/assets/rc2/luminaires.glb",
+    "sha256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+    "size": [
+      0.406,
+      1.532,
+      0.406
+    ],
+    "revision": "RC2.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0",
+    "source": "tools/blender/build_rc2_luminaires.py",
+    "license": "Project-original procedural (MIT)"
+  },
+  "shared_coastal_flashlight": {
+    "pack": "luminaires",
+    "purpose": "Anodized marine-metal coastal flashlight with directional beam",
+    "file": "/assets/rc2/luminaires.glb",
+    "sha256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+    "size": [
+      0.062,
+      0.062,
+      0.233
+    ],
+    "revision": "RC2.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0",
+    "source": "tools/blender/build_rc2_luminaires.py",
+    "license": "Project-original procedural (MIT)"
+  },
+  "shared_coastal_candlestick": {
+    "pack": "luminaires",
+    "purpose": "Terracotta dish candlestick with beeswax pillar and wick emitter",
+    "file": "/assets/rc2/luminaires.glb",
+    "sha256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+    "size": [
+      0.167,
+      0.211,
+      0.14
+    ],
+    "revision": "RC2.1",
+    "units": "m",
+    "up": "+Y",
+    "origin": "floor-centre",
+    "representation": "GLB 2.0",
+    "source": "tools/blender/build_rc2_luminaires.py",
+    "license": "Project-original procedural (MIT)"
   }
 }

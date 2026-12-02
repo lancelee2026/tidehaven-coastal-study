@@ -1,0 +1,9 @@
+{
+  "worlds": {
+    "lab": { "file": "rendering_lab_01", "mode": "single", "label": "Rendering Lab" },
+    "cafe": { "file": "coastal_cafe_01", "mode": "single", "label": "海边咖啡馆" },
+    "grocery": { "file": "coastal_grocery_01", "mode": "single", "label": "海边小镇杂货铺" },
+    "town": { "file": "coastal_town_01", "mode": "town", "label": "海湾多建筑联调区" },
+    "coexist": { "file": "r13_coexist", "mode": "town", "label": "三栋共存（铺+馆+Lab）" }
+  }
+}

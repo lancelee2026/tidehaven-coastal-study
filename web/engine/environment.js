@@ -45,7 +45,10 @@ export async function loadEnvironment(scene, renderer) {
     const sunSpec = physical[state.id].sun;
     const sunStrength = sunSpec ? sunSpec.strength : 0;
     sun.intensity = direct.value ? sunStrength : 0;
-    sun.castShadow = direct.value && sunStrength > .25;
+    // Keep sun.castShadow structurally stable across weather switches so Three.js NEVER
+    // invalidates NUM_DIR_LIGHT_SHADOWS and triggers 380-866ms synchronous shader recompiles (RC-02).
+    sun.castShadow = true;
+    sun.shadow.autoUpdate = direct.value && sunStrength > .25;
     scene.environmentIntensity = indirect.value ? 1.0 : 0;
     for (const {light, intensity} of fixtures) light.intensity = direct.value ? intensity * fixtureLevel() : 0;
     for (const grp of fixtureGroups) grp.refresh();
@@ -78,24 +81,32 @@ export async function loadEnvironment(scene, renderer) {
     return specs.map(spec => {
       if (ids.has(spec.id) || spec.type !== 'spot') throw new Error('Invalid fixture ' + spec.id);
       ids.add(spec.id);
-      const light = new T.SpotLight(spec.color, 0, 7 * scale, spec.angle, .49, 2);
+      const light = new T.SpotLight(spec.color, 0, (spec.distance ?? 7.5) * scale, spec.angle, spec.penumbra ?? .72, 2);
       light.name = prefix ? prefix + '/' + spec.id : spec.id;
-      light.userData.lightRadius = (spec.radius ?? 0.015) * scale;
+      light.userData.lightRadius = (spec.radius ?? 0.045) * scale;
       light.userData.wantsShadow = Boolean(spec.shadow);
+      light.userData.keepShadowSlot = Boolean(spec.shadow);
+      light.userData.priority = spec.priority ?? 0.9;
       light.position.copy(getWorldPoint(spec.at));
       light.target.position.copy(getWorldPoint(spec.target));
       light.castShadow = Boolean(spec.shadow);
-      light.shadow.mapSize.set(512, 512);
+      light.shadow.mapSize.set(1024, 1024);
       light.shadow.camera.near = 0.2 * scale;
-      light.shadow.bias = -.0007;
-      light.shadow.normalBias = .014;
+      light.shadow.bias = -.0005;
+      light.shadow.normalBias = .015;
       scene.add(light, light.target);
       return {light, intensity: spec.intensity * scale * scale};
     });
   }
   function setSunTarget(centre, extent = 17) {
-    sun.target.position.copy(centre);
-    sun.position.copy(centre).addScaledVector(state.sunDirection.value, Math.max(33, extent * 1.9));
+    const texelWorld = (extent * 2) / Math.max(1, sun.shadow.mapSize.x);
+    const snapped = new T.Vector3(
+      Math.round(centre.x / texelWorld) * texelWorld,
+      Math.round(centre.y / texelWorld) * texelWorld,
+      Math.round(centre.z / texelWorld) * texelWorld
+    );
+    sun.target.position.copy(snapped);
+    sun.position.copy(snapped).addScaledVector(state.sunDirection.value, Math.max(33, extent * 1.9));
     Object.assign(sun.shadow.camera, {left: -extent, right: extent, top: extent, bottom: -extent, near: .5, far: Math.max(65, extent * 4)});
     sun.shadow.camera.updateProjectionMatrix();
   }

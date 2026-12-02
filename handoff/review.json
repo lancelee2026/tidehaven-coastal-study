@@ -1,6 +1,43 @@
 {
-  "task": "R13-RC1-GROCERY",
+  "task": "TE-RC2-PRODUCT-LIGHTING",
   "review_status": "READY_FOR_OWNER_REVIEW",
+  "engine_route_recommendation": "PLAN_A_THREEJS",
+  "goals_status": {
+    "G1": "PARTIAL",
+    "G2_luminaires_only": "READY_FOR_OWNER_REVIEW",
+    "G2_full_world_art": "FROZEN",
+    "G3": "PARTIAL"
+  },
+  "rc2_branch": "te-rc2/product-lighting",
+  "rc2_worktree": "HS09-TE-RC2",
+  "rc2_preregistration_commit": "5d6768f",
+  "rc2_play_urls": {
+    "cafe_night_luminaires": "http://127.0.0.1:4213/te01.html?world=cafe&weather=night&luminaires=sample",
+    "cafe_day_clear": "http://127.0.0.1:4213/te01.html?world=cafe&weather=day",
+    "grocery_night_luminaires": "http://127.0.0.1:4213/te01.html?world=grocery&weather=night&luminaires=sample",
+    "lab_night_luminaires": "http://127.0.0.1:4213/te01.html?world=lab&weather=night&luminaires=sample",
+    "coexist_3bld": "http://127.0.0.1:4213/te01.html?world=coexist&weather=night"
+  },
+  "rc2_audit": "docs/engine/RC2-AUDIT.md",
+  "rc2_preregistration": "docs/engine/RC2-PREREGISTRATION.json",
+  "rc2_luminaire_contract": "web/assets/rc2/luminaires.json",
+  "rc2_perf": "docs/engine/RC2-PERF-M4.json",
+  "rc2_verify": "docs/engine/RC2-VERIFY-ALL.json",
+  "rc2_regression": "docs/engine/RC2-REGRESSION-G3.json",
+  "rc2_screenshots_index": "handoff/screenshots/rc2/INDEX.md",
+  "rc2_screenshots": [
+    "handoff/screenshots/rc2/rc2-cafe-day-clear-glass.jpg",
+    "handoff/screenshots/rc2/rc2-cafe-day-smooth-shadows.jpg",
+    "handoff/screenshots/rc2/rc2-cafe-night-luminaires-before.jpg",
+    "handoff/screenshots/rc2/rc2-cafe-night-luminaires-after.jpg",
+    "handoff/screenshots/rc2/rc2-grocery-night-luminaires.jpg"
+  ],
+  "frozen_r13_grocery": {
+    "task": "R13-RC1-GROCERY",
+    "remote_commit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
+    "local_source_commit": "c1bffe66f1175d677283c0e443b4837dbd90ec1c",
+    "play_url": "http://127.0.0.1:4212/r13.html?mode=solo"
+  },
   "engine_overall_status": "PARTIAL",
   "engine_candidate": true,
   "r13_blind_test": "READY_FOR_OWNER_REVIEW",

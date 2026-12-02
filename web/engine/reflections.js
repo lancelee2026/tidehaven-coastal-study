@@ -110,6 +110,7 @@ export function createReflectionPack({buffer, resolution, probe, boxMin, boxMax,
   let composedTexture = null;
   let pmrem = null;
   let pmremTargets = [];
+  const pmremCache = new Map();
   let hydrated = false;
   let savedReflOn = 1;
   let lastState = {skyIndex: 0, sunRGB: [0, 0, 0], fixtureLevel: 0, skyOn: 1};
@@ -159,11 +160,33 @@ export function createReflectionPack({buffer, resolution, probe, boxMin, boxMax,
     if (key === lastKey && pmremTargets[0]) return;
     lastKey = key;
 
+    // Fast path: reuse cached PMREM targets for previously composed (weather, fixtureLevel) states (0 ms switch!)
+    const cached = pmremCache.get(key);
+    if (cached) {
+      pmremTargets = cached;
+      lastComposeMs = 0;
+      lastPmremMs = 0;
+      uniforms.teReflMap.value = pmremTargets[0].texture;
+      uniforms.teReflMap1.value = zoneCount > 1 ? pmremTargets[1].texture : pmremTargets[0].texture;
+      uniforms.teReflTexel.value.set(1 / pmremTargets[0].width, 1 / pmremTargets[0].height);
+      pmremRes = [pmremTargets[0].width, pmremTargets[0].height];
+      return;
+    }
+
     const sr = sunRGB[0], sg = sunRGB[1], sb = sunRGB[2];
     const hasSun = sr > 0 || sg > 0 || sb > 0;
     const hasFix = fixtureLevel > 0;
     const hasSky = skyOn > 0;
 
+    // Cap cache at 6 states per building to keep VRAM strictly bounded
+    if (pmremCache.size >= 6) {
+      const oldestKey = pmremCache.keys().next().value;
+      const oldest = pmremCache.get(oldestKey);
+      pmremCache.delete(oldestKey);
+      if (oldest) for (const rt of oldest) rt?.dispose();
+    }
+
+    const nextTargets = new Array(zoneCount).fill(null);
     let totalCompose = 0;
     let totalPmrem = 0;
     for (let z = 0; z < zoneCount; z++) {
@@ -195,9 +218,11 @@ export function createReflectionPack({buffer, resolution, probe, boxMin, boxMax,
       totalCompose += performance.now() - t0;
 
       const t1 = performance.now();
-      pmremTargets[z] = pmrem.fromEquirectangular(composedTexture, pmremTargets[z]);
+      nextTargets[z] = pmrem.fromEquirectangular(composedTexture);
       totalPmrem += performance.now() - t1;
     }
+    pmremCache.set(key, nextTargets);
+    pmremTargets = nextTargets;
     lastComposeMs = totalCompose;
     lastPmremMs = totalPmrem;
 
@@ -221,7 +246,8 @@ export function createReflectionPack({buffer, resolution, probe, boxMin, boxMax,
     uniforms.teReflMap.value = dummy;
     uniforms.teReflMap1.value = dummy;
     uniforms.teReflOn.value = 0;
-    for (const rt of pmremTargets) rt?.dispose();
+    for (const arr of pmremCache.values()) for (const rt of arr) rt?.dispose();
+    pmremCache.clear();
     pmremTargets = [];
     composedTexture?.dispose();
     composedTexture = null;

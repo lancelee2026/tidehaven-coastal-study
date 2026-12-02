@@ -129,3 +129,15 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - F08/F09：M4 `1280×720 DPR 1` 默认 `medium` 独立跑满 `3×60 s` 晴天 + `1×60 s` 雨夜均 **`60.00 fps`**（`rAF P95 = 16.70 ms <= 16.9 ms`，热态全程 `Nominal`），三栋共存 30 s 晴/夜亦 `60.00 fps`；原 36 组标准件（36/36 位级一致、`Failures: []`）、N02 11 组阴影（11/11 位级一致）、修复后 N03、TE02 与 N04 全量零回归。
 - **真实暴露的 RC1 边界**：已登记 `ENG-06`（`start.js:WORLD_FILES` 硬编码）、`ENG-07`（`bake_te02.py:PACKS` + 全局 `assetsSHA256` 阻断独立新 GLB）与 `ENG-08`（`WORLD_IDS` 硬编码与夜间盆栽双面叶片偏亮）。
 - **状态与下一步**：R13 自评 **`READY_FOR_OWNER_REVIEW`**，引擎整体维持 **`PARTIAL`**，禁止自动进入 TE04/N05；待负责人与外审根据 [R13-AUDIT.md](../docs/engine/R13-AUDIT.md) 决定是否授权小规模 RC2 工具补丁或放行下一阶段。
+
+## 检查点 TE-RC2 · 产品级照明、可摆放发光物品与 Plan A 路线验证
+
+- **隔离环境**：独立工作树 `HS09-TE-RC2`、分支 `te-rc2/product-lighting`、端口 `4213`（保留 `4207–4212` 及 R13 `7cabfa5` / N04 `2bebb01` 原样未改）。先完成 4212 A0 根因复现与验收预登记提交 `5d6768f`。
+- **A0→A1 关键成果**：
+  - 根治天气切换主线程冻结（`383–866 ms → 16.8 ms`，`programsDelta = 0`，PMREM 缓存 `0.0 ms`）；
+  - 根治墙面阴影锯齿与静止阴影蠕动（2×2 双线性深度比较 PCSS + 零光强片元提前返回 + 太阳纹素对齐 + 移除 4 Hz 盲目重绘，纯影区静帧跳变 `0.000000`）；
+  - 修正建筑透明玻璃雾感（`roughness 0.14 → 0.035`）；
+  - 建成可移植声明式灯具契约 `web/assets/rc2/luminaires.json`、公共运行层 `web/engine/luminaires.js`（房间级墙体隔离动态局部间接光 + 手电射线 VPL 反弹 + 0/1/3/6/8 预算降级 + 最小保存/恢复）与 4 款 Blender 可复现正式灯具 `web/assets/rc2/luminaires.glb`（台灯、落地灯、手电、烛台）+ 升级吊灯共 5 类；
+  - 修复 `ENG-06`（`worlds.json`）、`ENG-07`（按包哈希不破坏旧包）、`ENG-08a`（`bake_te02.py` 泛化）；`ENG-08b`（夜间盆栽材质分类）如实留 `OPEN`。
+- **关键实测**：动态台灯邻墙间接 `+0.01768 Y`、手电定向偏移 `+0.14606 Y`、烛台移除残光 `0.000000`、杂货铺封墙穿透 `0.000000`、Cycles 4 动态灯全画幅 `0.1821` 对 WebGL `0.1458`；M4 咖啡馆 6 灯 `60.00 fps`（3×60s 夜 + 60s 晴，Nominal）、杂货铺 7 灯 `55.35 fps`、三栋共存含动态灯 `38.05–41.31 fps`（登记 `ENG-09`）；36 组标准件 `Failures: []`、N02 11 组尺寸阴影单调通过、N03/TE02/N04 全量通过。
+- **决策建议与状态**：G1 `PARTIAL`、G2（灯具）`READY_FOR_OWNER_REVIEW`、G3 `PARTIAL`；建议保留 **Plan A（Three.js）**，不自动进入 TE04 或 Plan B，待负责人实机交互走动最终签收（详见 [RC2-AUDIT.md](../docs/engine/RC2-AUDIT.md)）。

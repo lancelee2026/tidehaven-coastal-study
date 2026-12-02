@@ -9,8 +9,8 @@ import {createContactCapture} from './contact.js';
 import {createShadowSystem} from './shadows.js';
 import {loadReflections} from './reflections.js';
 import {createBuildingManager} from './building-manager.js';
+import {createLuminaireManager} from './luminaires.js';
 
-const WORLD_FILES={lab:'rendering_lab_01',cafe:'coastal_cafe_01',town:'coastal_town_01'};
 const MODES={day:'晴天',overcast:'阴雨',night:'雨夜'};
 const canvas=document.querySelector('canvas');
 const fallback={revision:'未提供',state:'静态托管'};
@@ -33,7 +33,138 @@ function worldSpace(def, transform) {
   return {group,def,scale,point,localFromWorld};
 }
 
-async function startTown(def, build, flags) {
+function attachLuminaireUI({luminaires, camera, onMutate}) {
+  const kindSel = document.querySelector('#lamp-kind');
+  const spawnBtn = document.querySelector('#lamp-spawn');
+  const activeSel = document.querySelector('#lamp-active');
+  const moveBtn = document.querySelector('#lamp-move');
+  const rotBtn = document.querySelector('#lamp-rotate');
+  const toggleBtn = document.querySelector('#lamp-toggle');
+  const removeBtn = document.querySelector('#lamp-remove');
+  const saveBtn = document.querySelector('#lamp-save');
+  const restoreBtn = document.querySelector('#lamp-restore');
+  const statusEl = document.querySelector('#lamp-status');
+  if (!kindSel || !spawnBtn) return;
+
+  const forward = new T.Vector3();
+  function placementInFront(assetId) {
+    camera.getWorldDirection(forward);
+    forward.y = 0;
+    if (forward.lengthSq() < 1e-4) forward.set(0, 0, -1);
+    forward.normalize();
+    const pos = camera.position.clone().addScaledVector(forward, 1.45);
+    const y = assetId === 'shared_coastal_floor_lamp' ? 0.0 :
+              assetId === 'shared_coastal_flashlight' ? 0.78 :
+              assetId === 'shared_coastal_candlestick' ? 0.76 : 0.76;
+    const yaw = Math.atan2(forward.x, forward.z);
+    return {at: [pos.x, y, pos.z], yaw};
+  }
+
+  function refreshUI() {
+    const prev = activeSel.value;
+    activeSel.innerHTML = '';
+    if (!luminaires.items.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = '无动态灯';
+      activeSel.appendChild(opt);
+    } else {
+      for (const e of luminaires.items) {
+        const opt = document.createElement('option');
+        opt.value = e.id;
+        opt.textContent = e.id + (e.enabled ? ' · 开' : ' · 关');
+        activeSel.appendChild(opt);
+      }
+      if (luminaires.get(prev)) activeSel.value = prev;
+      else activeSel.value = luminaires.items[luminaires.items.length - 1].id;
+    }
+    const has = Boolean(activeSel.value && luminaires.get(activeSel.value));
+    moveBtn.disabled = rotBtn.disabled = toggleBtn.disabled = removeBtn.disabled = !has;
+    statusEl.textContent = '动态灯 ' + luminaires.items.length;
+  }
+
+  spawnBtn.onclick = async () => {
+    const assetId = kindSel.value;
+    const place = placementInFront(assetId);
+    const e = await luminaires.spawn({assetId, at: place.at, yaw: place.yaw, worldCoords: true});
+    activeSel.value = e.id;
+    onMutate();
+    refreshUI();
+    activeSel.value = e.id;
+    canvas.focus();
+  };
+  moveBtn.onclick = () => {
+    const id = activeSel.value;
+    const e = luminaires.get(id);
+    if (!e) return;
+    const place = placementInFront(e.assetId);
+    luminaires.setTransform(id, {at: place.at, yaw: place.yaw, worldCoords: true});
+    onMutate();
+    refreshUI();
+    canvas.focus();
+  };
+  rotBtn.onclick = () => {
+    const id = activeSel.value;
+    const e = luminaires.get(id);
+    if (!e) return;
+    luminaires.setTransform(id, {yaw: e.root.rotation.y + Math.PI * 0.25, worldCoords: true});
+    onMutate();
+    refreshUI();
+    canvas.focus();
+  };
+  toggleBtn.onclick = () => {
+    const id = activeSel.value;
+    const e = luminaires.get(id);
+    if (!e) return;
+    luminaires.setEnabled(id, !e.enabled);
+    onMutate();
+    refreshUI();
+    canvas.focus();
+  };
+  removeBtn.onclick = () => {
+    const id = activeSel.value;
+    if (!id) return;
+    luminaires.remove(id);
+    onMutate();
+    refreshUI();
+    canvas.focus();
+  };
+  saveBtn.onclick = () => {
+    const saved = luminaires.saveToStorage();
+    statusEl.textContent = '已保存 ' + saved.length + ' 盏';
+    canvas.focus();
+  };
+  restoreBtn.onclick = async () => {
+    const loaded = await luminaires.loadFromStorage();
+    onMutate();
+    refreshUI();
+    statusEl.textContent = loaded ? ('已恢复 ' + loaded.length + ' 盏') : '无存档';
+    canvas.focus();
+  };
+  refreshUI();
+  return {refreshUI};
+}
+
+async function spawnSampleLuminaires(luminaires, worldName) {
+  if (worldName === 'cafe') {
+    await luminaires.spawn({id: 'sample-table-lamp', assetId: 'shared_coastal_table_lamp', at: [1.55, 0.76, -1.03], yaw: 0.3});
+    await luminaires.spawn({id: 'sample-floor-lamp', assetId: 'shared_coastal_floor_lamp', at: [2.88, 0.0, -1.78], yaw: -0.6});
+    await luminaires.spawn({id: 'sample-candlestick', assetId: 'shared_coastal_candlestick', at: [-0.59, 0.76, -1.37], yaw: 0.2});
+    await luminaires.spawn({id: 'sample-flashlight', assetId: 'shared_coastal_flashlight', at: [-2.20, 1.056, -0.35], yaw: 1.55});
+  } else if (worldName === 'grocery') {
+    await luminaires.spawn({id: 'sample-table-lamp', assetId: 'shared_coastal_table_lamp', at: [-0.35, 0.76, 0.35], yaw: 0.2});
+    await luminaires.spawn({id: 'sample-floor-lamp', assetId: 'shared_coastal_floor_lamp', at: [-3.05, 0.0, -1.80], yaw: 0.5});
+    await luminaires.spawn({id: 'sample-candlestick', assetId: 'shared_coastal_candlestick', at: [2.45, 0.76, -1.35], yaw: 0.0});
+    await luminaires.spawn({id: 'sample-flashlight', assetId: 'shared_coastal_flashlight', at: [-0.45, 1.056, -1.45], yaw: 0.15});
+  } else if (worldName === 'lab') {
+    await luminaires.spawn({id: 'sample-table-lamp', assetId: 'shared_coastal_table_lamp', at: [1.15, 0.0, -0.95], yaw: 0.0});
+    await luminaires.spawn({id: 'sample-floor-lamp', assetId: 'shared_coastal_floor_lamp', at: [-1.75, 0.0, -1.55], yaw: 0.5});
+    await luminaires.spawn({id: 'sample-candlestick', assetId: 'shared_coastal_candlestick', at: [0.35, 0.0, -0.65], yaw: 0.0});
+    await luminaires.spawn({id: 'sample-flashlight', assetId: 'shared_coastal_flashlight', at: [-0.95, 0.55, 0.45], yaw: 2.8});
+  }
+}
+
+async function startTown(def, build, flags, navName) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(58,1,.055,480);
@@ -105,6 +236,15 @@ async function startTown(def, build, flags) {
   camera.position.fromArray(def.spawn);
   camera.lookAt(...def.lookAt);
 
+  const luminaires = createLuminaireManager({
+    scene, renderer, env, store: manager.store,
+    getTargets: () => manager.buildings.map(b => ({
+      id: b.id, space: b.space, region: b.region, binding: b.binding, bounceUniforms: b.binding.bounceUniforms,
+    })),
+    storageScope: def.id,
+  });
+  await luminaires.init();
+
   const viewSelect=document.querySelector('#view');
   const toggle=document.querySelector('#weather');
   const fixtureToggle=document.querySelector('#fixtures');
@@ -138,19 +278,36 @@ async function startTown(def, build, flags) {
   });
 
   document.querySelector('#world-title').textContent=def.label;
-  document.querySelector('#identity').textContent='TE03-N04 / '+def.id+' ('+manager.buildings.length+' 栋) / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
-  document.title=def.label+' · Tidehaven TE03';
-  document.querySelector('#town-link')?.setAttribute('aria-current','page');
+  document.querySelector('#identity').textContent='TE-RC2 / '+def.id+' ('+manager.buildings.length+' 栋) / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
+  document.title=def.label+' · Tidehaven TE-RC2';
+  document.querySelector('#'+navName+'-link')?.setAttribute('aria-current','page');
 
-  setWeather(env.modes.includes(flags.get('weather'))?flags.get('weather'):'day');
+  const initialWeather = env.modes.includes(flags.get('weather')) ? flags.get('weather') : 'day';
+  // Pre-warm all weather PMREM caches & active-spot shader variants during load (eliminates 380-866ms cold hitch, RC-02)
+  for (const w of ['overcast', 'night', 'day']) {
+    if (w === initialWeather) continue;
+    setWeather(w);
+    manager.update(camera, 0);
+    luminaires.sync(camera);
+    shadowSystem.sync(scene, camera, renderer);
+    await renderer.compileAsync(scene, camera);
+  }
+  setWeather(initialWeather);
   manager.update(camera, 0);
+  luminaires.sync(camera);
   shadowSystem.sync(scene, camera, renderer);
   await renderer.compileAsync(scene,camera);
 
-  let last=performance.now(), frame=0, shadows=0;
+  const lampUI = attachLuminaireUI({
+    luminaires, camera,
+    onMutate: () => { luminaires.sync(camera); shadowSystem.sync(scene, camera, renderer); renderer.shadowMap.needsUpdate = true; },
+  });
+
+  let last=performance.now(), frame=0;
   function draw(){
     effects.update(camera);
     manager.update(camera, null);
+    luminaires.sync(camera);
     shadowSystem.sync(scene, camera, renderer);
     renderer.render(scene,camera);
     frame++;
@@ -161,8 +318,6 @@ async function startTown(def, build, flags) {
     env.state.time+=dt;
     walk.advance(dt);
     manager.store?.sway(env.state.time,env.state.wind);
-    shadows+=dt;
-    if(shadows>.24){renderer.shadowMap.needsUpdate=true;shadows=0;}
     draw();
   }
   function visibility(){
@@ -177,7 +332,7 @@ async function startTown(def, build, flags) {
   document.body.dataset.ready='';
   if(flags.has('inspect')){
     window.te01={
-      world,scene,renderer,camera,env,town:manager,
+      world,scene,renderer,camera,env,town:manager,luminaires,lampUI,
       region:primary.region,reflections:primary.reflections,contact:primary.contact,material:primary.binding,
       store:manager.store,walk,effects,shadowSystem,setWeather,toggleFixtures,draw,
       get frame(){return frame;},
@@ -188,13 +343,15 @@ async function startTown(def, build, flags) {
 async function start(){
   const flags=new URLSearchParams(location.search);
   const name=flags.get('world')||'lab';
-  const id=WORLD_FILES[name];
-  if(!id)throw new Error('Unknown world: '+name);
+  const registry = await getJSON('/worlds/worlds.json');
+  const entry = registry.worlds[name];
+  if(!entry)throw new Error('Unknown world: '+name);
+  const id = entry.file;
   const [def,build]=await Promise.all([
     getJSON('/worlds/'+id+'.json'), getJSON('/engine/build.json').catch(()=>fallback),
   ]);
-  if (name === 'town') {
-    await startTown(def, build, flags);
+  if (entry.mode === 'town') {
+    await startTown(def, build, flags, name);
     return;
   }
   const variant=flags.get('layout')||null;
@@ -226,10 +383,22 @@ async function start(){
     if(!layout.fixed.includes(world.def.instances[i]))contact.register(model);
   });
   const fixtures=env.mountFixtures(def.fixtures,world.point,world.point([0,1.2,0]),world.scale);
+  env.setSunTarget(world.point([0,1.2,0]), 17);
   const effects=attachWeather(world,material,env.state);
   const walk=createWalk(camera,canvas,world);
   camera.position.copy(world.point(def.spawn));
   camera.lookAt(world.point(def.lookAt));
+
+  const luminaires = createLuminaireManager({
+    scene, renderer, env, store,
+    getTargets: () => [{id: def.id, space: world, region, binding: material, bounceUniforms: material.bounceUniforms}],
+    storageScope: def.id + (variant ? ':' + variant : ''),
+  });
+  await luminaires.init();
+  if (flags.get('luminaires') === 'sample') {
+    await spawnSampleLuminaires(luminaires, name);
+  }
+
   const stationButton=document.querySelector('#move-sample');
   const cloneButton=document.querySelector('#duplicate');
   const legacySelect=document.querySelector('#leaf-method');
@@ -305,22 +474,43 @@ async function start(){
     if(e.code==='KeyL'&&!e.repeat)toggleFixtures();
   });
   document.querySelector('#world-title').textContent=def.label;
-  document.querySelector('#identity').textContent='TE03-N04 / '+def.id+(variant?' · '+variant:'')+' / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
-  document.title=def.label+' · Tidehaven TE03';
+  document.querySelector('#identity').textContent='TE-RC2 / '+def.id+(variant?' · '+variant:'')+' / Three.js r'+T.REVISION+' WebGL2 / '+build.revision+' '+build.state;
+  document.title=def.label+' · Tidehaven TE-RC2';
   document.querySelector('#'+name+'-link')?.setAttribute('aria-current','page');
   if(name==='cafe'){
     document.querySelector('#variant-link').hidden=false;
     document.querySelector('#partitioned-link').hidden=false;
     document.querySelector('#partitioned-closed-link').hidden=false;
   }
+  if(name==='grocery'){
+    document.querySelector('#grocery-closed-link').hidden=false;
+  }
   if(name==='lab')document.querySelector('#sealed-link').hidden=false;
-  setWeather(env.modes.includes(flags.get('weather'))?flags.get('weather'):'day');
+
+  const initialWeather = env.modes.includes(flags.get('weather')) ? flags.get('weather') : 'day';
+  // Pre-warm all weather PMREM caches & spot-shadow shader programs during load (RC-02)
+  for (const w of ['overcast', 'night', 'day']) {
+    if (w === initialWeather) continue;
+    setWeather(w);
+    luminaires.sync(camera);
+    shadowSystem.sync(scene, camera, renderer);
+    await renderer.compileAsync(scene, camera);
+  }
+  setWeather(initialWeather);
+  luminaires.sync(camera);
   shadowSystem.sync(scene,camera,renderer);
   await renderer.compileAsync(scene,camera);
-  let last=performance.now(), frame=0, shadows=0;
+
+  const lampUI = attachLuminaireUI({
+    luminaires, camera,
+    onMutate: () => { luminaires.sync(camera); shadowSystem.sync(scene, camera, renderer); renderer.shadowMap.needsUpdate = true; },
+  });
+
+  let last=performance.now(), frame=0;
   function draw(){
     effects.update(camera);
     contact.update();
+    luminaires.sync(camera);
     shadowSystem.sync(scene,camera,renderer);
     renderer.render(scene,camera);
     frame++;
@@ -331,8 +521,6 @@ async function start(){
     env.state.time+=dt;
     walk.advance(dt);
     store.sway(env.state.time,env.state.wind);
-    shadows+=dt;
-    if(shadows>.24){renderer.shadowMap.needsUpdate=true;shadows=0;}
     draw();
   }
   function visibility(){
@@ -346,7 +534,7 @@ async function start(){
   document.querySelector('#loading').hidden=true;
   document.body.dataset.ready='';
   if(flags.has('inspect')){
-    window.te01={world,scene,renderer,camera,env,region,reflections,store,walk,effects,fixtures,material,contact,shadowSystem,setWeather,toggleFixtures,draw,get frame(){return frame;}};
+    window.te01={world,scene,renderer,camera,env,region,reflections,store,walk,effects,fixtures,luminaires,lampUI,material,contact,shadowSystem,setWeather,toggleFixtures,draw,get frame(){return frame;}};
   }
 }
 

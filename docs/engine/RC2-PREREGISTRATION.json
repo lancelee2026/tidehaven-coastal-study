@@ -1,0 +1,88 @@
+{
+  "id": "TE-RC2-PREREGISTRATION",
+  "title": "TE-RC2 · Product-Grade Lighting, Placeable Luminaires & Engine Route Pre-Registration",
+  "registeredBeforeA1Implementation": true,
+  "baselines": {
+    "r13PublicCommit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
+    "r13LocalCommit": "c1bffe66f1175d677283c0e443b4837dbd90ec1c",
+    "n04PublicCommit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3",
+    "rc2Worktree": "HS09-TE-RC2",
+    "rc2Branch": "te-rc2/product-lighting",
+    "rc2Port": 4213,
+    "a0DiagnosisFile": "docs/engine/RC2-A0-DIAGNOSIS.json"
+  },
+  "top3RootCauses": [
+    {
+      "id": "RC-01",
+      "symptom": "Wall shadow saw-tooth aliasing and potted-plant/foliage shadow crawling/boiling",
+      "evidence": "A0 on 4212 Cafe: BasicShadowMap nearest-texel step() with drop-to-5 taps (shadows.js:278) + screen-space IGN + 0.24s discrete shadowMap updates while foliage sways continuously -> staticFoliageLive worstPixelJump=0.315 vs frozen=0.0, slowWalkWallShadow maxAbsY=0.814 with 5,894 pixels > 0.02.",
+      "planAFix": "Bilinear-interpolated depth PCF inside PCSS (removing drop-to-5 nearest shortcut), world-stabilized texel snapping for sun ortho, smooth shadow update policy for dynamic lights/sway, and 1024 shadow maps on active interior spots.",
+      "mapsToGoals": ["G1c", "G1a", "G3"]
+    },
+    {
+      "id": "RC-02",
+      "symptom": "Severe 383-866 ms main-thread freeze on weather toggle (day <-> overcast <-> night)",
+      "evidence": "A0 on 4212: environment.js:48 flips sun.castShadow true->false, triggering +29/+31/+57 synchronous GLSL shader recompiles: cafe-solo coldMax=383.4 ms, grocery-solo coldMax=449.9 ms, r13-coexist-3bld coldMax=866.6 ms.",
+      "planAFix": "Keep sun.castShadow structurally stable across weather switches (zero shader recompile, skip directional shadow pass when sun intensity <= 0), pre-warm compileAsync, and cache composed PMREM targets per (weather, fixtureLevel) in reflections.js.",
+      "mapsToGoals": ["G1c", "G1d"]
+    },
+    {
+      "id": "RC-03",
+      "symptom": "Baked-only rigid lighting, unnatural night pendant wall hotspots, foggy window glass, and ENG-06/07/08 pipeline blockers",
+      "evidence": "A0 on 4212: (a) Window_glazing has roughness=0.14 with transmission=0.96 at half-res (frosted bathroom glass look); (b) Cafe/Grocery pendants are naked 109-deg spots close to walls (direct maxY=1.743 vs indirect p50Y=0.069) with no upward/shade scatter; (c) Zero dynamic movable luminaire bounce or declarative contract; (d) ENG-06 start.js hardcoded WORLD_FILES, ENG-07 bake_te02.py hardcoded PACKS, ENG-08 night foliage indirect +146.7%.",
+      "planAFix": "Portable declarative luminaire contract (luminaires.json + luminaires.js) + 5 formal production-candidate luminaire GLBs in new luminaires.glb (enabled via ENG-07 per-pack dependency hashing) + real-time room-aware wall-occluded dynamic local indirect bounce + realistic pendant/glass/foliage shading + ENG-06 data-driven worlds.json.",
+      "mapsToGoals": ["G1a", "G1b", "G2", "G3"]
+    }
+  ],
+  "formalLuminaires": [
+    { "id": "coastal_opal_pendant", "role": "Existing overhead enamel+opal pendant (upgraded to luminaire contract)", "pack": "kit.glb" },
+    { "id": "shared_coastal_table_lamp", "role": "Ceramic base + warm linen drum shade (up/down shaded distribution)", "pack": "luminaires.glb" },
+    { "id": "shared_coastal_floor_lamp", "role": "Timber/brass standing floor lamp with wide fabric shade", "pack": "luminaires.glb" },
+    { "id": "shared_coastal_flashlight", "role": "Handheld/placeable coastal brass/steel directional beam flashlight", "pack": "luminaires.glb" },
+    { "id": "shared_coastal_candlestick", "role": "Glazed stoneware dish + beeswax candle (warm omni local light + wick)", "pack": "luminaires.glb" }
+  ],
+  "gates": {
+    "G1a": {
+      "description": "Believable distribution, shadows, and indirect light across all 5 luminaire types; non-flashlight lamps do not collapse into identical bare spots; clear non-foggy glass; believable daylight & wall isolation.",
+      "linearReferenceComparison": "Compare WebGL RGBA32F vs Blender Cycles 32-bit EXR on Cafe/Grocery with dynamic table lamp + floor lamp + candlestick + pendant at locked 0 EV, plus normal display inspection."
+    },
+    "G1b": {
+      "description": "Dynamic move, rotate, toggle, remove, cross-room, cross-building, and minimal save/restore (ID, transform, enabled, intensity).",
+      "requirements": {
+        "adjacentSurfaceIndirectDeltaMin": 0.005,
+        "sealedWallLeakMax": 0.0005,
+        "removedResidualMax": 0.0002,
+        "loadLevelsTested": [0, 1, 3, 6],
+        "overBudgetTestCount": 8,
+        "crossBuildingWorlds": ["lab", "cafe", "grocery"]
+      }
+    },
+    "G1c": {
+      "description": "Shadow stability (wall & foliage static/moving) and smooth weather switching (day <-> overcast <-> night).",
+      "thresholds": {
+        "staticFoliageMaxAbsY": 0.03,
+        "weatherSwitchWarmP95MaxFrameMs": 33.3,
+        "weatherSwitchColdReportAndFlagOverMs": 50.0,
+        "weatherSwitchProgramsDelta": 0
+      }
+    },
+    "G1d": {
+      "description": "M4 1280x720 DPR1 default tier performance: 3x60s solo building + 3-building coexist with active dynamic luminaires.",
+      "thresholds": {
+        "soloTargetFps": 60,
+        "soloRafP95Ms": 16.9,
+        "coexistPlayableTargetFps": 45,
+        "mobileStatus": "NOT_RUN"
+      }
+    },
+    "G2": {
+      "description": "All 5 luminaire candidates production-usable with clean geometry, realistic proportions, PBR maps, reproducible source script, and license manifest. Historical rock/tree/bedding backlog retained.",
+      "check": "Geometry watertightness, scale in meters, +Y up, manifest provenance."
+    },
+    "G3": {
+      "description": "Same luminaire contract & engine code work identically across Lab, Cafe, Grocery; new luminaires.glb does NOT invalidate frozen lab/cafe/grocery packs; historical regressions (36 fixtures, 11 shadows, N03, N04, R13) rerun and any intentional lighting diffs explained.",
+      "engFixesIncluded": ["ENG-06", "ENG-07", "ENG-08"]
+    }
+  },
+  "stopCondition": "If after Plan A (A1 + at most 1 bounded polish pass) core G1a/G1b/G1c/G1d/G3 gates remain unmet, freeze failed Plan A candidate and execute Plan B minimal benchmark (Godot native Forward+ VoxelGI/SDFGI or Babylon.js)."
+}

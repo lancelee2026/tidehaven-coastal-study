@@ -8,8 +8,8 @@ export async function createAssetStore(binding, assetHashes) {
   const loader = new GLTFLoader();
   const packs = new Map(), sources = new Map();
   const mounted = [];
-  async function readPack(file){
-    const expected=assetHashes[file.split('/').at(-1)];
+  async function readPack(file, catalogDigest = null){
+    const expected=assetHashes[file.split('/').at(-1)] ?? catalogDigest;
     if(!expected)throw new Error('Bake has no digest for '+file);
     const response=await fetch(file);
     if(!response.ok)throw new Error('Asset pack unavailable: '+file);
@@ -19,8 +19,8 @@ export async function createAssetStore(binding, assetHashes) {
     if(hash!==expected)throw new Error('Asset pack changed; rebake transport: '+file);
     return loader.parseAsync(bytes,file.slice(0,file.lastIndexOf('/')+1));
   }
-  function getPack(file) {
-    if (!packs.has(file)) packs.set(file, readPack(file).then(gltf => {
+  function getPack(file, catalogDigest = null) {
+    if (!packs.has(file)) packs.set(file, readPack(file, catalogDigest).then(gltf => {
       for (const group of gltf.scene.children) {
         const id = group.userData.assetId;
         if (!id || sources.has(id)) throw new Error('Missing or duplicate asset identifier in ' + file);
@@ -32,7 +32,7 @@ export async function createAssetStore(binding, assetHashes) {
   async function copy(id, config, targetBinding = binding) {
     const record = catalog[id];
     if (!record || record.units !== 'm' || record.up !== '+Y') throw new Error('Asset contract mismatch: ' + id);
-    await getPack(record.file);
+    await getPack(record.file, record.sha256 ?? null);
     const source = sources.get(id);
     if (!source) throw new Error('GLB node not registered: ' + id);
     const group = source.clone(true);

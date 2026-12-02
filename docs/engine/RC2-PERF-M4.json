@@ -1,0 +1,659 @@
+{
+  "browserTarget": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "shadowQuality": "medium"
+  },
+  "isolation": "solo headless Chrome run, zero concurrent Blender or WebGL tasks",
+  "thermalStart": {
+    "thermalStateCode": 0,
+    "thermalState": "Nominal",
+    "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "soloRuns": [
+    {
+      "label": "rc2-cafe-dyn-night",
+      "sample": 1,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.299999999996,
+      "actualMeanFps": 60.00236610274551,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821714,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 3.828178789336307,
+        "p50": 3.800000011920929,
+        "p95": 4.4000000059604645,
+        "p99": 4.699999988079071,
+        "max": 7.600000023841858
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 12.97326716620499,
+        "p50": 12.993874,
+        "p95": 13.824249,
+        "p99": 14.25675,
+        "max": 14.451666
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "night",
+      "dynamicLuminaireCount": 4,
+      "calls": 211,
+      "triangles": 222212,
+      "peakTextureCount": 46,
+      "peakGeometryCount": 98,
+      "probeBytes": 75600,
+      "reflectionVramBytes": 1212416,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 5,
+          "point": 1
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 1,
+          "point": 0
+        },
+        "swaps": 3,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "pendant-0",
+            "pendant-1",
+            "sample-table-lamp/primary",
+            "sample-flashlight/primary"
+          ],
+          "point": [
+            "sample-candlestick/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    },
+    {
+      "label": "rc2-cafe-dyn-night",
+      "sample": 2,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.2,
+      "actualMeanFps": 60.002466083027024,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.665981671757844,
+        "p50": 16.69999999999709,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.1936979456817625,
+        "p50": 4.200000017881393,
+        "p95": 4.700000017881393,
+        "p99": 4.899999976158142,
+        "max": 5.100000023841858
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 11.458497315789472,
+        "p50": 11.374916,
+        "p95": 12.714999,
+        "p99": 13.010791,
+        "max": 13.58025
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "night",
+      "dynamicLuminaireCount": 4,
+      "calls": 211,
+      "triangles": 222212,
+      "peakTextureCount": 46,
+      "peakGeometryCount": 98,
+      "probeBytes": 75600,
+      "reflectionVramBytes": 1212416,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 5,
+          "point": 1
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 1,
+          "point": 0
+        },
+        "swaps": 3,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "pendant-0",
+            "pendant-1",
+            "sample-table-lamp/primary",
+            "sample-flashlight/primary"
+          ],
+          "point": [
+            "sample-candlestick/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    },
+    {
+      "label": "rc2-cafe-dyn-night",
+      "sample": 3,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.3,
+      "actualMeanFps": 60.002366102745505,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821718,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.334786229675376,
+        "p50": 4.399999976158142,
+        "p95": 4.700000017881393,
+        "p99": 4.9000000059604645,
+        "max": 5.200000017881393
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 13.024423199445982,
+        "p50": 13.044541,
+        "p95": 14.088124,
+        "p99": 14.602999,
+        "max": 27.81025
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "night",
+      "dynamicLuminaireCount": 4,
+      "calls": 211,
+      "triangles": 222212,
+      "peakTextureCount": 46,
+      "peakGeometryCount": 98,
+      "probeBytes": 75600,
+      "reflectionVramBytes": 1212416,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 5,
+          "point": 1
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 1,
+          "point": 0
+        },
+        "swaps": 3,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "pendant-0",
+            "pendant-1",
+            "sample-table-lamp/primary",
+            "sample-flashlight/primary"
+          ],
+          "point": [
+            "sample-candlestick/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    },
+    {
+      "label": "rc2-cafe-day",
+      "sample": 1,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.2,
+      "actualMeanFps": 60.002466083027024,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.665981671757844,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.357828984627586,
+        "p50": 4.4000000059604645,
+        "p95": 4.800000011920929,
+        "p99": 4.9000000059604645,
+        "max": 6.5999999940395355
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 11.388626689750684,
+        "p50": 11.393374,
+        "p95": 13.169541,
+        "p99": 13.688874,
+        "max": 14.015666
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "day",
+      "dynamicLuminaireCount": 4,
+      "calls": 208,
+      "triangles": 306744,
+      "peakTextureCount": 46,
+      "peakGeometryCount": 97,
+      "probeBytes": 75600,
+      "reflectionVramBytes": 1212416,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 3,
+          "point": 1
+        },
+        "active": {
+          "dir": 1,
+          "spot": 3,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 1,
+          "point": 0
+        },
+        "swaps": 1,
+        "slots": {
+          "dir": [
+            "05a0b69f-4cbf-4ff9-8fba-495aaf445bf3"
+          ],
+          "spot": [
+            "sample-table-lamp/primary",
+            "sample-floor-lamp/primary",
+            "sample-flashlight/primary"
+          ],
+          "point": [
+            "sample-candlestick/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    },
+    {
+      "label": "rc2-grocery-dyn-night",
+      "sample": 1,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.3,
+      "actualMeanFps": 55.353474088675526,
+      "rafMs": {
+        "samples": 3322,
+        "mean": 18.0657134256472,
+        "p50": 16.69999999999709,
+        "p95": 33.30000000000291,
+        "p99": 33.400000000001455,
+        "max": 33.5
+      },
+      "renderSubmitMs": {
+        "samples": 3323,
+        "mean": 17.7869996989559,
+        "p50": 17.69999998807907,
+        "p95": 19.200000017881393,
+        "p99": 19.80000001192093,
+        "max": 21.19999998807907
+      },
+      "gpuMs": {
+        "samples": 332,
+        "mean": 14.521726391566265,
+        "p50": 14.349458,
+        "p95": 15.668208,
+        "p99": 16.109833,
+        "max": 16.898624
+      },
+      "gpuQueries": 333,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "night",
+      "dynamicLuminaireCount": 4,
+      "calls": 345,
+      "triangles": 333268,
+      "peakTextureCount": 51,
+      "peakGeometryCount": 99,
+      "probeBytes": 86400,
+      "reflectionVramBytes": 1900544,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 6,
+          "point": 1
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 2,
+          "point": 0
+        },
+        "swaps": 2,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "pendant-sales-w",
+            "pendant-sales-e",
+            "pendant-storage",
+            "sample-flashlight/primary"
+          ],
+          "point": [
+            "sample-candlestick/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    }
+  ],
+  "coexistRuns": [
+    {
+      "label": "rc2-coexist-3bld-dyn-day",
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 30015.499999999993,
+      "actualMeanFps": 38.04700904532659,
+      "rafMs": {
+        "samples": 1142,
+        "mean": 26.283274956217156,
+        "p50": 33.299999999995634,
+        "p95": 33.400000000001455,
+        "p99": 33.40000000000873,
+        "max": 33.5
+      },
+      "renderSubmitMs": {
+        "samples": 1143,
+        "mean": 25.954418197756574,
+        "p50": 25.799999982118607,
+        "p95": 29.099999994039536,
+        "p99": 30.69999998807907,
+        "max": 32.099999994039536
+      },
+      "gpuMs": {
+        "samples": 115,
+        "mean": 22.36634850434782,
+        "p50": 22.136499,
+        "p95": 26.042458,
+        "p99": 26.765833,
+        "max": 27.550333
+      },
+      "gpuQueries": 115,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "day",
+      "dynamicLuminaireCount": 3,
+      "calls": 892,
+      "triangles": 954908,
+      "peakTextureCount": 67,
+      "peakGeometryCount": 112,
+      "probeBytes": 5908656,
+      "reflectionVramBytes": 1900544,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 2,
+          "point": 1
+        },
+        "active": {
+          "dir": 1,
+          "spot": 2,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 4,
+          "point": 0
+        },
+        "swaps": 2,
+        "slots": {
+          "dir": [
+            "84b7998b-1f19-4276-9bf1-132a420023c3"
+          ],
+          "spot": [
+            "cx-table/primary",
+            "cx-floor/primary"
+          ],
+          "point": [
+            "cx-candle/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    },
+    {
+      "label": "rc2-coexist-3bld-dyn-night",
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 30015.399999999998,
+      "actualMeanFps": 41.3121264417599,
+      "rafMs": {
+        "samples": 1240,
+        "mean": 24.20596774193548,
+        "p50": 16.700000000000728,
+        "p95": 33.400000000001455,
+        "p99": 33.400000000001455,
+        "max": 33.400000000001455
+      },
+      "renderSubmitMs": {
+        "samples": 1241,
+        "mean": 23.87219983870036,
+        "p50": 23.799999982118607,
+        "p95": 26.599999994039536,
+        "p99": 27.80000001192093,
+        "max": 29.5
+      },
+      "gpuMs": {
+        "samples": 124,
+        "mean": 20.046106661290324,
+        "p50": 19.908666,
+        "p95": 22.415749,
+        "p99": 23.360916,
+        "max": 23.870999
+      },
+      "gpuQueries": 125,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "weather": "night",
+      "dynamicLuminaireCount": 3,
+      "calls": 893,
+      "triangles": 954908,
+      "peakTextureCount": 69,
+      "peakGeometryCount": 113,
+      "probeBytes": 5908656,
+      "reflectionVramBytes": 1900544,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 8,
+          "point": 1
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 1
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 4,
+          "point": 0
+        },
+        "swaps": 3,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "grocery-main/pendant-sales-e",
+            "grocery-main/pendant-storage",
+            "cafe-duplex/pendant-0",
+            "cafe-duplex/pendant-1"
+          ],
+          "point": [
+            "cx-candle/omni"
+          ]
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1
+    }
+  ],
+  "thermalEnd": {
+    "thermalStateCode": 0,
+    "thermalState": "Nominal",
+    "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

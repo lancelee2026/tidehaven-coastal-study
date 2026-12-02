@@ -3,12 +3,14 @@ import {regionGLSL} from './region.js';
 import {contactGLSL} from './contact.js';
 import {shadowGLSL, patchShadowCalls} from './shadows.js';
 import {createNoopReflections, reflectionGLSL} from './reflections.js';
+import {createDynamicBounceUniforms, dynamicBounceGLSL} from './luminaires.js';
 
 export const classes = Object.freeze(['opaque','fabric','foliage','glass','water','emissive']);
 export const diagnostics = Object.freeze(['beauty','albedo','normal','ao','direct','indirect','no-shadow','no-probe','diffuse-only','no-contact','direct-diffuse','no-sky-occ','no-local-refl']);
 
 export function createMaterialBinding(environment, region, contact, shadows = null, reflections = null) {
   const refl = reflections ?? createNoopReflections();
+  const bounceUniforms = createDynamicBounceUniforms();
   const diagnostic = {value: 0};
   const skyOccOn = {value: 1};
   const materials = new Set();
@@ -48,16 +50,21 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
       material.transparent = false;
       material.depthWrite = true;
       mesh.castShadow = false;
+      // Clear architectural window glazing: kit.glb ships roughness=0.14 which blurs half-res
+      // transmission into frosted glass; clamp clear transmissive panes to realistic clear glass (RC-03).
+      if ((material.transmission ?? 0) > 0.5 && material.roughness > 0.05) {
+        material.roughness = 0.035;
+      }
     }
     if (kind === 'emissive' && config.id) {
       material.emissive.set('#ffdcb4');
       emitters.push(material);
     }
 
-    material.customProgramCacheKey = () => 'te03-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0) + (shadows ? '-pcss' : '') + (refl.available ? '-lrefl' : '');
+    material.customProgramCacheKey = () => 'te03-pbr-transport-' + kind + '-' + (region.zoneCount ?? 0) + (shadows ? '-pcss' : '') + (refl.available ? '-lrefl' : '') + '-dynb';
     material.onBeforeCompile = shader => {
       if (region.zoneCount) shader.defines = {...shader.defines, TE_ZONES:region.zoneCount};
-      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, refl.uniforms, shadows ? shadows.uniforms : {}, {
+      Object.assign(shader.uniforms, region.uniforms, contact.uniforms, refl.uniforms, bounceUniforms, shadows ? shadows.uniforms : {}, {
         teWet: environment.state.wet, teDebug: diagnostic, teSkyOccOn: skyOccOn,
       });
       shader.vertexShader = 'uniform mat4 teLocal; varying vec3 teRoomPoint;\n' +
@@ -69,7 +76,7 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
           #endif
           teRoomPoint=(teLocal*modelMatrix*tePosition).xyz;
         `);
-      shader.fragmentShader = 'uniform float teWet,teDebug,teSkyOccOn;\n' + regionGLSL + '\n' + contactGLSL + '\n' + reflectionGLSL + '\n' + shader.fragmentShader;
+      shader.fragmentShader = 'uniform float teWet,teDebug,teSkyOccOn;\n' + regionGLSL + '\n' + contactGLSL + '\n' + reflectionGLSL + '\n' + dynamicBounceGLSL + '\n' + shader.fragmentShader;
       if (shadows) {
         shader.fragmentShader = shader.fragmentShader
           .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + shadowGLSL)
@@ -144,7 +151,7 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
                 if(teDebug!=9.) teVis=teContactVisibility(teLocalNormal);
               #endif
               if(teProbeOn>0.){
-                vec3 teIncoming=PI*teRadiance(teWorldNormal)*teVis;
+                vec3 teIncoming=PI*teRadiance(teWorldNormal)*teVis${kind === 'foliage' ? '*0.55' : ''};
                 #if defined( RE_IndirectSpecular )
                   iblIrradiance=mix(iblIrradiance,teIncoming,teRegionW);
                 #else
@@ -179,6 +186,18 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
                     clearcoatRadiance=mix(clearcoatRadiance,teCCLocalSpec,teRegionW);
                   #endif
                 }
+              #endif
+            }
+            if(teDynBounceCount>0.5 && teDebug!=4. && teDebug!=10.){
+              float teDynVis=1.;
+              #ifndef USE_AOMAP
+                if(teDebug!=9. && teRegionW>0.) teDynVis=teContactVisibility(teLocalNormal);
+              #endif
+              vec3 teDynIrr=PI*teEvalDynamicBounce(teRoomPoint,teLocalNormal,teRegionW)*teDynVis${kind === 'foliage' ? '*0.55' : ''};
+              #if defined( RE_IndirectSpecular )
+                iblIrradiance+=teDynIrr;
+              #else
+                irradiance+=teDynIrr;
               #endif
             }
           `}
@@ -219,5 +238,5 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
     environment.indirect.value = indirectOn;
     if (!skipEnvRefresh) environment.refresh();
   }
-  return {bind, refresh, inspect, materials};
+  return {bind, refresh, inspect, materials, bounceUniforms};
 }

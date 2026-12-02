@@ -1,0 +1,150 @@
+{
+  "origin": "http://127.0.0.1:4213",
+  "timestamp": "2026-12-02T10:00:02.667Z",
+  "g1aLuminairesAndGlass": {
+    "glassRoughness": [
+      0.035,
+      0.035,
+      0.035,
+      0.035,
+      0.035
+    ]
+  },
+  "g1bDynamicAndIsolation": {
+    "tableLamp": {
+      "tableLampWallInd": 0.017856252270323163,
+      "tableLampWallBeauty": 0.11057043520495835,
+      "eastWallAfterMoveInd": 0.0003827733286428266,
+      "westWallAfterMoveInd": 0.04341839535046015,
+      "westWallAfterOffInd": 0.00013805745407775266,
+      "adjacentIndirectGain": 0.017683637007711774
+    },
+    "flashlight": {
+      "westWallTorchAimed": 0.14618232736837725,
+      "westWallTorchDirect": 0.4556344009963871,
+      "westWallTorchAway": 0.00011945980200301506,
+      "directionalShift": 0.14606286756637424
+    },
+    "candlestick": {
+      "candleOnInd": 0.0036759189404686034,
+      "candleRemovedInd": 0.00017261526261139003,
+      "candleGain": 0.003503303677857213,
+      "removedResidual": 0
+    },
+    "grocerySealedWall": {
+      "storageBefore": 0.0000923468831535739,
+      "storageWithSalesLamps": 0.0000923468831535739,
+      "sealedWallLeak": 0,
+      "storageWithLocalLamp": 0.05850354553441733,
+      "localRoomGain": 0.058411198651263756
+    }
+  },
+  "g1bLoadBudget": {
+    "n_0": {
+      "luminaireStats": {
+        "totalCount": 0,
+        "activeCount": 0,
+        "bounceBudget": 6,
+        "degradedCount": 0
+      },
+      "shadowActiveSpot": 2,
+      "shadowActivePoint": 0,
+      "shadowDemotedSpot": 0,
+      "shadowDemotedPoint": 0
+    },
+    "n_1": {
+      "luminaireStats": {
+        "totalCount": 1,
+        "activeCount": 1,
+        "bounceBudget": 6,
+        "degradedCount": 0
+      },
+      "shadowActiveSpot": 3,
+      "shadowActivePoint": 0,
+      "shadowDemotedSpot": 0,
+      "shadowDemotedPoint": 0
+    },
+    "n_3": {
+      "luminaireStats": {
+        "totalCount": 3,
+        "activeCount": 3,
+        "bounceBudget": 6,
+        "degradedCount": 0
+      },
+      "shadowActiveSpot": 4,
+      "shadowActivePoint": 1,
+      "shadowDemotedSpot": 0,
+      "shadowDemotedPoint": 0
+    },
+    "n_6": {
+      "luminaireStats": {
+        "totalCount": 6,
+        "activeCount": 6,
+        "bounceBudget": 6,
+        "degradedCount": 0
+      },
+      "shadowActiveSpot": 4,
+      "shadowActivePoint": 2,
+      "shadowDemotedSpot": 2,
+      "shadowDemotedPoint": 0
+    },
+    "n_8": {
+      "luminaireStats": {
+        "totalCount": 8,
+        "activeCount": 8,
+        "bounceBudget": 6,
+        "degradedCount": 2
+      },
+      "shadowActiveSpot": 4,
+      "shadowActivePoint": 2,
+      "shadowDemotedSpot": 4,
+      "shadowDemotedPoint": 0
+    }
+  },
+  "g1bSaveRestore": {
+    "savedCount": 3,
+    "countAfterClear": 0,
+    "restoredCount": 3,
+    "exactMatch": true
+  },
+  "g1cShadowAndWeather": null,
+  "g3CrossBuildingAndEng06": {
+    "nativeGroceryUrlWorks": true,
+    "worldsVerified": [
+      "cafe",
+      "lab",
+      "grocery"
+    ],
+    "crossBuildingSamples": {
+      "lab": {
+        "worldId": "rendering_lab_01",
+        "luminaireCount": 4,
+        "luminaireIds": [
+          "shared_coastal_table_lamp",
+          "shared_coastal_floor_lamp",
+          "shared_coastal_candlestick",
+          "shared_coastal_flashlight"
+        ],
+        "bounceCount": 4
+      },
+      "grocery": {
+        "worldId": "coastal_grocery_01",
+        "luminaireCount": 4,
+        "luminaireIds": [
+          "shared_coastal_table_lamp",
+          "shared_coastal_floor_lamp",
+          "shared_coastal_candlestick",
+          "shared_coastal_flashlight"
+        ],
+        "bounceCount": 4
+      }
+    }
+  },
+  "screenshots": [
+    "rc2-cafe-day-clear-glass.jpg",
+    "rc2-cafe-day-smooth-shadows.jpg",
+    "rc2-cafe-night-luminaires-before.jpg",
+    "rc2-cafe-night-luminaires-after.jpg",
+    "rc2-grocery-night-luminaires.jpg"
+  ]
+}

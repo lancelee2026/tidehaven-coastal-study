@@ -5,36 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#172524"/>
 <link rel="icon" href="data:,"/>
-<title>Tidehaven TE02</title>
+<title>Tidehaven TE-RC2</title>
 <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/addons/"}}</script>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;overflow:hidden;background:#152421;color:#edf1eb;font:13px/1.5 system-ui,sans-serif}
 canvas{display:block;width:100vw;height:100dvh;outline:none} button,select,a{font:inherit}
 header{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none}
-.intro,nav,aside,.controls,.tools{background:#101b1ae8;border:1px solid #d8e4d92f;backdrop-filter:blur(8px);border-radius:9px}
+.intro,nav,aside,.controls,.tools,.lamp-panel{background:#101b1ae8;border:1px solid #d8e4d92f;backdrop-filter:blur(8px);border-radius:9px}
 .intro{padding:10px 14px} h1{margin:0;font-size:20px;line-height:1.32;font-weight:590;letter-spacing:.01em} #identity{font-size:11px;color:#b8c5bd;margin-top:3px;overflow-wrap:anywhere}
-nav,.controls,.tools{pointer-events:auto;display:flex;flex-wrap:wrap;gap:5px;padding:5px}
-a,button,select{color:#edf2eb;background:#263c36;border:1px solid #ffffff20;border-radius:5px;padding:5px 9px;text-decoration:none}
-a[aria-current=page]{color:#152721;background:#c2ddbf} button:disabled{opacity:.48} a:hover,button:hover,select:hover{border-color:#bbcebd}
-footer{position:absolute;bottom:16px;left:16px;right:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;pointer-events:none}
+nav,.controls,.tools,.lamp-panel{pointer-events:auto;display:flex;flex-wrap:wrap;gap:5px;padding:5px;align-items:center}
+a,button,select{color:#edf2eb;background:#263c36;border:1px solid #ffffff20;border-radius:5px;padding:5px 9px;text-decoration:none;cursor:pointer}
+a[aria-current=page]{color:#152721;background:#c2ddbf} button:disabled{opacity:.48;cursor:default} a:hover,button:hover,select:hover{border-color:#bbcebd}
+footer{position:absolute;bottom:16px;left:16px;right:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;pointer-events:none;flex-wrap:wrap}
 aside{padding:7px 10px;color:#cbd8ce} .right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.lamp-drawer{position:absolute;top:76px;right:16px;pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.lamp-panel{max-width:440px}
+.lamp-status{font-size:11px;color:#c8d8cd;padding:0 4px}
 #loading{position:absolute;inset:0;display:grid;place-content:center;background:#172524;color:#edf1eb;letter-spacing:.06em}
-@media(max-width:800px){header,footer{flex-wrap:wrap}.intro{max-width:100%}.right{justify-content:flex-start}}
+@media(max-width:800px){header,footer{flex-wrap:wrap}.intro{max-width:100%}.right{justify-content:flex-start}.lamp-drawer{top:128px}}
 </style>
 </head>
 <body>
 <main><canvas tabindex="0" aria-label="Tidehaven 自由行走场景"></canvas></main>
-<header><div class="intro"><h1 id="world-title">Tidehaven</h1><div id="identity">TE02</div></div>
-<nav aria-label="场景"><a id="lab-link" href="/te01.html?world=lab">Rendering Lab</a><a id="cafe-link" href="/te01.html?world=cafe">海边咖啡馆</a><a id="town-link" href="/te01.html?world=town">多建筑联调</a><a id="variant-link" href="/te01.html?world=cafe&amp;layout=rotated" hidden>旋转布局</a><a id="partitioned-link" href="/te01.html?world=cafe&amp;layout=partitioned" hidden>双室开门</a><a id="partitioned-closed-link" href="/te01.html?world=cafe&amp;layout=partitioned-closed" hidden>双室封门</a><a id="sealed-link" href="/te01.html?world=lab&amp;layout=sealed-window" hidden>封窗对照</a></nav></header>
-<footer><aside>WASD 行走 · 点击画面后环顾 · Esc 释放鼠标</aside>
-<div class="right"><div class="tools" id="lab-tools" hidden>
-<button id="move-sample" type="button">样本位置</button><button id="duplicate" type="button">复制植物</button>
-<select id="leaf-method" aria-label="叶片渲染对照"><option value="pbr">公共 PBR 叶片</option><option value="legacy">A8.7 叶片着色</option></select>
-</div><div class="controls">
-<select id="view" aria-label="诊断分量"><option value="beauty">完整画面</option><option value="albedo">底色</option><option value="normal">法线</option><option value="ao">AO 通道</option><option value="direct">直射光</option><option value="indirect">间接光</option><option value="no-shadow">关闭实时阴影</option><option value="no-probe">关闭局部探针</option><option value="no-sky-occ">关闭室外天空遮挡</option><option value="no-local-refl">关闭局部反射</option><option value="diffuse-only">仅间接漫反射</option><option value="no-contact">关闭间接接触层</option></select>
-<button id="fixtures" aria-pressed="true" type="button">灯组开启 · L</button><button id="weather" type="button">晴天 · R</button>
-</div></div></footer>
+<header>
+  <div class="intro"><h1 id="world-title">Tidehaven</h1><div id="identity">TE-RC2</div></div>
+  <nav aria-label="场景">
+    <a id="lab-link" href="/te01.html?world=lab">Rendering Lab</a>
+    <a id="cafe-link" href="/te01.html?world=cafe">海边咖啡馆</a>
+    <a id="grocery-link" href="/te01.html?world=grocery">海边杂货铺</a>
+    <a id="coexist-link" href="/te01.html?world=coexist">三栋共存</a>
+    <a id="town-link" href="/te01.html?world=town">N04 多建筑</a>
+    <a id="variant-link" href="/te01.html?world=cafe&amp;layout=rotated" hidden>旋转布局</a>
+    <a id="partitioned-link" href="/te01.html?world=cafe&amp;layout=partitioned" hidden>双室开门</a>
+    <a id="partitioned-closed-link" href="/te01.html?world=cafe&amp;layout=partitioned-closed" hidden>双室封门</a>
+    <a id="grocery-closed-link" href="/te01.html?world=grocery&amp;layout=closed" hidden>储藏封门</a>
+    <a id="sealed-link" href="/te01.html?world=lab&amp;layout=sealed-window" hidden>封窗对照</a>
+  </nav>
+</header>
+<div class="lamp-drawer">
+  <div class="lamp-panel" id="lamp-bar">
+    <select id="lamp-kind" aria-label="选择可摆放灯具">
+      <option value="shared_coastal_table_lamp">陶釉亚麻台灯</option>
+      <option value="shared_coastal_floor_lamp">橡木黄铜落地灯</option>
+      <option value="shared_coastal_flashlight">海风手电筒</option>
+      <option value="shared_coastal_candlestick">陶碟蜂蜡烛台</option>
+    </select>
+    <button id="lamp-spawn" type="button">摆放</button>
+    <select id="lamp-active" aria-label="当前选中灯具"><option value="">无动态灯</option></select>
+    <button id="lamp-move" type="button" disabled>移至眼前</button>
+    <button id="lamp-rotate" type="button" disabled>旋转 45°</button>
+    <button id="lamp-toggle" type="button" disabled>开关</button>
+    <button id="lamp-remove" type="button" disabled>移除</button>
+    <button id="lamp-save" type="button">保存</button>
+    <button id="lamp-restore" type="button">恢复</button>
+    <span class="lamp-status" id="lamp-status">动态灯 0</span>
+  </div>
+</div>
+<footer>
+  <aside>WASD 行走 · 点击画面后环顾 · Esc 释放鼠标 · R 切换天气 · L 切换固定吊灯</aside>
+  <div class="right">
+    <div class="tools" id="lab-tools" hidden>
+      <button id="move-sample" type="button">样本位置</button>
+      <button id="duplicate" type="button">复制植物</button>
+      <select id="leaf-method" aria-label="叶片渲染对照"><option value="pbr">公共 PBR 叶片</option><option value="legacy">A8.7 叶片着色</option></select>
+    </div>
+    <div class="controls">
+      <select id="view" aria-label="诊断分量">
+        <option value="beauty">完整画面</option>
+        <option value="albedo">底色</option>
+        <option value="normal">法线</option>
+        <option value="ao">AO 通道</option>
+        <option value="direct">直射光</option>
+        <option value="indirect">间接光</option>
+        <option value="no-shadow">关闭实时阴影</option>
+        <option value="no-probe">关闭局部探针</option>
+        <option value="no-sky-occ">关闭室外天空遮挡</option>
+        <option value="no-local-refl">关闭局部反射</option>
+        <option value="diffuse-only">仅间接漫反射</option>
+        <option value="no-contact">关闭间接接触层</option>
+      </select>
+      <button id="fixtures" aria-pressed="true" type="button">灯组开启 · L</button>
+      <button id="weather" type="button">晴天 · R</button>
+    </div>
+  </div>
+</footer>
 <div id="loading" role="status">正在载入 Tidehaven</div>
 <script type="module" src="/engine/start.js"></script>
 </body>
