@@ -1,0 +1,85 @@
+{
+  "coldLoadTimeMs": 1718,
+  "cottage_rain_night_hearth_1080p": {
+    "avgFps": 46.46,
+    "cpuRenderMs": {
+      "avg": 0.77,
+      "max": 17.33,
+      "n": 2788,
+      "p50": 0.73,
+      "p95": 1.36,
+      "p99": 1.74
+    },
+    "elapsedSec": 60.02,
+    "frames": 2788,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 350,
+      "objects": 3802,
+      "staticRamMB": 0.0,
+      "vramBytes": 1625866240,
+      "vramMB": 1550.5
+    },
+    "motionType": "real_physics_walk",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 19.34,
+      "max": 36.63,
+      "n": 2788,
+      "p50": 18.85,
+      "p95": 23.88,
+      "p99": 26.85
+    }
+  },
+  "cottage_shore_day_1080p": {
+    "avgFps": 59.46,
+    "cpuRenderMs": {
+      "avg": 0.55,
+      "max": 16.45,
+      "n": 1784,
+      "p50": 0.5,
+      "p95": 1.02,
+      "p99": 1.28
+    },
+    "elapsedSec": 30.0,
+    "frames": 1784,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 94,
+      "objects": 3805,
+      "staticRamMB": 0.0,
+      "vramBytes": 1643167744,
+      "vramMB": 1567.0
+    },
+    "motionType": "real_physics_walk",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 16.67,
+      "max": 31.29,
+      "n": 1784,
+      "p50": 16.69,
+      "p95": 19.79,
+      "p99": 22.61
+    }
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "bench1080",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "selfContainedResOnly": true
+}

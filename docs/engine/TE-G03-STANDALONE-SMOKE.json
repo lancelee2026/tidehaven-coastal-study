@@ -1,0 +1,50 @@
+{
+  "coldLoadTimeMs": 17096,
+  "detachedSmoke": {
+    "audioLoadedStreams": {
+      "coastal_wind": true,
+      "hearth_crackle": true,
+      "ocean_surf": true,
+      "rain_exterior": true,
+      "rain_on_glass": true
+    },
+    "cottageDayLuma": 0.3341,
+    "cottageNightLuma": 0.3043,
+    "hearthRestoredOn": true,
+    "mem": {
+      "drawCalls": 542,
+      "objects": 3854,
+      "staticRamMB": 0.0,
+      "vramBytes": 1660059648,
+      "vramMB": 1583.2
+    },
+    "outdoorsSummary": {
+      "categories": 12,
+      "olives": 2,
+      "totalInstances": 1587
+    },
+    "sessionLoaded": true,
+    "sessionSaved": true,
+    "weatherRestoredDay": true
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "standalone_smoke",
+  "qualityTier": "high",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true
+}

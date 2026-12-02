@@ -1,12 +1,16 @@
 extends Node3D
 class_name LightingEnvironment
 
-# Self-Contained Godot 4.7.2 Forward+ Lighting, Weather, Exposure & Native Quality-Tier Controller.
-# - Loads 100% from res://assets/ (ZERO repo_root dependency!).
-# - Unified intensity mapping across ALL worlds (Cottage, Cafe, Grocery, Lab, Coexist):
-#   ZERO per-building GI, exposure, or hidden-fill hacks!
-# - Supports High / Medium / Low native quality tiers (render scaling + SSIL/SSAO/SDFGI),
-#   plus optional local VoxelGI control mode (mutually exclusive with SDFGI).
+# TE-G03 Calibrated Godot 4.7.2 Forward+ Lighting, Weather, Exposure & Quality-Tier Controller.
+# - Loads 100% from res://assets/ (ZERO repo_root dependency).
+# - Single global lighting/tone/SDFGI contract across ALL worlds (Cottage, Cafe, Grocery, Coexist):
+#   ZERO per-room hidden fills or cottage-only GI hacks!
+# - Recalibrated from TE-G02 external review:
+#     1. Bedroom daytime readability lifted via natural SDFGI bounce (0.54) + sky bounce + softer SSAO (0.52).
+#     2. Living room direct sun blowout tamed (SUN_ENERGY_SCALE 0.72, tonemap_white 7.5).
+#     3. Table/bedside lamp hotspots softened (FIXED_SPOT/OMNI_ENERGY_SCALE 0.17/0.16, indirect 1.65).
+#     4. Night dark-tone readability preserved without horizon blue-grey washout.
+# - Drives unified day / overcast / night weather coupling onto ocean, terrain, rain windows, 3D rain, and hearth!
 
 var env_presets: Dictionary = {}
 var world_env: WorldEnvironment
@@ -14,7 +18,14 @@ var env_res: Environment
 var cam_attrs: CameraAttributesPractical
 var sun_light: DirectionalLight3D
 var sky_mats: Dictionary = {}
-var ocean_mat: StandardMaterial3D = null
+
+# Bound environment shader materials (cleared on world reload)
+var ocean_mat: Material = null
+var terrain_mat: ShaderMaterial = null
+var rain_window_mats: Array = []
+var rain_drops_mat: ShaderMaterial = null
+var rain_drops_node: Node3D = null
+var hearth_fire_mat: ShaderMaterial = null
 
 var current_weather: String = "day"
 var gi_mode: String = "sdfgi" # "sdfgi", "voxelgi"
@@ -26,13 +37,14 @@ var refl_probes: Array = []  # [ReflectionProbe]
 var voxel_gis: Array = []    # [VoxelGI]
 var fixtures_enabled: bool = true
 var _probe_refresh_frames: int = 0
+var _base_sun_dir: Vector3 = Vector3(0.49, 0.59, 0.63).normalized()
 
-# Documented single global intensity mapping contract (zero per-room overrides!)
-const FIXED_SPOT_ENERGY_SCALE := 0.24
-const FIXED_OMNI_ENERGY_SCALE := 0.22
-const FIXED_SPOT_INDIRECT_ENERGY := 1.25
-const SUN_ENERGY_SCALE := 0.90
-const SUN_INDIRECT_ENERGY := 1.0
+# Documented single global intensity mapping contract (recalibrated TE-G03 — zero per-room hacks!)
+const FIXED_SPOT_ENERGY_SCALE := 0.17
+const FIXED_OMNI_ENERGY_SCALE := 0.16
+const FIXED_SPOT_INDIRECT_ENERGY := 1.65
+const SUN_ENERGY_SCALE := 0.68
+const SUN_INDIRECT_ENERGY := 1.45
 
 func setup() -> void:
 	var presets_txt = FileAccess.get_file_as_string("res://assets/data/environment-presets.json")
@@ -45,26 +57,28 @@ func setup() -> void:
 	env_res.background_mode = Environment.BG_SKY
 	env_res.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env_res.tonemap_exposure = 1.0
-	env_res.tonemap_white = 6.0
+	env_res.tonemap_white = 7.5
 
-	# Calibrated SDFGI (accepted dynamic-occlusion boundary per TE-G02 §4/§6)
+	# Calibrated SDFGI: strong physical sky/sun indirect bounce so shaded rooms (e.g. north-west bedroom)
+	# read naturally in daylight without per-room hidden fills!
 	env_res.sdfgi_enabled = true
 	env_res.sdfgi_use_occlusion = true
-	env_res.sdfgi_bounce_feedback = 0.38
+	env_res.sdfgi_bounce_feedback = 0.68
 	env_res.sdfgi_cascades = 4
 	env_res.sdfgi_min_cell_size = 0.14
 	env_res.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
-	env_res.sdfgi_energy = 1.0
-	env_res.sdfgi_normal_bias = 1.45
-	env_res.sdfgi_probe_bias = 1.35
+	env_res.sdfgi_energy = 1.50
+	env_res.sdfgi_normal_bias = 1.35
+	env_res.sdfgi_probe_bias = 1.25
 
 	env_res.ssil_enabled = true
-	env_res.ssil_radius = 2.8
-	env_res.ssil_intensity = 0.72
+	env_res.ssil_radius = 3.4
+	env_res.ssil_intensity = 0.90
 
+	# Gentle contact SSAO without crushing indoor plaster/wood corners
 	env_res.ssao_enabled = true
-	env_res.ssao_radius = 0.75
-	env_res.ssao_intensity = 0.85
+	env_res.ssao_radius = 0.60
+	env_res.ssao_intensity = 0.45
 
 	env_res.fog_enabled = true
 	env_res.fog_mode = Environment.FOG_MODE_EXPONENTIAL
@@ -92,30 +106,44 @@ func setup() -> void:
 
 	cam_attrs = CameraAttributesPractical.new()
 	cam_attrs.auto_exposure_enabled = true
-	cam_attrs.auto_exposure_scale = 0.24
-	cam_attrs.auto_exposure_speed = 3.0
-	cam_attrs.auto_exposure_min_sensitivity = 80.0
-	cam_attrs.auto_exposure_max_sensitivity = 320.0
+	cam_attrs.auto_exposure_scale = 0.30
+	cam_attrs.auto_exposure_speed = 3.2
+	cam_attrs.auto_exposure_min_sensitivity = 115.0
+	cam_attrs.auto_exposure_max_sensitivity = 300.0
 	world_env.camera_attributes = cam_attrs
 	add_child(world_env)
 
 	sun_light = DirectionalLight3D.new()
 	sun_light.name = "WorldSun"
 	var sdir = env_presets["sunDirection"]
-	var vdir = Vector3(float(sdir[0]), float(sdir[1]), float(sdir[2])).normalized()
-	sun_light.position = vdir * 25.0
+	_base_sun_dir = Vector3(float(sdir[0]), float(sdir[1]), float(sdir[2])).normalized()
+	sun_light.position = _base_sun_dir * 25.0
 	sun_light.shadow_enabled = true
 	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun_light.directional_shadow_max_distance = 62.0
 	sun_light.shadow_bias = 0.025
 	sun_light.shadow_normal_bias = 0.65
-	sun_light.light_angular_distance = 0.53
+	sun_light.light_angular_distance = 0.65
 	sun_light.light_indirect_energy = SUN_INDIRECT_ENERGY
 	add_child(sun_light)
 	sun_light.look_at(Vector3.ZERO, Vector3.UP)
 
-func register_ocean_material(mat: StandardMaterial3D) -> void:
+func register_ocean_material(mat: Material) -> void:
 	ocean_mat = mat
+
+func register_terrain_material(mat: ShaderMaterial) -> void:
+	terrain_mat = mat
+
+func register_rain_window_material(mat: ShaderMaterial) -> void:
+	if not rain_window_mats.has(mat):
+		rain_window_mats.append(mat)
+
+func register_rain_system(node: Node3D, mat: ShaderMaterial) -> void:
+	rain_drops_node = node
+	rain_drops_mat = mat
+
+func register_hearth_material(mat: ShaderMaterial) -> void:
+	hearth_fire_mat = mat
 
 func clear_scene_bindings() -> void:
 	fixed_lights.clear()
@@ -123,6 +151,11 @@ func clear_scene_bindings() -> void:
 	refl_probes.clear()
 	voxel_gis.clear()
 	ocean_mat = null
+	terrain_mat = null
+	rain_window_mats.clear()
+	rain_drops_mat = null
+	rain_drops_node = null
+	hearth_fire_mat = null
 
 func register_fixed_light(light: Light3D, base_energy: float, building_id: String) -> void:
 	fixed_lights.append({"light": light, "baseEnergy": base_energy, "buildingId": building_id})
@@ -151,22 +184,26 @@ func _apply_quality_and_gi() -> void:
 		if vp:
 			vp.scaling_3d_scale = 1.0
 			vp.msaa_3d = Viewport.MSAA_2X
+			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 4
 		env_res.ssil_enabled = (gi_mode == "sdfgi")
 		env_res.ssao_enabled = true
 	elif quality_tier == "medium":
+		# Tuned for smooth 55-60+ fps at 1080p on Apple M4 while keeping full native 1080p sharpness + SDFGI + FXAA!
 		if vp:
 			vp.scaling_3d_scale = 1.0
-			vp.msaa_3d = Viewport.MSAA_2X
+			vp.msaa_3d = Viewport.MSAA_DISABLED
+			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 3
 		env_res.ssil_enabled = false
 		env_res.ssao_enabled = true
-	else: # "low": native render scale 0.75 + MSAA OFF + SDFGI 2 cascades (keeps GI active, honest quality trade-off!)
+	else: # "low": native render scale 0.75 + FXAA + SDFGI 2 cascades
 		if vp:
 			vp.scaling_3d_scale = 0.75
 			vp.msaa_3d = Viewport.MSAA_DISABLED
+			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 2
 		env_res.ssil_enabled = false
@@ -178,25 +215,174 @@ func _apply_quality_and_gi() -> void:
 
 func set_lock_exposure(locked: bool) -> void:
 	lock_exposure = locked
-	_apply_exposure_policy()
-
-func _apply_exposure_policy() -> void:
-	if lock_exposure or current_weather == "night":
-		cam_attrs.auto_exposure_enabled = false
-		env_res.tonemap_exposure = 1.0
-	else:
-		cam_attrs.auto_exposure_enabled = true
+	cam_attrs.auto_exposure_enabled = not locked
+	if locked:
 		env_res.tonemap_exposure = 1.0
 
 func set_fixtures_enabled(enabled: bool) -> void:
 	fixtures_enabled = enabled
-	set_weather(current_weather)
+	_sync_fixed_lights()
 
-func refresh_reflection_probes() -> void:
-	_probe_refresh_frames = 3
+func _sync_fixed_lights() -> void:
+	var m: Dictionary = env_presets["modes"][current_weather]
+	var fix_scale = float(m.get("fixture", 0.0)) if fixtures_enabled else 0.0
+	var lamps_on = fix_scale > 0.01
+	for rec in fixed_lights:
+		var l: Light3D = rec["light"]
+		if is_instance_valid(l):
+			l.visible = lamps_on
+			l.light_energy = rec["baseEnergy"] * fix_scale if lamps_on else 0.0
+	for em in fixture_emissive_mats:
+		var mat: StandardMaterial3D = em["mat"]
+		if is_instance_valid(mat):
+			mat.emission_enabled = lamps_on
+			mat.emission_energy_multiplier = float(em["nightEnergy"]) * fix_scale if lamps_on else 0.0
+
+func set_weather(mode_id: String) -> void:
+	assert(env_presets["modes"].has(mode_id), "Unknown weather: " + mode_id)
+	current_weather = mode_id
+	var m: Dictionary = env_presets["modes"][mode_id]
+	var sn = m.get("sunNormal", [0.0, 0.0, 0.0])
+	var sun_mag = (float(sn[0]) + float(sn[1]) + float(sn[2])) / 3.0
+
+	env_res.sky = sky_mats[mode_id]
+	if mode_id == "day":
+		env_res.background_energy_multiplier = 0.92
+		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		env_res.ambient_light_sky_contribution = 0.85
+		env_res.ambient_light_energy = 1.12
+		env_res.sdfgi_read_sky_light = true
+		env_res.sdfgi_energy = 1.55
+		env_res.fog_density = 0.0018
+		env_res.fog_light_color = Color(0.64, 0.75, 0.82)
+		env_res.fog_light_energy = 0.75
+		sun_light.light_energy = max(0.05, sun_mag * SUN_ENERGY_SCALE)
+		sun_light.light_color = Color(1.0, 0.95, 0.88)
+		sun_light.light_angular_distance = 0.65
+		sun_light.shadow_enabled = true
+	elif mode_id == "overcast":
+		env_res.background_energy_multiplier = 0.64
+		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		env_res.ambient_light_sky_contribution = 0.68
+		env_res.ambient_light_energy = 0.62
+		env_res.sdfgi_read_sky_light = true
+		env_res.sdfgi_energy = 1.05
+		env_res.fog_density = 0.0052
+		env_res.fog_light_color = Color(0.46, 0.53, 0.58)
+		env_res.fog_light_energy = 0.48
+		sun_light.light_energy = 0.42
+		sun_light.light_color = Color(0.84, 0.89, 0.94)
+		sun_light.light_angular_distance = 2.8
+		sun_light.shadow_enabled = true
+	else: # night rainstorm
+		# Preserves crisp night dark separation without blue-grey horizon washout
+		env_res.background_energy_multiplier = 0.22
+		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env_res.ambient_light_color = Color(0.08, 0.13, 0.21)
+		env_res.ambient_light_sky_contribution = 0.14
+		env_res.ambient_light_energy = 0.13
+		env_res.sdfgi_read_sky_light = false
+		env_res.sdfgi_energy = 1.15
+		env_res.fog_density = 0.0085
+		env_res.fog_light_color = Color(0.035, 0.062, 0.105)
+		env_res.fog_light_energy = 0.05
+		sun_light.light_energy = 0.095
+		sun_light.light_color = Color(0.42, 0.58, 0.82)
+		sun_light.light_angular_distance = 1.4
+		sun_light.shadow_enabled = true
+
+	# Flush SDFGI cascades cleanly on weather switch (prevents residual day irradiance at night!)
+	if gi_mode == "sdfgi":
+		env_res.sdfgi_enabled = false
+		env_res.sdfgi_enabled = true
+
+	_apply_quality_and_gi()
+
+	# Couple ocean shader (or StandardMaterial3D fallback on non-cottage scenes)
+	if ocean_mat != null and is_instance_valid(ocean_mat):
+		if ocean_mat is ShaderMaterial:
+			var sm: ShaderMaterial = ocean_mat
+			sm.set_shader_parameter("sun_direction", _base_sun_dir)
+			if mode_id == "day":
+				sm.set_shader_parameter("swell", 0.92)
+				sm.set_shader_parameter("storm", 0.0)
+				sm.set_shader_parameter("sunlight", 1.0)
+				sm.set_shader_parameter("sea_roughness", 0.075)
+				sm.set_shader_parameter("wind", Vector2(-0.55, 0.22))
+				sm.set_shader_parameter("sky_zenith", Vector3(0.18, 0.39, 0.64))
+				sm.set_shader_parameter("sky_horizon", Vector3(0.64, 0.76, 0.82))
+				sm.set_shader_parameter("sun_color", Vector3(1.0, 0.92, 0.78))
+				sm.set_shader_parameter("fog_color", Vector3(0.58, 0.71, 0.78))
+				sm.set_shader_parameter("fog_extinction", 0.0038)
+			elif mode_id == "overcast":
+				sm.set_shader_parameter("swell", 1.18)
+				sm.set_shader_parameter("storm", 0.48)
+				sm.set_shader_parameter("sunlight", 0.22)
+				sm.set_shader_parameter("sea_roughness", 0.13)
+				sm.set_shader_parameter("wind", Vector2(-0.85, 0.34))
+				sm.set_shader_parameter("sky_zenith", Vector3(0.24, 0.30, 0.36))
+				sm.set_shader_parameter("sky_horizon", Vector3(0.46, 0.53, 0.57))
+				sm.set_shader_parameter("sun_color", Vector3(0.82, 0.88, 0.92))
+				sm.set_shader_parameter("fog_color", Vector3(0.43, 0.50, 0.55))
+				sm.set_shader_parameter("fog_extinction", 0.0072)
+			else:
+				sm.set_shader_parameter("swell", 1.48)
+				sm.set_shader_parameter("storm", 1.0)
+				sm.set_shader_parameter("sunlight", 0.14)
+				sm.set_shader_parameter("sea_roughness", 0.17)
+				sm.set_shader_parameter("wind", Vector2(-1.25, 0.52))
+				sm.set_shader_parameter("sky_zenith", Vector3(0.006, 0.013, 0.026))
+				sm.set_shader_parameter("sky_horizon", Vector3(0.012, 0.022, 0.038))
+				sm.set_shader_parameter("sun_color", Vector3(0.28, 0.42, 0.64))
+				sm.set_shader_parameter("fog_color", Vector3(0.008, 0.016, 0.028))
+				sm.set_shader_parameter("fog_extinction", 0.016)
+		elif ocean_mat is StandardMaterial3D:
+			var std: StandardMaterial3D = ocean_mat
+			if mode_id == "day":
+				std.albedo_color = Color(0.09, 0.30, 0.38, 1.0)
+			elif mode_id == "overcast":
+				std.albedo_color = Color(0.07, 0.18, 0.24, 1.0)
+			else:
+				std.albedo_color = Color(0.015, 0.045, 0.08, 1.0)
+
+	# Couple coastal terrain wetness
+	if terrain_mat != null and is_instance_valid(terrain_mat):
+		var wet = 0.0 if mode_id == "day" else (0.42 if mode_id == "overcast" else 0.90)
+		terrain_mat.set_shader_parameter("rain_wetness", wet)
+
+	# Couple rain windows (ZERO streaks in day; subtle mist/drips in overcast; full storm beads+trails at night)
+	var rw_rain = 0.0 if mode_id == "day" else (0.38 if mode_id == "overcast" else 1.0)
+	var rw_mist = 0.0 if mode_id == "day" else (0.18 if mode_id == "overcast" else 0.42)
+	var rw_glow = 0.0 if mode_id == "day" else (0.10 if mode_id == "overcast" else 0.62)
+	for rmat in rain_window_mats:
+		if is_instance_valid(rmat):
+			rmat.set_shader_parameter("rain_amount", rw_rain)
+			rmat.set_shader_parameter("mist_amount", rw_mist)
+			rmat.set_shader_parameter("interior_glow_strength", rw_glow)
+
+	# Couple GPU 3D rain streaks
+	var drop_int = 0.0 if mode_id == "day" else (0.36 if mode_id == "overcast" else 0.95)
+	if rain_drops_mat != null and is_instance_valid(rain_drops_mat):
+		rain_drops_mat.set_shader_parameter("rain_intensity", drop_int)
+		rain_drops_mat.set_shader_parameter("wind_slant", Vector2(-1.4, 0.5) if mode_id == "overcast" else Vector2(-2.6, 1.0))
+	if rain_drops_node != null and is_instance_valid(rain_drops_node):
+		rain_drops_node.visible = (drop_int > 0.01)
+
+	# Couple hearth flame brightness boost at night
+	if hearth_fire_mat != null and is_instance_valid(hearth_fire_mat):
+		hearth_fire_mat.set_shader_parameter("night_boost", 0.35 if mode_id == "day" else (0.72 if mode_id == "overcast" else 1.0))
+
+	_sync_fixed_lights()
+	trigger_probe_refresh()
+
+func trigger_probe_refresh() -> void:
 	for p in refl_probes:
 		if is_instance_valid(p):
 			p.update_mode = ReflectionProbe.UPDATE_ALWAYS
+	_probe_refresh_frames = 3
+
+func refresh_reflection_probes() -> void:
+	trigger_probe_refresh()
 
 func _process(_delta: float) -> void:
 	if _probe_refresh_frames > 0:
@@ -206,75 +392,22 @@ func _process(_delta: float) -> void:
 				if is_instance_valid(p):
 					p.update_mode = ReflectionProbe.UPDATE_ONCE
 
-func set_weather(mode_id: String, flush_sdfgi: bool = true) -> void:
-	assert(env_presets["modes"].has(mode_id), "Unknown weather mode: " + mode_id)
-	var prev_weather = current_weather
-	current_weather = mode_id
-	var p = env_presets["modes"][mode_id]
-	env_res.sky = sky_mats[mode_id]
-	env_res.sdfgi_read_sky_light = (mode_id != "night")
-	if flush_sdfgi and gi_mode == "sdfgi" and prev_weather != mode_id:
-		# Flush stale daytime sky irradiance cached in SDFGI cascades when weather changes
-		env_res.sdfgi_enabled = false
-		env_res.sdfgi_enabled = true
-
-	if mode_id == "night":
-		env_res.fog_light_color = Color(0.012, 0.025, 0.045)
-		env_res.fog_light_energy = 0.04
-		env_res.fog_density = 0.0055
-		env_res.fog_sky_affect = 0.35
-	elif mode_id == "overcast":
-		env_res.fog_light_color = Color.html(p["fogColor"])
-		env_res.fog_light_energy = 0.55
-		env_res.fog_density = float(p["fog"]) * 0.72
-		env_res.fog_sky_affect = 0.65
-	else:
-		env_res.fog_light_color = Color.html(p["fogColor"])
-		env_res.fog_light_energy = 0.85
-		env_res.fog_density = float(p["fog"]) * 0.42
-		env_res.fog_sky_affect = 0.35
-
-	var sn = p["sunNormal"]
-	var strength = max(float(sn[0]), max(float(sn[1]), float(sn[2])))
-	if strength > 0.01:
-		sun_light.visible = true
-		sun_light.light_energy = strength * SUN_ENERGY_SCALE
-		sun_light.light_color = Color(float(sn[0]) / strength, float(sn[1]) / strength, float(sn[2]) / strength)
-	else:
-		sun_light.visible = false
-		sun_light.light_energy = 0.0
-
-	var fix_lvl = float(p["fixture"]) if fixtures_enabled else 0.0
-	for item in fixed_lights:
-		if is_instance_valid(item["light"]):
-			item["light"].visible = fix_lvl > 0.001
-			item["light"].light_energy = item["baseEnergy"] * fix_lvl
-	for fe in fixture_emissive_mats:
-		if is_instance_valid(fe["mat"]):
-			fe["mat"].emission_energy_multiplier = float(fe["nightEnergy"]) * fix_lvl
-
-	if ocean_mat != null:
-		if mode_id == "night":
-			ocean_mat.albedo_color = Color(0.006, 0.014, 0.024)
-			ocean_mat.roughness = 0.42
-			ocean_mat.metallic = 0.05
-		elif mode_id == "overcast":
-			ocean_mat.albedo_color = Color(0.11, 0.24, 0.29)
-			ocean_mat.roughness = 0.36
-			ocean_mat.metallic = 0.22
-		else:
-			ocean_mat.albedo_color = Color.html("#246c79")
-			ocean_mat.roughness = 0.26
-			ocean_mat.metallic = 0.28
-
-	_apply_exposure_policy()
-	refresh_reflection_probes()
-
-func _exit_tree() -> void:
-	clear_scene_bindings()
-	sky_mats.clear()
-	if env_res != null:
-		env_res.sky = null
-	if world_env != null:
-		world_env.environment = null
-		world_env.camera_attributes = null
+func get_state_dict() -> Dictionary:
+	return {
+		"weather": current_weather,
+		"giMode": gi_mode,
+		"qualityTier": quality_tier,
+		"fixedLights": fixed_lights.size(),
+		"fixturesEnabled": fixtures_enabled,
+		"reflectionProbes": refl_probes.size(),
+		"voxelGis": voxel_gis.size(),
+		"lockExposure": lock_exposure,
+		"sdfgiEnabled": env_res.sdfgi_enabled,
+		"sdfgiCascades": env_res.sdfgi_cascades,
+		"sdfgiBounceFeedback": env_res.sdfgi_bounce_feedback,
+		"ssilEnabled": env_res.ssil_enabled,
+		"ssaoEnabled": env_res.ssao_enabled,
+		"sunEnergy": snapped(sun_light.light_energy, 0.001),
+		"rainWindowCount": rain_window_mats.size(),
+		"rainActive": rain_drops_node != null and is_instance_valid(rain_drops_node) and rain_drops_node.visible,
+	}

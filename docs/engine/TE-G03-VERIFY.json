@@ -1,0 +1,434 @@
+{
+  "audioEnvironment": {
+    "all5StreamsLoaded": true,
+    "hearthOffDb": -80.0,
+    "hearthOffSilent": true,
+    "indoorClosedLowpassHz": 640.0,
+    "indoorSeaWindowOpenLowpassHz": 3702.0,
+    "loadedStreams": {
+      "coastal_wind": true,
+      "hearth_crackle": true,
+      "ocean_surf": true,
+      "rain_exterior": true,
+      "rain_on_glass": true
+    },
+    "occlusionDistinct": true,
+    "outdoorLowpassHz": 18000.0
+  },
+  "coldLoadTimeMs": 1810,
+  "cottageVisuals": {
+    "bedroomDayLuma": 0.2429,
+    "bedroomNightLuma": 0.3679,
+    "courtyardA2DayLuma": 0.559,
+    "courtyardOvercastLuma": 0.4982,
+    "courtyardShoreDayLuma": 0.6396,
+    "livingDayClippedRatio": 0.0008,
+    "livingDayHighLuma": 0.3374,
+    "livingDayLowLuma": 0.2993,
+    "livingDayMedLuma": 0.3297,
+    "livingNightClippedRatio": 0.0009,
+    "livingNightHearthLuma": 0.3026,
+    "memHigh": {
+      "drawCalls": 542,
+      "objects": 3800,
+      "staticRamMB": 0.0,
+      "vramBytes": 1658208256,
+      "vramMB": 1581.4
+    },
+    "memLow": {
+      "drawCalls": 542,
+      "objects": 3800,
+      "staticRamMB": 0.0,
+      "vramBytes": 1449967616,
+      "vramMB": 1382.8
+    },
+    "memMed": {
+      "drawCalls": 542,
+      "objects": 3800,
+      "staticRamMB": 0.0,
+      "vramBytes": 1537015808,
+      "vramMB": 1465.8
+    },
+    "outdoorsSummary": {
+      "categories": 12,
+      "olives": 2,
+      "totalInstances": 1587
+    }
+  },
+  "crossBuildingRegression": {
+    "cafeDayLuma": 0.64,
+    "cafeNightLuma": 0.2404,
+    "coexistBuildings": 3,
+    "coexistDayLuma": 0.673,
+    "groceryNightLuma": 0.144
+  },
+  "doorPhysics": {
+    "allDoorShapesAlwaysEnabled": true,
+    "closedBedroomDoorBlocked": true,
+    "closedBedroomDoorFinalX": -8.93,
+    "closedFrontDoorBlocked": true,
+    "closedFrontDoorFinalZ": 0.28,
+    "courtyardSlopeFollowed": true,
+    "courtyardSlopeWalkYMax": 2.7,
+    "courtyardSlopeWalkYMin": 2.27,
+    "openBedroomDoorwayFinalX": -11.06,
+    "openBedroomDoorwayPassed": true,
+    "openFrontDoorwayFinalZ": -2.29,
+    "openFrontDoorwayPassed": true,
+    "openFrontLeafBlocked": true,
+    "openFrontLeafCollisionFinalX": -6.69,
+    "subFrames": 55,
+    "subStage": 6
+  },
+  "dynamicShadowContinuity": [
+    {
+      "frameDiff": 0.0,
+      "luma": 0.2767,
+      "step": 0
+    },
+    {
+      "frameDiff": 0.0016,
+      "luma": 0.2767,
+      "step": 1
+    },
+    {
+      "frameDiff": 0.0199,
+      "luma": 0.2884,
+      "step": 2
+    },
+    {
+      "frameDiff": 0.0099,
+      "luma": 0.2889,
+      "step": 3
+    },
+    {
+      "frameDiff": 0.0101,
+      "luma": 0.2939,
+      "step": 4
+    },
+    {
+      "frameDiff": 0.0111,
+      "luma": 0.3007,
+      "step": 5
+    }
+  ],
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "hearthCheck": {
+    "fireboxDelta": 0.1081,
+    "hearthOffFireboxLuma": 0.299,
+    "hearthOffLuma": 0.2502,
+    "hearthOnFireboxLuma": 0.4071,
+    "hearthOnLuma": 0.2783,
+    "zeroResidualLight": true
+  },
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "verify",
+  "placementContract": {
+    "heldFlashlightContractParity": {
+      "held": {
+        "assetId": "shared_coastal_flashlight",
+        "color": "#fff4e0",
+        "intensity": 22.0,
+        "lightEnergy": 6.6,
+        "physicalRadiusM": 0.0260000005364418,
+        "spotAngleDeg": 20.63,
+        "spotRange": 11.5
+      },
+      "match": true
+    },
+    "passed": 9,
+    "rejectFloorLampOnTable": {
+      "reason": "DISALLOWED_SURFACE:item",
+      "rejected": true,
+      "surfaceType": "item"
+    },
+    "rejectOverlap": {
+      "reason": "DISALLOWED_SURFACE:item",
+      "rejected": true
+    },
+    "rejectSkyMidair": {
+      "reason": "SURFACE_TOO_STEEP_OR_WALL",
+      "rejected": true
+    },
+    "rejectTooFar": {
+      "reason": "NO_SURFACE_HIT_OUT_OF_RANGE",
+      "rejected": true
+    },
+    "rejectVerticalWall": {
+      "reason": "SURFACE_TOO_STEEP_OR_WALL",
+      "rejected": true
+    },
+    "total": 9,
+    "validCounter": {
+      "surfaceType": "floor",
+      "valid": true
+    },
+    "validFloorLamp": {
+      "surfaceType": "floor",
+      "valid": true
+    },
+    "validTabletop": {
+      "reason": "OK",
+      "surfaceType": "floor",
+      "valid": true
+    }
+  },
+  "qualityTier": "high",
+  "rainWindowCheck": {
+    "dayClearLuma": 0.5245,
+    "dayRainAmountZero": true,
+    "nightRainLuma": 0.126,
+    "rainWindowMatCount": 1
+  },
+  "reload10xStress": {
+    "cycles": 10,
+    "firstRamMB": 0.0,
+    "firstVramMB": 1098.2,
+    "lastRamMB": 0.0,
+    "lastVramMB": 1098.3,
+    "log": [
+      {
+        "cycle": 0,
+        "drawCalls": 1071,
+        "loadMs": 1699,
+        "objects": 3844,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151533056,
+        "vramMB": 1098.2,
+        "world": "cottage"
+      },
+      {
+        "cycle": 1,
+        "drawCalls": 554,
+        "loadMs": 17,
+        "objects": 2359,
+        "staticRamMB": 0.0,
+        "vramBytes": 1724825600,
+        "vramMB": 1644.9,
+        "world": "cafe"
+      },
+      {
+        "cycle": 2,
+        "drawCalls": 1159,
+        "loadMs": 11,
+        "objects": 2467,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151664128,
+        "vramMB": 1098.3,
+        "world": "grocery"
+      },
+      {
+        "cycle": 3,
+        "drawCalls": 980,
+        "loadMs": 1566,
+        "objects": 3855,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151533056,
+        "vramMB": 1098.2,
+        "world": "cottage"
+      },
+      {
+        "cycle": 4,
+        "drawCalls": 554,
+        "loadMs": 19,
+        "objects": 2359,
+        "staticRamMB": 0.0,
+        "vramBytes": 1724694528,
+        "vramMB": 1644.8,
+        "world": "cafe"
+      },
+      {
+        "cycle": 5,
+        "drawCalls": 960,
+        "loadMs": 12,
+        "objects": 2467,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151664128,
+        "vramMB": 1098.3,
+        "world": "grocery"
+      },
+      {
+        "cycle": 6,
+        "drawCalls": 1336,
+        "loadMs": 1568,
+        "objects": 3855,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151664128,
+        "vramMB": 1098.3,
+        "world": "cottage"
+      },
+      {
+        "cycle": 7,
+        "drawCalls": 554,
+        "loadMs": 19,
+        "objects": 2359,
+        "staticRamMB": 0.0,
+        "vramBytes": 1724694528,
+        "vramMB": 1644.8,
+        "world": "cafe"
+      },
+      {
+        "cycle": 8,
+        "drawCalls": 1158,
+        "loadMs": 11,
+        "objects": 2467,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151795200,
+        "vramMB": 1098.4,
+        "world": "grocery"
+      },
+      {
+        "cycle": 9,
+        "drawCalls": 978,
+        "loadMs": 1543,
+        "objects": 3855,
+        "staticRamMB": 0.0,
+        "vramBytes": 1151664128,
+        "vramMB": 1098.3,
+        "world": "cottage"
+      }
+    ]
+  },
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sdfgiWeatherTransient": [
+    {
+      "displayLuma": 0.3053,
+      "frameAfterSwitch": 0
+    },
+    {
+      "displayLuma": 0.316,
+      "frameAfterSwitch": 1
+    },
+    {
+      "displayLuma": 0.3132,
+      "frameAfterSwitch": 2
+    },
+    {
+      "displayLuma": 0.3183,
+      "frameAfterSwitch": 3
+    },
+    {
+      "displayLuma": 0.3213,
+      "frameAfterSwitch": 4
+    },
+    {
+      "displayLuma": 0.3244,
+      "frameAfterSwitch": 5
+    },
+    {
+      "displayLuma": 0.3264,
+      "frameAfterSwitch": 6
+    },
+    {
+      "displayLuma": 0.3279,
+      "frameAfterSwitch": 7
+    },
+    {
+      "displayLuma": 0.3302,
+      "frameAfterSwitch": 8
+    },
+    {
+      "displayLuma": 0.332,
+      "frameAfterSwitch": 9
+    },
+    {
+      "displayLuma": 0.3241,
+      "frameAfterSwitch": 10
+    },
+    {
+      "displayLuma": 0.3248,
+      "frameAfterSwitch": 11
+    },
+    {
+      "displayLuma": 0.3271,
+      "frameAfterSwitch": 12
+    },
+    {
+      "displayLuma": 0.3285,
+      "frameAfterSwitch": 13
+    },
+    {
+      "displayLuma": 0.3289,
+      "frameAfterSwitch": 14
+    },
+    {
+      "displayLuma": 0.3294,
+      "frameAfterSwitch": 15
+    },
+    {
+      "displayLuma": 0.3295,
+      "frameAfterSwitch": 16
+    },
+    {
+      "displayLuma": 0.3301,
+      "frameAfterSwitch": 17
+    },
+    {
+      "displayLuma": 0.3307,
+      "frameAfterSwitch": 18
+    },
+    {
+      "displayLuma": 0.3304,
+      "frameAfterSwitch": 19
+    },
+    {
+      "displayLuma": 0.3301,
+      "frameAfterSwitch": 20
+    },
+    {
+      "displayLuma": 0.3291,
+      "frameAfterSwitch": 21
+    },
+    {
+      "displayLuma": 0.329,
+      "frameAfterSwitch": 22
+    }
+  ],
+  "seatingTest": {
+    "seatFound": true,
+    "seatedOk": true,
+    "standInsideRoom": true,
+    "standPos": [
+      -1.35,
+      2.68,
+      -2.55
+    ],
+    "stoodUpOk": true
+  },
+  "selfContainedResOnly": true,
+  "sessionSaveRestore": {
+    "audioVolumeRestored": true,
+    "frontDoorRestoredClosed": true,
+    "hearthRestored": true,
+    "loaded": true,
+    "playerPosRestored": true,
+    "saved": true,
+    "seaWindowRestoredOpen": true,
+    "weatherRestored": true
+  },
+  "shorelineSafety": {
+    "deepBedY": -0.26,
+    "deepWaterBlocked": true,
+    "drySpotAllowed": true
+  },
+  "weatherPreservation": {
+    "itemsAfter": 4,
+    "itemsBefore": 4,
+    "posDeltaM": 0.0,
+    "preserved": true
+  }
+}

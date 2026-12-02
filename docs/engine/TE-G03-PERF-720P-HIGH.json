@@ -1,0 +1,119 @@
+{
+  "coexist_3bld_60s_720p": {
+    "avgFps": 41.84,
+    "buildings": 3,
+    "cpuRenderMs": {
+      "avg": 0.59,
+      "max": 2.13,
+      "n": 2512,
+      "p50": 0.39,
+      "p95": 1.35,
+      "p99": 1.53
+    },
+    "elapsedSec": 60.04,
+    "frames": 2512,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 0,
+      "objects": 3126,
+      "staticRamMB": 0.0,
+      "vramBytes": 1134231552,
+      "vramMB": 1081.7
+    },
+    "motionType": "real_physics_walk",
+    "qualityTier": "high",
+    "wallMs": {
+      "avg": 23.8,
+      "max": 1009.62,
+      "n": 2512,
+      "p50": 19.76,
+      "p95": 40.27,
+      "p99": 42.5
+    }
+  },
+  "coldLoadTimeMs": 1800,
+  "cottage_60s_720p": {
+    "avgFps": 57.83,
+    "cpuRenderMs": {
+      "avg": 0.73,
+      "max": 3.07,
+      "n": 3470,
+      "p50": 0.7,
+      "p95": 1.13,
+      "p99": 1.31
+    },
+    "elapsedSec": 60.0,
+    "frames": 3470,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 857,
+      "objects": 3803,
+      "staticRamMB": 0.0,
+      "vramBytes": 1689305088,
+      "vramMB": 1611.0
+    },
+    "motionType": "real_physics_walk",
+    "qualityTier": "high",
+    "scenario": "cottage_rain_night_hearth_and_coastal_shore_day",
+    "wallMs": {
+      "avg": 16.7,
+      "max": 55.36,
+      "n": 3470,
+      "p50": 16.65,
+      "p95": 19.83,
+      "p99": 22.81
+    }
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "benchmark",
+  "qualityTier": "high",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true,
+  "weatherSwitchStress": [
+    {
+      "maxFrameMsAfterSwitch": 53.02,
+      "switchCallMs": 0.34,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 51.72,
+      "switchCallMs": 0.1,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 45.96,
+      "switchCallMs": 0.42,
+      "to": "day"
+    },
+    {
+      "maxFrameMsAfterSwitch": 52.04,
+      "switchCallMs": 0.06,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 51.6,
+      "switchCallMs": 0.06,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 46.82,
+      "switchCallMs": 0.38,
+      "to": "day"
+    }
+  ]
+}

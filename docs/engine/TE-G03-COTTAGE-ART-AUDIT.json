@@ -1,0 +1,33 @@
+{
+  "sourceLayers": [
+    "web/assets/cove.glb",
+    "web/assets/a3-interior.glb",
+    "web/assets/a5-interior.glb",
+    "web/assets/windows-a6/textiles.glb",
+    "web/assets/details-a85/details.glb",
+    "web/assets/vegetation-a87/plants-props.glb"
+  ],
+  "removedByLayer": {
+    "A3": 48,
+    "A5": 33,
+    "A6_retire": 8,
+    "A8.5": 84,
+    "A8.7_cleanup": 17
+  },
+  "artFixesApplied": [
+    "A6 textiles bound (15 meshes: fixed bed pillows, clean curtains, rail towel)",
+    "A8.5 details & reused materials (10 slots)",
+    "A8.5/A8.7 bed-frame & bed-sheet albedo fixes applied",
+    "A8.7 cleanup removed 17 broken items (PROP-08 exterior sill striped cloth, PROP-09 black pots, PROP-11 wool throw, PROP-12 old birch lamp, PROP-05 fake books)",
+    "PROP-10 bedside lamp shifted away from curtain",
+    "A8.7 replacement rooted pots & orchard fruit mounted (33 meshes)",
+    "Stripped legacy baked vertex-color darkening from 30 indoor meshes",
+    "Calibrated wood base tint on 1 non-textured wood materials"
+  ],
+  "retiredOutdoorNodesRemoved": 115,
+  "keptMeshCount": 437,
+  "keptMaterialCount": 195,
+  "keptImageCount": 197,
+  "resizedImagesCount": 122,
+  "outputGlbSizeMB": 45.49
+}

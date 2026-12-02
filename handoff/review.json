@@ -1,5 +1,5 @@
 {
-  "task": "TE-G02",
+  "task": "TE-G03",
   "status": "READY_FOR_OWNER_REVIEW",
   "overallProjectStatus": "PARTIAL",
   "engineLocked": {
@@ -7,34 +7,34 @@
     "renderer": "Forward+ (Metal 4.0 on macOS M4)"
   },
   "goals": {
-    "G1": "PARTIAL (detached macOS .app 720p Cottage 60s real_physics_walk 112.52 fps, Night 14-light 79.16 fps, 3-bld Coexist 118.34 fps; 1080p Cottage day walk 59.34 fps, Night 14-light 43.22 fps & 2.09 GB VRAM logged as ENG-12; Windows/low-end/mobile NOT_RUN)",
-    "G2": "PARTIAL (Seaside Cottage Phase 1 415 valid real A8.5/A8.7 meshes migrated with zero white-box placeholders; ocean/rain/fireplace flames/botany/cat/fine art polish retained in backlog)",
-    "G3": "READY_FOR_OWNER_REVIEW (100% res:// self-contained packaging, unified items_contract.json v1.0.0 9/9 physics placement validation + held flashlight parity, cross-building Cottage/Cafe/Grocery/Coexist reuse with zero per-building shaders)"
+    "G1": "PARTIAL (global daylight/night lighting recalibrated with zero hidden fills; detached macOS .app M4 720p High Cottage 60s 57.83 fps, 1080p Medium Shore Day 59.46 fps, 1080p Medium Rain Night+Hearth 46.46 fps, VRAM reduced from 2090 MB to 1550 MB; Windows/low-end/mobile NOT_RUN)",
+    "G2": "PARTIAL (A6 textiles, A8.7 cleanup PROP-08..14, A7 coastal ocean+foam, A8 tri-blend terrain & 1587 MultiMesh outdoors with weathered coastal granite rocks, 3D roof-occluded rain, realistic rainy windows, 7-tongue hearth fireplace, and 5-track CC0 spatial audio integrated; awaiting final owner aesthetic sign-off)",
+    "G3": "READY_FOR_OWNER_REVIEW (100% res:// self-contained packaging, open/closed door leaf collision fixed across all buildings, unified shaders/lighting/audio/items_contract 9/9 passing across Cottage, Cafe, Grocery, and 3-Building Coexist)"
   },
   "previousBaselines": {
-    "g01PublicCommit": "ad7ea8055eb72d43dcfeca051d1b1867625e5763",
-    "g01LocalCommit": "8d7d23b8d171b051a025bcba9abaebbed26f2818",
-    "rc2FinalPublicCommit": "80398d99c00e1e8b67379d54f4ccc6649b7e749f"
+    "g02PublicCommit": "1bf60d0",
+    "g02LocalCommit": "c780ad2",
+    "g01PublicCommit": "ad7ea8055eb72d43dcfeca051d1b1867625e5763"
   },
   "standaloneArtifactsLocalOnly": {
-    "macosApp": "dist/Tidehaven-TE-G02-macOS.app",
-    "macosAppSizeMB": 332,
+    "macosApp": "dist/Tidehaven-TE-G03-macOS.app",
+    "macosAppSizeMB": 279,
     "macosDetachedSmokeVerified": true,
-    "windowsExe": "dist/Tidehaven-TE-G02-Windows.exe",
-    "windowsExeSizeMB": 273,
+    "windowsExe": "dist/Tidehaven-TE-G03-Windows.exe",
+    "windowsExeSizeMB": 221,
     "windowsRuntimeStatus": "NOT_RUN"
   },
   "playtest": {
-    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G02/dist/Tidehaven-TE-G02-macOS.app",
+    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G03/dist/Tidehaven-TE-G03-macOS.app",
     "godotCliCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
-    "frozenPlanAUrl": "http://127.0.0.1:4214/te01.html?world=cafe&weather=day"
+    "frozenG02App": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G02/dist/Tidehaven-TE-G02-macOS.app"
   },
   "screenshots": [
-    "handoff/screenshots/te-g02/te-g02-cottage-living-day-night.jpg",
-    "handoff/screenshots/te-g02/te-g02-cottage-bedroom-day-night.jpg",
-    "handoff/screenshots/te-g02/te-g02-cottage-courtyard-exterior.jpg",
-    "handoff/screenshots/te-g02/te-g02-item-placement-contract.jpg",
-    "handoff/screenshots/te-g02/te-g02-cross-building-regression.jpg"
+    "handoff/screenshots/te-g03/01-cottage-living-day-high-med-low.jpg",
+    "handoff/screenshots/te-g03/02-cottage-living-rain-night.jpg",
+    "handoff/screenshots/te-g03/03-cottage-bedroom-and-hearth-on-off.jpg",
+    "handoff/screenshots/te-g03/04-cottage-ocean-courtyard-weather.jpg",
+    "handoff/screenshots/te-g03/05-rain-window-and-regressions.jpg"
   ],
-  "auditDoc": "docs/engine/TE-G02-AUDIT.md"
+  "auditDoc": "docs/engine/TE-G03-AUDIT.md"
 }

@@ -1,19 +1,20 @@
 extends Node3D
 
-# TE-G02 · Godot 4.7.2 Forward+ Self-Contained Production Entry (ZERO repo_root!).
-# Runs identically inside exported macOS .app / Windows .exe OR direct CLI:
-#   /Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720
+# TE-G03 · 海边小屋完整环境生产与生活体验 · Godot 4.7.2 Forward+ Entry (res:// ONLY).
 # Interactive Controls:
-#   Left-Click = mouse look (ESC release) | WASD = walk | Shift = sprint | E = open/close door
-#   R = cycle weather | L = fixed fixtures | V = toggle SDFGI/VoxelGI | U = quality (High/Medium/Low)
-#   O = lock 0 EV | F = held flashlight (shared contract) | K = foliage wind sway
-#   1-4 = pick lamp | P = place (strict physics validated) | G = move selected | Q = rotate +45 deg
-#   T = toggle | X = remove | F5 = save (world-scoped) | F9 = reload
+#   Left-Click = mouse look (ESC release) | WASD = walk | Shift = sprint
+#   E = interact with door or sea window | H = toggle hearth fireplace | C = sit / stand
+#   R = cycle weather (day / overcast / night rainstorm) | L = fixed lights
+#   U = quality tier (High / Medium / Low) | V = toggle SDFGI / VoxelGI | O = lock 0 EV
+#   M = mute audio | - / = = audio volume | F = held flashlight (shared contract) | K = wind sway
+#   1-4 = pick lamp | P = place (strict physics) | G = move | Q = rotate +45° | T = toggle | X = remove
+#   F1 = hide/show HUD | F5 = full session save | F9 = full session reload | F12 = save native PNG screenshot
 
 const AssetLibraryScript = preload("res://scripts/asset_library.gd")
 const LightingEnvironmentScript = preload("res://scripts/lighting_env.gd")
 const WorldLoaderScript = preload("res://scripts/world_loader.gd")
 const LuminaireSystemScript = preload("res://scripts/luminaire_system.gd")
+const AudioEnvironmentScript = preload("res://scripts/audio_environment.gd")
 const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 const BenchmarkRunnerScript = preload("res://scripts/benchmark_runner.gd")
 
@@ -21,6 +22,7 @@ var library
 var lighting
 var worlds
 var luminaires
+var audio_env
 var player
 var bench_runner: Node = null
 
@@ -34,6 +36,7 @@ var hud_perf: Label
 var hud_active_opt: OptionButton
 var hud_type_opt: OptionButton
 var hud_world_opt: OptionButton
+var hud_hidden: bool = false
 var load_time_ms: int = 0
 var _last_usec: int = 0
 
@@ -60,7 +63,13 @@ func _ready() -> void:
 	add_child(luminaires)
 	luminaires.setup(library, lighting)
 
+	audio_env = AudioEnvironmentScript.new()
+	audio_env.name = "AudioEnvironment"
+	add_child(audio_env)
+	audio_env.setup()
+
 	player = PlayerControllerScript.new()
+	player.world_loader_ref = worlds
 	add_child(player)
 	player.bind_held_flashlight_contract(luminaires)
 	player.init_placement_preview(self)
@@ -69,17 +78,25 @@ func _ready() -> void:
 	var args = OS.get_cmdline_user_args()
 	var run_mode = "interactive"
 	var start_world = "cottage"
+	var start_quality = "high"
+	var start_weather = "day"
 	for i in range(args.size()):
 		if args[i] == "--verify": run_mode = "verify"
 		elif args[i] == "--benchmark": run_mode = "benchmark"
 		elif args[i] == "--bench1080": run_mode = "bench1080"
 		elif args[i] == "--standalone-smoke": run_mode = "standalone_smoke"
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
+		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
+		elif args[i] == "--weather" and i + 1 < args.size(): start_weather = args[i + 1]
 
+	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
+	lighting.set_weather(start_weather)
 	load_time_ms = Time.get_ticks_msec() - t0
 	_last_usec = Time.get_ticks_usec()
-	print("TE_G02_READY mode=%s world=%s load_ms=%d gpu=%s" % [run_mode, current_world, load_time_ms, RenderingServer.get_video_adapter_name()])
+	print("TE_G03_READY mode=%s world=%s quality=%s load_ms=%d gpu=%s" % [
+		run_mode, current_world, lighting.quality_tier, load_time_ms, RenderingServer.get_video_adapter_name()
+	])
 
 	if run_mode != "interactive":
 		player.benchmark_override = true
@@ -108,7 +125,6 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	if world_name == "cottage":
 		var rec = worlds.mount_world("cottage_a87_phase1", Vector3.ZERO, 0.0, 1.0, false, "default")
 		current_world_def = rec["def"]
-		worlds.add_ocean_plane(0.0, 48.0)
 		var sp = current_world_def["spawnPose"]
 		var eye = sp["eye"]; var look = sp["look"]
 		player.place_at_look(Vector3(float(eye[0]), float(eye[1]), float(eye[2])), Vector3(float(look[0]), float(look[1]), float(look[2])), float(current_world_def.get("eyeHeight", 1.64)))
@@ -137,33 +153,114 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	if with_samples:
 		luminaires.spawn_sample_set(world_name, current_world_def)
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
-	lighting.set_weather(lighting.current_weather, false)
+	lighting.set_weather(lighting.current_weather)
 	if hud_layer != null:
 		_refresh_hud_lists()
 
 func _process(delta: float) -> void:
-	worlds.update_wind(delta)
+	worlds.update_environment_effects(delta, player.camera.global_position)
+	if audio_env != null:
+		var indoors = worlds.is_player_indoors(player.camera.global_position)
+		audio_env.update_environment(
+			delta,
+			lighting.current_weather,
+			indoors,
+			worlds.is_front_door_open(),
+			worlds.sea_window_open,
+			worlds.hearth_enabled,
+			worlds.is_cottage_active
+		)
+
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
 	_last_usec = now_usec
 
-	# Update live placement validation preview during interactive play
 	if bench_runner == null and player != null:
 		var ptypes = luminaires.get_placeable_types()
 		if selected_type_idx < ptypes.size():
 			var ray = player.get_aim_ray()
 			var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray["origin"], ray["dir"], ptypes[selected_type_idx])
 			player.update_preview(vr)
+		if player.shoreline_notice_text != "":
+			_set_status(player.shoreline_notice_text)
 
-	if hud_perf != null and Engine.get_process_frames() % 10 == 0:
+	if hud_perf != null and not hud_hidden and Engine.get_process_frames() % 10 == 0:
 		var rid = get_viewport().get_viewport_rid()
 		var cpu_ms = RenderingServer.viewport_get_measured_render_time_cpu(rid)
 		var fps = Engine.get_frames_per_second()
 		var calls = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
-		hud_perf.text = "TE-G02 Godot 4.7 Forward+ | %s | 天气:%s | GI:%s | 画质:%s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
-			current_world, lighting.current_weather, lighting.gi_mode, lighting.quality_tier,
+		var hearth_txt = ("炉火:开" if worlds.hearth_enabled else "炉火:关") if worlds.is_cottage_active else ""
+		var aud_txt = "静音" if audio_env.muted else ("音量:%d%%" % int(round(audio_env.master_volume * 100.0)))
+		hud_perf.text = "TE-G03 Godot 4.7 Forward+ | %s | 天气:%s | 画质:%s | %s %s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
+			current_world, lighting.current_weather, lighting.quality_tier, hearth_txt, aud_txt,
 			fps, wall_ms, cpu_ms, int(calls)
 		]
+
+func save_session_state() -> Dictionary:
+	var lum_res = luminaires.save_to_disk()
+	var sess_path = "user://te_g03_session_" + current_world + ".json"
+	var payload = {
+		"schemaVersion": "1.0.0",
+		"world": current_world,
+		"weather": lighting.current_weather,
+		"qualityTier": lighting.quality_tier,
+		"fixturesEnabled": lighting.fixtures_enabled,
+		"hearthEnabled": worlds.hearth_enabled,
+		"seaWindowOpen": worlds.sea_window_open,
+		"doors": worlds.get_doors_state_dict(),
+		"player": player.get_pose_dict(),
+		"audio": audio_env.get_state_dict(),
+		"luminaireCount": lum_res["count"],
+	}
+	var f = FileAccess.open(sess_path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(payload, "  "))
+		f.close()
+	return {"saved": f != null, "path": sess_path, "luminaireCount": lum_res["count"], "payload": payload}
+
+func load_session_state() -> Dictionary:
+	var lum_res = luminaires.load_from_disk()
+	var sess_path = "user://te_g03_session_" + current_world + ".json"
+	if not FileAccess.file_exists(sess_path):
+		return {"loaded": false, "luminaireCount": lum_res["count"]}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(sess_path))
+	if not (d is Dictionary):
+		return {"loaded": false, "luminaireCount": lum_res["count"]}
+	if d.has("qualityTier"):
+		lighting.set_quality_tier(str(d["qualityTier"]))
+	if d.has("weather"):
+		lighting.set_weather(str(d["weather"]))
+	if d.has("fixturesEnabled"):
+		lighting.set_fixtures_enabled(bool(d["fixturesEnabled"]))
+	if d.has("hearthEnabled") and worlds.is_cottage_active:
+		worlds.set_hearth_enabled(bool(d["hearthEnabled"]))
+	if d.has("seaWindowOpen") and worlds.is_cottage_active:
+		worlds.sea_window_open = bool(d["seaWindowOpen"])
+	if d.has("doors") and d["doors"] is Dictionary:
+		worlds.apply_doors_state_dict(d["doors"])
+	if d.has("audio") and d["audio"] is Dictionary:
+		audio_env.apply_state_dict(d["audio"])
+	if d.has("player") and d["player"] is Dictionary:
+		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world == "cottage" else Vector3(0.0, 0.0, 4.0)
+		player.apply_pose_dict(d["player"], safe_fb)
+	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
+	_refresh_hud_lists()
+	return {"loaded": true, "luminaireCount": lum_res["count"], "state": d}
+
+func _action_take_screenshot() -> void:
+	var was_hidden = hud_hidden
+	if hud_layer != null:
+		hud_layer.visible = false
+	await get_tree().process_frame
+	var dir_path = ProjectSettings.globalize_path("user://screenshots")
+	DirAccess.make_dir_recursive_absolute(dir_path)
+	var fname = "tidehaven_g03_%s_%s_%d.png" % [current_world, lighting.current_weather, Time.get_ticks_msec()]
+	var full = dir_path.path_join(fname)
+	var img = get_viewport().get_texture().get_image()
+	img.save_png(full)
+	if hud_layer != null:
+		hud_layer.visible = not was_hidden
+	_set_status("截图已保存: " + full)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if bench_runner != null:
@@ -173,7 +270,31 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_R:
 				var order = ["day", "overcast", "night"]
 				lighting.set_weather(order[(order.find(lighting.current_weather) + 1) % order.size()])
-				_set_status("切换天气 -> " + lighting.current_weather)
+				_set_status("切换天气 -> " + lighting.current_weather + " (玩家位置与物品保持不变)")
+			KEY_H:
+				if worlds.is_cottage_active:
+					var hon = worlds.toggle_hearth()
+					_set_status("壁炉炉火: " + ("已点燃（火焰+火光+木柴噼啪声）" if hon else "已熄灭（零残留）"))
+			KEY_C:
+				if player.is_seated:
+					player.stand_up()
+					_set_status("已起身")
+				else:
+					var seat = worlds.find_nearest_seat(player.global_position)
+					if seat.is_empty():
+						_set_status("附近无座位（可靠近观海窗榻、客厅沙发或门廊木椅按 C）")
+					else:
+						player.sit_at(seat)
+						_set_status("已坐下: " + str(seat["label"]) + "（再按 C 起身）")
+			KEY_M:
+				var m_on = audio_env.toggle_mute()
+				_set_status("音频: " + ("已静音" if m_on else "已恢复"))
+			KEY_MINUS:
+				audio_env.set_master_volume(audio_env.master_volume - 0.1)
+				_set_status("主音量: %d%%" % int(round(audio_env.master_volume * 100.0)))
+			KEY_EQUAL:
+				audio_env.set_master_volume(audio_env.master_volume + 0.1)
+				_set_status("主音量: %d%%" % int(round(audio_env.master_volume * 100.0)))
 			KEY_L:
 				lighting.set_fixtures_enabled(not lighting.fixtures_enabled)
 				_set_status("固定灯具: " + ("开" if lighting.fixtures_enabled else "关"))
@@ -194,13 +315,19 @@ func _unhandled_input(event: InputEvent) -> void:
 				lighting.set_lock_exposure(not lighting.lock_exposure)
 				_set_status("曝光模式: " + ("锁定 0 EV" if lighting.lock_exposure else "产品自动曝光"))
 			KEY_E:
-				_set_status(worlds.toggle_nearest_door(player.global_position))
+				_set_status(worlds.toggle_nearest_door_or_window(player.global_position))
 			KEY_F:
 				var on = player.toggle_held_flashlight()
 				_set_status("手持手电(共享契约): " + ("开" if on else "关"))
 			KEY_K:
 				worlds.wind_enabled = not worlds.wind_enabled
 				_set_status("植物风动: " + ("开" if worlds.wind_enabled else "冻结"))
+			KEY_F1:
+				hud_hidden = not hud_hidden
+				if hud_layer != null:
+					hud_layer.visible = not hud_hidden
+			KEY_F12:
+				_action_take_screenshot()
 			KEY_1, KEY_2, KEY_3, KEY_4:
 				selected_type_idx = event.keycode - KEY_1
 				if hud_type_opt: hud_type_opt.selected = selected_type_idx
@@ -210,8 +337,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Q: _action_rotate_luminaire()
 			KEY_T: _action_toggle_luminaire()
 			KEY_X: _action_remove_luminaire()
-			KEY_F5: _action_save_luminaires()
-			KEY_F9: _action_load_luminaires()
+			KEY_F5:
+				var sr = save_session_state()
+				_set_status("已保存完整存档（%d件物品+天气/壁炉/门窗/音频）" % sr["luminaireCount"])
+			KEY_F9:
+				var lr = load_session_state()
+				_set_status(("已恢复完整存档（%d件物品）" % lr["luminaireCount"]) if lr["loaded"] else "当前场景无独立存档")
 
 func _action_place_luminaire() -> void:
 	var aid = luminaires.get_placeable_types()[selected_type_idx]
@@ -255,16 +386,6 @@ func _action_remove_luminaire() -> void:
 	_refresh_hud_lists()
 	_set_status("已移除: " + old)
 
-func _action_save_luminaires() -> void:
-	var r = luminaires.save_to_disk()
-	_set_status("已保存 %d 件物品至 %s 独立存档" % [r["count"], current_world])
-
-func _action_load_luminaires() -> void:
-	var r = luminaires.load_from_disk()
-	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
-	_refresh_hud_lists()
-	_set_status(("已恢复 %d 件物品" % r["count"]) if r["loaded"] else "当前场景无独立存档")
-
 func _set_status(msg: String) -> void:
 	if hud_status != null:
 		hud_status.text = msg
@@ -301,10 +422,10 @@ func _build_hud() -> void:
 	var top_vb = VBoxContainer.new()
 	top_panel.add_child(top_vb)
 	hud_perf = Label.new()
-	hud_perf.text = "TE-G02 Godot 4.7 Forward+"
+	hud_perf.text = "TE-G03 Godot 4.7 Forward+"
 	top_vb.add_child(hud_perf)
 	hud_status = Label.new()
-	hud_status.text = "左键环视(ESC释放) | WASD行走 | E开关门 | R天气 | L固定灯 | U画质 | V切GI | F手电 | P摆(需合法支撑面)/G移/Q转/T关/X删/F5存/F9读"
+	hud_status.text = "左键环视(ESC释放) | WASD | E开关门窗 | H壁炉 | C落座 | R天气 | M静音 | F1隐藏HUD | F12截图 | P摆/G移/Q转/T关/X删 | F5存/F9读"
 	top_vb.add_child(hud_status)
 	hud_layer.add_child(top_panel)
 
@@ -363,8 +484,24 @@ func _build_hud() -> void:
 	vb.add_child(row3)
 
 	var row4 = HBoxContainer.new()
-	for spec in [["保存(F5)", _action_save_luminaires], ["恢复(F9)", _action_load_luminaires], ["开关门(E)", func(): _set_status(worlds.toggle_nearest_door(player.global_position))]]:
+	for spec in [["壁炉(H)", func():
+		if worlds.is_cottage_active:
+			_set_status("壁炉: " + ("开" if worlds.toggle_hearth() else "关"))
+	], ["门窗(E)", func(): _set_status(worlds.toggle_nearest_door_or_window(player.global_position))], ["静音(M)", func():
+		_set_status("音频: " + ("静音" if audio_env.toggle_mute() else "恢复"))
+	]]:
 		var b = Button.new(); b.text = spec[0]; b.pressed.connect(spec[1]); row4.add_child(b)
 	vb.add_child(row4)
+
+	var row5 = HBoxContainer.new()
+	for spec in [["保存(F5)", func():
+		var sr = save_session_state()
+		_set_status("已保存完整存档 (%d件)" % sr["luminaireCount"])
+	], ["恢复(F9)", func():
+		var lr = load_session_state()
+		_set_status("已恢复完整存档" if lr["loaded"] else "无存档")
+	], ["截图(F12)", _action_take_screenshot]]:
+		var b = Button.new(); b.text = spec[0]; b.pressed.connect(spec[1]); row5.add_child(b)
+	vb.add_child(row5)
 
 	hud_layer.add_child(panel)

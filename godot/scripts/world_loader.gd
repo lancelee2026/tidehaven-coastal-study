@@ -1,16 +1,16 @@
 extends Node3D
 class_name WorldLoader
 
-# TE-G02 Self-Contained Data-Driven World Loader (res:// ONLY, ZERO repo_root!).
-# - Supports BOTH:
-#   1. Modular architecture worlds (coastal_cafe_01, coastal_grocery_01, rendering_lab_01, coexist)
-#   2. Migrated A-series Seaside Cottage Phase 1 (cottage_a87_phase1) with:
-#      * Real HeightMapShape3D sloped coastal terrain from res://assets/data/ground-height.bin
-#      * House interior floor slab + pergola porch + stone steps ramp colliders (ZERO walking on air!)
-#      * All survey.json wall & furniture colliders (blocks)
-#      * Interactive Front Door (hinged) AND Bedroom Pocket Door (sliding) with real AnimatableBody3D collision
-#      * Real A8.5 fixed fixtures via shared LightingEnvironment (ZERO cottage-specific GI/exposure hacks!)
-#      * Explicit "surface_type" physics metadata on ALL support surfaces for strict item placement!
+# TE-G03 Complete Coastal Cottage & Multi-Building World Loader (res:// ONLY).
+# - Supports modular worlds (Cafe, Grocery, Lab, Coexist) AND Seaside Cottage complete environment.
+# - CRITICAL FIX (TE-G03): Open door leaves ALWAYS retain physical StaticBody3D collision at their
+#   actual world position (ZERO shape.disabled = true on open doors!).
+# - E1: Coastal ocean shader (A7 5-wave + ground-height.bin bathymetry + wind-waves ripples + organic foam),
+#       GPU 3D rain streaks with analytical cottage roof/porch occlusion, deep-water shore boundary.
+# - E2: Coastal terrain tri-blend PBR shader + A8 outdoors_a8.glb MultiMesh vegetation/rocks/olives/steps.
+# - E3: Rainy window shader on all Casement glass, interactive sea-window listening toggle,
+#       layered 7-tongue hearth fireplace + embers + flickering light (H toggle, zero residual when OFF),
+#       and seating anchors (window bench, living sofa, porch chair).
 
 const LightingEnvScript = preload("res://scripts/lighting_env.gd")
 
@@ -18,10 +18,32 @@ var library
 var lighting
 
 var mounted_buildings: Array = [] # [{id, node, def, offset, reflProbes, voxelGI}]
-var interactive_doors: Array = [] # [{id, label, kind, pivot, nodes, openVal, closedVal, isOpen, body}]
+var interactive_doors: Array = [] # [{id, label, kind, pivot, nodes, ..., isOpen, body, shape}]
 var foliage_nodes: Array = []     # [{node, baseX, baseZ, phase}]
 var wind_enabled: bool = true
 var wind_time: float = 0.0
+
+# Cottage E1/E2/E3 live state
+var is_cottage_active: bool = false
+var height_samples: PackedFloat32Array = PackedFloat32Array()
+var height_grid: Array = [] # [xmin, xmax, ymin, ymax, nx, ny]
+var safe_wade_min_bed_y: float = -0.18
+var rain_drops_mat: ShaderMaterial = null
+var rain_drops_node: MultiMeshInstance3D = null
+
+var hearth_enabled: bool = true
+var hearth_fire_mesh: MeshInstance3D = null
+var hearth_fire_mat: ShaderMaterial = null
+var hearth_embers: GPUParticles3D = null
+var hearth_light: OmniLight3D = null
+var hearth_base_energy: float = 1.55
+var hearth_time: float = 0.0
+
+var sea_window_open: bool = false
+var sea_window_anchor: Vector3 = Vector3(-0.35, 4.10, -2.52)
+var seating_spots: Array = []
+var outdoors_summary: Dictionary = {}
+var _cottage_stone_ref_mat: StandardMaterial3D = null
 
 func setup(p_library, p_lighting) -> void:
 	library = p_library
@@ -32,6 +54,18 @@ func clear_all() -> void:
 	interactive_doors.clear()
 	foliage_nodes.clear()
 	mounted_buildings.clear()
+	is_cottage_active = false
+	height_samples = PackedFloat32Array()
+	height_grid.clear()
+	rain_drops_mat = null
+	rain_drops_node = null
+	hearth_fire_mesh = null
+	hearth_fire_mat = null
+	hearth_embers = null
+	hearth_light = null
+	sea_window_open = false
+	seating_spots.clear()
+	outdoors_summary.clear()
 	for c in get_children():
 		remove_child(c)
 		c.free()
@@ -42,6 +76,24 @@ func load_world_def(world_id: String) -> Dictionary:
 	var def = JSON.parse_string(FileAccess.get_file_as_string(def_path))
 	assert(def is Dictionary, "Invalid world JSON: " + def_path)
 	return def
+
+func _load_tex_safe(res_path: String) -> Texture2D:
+	if ResourceLoader.exists(res_path):
+		var loaded = ResourceLoader.load(res_path)
+		if loaded is Texture2D:
+			return loaded
+	if FileAccess.file_exists(res_path):
+		var bytes = FileAccess.get_file_as_bytes(res_path)
+		var img = Image.new()
+		var err = ERR_FILE_UNRECOGNIZED
+		if res_path.ends_with(".png"):
+			err = img.load_png_from_buffer(bytes)
+		elif res_path.ends_with(".jpg") or res_path.ends_with(".jpeg"):
+			err = img.load_jpg_from_buffer(bytes)
+		if err == OK:
+			img.generate_mipmaps()
+			return ImageTexture.create_from_image(img)
+	return null
 
 func mount_world(world_id: String, offset: Vector3 = Vector3.ZERO, yaw: float = 0.0, scale_s: float = 1.0, skip_terrain: bool = false, layout_variant: String = "default") -> Dictionary:
 	var def: Dictionary = load_world_def(world_id)
@@ -57,15 +109,35 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	bld_root.scale = Vector3.ONE * scale_s
 	add_child(bld_root)
 
+	is_cottage_active = true
+	seating_spots = def.get("seating", []).duplicate(true)
+	if def.has("seaWindowInteractive"):
+		var sw = def["seaWindowInteractive"]
+		var swa = sw["anchor"]
+		sea_window_anchor = Vector3(float(swa[0]), float(swa[1]), float(swa[2]))
+		sea_window_open = bool(sw.get("startOpen", false))
+
 	var fixture_emissives: Array = []
 	var glb_root = library.load_monolithic_world_glb(str(def["glbResPath"]), fixture_emissives)
 	bld_root.add_child(glb_root)
 	lighting.register_fixture_emissives(fixture_emissives)
 
-	# 1. Build REAL HeightMapShape3D sloped coastal terrain + interior/porch floor slab + steps ramp!
+	# 1. Build HeightMapShape3D sloped terrain + interior/porch floor slab + steps ramp
 	_build_cottage_terrain_and_floor_colliders(bld_root, def)
 
-	# 2. Build all survey.json wall & furniture colliders (layer 1)
+	# 2. Apply E2 coastal terrain tri-blend PBR shader & E3 rain-window shader on Casement glass
+	_apply_cottage_environment_shaders(glb_root)
+
+	# 3. Build E1 coastal ocean (A7 5-wave + bathymetry + wind-waves ripples + organic foam)
+	_build_cottage_ocean(bld_root, def)
+
+	# 4. Build E1 GPU 3D rain streaks (analytical cottage roof + porch occlusion)
+	_build_cottage_rain(bld_root)
+
+	# 5. Mount E2 A8 outdoor vegetation/rocks/olives/steps via MultiMeshInstance3D
+	_mount_outdoors_a8(bld_root, def)
+
+	# 6. Build all survey.json wall & furniture colliders (layer 1)
 	var col_body = StaticBody3D.new()
 	col_body.name = "CottageWallColliders"
 	col_body.collision_layer = 1
@@ -87,25 +159,17 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 		cs.position = Vector3((x0 + x1) * 0.5, fy + h * 0.5, (z0 + z1) * 0.5)
 		col_body.add_child(cs)
 
-	# 3. Tag cottage tabletops/counters/desks/benches as Layer-2 support surfaces for strict item placement!
+	# 7. Tag cottage tabletops/counters/desks/benches as Layer-2 support surfaces
 	_add_cottage_support_surface_colliders(glb_root)
 
-	# 4. Hook BOTH interactive Front Door (hinged) AND Bedroom Pocket Door (sliding)!
+	# 8. Hook BOTH interactive doors with ALWAYS-ENABLED real leaf-position collision!
 	_setup_cottage_doors(bld_root, glb_root, def.get("doors", []))
 
-	# 5. Mount clean courtyard instanced olive trees from shared AssetLibrary
-	for cp in def.get("courtyardProps", []):
-		var aid = str(cp["asset"])
-		if library.has_asset(aid):
-			var copy = library.instantiate(aid, false)
-			var at = cp["at"]
-			copy.position = Vector3(float(at[0]), float(at[1]), float(at[2]))
-			copy.rotation.y = float(cp.get("yaw", 0.0))
-			copy.scale = Vector3.ONE * float(cp.get("scale", 1.0))
-			bld_root.add_child(copy)
-			_collect_foliage(copy, float(at[0]) * 1.1 + float(at[2]) * 0.4)
+	# 9. Build E3 Layered Hearth Fireplace (7-tongue flame + rising embers + warm light, H toggle)
+	if def.has("hearth"):
+		_build_cottage_hearth(bld_root, def["hearth"])
 
-	# 6. Mount standardized A8.5 fixed fixtures through shared LightingEnvironment (zero cottage hacks!)
+	# 10. Mount standardized A8.5 fixed fixtures through shared LightingEnvironment
 	for fx in def.get("fixtures", []):
 		var at = fx["at"]
 		var pos = Vector3(float(at[0]), float(at[1]), float(at[2]))
@@ -119,11 +183,11 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_SPOT_ENERGY_SCALE
 			spot.light_energy = base_e
 			spot.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			spot.spot_range = 7.5
-			spot.spot_angle = rad_to_deg(float(fx.get("angle", 0.88)))
-			spot.spot_angle_attenuation = float(fx.get("penumbra", 0.62))
-			spot.spot_attenuation = 2.0
-			spot.light_size = float(fx.get("radius", 0.06))
+			spot.spot_range = 7.8
+			spot.spot_angle = rad_to_deg(float(fx.get("angle", 0.92)))
+			spot.spot_angle_attenuation = float(fx.get("penumbra", 0.65))
+			spot.spot_attenuation = 1.85
+			spot.light_size = float(fx.get("radius", 0.08))
 			spot.shadow_enabled = bool(fx.get("shadow", false))
 			spot.shadow_bias = 0.03
 			spot.shadow_normal_bias = 1.15
@@ -139,16 +203,16 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_OMNI_ENERGY_SCALE
 			pt.light_energy = base_e
 			pt.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			pt.omni_range = 6.8
-			pt.omni_attenuation = 2.0
-			pt.light_size = float(fx.get("radius", 0.055))
+			pt.omni_range = 7.2
+			pt.omni_attenuation = 1.85
+			pt.light_size = max(0.12, float(fx.get("radius", 0.12)))
 			pt.shadow_enabled = bool(fx.get("shadow", false))
-			pt.shadow_bias = 0.035
-			pt.shadow_normal_bias = 1.1
+			pt.shadow_bias = 0.055
+			pt.shadow_normal_bias = 1.45
 			bld_root.add_child(pt)
 			lighting.register_fixed_light(pt, base_e, world_id)
 
-	# 7. Per-room Box-Projected ReflectionProbes + optional local VoxelGI volume
+	# 11. Per-room Box-Projected ReflectionProbes + optional VoxelGI
 	var probes: Array = []
 	for rm in def.get("rooms", []):
 		var rmin = Vector3(float(rm["min"][0]), float(rm["min"][1]), float(rm["min"][2]))
@@ -160,7 +224,8 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 		probe.position = rc
 		probe.size = rs + Vector3(0.2, 0.25, 0.2)
 		probe.box_projection = true
-		probe.interior = true
+		probe.interior = false
+		probe.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
 		probe.enable_shadows = true
 		probe.intensity = 1.0
 		probe.max_distance = 18.0
@@ -190,6 +255,7 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 		"instanceCount": 1,
 		"reflProbes": probes,
 		"voxelGI": vgi,
+		"outdoorsSummary": outdoors_summary,
 	}
 	mounted_buildings.append(rec)
 	return rec
@@ -197,22 +263,23 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionary) -> void:
 	var terr: Dictionary = def["terrain"]
 	var fy = float(def.get("floorY", 2.68))
+	safe_wade_min_bed_y = float(terr.get("safeWadeMinBedY", -0.18))
 
-	# A. Real HeightMapShape3D from res://assets/data/ground-height.bin (exact Blender sloped courtyard!)
 	var hpath = str(terr["heightFile"])
 	if FileAccess.file_exists(hpath):
 		var raw: PackedByteArray = FileAccess.get_file_as_bytes(hpath)
-		var g = terr["grid"] # [xmin, xmax, ymin, ymax, nx, ny] (Blender XY -> Godot X, Z=-Y)
+		var g = terr["grid"] # [xmin, xmax, ymin, ymax, nx, ny]
+		height_grid = g
 		var xmin = float(g[0]); var xmax = float(g[1])
 		var ymin = float(g[2]); var ymax = float(g[3])
 		var nx = int(g[4]); var ny = int(g[5])
 		var floats: PackedFloat32Array = raw.to_float32_array()
 		if floats.size() == nx * ny:
-			# HeightMapShape3D maps X in [-w/2..+w/2], Z in [-d/2..+d/2] where row 0 is min Z (= -ymax)!
+			height_samples = floats
 			var map_data := PackedFloat32Array()
 			map_data.resize(nx * ny)
 			for iz in range(ny):
-				var by_idx = (ny - 1) - iz # flip Y so row 0 corresponds to z_min = -ymax
+				var by_idx = (ny - 1) - iz
 				for ix in range(nx):
 					map_data[iz * nx + ix] = floats[by_idx * nx + ix]
 			var hm = HeightMapShape3D.new()
@@ -221,7 +288,7 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 			hm.map_data = map_data
 			var tbody = StaticBody3D.new()
 			tbody.name = "CoastalTerrainCollider"
-			tbody.collision_layer = 3 # Layer 1 (walk) + Layer 2 (terrain surface placement)
+			tbody.collision_layer = 3
 			tbody.collision_mask = 0
 			tbody.set_meta("surface_type", "terrain")
 			var tcs = CollisionShape3D.new()
@@ -233,8 +300,7 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 			tbody.add_child(tcs)
 			bld_root.add_child(tbody)
 
-	# B. Exact interior house floor slab (Y = 2.68) tagged surface_type="floor"
-	var hw = terr["houseRectBlenderXY"] # [w, e, s, n]
+	var hw = terr["houseRectBlenderXY"]
 	var fbody = StaticBody3D.new()
 	fbody.name = "CottageInteriorFloor"
 	fbody.collision_layer = 3
@@ -248,7 +314,6 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 	fbody.add_child(fcs)
 	bld_root.add_child(fbody)
 
-	# C. Pergola porch slab (Y = 2.68) tagged surface_type="porch"
 	var pw = terr["porchRectBlenderXY"]
 	var pbody = StaticBody3D.new()
 	pbody.name = "CottagePorchDeck"
@@ -263,7 +328,6 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 	pbody.add_child(pcs)
 	bld_root.add_child(pbody)
 
-	# D. Smooth stone-steps ramp from sloped courtyard up onto porch (matches walk.js exact slope 0.34!)
 	var rbody = StaticBody3D.new()
 	rbody.name = "CottagePorchStepsRamp"
 	rbody.collision_layer = 3
@@ -277,6 +341,515 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 	rcs.rotation.x = atan(0.34)
 	rbody.add_child(rcs)
 	bld_root.add_child(rbody)
+
+func sample_bed_height(wx: float, wz: float) -> float:
+	if height_samples.is_empty() or height_grid.size() < 6:
+		return 1.0
+	var bx = wx
+	var by = -wz
+	var xmin = float(height_grid[0]); var xmax = float(height_grid[1])
+	var ymin = float(height_grid[2]); var ymax = float(height_grid[3])
+	var nx = int(height_grid[4]); var ny = int(height_grid[5])
+	if bx < xmin or bx > xmax or by < ymin or by > ymax:
+		return -5.0
+	var gx = clamp((bx - xmin) / (xmax - xmin) * float(nx - 1), 0.0, float(nx - 1) - 0.001)
+	var gy = clamp((by - ymin) / (ymax - ymin) * float(ny - 1), 0.0, float(ny - 1) - 0.001)
+	var ix = int(gx); var iy = int(gy)
+	var fx = gx - float(ix); var fy = gy - float(iy)
+	var a = height_samples[iy * nx + ix]
+	var b = height_samples[iy * nx + ix + 1]
+	var c = height_samples[(iy + 1) * nx + ix + 1]
+	var d = height_samples[(iy + 1) * nx + ix]
+	if fx >= fy:
+		return a + fx * (b - a) + fy * (c - b)
+	return a + fx * (c - d) + fy * (d - a)
+
+func is_deep_water_pos(pos: Vector3) -> bool:
+	if not is_cottage_active or height_samples.is_empty():
+		return false
+	# Inside house or on porch is always dry
+	if pos.x >= -13.5 and pos.x <= 0.5 and pos.z >= -8.0 and pos.z <= 3.8 and pos.y >= 2.0:
+		return false
+	var bed_y = sample_bed_height(pos.x, pos.z)
+	return bed_y < safe_wade_min_bed_y
+
+func is_player_indoors(pos: Vector3) -> bool:
+	if is_cottage_active:
+		return pos.x >= -12.95 and pos.x <= 0.10 and pos.z >= -7.45 and pos.z <= 0.08 and pos.y >= 2.2 and pos.y <= 6.2
+	for b in mounted_buildings:
+		var def: Dictionary = b["def"]
+		if def.has("region"):
+			var off: Vector3 = b["offset"]
+			var rmin = def["region"]["min"]
+			var rmax = def["region"]["max"]
+			if pos.x >= off.x + float(rmin[0]) and pos.x <= off.x + float(rmax[0]) and pos.z >= off.z + float(rmin[2]) and pos.z <= off.z + float(rmax[2]):
+				return true
+	return false
+
+func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
+	var terr: Dictionary = def["terrain"]
+	var g = terr["grid"]
+	var xmin = float(g[0]); var xmax = float(g[1])
+	var ymin = float(g[2]); var ymax = float(g[3])
+	var nx = int(g[4]); var ny = int(g[5])
+	var wl = float(terr.get("waterlineY", 0.034))
+
+	# Build dense-near-shore / coarse-to-horizon coastal sea mesh (inheriting A7 water-a7.js)
+	var xs: Array = [-300.0, -90.0, -48.0]
+	var x = -34.0
+	while x <= 62.0:
+		xs.append(x)
+		x += 0.85
+	for extra_x in [72.0, 92.0, 122.0, 165.0, 225.0, 310.0, 440.0]:
+		xs.append(extra_x)
+
+	var zs: Array = [-420.0, -140.0, -72.0]
+	var z = -60.0
+	while z <= 44.0:
+		zs.append(z)
+		z += 0.90
+	for extra_z in [54.0, 74.0, 108.0, 158.0, 230.0, 320.0, 420.0]:
+		zs.append(extra_z)
+
+	var nx_m = xs.size()
+	var nz_m = zs.size()
+	var verts := PackedVector3Array()
+	verts.resize(nx_m * nz_m)
+	var idx = 0
+	for zi in range(nz_m):
+		var zv = float(zs[zi])
+		for xi in range(nx_m):
+			verts[idx] = Vector3(float(xs[xi]), wl, zv)
+			idx += 1
+
+	var indices := PackedInt32Array()
+	indices.resize((nx_m - 1) * (nz_m - 1) * 6)
+	var ii = 0
+	for zi in range(nz_m - 1):
+		for xi in range(nx_m - 1):
+			var p = zi * nx_m + xi
+			var nxt = p + nx_m
+			indices[ii] = p; indices[ii + 1] = nxt + 1; indices[ii + 2] = nxt
+			indices[ii + 3] = p; indices[ii + 4] = p + 1; indices[ii + 5] = nxt + 1
+			ii += 6
+
+	var arrays = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var am = ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+
+	var sh: Shader = load("res://shaders/coastal_ocean.gdshader")
+	var sm = ShaderMaterial.new()
+	sm.shader = sh
+	sm.set_shader_parameter("survey", Vector4(xmin, ymin, xmax, ymax))
+	sm.set_shader_parameter("waterline_y", wl)
+
+	# Upload raw float32 bathymetry directly to GPU FORMAT_RF texture
+	var hpath = str(terr["heightFile"])
+	if FileAccess.file_exists(hpath):
+		var raw = FileAccess.get_file_as_bytes(hpath)
+		if raw.size() == nx * ny * 4:
+			var himg = Image.create_from_data(nx, ny, false, Image.FORMAT_RF, raw)
+			var htex = ImageTexture.create_from_image(himg)
+			sm.set_shader_parameter("heights", htex)
+
+	var rtex = _load_tex_safe("res://assets/textures/wind-waves.png")
+	if rtex != null:
+		sm.set_shader_parameter("ripples", rtex)
+
+	var sea_mi = MeshInstance3D.new()
+	sea_mi.name = "CoastalOceanA7"
+	sea_mi.mesh = am
+	sea_mi.material_override = sm
+	sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	sea_mi.extra_cull_margin = 16.0
+	bld_root.add_child(sea_mi)
+	lighting.register_ocean_material(sm)
+
+func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
+	var terrain_sh: Shader = load("res://shaders/coastal_terrain.gdshader")
+	var rw_sh: Shader = load("res://shaders/rain_window.gdshader")
+	var t_grass = _load_tex_safe("res://assets/textures/grass.jpg")
+	var t_sand = _load_tex_safe("res://assets/textures/sand.jpg")
+	var t_trail = _load_tex_safe("res://assets/textures/trail.jpg")
+	var t_snorm = _load_tex_safe("res://assets/textures/sand-normal.jpg")
+	var t_glight = _load_tex_safe("res://assets/textures/ground-light.png")
+
+	var rw_mat = ShaderMaterial.new()
+	rw_mat.shader = rw_sh
+	rw_mat.render_priority = -2 # Always render exterior window glass BEHIND interior sheer curtains!
+	rw_mat.set_shader_parameter("rain_amount", 0.0)
+	rw_mat.set_shader_parameter("mist_amount", 0.0)
+	rw_mat.set_shader_parameter("interior_glow_strength", 0.0)
+	lighting.register_rain_window_material(rw_mat)
+	_cottage_stone_ref_mat = null
+
+	var stack: Array = [glb_root]
+	while not stack.is_empty():
+		var node = stack.pop_back()
+		if node is MeshInstance3D and node.mesh != null:
+			var nm_low = node.name.to_lower()
+			var scount = node.mesh.get_surface_count()
+			for si in range(scount):
+				var smat = node.get_active_material(si)
+				var mname = smat.resource_name.to_lower() if smat != null else ""
+				if mname == "ground" or ("cove and intertidal" in nm_low and "ground" in nm_low):
+					var tmat = ShaderMaterial.new()
+					tmat.shader = terrain_sh
+					if smat is StandardMaterial3D and smat.albedo_texture != null:
+						tmat.set_shader_parameter("base_map", smat.albedo_texture)
+						tmat.set_shader_parameter("has_base_map", 1.0)
+					else:
+						tmat.set_shader_parameter("has_base_map", 0.0)
+					if t_grass: tmat.set_shader_parameter("grass_tile", t_grass)
+					if t_sand: tmat.set_shader_parameter("sand_tile", t_sand)
+					if t_trail: tmat.set_shader_parameter("trail_tile", t_trail)
+					if t_snorm: tmat.set_shader_parameter("sand_normal", t_snorm)
+					if t_glight: tmat.set_shader_parameter("ground_light", t_glight)
+					tmat.set_shader_parameter("rain_wetness", 0.0)
+					node.set_surface_override_material(si, tmat)
+					lighting.register_terrain_material(tmat)
+				elif "casement glass" in mname or "casement glass" in nm_low:
+					node.set_surface_override_material(si, rw_mat)
+					node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				elif smat is StandardMaterial3D:
+					if mname == "footing" and _cottage_stone_ref_mat == null:
+						_cottage_stone_ref_mat = smat
+					# Guarantee zero accidental night glow on non-lamp foliage / wood / props
+					if not ("lamp" in mname or "bulb" in mname or "shade" in mname or "window light" in mname or "candle" in mname or "ember" in mname):
+						if smat.emission_enabled and smat.emission_energy_multiplier > 0.0:
+							var dup = smat.duplicate()
+							dup.emission_enabled = false
+							dup.emission_energy_multiplier = 0.0
+							node.set_surface_override_material(si, dup)
+		for c in node.get_children():
+			stack.append(c)
+
+func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
+	var data_path = str(def.get("outdoorsDataResPath", ""))
+	if data_path == "" or not FileAccess.file_exists(data_path):
+		return
+	var odata = JSON.parse_string(FileAccess.get_file_as_string(data_path))
+	if not (odata is Dictionary):
+		return
+	var glb_path = str(odata.get("glbResPath", ""))
+	if glb_path == "":
+		return
+
+	var tmp_em: Array = []
+	var proto_root = library.load_monolithic_world_glb(glb_path, tmp_em)
+	if proto_root == null:
+		return
+
+	# Collect prototypes by node name
+	var protos: Dictionary = {} # nodeName -> Array[MeshInstance3D]
+	var stack: Array = [proto_root]
+	while not stack.is_empty():
+		var n = stack.pop_back()
+		if n is MeshInstance3D and n.mesh != null:
+			protos[n.name] = n
+		for c in n.get_children():
+			stack.append(c)
+
+	var out_container = Node3D.new()
+	out_container.name = "OutdoorsA8_MultiMesh"
+	bld_root.add_child(out_container)
+
+	var node_map: Dictionary = odata.get("nodeMap", {})
+	var instances: Dictionary = odata.get("instances", {})
+	var total_instances = 0
+	var categories_mounted = 0
+
+	var no_shadow_cats = ["grass-a", "grass-b", "grass-mat", "daisies", "ivy"]
+
+	for cat in instances.keys():
+		var mats: Array = instances[cat]
+		if mats.is_empty():
+			continue
+		var target_name = str(node_map.get(cat, ""))
+		var proto: MeshInstance3D = protos.get(target_name, null)
+		if proto == null:
+			# Try prefix match if GLB exporter normalized spaces/dots
+			for pname in protos.keys():
+				if pname.replace("_", " ").to_lower() == target_name.replace("_", " ").to_lower():
+					proto = protos[pname]
+					break
+		if proto == null or proto.mesh == null:
+			continue
+
+		var mesh_copy: Mesh = proto.mesh.duplicate(true)
+		_sanitize_outdoor_mesh_materials(mesh_copy, cat)
+
+		var mm = MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh_copy
+		mm.instance_count = mats.size()
+		for i in range(mats.size()):
+			mm.set_instance_transform(i, _mat16_to_transform(mats[i]))
+
+		var mmi = MultiMeshInstance3D.new()
+		mmi.name = "A8_MM_" + str(cat)
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if (cat in no_shadow_cats) else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		out_container.add_child(mmi)
+		total_instances += mats.size()
+		categories_mounted += 1
+
+	# Mount A8 olive trees (replacing legacy cove olive silhouettes cleanly!)
+	var olives: Array = odata.get("olives", [])
+	var olive_proto: MeshInstance3D = protos.get("A8 olive-near", null)
+	if olive_proto == null:
+		for pname in protos.keys():
+			if "olive-near" in pname.to_lower() or "olive_near" in pname.to_lower():
+				olive_proto = protos[pname]
+				break
+	if olive_proto != null and not olives.is_empty():
+		var omesh: Mesh = olive_proto.mesh.duplicate(true)
+		_sanitize_outdoor_mesh_materials(omesh, "olive")
+		var omm = MultiMesh.new()
+		omm.transform_format = MultiMesh.TRANSFORM_3D
+		omm.mesh = omesh
+		omm.instance_count = olives.size()
+		for i in range(olives.size()):
+			omm.set_instance_transform(i, _mat16_to_transform(olives[i]["matrix"]))
+		var ommi = MultiMeshInstance3D.new()
+		ommi.name = "A8_MM_olives"
+		ommi.multimesh = omm
+		ommi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		ommi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		out_container.add_child(ommi)
+		total_instances += olives.size()
+		categories_mounted += 1
+
+	proto_root.free()
+	outdoors_summary = {
+		"categories": categories_mounted,
+		"totalInstances": total_instances,
+		"olives": olives.size(),
+	}
+
+func _mat16_to_transform(m: Array) -> Transform3D:
+	var bx = Vector3(float(m[0]), float(m[1]), float(m[2]))
+	var by = Vector3(float(m[4]), float(m[5]), float(m[6]))
+	var bz = Vector3(float(m[8]), float(m[9]), float(m[10]))
+	var org = Vector3(float(m[12]), float(m[13]), float(m[14]))
+	return Transform3D(Basis(bx, by, bz), org)
+
+func _sanitize_outdoor_mesh_materials(mesh: Mesh, cat: String) -> void:
+	var t_snorm = _load_tex_safe("res://assets/textures/sand-normal.jpg")
+	var t_trail = _load_tex_safe("res://assets/textures/trail.jpg")
+	for si in range(mesh.get_surface_count()):
+		var mat = mesh.surface_get_material(si)
+		if mat is StandardMaterial3D:
+			var dup: StandardMaterial3D = mat.duplicate()
+			var mname = dup.resource_name.to_lower()
+			dup.emission_enabled = false
+			dup.emission_energy_multiplier = 0.0
+			dup.vertex_color_use_as_albedo = false
+			if dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA or dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+				dup.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				dup.alpha_scissor_threshold = 0.42
+				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
+			# Keep Mediterranean olive/grass tones grounded (zero neon lime cast!)
+			if cat.begins_with("grass"):
+				dup.albedo_color = Color(0.76, 0.78, 0.62, 1.0)
+				dup.roughness = 0.88
+			elif cat in ["olive", "low-shrub", "ivy"]:
+				dup.albedo_color = Color(0.84, 0.86, 0.78, 1.0)
+				dup.roughness = 0.82
+			elif cat in ["weathered", "ledge", "steps"] or "a8 reuse" in mname:
+				# Replace A8 reuse placeholder white material with real weathered coastal stone/granite PBR!
+				if _cottage_stone_ref_mat != null and _cottage_stone_ref_mat.albedo_texture != null:
+					dup.albedo_texture = _cottage_stone_ref_mat.albedo_texture
+					dup.normal_enabled = _cottage_stone_ref_mat.normal_enabled
+					dup.normal_texture = _cottage_stone_ref_mat.normal_texture
+					dup.uv1_scale = Vector3(2.2, 2.2, 2.2)
+					dup.uv1_triplanar = true
+				elif t_trail != null:
+					dup.albedo_texture = t_trail
+					dup.uv1_triplanar = true
+					dup.uv1_scale = Vector3(0.9, 0.9, 0.9)
+				if t_snorm != null and dup.normal_texture == null:
+					dup.normal_enabled = true
+					dup.normal_texture = t_snorm
+					dup.normal_scale = 0.65
+				if cat == "steps" or "granite" in mname:
+					dup.albedo_color = Color(0.66, 0.63, 0.58, 1.0)
+					dup.roughness = 0.86
+				elif cat == "ledge" or "coast_rocks" in mname:
+					dup.albedo_color = Color(0.45, 0.44, 0.42, 1.0)
+					dup.roughness = 0.84
+				else: # weathered coastal boulders
+					dup.albedo_color = Color(0.54, 0.52, 0.48, 1.0)
+					dup.roughness = 0.86
+			mesh.surface_set_material(si, dup)
+
+func _build_cottage_rain(bld_root: Node3D) -> void:
+	var count = 2400
+	var qm = QuadMesh.new()
+	qm.size = Vector2(1.0, 1.0)
+	var sh: Shader = load("res://shaders/rain_drops.gdshader")
+	rain_drops_mat = ShaderMaterial.new()
+	rain_drops_mat.shader = sh
+	rain_drops_mat.set_shader_parameter("rain_intensity", 0.0)
+
+	var mm = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = qm
+	mm.instance_count = count
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 20260303
+	for i in range(count):
+		var seed_v = Vector3(rng.randf(), rng.randf(), rng.randf())
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY, seed_v))
+
+	rain_drops_node = MultiMeshInstance3D.new()
+	rain_drops_node.name = "CoastalRain3D"
+	rain_drops_node.multimesh = mm
+	rain_drops_node.material_override = rain_drops_mat
+	rain_drops_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rain_drops_node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	rain_drops_node.extra_cull_margin = 60.0
+	rain_drops_node.visible = false
+	bld_root.add_child(rain_drops_node)
+	lighting.register_rain_system(rain_drops_node, rain_drops_mat)
+
+func _build_cottage_hearth(bld_root: Node3D, hcfg: Dictionary) -> void:
+	hearth_enabled = bool(hcfg.get("startOn", true))
+	hearth_base_energy = float(hcfg.get("baseEnergy", 1.55))
+
+	# 1. Exact A8.5 7-tongue layered flame geometry (6 cols x 9 rows per tongue, seed in COLOR.r)
+	var tongues: Array = hcfg.get("tongues", [])
+	var cols = 6
+	var rows = 9
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+
+	for t_idx in range(tongues.size()):
+		var tg = tongues[t_idx]
+		var tx = float(tg[0]); var tz = float(tg[1]); var ty = float(tg[2])
+		var w = float(tg[3]); var h = float(tg[4]); var ang = float(tg[5])
+		var seed_c = Color(float(t_idx + 1) / 10.0, 0.0, 0.0, 1.0)
+		var base_v = verts.size()
+		for j in range(rows + 1):
+			for i in range(cols + 1):
+				var u = float(i) / float(cols)
+				var v = float(j) / float(rows)
+				var rr = (u - 0.5) * w
+				verts.append(Vector3(tx + rr * sin(ang), ty + v * h, tz + rr * cos(ang)))
+				uvs.append(Vector2(u, v))
+				colors.append(seed_c)
+				if i > 0 and j > 0:
+					var a = base_v + (j - 1) * (cols + 1) + i - 1
+					indices.append(a); indices.append(a + 1); indices.append(a + cols + 2)
+					indices.append(a); indices.append(a + cols + 2); indices.append(a + cols + 1)
+
+	var arrays = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var am = ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+
+	var fsh: Shader = load("res://shaders/hearth_fire.gdshader")
+	hearth_fire_mat = ShaderMaterial.new()
+	hearth_fire_mat.shader = fsh
+	hearth_fire_mat.set_shader_parameter("intensity", 1.0 if hearth_enabled else 0.0)
+	hearth_fire_mat.set_shader_parameter("night_boost", 0.65)
+
+	hearth_fire_mesh = MeshInstance3D.new()
+	hearth_fire_mesh.name = "HearthLayeredFlames"
+	hearth_fire_mesh.mesh = am
+	hearth_fire_mesh.material_override = hearth_fire_mat
+	hearth_fire_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hearth_fire_mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	bld_root.add_child(hearth_fire_mesh)
+	lighting.register_hearth_material(hearth_fire_mat)
+
+	# 2. Rising glowing embers (GPUParticles3D)
+	var fc = hcfg["fireCenter"]
+	hearth_embers = GPUParticles3D.new()
+	hearth_embers.name = "HearthEmbers"
+	hearth_embers.position = Vector3(float(fc[0]), float(fc[1]), float(fc[2]))
+	hearth_embers.amount = 26
+	hearth_embers.lifetime = 1.65
+	hearth_embers.randomness = 0.45
+	hearth_embers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hearth_embers.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	var pm = ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(0.14, 0.04, 0.16)
+	pm.direction = Vector3(0.0, 1.0, 0.0)
+	pm.spread = 22.0
+	pm.initial_velocity_min = 0.22
+	pm.initial_velocity_max = 0.52
+	pm.gravity = Vector3(0.0, 0.08, 0.0)
+	pm.scale_min = 0.5
+	pm.scale_max = 1.15
+	hearth_embers.process_material = pm
+	var sm = SphereMesh.new()
+	sm.radius = 0.008; sm.height = 0.016
+	var em_mat = StandardMaterial3D.new()
+	em_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	em_mat.albedo_color = Color(1.0, 0.56, 0.16, 1.0)
+	sm.material = em_mat
+	hearth_embers.draw_pass_1 = sm
+	bld_root.add_child(hearth_embers)
+
+	# 3. Warm flickering firebox light (single-state coupled with hearth_enabled; ZERO glow when OFF!)
+	var la = hcfg["lightAt"]
+	hearth_light = OmniLight3D.new()
+	hearth_light.name = "HearthFireLight"
+	hearth_light.position = Vector3(float(la[0]), float(la[1]), float(la[2]))
+	hearth_light.light_color = Color.html(str(hcfg.get("color", "#ff8d3b")))
+	hearth_light.omni_range = float(hcfg.get("range", 7.5))
+	hearth_light.omni_attenuation = 1.85
+	hearth_light.light_indirect_energy = 1.55
+	hearth_light.light_size = 0.16
+	hearth_light.shadow_enabled = false
+	bld_root.add_child(hearth_light)
+
+	set_hearth_enabled(hearth_enabled)
+
+func set_hearth_enabled(enabled: bool) -> void:
+	hearth_enabled = enabled
+	if hearth_fire_mesh != null and is_instance_valid(hearth_fire_mesh):
+		hearth_fire_mesh.visible = enabled
+	if hearth_fire_mat != null and is_instance_valid(hearth_fire_mat):
+		hearth_fire_mat.set_shader_parameter("intensity", 1.0 if enabled else 0.0)
+	if hearth_embers != null and is_instance_valid(hearth_embers):
+		hearth_embers.emitting = enabled
+		hearth_embers.visible = enabled
+	if hearth_light != null and is_instance_valid(hearth_light):
+		hearth_light.visible = enabled
+		hearth_light.light_energy = hearth_base_energy if enabled else 0.0
+
+func toggle_hearth() -> bool:
+	set_hearth_enabled(not hearth_enabled)
+	return hearth_enabled
+
+func update_environment_effects(dt: float, camera_pos: Vector3) -> void:
+	update_wind(dt)
+	# Follow camera smoothly for GPU 3D rain volume
+	if rain_drops_mat != null and is_instance_valid(rain_drops_mat):
+		rain_drops_mat.set_shader_parameter("volume_center", camera_pos)
+	# Gentle warm hearth flicker ONLY when hearth_enabled == true (strictly 0.0 when OFF!)
+	if hearth_light != null and is_instance_valid(hearth_light):
+		if hearth_enabled:
+			hearth_time += dt
+			var flick = 1.0 + 0.09 * sin(hearth_time * 7.3) + 0.05 * sin(hearth_time * 13.7) + 0.03 * cos(hearth_time * 21.1)
+			hearth_light.light_energy = hearth_base_energy * flick
+		else:
+			hearth_light.light_energy = 0.0
+			hearth_light.visible = false
 
 func _add_cottage_support_surface_colliders(node: Node) -> void:
 	if node is MeshInstance3D and node.mesh != null:
@@ -318,7 +891,11 @@ func _setup_cottage_doors(bld_root: Node3D, glb_root: Node3D, doors_cfg: Array) 
 			var base_positions: Array = []
 			for mn in matched:
 				base_positions.append(mn.position)
-			var dc = dcfg["doorCenter"]
+			var oa = dcfg.get("openAnchor", [-9.24, 3.73, -4.92])
+			var open_anchor = Vector3(float(oa[0]), float(oa[1]), float(oa[2]))
+			var cd = dcfg.get("closedSlideDelta", [0.0, 0.0, 1.18])
+			var closed_delta = Vector3(float(cd[0]), float(cd[1]), float(cd[2]))
+
 			var body = StaticBody3D.new()
 			body.name = str(dcfg["id"]) + "_Collider"
 			body.collision_layer = 1
@@ -329,21 +906,20 @@ func _setup_cottage_doors(bld_root: Node3D, glb_root: Node3D, doors_cfg: Array) 
 			var csz = dcfg["colliderSize"]
 			b.size = Vector3(float(csz[0]), float(csz[1]), float(csz[2]))
 			cs.shape = b
+			cs.disabled = false # ALWAYS ENABLED in BOTH open and closed states!
 			body.add_child(cs)
-			var closed_pos = Vector3(float(dc[0]), float(dc[1]), float(dc[2]))
-			var delta_arr = dcfg["openSlideDelta"]
-			var slide_delta = Vector3(float(delta_arr[0]), float(delta_arr[1]), float(delta_arr[2]))
 			bld_root.add_child(body)
-			var start_open = bool(dcfg.get("startOpen", true))
+
 			var rec = {
 				"id": str(dcfg["id"]),
 				"label": str(dcfg.get("label", "移门")),
 				"kind": "pocket_slide",
-				"anchorPos": closed_pos,
+				"openAnchor": open_anchor,
+				"closedDelta": closed_delta,
+				"interactPos": open_anchor + closed_delta, # doorway center for E proximity
 				"nodes": matched,
 				"basePositions": base_positions,
-				"slideDelta": slide_delta,
-				"isOpen": start_open,
+				"isOpen": bool(dcfg.get("startOpen", true)),
 				"body": body,
 				"shape": cs,
 			}
@@ -355,6 +931,16 @@ func _setup_cottage_doors(bld_root: Node3D, glb_root: Node3D, doors_cfg: Array) 
 			pivot.name = str(dcfg["id"]) + "_Hinge"
 			pivot.position = Vector3(float(h[0]), float(h[1]), float(h[2]))
 			bld_root.add_child(pivot)
+
+			# Reparent actual visual front-door meshes under hinge pivot (rest pose = OPEN at openYaw=0.0!)
+			var hints: Array = dcfg.get("nodeHints", [])
+			var matched_vis: Array = []
+			if not hints.is_empty():
+				_find_nodes_by_prefixes(glb_root, hints, matched_vis)
+				for vn in matched_vis:
+					if vn is Node3D and vn.get_parent() != null:
+						vn.reparent(pivot, true)
+
 			var body = StaticBody3D.new()
 			body.name = str(dcfg["id"]) + "_Collider"
 			body.collision_layer = 1
@@ -367,37 +953,21 @@ func _setup_cottage_doors(bld_root: Node3D, glb_root: Node3D, doors_cfg: Array) 
 			cs.shape = b
 			var lc = dcfg["leafCenterLocal"]
 			cs.position = Vector3(float(lc[0]), float(lc[1]), float(lc[2]))
+			cs.disabled = false # ALWAYS ENABLED in BOTH open and closed states!
 			body.add_child(cs)
 			pivot.add_child(body)
-			var found_door: Array = []
-			_find_nodes_by_prefixes(glb_root, [str(dcfg.get("nodeHint", "door"))], found_door)
-			var door_vis = null
-			for fd in found_door:
-				if fd.name.to_lower() == "door":
-					door_vis = fd
-					break
-			if door_vis == null:
-				var mi = MeshInstance3D.new()
-				var bm = BoxMesh.new()
-				bm.size = Vector3(float(lsz[0]), float(lsz[1]), float(lsz[2]))
-				mi.mesh = bm
-				mi.position = cs.position
-				var dm = StandardMaterial3D.new()
-				dm.albedo_color = Color.html("#3d5a58")
-				dm.roughness = 0.62
-				mi.material_override = dm
-				mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-				pivot.add_child(mi)
+
 			var rec = {
 				"id": str(dcfg["id"]),
 				"label": str(dcfg.get("label", "门")),
 				"kind": "hinged",
 				"pivot": pivot,
-				"openYaw": float(dcfg.get("openYaw", 1.48)),
-				"closedYaw": float(dcfg.get("closedYaw", 0.0)),
+				"openYaw": float(dcfg.get("openYaw", 0.0)),
+				"closedYaw": float(dcfg.get("closedYaw", -1.5708)),
 				"isOpen": bool(dcfg.get("startOpen", true)),
 				"body": body,
 				"shape": cs,
+				"visualCount": matched_vis.size(),
 			}
 			_apply_door_state(rec)
 			interactive_doors.append(rec)
@@ -411,19 +981,21 @@ func _find_nodes_by_prefixes(node: Node, prefixes: Array, out: Array) -> void:
 		_find_nodes_by_prefixes(c, prefixes, out)
 
 func _apply_door_state(d: Dictionary) -> void:
+	# TE-G03 CRITICAL FIX: Collision shape is NEVER disabled! Door panel always collides at its true world pose.
+	if d.has("shape") and is_instance_valid(d["shape"]):
+		d["shape"].disabled = false
 	if d["kind"] == "pocket_slide":
-		var off: Vector3 = d["slideDelta"] if bool(d["isOpen"]) else Vector3.ZERO
+		# Rest pose in GLB is OPEN inside the wall pocket; CLOSED slides into doorway by closedDelta
+		var off: Vector3 = Vector3.ZERO if bool(d["isOpen"]) else d["closedDelta"]
 		for i in range(d["nodes"].size()):
 			var n = d["nodes"][i]
 			if is_instance_valid(n):
 				n.position = d["basePositions"][i] + off
 		if is_instance_valid(d["body"]):
-			d["body"].position = d["anchorPos"] + off
+			d["body"].position = d["openAnchor"] + off
 	else:
 		if is_instance_valid(d["pivot"]):
 			d["pivot"].rotation.y = d["openYaw"] if bool(d["isOpen"]) else d["closedYaw"]
-	if d.has("shape") and is_instance_valid(d["shape"]):
-		d["shape"].disabled = bool(d["isOpen"])
 
 func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String) -> Dictionary:
 	var instances: Array = def["instances"].duplicate(true)
@@ -487,8 +1059,6 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		var z0 = float(rect[2]); var z1 = float(rect[3])
 		var dx = max(0.05, abs(x1 - x0))
 		var dz = max(0.05, abs(z1 - z0))
-		# Thin structural walls get full 3.1m height; compact interior furniture blocks get waist height (0.72m)
-		# so tabletops above 0.74m remain open air for valid item placement while still blocking player walk!
 		var is_wall_slab = (dx < 0.35 or dz < 0.35 or max(dx, dz) > 3.2)
 		var h = 3.1 if is_wall_slab else 0.72
 		var cs = CollisionShape3D.new()
@@ -624,7 +1194,7 @@ func _register_door_hinges(entry_bay: Node3D) -> void:
 			b.size = Vector3(1.16, 2.34, 0.08)
 			cs.shape = b
 			cs.position = Vector3(0.58, 1.18, 0.0)
-			cs.disabled = true
+			cs.disabled = false # ALWAYS ENABLED even when open!
 			sb.add_child(cs)
 			c.add_child(sb)
 			interactive_doors.append({
@@ -639,26 +1209,73 @@ func _register_door_hinges(entry_bay: Node3D) -> void:
 				"shape": cs,
 			})
 
-func toggle_nearest_door(player_pos: Vector3, max_dist: float = 3.5) -> String:
+func toggle_nearest_door_or_window(player_pos: Vector3, max_dist: float = 3.5) -> String:
 	var best = null
 	var best_d = max_dist
 	for d in interactive_doors:
-		var pos: Vector3 = d["anchorPos"] if d["kind"] == "pocket_slide" else d["pivot"].global_position
+		var pos: Vector3 = d["interactPos"] if d["kind"] == "pocket_slide" else d["pivot"].global_position
 		var dist = pos.distance_to(player_pos)
 		if dist < best_d:
 			best_d = dist
 			best = d
+	if is_cottage_active:
+		var sw_dist = sea_window_anchor.distance_to(player_pos)
+		if sw_dist < best_d and sw_dist < 2.8:
+			sea_window_open = not sea_window_open
+			return "观海窗 " + ("已微开（海浪声更清晰）" if sea_window_open else "已关闭")
 	if best == null:
-		return "附近无可交互门"
+		return "附近无可交互门窗"
 	best["isOpen"] = not bool(best["isOpen"])
 	_apply_door_state(best)
-	lighting.refresh_reflection_probes()
+	lighting.trigger_probe_refresh()
 	return str(best["label"]) + (" 已打开" if best["isOpen"] else " 已关闭")
+
+func toggle_nearest_door(player_pos: Vector3, max_dist: float = 3.5) -> String:
+	return toggle_nearest_door_or_window(player_pos, max_dist)
+
+func is_front_door_open() -> bool:
+	for d in interactive_doors:
+		if str(d["id"]) == "cottage_front_door" or str(d["id"]).begins_with("entry_door_"):
+			return bool(d["isOpen"])
+	return false
+
+func set_door_open_by_id(door_id: String, open_state: bool) -> bool:
+	for d in interactive_doors:
+		if str(d["id"]) == door_id:
+			d["isOpen"] = open_state
+			_apply_door_state(d)
+			return true
+	return false
 
 func set_all_doors_open(open_state: bool) -> void:
 	for d in interactive_doors:
 		d["isOpen"] = open_state
 		_apply_door_state(d)
+
+func get_doors_state_dict() -> Dictionary:
+	var res = {}
+	for d in interactive_doors:
+		res[str(d["id"])] = bool(d["isOpen"])
+	return res
+
+func apply_doors_state_dict(dmap: Dictionary) -> void:
+	for d in interactive_doors:
+		var did = str(d["id"])
+		if dmap.has(did):
+			d["isOpen"] = bool(dmap[did])
+			_apply_door_state(d)
+
+func find_nearest_seat(player_pos: Vector3, max_dist: float = 2.8) -> Dictionary:
+	var best = {}
+	var best_d = max_dist
+	for s in seating_spots:
+		var a = s["anchor"]
+		var ap = Vector3(float(a[0]), float(a[1]), float(a[2]))
+		var dist = Vector2(player_pos.x - ap.x, player_pos.z - ap.z).length()
+		if dist < best_d:
+			best_d = dist
+			best = s
+	return best
 
 func _add_raycast_surface_colliders(node: Node3D, surface_type: String) -> void:
 	for child in node.get_children():

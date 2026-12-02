@@ -1,8 +1,9 @@
 {
   "id": "cottage_a87_phase1",
-  "label": "海边小屋 · 一期迁移 (A8.5/A8.7)",
+  "label": "海边小屋 · 完整环境 (TE-G03)",
   "kind": "monolithic_glb",
   "glbResPath": "res://assets/glb/cottage_a87_phase1.glb",
+  "outdoorsDataResPath": "res://assets/data/cottage_outdoors_a8.json",
   "floorY": 2.68,
   "eyeHeight": 1.64,
   "region": {
@@ -74,11 +75,13 @@
       -3.055
     ],
     "walkBoundsBlenderXY": [
-      -24.0,
+      -22.0,
       14.0,
-      -24.0,
-      26.0
-    ]
+      -22.0,
+      22.0
+    ],
+    "waterlineY": 0.034,
+    "safeWadeMinBedY": -0.18
   },
   "colliders": [
     [
@@ -392,24 +395,29 @@
     {
       "id": "cottage_front_door",
       "label": "小屋前门",
-      "nodeHint": "door",
+      "kind": "hinged",
+      "nodeHints": [
+        "A85 | retained Sash | Porch elevation · Sea green",
+        "Sash | fitted brass lever set",
+        "Sash | Porch elevation · Warm wood"
+      ],
       "hinge": [
-        -7.0,
+        -6.97,
         2.68,
-        0.0
+        -0.01
       ],
       "leafSize": [
-        1.06,
-        2.18,
-        0.07
+        0.09,
+        2.16,
+        1.0
       ],
       "leafCenterLocal": [
-        0.53,
-        1.09,
-        0.0
+        0.0,
+        1.08,
+        -0.5
       ],
-      "openYaw": 1.48,
-      "closedYaw": 0.0,
+      "openYaw": 0.0,
+      "closedYaw": -1.5708,
       "startOpen": true
     },
     {
@@ -424,27 +432,526 @@
         "A85 | pull finger recess",
         "A85 | recessed door panels"
       ],
-      "doorCenter": [
-        -9.12,
-        3.78,
-        -3.73
+      "openAnchor": [
+        -9.24,
+        3.73,
+        -4.92
       ],
-      "closedPosOffset": [
+      "closedSlideDelta": [
         0.0,
         0.0,
-        0.0
-      ],
-      "openSlideDelta": [
-        0.0,
-        0.0,
-        0.96
+        1.18
       ],
       "colliderSize": [
         0.14,
-        2.2,
-        1.08
+        2.16,
+        1.12
       ],
       "startOpen": true
+    }
+  ],
+  "windows": [
+    {
+      "id": "front-alcove",
+      "label": "Porch elevation",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -11.4695,
+            4.0865,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.9830000000000001
+          ]
+        },
+        {
+          "center": [
+            -11.4695,
+            4.8575,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -10.6705,
+            4.0865,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.9830000000000001
+          ]
+        },
+        {
+          "center": [
+            -10.6705,
+            4.8575,
+            0.008
+          ],
+          "size": [
+            0.7349999999999999,
+            0.43499999999999983
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-living",
+      "label": "Porch elevation",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -3.7569999999999997,
+            4.1215,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            1.1929999999999996
+          ]
+        },
+        {
+          "center": [
+            -3.7569999999999997,
+            4.9975000000000005,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            0.43500000000000005
+          ]
+        },
+        {
+          "center": [
+            -2.173,
+            4.1215,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            1.1929999999999996
+          ]
+        },
+        {
+          "center": [
+            -2.173,
+            4.9975000000000005,
+            0.008
+          ],
+          "size": [
+            1.5199999999999996,
+            0.43500000000000005
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "label": "Sea elevation",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            0.008,
+            4.1315,
+            -2.5205
+          ],
+          "size": [
+            2.215,
+            1.2730000000000001
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            5.0475,
+            -2.5205
+          ],
+          "size": [
+            2.215,
+            0.4349999999999996
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            4.1315,
+            -4.7995
+          ],
+          "size": [
+            2.215,
+            1.2730000000000001
+          ]
+        },
+        {
+          "center": [
+            0.008,
+            5.0475,
+            -4.7995
+          ],
+          "size": [
+            2.215,
+            0.4349999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom-north",
+      "label": "Kitchen elevation",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "closed": true,
+      "room": "bedroom",
+      "panes": [
+        {
+          "center": [
+            -11.512,
+            4.3065,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.6230000000000002
+          ]
+        },
+        {
+          "center": [
+            -11.512,
+            4.897500000000001,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.43500000000000005
+          ]
+        },
+        {
+          "center": [
+            -10.818,
+            4.3065,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.6230000000000002
+          ]
+        },
+        {
+          "center": [
+            -10.818,
+            4.897500000000001,
+            -7.358
+          ],
+          "size": [
+            0.6300000000000003,
+            0.43500000000000005
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen elevation",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "closed": true,
+      "room": "main",
+      "panes": [
+        {
+          "center": [
+            -5.6845,
+            4.2615,
+            -7.358
+          ],
+          "size": [
+            1.085,
+            0.6730000000000003
+          ]
+        },
+        {
+          "center": [
+            -5.6845,
+            4.8775,
+            -7.358
+          ],
+          "size": [
+            1.085,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -4.535500000000001,
+            4.2615,
+            -7.358
+          ],
+          "size": [
+            1.084999999999999,
+            0.6730000000000003
+          ]
+        },
+        {
+          "center": [
+            -4.535500000000001,
+            4.8775,
+            -7.358
+          ],
+          "size": [
+            1.084999999999999,
+            0.43499999999999983
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom-west",
+      "label": "Garden elevation",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "closed": true,
+      "room": "bedroom",
+      "panes": [
+        {
+          "center": [
+            -12.857999999999999,
+            4.1215,
+            -3.9755
+          ],
+          "size": [
+            0.9249999999999998,
+            0.9729999999999999
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.8875,
+            -3.9755
+          ],
+          "size": [
+            0.9249999999999998,
+            0.43499999999999983
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.1215,
+            -4.964499999999999
+          ],
+          "size": [
+            0.9249999999999998,
+            0.9729999999999999
+          ]
+        },
+        {
+          "center": [
+            -12.857999999999999,
+            4.8875,
+            -4.964499999999999
+          ],
+          "size": [
+            0.9249999999999998,
+            0.43499999999999983
+          ]
+        }
+      ]
+    }
+  ],
+  "seaWindowInteractive": {
+    "id": "cottage_sea_window",
+    "label": "观海窗",
+    "anchor": [
+      -0.35,
+      4.1,
+      -2.52
+    ],
+    "startOpen": false
+  },
+  "hearth": {
+    "id": "cottage_hearth",
+    "label": "海边壁炉",
+    "lightAt": [
+      -8.62,
+      3.22,
+      -5.82
+    ],
+    "fireCenter": [
+      -8.81,
+      3.05,
+      -5.83
+    ],
+    "color": "#ff8d3b",
+    "baseEnergy": 1.55,
+    "range": 7.5,
+    "startOn": true,
+    "tongues": [
+      [
+        -8.715,
+        -5.96,
+        2.95,
+        0.127,
+        0.32,
+        0.2
+      ],
+      [
+        -8.816,
+        -5.715,
+        2.953,
+        0.14,
+        0.41,
+        2.2
+      ],
+      [
+        -8.791,
+        -5.84,
+        2.971,
+        0.145,
+        0.43,
+        -0.41
+      ],
+      [
+        -8.9,
+        -5.894,
+        2.943,
+        0.152,
+        0.38,
+        1.84
+      ],
+      [
+        -8.853,
+        -5.671,
+        2.947,
+        0.102,
+        0.27,
+        4.3
+      ],
+      [
+        -8.754,
+        -5.756,
+        2.973,
+        0.131,
+        0.33,
+        2.83
+      ],
+      [
+        -8.88,
+        -6.005,
+        2.937,
+        0.095,
+        0.26,
+        5.41
+      ]
+    ]
+  },
+  "seating": [
+    {
+      "id": "window_bench",
+      "label": "观海窗榻",
+      "anchor": [
+        -0.65,
+        3.15,
+        -2.55
+      ],
+      "sitEye": [
+        -0.58,
+        3.88,
+        -2.55
+      ],
+      "lookAt": [
+        8.5,
+        2.4,
+        -2.55
+      ],
+      "standPos": [
+        -1.35,
+        2.68,
+        -2.55
+      ]
+    },
+    {
+      "id": "living_sofa",
+      "label": "客厅布艺沙发",
+      "anchor": [
+        -2.75,
+        3.1,
+        -2.15
+      ],
+      "sitEye": [
+        -2.75,
+        3.86,
+        -2.15
+      ],
+      "lookAt": [
+        -8.4,
+        3.35,
+        -5.6
+      ],
+      "standPos": [
+        -3.1,
+        2.68,
+        -2.95
+      ]
+    },
+    {
+      "id": "porch_chair",
+      "label": "门廊木椅",
+      "anchor": [
+        -4.9,
+        3.1,
+        1.55
+      ],
+      "sitEye": [
+        -4.9,
+        3.85,
+        1.55
+      ],
+      "lookAt": [
+        6.0,
+        1.9,
+        4.8
+      ],
+      "standPos": [
+        -5.65,
+        2.68,
+        1.45
+      ]
     }
   ],
   "fixtures": [
@@ -456,8 +963,8 @@
         -4.045
       ],
       "color": "#ffb878",
-      "intensity": 0.82,
-      "radius": 0.055,
+      "intensity": 0.72,
+      "radius": 0.08,
       "type": "omni",
       "shadow": false
     },
@@ -469,23 +976,10 @@
         -4.64
       ],
       "color": "#ffe2c1",
-      "intensity": 8.2,
-      "radius": 0.045,
+      "intensity": 5.8,
+      "radius": 0.08,
       "type": "omni",
       "shadow": true
-    },
-    {
-      "id": "cottage_hearth",
-      "at": [
-        -8.73,
-        3.15,
-        -5.82
-      ],
-      "color": "#ffbd86",
-      "intensity": 1.35,
-      "radius": 0.055,
-      "type": "omni",
-      "shadow": false
     },
     {
       "id": "cottage_porch",
@@ -495,8 +989,8 @@
         1.55
       ],
       "color": "#ffe5c6",
-      "intensity": 5.9,
-      "radius": 0.045,
+      "intensity": 4.4,
+      "radius": 0.08,
       "type": "omni",
       "shadow": true
     },
@@ -508,8 +1002,8 @@
         -6.28
       ],
       "color": "#ffe4c7",
-      "intensity": 5.1,
-      "radius": 0.055,
+      "intensity": 2.9,
+      "radius": 0.08,
       "type": "omni",
       "shadow": true
     },
@@ -521,8 +1015,8 @@
         -0.51
       ],
       "color": "#ffe6c9",
-      "intensity": 4.9,
-      "radius": 0.055,
+      "intensity": 3.4,
+      "radius": 0.08,
       "type": "omni",
       "shadow": false
     },
@@ -534,10 +1028,10 @@
         -5.8
       ],
       "color": "#ffe4c6",
-      "intensity": 5.45,
-      "radius": 0.055,
+      "intensity": 3.9,
+      "radius": 0.08,
       "type": "omni",
-      "shadow": true
+      "shadow": false
     },
     {
       "id": "cottage_reading",
@@ -547,7 +1041,7 @@
         -0.62
       ],
       "color": "#ffdda9",
-      "intensity": 8.1,
+      "intensity": 4.6,
       "radius": 0.1,
       "type": "spot",
       "shadow": true,
@@ -556,8 +1050,8 @@
         2.562,
         -1.58
       ],
-      "angle": 0.88,
-      "penumbra": 0.62
+      "angle": 0.92,
+      "penumbra": 0.65
     },
     {
       "id": "cottage_sink-task",
@@ -567,7 +1061,7 @@
         -7.04
       ],
       "color": "#ffe5c7",
-      "intensity": 3.9,
+      "intensity": 2.8,
       "radius": 0.14,
       "type": "spot",
       "shadow": false,
@@ -576,8 +1070,8 @@
         3.166,
         -6.38
       ],
-      "angle": 0.88,
-      "penumbra": 0.62
+      "angle": 0.92,
+      "penumbra": 0.65
     },
     {
       "id": "cottage_prep-task",
@@ -587,7 +1081,7 @@
         -6.97
       ],
       "color": "#ffe4c2",
-      "intensity": 1.75,
+      "intensity": 1.6,
       "radius": 0.13,
       "type": "spot",
       "shadow": false,
@@ -596,8 +1090,8 @@
         2.45,
         -5.83
       ],
-      "angle": 0.88,
-      "penumbra": 0.62
+      "angle": 0.92,
+      "penumbra": 0.65
     }
   ],
   "spawnPose": {
@@ -637,16 +1131,28 @@
         -5.55
       ]
     },
-    "kitchen_dining_view": {
+    "kitchen_hearth_view": {
       "pos": [
-        -1.85,
-        4.3,
-        -2.1
+        -2.65,
+        4.24,
+        -2.55
       ],
       "look": [
-        -6.2,
-        3.55,
-        -5.6
+        -8.55,
+        3.38,
+        -5.78
+      ]
+    },
+    "courtyard_shore_view": {
+      "pos": [
+        -3.6,
+        4.45,
+        7.6
+      ],
+      "look": [
+        4.5,
+        1.4,
+        -2.2
       ]
     },
     "courtyard_exterior": {
@@ -659,6 +1165,18 @@
         -5.54,
         3.85,
         0.98
+      ]
+    },
+    "rain_window_closeup": {
+      "pos": [
+        -1.28,
+        4.16,
+        -2.62
+      ],
+      "look": [
+        1.8,
+        3.82,
+        -2.42
       ]
     },
     "coast_approach": {
@@ -674,38 +1192,6 @@
       ]
     }
   },
-  "courtyardProps": [
-    {
-      "asset": "shared_cove_olive_tree",
-      "at": [
-        -11.2,
-        2.35,
-        3.25
-      ],
-      "yaw": 0.6,
-      "scale": 1.15
-    },
-    {
-      "asset": "shared_cove_olive_tree",
-      "at": [
-        -1.35,
-        1.55,
-        11.4
-      ],
-      "yaw": 2.1,
-      "scale": 1.25
-    },
-    {
-      "asset": "shared_cove_olive_tree",
-      "at": [
-        1.75,
-        2.25,
-        -9.4
-      ],
-      "yaw": 1.2,
-      "scale": 1.1
-    }
-  ],
   "sampleLuminaires": [
     {
       "id": "cottage-table-1",

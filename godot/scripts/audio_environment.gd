@@ -1,0 +1,254 @@
+extends Node3D
+class_name AudioEnvironment
+
+# TE-G03 Coastal & Hearth Spatial Ambient Audio Controller.
+# - Loads 100% CC0 original seamless WAV loops from res://assets/audio/ (detached-safe).
+# - Real Godot AudioServer bus architecture:
+#     * Master -> AmbienceOutdoor (with live AudioEffectLowPassFilter driven by indoor/outdoor + door/window open state!)
+#     * Master -> AmbienceIndoor  (hearth crackle + rain on window glass)
+# - Weather-coupled crossfades (day / overcast / night rainstorm), M mute toggle, volume control, save/restore.
+
+var muted: bool = false
+var master_volume: float = 0.85
+var outdoor_bus_idx: int = -1
+var indoor_bus_idx: int = -1
+var lowpass_fx: AudioEffectLowPassFilter = null
+
+var ocean_player: AudioStreamPlayer3D
+var wind_player: AudioStreamPlayer
+var rain_ext_player: AudioStreamPlayer
+var rain_glass_player: AudioStreamPlayer3D
+var hearth_player: AudioStreamPlayer3D
+
+var current_cutoff_hz: float = 18000.0
+var current_outdoor_db: float = 0.0
+var loaded_streams: Dictionary = {}
+var last_state: Dictionary = {}
+
+func setup() -> void:
+	_ensure_buses()
+	_build_players()
+	_apply_master_bus()
+
+func _ensure_buses() -> void:
+	outdoor_bus_idx = AudioServer.get_bus_index("AmbienceOutdoor")
+	if outdoor_bus_idx == -1:
+		AudioServer.add_bus()
+		outdoor_bus_idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(outdoor_bus_idx, "AmbienceOutdoor")
+		AudioServer.set_bus_send(outdoor_bus_idx, "Master")
+	# Ensure a single LowPassFilter effect on AmbienceOutdoor
+	lowpass_fx = null
+	for i in range(AudioServer.get_bus_effect_count(outdoor_bus_idx)):
+		var fx = AudioServer.get_bus_effect(outdoor_bus_idx, i)
+		if fx is AudioEffectLowPassFilter:
+			lowpass_fx = fx
+			break
+	if lowpass_fx == null:
+		lowpass_fx = AudioEffectLowPassFilter.new()
+		lowpass_fx.cutoff_hz = 18000.0
+		lowpass_fx.resonance = 0.45
+		AudioServer.add_bus_effect(outdoor_bus_idx, lowpass_fx)
+
+	indoor_bus_idx = AudioServer.get_bus_index("AmbienceIndoor")
+	if indoor_bus_idx == -1:
+		AudioServer.add_bus()
+		indoor_bus_idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(indoor_bus_idx, "AmbienceIndoor")
+		AudioServer.set_bus_send(indoor_bus_idx, "Master")
+
+func _load_wav_loop(res_path: String) -> AudioStreamWAV:
+	# Try ResourceLoader first; fall back to direct PCM16 WAV parser for detached PCK safety
+	if ResourceLoader.exists(res_path):
+		var res = ResourceLoader.load(res_path)
+		if res is AudioStreamWAV:
+			var dup: AudioStreamWAV = res.duplicate()
+			dup.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			dup.loop_begin = 0
+			var bytes_per_sample = 2 if dup.format == AudioStreamWAV.FORMAT_16_BITS else 1
+			var ch = 2 if dup.stereo else 1
+			dup.loop_end = int(dup.data.size() / max(1, bytes_per_sample * ch))
+			return dup
+	var bytes = FileAccess.get_file_as_bytes(res_path)
+	if bytes.size() < 44:
+		return null
+	var sr = bytes.decode_u32(24)
+	var ch = bytes.decode_u16(22)
+	# Locate "data" subchunk
+	var offset = 12
+	var data_offset = 44
+	var data_size = bytes.size() - 44
+	while offset + 8 <= bytes.size():
+		var tag = bytes.slice(offset, offset + 4).get_string_from_ascii()
+		var sz = bytes.decode_u32(offset + 4)
+		if tag == "data":
+			data_offset = offset + 8
+			data_size = min(sz, bytes.size() - data_offset)
+			break
+		offset += 8 + sz
+	var wav = AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = sr
+	wav.stereo = (ch == 2)
+	wav.data = bytes.slice(data_offset, data_offset + data_size)
+	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wav.loop_begin = 0
+	wav.loop_end = int(data_size / max(1, 2 * ch))
+	return wav
+
+func _build_players() -> void:
+	var s_ocean = _load_wav_loop("res://assets/audio/ocean_surf.wav")
+	var s_wind = _load_wav_loop("res://assets/audio/coastal_wind.wav")
+	var s_rain_ext = _load_wav_loop("res://assets/audio/rain_exterior.wav")
+	var s_rain_glass = _load_wav_loop("res://assets/audio/rain_on_glass.wav")
+	var s_hearth = _load_wav_loop("res://assets/audio/hearth_crackle.wav")
+
+	loaded_streams = {
+		"ocean_surf": s_ocean != null,
+		"coastal_wind": s_wind != null,
+		"rain_exterior": s_rain_ext != null,
+		"rain_on_glass": s_rain_glass != null,
+		"hearth_crackle": s_hearth != null,
+	}
+
+	ocean_player = AudioStreamPlayer3D.new()
+	ocean_player.name = "OceanSurf3D"
+	ocean_player.bus = "AmbienceOutdoor"
+	ocean_player.stream = s_ocean
+	ocean_player.position = Vector3(11.0, 1.2, -2.5)
+	ocean_player.unit_size = 16.0
+	ocean_player.max_distance = 65.0
+	ocean_player.volume_db = -8.0
+	add_child(ocean_player)
+	if s_ocean:
+		ocean_player.play()
+
+	wind_player = AudioStreamPlayer.new()
+	wind_player.name = "CoastalWind"
+	wind_player.bus = "AmbienceOutdoor"
+	wind_player.stream = s_wind
+	wind_player.volume_db = -18.0
+	add_child(wind_player)
+	if s_wind:
+		wind_player.play()
+
+	rain_ext_player = AudioStreamPlayer.new()
+	rain_ext_player.name = "RainExterior"
+	rain_ext_player.bus = "AmbienceOutdoor"
+	rain_ext_player.stream = s_rain_ext
+	rain_ext_player.volume_db = -80.0
+	add_child(rain_ext_player)
+	if s_rain_ext:
+		rain_ext_player.play()
+
+	rain_glass_player = AudioStreamPlayer3D.new()
+	rain_glass_player.name = "RainOnGlass3D"
+	rain_glass_player.bus = "AmbienceIndoor"
+	rain_glass_player.stream = s_rain_glass
+	rain_glass_player.position = Vector3(-0.35, 4.10, -2.52)
+	rain_glass_player.unit_size = 7.5
+	rain_glass_player.max_distance = 22.0
+	rain_glass_player.volume_db = -80.0
+	add_child(rain_glass_player)
+	if s_rain_glass:
+		rain_glass_player.play()
+
+	hearth_player = AudioStreamPlayer3D.new()
+	hearth_player.name = "HearthCrackle3D"
+	hearth_player.bus = "AmbienceIndoor"
+	hearth_player.stream = s_hearth
+	hearth_player.position = Vector3(-8.73, 3.15, -5.82)
+	hearth_player.unit_size = 4.2
+	hearth_player.max_distance = 16.0
+	hearth_player.volume_db = -80.0
+	add_child(hearth_player)
+	if s_hearth:
+		hearth_player.play()
+
+func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool) -> void:
+	# Indoor vs outdoor acoustic occlusion + door/window openness
+	var openness = 1.0
+	if is_indoors:
+		openness = 0.0
+		if front_door_open:
+			openness += 0.34
+		if sea_window_open:
+			openness += 0.42
+		openness = clamp(openness, 0.0, 0.85)
+
+	var target_cutoff = lerpf(640.0, 18000.0, openness * openness)
+	var target_out_db = lerpf(-11.5, 0.0, openness)
+	var k = clamp(delta * 5.0, 0.0, 1.0)
+	current_cutoff_hz = lerpf(current_cutoff_hz, target_cutoff, k)
+	current_outdoor_db = lerpf(current_outdoor_db, target_out_db, k)
+
+	if lowpass_fx != null:
+		lowpass_fx.cutoff_hz = current_cutoff_hz
+	if outdoor_bus_idx >= 0:
+		AudioServer.set_bus_volume_db(outdoor_bus_idx, current_outdoor_db)
+
+	# Weather-driven layer gains
+	var ocean_db = -7.5
+	var wind_db = -21.0
+	var rain_ext_db = -80.0
+	var rain_glass_db = -80.0
+	if weather == "overcast":
+		ocean_db = -6.0
+		wind_db = -14.5
+		rain_ext_db = -16.0
+		rain_glass_db = -18.0 if is_indoors else -26.0
+	elif weather == "night":
+		ocean_db = -4.2
+		wind_db = -10.5
+		rain_ext_db = -7.5
+		rain_glass_db = -9.5 if is_indoors else -19.0
+
+	var hearth_db = -80.0
+	if active_cottage and hearth_on:
+		hearth_db = -7.2 if is_indoors else -18.5
+
+	ocean_player.volume_db = lerpf(ocean_player.volume_db, ocean_db, k)
+	wind_player.volume_db = lerpf(wind_player.volume_db, wind_db, k)
+	rain_ext_player.volume_db = lerpf(rain_ext_player.volume_db, rain_ext_db, k)
+	rain_glass_player.volume_db = lerpf(rain_glass_player.volume_db, rain_glass_db, k)
+	hearth_player.volume_db = lerpf(hearth_player.volume_db, hearth_db, clamp(delta * 8.0, 0.0, 1.0))
+
+	last_state = {
+		"muted": muted,
+		"masterVolume": snapped(master_volume, 0.01),
+		"isIndoors": is_indoors,
+		"frontDoorOpen": front_door_open,
+		"seaWindowOpen": sea_window_open,
+		"hearthOn": hearth_on,
+		"outdoorLowpassHz": snapped(current_cutoff_hz, 1.0),
+		"outdoorBusDb": snapped(current_outdoor_db, 0.1),
+		"hearthDb": snapped(hearth_player.volume_db, 0.1),
+		"rainGlassDb": snapped(rain_glass_player.volume_db, 0.1),
+		"loadedStreams": loaded_streams,
+	}
+
+func toggle_mute() -> bool:
+	muted = not muted
+	_apply_master_bus()
+	return muted
+
+func set_master_volume(vol: float) -> void:
+	master_volume = clamp(vol, 0.0, 1.0)
+	_apply_master_bus()
+
+func _apply_master_bus() -> void:
+	var master_idx = AudioServer.get_bus_index("Master")
+	if master_idx >= 0:
+		AudioServer.set_bus_mute(master_idx, muted)
+		AudioServer.set_bus_volume_db(master_idx, linear_to_db(max(master_volume, 0.0001)))
+
+func get_state_dict() -> Dictionary:
+	return {
+		"muted": muted,
+		"masterVolume": snapped(master_volume, 0.02),
+	}
+
+func apply_state_dict(d: Dictionary) -> void:
+	muted = bool(d.get("muted", false))
+	master_volume = clamp(float(d.get("masterVolume", 0.85)), 0.0, 1.0)
+	_apply_master_bus()
