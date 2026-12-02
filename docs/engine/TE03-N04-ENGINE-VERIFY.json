@@ -1,0 +1,693 @@
+{
+  "origin": "http://127.0.0.1:4211",
+  "timestamp": "2026-12-02T07:41:36.955Z",
+  "multiRoom": {
+    "open": {
+      "layout": "partitioned",
+      "zoneCount": 2,
+      "reflZoneCount": 2,
+      "joinOpen": 1,
+      "r0Diff": [
+        0.007838901647990466,
+        0.0064497151173787265,
+        0.005286331576505159
+      ],
+      "r1Diff": [
+        0.03858747445440634,
+        0.03541233112906212,
+        0.03436374813663412
+      ],
+      "r0Refl": [
+        0.011045761108398437,
+        0.013050723075866699,
+        0.01206800937652588
+      ],
+      "r1Refl": [
+        0.044392547607421874,
+        0.04295265197753906,
+        0.03465595245361328
+      ],
+      "trace": [
+        {
+          "x": -1.75,
+          "indirectMirrorY": 0.024911305171414638
+        },
+        {
+          "x": -1.55,
+          "indirectMirrorY": 0.03535778387668281
+        },
+        {
+          "x": -1.45,
+          "indirectMirrorY": 0.041265551875515796
+        },
+        {
+          "x": -1.35,
+          "indirectMirrorY": 0.04528829044697549
+        },
+        {
+          "x": -1.25,
+          "indirectMirrorY": 0.043246125305585144
+        },
+        {
+          "x": -1.15,
+          "indirectMirrorY": 0.04337726140024696
+        },
+        {
+          "x": -1.05,
+          "indirectMirrorY": 0.045531847568512196
+        },
+        {
+          "x": -0.95,
+          "indirectMirrorY": 0.047615932225685685
+        },
+        {
+          "x": -0.85,
+          "indirectMirrorY": 0.04853979258145354
+        },
+        {
+          "x": -0.65,
+          "indirectMirrorY": 0.04857618636942366
+        }
+      ]
+    },
+    "closed": {
+      "layout": "partitioned-closed",
+      "zoneCount": 2,
+      "reflZoneCount": 2,
+      "joinOpen": 0,
+      "r0Diff": [
+        0.004876735005192064,
+        0.004634061905268994,
+        0.004088532229477984
+      ],
+      "r1Diff": [
+        0.04282838933122949,
+        0.03894015073062623,
+        0.037175309169883125
+      ],
+      "r0Refl": [
+        0.011727769374847413,
+        0.014239163398742675,
+        0.014331036806106567
+      ],
+      "r1Refl": [
+        0.04439277648925781,
+        0.042939186096191406,
+        0.034665393829345706
+      ],
+      "trace": [
+        {
+          "x": -1.75,
+          "indirectMirrorY": 0.18779390420538145
+        },
+        {
+          "x": -1.55,
+          "indirectMirrorY": 0.18859743953183353
+        },
+        {
+          "x": -1.45,
+          "indirectMirrorY": 0.1890697850567233
+        },
+        {
+          "x": -1.35,
+          "indirectMirrorY": 0.18954618579543056
+        },
+        {
+          "x": -1.25,
+          "indirectMirrorY": 0.19000976490462013
+        },
+        {
+          "x": -1.15,
+          "indirectMirrorY": 0.07741217091994775
+        },
+        {
+          "x": -1.05,
+          "indirectMirrorY": 0.07289130175438975
+        },
+        {
+          "x": -0.95,
+          "indirectMirrorY": 0.068678370551762
+        },
+        {
+          "x": -0.85,
+          "indirectMirrorY": 0.06510337420732823
+        },
+        {
+          "x": -0.65,
+          "indirectMirrorY": 0.05948436172268102
+        }
+      ]
+    },
+    "openMaxInteriorPortalStepY": 0.010446478705268176
+  },
+  "town": {
+    "independentFixtures": {
+      "cafeOnY": 0.505621797279418,
+      "cafeOffY": 0.00010317622568105737,
+      "labBeforeY": 0.6050939217570013,
+      "labAfterY": 0.6050939217570013,
+      "cafeTeFixOff": 0,
+      "labTeFixOn": 1
+    },
+    "shadowScheduling": {
+      "west": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 7,
+          "point": 0
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 3,
+          "point": 0
+        },
+        "swaps": 5,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "cafe-duplex/pendant-0",
+            "cafe-duplex/pendant-1",
+            "cafe-west/pendant-0",
+            "cafe-west/pendant-1"
+          ],
+          "point": []
+        }
+      },
+      "east": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 7,
+          "point": 0
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 3,
+          "point": 0
+        },
+        "swaps": 6,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "cafe-duplex/pendant-1",
+            "lab-studio/pendant-0",
+            "cafe-east-closed/pendant-0",
+            "cafe-east-closed/pendant-1"
+          ],
+          "point": []
+        }
+      },
+      "activeSpotCount": 4,
+      "slotMismatch": false
+    },
+    "probeCache": {
+      "texAt4": 59,
+      "statsAt4": {
+        "budget": {
+          "maxActiveBuildings": 4,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 4,
+        "visibleBuildings": 3,
+        "activeBuildings": 4,
+        "evictedBuildings": 0,
+        "gpuVramBytes": 7417856,
+        "activeIds": [
+          "cafe-duplex",
+          "lab-studio",
+          "cafe-west",
+          "cafe-east-closed"
+        ],
+        "evictedIds": [],
+        "rawCacheBytes": 8259633,
+        "rawCacheEntries": 19,
+        "rawFetches": 19,
+        "rawEvictions": 0,
+        "hydrateOps": 0,
+        "evictOps": 0
+      },
+      "texAt2West": 54,
+      "statsAt2West": {
+        "budget": {
+          "maxActiveBuildings": 2,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 4,
+        "visibleBuildings": 2,
+        "activeBuildings": 2,
+        "evictedBuildings": 2,
+        "gpuVramBytes": 3717328,
+        "activeIds": [
+          "cafe-duplex",
+          "cafe-west"
+        ],
+        "evictedIds": [
+          "lab-studio",
+          "cafe-east-closed"
+        ],
+        "rawCacheBytes": 8259633,
+        "rawCacheEntries": 19,
+        "rawFetches": 19,
+        "rawEvictions": 0,
+        "hydrateOps": 0,
+        "evictOps": 2
+      },
+      "texAt2East": 57,
+      "statsAt2East": {
+        "budget": {
+          "maxActiveBuildings": 2,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 4,
+        "visibleBuildings": 2,
+        "activeBuildings": 2,
+        "evictedBuildings": 2,
+        "gpuVramBytes": 3700528,
+        "activeIds": [
+          "lab-studio",
+          "cafe-east-closed"
+        ],
+        "evictedIds": [
+          "cafe-duplex",
+          "cafe-west"
+        ],
+        "rawCacheBytes": 8259633,
+        "rawCacheEntries": 19,
+        "rawFetches": 19,
+        "rawEvictions": 0,
+        "hydrateOps": 2,
+        "evictOps": 4
+      },
+      "texAt2WestReturn": 57,
+      "statsAt2WestReturn": {
+        "budget": {
+          "maxActiveBuildings": 2,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 4,
+        "visibleBuildings": 2,
+        "activeBuildings": 2,
+        "evictedBuildings": 2,
+        "gpuVramBytes": 3717328,
+        "activeIds": [
+          "cafe-duplex",
+          "cafe-west"
+        ],
+        "evictedIds": [
+          "lab-studio",
+          "cafe-east-closed"
+        ],
+        "rawCacheBytes": 8259633,
+        "rawCacheEntries": 19,
+        "rawFetches": 19,
+        "rawEvictions": 0,
+        "hydrateOps": 4,
+        "evictOps": 6
+      },
+      "texAfterDispose": 29,
+      "statsAfterDispose": {
+        "budget": {
+          "maxActiveBuildings": 2,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 0,
+        "visibleBuildings": 0,
+        "activeBuildings": 0,
+        "evictedBuildings": 0,
+        "gpuVramBytes": 0,
+        "activeIds": [],
+        "evictedIds": [],
+        "rawCacheBytes": 27380,
+        "rawCacheEntries": 3,
+        "rawFetches": 19,
+        "rawEvictions": 16,
+        "hydrateOps": 4,
+        "evictOps": 6
+      }
+    }
+  },
+  "shadowTemporalStability": {
+    "daySunMotion": {
+      "meanY": 0.239785587639001,
+      "stdY": 0.0023960973451723133,
+      "maxFrameStepY": 0.007485543582498921,
+      "meanFrameStepY": 0.001771142724683394,
+      "relStep": 0.007386360215067899,
+      "samples": [
+        {
+          "frame": 0,
+          "px": [
+            307,
+            203
+          ],
+          "Y": 0.24253050036853555
+        },
+        {
+          "frame": 1,
+          "px": [
+            307,
+            203
+          ],
+          "Y": 0.243545306052804
+        },
+        {
+          "frame": 2,
+          "px": [
+            307,
+            203
+          ],
+          "Y": 0.24414290778493877
+        },
+        {
+          "frame": 3,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.23726855721813436
+        },
+        {
+          "frame": 4,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.2376031657288074
+        },
+        {
+          "frame": 5,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.2383714732390046
+        },
+        {
+          "frame": 6,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.23912613772100208
+        },
+        {
+          "frame": 7,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.24002823775523902
+        },
+        {
+          "frame": 8,
+          "px": [
+            307,
+            204
+          ],
+          "Y": 0.24102537119895218
+        },
+        {
+          "frame": 9,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.2379614144564271
+        },
+        {
+          "frame": 10,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.23862110470026732
+        },
+        {
+          "frame": 11,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.23935856491261717
+        },
+        {
+          "frame": 12,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.24023042519533633
+        },
+        {
+          "frame": 13,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.24125727808660266
+        },
+        {
+          "frame": 14,
+          "px": [
+            306,
+            205
+          ],
+          "Y": 0.2422672337064743
+        },
+        {
+          "frame": 15,
+          "px": [
+            306,
+            206
+          ],
+          "Y": 0.23478169012397537
+        },
+        {
+          "frame": 16,
+          "px": [
+            306,
+            206
+          ],
+          "Y": 0.23560568283981087
+        },
+        {
+          "frame": 17,
+          "px": [
+            305,
+            206
+          ],
+          "Y": 0.24004494822210073
+        },
+        {
+          "frame": 18,
+          "px": [
+            305,
+            206
+          ],
+          "Y": 0.24060724311512707
+        },
+        {
+          "frame": 19,
+          "px": [
+            305,
+            206
+          ],
+          "Y": 0.24133451035386322
+        }
+      ]
+    },
+    "nightSpotMotion": {
+      "meanY": 0.40580828051579515,
+      "stdY": 0.008401200250874437,
+      "maxFrameStepY": 0.022725365693658572,
+      "meanFrameStepY": 0.011568974603336878,
+      "relStep": 0.028508473480709524,
+      "samples": [
+        {
+          "frame": 0,
+          "px": [
+            299,
+            188
+          ],
+          "Y": 0.4146179331630468
+        },
+        {
+          "frame": 1,
+          "px": [
+            298,
+            188
+          ],
+          "Y": 0.4039603565634787
+        },
+        {
+          "frame": 2,
+          "px": [
+            298,
+            188
+          ],
+          "Y": 0.42668572225713725
+        },
+        {
+          "frame": 3,
+          "px": [
+            298,
+            188
+          ],
+          "Y": 0.40462476116760066
+        },
+        {
+          "frame": 4,
+          "px": [
+            297,
+            188
+          ],
+          "Y": 0.40393185513080654
+        },
+        {
+          "frame": 5,
+          "px": [
+            297,
+            188
+          ],
+          "Y": 0.4134421240507365
+        },
+        {
+          "frame": 6,
+          "px": [
+            297,
+            188
+          ],
+          "Y": 0.40507344013750557
+        },
+        {
+          "frame": 7,
+          "px": [
+            296,
+            188
+          ],
+          "Y": 0.3997199039577246
+        },
+        {
+          "frame": 8,
+          "px": [
+            296,
+            188
+          ],
+          "Y": 0.4140099039642363
+        },
+        {
+          "frame": 9,
+          "px": [
+            296,
+            188
+          ],
+          "Y": 0.4056324427541941
+        },
+        {
+          "frame": 10,
+          "px": [
+            295,
+            188
+          ],
+          "Y": 0.4002035879187285
+        },
+        {
+          "frame": 11,
+          "px": [
+            295,
+            188
+          ],
+          "Y": 0.41436678438583013
+        },
+        {
+          "frame": 12,
+          "px": [
+            295,
+            188
+          ],
+          "Y": 0.4063650304898172
+        },
+        {
+          "frame": 13,
+          "px": [
+            294,
+            188
+          ],
+          "Y": 0.3895972424907088
+        },
+        {
+          "frame": 14,
+          "px": [
+            294,
+            188
+          ],
+          "Y": 0.40424899211789667
+        },
+        {
+          "frame": 15,
+          "px": [
+            294,
+            188
+          ],
+          "Y": 0.4068144785153865
+        },
+        {
+          "frame": 16,
+          "px": [
+            293,
+            188
+          ],
+          "Y": 0.388634649339661
+        },
+        {
+          "frame": 17,
+          "px": [
+            293,
+            188
+          ],
+          "Y": 0.4081879851363449
+        },
+        {
+          "frame": 18,
+          "px": [
+            292,
+            188
+          ],
+          "Y": 0.39859154609727854
+        },
+        {
+          "frame": 19,
+          "px": [
+            292,
+            188
+          ],
+          "Y": 0.40745687067778413
+        }
+      ]
+    }
+  }
+}

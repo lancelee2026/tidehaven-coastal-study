@@ -22,6 +22,88 @@
     "portalHeight": [2.34,2.53],
     "roof": [4.00,0.335],
     "fixed": ["counter"],
-    "layouts": {"default":{"file":"cafe"},"rotated":{"file":"cafe-rotated"}}
+    "layouts": {
+      "default": {"file":"cafe"},
+      "rotated": {"file":"cafe-rotated"},
+      "partitioned": {
+        "file": "cafe-partitioned",
+        "transform": {"at": [0, 0, 0], "yaw": 0},
+        "grid": [6, 5, 6],
+        "add": [
+          {"asset": "coastal_lime_wall", "at": [-1.2, 0, -1.2], "yaw": 1.5707963267948966, "purpose": "architecture"},
+          {"asset": "coastal_entry_bay", "at": [-1.2, 0, 1.2], "yaw": 1.5707963267948966, "purpose": "architecture"},
+          {"asset": "coastal_pitched_gable", "at": [-1.2, 0, 0], "purpose": "architecture"}
+        ],
+        "addColliders": [
+          [-1.33, -1.07, -2.4, 0.56],
+          [-1.33, -1.07, 1.84, 2.4]
+        ],
+        "zones": [
+          {
+            "id": "counter-room",
+            "min": [-3.6, -0.42, -2.4],
+            "max": [-1.2, 3.31, 2.4],
+            "sampleMin": [-3.32, 0.13, -2.205],
+            "sampleMax": [-1.42, 3.7, 2.205],
+            "probe": [-2.4, 1.5, 0.4]
+          },
+          {
+            "id": "dining-room",
+            "min": [-1.2, -0.42, -2.4],
+            "max": [3.6, 3.31, 2.4],
+            "sampleMin": [-0.98, 0.13, -2.205],
+            "sampleMax": [3.32, 3.7, 2.205],
+            "probe": [1.2, 1.5, 0.4]
+          }
+        ],
+        "join": {
+          "id": "interior-doorway",
+          "zones": [0, 1],
+          "min": [-1.52, -0.1, 0.56],
+          "max": [-0.88, 2.36, 1.84],
+          "axis": 0,
+          "open": true
+        }
+      },
+      "partitioned-closed": {
+        "file": "cafe-partitioned-closed",
+        "transform": {"at": [0, 0, 0], "yaw": 0},
+        "grid": [6, 5, 6],
+        "add": [
+          {"asset": "coastal_lime_wall", "at": [-1.2, 0, -1.2], "yaw": 1.5707963267948966, "purpose": "architecture"},
+          {"asset": "coastal_lime_wall", "at": [-1.2, 0, 1.2], "yaw": 1.5707963267948966, "purpose": "architecture"},
+          {"asset": "coastal_pitched_gable", "at": [-1.2, 0, 0], "purpose": "architecture"}
+        ],
+        "addColliders": [
+          [-1.33, -1.07, -2.4, 2.4]
+        ],
+        "zones": [
+          {
+            "id": "counter-room",
+            "min": [-3.6, -0.42, -2.4],
+            "max": [-1.2, 3.31, 2.4],
+            "sampleMin": [-3.32, 0.13, -2.205],
+            "sampleMax": [-1.42, 3.7, 2.205],
+            "probe": [-2.4, 1.5, 0.4]
+          },
+          {
+            "id": "dining-room",
+            "min": [-1.2, -0.42, -2.4],
+            "max": [3.6, 3.31, 2.4],
+            "sampleMin": [-0.98, 0.13, -2.205],
+            "sampleMax": [3.32, 3.7, 2.205],
+            "probe": [1.2, 1.5, 0.4]
+          }
+        ],
+        "join": {
+          "id": "interior-doorway",
+          "zones": [0, 1],
+          "min": [-1.52, -0.1, 0.56],
+          "max": [-0.88, 2.36, 1.84],
+          "axis": 0,
+          "open": false
+        }
+      }
+    }
   }
 }

@@ -103,3 +103,17 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - Lab 6 材质探针（金属 0.08/0.35/0.70、釉面陶瓷、清漆木、玻璃）证实屋顶零蓝天穿漏（`mirror-top` 相对 `no-local-refl` 降低 `18.2×`）、粗糙度对比单调平滑且多散射守恒；门洞 `indirect` 穿行单调连续（`0.0635 -> 0.1522`，最大步差 `0.0195`）；平板旋转 4.3× 方向响应；`cafe-rotated` 反射跟随建筑与日光正确转向；`lab-sealed` 封窗去除蓝天窗口倒影（`B/R` `1.581 -> 0.629`）。
   - 回归与性能：原 36 组标准件 `Failures: []`（白炉 `0.69971`）、N02 11 组阴影 SHA-256 位级一致、`verify-te02.cjs` 全通过；单进程 M4 性能测得局部反射净 GPU 增量 `+0.15–0.33 ms`、`+0 calls`、`+1.16 MiB` VRAM、`+1.22 MiB` 传输；偶发 `GPU P99 ~15 ms` 仍触发 `submit P99` 尖刺如实保留待 N04。
 - **技术待办与下一步**：N02 外审 4 项发现已登记至 `art/QUALITY_BACKLOG.md`（`ENG-01`–`ENG-04`，其中 `ENG-03` 已修复待复核）；整体维持 **PARTIAL**、正式美术与 R13 继续冻结、A8.7.1/A8.8 保留。详细见 [TE03-N03-AUDIT.md](../docs/engine/TE03-N03-AUDIT.md) 与 [te03-n03 图集](screenshots/te03-n03/INDEX.md)。下一步进入 **N04**（生产多室探针/光场接线、阴影/反射预算调度与 3×60 s 正式性能门禁）。
+
+## 检查点 N04 · 公共多空间、多建筑共存、动态调度与正式性能（公共引擎候选版）
+
+- 起点：`TE03-N03`（本地 `376cca3` / 公开 `6ca64b2`），分支 `te03/neon-continuation`，端口 `4211`。保留全部冻结入口（`4207–4210`）及 N01/N02/N03 产物。
+- **公共能力与生产模块**：
+  - 多室光场与多室局部反射：`region.js`、`reflections.js`（`version: 2` 多室 PMREM）、`materials.js` 与 `bake_te02.py` 扩展支持生产多室与门户混合；基于既有 `kit.glb` 模块搭建可复用双室咖啡馆 `cafe-partitioned`（开门）与 `cafe-partitioned-closed`（封门）并完成 Cycles 烘焙；
+  - 多建筑共存与资源预算：新增 `web/engine/building-manager.js`、`web/engine/probe-cache.js` 与 `web/worlds/coastal_town_01.json`（`world=town`），4 栋异构建筑共享 GLB 几何/基础贴图与 Shader Programs，独立管理光场、反射、灯组及 LRU `hydrate()`/`evict()`/`dispose()` 预算；
+  - 动态阴影调度与显存释放：`shadows.js` 按视锥/距离/光强/滞回动态分配阴影槽位并在降级/零强度时释放 `shadow.map`，彻底解决 4 槽上限参数错位与远景阴影显存泄漏；
+  - 修正 N03 断言漏洞：`verify-n03-reflections.cjs` 方向断言移除恒真 `|| westY > 0`，改为严格合取并完成事后阈值审计。
+- **实测与正式性能**：
+  - 双室门洞 `indirect` 穿行最大单步 `0.01045`，封门太阳反弹降 `256×`；`town` 独立灯组开关降 `>40×` 且邻栋偏差 `<2%`；7 候选聚光灯动态调度稳定锁 4 槽且西/东平滑交接（`slotMismatch=false`）；LRU 淘汰与 `disposeAll()` 纹理 `59 -> 54 -> 57 -> 29` 零泄漏；20 帧运动相机阴影时间稳定性通过（日/夜均值步差 `0.00177` / `0.01157`）。
+  - 3×60 s 正式 `cafe-day`（Apple M4 `1280×720 DPR 1`，全程 Nominal 热态）：GPU P95 `12.39–13.39 ms` / P99 `13.43–13.89 ms`，Submit P99 `4.60–5.50 ms`，rAF P95 `16.70–16.80 ms`（彻底消除 N03 `submit P99` 尖刺）；1/5/10/20 栋真实多建筑压测探针+反射 VRAM 封顶 `7.74 MiB`，1–5 栋同屏 60 fps、10 栋 30 fps、20 栋同屏受未合批 `4,940` Draw Calls 限制降至 15 fps（记入 `ENG-05`）。
+  - 回归零退化：36 组标准件 `Failures: []`、N02 11 组阴影 SHA-256 位级一致、修复后 N03 反射套件通过、`verify-te02.cjs` 全通过。
+- **门禁与等待决策**：整体维持 **`PARTIAL`**，正式美术、N05 与 **R13 独立复用盲测**严格冻结，由负责人与外审根据 [TE03-N04-AUDIT.md](../docs/engine/TE03-N04-AUDIT.md)、[PRODUCTION_PIPELINE.md](../docs/engine/PRODUCTION_PIPELINE.md) 与 [te03-n04 图集](screenshots/te03-n04/INDEX.md) 决定是否批准引擎冻结并放行 R13。

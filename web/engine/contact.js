@@ -15,7 +15,14 @@ export function createContactCapture(renderer, world) {
   camera.up.set(0,0,1);
   camera.position.set(centre.x,floor-.045,centre.y);
   camera.lookAt(centre.x,floor+1,centre.y);
-  const target=new T.WebGLRenderTarget(192,144,{depthBuffer:true});
+  let target=new T.WebGLRenderTarget(192,144,{depthBuffer:true});
+  const whiteDummy=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+  whiteDummy.needsUpdate=true;
+  let hydrated=true;
+  const uniforms={
+    teContact:{value:target.texture},teContactMin:{value:min},teContactSpan:{value:span},
+    teContactFloor:{value:floor}
+  };
   const material=new T.ShaderMaterial({
     side:T.DoubleSide,
     uniforms:{heightFloor:{value:floor},heightRange:{value:depth}},
@@ -46,6 +53,7 @@ export function createContactCapture(renderer, world) {
     dirty=true;
   }
   function update(){
+    if(!hydrated || !target)return;
     for(const {mesh,proxy} of items){
       mesh.updateWorldMatrix(true,false);
       local.multiplyMatrices(world.localFromWorld,mesh.matrixWorld);
@@ -73,10 +81,34 @@ export function createContactCapture(renderer, world) {
       renderer.setClearColor(oldColor,alpha);
     }
   }
-  return {register,update,target,uniforms:{
-    teContact:{value:target.texture},teContactMin:{value:min},teContactSpan:{value:span},
-    teContactFloor:{value:floor}
-  }};
+  function evict(){
+    if(!hydrated)return;
+    hydrated=false;
+    uniforms.teContact.value=whiteDummy;
+    target?.dispose();
+    target=null;
+  }
+  function hydrate(){
+    if(hydrated)return;
+    target=new T.WebGLRenderTarget(192,144,{depthBuffer:true});
+    uniforms.teContact.value=target.texture;
+    hydrated=true;
+    dirty=true;
+  }
+  function dispose(){
+    evict();
+    whiteDummy.dispose();
+    material.dispose();
+  }
+  const rtBytes = 192 * 144 * 8;
+  return {
+    register,update,evict,hydrate,dispose,
+    get target(){return target;},
+    get hydrated(){return hydrated;},
+    get gpuVramBytes(){return hydrated ? rtBytes : 0;},
+    vramBytes:rtBytes,
+    uniforms,
+  };
 }
 
 export const contactGLSL=`

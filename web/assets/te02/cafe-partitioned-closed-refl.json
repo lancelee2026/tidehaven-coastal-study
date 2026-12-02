@@ -1,0 +1,500 @@
+{
+  "version": 2,
+  "encoding": "equirect-linear-srgb-rgba16f-le",
+  "resolution": [
+    256,
+    128
+  ],
+  "components": [
+    "day",
+    "overcast",
+    "night",
+    "sun",
+    "fixtures"
+  ],
+  "file": "cafe-partitioned-closed-refl.rgba16f",
+  "sha256": "2e6e951a171300a8e19b42502d1e7a8ed8c007c00741d64057d20d57cebb7466",
+  "transform": {
+    "at": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "fixed": [
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -2.4,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        -2.4,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        -2.4,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        -2.4,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        -2.4,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        0,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        0,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        0,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        0,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_entry_bay",
+      "at": [
+        2.4,
+        0,
+        2.4
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        2.4,
+        0,
+        -2.4
+      ],
+      "yaw": 3.141592653589793,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        2.4,
+        0,
+        -1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_oak_floor",
+      "at": [
+        2.4,
+        0,
+        1.2
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_roof_bay",
+      "at": [
+        2.4,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -3.6,
+        0,
+        -1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -3.6,
+        0,
+        1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_pitched_gable",
+      "at": [
+        -3.6,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_window_bay",
+      "at": [
+        3.6,
+        0,
+        -1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        3.6,
+        0,
+        1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_pitched_gable",
+      "at": [
+        3.6,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_porch_shade",
+      "at": [
+        2.4,
+        0,
+        2.78
+      ],
+      "purpose": "canopy"
+    },
+    {
+      "asset": "coastal_gravel_terrain",
+      "purpose": "terrain",
+      "at": [
+        0,
+        -0.015,
+        5.0
+      ],
+      "scale": [
+        30,
+        0.8,
+        21
+      ],
+      "uvRepeat": [
+        27,
+        19
+      ]
+    },
+    {
+      "asset": "cafe_service_counter",
+      "at": [
+        -2.32,
+        0,
+        -0.48
+      ],
+      "yaw": -1.5707963267948966,
+      "id": "counter"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -1.2,
+        0,
+        -1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_lime_wall",
+      "at": [
+        -1.2,
+        0,
+        1.2
+      ],
+      "yaw": 1.5707963267948966,
+      "purpose": "architecture"
+    },
+    {
+      "asset": "coastal_pitched_gable",
+      "at": [
+        -1.2,
+        0,
+        0
+      ],
+      "purpose": "architecture"
+    }
+  ],
+  "region": {
+    "min": [
+      -3.6,
+      -0.42,
+      -2.4
+    ],
+    "max": [
+      3.6,
+      3.31,
+      2.4
+    ],
+    "sampleMin": [
+      -2.9000000000000004,
+      0.5,
+      -1.7
+    ],
+    "sampleMax": [
+      2.9000000000000004,
+      2.35,
+      1.7
+    ],
+    "occluder": [
+      [
+        -3.6,
+        -2.4
+      ],
+      [
+        3.6,
+        2.4
+      ],
+      4.08
+    ],
+    "canopy": [
+      [
+        1.2,
+        2.44
+      ],
+      [
+        3.5999999999999996,
+        4.08
+      ],
+      2.91
+    ],
+    "portal": [
+      2.4,
+      0.62
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "pendant-0",
+      "type": "spot",
+      "at": [
+        -2.1,
+        2.67,
+        -0.68
+      ],
+      "target": [
+        -1.98,
+        0.76,
+        -0.68
+      ],
+      "intensity": 32,
+      "color": "#ffdab2",
+      "angle": 0.95,
+      "shadow": true
+    },
+    {
+      "id": "pendant-1",
+      "type": "spot",
+      "at": [
+        1.1,
+        2.72,
+        -0.68
+      ],
+      "target": [
+        1.2200000000000002,
+        0.76,
+        -0.68
+      ],
+      "intensity": 32,
+      "color": "#ffdab2",
+      "angle": 0.95,
+      "shadow": true
+    }
+  ],
+  "sunDirection": [
+    12.5,
+    15,
+    16
+  ],
+  "environment": {
+    "day": {
+      "model": "clear-relative",
+      "skyHorizontal": [
+        1.05,
+        1.27,
+        1.65
+      ],
+      "sunNormal": [
+        3.94,
+        3.53,
+        3.05
+      ],
+      "fogColor": "#a8c4d2",
+      "fog": 0.007,
+      "wind": [
+        0.12,
+        0.06
+      ],
+      "wet": 0,
+      "rain": 0,
+      "exposure": 1.0,
+      "fixture": 0
+    },
+    "overcast": {
+      "model": "cie-traditional-overcast",
+      "skyHorizontal": [
+        0.74,
+        0.82,
+        0.93
+      ],
+      "sunNormal": [
+        0,
+        0,
+        0
+      ],
+      "fogColor": "#9daeb9",
+      "fog": 0.017,
+      "wind": [
+        0.29,
+        0.17
+      ],
+      "wet": 0.69,
+      "rain": 0.5,
+      "exposure": 1.0,
+      "fixture": 0.46
+    },
+    "night": {
+      "model": "uniform-moonless",
+      "skyHorizontal": [
+        0.0032,
+        0.004,
+        0.0055
+      ],
+      "sunNormal": [
+        0,
+        0,
+        0
+      ],
+      "fogColor": "#141d26",
+      "fog": 0.023,
+      "wind": [
+        0.48,
+        0.22
+      ],
+      "wet": 1,
+      "rain": 1,
+      "exposure": 1.0,
+      "fixture": 1
+    }
+  },
+  "assetsSHA256": {
+    "kit.glb": "2d9051803035574f0657af98c599fa3879a37003b939b45d454b7e46f756fb56",
+    "props.glb": "093004757a4ab253b5371ef0d7d9ca751931f273d645edae2cdba0afdbd9e2d3"
+  },
+  "skiesSHA256": {
+    "day": "1fec34a51ca3fa6670521c02d0be5e3f6811db7d2c876ef4efc404fe7983b982",
+    "overcast": "7666958c9be5f5b0c0f75f2a08cb09d658e9ea23c876d47b654764782e74c561",
+    "night": "0958e249884ec9daac88e0c1ea4a0c9253f3bbb73ea83887f4c23262405c0f51"
+  },
+  "samples": 64,
+  "transport": "linear 5-component building-local equirectangular HDR reflection probe(s); glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel",
+  "probes": [
+    {
+      "id": "counter-room",
+      "probe": [
+        -2.4,
+        1.5,
+        0.4
+      ],
+      "boxMin": [
+        -3.54,
+        0,
+        -2.34
+      ],
+      "boxMax": [
+        -1.26,
+        4.0,
+        2.34
+      ]
+    },
+    {
+      "id": "dining-room",
+      "probe": [
+        1.2,
+        1.5,
+        0.4
+      ],
+      "boxMin": [
+        -1.14,
+        0,
+        -2.34
+      ],
+      "boxMax": [
+        3.54,
+        4.0,
+        2.34
+      ]
+    }
+  ]
+}

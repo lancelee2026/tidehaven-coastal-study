@@ -1,0 +1,75 @@
+{
+  "test": "coastal GLB geometry clones, shared material, sun and single field; no per-building GI, fixtures or scheduling",
+  "resolution": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "weather": "day",
+  "rows": [
+    {
+      "count": 1,
+      "estimatedVisible": 1,
+      "estimatedOffscreen": 0,
+      "retainedMeshes": 150,
+      "assemblyMs": 0,
+      "samples": 301,
+      "elapsed": 5016.5,
+      "rafP95Ms": 16.700000000000728,
+      "submitP95Ms": 4.5999999940395355,
+      "draws": 290,
+      "triangles": 286892,
+      "textures": 34,
+      "geometries": 76,
+      "probeBytes": 75600
+    },
+    {
+      "count": 5,
+      "estimatedVisible": 3,
+      "estimatedOffscreen": 2,
+      "retainedMeshes": 746,
+      "assemblyMs": 3.2999999970197678,
+      "samples": 301,
+      "elapsed": 5016.5,
+      "rafP95Ms": 16.799999999999727,
+      "submitP95Ms": 5.200000002980232,
+      "draws": 862,
+      "triangles": 860620,
+      "textures": 34,
+      "geometries": 76,
+      "probeBytes": 75600
+    },
+    {
+      "count": 10,
+      "estimatedVisible": 5,
+      "estimatedOffscreen": 5,
+      "retainedMeshes": 1491,
+      "assemblyMs": 5.700000002980232,
+      "samples": 301,
+      "elapsed": 5016.4,
+      "rafP95Ms": 16.700000000000728,
+      "submitP95Ms": 5.5999999940395355,
+      "draws": 1434,
+      "triangles": 1434348,
+      "textures": 34,
+      "geometries": 76,
+      "probeBytes": 75600
+    },
+    {
+      "count": 20,
+      "estimatedVisible": 10,
+      "estimatedOffscreen": 10,
+      "retainedMeshes": 2981,
+      "assemblyMs": 10.5,
+      "samples": 301,
+      "elapsed": 5016.299999999999,
+      "rafP95Ms": 16.799999999999272,
+      "submitP95Ms": 7.0999999940395355,
+      "draws": 2864,
+      "triangles": 2868668,
+      "textures": 34,
+      "geometries": 76,
+      "probeBytes": 75600
+    }
+  ]
+}

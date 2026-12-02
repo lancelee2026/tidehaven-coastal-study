@@ -1,7 +1,16 @@
 {
-  "task": "TE03-N03",
+  "task": "TE03-N04",
   "review_status": "PARTIAL",
+  "engine_candidate": true,
+  "r13_blind_test": "FROZEN_NOT_RUN",
   "continuation_branch": "te03/neon-continuation",
+  "previous_n03_checkpoint": {
+    "task": "TE03-N03",
+    "remote_commit": "6ca64b29ba2fec6b2fd6442c20ed5d22604a397f",
+    "local_source_commit": "376cca3cbfa7870ac138affbbcb6935906f580ba",
+    "audit": "docs/engine/TE03-N03-AUDIT.md",
+    "screenshots_index": "handoff/screenshots/te03-n03/INDEX.md"
+  },
   "previous_n02_checkpoint": {
     "task": "TE03-N02",
     "remote_commit": "00ef5312ca2f691c6f211582142278d7e1ab0f93",
@@ -37,71 +46,73 @@
     "play_url": "http://127.0.0.1:4209/te01.html?world=lab"
   },
   "play_url": "http://127.0.0.1:4211/te03.html",
+  "town_multi_building_play_url": "http://127.0.0.1:4211/te01.html?world=town",
+  "partitioned_cafe_open_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=partitioned",
+  "partitioned_cafe_closed_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=partitioned-closed",
   "rendering_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab",
   "sealed_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab&layout=sealed-window",
   "coastal_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe",
   "rotated_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=rotated",
   "a87_baseline_play_url": "http://127.0.0.1:4207/",
   "render_modes": {
-    "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV, shared PCSS + local box-projected CubeUV PMREM",
+    "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV, dynamic-scheduled PCSS + multi-room local CubeUV PMREM",
     "te03_cycles_linear": "Blender 5.3 Cycles 32-bit EXR Linear Rec.709, same display mapping",
-    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified physical sky + PCSS (default medium) + 5-component local HDR PMREM & two-sided glass reflection"
+    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified physical sky + dynamic PCSS + multi-room/multi-building budgeted local HDR PMREM & two-sided glass"
   },
   "production_manifest": "art/asset-manifest.json",
+  "production_pipeline": "docs/engine/PRODUCTION_PIPELINE.md",
   "quality_backlog": "art/QUALITY_BACKLOG.md",
-  "audit": "docs/engine/TE03-N03-AUDIT.md",
+  "audit": "docs/engine/TE03-N04-AUDIT.md",
+  "n03_audit": "docs/engine/TE03-N03-AUDIT.md",
   "n02_audit": "docs/engine/TE03-N02-AUDIT.md",
   "n01_audit": "docs/engine/TE03-NEON-AUDIT.md",
   "historical_audit": "docs/engine/TE03-AUDIT.md",
   "screenshots": [
     {
-      "path": "handoff/screenshots/te03-n03/n03-lab-rack-indoor-day.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-day.jpg",
       "mode": "te03_production_display",
-      "world": "rendering_lab_01",
+      "world": "coastal_cafe_01",
+      "layout": "partitioned",
       "weather": "day",
-      "camera": "lab-rack-indoor"
+      "camera": "partitioned-doorway"
     },
     {
-      "path": "handoff/screenshots/te03-n03/n03-lab-rack-indoor-day-no-local-refl.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-night.jpg",
       "mode": "te03_production_display",
-      "world": "rendering_lab_01",
-      "weather": "day",
-      "camera": "lab-rack-indoor-no-local-refl"
-    },
-    {
-      "path": "handoff/screenshots/te03-n03/n03-lab-rack-indoor-night-on.jpg",
-      "mode": "te03_production_display",
-      "world": "rendering_lab_01",
+      "world": "coastal_cafe_01",
+      "layout": "partitioned",
       "weather": "night",
-      "camera": "lab-rack-indoor-night"
+      "camera": "partitioned-doorway"
     },
     {
-      "path": "handoff/screenshots/te03-n03/n03-cafe-night-beauty.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-room0-night.jpg",
       "mode": "te03_production_display",
       "world": "coastal_cafe_01",
+      "layout": "partitioned",
       "weather": "night",
-      "camera": "cafe-night"
+      "camera": "partitioned-room0"
     },
     {
-      "path": "handoff/screenshots/te03-n03/n03-cafe-window-exterior-day.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-closed-night.jpg",
       "mode": "te03_production_display",
       "world": "coastal_cafe_01",
-      "weather": "day",
-      "camera": "cafe-window-exterior"
+      "layout": "partitioned-closed",
+      "weather": "night",
+      "camera": "partitioned-closed"
     },
     {
-      "path": "handoff/screenshots/te03-n03/n03-cafe-default-mirror.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-town-overview-day.jpg",
       "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
+      "world": "coastal_town_01",
       "weather": "day",
-      "camera": "cafe-default-mirror"
+      "camera": "town-overview"
     },
     {
-      "path": "handoff/screenshots/te03-n03/n03-cafe-rotated-mirror.jpg",
+      "path": "handoff/screenshots/te03-n04/n04-town-overview-night.jpg",
       "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
-      "weather": "day",
-      "camera": "cafe-rotated-mirror"
+      "world": "coastal_town_01",
+      "weather": "night",
+      "camera": "town-overview"
     }
   ],
   "frozen_a87": {
@@ -114,11 +125,12 @@
   },
   "resume": "handoff/TE03_RESUME.md",
   "capability_register": "docs/engine/CAPABILITY_REGISTER.md",
-  "browser_results": "docs/engine/TE03-N03-LINEAR.json",
-  "reflection_matrix_results": "docs/engine/TE03-N03-REFLECTIONS.json",
-  "roi_results": "docs/engine/TE03-N03-CAFE-LINEAR.json",
-  "diagnostic_evidence": "handoff/screenshots/te03-n03/INDEX.md",
+  "browser_results": "docs/engine/TE03-N04-LINEAR.json",
+  "engine_verify_results": "docs/engine/TE03-N04-ENGINE-VERIFY.json",
+  "reflection_recheck_results": "docs/engine/TE03-N04-N03-RECHECK.json",
+  "diagnostic_evidence": "handoff/screenshots/te03-n04/INDEX.md",
   "rendering_contract": "docs/engine/RENDERING_CONTRACT.md",
-  "performance": "docs/engine/TE03-N03-PERF.json",
-  "regression": "docs/engine/TE03-N03-TE02-REGRESSION.json"
+  "performance": "docs/engine/TE03-N04-PERF.json",
+  "stress_legacy": "docs/engine/TE03-N04-STRESS-LEGACY.json",
+  "regression": "docs/engine/TE03-N04-TE02-REGRESSION.json"
 }

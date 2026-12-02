@@ -3,26 +3,148 @@ import * as T from 'three';
 export const MAX_SHADOW_LIGHTS = 4;
 export const SHADOW_TIERS = Object.freeze({hard: 0, low: 1, medium: 2, high: 3});
 
-export function createShadowSystem(tier = 'high') {
+export function createShadowSystem(tier = 'high', budgetOverrides = {}) {
+  const budget = {
+    dir: Math.min(MAX_SHADOW_LIGHTS, budgetOverrides.dir ?? 1),
+    spot: Math.min(MAX_SHADOW_LIGHTS, budgetOverrides.spot ?? MAX_SHADOW_LIGHTS),
+    point: Math.min(MAX_SHADOW_LIGHTS, budgetOverrides.point ?? 2),
+  };
   const dirParams = Array.from({length: MAX_SHADOW_LIGHTS}, () => new T.Vector4(0, 0, 0.0005, 0.08));
   const spotParams = Array.from({length: MAX_SHADOW_LIGHTS}, () => new T.Vector4(0, 0.5, 20, 0.002));
   const pointParams = Array.from({length: MAX_SHADOW_LIGHTS}, () => new T.Vector4(0, 0.5, 25, 0.002));
   const quality = {value: SHADOW_TIERS[tier] ?? SHADOW_TIERS.high};
+
+  const frustum = new T.Frustum();
+  const projScreen = new T.Matrix4();
+  const camPos = new T.Vector3();
+  const lightPos = new T.Vector3();
+  const boundSphere = new T.Sphere();
+  const activeSet = new Set();
+  let lastKey = '';
+  let swapCount = 0;
+  let lastStats = {
+    budget: {...budget},
+    candidates: {dir: 0, spot: 0, point: 0},
+    active: {dir: 0, spot: 0, point: 0},
+    demoted: {dir: 0, spot: 0, point: 0},
+    swaps: 0,
+    slots: {dir: [], spot: [], point: []},
+  };
 
   function setQuality(name) {
     if (!Object.hasOwn(SHADOW_TIERS, name)) throw new Error('Unknown shadow quality tier: ' + name);
     quality.value = SHADOW_TIERS[name];
   }
 
-  function sync(scene) {
-    let di = 0, si = 0, pi = 0;
+  function setBudget(next) {
+    if (next.dir !== undefined) budget.dir = Math.max(0, Math.min(MAX_SHADOW_LIGHTS, next.dir));
+    if (next.spot !== undefined) budget.spot = Math.max(0, Math.min(MAX_SHADOW_LIGHTS, next.spot));
+    if (next.point !== undefined) budget.point = Math.max(0, Math.min(MAX_SHADOW_LIGHTS, next.point));
+  }
+
+  function lightType(obj) {
+    if (obj.isDirectionalLight) return 'dir';
+    if (obj.isSpotLight) return 'spot';
+    if (obj.isPointLight) return 'point';
+    return null;
+  }
+
+  function isEffectivelyVisible(obj) {
+    for (let n = obj; n; n = n.parent) if (!n.visible) return false;
+    return true;
+  }
+
+  function releaseShadowMap(light) {
+    if (light.shadow?.map) {
+      light.shadow.map.dispose();
+      light.shadow.map = null;
+    }
+    if (light.shadow?.mapPass) {
+      light.shadow.mapPass.dispose();
+      light.shadow.mapPass = null;
+    }
+  }
+
+  function sync(scene, camera = null, renderer = null) {
+    const groups = {dir: [], spot: [], point: []};
     scene.traverse(obj => {
-      if (!obj.isLight || !obj.castShadow || !obj.visible) return;
+      if (!obj.isLight) return;
+      const kind = lightType(obj);
+      if (!kind) return;
+      if (obj.userData.wantsShadow === undefined && obj.castShadow) {
+        obj.userData.wantsShadow = true;
+      }
+      if (!obj.userData.wantsShadow) return;
+      if (!isEffectivelyVisible(obj) || obj.intensity <= 0) {
+        if (obj.castShadow) {
+          obj.castShadow = false;
+          releaseShadowMap(obj);
+        }
+        return;
+      }
+      groups[kind].push(obj);
+    });
+
+    if (camera) {
+      camera.updateMatrixWorld();
+      projScreen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      frustum.setFromProjectionMatrix(projScreen);
+      camera.getWorldPosition(camPos);
+    }
+
+    const chosen = new Set();
+    const demoted = {dir: 0, spot: 0, point: 0};
+    for (const kind of ['dir', 'spot', 'point']) {
+      const list = groups[kind];
+      const cap = budget[kind];
+      if (list.length <= cap) {
+        for (const l of list) {
+          l.castShadow = true;
+          chosen.add(l);
+        }
+      } else {
+        const scored = list.map((l, order) => {
+          let score = l.intensity;
+          if (camera && kind !== 'dir') {
+            l.getWorldPosition(lightPos);
+            const dist = lightPos.distanceTo(camPos);
+            const reach = l.distance > 0 ? l.distance : 12;
+            boundSphere.set(lightPos, reach);
+            const inView = dist <= reach || frustum.intersectsSphere(boundSphere);
+            const hysteresis = activeSet.has(l) ? 1.18 : 1.0;
+            score = (l.intensity / (1 + dist * dist * 0.25)) * (inView ? 1.0 : 0.04) * hysteresis;
+          } else if (activeSet.has(l)) {
+            score *= 1.18;
+          }
+          return {light: l, score, order};
+        });
+        scored.sort((a, b) => (b.score - a.score) || (a.order - b.order));
+        for (let i = 0; i < scored.length; i++) {
+          const enable = i < cap;
+          scored[i].light.castShadow = enable;
+          if (enable) chosen.add(scored[i].light);
+          else {
+            releaseShadowMap(scored[i].light);
+            demoted[kind]++;
+          }
+        }
+      }
+    }
+
+    activeSet.clear();
+    for (const l of chosen) activeSet.add(l);
+
+    // Populate shader uniform slots in exact scene traversal order matching Three.js WebGLShadowMap.
+    let di = 0, si = 0, pi = 0;
+    const slots = {dir: [], spot: [], point: []};
+    scene.traverse(obj => {
+      if (!obj.isLight || !obj.castShadow || !isEffectivelyVisible(obj)) return;
       const sh = obj.shadow;
       const cam = sh?.camera;
       if (!cam) return;
       const mapSize = Math.max(1, sh.mapSize?.x ?? 1024);
-      if (obj.isDirectionalLight && di < MAX_SHADOW_LIGHTS) {
+      if (obj.isDirectionalLight) {
+        if (di >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.dir++; return; }
         const ang = Math.max(0, obj.userData.angularDiameter ?? 0);
         const halfTan = Math.tan(ang * 0.5);
         const orthoW = Math.max(1e-3, Math.abs(cam.right - cam.left));
@@ -32,16 +154,37 @@ export function createShadowSystem(tier = 'high') {
         const texel = 1.0 / mapSize;
         const searchUV = ang > 0 ? Math.min(0.08, Math.max(2.0 * texel, halfTan * maxBlockerDist / orthoW)) : 1.5 * texel;
         dirParams[di++].set(kUV, searchUV, 0.75 * texel, 0.08);
-      } else if (obj.isSpotLight && si < MAX_SHADOW_LIGHTS) {
+        slots.dir.push(obj.name || obj.uuid);
+      } else if (obj.isSpotLight) {
+        if (si >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.spot++; return; }
         const radius = Math.max(0, obj.userData.lightRadius ?? 0);
         const halfFovRad = (cam.fov * Math.PI / 180) * 0.5;
         const projScale = radius / Math.max(1e-3, 2.0 * Math.tan(halfFovRad));
         spotParams[si++].set(projScale, cam.near, cam.far, 1.0 / mapSize);
-      } else if (obj.isPointLight && pi < MAX_SHADOW_LIGHTS) {
+        slots.spot.push(obj.name || obj.uuid);
+      } else if (obj.isPointLight) {
+        if (pi >= MAX_SHADOW_LIGHTS) { obj.castShadow = false; demoted.point++; return; }
         const radius = Math.max(0, obj.userData.lightRadius ?? 0);
         pointParams[pi++].set(radius, cam.near, cam.far, 2.0 / mapSize);
+        slots.point.push(obj.name || obj.uuid);
       }
     });
+
+    const nextKey = [slots.dir.join(','), slots.spot.join(','), slots.point.join(',')].join('|');
+    if (lastKey && nextKey !== lastKey) {
+      swapCount++;
+      if (renderer?.shadowMap) renderer.shadowMap.needsUpdate = true;
+    }
+    lastKey = nextKey;
+    lastStats = {
+      budget: {...budget},
+      candidates: {dir: groups.dir.length, spot: groups.spot.length, point: groups.point.length},
+      active: {dir: di, spot: si, point: pi},
+      demoted,
+      swaps: swapCount,
+      slots,
+    };
+    return lastStats;
   }
 
   return {
@@ -53,6 +196,8 @@ export function createShadowSystem(tier = 'high') {
     },
     sync,
     setQuality,
+    setBudget,
+    get stats() { return lastStats; },
     get tier() {
       return Object.entries(SHADOW_TIERS).find(([, v]) => v === quality.value)?.[0] ?? 'high';
     },

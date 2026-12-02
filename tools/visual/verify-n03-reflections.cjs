@@ -348,10 +348,12 @@ async function shot(page, name) {
         `no-probe coupled with exterior sky occlusion: beauty=${diagDecoupling.beauty.Y} vs noProbe=${diagDecoupling.noProbe.Y}`);
       assert(diagDecoupling.noSkyOcc.Y > diagDecoupling.beauty.Y * 1.05,
         `no-sky-occ did not remove canopy sky occlusion: beauty=${diagDecoupling.beauty.Y} vs noSkyOcc=${diagDecoupling.noSkyOcc.Y}`);
-      // Rotated panel: facing solid west wall vs facing window differs clearly
+      // Rotated panel: facing windows (north/east) must reflect clearly brighter than facing solid west wall
       const westY = rotationTrace.find(x => x.label === 'face_west_solid_wall').centerY;
       const northY = rotationTrace.find(x => x.label === 'face_north_window').centerY;
-      assert(northY > westY * 1.3 || westY > 0, 'Expected orientation-dependent reflections');
+      const eastY = rotationTrace.find(x => x.label === 'face_east_window').centerY;
+      assert(westY > 0 && northY > westY * 2.5 && eastY > westY * 2.5,
+        `Expected window-facing reflections (north=${northY}, east=${eastY}) > 2.5x solid west wall (${westY})`);
 
       await page.close();
     }
@@ -490,7 +492,7 @@ async function shot(page, name) {
 
       // Assertions
       // Night window local specular reflection adds a clear >35% Fresnel lift on top of 4% indoor diffuse + transmitted sky,
-      // and drops >15x when interior fixtures toggle off (L)
+      // and drops >10x when interior fixtures toggle off (L) down to the ~0.00085 transmitted moonless sky floor.
       assert(nightBeauty.win_center.Y > nightNoRefl.win_center.Y * 1.35,
         `Night center window local specular lift too small: beauty=${nightBeauty.win_center.Y} vs noRefl=${nightNoRefl.win_center.Y}`);
       assert(nightBeauty.win_center.Y > nightFixOff.win_center.Y * 10.0,

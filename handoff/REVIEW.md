@@ -1,8 +1,11 @@
-# TE03 复核（含 TE03-N01 / N02 / N03 续接检查点）
+# TE03 复核 · 公共引擎候选版（含 N01 / N02 / N03 / N04 检查点）
 
-**PARTIAL，负责人待验收，正式美术继续冻结，R13 独立盲测未启动。**
+**PARTIAL，等待负责人与外部评审决定是否进入引擎冻结及 R13 独立建筑复用盲测；正式美术与 R13 继续冻结，A8.7.1/A8.8 保留。**
 
-- **TE03-N03 进展（端口 `4211`，分支 `te03/neon-continuation`）**：继承并公共化 A4 局部 HDR/PMREM 与 A6 盒投影/玻璃内外反射，新增 [reflections.js](../web/engine/reflections.js) 与建筑局部 5 分量线性 HDR 烘焙，彻底替代 N01 六向漫反射场镜面临时近似，明确分离漫反射/多散射与局部镜面/清漆反射，并在公共 [materials.js](../web/engine/materials.js) 实现玻璃内外双面反射（零咖啡馆/单窗特供 Shader）。实测 Cafe 雨夜北窗倒影达 Cycles `1.04–1.06×`（`L` 关灯降 `14.7×`）、晴天釉面吧台 `1.03×`；Lab 6 材质探针、门洞平滑过渡、旋转与封窗、以及 `ENG-03` 诊断解耦均通过实测；36 组标准件（`Failures: []`）、N02 11 组阴影（SHA-256 位级一致）与 `verify-te02.cjs` 零退化；局部反射净 GPU 增量仅 `+0.15–0.33 ms`、`+1.16 MiB` VRAM、`+0 calls`。
-- **保留与未关闭缺口**：保留 N01（`5b18ef6`）、N02（`00ef531`）与冻结基线（`4207–4210`）；N02 外审 4 项发现已记入 [质量待办](../art/QUALITY_BACKLOG.md)（`ENG-01`–`ENG-04`）；静态探针不反射动态移动道具、生产多室探针/光场、多阴影光源调度、`GPU P99 ~15 ms` 长尾压降及 3×60 s 正式性能门禁留待 N04；A8.7.1/A8.8 保留，正式美术与 R13 继续冻结。
+- **TE03-N04 公共引擎候选版（端口 `4211`，分支 `te03/neon-continuation`）**：
+  - **多房间与门户**：扩展 [region.js](../web/engine/region.js)、[reflections.js](../web/engine/reflections.js)、[materials.js](../web/engine/materials.js) 与 [bake_te02.py](../tools/blender/bake_te02.py)，以现有 `kit.glb` 模块产出可复用双室咖啡馆（`partitioned` 开门 / `partitioned-closed` 封门），实测门洞过渡平滑（最大单步 `0.01045`）、封门跨室太阳反弹降 `256×`。
+  - **多建筑共存、动态阴影调度与资源缓存**：新增 [building-manager.js](../web/engine/building-manager.js)、[probe-cache.js](../web/engine/probe-cache.js) 与 `world=town`（4 栋异构建筑共存），验证独立灯组零串扰、7 候选聚光灯动态 4 槽交接与降级释放 `shadow.map`（[shadows.js](../web/engine/shadows.js)）、LRU 淘汰/重载/全卸载零纹理泄漏，以及 20 帧移动视角阴影时间稳定性。
+  - **N03 断言修复与正式性能**：修复 `verify-n03-reflections.cjs` 方向断言逻辑漏洞并完成事后阈值审计；M4 3×60 s 正式 `cafe-day`（全程 Nominal 热态）稳定 60 fps（GPU P99 `13.43–13.89 ms`，Submit P99 `4.60–5.50 ms`）；1/5/10/20 栋真实多建筑扩展测试探针+反射 VRAM 严格封顶 `7.74 MiB`，明确产品支持边界为 **1–5 栋同屏 60 fps / 10 栋 30 fps**（20 栋同屏受未合批 `4,940` Draw Calls 限制降至 15 fps，已登记 `ENG-05`；移动端 30 fps `NOT_RUN`）。
+  - **零回归**：原 36 组标准件（`Failures: []`）、N02 11 组阴影（SHA-256 位级一致）、修复后 N03 反射矩阵与 `verify-te02.cjs` 全项通过。
 
-[N03 审计与资源预算](../docs/engine/TE03-N03-AUDIT.md) · [N03 图集](screenshots/te03-n03/INDEX.md) · [N02 审计](../docs/engine/TE03-N02-AUDIT.md) · [N01 审计](../docs/engine/TE03-NEON-AUDIT.md) · [原 TE03 审计](../docs/engine/TE03-AUDIT.md) · [接力](TE03_RESUME.md)
+[N04 审计与支持边界](../docs/engine/TE03-N04-AUDIT.md) · [生产流程规范](../docs/engine/PRODUCTION_PIPELINE.md) · [N04 图集](screenshots/te03-n04/INDEX.md) · [能力台账](../docs/engine/CAPABILITY_REGISTER.md) · [质量待办](../art/QUALITY_BACKLOG.md) · [接力](TE03_RESUME.md)

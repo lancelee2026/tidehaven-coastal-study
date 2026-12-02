@@ -13,13 +13,16 @@ function canonical(input) {
   return JSON.stringify(input);
 }
 
-export async function resolveTransport(def, variant) {
-  const response = await fetch('/worlds/transport.json');
-  if (!response.ok) throw new Error('Transport layout definitions unavailable');
-  const source = (await response.json())[def.id];
+export async function resolveTransport(def, variant, cache = null) {
+  const transportDefs = cache ? await cache.fetchJSON('/worlds/transport.json') : await (async () => {
+    const response = await fetch('/worlds/transport.json');
+    if (!response.ok) throw new Error('Transport layout definitions unavailable');
+    return response.json();
+  })();
+  const source = transportDefs[def.id];
   const layout = source?.layouts[variant ?? 'default'];
   if (!layout) throw new Error('Transport layout unavailable: '+def.id+'/'+variant);
-  const transform = layout.transform ?? (variant ? def.variants?.[variant] : def.root);
+  const transform = layout.transform ?? (variant && variant !== 'default' ? def.variants?.[variant] : def.root);
   if (!transform || !Number.isFinite(transform.scale ?? 1) || (transform.scale ?? 1)<=0) {
     throw new Error('A positive uniform building scale is required');
   }
@@ -31,15 +34,32 @@ export async function resolveTransport(def, variant) {
     const i=matches[0];
     instances[i]={...instances[i],asset:edit.to};
   }
-  const fixed = instances.filter(i=>['architecture','canopy','terrain'].includes(i.purpose) || source.fixed.includes(i.id));
-  return {def:{...def,instances},transform,fixed,file:layout.file,grid:source.grid,roof:source.roof,
-    min:source.sampleMin,max:source.sampleMax,portalHeight:source.portalHeight,reflection:source.reflection??null};
+  for (const add of layout.add ?? []) instances.push(add);
+  const fixedIds = new Set([...(source.fixed ?? []), ...(layout.fixed ?? [])]);
+  const fixed = instances.filter(i=>['architecture','canopy','terrain'].includes(i.purpose) || fixedIds.has(i.id));
+  const zones = layout.zones ?? source.zones ?? null;
+  const join = layout.join ?? source.join ?? null;
+  const colliders = layout.addColliders ? [...def.colliders, ...layout.addColliders] : def.colliders;
+  return {
+    def:{...def,instances,colliders},
+    transform,fixed,file:layout.file,
+    grid:layout.grid ?? source.grid,
+    roof:layout.roof ?? source.roof,
+    min:layout.sampleMin ?? source.sampleMin,
+    max:layout.sampleMax ?? source.sampleMax,
+    portalHeight:layout.portalHeight ?? source.portalHeight,
+    reflection:layout.reflection ?? source.reflection ?? null,
+    zones,join,
+  };
 }
 
-export async function loadRegion(layout, localFromWorld, worldFromLocal, environment) {
-  const response = await fetch(layoutURL+layout.file+'.json');
-  if (!response.ok) throw new Error('Directional bake index unavailable: '+layout.file);
-  const b = await response.json();
+export async function loadRegion(layout, localFromWorld, worldFromLocal, environment, cache = null) {
+  const metaURL = layoutURL + layout.file + '.json';
+  const b = cache ? await cache.fetchJSON(metaURL) : await (async () => {
+    const response = await fetch(metaURL);
+    if (!response.ok) throw new Error('Directional bake index unavailable: '+layout.file);
+    return response.json();
+  })();
   const expected = {
     grid:layout.grid, roof:layout.roof, transform:layout.transform, fixed:layout.fixed,
     region:layout.def.region, skiesSHA256:environment.skyHashes,
@@ -47,17 +67,32 @@ export async function loadRegion(layout, localFromWorld, worldFromLocal, environ
     fixtures:layout.def.fixtures, sunDirection:environment.config.sunDirection, environment:environment.config.modes,
     components:COMPONENTS
   };
+  if (layout.zones) expected.zones = layout.zones;
+  if (layout.join) expected.join = layout.join;
   for(const [key,value] of Object.entries(expected)) {
     if(canonical(b[key])!==canonical(value))throw new Error('Directional bake is stale: '+key);
   }
   if(b.version!==2 || b.encoding!==ENCODING || !(b.validProbes>0))throw new Error('Unsupported transport pack');
+  const zones = b.zones ?? null;
+  const zoneCount = zones ? zones.length : 0;
+  const binURL = layoutURL + b.file;
+  const buffer = cache ? await cache.fetchBinary(binURL) : await (async () => {
+    const binary = await fetch(binURL);
+    if(!binary.ok)throw new Error('Directional texture unavailable');
+    return binary.arrayBuffer();
+  })();
   const [nx,ny,nz] = b.grid;
-  const binary = await fetch(layoutURL+b.file);
-  if(!binary.ok)throw new Error('Directional texture unavailable');
-  const buffer=await binary.arrayBuffer();
-  const field=createDirectionTexture(b.grid,buffer);
-  const values=field.image.data;
-  const def=layout.def.region;
+  let field = createDirectionTexture(b.grid, buffer, zoneCount || 1);
+  let hydrated = true;
+  const dummyField = new T.Data3DTexture(new Uint16Array([0,0,0,0x3c00]), 1, 1, 1);
+  dummyField.format = T.RGBAFormat;
+  dummyField.type = T.HalfFloatType;
+  dummyField.minFilter = dummyField.magFilter = T.LinearFilter;
+  dummyField.colorSpace = T.NoColorSpace;
+  dummyField.needsUpdate = true;
+
+  const values = new Uint16Array(buffer);
+  const def = layout.def.region;
   const occMin = def.occluder ? new T.Vector3(def.occluder[0][0], def.min[1], def.occluder[0][1]) : new T.Vector3();
   const occMax = def.occluder ? new T.Vector3(def.occluder[1][0], def.occluder[2], def.occluder[1][1]) : new T.Vector3();
   const canMin = def.canopy ? new T.Vector3(def.canopy[0][0], 0, def.canopy[0][1]) : new T.Vector3();
@@ -74,50 +109,124 @@ export async function loadRegion(layout, localFromWorld, worldFromLocal, environ
     tePortalHeight:{value:new T.Vector2().fromArray(layout.portalHeight)},
     teSkyComponent:{value:0}, teSkyOn:{value:1}, teSunRGB:{value:new T.Color(0)}, teFixture:{value:0}, teProbeOn:{value:1},
   };
+  if (zones) {
+    const join = b.join ?? layout.join;
+    uniforms.teZoneMin = {value: zones.map(z => vec(z.min))};
+    uniforms.teZoneMax = {value: zones.map(z => vec(z.max))};
+    uniforms.teZoneSampleMin = {value: zones.map(z => vec(z.sampleMin))};
+    uniforms.teZoneSampleMax = {value: zones.map(z => vec(z.sampleMax))};
+    uniforms.teJoinMin = {value: join ? vec(join.min) : new T.Vector3(1e4,1e4,1e4)};
+    uniforms.teJoinMax = {value: join ? vec(join.max) : new T.Vector3(-1e4,-1e4,-1e4)};
+    uniforms.teJoinZones = {value: join ? new T.Vector2().fromArray(join.zones) : new T.Vector2(0, 0)};
+    uniforms.teJoinAxis = {value: join ? join.axis : 0};
+    uniforms.teJoinFade = {value: join && join.open ? 1 : 0};
+  }
 
-  function select(id) {
+  let savedProbeOn = 1;
+  function select(id, fixtureOverride = null) {
     if(!Object.hasOwn(environment.config.modes,id))throw new Error('No field for '+id);
     const mode=environment.config.modes[id];
     uniforms.teSkyComponent.value=COMPONENTS.indexOf(id);
     uniforms.teSkyOn.value=1;
     uniforms.teSunRGB.value.setRGB(...mode.sunNormal, T.LinearSRGBColorSpace);
-    uniforms.teFixture.value=environment.fixtureLevel();
+    uniforms.teFixture.value = fixtureOverride !== null ? fixtureOverride : environment.fixtureLevel();
   }
   select('day');
 
+  function evict() {
+    if (!hydrated) return;
+    hydrated = false;
+    savedProbeOn = uniforms.teProbeOn.value;
+    uniforms.teField.value = dummyField;
+    uniforms.teProbeOn.value = 0;
+    field?.dispose();
+    field = null;
+  }
+
+  function hydrate() {
+    if (hydrated) return;
+    field = createDirectionTexture(b.grid, buffer, zoneCount || 1);
+    uniforms.teField.value = field;
+    uniforms.teProbeOn.value = savedProbeOn;
+    hydrated = true;
+  }
+
+  function dispose() {
+    evict();
+    dummyField.dispose();
+    cache?.releaseRaw(metaURL);
+    cache?.releaseRaw(binURL);
+  }
+
+  function zoneIndexAt(localPoint) {
+    if (!zones) return 0;
+    for (let i = 0; i < zones.length; i++) {
+      const lo = zones[i].min, hi = zones[i].max;
+      if (localPoint.x >= lo[0] && localPoint.x <= hi[0] &&
+          localPoint.y >= lo[1] && localPoint.y <= hi[1] &&
+          localPoint.z >= lo[2] && localPoint.z <= hi[2]) return i;
+    }
+    return 0;
+  }
+
   // Same coordinates, normal weights and valid-corner normalization as GLSL.
-  function sample(worldPoint, worldNormal=new T.Vector3(0,1,0), only=null) {
-    const p=worldPoint.clone().applyMatrix4(localFromWorld);
-    const fractions=p.sub(uniforms.teSampleMin.value)
-      .divide(uniforms.teSampleMax.value.clone().sub(uniforms.teSampleMin.value)).clampScalar(0,1)
+  function sampleZone(localPoint, localNormal, zoneIdx, only) {
+    const sMin = zones ? vec(zones[zoneIdx].sampleMin) : uniforms.teSampleMin.value;
+    const sMax = zones ? vec(zones[zoneIdx].sampleMax) : uniforms.teSampleMax.value;
+    const fractions = localPoint.clone().sub(sMin)
+      .divide(sMax.clone().sub(sMin)).clampScalar(0,1)
       .multiply(new T.Vector3(nx-1,ny-1,nz-1)).toArray();
-    const n=worldNormal.clone().applyMatrix3(uniforms.teNormalLocal.value).normalize().toArray();
-    const low=fractions.map(Math.floor);
-    const f=fractions.map((v,i)=>v-low[i]);
-    const channels=only!==null ? [[COMPONENTS.indexOf(only),[1,1,1]]] : [
-      [uniforms.teSkyComponent.value,[1,1,1]], [3,uniforms.teSunRGB.value.toArray()],
-      [4,Array(3).fill(uniforms.teFixture.value)]
+    const n = localNormal.toArray();
+    const low = fractions.map(Math.floor);
+    const f = fractions.map((v,i)=>v-low[i]);
+    const compOffset = zoneIdx * 5;
+    const channels = only !== null ? [[COMPONENTS.indexOf(only) + compOffset, [1,1,1]]] : [
+      [uniforms.teSkyComponent.value + compOffset, [1,1,1]],
+      [3 + compOffset, uniforms.teSunRGB.value.toArray()],
+      [4 + compOffset, Array(3).fill(uniforms.teFixture.value)],
     ];
-    const result=new T.Vector3();
-    for (const [component,gain] of channels) {
-      if(component<0)throw new Error('Unknown light transport component');
-      for(let a=0;a<3;a++){
-        if(n[a]===0)continue;
-        const layer=(component*6+2*a+Number(n[a]<0))*nz;
-        const rgb=[0,0,0];let valid=0;
-        for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++){
-          const w=(i?f[0]:1-f[0])*(j?f[1]:1-f[1])*(k?f[2]:1-f[2]);
-          if(!w)continue;
-          const offset=(((layer+low[2]+k)*ny+low[1]+j)*nx+low[0]+i)*4;
-          valid+=T.DataUtils.fromHalfFloat(values[offset+3])*w;
-          for(let c=0;c<3;c++)rgb[c]+=T.DataUtils.fromHalfFloat(values[offset+c])*w;
+    const result = new T.Vector3();
+    for (const [component, gain] of channels) {
+      if (component < 0) throw new Error('Unknown light transport component');
+      for (let a = 0; a < 3; a++) {
+        if (n[a] === 0) continue;
+        const layer = (component * 6 + 2 * a + Number(n[a] < 0)) * nz;
+        const rgb = [0,0,0]; let valid = 0;
+        for (let k = 0; k < 2; k++) for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
+          const w = (i?f[0]:1-f[0]) * (j?f[1]:1-f[1]) * (k?f[2]:1-f[2]);
+          if (!w) continue;
+          const offset = (((layer + low[2] + k) * ny + low[1] + j) * nx + low[0] + i) * 4;
+          valid += T.DataUtils.fromHalfFloat(values[offset + 3]) * w;
+          for (let c = 0; c < 3; c++) rgb[c] += T.DataUtils.fromHalfFloat(values[offset + c]) * w;
         }
-        result.addScaledVector(vec(rgb.map((v,i)=>v*gain[i])),n[a]*n[a]/Math.max(.001,valid));
+        result.addScaledVector(vec(rgb.map((v,i)=>v*gain[i])), n[a]*n[a]/Math.max(.001,valid));
       }
     }
     return result;
   }
-  return {uniforms, select, sample, bytes:buffer.byteLength, metadata:b};
+
+  function sample(worldPoint, worldNormal=new T.Vector3(0,1,0), only=null) {
+    const p = worldPoint.clone().applyMatrix4(localFromWorld);
+    const n = worldNormal.clone().applyMatrix3(uniforms.teNormalLocal.value).normalize();
+    if (zones && b.join?.open) {
+      const j = b.join;
+      if (p.x >= j.min[0] && p.x <= j.max[0] && p.y >= j.min[1] && p.y <= j.max[1] && p.z >= j.min[2] && p.z <= j.max[2]) {
+        const axis = j.axis;
+        const t = Math.max(0, Math.min(1, (p.getComponent(axis) - j.min[axis]) / Math.max(1e-5, j.max[axis] - j.min[axis])));
+        const blend = t * t * (3 - 2 * t);
+        return sampleZone(p, n, j.zones[0], only).lerp(sampleZone(p, n, j.zones[1], only), blend);
+      }
+    }
+    return sampleZone(p, n, zoneIndexAt(p), only);
+  }
+
+  return {
+    uniforms, zoneCount, zones, select, sample, evict, hydrate, dispose,
+    get hydrated() { return hydrated; },
+    get gpuVramBytes() { return hydrated ? buffer.byteLength : 0; },
+    bytes: buffer.byteLength,
+    metadata: b,
+  };
 }
 
 export function createDirectionTexture(grid, buffer, zones=1) {
@@ -213,26 +322,26 @@ export const regionGLSL = `
     uniform vec2 teJoinZones;
     uniform int teJoinAxis;
     uniform float teJoinFade;
-    int teZone(){
+    int teZoneAt(vec3 p){
       for(int i=0;i<TE_ZONES;i++){
-        vec3 side=min(teRoomPoint-teZoneMin[i],teZoneMax[i]-teRoomPoint);
+        vec3 side=min(p-teZoneMin[i],teZoneMax[i]-p);
         if(min(min(side.x,side.y),side.z)>=0.)return i;
       }
       return -1;
     }
-    bool teInJoin(){
-      return teJoinFade>0. && all(greaterThanEqual(teRoomPoint,teJoinMin)) && all(lessThanEqual(teRoomPoint,teJoinMax));
+    int teZone(){ return teZoneAt(teRoomPoint); }
+    bool teInJoinAt(vec3 p){
+      return teJoinFade>0. && all(greaterThanEqual(p,teJoinMin)) && all(lessThanEqual(p,teJoinMax));
+    }
+    bool teInJoin(){ return teInJoinAt(teRoomPoint); }
+    float teJoinBlendAt(vec3 p){
+      float coord = teJoinAxis==0 ? p.x : (teJoinAxis==1 ? p.y : p.z);
+      float lo = teJoinAxis==0 ? teJoinMin.x : (teJoinAxis==1 ? teJoinMin.y : teJoinMin.z);
+      float hi = teJoinAxis==0 ? teJoinMax.x : (teJoinAxis==1 ? teJoinMax.y : teJoinMax.z);
+      return smoothstep(lo,hi,coord);
     }
   #endif
-  float teRegionWeightAt(vec3 p){
-    #ifdef TE_ZONES
-      if(teJoinFade>0. && all(greaterThanEqual(p,teJoinMin)) && all(lessThanEqual(p,teJoinMax)))return 1.;
-      for(int i=0;i<TE_ZONES;i++){
-        vec3 side=min(p-teZoneMin[i],teZoneMax[i]-p);
-        if(min(min(side.x,side.y),side.z)>=0.)return smoothstep(0.,.22,teZoneMax[i].z-p.z);
-      }
-      return 0.;
-    #else
+  float teOuterEnvelopeWeight(vec3 p){
     vec3 border=min(p-teRegionMin,teRegionMax-p);
     float roof=teRoof.x-teRoof.y*abs(p.z)-p.y;
     float side=min(border.x,min(p.y-teRegionMin.y,roof));
@@ -242,6 +351,18 @@ export const regionGLSL = `
     float back=p.z-teRegionMin.z;
     float threshold=mix(smoothstep(-.035,.094,front),smoothstep(-.19,.36,front),portal);
     return smoothstep(-.035,.094,min(side,back))*threshold;
+  }
+  float teRegionWeightAt(vec3 p){
+    #ifdef TE_ZONES
+      if(tePortalHeight.y>tePortalHeight.x){
+        return teOuterEnvelopeWeight(p);
+      }
+      if(teInJoinAt(p))return 1.;
+      int i=teZoneAt(p);
+      if(i<0)return 0.;
+      return smoothstep(0.,.22,teZoneMax[i].z-p.z);
+    #else
+      return teOuterEnvelopeWeight(p);
     #endif
   }
   float teRegionWeight(){
@@ -270,21 +391,37 @@ export const regionGLSL = `
     return L;
   }
   #ifdef TE_ZONES
-    vec3 teInZone(int zone,vec3 n){
-      vec3 at=clamp((teRoomPoint-teZoneSampleMin[zone])/(teZoneSampleMax[zone]-teZoneSampleMin[zone]),0.,1.)*(teGrid-1.);
+    vec3 teInZoneAt(int zone,vec3 p,vec3 n){
+      vec3 at=clamp((p-teZoneSampleMin[zone])/(teZoneSampleMax[zone]-teZoneSampleMin[zone]),0.,1.)*(teGrid-1.);
       return teCompose(at,n,float(zone)*5.);
     }
+    int teNearestZoneAt(vec3 p){
+      int z=teZoneAt(p);
+      if(z>=0)return z;
+      int best=0;
+      float bestD=1e9;
+      for(int i=0;i<TE_ZONES;i++){
+        vec3 clamped=clamp(p,teZoneMin[i],teZoneMax[i]);
+        vec3 d=p-clamped;
+        float dist2=dot(d,d);
+        if(dist2<bestD){ bestD=dist2; best=i; }
+      }
+      return best;
+    }
   #endif
-  vec3 teRadiance(vec3 worldNormal){
+  vec3 teRadianceAt(vec3 p,vec3 worldNormal){
     vec3 n=normalize(teNormalLocal*worldNormal);
     #ifdef TE_ZONES
-      if(teInJoin()){
-        float blend=smoothstep(teJoinMin[teJoinAxis],teJoinMax[teJoinAxis],teRoomPoint[teJoinAxis]);
-        return mix(teInZone(int(teJoinZones.x),n),teInZone(int(teJoinZones.y),n),blend);
+      if(teInJoinAt(p)){
+        float blend=teJoinBlendAt(p);
+        return mix(teInZoneAt(int(teJoinZones.x),p,n),teInZoneAt(int(teJoinZones.y),p,n),blend);
       }
-      return teInZone(max(0,teZone()),n);
+      return teInZoneAt(teNearestZoneAt(p),p,n);
     #else
-      vec3 at=clamp((teRoomPoint-teSampleMin)/(teSampleMax-teSampleMin),0.,1.)*(teGrid-1.);
+      vec3 at=clamp((p-teSampleMin)/(teSampleMax-teSampleMin),0.,1.)*(teGrid-1.);
       return teCompose(at,n,0.);
     #endif
+  }
+  vec3 teRadiance(vec3 worldNormal){
+    return teRadianceAt(teRoomPoint,worldNormal);
   }`;

@@ -14,6 +14,7 @@ export async function loadEnvironment(scene, renderer) {
   );
   const sun = new T.DirectionalLight();
   sun.castShadow = true;
+  sun.userData.wantsShadow = true;
   sun.userData.angularDiameter = config.sunAngularDiameter ?? 0.00918;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {left: -17, right: 17, top: 17, bottom: -17, near: .5, far: 65});
@@ -37,6 +38,7 @@ export async function loadEnvironment(scene, renderer) {
   const direct = {value: true}, indirect = {value: true};
   let groupEnabled = true;
   let fixtures = [];
+  const fixtureGroups = [];
   const fixtureLevel = () => groupEnabled ? state.preset.fixture : 0;
   function refresh() {
     const p = state.preset;
@@ -46,6 +48,7 @@ export async function loadEnvironment(scene, renderer) {
     sun.castShadow = direct.value && sunStrength > .25;
     scene.environmentIntensity = indirect.value ? 1.0 : 0;
     for (const {light, intensity} of fixtures) light.intensity = direct.value ? intensity * fixtureLevel() : 0;
+    for (const grp of fixtureGroups) grp.refresh();
     renderer.shadowMap.needsUpdate = true;
   }
   function select(id) {
@@ -70,19 +73,18 @@ export async function loadEnvironment(scene, renderer) {
     renderer.toneMappingExposure = p.exposure;
     refresh();
   }
-  function mountFixtures(specs, getWorldPoint, centre, scale) {
-    sun.target.position.copy(centre);
-    sun.position.copy(centre).addScaledVector(state.sunDirection.value, 33);
+  function buildFixtureLights(specs, getWorldPoint, scale, prefix = '') {
     const ids = new Set();
-    fixtures = specs.map(spec => {
+    return specs.map(spec => {
       if (ids.has(spec.id) || spec.type !== 'spot') throw new Error('Invalid fixture ' + spec.id);
       ids.add(spec.id);
       const light = new T.SpotLight(spec.color, 0, 7 * scale, spec.angle, .49, 2);
-      light.name = spec.id;
+      light.name = prefix ? prefix + '/' + spec.id : spec.id;
       light.userData.lightRadius = (spec.radius ?? 0.015) * scale;
+      light.userData.wantsShadow = Boolean(spec.shadow);
       light.position.copy(getWorldPoint(spec.at));
       light.target.position.copy(getWorldPoint(spec.target));
-      light.castShadow = spec.shadow;
+      light.castShadow = Boolean(spec.shadow);
       light.shadow.mapSize.set(512, 512);
       light.shadow.camera.near = 0.2 * scale;
       light.shadow.bias = -.0007;
@@ -90,13 +92,61 @@ export async function loadEnvironment(scene, renderer) {
       scene.add(light, light.target);
       return {light, intensity: spec.intensity * scale * scale};
     });
+  }
+  function setSunTarget(centre, extent = 17) {
+    sun.target.position.copy(centre);
+    sun.position.copy(centre).addScaledVector(state.sunDirection.value, Math.max(33, extent * 1.9));
+    Object.assign(sun.shadow.camera, {left: -extent, right: extent, top: extent, bottom: -extent, near: .5, far: Math.max(65, extent * 4)});
+    sun.shadow.camera.updateProjectionMatrix();
+  }
+  function mountFixtures(specs, getWorldPoint, centre, scale) {
+    sun.target.position.copy(centre);
+    sun.position.copy(centre).addScaledVector(state.sunDirection.value, 33);
+    fixtures = buildFixtureLights(specs, getWorldPoint, scale);
     if (state.preset) refresh();
     return fixtures;
+  }
+  function mountFixtureGroup(id, specs, getWorldPoint, scale) {
+    const items = buildFixtureLights(specs, getWorldPoint, scale, id);
+    let enabled = true;
+    let active = true;
+    const level = () => (enabled && active && state.preset) ? state.preset.fixture : 0;
+    const groupRefresh = () => {
+      const lv = level();
+      for (const {light, intensity} of items) {
+        light.visible = active;
+        light.intensity = direct.value ? intensity * lv : 0;
+        if (!active || lv <= 0) light.castShadow = false;
+      }
+    };
+    const handle = {
+      id,
+      items,
+      get enabled() { return enabled; },
+      get active() { return active; },
+      level,
+      refresh: groupRefresh,
+      setEnabled(v) { enabled = Boolean(v); groupRefresh(); renderer.shadowMap.needsUpdate = true; },
+      setActive(v) { active = Boolean(v); groupRefresh(); renderer.shadowMap.needsUpdate = true; },
+      dispose() {
+        const idx = fixtureGroups.indexOf(handle);
+        if (idx >= 0) fixtureGroups.splice(idx, 1);
+        for (const {light} of items) {
+          scene.remove(light, light.target);
+          light.shadow?.dispose();
+          light.dispose();
+        }
+      },
+    };
+    fixtureGroups.push(handle);
+    if (state.preset) groupRefresh();
+    return handle;
   }
   select('day');
   function setFixtures(enabled) {
     groupEnabled=Boolean(enabled);
+    for (const grp of fixtureGroups) grp.setEnabled(groupEnabled);
     refresh();
   }
-  return {state,config,skyHashes,select,refresh,mountFixtures,direct,indirect,fixtureLevel,setFixtures,modes:Object.keys(config.modes)};
+  return {state,config,skyHashes,select,refresh,mountFixtures,mountFixtureGroup,setSunTarget,sun,direct,indirect,fixtureLevel,setFixtures,modes:Object.keys(config.modes)};
 }

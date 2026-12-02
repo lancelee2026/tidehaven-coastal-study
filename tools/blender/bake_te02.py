@@ -44,10 +44,16 @@ def plans():
             for edit in layout.get('replace',[]):
                 index,= [i for i,x in enumerate(items) if x['at']==edit['at'] and x['asset']==edit['from']]
                 items[index]=dict(items[index],asset=edit['to'])
+            for extra in layout.get('add',[]):
+                items.append(extra)
             transform=layout.get('transform',world['root'] if key=='default' else world.get('variants',{}).get(key))
             if transform is None: raise RuntimeError('Layout transform missing: '+key)
-            fixed=[i for i in items if i.get('purpose') in ('architecture','canopy','terrain') or i.get('id') in transport['fixed']]
-            yield identifier,key,layout['file'],world,items,fixed,transform,transport
+            fixed_ids=set(transport.get('fixed',[])) | set(layout.get('fixed',[]))
+            fixed=[i for i in items if i.get('purpose') in ('architecture','canopy','terrain') or i.get('id') in fixed_ids]
+            resolved=dict(transport)
+            for prop in ('grid','roof','sampleMin','sampleMax','portalHeight','reflection','zones','join'):
+                if prop in layout: resolved[prop]=layout[prop]
+            yield identifier,key,layout['file'],world,items,fixed,transform,resolved
 
 
 def categories(o):
@@ -178,9 +184,10 @@ def bvh(s,model):
     return BVHTree.FromPolygons(vertices,polygons)
 
 
-def lattice(s,model,world,transform,transport):
+def lattice(s,model,world,transform,transport,sample_min=None,sample_max=None):
     nx,ny,nz=transport['grid']
-    lo=transport['sampleMin'];hi=transport['sampleMax']
+    lo=sample_min if sample_min is not None else transport['sampleMin']
+    hi=sample_max if sample_max is not None else transport['sampleMax']
     roof,slope=transport['roof']
     matrix=root_matrix(transform)
     # Place receivers in building space, with their faces rotated with the building.
@@ -227,49 +234,73 @@ def calibrate(scene):
 def bake(s,entry,samples,out=OUT):
     identifier,key,file,world,items,fixed,transform,transport=entry
     model=mount(s,fixed,transform)
-    lo,hi,points,indices,obj,img,tiles=lattice(s,model,world,transform,transport)
     nx,ny,nz=transport['grid']
+    zones=transport.get('zones')
+    zone_list=zones if zones else [{'sampleMin':transport['sampleMin'],'sampleMax':transport['sampleMax']}]
     s.cycles.samples=samples
     s.cycles.use_denoising=False
-    pack=np.zeros((5,6,nz,ny,nx,4),dtype='<f2')
-    def pack_values(channel,linear):
-        faces=linear.reshape(len(points),6,3)[:,AXIS_ORDER,:]
-        for idx,(k,j,i) in enumerate(indices):
-            pack[channel,:,k,j,i,:3]=faces[idx].clip(0,None)
-            pack[channel,:,k,j,i,3]=1.
-        print(file,channel,'white-Lambert mean and max',float(faces.mean()),float(faces.max()),flush=True)
-    for m,(key_mode,mode) in enumerate(ENV['modes'].items()):
-        set_sky(s,key_mode)
-        mp=.00001 if key_mode=='night' else .00005
-        diffuse=pass_values(s,img,tiles,indirect=False,min_peak=mp)
-        pack_values(m,diffuse+pass_values(s,img,tiles,indirect=True,min_peak=mp))
-    set_sky(s)
-    lights=lighting(s,world,transform,sun_normal=(1.0,1.0,1.0))
-    pack_values(3,pass_values(s,img,tiles,indirect=True));dispose(lights)
-    lights=lighting(s,world,transform,fixture=1)
-    pack_values(4,pass_values(s,img,tiles,indirect=True));dispose(lights)
+    pack=np.zeros((len(zone_list),5,6,nz,ny,nx,4),dtype='<f2')
+    total_valid=0
+    for z_idx,zone in enumerate(zone_list):
+        lo_z,hi_z,points,indices,obj,img,tiles=lattice(s,model,world,transform,transport,zone['sampleMin'],zone['sampleMax'])
+        total_valid+=len(points)
+        def pack_values(channel,linear):
+            faces=linear.reshape(len(points),6,3)[:,AXIS_ORDER,:]
+            for idx,(k,j,i) in enumerate(indices):
+                pack[z_idx,channel,:,k,j,i,:3]=faces[idx].clip(0,None)
+                pack[z_idx,channel,:,k,j,i,3]=1.
+            print(file,f'z{z_idx}',channel,'white-Lambert mean and max',float(faces.mean()),float(faces.max()),flush=True)
+        for m,(key_mode,mode) in enumerate(ENV['modes'].items()):
+            set_sky(s,key_mode)
+            mp=.00001 if key_mode=='night' else .00005
+            diffuse=pass_values(s,img,tiles,indirect=False,min_peak=mp)
+            pack_values(m,diffuse+pass_values(s,img,tiles,indirect=True,min_peak=mp))
+        set_sky(s)
+        lights=lighting(s,world,transform,sun_normal=(1.0,1.0,1.0))
+        pack_values(3,pass_values(s,img,tiles,indirect=True));dispose(lights)
+        lights=lighting(s,world,transform,fixture=1)
+        pack_values(4,pass_values(s,img,tiles,indirect=True));dispose(lights)
+        dispose([obj])
     path=out/f'{file}.rgba16f'
-    pack.tofile(path)
+    (pack[0] if not zones else pack).tofile(path)
     index={'version':2,'encoding':'white-lambert-linear-srgb-rgba16f-le',
-           'grid':[nx,ny,nz],'min':lo,'max':hi,'roof':transport['roof'],'validProbes':len(points),
+           'grid':[nx,ny,nz],'min':transport['sampleMin'],'max':transport['sampleMax'],'roof':transport['roof'],'validProbes':total_valid,
            'components':['day','overcast','night','sun','fixtures'],'file':path.name,
            'portalHeight':transport['portalHeight'],
            'transform':transform,'fixed':fixed,'region':world['region'],'fixtures':world['fixtures'],'sunDirection':ENV['sunDirection'],
            'environment':ENV['modes'],'assetsSHA256':{p.name:sha256(p.read_bytes()).hexdigest() for p in PACKS},
            'skiesSHA256':{key_mode:SKY_INDEX['modes'][key_mode]['sha256']['.rgba16f'] for key_mode in ENV['modes']},
            'samples':samples,'transport':'calibrated physical sky including direct sky; white unit sun indirect; static group indirect; thin clear shadows'}
+    if zones:
+        index['zones']=zones
+    if transport.get('join'):
+        index['join']=transport['join']
     (out/f'{file}.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
-    dispose([obj]);dispose(model)
+    dispose(model)
 
 
 def reflection_spec(world, transport):
     if transport.get('reflection'):
         return transport['reflection']
+    floor_y = world.get('metrics', {}).get('floorHeight', 0)
+    roof = transport.get('roof')
+    zones = transport.get('zones')
+    if zones:
+        probes = []
+        for idx, z in enumerate(zones):
+            inset_x = min(0.06, (z['max'][0] - z['min'][0]) * 0.05)
+            inset_z = min(0.06, (z['max'][2] - z['min'][2]) * 0.05)
+            ceil_y = roof[0] if roof and roof[0] > z['max'][1] else z['max'][1]
+            probes.append({
+                'id': z.get('id', f'zone-{idx}'),
+                'probe': z.get('probe', [(z['min'][0] + z['max'][0]) * 0.5, floor_y + 1.5, (z['min'][2] + z['max'][2]) * 0.5]),
+                'boxMin': [z['min'][0] + inset_x, floor_y, z['min'][2] + inset_z],
+                'boxMax': [z['max'][0] - inset_x, ceil_y, z['max'][2] - inset_z],
+            })
+        return {'resolution': [256, 128], 'probes': probes}
     r = world['region']
     inset_x = min(0.06, (r['max'][0] - r['min'][0]) * 0.05)
     inset_z = min(0.06, (r['max'][2] - r['min'][2]) * 0.05)
-    floor_y = world.get('metrics', {}).get('floorHeight', 0)
-    roof = transport.get('roof')
     ceil_y = roof[0] if roof and roof[0] > r['max'][1] else r['max'][1]
     return {
         'resolution': [256, 128],
@@ -302,6 +333,8 @@ def bake_reflection(s, entry, samples, out=OUT):
     identifier, key, file, world, items, fixed, transform, transport = entry
     spec = reflection_spec(world, transport)
     width, height = spec['resolution']
+    is_multi = 'probes' in spec
+    probe_list = spec['probes'] if is_multi else [{'id': 'main', 'probe': spec['probe'], 'boxMin': spec['boxMin'], 'boxMax': spec['boxMax']}]
     fixture_ids = {f['id'] for f in world['fixtures']}
     refl_items = list(fixed) + [i for i in items if i.get('id') in fixture_ids and i not in fixed]
     model = mount(s, refl_items, transform)
@@ -317,44 +350,43 @@ def bake_reflection(s, entry, samples, out=OUT):
     cam_data.panorama_type = 'EQUIRECTANGULAR'
     cam_obj = bpy.data.objects.new(cam_data.name, cam_data)
     s.collection.objects.link(cam_obj)
-    cam_obj.matrix_world = Matrix.Translation(matrix @ Vector(web(spec['probe']))) @ loc_rot @ cam_local_rot
     s.camera = cam_obj
     s.cycles.samples = samples
     s.cycles.use_denoising = False
-    pack = np.zeros((5, height, width, 4), dtype='<f2')
+    pack = np.zeros((len(probe_list), 5, height, width, 4), dtype='<f2')
 
     with TemporaryDirectory(prefix='tidehaven-te03-refl-') as directory:
-        reference_materials(model, {'fixture': 0})
-        for m, key_mode in enumerate(ENV['modes'].keys()):
-            set_sky(s, key_mode, visible=True)
-            px = render_panorama(s, width, height, directory, f'{file}-{key_mode}')
-            pack[m] = px.astype('<f2')
-            print(f'{file}-refl', key_mode, 'mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+        for p_idx, p_spec in enumerate(probe_list):
+            cam_obj.matrix_world = Matrix.Translation(matrix @ Vector(web(p_spec['probe']))) @ loc_rot @ cam_local_rot
+            tag_prefix = f"{file}-z{p_idx}"
+            reference_materials(model, {'fixture': 0})
+            for m, key_mode in enumerate(ENV['modes'].keys()):
+                set_sky(s, key_mode, visible=True)
+                px = render_panorama(s, width, height, directory, f'{tag_prefix}-{key_mode}')
+                pack[p_idx, m] = px.astype('<f2')
+                print(f'{tag_prefix}-refl', key_mode, 'mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
 
-        set_sky(s, None)
-        lights = lighting(s, world, transform, sun_normal=(1.0, 1.0, 1.0))
-        px = render_panorama(s, width, height, directory, f'{file}-sun')
-        pack[3] = px.astype('<f2')
-        print(f'{file}-refl sun mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
-        dispose(lights)
+            set_sky(s, None)
+            lights = lighting(s, world, transform, sun_normal=(1.0, 1.0, 1.0))
+            px = render_panorama(s, width, height, directory, f'{tag_prefix}-sun')
+            pack[p_idx, 3] = px.astype('<f2')
+            print(f'{tag_prefix}-refl sun mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+            dispose(lights)
 
-        reference_materials(model, {'fixture': 1})
-        lights = lighting(s, world, transform, fixture=1)
-        px = render_panorama(s, width, height, directory, f'{file}-fixtures')
-        pack[4] = px.astype('<f2')
-        print(f'{file}-refl fixtures mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
-        dispose(lights)
+            reference_materials(model, {'fixture': 1})
+            lights = lighting(s, world, transform, fixture=1)
+            px = render_panorama(s, width, height, directory, f'{tag_prefix}-fixtures')
+            pack[p_idx, 4] = px.astype('<f2')
+            print(f'{tag_prefix}-refl fixtures mean/max', float(px[..., :3].mean()), float(px[..., :3].max()), flush=True)
+            dispose(lights)
 
     path = out / f'{file}-refl.rgba16f'
-    pack.tofile(path)
+    (pack if is_multi else pack[0]).tofile(path)
     digest = sha256(path.read_bytes()).hexdigest()
     index = {
-        'version': 1,
+        'version': 2 if is_multi else 1,
         'encoding': 'equirect-linear-srgb-rgba16f-le',
         'resolution': [width, height],
-        'probe': spec['probe'],
-        'boxMin': spec['boxMin'],
-        'boxMax': spec['boxMax'],
         'components': ['day', 'overcast', 'night', 'sun', 'fixtures'],
         'file': path.name,
         'sha256': digest,
@@ -367,8 +399,14 @@ def bake_reflection(s, entry, samples, out=OUT):
         'assetsSHA256': {p.name: sha256(p.read_bytes()).hexdigest() for p in PACKS},
         'skiesSHA256': {key_mode: SKY_INDEX['modes'][key_mode]['sha256']['.rgba16f'] for key_mode in ENV['modes']},
         'samples': samples,
-        'transport': 'linear 5-component building-local equirectangular HDR reflection probe; glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel',
+        'transport': 'linear 5-component building-local equirectangular HDR reflection probe(s); glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel',
     }
+    if is_multi:
+        index['probes'] = spec['probes']
+    else:
+        index['probe'] = spec['probe']
+        index['boxMin'] = spec['boxMin']
+        index['boxMax'] = spec['boxMax']
     (out / f'{file}-refl.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
     dispose([cam_obj])
     dispose(model)

@@ -29,7 +29,7 @@ export async function createAssetStore(binding, assetHashes) {
     }));
     return packs.get(file);
   }
-  async function copy(id, config) {
+  async function copy(id, config, targetBinding = binding) {
     const record = catalog[id];
     if (!record || record.units !== 'm' || record.up !== '+Y') throw new Error('Asset contract mismatch: ' + id);
     await getPack(record.file);
@@ -39,18 +39,18 @@ export async function createAssetStore(binding, assetHashes) {
     const foliage = [];
     group.traverse(mesh => {
       if (!mesh.isMesh) return;
-      binding.bind(mesh, config);
+      targetBinding.bind(mesh, config);
       if (mesh.userData.materialClass === 'foliage') foliage.push([mesh, mesh.rotation.x, mesh.rotation.z]);
     });
     return {group, foliage};
   }
-  async function instantiate(config) {
-    const base = await copy(config.asset, config);
+  async function instantiate(config, targetBinding = binding) {
+    const base = await copy(config.asset, config, targetBinding);
     let object = base.group;
     const foliage = base.foliage;
     if (config.lod) {
       const lod = new T.LOD();
-      const far = await copy(config.lod.asset, config);
+      const far = await copy(config.lod.asset, config, targetBinding);
       lod.addLevel(base.group, 0);
       lod.addLevel(far.group, config.lod.distance, .12);
       foliage.push(...far.foliage);
