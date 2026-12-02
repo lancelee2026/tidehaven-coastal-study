@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "TE-G05 Data-Driven Item, Foraging Resource & Grocery Trade Catalog. All assets reuse verified project-original/MIT or CC0 sources; configurable trade costs (not final balance lock).",
+  "forageRespawnSec": 180.0,
+  "items": {
+    "shell_scallop": {
+      "item_id": "shell_scallop",
+      "type": "resource",
+      "icon": "🐚",
+      "name": "海湾扇贝",
+      "description": "退潮后留在海滩浅沙上的温润扇贝壳，可在杂货铺按贝壳价值兑换。",
+      "stackMax": 99,
+      "shellValue": 1,
+      "placeable": false,
+      "assetId": "",
+      "license": "CC0-1.0 (Procedural coastal shell mesh)",
+      "version": "1.0.0"
+    },
+    "shell_conch": {
+      "item_id": "shell_conch",
+      "type": "resource",
+      "icon": "🐌",
+      "name": "潮汐海螺",
+      "description": "海浪推上岸的螺旋海螺，品相完整，可抵 2 枚贝壳价值。",
+      "stackMax": 99,
+      "shellValue": 2,
+      "placeable": false,
+      "assetId": "",
+      "license": "CC0-1.0 (Procedural coastal conch mesh)",
+      "version": "1.0.0"
+    },
+    "sea_glass_aqua": {
+      "item_id": "sea_glass_aqua",
+      "type": "resource",
+      "icon": "💎",
+      "name": "海蓝磨砂玻璃",
+      "description": "经海浪打磨圆润的淡蓝海玻璃，在阳光下透着清澈海色，可抵 1 枚贝壳价值。",
+      "stackMax": 99,
+      "shellValue": 1,
+      "placeable": false,
+      "assetId": "",
+      "license": "CC0-1.0 (Procedural sea-glass pebble mesh)",
+      "version": "1.0.0"
+    },
+    "decor_stoneware_cup": {
+      "item_id": "decor_stoneware_cup",
+      "type": "decor",
+      "icon": "☕",
+      "name": "手工海盐釉陶杯碟",
+      "description": "海边杂货铺精选的手作粗陶杯碟，适合摆放在茶几、餐桌或书桌上。",
+      "stackMax": 10,
+      "shellValue": 2,
+      "placeable": true,
+      "assetId": "shared_cove_stoneware",
+      "license": "Project-original (TE01 props.glb)",
+      "version": "1.0.0"
+    },
+    "decor_coastal_plant": {
+      "item_id": "decor_coastal_plant",
+      "type": "decor",
+      "icon": "🪴",
+      "name": "海风陶盆观叶植",
+      "description": "带实土与釉陶盆的室内耐荫绿植，可摆放于地面、桌台或门廊。",
+      "stackMax": 10,
+      "shellValue": 3,
+      "placeable": true,
+      "assetId": "shared_cove_aspidistra",
+      "license": "Project-original (TE01 props.glb)",
+      "version": "1.0.0"
+    },
+    "lamp_beeswax_candle": {
+      "item_id": "lamp_beeswax_candle",
+      "type": "luminaire",
+      "icon": "🕯️",
+      "name": "陶碟蜂蜡烛台",
+      "description": "手工陶碟配天然蜂蜡柱烛，可自由摆放与开关，夜晚散发柔和暖光。",
+      "stackMax": 10,
+      "shellValue": 4,
+      "placeable": true,
+      "assetId": "shared_coastal_candlestick",
+      "license": "Project-original procedural (MIT, luminaires.glb)",
+      "version": "1.0.0"
+    },
+    "lamp_table_ceramic": {
+      "item_id": "lamp_table_ceramic",
+      "type": "luminaire",
+      "icon": "💡",
+      "name": "陶釉亚麻台灯",
+      "description": "海蓝釉陶底座配温润亚麻灯罩，支持合法摆放、移动、旋转与独立开关。",
+      "stackMax": 10,
+      "shellValue": 5,
+      "placeable": true,
+      "assetId": "shared_coastal_table_lamp",
+      "license": "Project-original procedural (MIT, luminaires.glb)",
+      "version": "1.0.0"
+    },
+    "lamp_floor_oak": {
+      "item_id": "lamp_floor_oak",
+      "type": "luminaire",
+      "icon": "🛋️",
+      "name": "橡木黄铜落地灯",
+      "description": "实木与拉丝黄铜落地灯，仅限地面/门廊合法放置，为客厅角落带来阅读暖光。",
+      "stackMax": 5,
+      "shellValue": 7,
+      "placeable": true,
+      "assetId": "shared_coastal_floor_lamp",
+      "license": "Project-original procedural (MIT, luminaires.glb)",
+      "version": "1.0.0"
+    }
+  },
+  "groceryOffers": [
+    {
+      "offer_id": "offer_stoneware_cup",
+      "reward_item_id": "decor_stoneware_cup",
+      "reward_qty": 1,
+      "cost_shell_value": 2,
+      "label": "手工海盐釉陶杯碟（摆件）"
+    },
+    {
+      "offer_id": "offer_coastal_plant",
+      "reward_item_id": "decor_coastal_plant",
+      "reward_qty": 1,
+      "cost_shell_value": 3,
+      "label": "海风陶盆观叶植（摆件）"
+    },
+    {
+      "offer_id": "offer_beeswax_candle",
+      "reward_item_id": "lamp_beeswax_candle",
+      "reward_qty": 1,
+      "cost_shell_value": 4,
+      "label": "陶碟蜂蜡烛台（灯具）"
+    },
+    {
+      "offer_id": "offer_table_lamp",
+      "reward_item_id": "lamp_table_ceramic",
+      "reward_qty": 1,
+      "cost_shell_value": 5,
+      "label": "陶釉亚麻台灯（灯具）"
+    },
+    {
+      "offer_id": "offer_floor_lamp",
+      "reward_item_id": "lamp_floor_oak",
+      "reward_qty": 1,
+      "cost_shell_value": 7,
+      "label": "橡木黄铜落地灯（灯具）"
+    }
+  ]
+}

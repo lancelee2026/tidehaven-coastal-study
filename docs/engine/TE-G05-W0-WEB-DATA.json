@@ -1,0 +1,133 @@
+{
+  "chromeBrowser": "Chrome/158.0.8127.89",
+  "protocol": "1.3",
+  "webProfile": "Godot 4.7.2 WebGL2 GL Compatibility (single-threaded, threads=false)",
+  "diskAndWireSizes": {
+    "index.apple-touch-icon.png": {
+      "diskMB": 0.011,
+      "gzipWireMB": 0.011
+    },
+    "index.audio.position.worklet.js": {
+      "diskMB": 0.003,
+      "gzipWireMB": 0.001
+    },
+    "index.audio.worklet.js": {
+      "diskMB": 0.007,
+      "gzipWireMB": 0.002
+    },
+    "index.html": {
+      "diskMB": 0.005,
+      "gzipWireMB": 0.002
+    },
+    "index.icon.png": {
+      "diskMB": 0.005,
+      "gzipWireMB": 0.005
+    },
+    "index.js": {
+      "diskMB": 0.267,
+      "gzipWireMB": 0.066
+    },
+    "index.pck": {
+      "diskMB": 118.864,
+      "gzipWireMB": 116.796
+    },
+    "index.png": {
+      "diskMB": 0.02,
+      "gzipWireMB": 0.018
+    },
+    "index.wasm": {
+      "diskMB": 37.684,
+      "gzipWireMB": 9.646
+    }
+  },
+  "totalDiskMiB": 156.87,
+  "totalGzipWireMiB": 126.55,
+  "coldLoadLocal": {
+    "interactiveReadyMs": 59909,
+    "godotInternalLoadMs": 3892,
+    "wireTransferMiB": 126.53,
+    "diskUncompressedMiB": 156.85,
+    "renderer": "gl_compatibility",
+    "gpu": "WebKit WebGL",
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  "dynamicLampWebTest": {
+    "lampBedOn": {
+      "action": "move_table_lamp",
+      "ok": false
+    },
+    "lampBedOff": {
+      "action": "move_table_lamp",
+      "ok": false
+    }
+  },
+  "warmReloadAndIndexedDB": {
+    "warmReloadReadyMs": 9619,
+    "savedOk": true,
+    "loadedAfterPageReload": true,
+    "weatherRestoredOvercast": true,
+    "catPosAfterReload": [
+      -5.4,
+      2.68,
+      -2.1
+    ]
+  },
+  "focusRecovery": {
+    "alive": true,
+    "fpsAfterFocus": 12
+  },
+  "perf_720p_medium_60s": {
+    "durationSec": 60,
+    "avgFps": 38.78,
+    "action": "stop_perf",
+    "avgDrawCalls": 1851.7,
+    "avgWallMs": 26.24,
+    "frames": 2327,
+    "maxWallMs": 1525.5,
+    "ok": true,
+    "p50WallMs": 16.8,
+    "p95WallMs": 57.6,
+    "p99WallMs": 76.1,
+    "jsHeapMB": 189,
+    "vramMB": 746.5
+  },
+  "perf_1080p_medium_60s": {
+    "durationSec": 60,
+    "avgFps": 33.43,
+    "action": "stop_perf",
+    "avgDrawCalls": 1869.3,
+    "avgWallMs": 30.08,
+    "frames": 2006,
+    "maxWallMs": 236.9,
+    "ok": true,
+    "p50WallMs": 21.9,
+    "p95WallMs": 59.8,
+    "p99WallMs": 68,
+    "jsHeapMB": 182,
+    "vramMB": 755.2
+  },
+  "coldLoad20Mbps": {
+    "interactiveReadySec": 59.97,
+    "wireTransferMiB": 126.53,
+    "targetSec": 45,
+    "meets45sRef": false
+  },
+  "consoleErrors": [
+    "WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.",
+    "   at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1435)",
+    "WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.",
+    "   at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1435)",
+    "WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.",
+    "   at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1435)"
+  ],
+  "consoleWarningsCount": 0,
+  "pageErrors": [],
+  "otherPlatforms": {
+    "safari": "NOT_RUN",
+    "windowsBrowser": "NOT_RUN",
+    "mobileBrowser": "NOT_RUN"
+  }
+}

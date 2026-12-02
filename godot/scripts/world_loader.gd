@@ -192,17 +192,19 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_SPOT_ENERGY_SCALE
 			spot.light_energy = base_e
 			spot.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			spot.spot_range = 7.8
+			spot.spot_range = float(fx.get("range", 7.8))
 			spot.spot_angle = rad_to_deg(float(fx.get("angle", 0.92)))
 			spot.spot_angle_attenuation = float(fx.get("penumbra", 0.65))
 			spot.spot_attenuation = 1.85
 			spot.light_size = float(fx.get("radius", 0.08))
 			spot.shadow_enabled = bool(fx.get("shadow", false))
-			spot.shadow_bias = 0.03
-			spot.shadow_normal_bias = 1.15
+			spot.shadow_bias = 0.025
+			spot.shadow_normal_bias = 0.95
 			bld_root.add_child(spot)
 			var tgt = fx["target"]
-			spot.look_at(bld_root.to_global(Vector3(float(tgt[0]), float(tgt[1]), float(tgt[2]))), Vector3.UP)
+			var tgt_v = bld_root.to_global(Vector3(float(tgt[0]), float(tgt[1]), float(tgt[2])))
+			var up_v = Vector3.FORWARD if abs((tgt_v - spot.global_position).normalized().y) > 0.95 else Vector3.UP
+			spot.look_at(tgt_v, up_v)
 			lighting.register_fixed_light(spot, base_e, world_id)
 		else:
 			var pt = OmniLight3D.new()
@@ -212,12 +214,12 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_OMNI_ENERGY_SCALE
 			pt.light_energy = base_e
 			pt.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			pt.omni_range = 7.2
+			pt.omni_range = float(fx.get("range", 7.2))
 			pt.omni_attenuation = 1.85
 			pt.light_size = max(0.12, float(fx.get("radius", 0.12)))
 			pt.shadow_enabled = bool(fx.get("shadow", false))
-			pt.shadow_bias = 0.055
-			pt.shadow_normal_bias = 1.45
+			pt.shadow_bias = 0.032
+			pt.shadow_normal_bias = 1.05
 			bld_root.add_child(pt)
 			lighting.register_fixed_light(pt, base_e, world_id)
 

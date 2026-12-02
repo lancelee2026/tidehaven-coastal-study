@@ -1,0 +1,134 @@
+{
+  "coldLoadTimeMs": 1825,
+  "engine": "Godot 4.7.2-stable (official)",
+  "g05bCatChecks": {
+    "allSeatsHaveSemanticTags": true,
+    "cafeCrossBuildingReuse": true,
+    "occResult": {
+      "accepted": false,
+      "blocker": "CottageWallColliders",
+      "message": "隔着墙壁或家具无法轻抚，绕到正面再试试",
+      "reason": "OCCLUDED"
+    },
+    "pettingClearAccepted": true,
+    "pettingWallOccludedRejected": true,
+    "smoothTurnEngaged": true
+  },
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "lifeLoops3x": {
+    "cycles": [
+      {
+        "catAliveAfterLoop": true,
+        "corruptSaveRecovered": true,
+        "crossSceneInventoryConsistent": true,
+        "cycle": 1,
+        "decorPlaced": true,
+        "decorReason": "OK",
+        "duplicateForageRejected": true,
+        "floorColliderBlocksCat": true,
+        "illegalPlaceNoDeduct": true,
+        "insufficientTradeRejected": true,
+        "lampPlaced": true,
+        "lampReason": "OK",
+        "pass": true,
+        "prodGuardOk": true,
+        "reclaimSameInstanceRestored": true,
+        "saveReloadExact": true,
+        "tradedDecor": "offer_coastal_plant",
+        "tradedLamp": "offer_table_lamp",
+        "weatherPreservedOwnedLamp": true
+      },
+      {
+        "catAliveAfterLoop": true,
+        "corruptSaveRecovered": true,
+        "crossSceneInventoryConsistent": true,
+        "cycle": 2,
+        "decorPlaced": true,
+        "decorReason": "OK",
+        "duplicateForageRejected": true,
+        "floorColliderBlocksCat": true,
+        "illegalPlaceNoDeduct": true,
+        "insufficientTradeRejected": true,
+        "lampPlaced": true,
+        "lampReason": "OK",
+        "pass": true,
+        "prodGuardOk": true,
+        "reclaimSameInstanceRestored": true,
+        "saveReloadExact": true,
+        "tradedDecor": "offer_stoneware_cup",
+        "tradedLamp": "offer_table_lamp",
+        "weatherPreservedOwnedLamp": true
+      },
+      {
+        "catAliveAfterLoop": true,
+        "corruptSaveRecovered": true,
+        "crossSceneInventoryConsistent": true,
+        "cycle": 3,
+        "decorPlaced": true,
+        "decorReason": "OK",
+        "duplicateForageRejected": true,
+        "floorColliderBlocksCat": true,
+        "illegalPlaceNoDeduct": true,
+        "insufficientTradeRejected": true,
+        "lampPlaced": true,
+        "lampReason": "OK",
+        "pass": true,
+        "prodGuardOk": true,
+        "reclaimSameInstanceRestored": true,
+        "saveReloadExact": true,
+        "tradedDecor": "offer_coastal_plant",
+        "tradedLamp": "offer_beeswax_candle",
+        "weatherPreservedOwnedLamp": true
+      }
+    ],
+    "passed": 3,
+    "total": 3
+  },
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "g05_verify",
+  "productionDevToolsDisabled": true,
+  "qualityTier": "medium",
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "weather6xSwitchTail": [
+    {
+      "maxFrameMsAfterSwitch": 67.6,
+      "p95FrameMsAfterSwitch": 37.68,
+      "switchCallMs": 0.02,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 35.22,
+      "p95FrameMsAfterSwitch": 30.44,
+      "switchCallMs": 0.12,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 28.44,
+      "p95FrameMsAfterSwitch": 27.9,
+      "switchCallMs": 0.54,
+      "to": "day"
+    },
+    {
+      "maxFrameMsAfterSwitch": 43.18,
+      "p95FrameMsAfterSwitch": 31.12,
+      "switchCallMs": 0.12,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 33.28,
+      "p95FrameMsAfterSwitch": 30.48,
+      "switchCallMs": 0.1,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 27.74,
+      "p95FrameMsAfterSwitch": 27.1,
+      "switchCallMs": 0.38,
+      "to": "day"
+    }
+  ]
+}

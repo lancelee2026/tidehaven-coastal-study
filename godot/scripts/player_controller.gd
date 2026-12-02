@@ -24,6 +24,7 @@ var mouse_captured: bool = false
 var pitch_rad: float = 0.0
 var eye_height: float = DEFAULT_EYE_HEIGHT
 var benchmark_override: bool = false
+var ui_input_blocked: bool = false
 
 # Seating state (E3 living experience)
 var is_seated: bool = false
@@ -245,7 +246,7 @@ func apply_pose_dict(d: Dictionary, safe_fallback: Vector3) -> void:
 		camera.rotation = Vector3.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
-	if benchmark_override:
+	if benchmark_override or ui_input_blocked:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not mouse_captured:
@@ -264,7 +265,8 @@ func _physics_process(delta: float) -> void:
 		if shoreline_notice_timer <= 0.0:
 			shoreline_notice_text = ""
 
-	if benchmark_override and not auto_walk_active:
+	if (benchmark_override and not auto_walk_active) or ui_input_blocked:
+		velocity = Vector3.ZERO
 		return
 	if is_seated:
 		velocity = Vector3.ZERO

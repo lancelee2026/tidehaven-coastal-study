@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "source": "web/assets/rc2/luminaires.json",
+  "schemaVersion": "1.1.0",
+  "source": "web/assets/rc2/luminaires.json + props.glb verified decor",
   "surfaceTypes": [
     "floor",
     "porch",
@@ -308,6 +308,56 @@
           "mapSize": 512
         }
       }
+    },
+    "shared_cove_aspidistra": {
+      "assetId": "shared_cove_aspidistra",
+      "label": "海风陶盆观叶植",
+      "category": "decor",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "tabletop",
+        "counter",
+        "desk",
+        "bench",
+        "shelf",
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.18,
+        0.17,
+        0.18
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.03,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": null,
+      "luminaire": null
+    },
+    "shared_cove_stoneware": {
+      "assetId": "shared_cove_stoneware",
+      "label": "手工海盐釉陶杯碟",
+      "category": "decor",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "tabletop",
+        "counter",
+        "desk",
+        "bench",
+        "shelf"
+      ],
+      "halfExtentsM": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.02,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": null,
+      "luminaire": null
     }
   }
 }

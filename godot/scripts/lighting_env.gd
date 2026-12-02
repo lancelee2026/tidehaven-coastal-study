@@ -28,8 +28,12 @@ var rain_drops_node: Node3D = null
 var hearth_fire_mat: ShaderMaterial = null
 
 var current_weather: String = "day"
-var gi_mode: String = "sdfgi" # "sdfgi", "voxelgi"
-var quality_tier: String = "medium" # TE-G04 recommended default: 1080p Medium / 720p High
+var gi_mode: String = "sdfgi" # "sdfgi", "voxelgi", "compatibility", "lightmap"
+var is_compatibility_renderer: bool = false
+var web_lightmap_enabled: bool = false
+var lightmap_gi_node: LightmapGI = null
+var lightmap_data_by_weather: Dictionary = {}
+var quality_tier: String = "medium" # TE-G04/G05 recommended default: 1080p Medium / 720p High
 var lock_exposure: bool = false
 var sdfgi_flush_on_weather: bool = false # C0 ablated: toggling SDFGI off/on caused 50ms spikes; keep false unless night-residual requires flush!
 var fixed_lights: Array = [] # [{light: Light3D, baseEnergy: float, buildingId: String}]
@@ -48,6 +52,9 @@ const SUN_ENERGY_SCALE := 0.68
 const SUN_INDIRECT_ENERGY := 1.45
 
 func setup() -> void:
+	is_compatibility_renderer = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
+	if is_compatibility_renderer:
+		gi_mode = "compatibility"
 	var presets_txt = FileAccess.get_file_as_string("res://assets/data/environment-presets.json")
 	env_presets = JSON.parse_string(presets_txt)
 	assert(env_presets is Dictionary and env_presets.has("modes"), "Invalid res://assets/data/environment-presets.json")
@@ -106,7 +113,7 @@ func setup() -> void:
 	world_env.environment = env_res
 
 	cam_attrs = CameraAttributesPractical.new()
-	cam_attrs.auto_exposure_enabled = true
+	cam_attrs.auto_exposure_enabled = not is_compatibility_renderer
 	cam_attrs.auto_exposure_scale = 0.34
 	cam_attrs.auto_exposure_speed = 3.2
 	cam_attrs.auto_exposure_min_sensitivity = 115.0
@@ -151,6 +158,8 @@ func clear_scene_bindings() -> void:
 	fixture_emissive_mats.clear()
 	refl_probes.clear()
 	voxel_gis.clear()
+	lightmap_gi_node = null
+	lightmap_data_by_weather.clear()
 	ocean_mat = null
 	terrain_mat = null
 	rain_window_mats.clear()
@@ -181,6 +190,27 @@ func set_quality_tier(tier: String) -> void:
 
 func _apply_quality_and_gi() -> void:
 	var vp = get_viewport()
+	if is_compatibility_renderer:
+		# WebGL2 / Compatibility explicit capability fallback: NO SDFGI, NO SSIL, NO SSAO, NO auto-exposure!
+		if vp:
+			vp.scaling_3d_scale = 1.0 if quality_tier != "low" else 0.75
+			vp.msaa_3d = Viewport.MSAA_2X if quality_tier == "high" else Viewport.MSAA_DISABLED
+			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality_tier != "high" else Viewport.SCREEN_SPACE_AA_DISABLED
+		env_res.sdfgi_enabled = false
+		env_res.ssil_enabled = false
+		env_res.ssao_enabled = false
+		cam_attrs.auto_exposure_enabled = false
+		if lock_exposure:
+			env_res.tonemap_exposure = 1.0
+		else:
+			# Honest bounded fixed-curve exposure per weather (NO hidden room fills!)
+			env_res.tonemap_exposure = 1.15 if current_weather == "day" else (1.10 if current_weather == "overcast" else 1.20)
+		_sync_web_lightmap()
+		for v in voxel_gis:
+			if is_instance_valid(v):
+				v.visible = false
+		return
+
 	if quality_tier == "high":
 		if vp:
 			vp.scaling_3d_scale = 1.0
@@ -214,11 +244,38 @@ func _apply_quality_and_gi() -> void:
 		if is_instance_valid(v):
 			v.visible = (gi_mode == "voxelgi")
 
+func set_web_lightmap_enabled(enabled: bool) -> void:
+	web_lightmap_enabled = enabled
+	_sync_web_lightmap()
+
+func register_lightmap_gi(lm: LightmapGI, data_map: Dictionary) -> void:
+	lightmap_gi_node = lm
+	lightmap_data_by_weather = data_map
+	_sync_web_lightmap()
+
+func _sync_web_lightmap() -> void:
+	if lightmap_gi_node == null or not is_instance_valid(lightmap_gi_node):
+		return
+	if not web_lightmap_enabled:
+		lightmap_gi_node.visible = false
+		lightmap_gi_node.light_data = null
+		return
+	var target_key = "night" if current_weather == "night" else "day"
+	var ldata = lightmap_data_by_weather.get(target_key, null)
+	if ldata != null:
+		lightmap_gi_node.light_data = ldata
+		lightmap_gi_node.visible = true
+	else:
+		lightmap_gi_node.visible = false
+		lightmap_gi_node.light_data = null
+
 func set_lock_exposure(locked: bool) -> void:
 	lock_exposure = locked
-	cam_attrs.auto_exposure_enabled = not locked
+	cam_attrs.auto_exposure_enabled = (not locked) and (not is_compatibility_renderer)
 	if locked:
 		env_res.tonemap_exposure = 1.0
+	elif is_compatibility_renderer:
+		_apply_quality_and_gi()
 
 func set_fixtures_enabled(enabled: bool) -> void:
 	fixtures_enabled = enabled

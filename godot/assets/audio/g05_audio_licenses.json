@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "license": "CC0-1.0",
+  "generator": "tools/godot/generate_g05_audio.py",
+  "files": {
+    "forage_pickup.wav": {
+      "bytes": 16802,
+      "sha256": "0ab46dc4d494309e2e6908dbc09e41486046ceccf054015b676672170dd6c569",
+      "license": "CC0-1.0",
+      "origin": "Original procedural synthesis (NOT external recording)"
+    },
+    "trade_chime.wav": {
+      "bytes": 25622,
+      "sha256": "279c5a8d9f980c308c25a4c91b45b48ffd539b2fd24bbffde878505b1f941fd5",
+      "license": "CC0-1.0",
+      "origin": "Original procedural synthesis (NOT external recording)"
+    }
+  }
+}

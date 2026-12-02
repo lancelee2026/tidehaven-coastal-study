@@ -413,57 +413,66 @@ def anim_sit(u):
     # Tail resting low & curled gracefully beside flank with gentle tip flick
     pose_tail(base_pitch=-20.0, base_yaw=30.0, sway_amp=6.0, phase=ph, curl_pitch=4.0, curl_yaw=14.0)
 
-# 5. REST (96 frames = 4.0 s cozy feline loaf / sphinx resting on floor/rug)
-def anim_rest(u):
+# 5. REST (96 frames = 4.0 s natural grounded feline loaf / sphinx resting flat on floor/rug)
+def anim_rest(u, z_adj=0.0):
     ph = u * 2.0 * math.pi
-    breath = math.sin(ph * 2.0) * 0.004
-    # Drop full torso down onto floor (-0.112m in world Z); IK folds all 4 legs naturally!
-    set_b_world("CONTROLLER", world_loc=(0.0, 0.015, -0.112 + breath), world_rot_deg=(-4.0, 0.0, 0.0))
-    set_b_world("paw_control_L", world_loc=(0.010, 0.036, 0.0))
-    set_b_world("paw_control_R", world_loc=(-0.010, 0.036, 0.0))
-    set_b_world("paw3_L", world_rot_deg=(-22.0, 0.0, 0.0))
-    set_b_world("paw3_R", world_rot_deg=(-22.0, 0.0, 0.0))
-    set_b_world("leg3_control_L", world_loc=(0.020, -0.048, 0.0))
-    set_b_world("leg3_control_R", world_loc=(-0.020, -0.048, 0.0))
-    set_b_world("Bone.001", world_rot_deg=(-4.0 + math.sin(ph * 2.0) * 1.5, 0.0, 0.0))
-    set_b_world("Bone.002", world_rot_deg=(-12.0, 0.0, math.sin(ph) * 4.0))
-    set_b_world("Bone.004", world_rot_deg=(16.0 + math.cos(ph) * 2.0, 0.0, math.sin(ph) * 9.0))
-    pose_tail(base_pitch=-16.0, base_yaw=34.0, sway_amp=5.0, phase=ph, curl_pitch=2.0, curl_yaw=18.0)
+    breath = math.sin(ph * 2.0) * 0.0025
+    # Deep cozy loaf/sphinx drop: haunches & belly rest solidly on floor (ZERO crouch gap, ZERO roll twist!)
+    set_b_world("CONTROLLER", world_loc=(0.0, 0.014, -0.118 + z_adj + breath), world_rot_deg=(-5.0, 0.0, 0.0))
+    # Front paws tucked neatly parallel in front; hind legs folded compactly beside hips
+    set_b_world("paw_control_L", world_loc=(-0.010, -0.022, 0.0))
+    set_b_world("paw_control_R", world_loc=(0.010, -0.022, 0.0))
+    set_b_world("paw3_L", world_rot_deg=(12.0, 0.0, 0.0))
+    set_b_world("paw3_R", world_rot_deg=(12.0, 0.0, 0.0))
+    set_b_world("leg3_control_L", world_loc=(0.024, -0.068, 0.0))
+    set_b_world("leg3_control_R", world_loc=(-0.024, -0.068, 0.0))
+    set_b_world("feet_L", world_rot_deg=(10.0, 0.0, 0.0))
+    set_b_world("feet_R", world_rot_deg=(10.0, 0.0, 0.0))
+    set_b_world("Bone.001", world_rot_deg=(2.0 + math.sin(ph * 2.0) * 1.2, 0.0, 0.0))
+    set_b_world("Bone.002", world_rot_deg=(-12.0, 0.0, math.sin(ph) * 3.0))
+    set_b_world("Bone.004", world_rot_deg=(14.0 + math.cos(ph) * 2.0, 0.0, math.sin(ph) * 7.0))
+    # Tail resting gently along floor beside right flank
+    pose_tail(base_pitch=-2.0, base_yaw=26.0, sway_amp=3.5, phase=ph, curl_pitch=2.0, curl_yaw=16.0)
 
-# 6. SLEEP (120 frames = 5.0 s deeply curled cozy sleeping cat by hearth/sunbeam)
-def anim_sleep(u):
+# 6. SLEEP (120 frames = 5.0 s deeply relaxed flat-belly curled sleeping cat — ZERO roll twist, ZERO crouch gap!)
+def anim_sleep(u, z_adj=0.0):
     ph = u * 2.0 * math.pi
-    breath = math.sin(ph) * 0.005
-    set_b_world("CONTROLLER", world_loc=(0.0, 0.015, -0.126 + breath), world_rot_deg=(4.0, 14.0, 0.0))
-    set_b_world("paw_control_L", world_loc=(0.008, 0.028, 0.0))
-    set_b_world("paw_control_R", world_loc=(-0.014, 0.022, 0.0))
-    set_b_world("leg3_control_L", world_loc=(0.024, -0.052, 0.0))
-    set_b_world("leg3_control_R", world_loc=(-0.018, -0.048, 0.0))
-    # Strong cozy C-curl of spine, neck, and chin resting down on front paws
-    set_b_world("Bone.001", world_rot_deg=(6.0 + math.sin(ph) * 1.6, 0.0, 22.0))
-    set_b_world("Bone.002", world_rot_deg=(14.0, 0.0, 26.0))
-    set_b_world("Bone.004", world_rot_deg=(24.0, -10.0, 24.0))
-    # Tail wrapped tightly around flank
-    set_b_world("tail1", world_rot_deg=(-14.0, 0.0, 34.0))
-    set_b_world("tail2", world_rot_deg=(0.0, 0.0, 32.0))
-    set_b_world("tail3", world_rot_deg=(2.0, 0.0, 28.0))
-    set_b_world("tail4", world_rot_deg=(2.0, 0.0, 24.0))
-    set_b_world("tail5", world_rot_deg=(0.0, 0.0, 20.0 + math.sin(ph) * 3.0))
+    breath = math.sin(ph) * 0.003
+    # Full relaxed resting drop so belly, haunches & folded limbs sit completely flush on floor
+    set_b_world("CONTROLLER", world_loc=(0.0, 0.016, -0.124 + z_adj + breath), world_rot_deg=(-2.0, 0.0, 0.0))
+    set_b_world("paw_control_L", world_loc=(-0.008, -0.028, 0.0))
+    set_b_world("paw_control_R", world_loc=(0.008, -0.028, 0.0))
+    set_b_world("paw3_L", world_rot_deg=(14.0, 0.0, 0.0))
+    set_b_world("paw3_R", world_rot_deg=(14.0, 0.0, 0.0))
+    set_b_world("leg3_control_L", world_loc=(0.026, -0.072, 0.0))
+    set_b_world("leg3_control_R", world_loc=(-0.026, -0.072, 0.0))
+    set_b_world("feet_L", world_rot_deg=(12.0, 0.0, 0.0))
+    set_b_world("feet_R", world_rot_deg=(12.0, 0.0, 0.0))
+    # Calm horizontal curl with chin tucked peacefully down over front paws (strictly above z=0!)
+    set_b_world("Bone.001", world_rot_deg=(4.0 + math.sin(ph) * 1.4, 0.0, 14.0))
+    set_b_world("Bone.002", world_rot_deg=(12.0, 0.0, 18.0))
+    set_b_world("Bone.004", world_rot_deg=(14.0, 0.0, 16.0))
+    # Tail wrapped closely around right flank flush on floor
+    set_b_world("tail1", world_rot_deg=(-1.0, 0.0, 28.0))
+    set_b_world("tail2", world_rot_deg=(2.0, 0.0, 24.0))
+    set_b_world("tail3", world_rot_deg=(1.0, 0.0, 20.0))
+    set_b_world("tail4", world_rot_deg=(0.0, 0.0, 16.0))
+    set_b_world("tail5", world_rot_deg=(0.0, 0.0, 14.0 + math.sin(ph) * 2.0))
 
-# 7. STAND_UP (18 frames = 0.75 s smooth rise from rest/sit to alert stand with subtle stretch)
+# 7. STAND_UP (18 frames = 0.75 s smooth grounded rise from rest/loaf to alert stand with subtle stretch)
 def anim_stand_up(u):
     s = u * u * (3.0 - 2.0 * u)
     crouch = 1.0 - s
     stretch = math.sin(u * math.pi)
-    set_b_world("CONTROLLER", world_loc=(0.0, 0.025 * crouch, -0.100 * crouch + 0.010 * stretch), world_rot_deg=(-16.0 * crouch, 0.0, 0.0))
-    set_b_world("paw_control_L", world_loc=(0.0, 0.028 * crouch, 0.0))
-    set_b_world("paw_control_R", world_loc=(0.0, 0.028 * crouch, 0.0))
-    set_b_world("leg3_control_L", world_loc=(0.015 * crouch, -0.042 * crouch, 0.0))
-    set_b_world("leg3_control_R", world_loc=(-0.015 * crouch, -0.042 * crouch, 0.0))
-    set_b_world("Bone.001", world_rot_deg=(6.0 * crouch - 10.0 * stretch, 0.0, 0.0))
-    set_b_world("Bone.002", world_rot_deg=(6.0 * crouch, 0.0, 0.0))
-    set_b_world("Bone.004", world_rot_deg=(8.0 * crouch - 6.0 * stretch, 0.0, 0.0))
-    pose_tail(base_pitch=18.0 + 24.0 * stretch, base_yaw=16.0 * crouch, sway_amp=6.0, phase=u * math.pi, curl_pitch=4.0)
+    set_b_world("CONTROLLER", world_loc=(0.0, 0.010 * crouch, -0.092 * crouch + 0.008 * stretch), world_rot_deg=(-4.0 * crouch, 0.0, 0.0))
+    set_b_world("paw_control_L", world_loc=(-0.009 * crouch, -0.014 * crouch, 0.0))
+    set_b_world("paw_control_R", world_loc=(0.009 * crouch, -0.014 * crouch, 0.0))
+    set_b_world("leg3_control_L", world_loc=(0.006 * crouch, -0.036 * crouch, 0.0))
+    set_b_world("leg3_control_R", world_loc=(-0.006 * crouch, -0.036 * crouch, 0.0))
+    set_b_world("Bone.001", world_rot_deg=(-2.0 * crouch - 8.0 * stretch, 0.0, 0.0))
+    set_b_world("Bone.002", world_rot_deg=(-10.0 * crouch + 2.0 * stretch, 0.0, 0.0))
+    set_b_world("Bone.004", world_rot_deg=(12.0 * crouch - 5.0 * stretch, 0.0, 0.0))
+    pose_tail(base_pitch=-14.0 * crouch + 28.0 * s + 12.0 * stretch, base_yaw=24.0 * crouch, sway_amp=5.0, phase=u * math.pi, curl_pitch=3.0)
 
 # 8. PET_REACTION (58 frames = 2.4 s unmistakable affectionate arch + upright question-mark tail + nuzzle!)
 def anim_pet_reaction(u):
@@ -482,20 +491,41 @@ def anim_pet_reaction(u):
     set_b_world("tail4", world_rot_deg=(-16.0 * env, 0.0, -nuzzle * 9.0))
     set_b_world("tail5", world_rot_deg=(-22.0 * env, 0.0, -nuzzle * 11.0))
 
+# Auto-measure evaluated mesh min_z at mid-pose for rest & sleep and snap flush to z=0.000!
+def measure_pose_min_z(pose_fn, u=0.5):
+    reset_pose()
+    pose_fn(u)
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev = body_mesh.evaluated_get(deps)
+    zs_ev = [(ev.matrix_world @ v.co).z for v in ev.data.vertices]
+    return min(zs_ev), max(zs_ev)
+
+rest_min0, _ = measure_pose_min_z(lambda u: anim_rest(u, 0.0), 0.5)
+sleep_min0, _ = measure_pose_min_z(lambda u: anim_sleep(u, 0.0), 0.5)
+# Only lift Z if min_z is negative (sinking) or floating > 4mm; re-measure cleanly with zero prior action bias
+rest_z_adj = -rest_min0 if (rest_min0 < -0.002 or rest_min0 > 0.004) else 0.0
+sleep_z_adj = -sleep_min0 if (sleep_min0 < -0.002 or sleep_min0 > 0.004) else 0.0
+print("AUTO_GROUND_ADJ:", {"rest_min0": round(rest_min0, 4), "rest_z_adj": round(rest_z_adj, 4), "sleep_min0": round(sleep_min0, 4), "sleep_z_adj": round(sleep_z_adj, 4)})
+
 clips = [
     ("idle", 96, anim_idle),
     ("walk", 24, anim_walk),
     ("turn_left", 20, make_turn_fn(1.0)),
     ("turn_right", 20, make_turn_fn(-1.0)),
     ("sit", 72, anim_sit),
-    ("rest", 96, anim_rest),
-    ("sleep", 120, anim_sleep),
+    ("rest", 96, lambda u: anim_rest(u, rest_z_adj)),
+    ("sleep", 120, lambda u: anim_sleep(u, sleep_z_adj)),
     ("stand_up", 18, anim_stand_up),
     ("pet_reaction", 58, anim_pet_reaction),
 ]
 
+pose_grounding_audit = {}
 for cname, fend, fn in clips:
+    mz, xz = measure_pose_min_z(fn, 0.5)
+    pose_grounding_audit[cname] = {"midMinZ": round(mz, 4), "midMaxZ": round(xz, 4)}
     create_action(cname, fend, fn)
+print("POSE_GROUNDING_AUDIT:", json.dumps(pose_grounding_audit))
 
 reset_pose()
 bpy.ops.object.mode_set(mode="OBJECT")

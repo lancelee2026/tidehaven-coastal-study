@@ -1,0 +1,15 @@
+# TE-G05 Curated Review Screenshots & Video Index
+
+All screenshots below were captured from the **final detached macOS `.app` build** (`/tmp/te-g05-detached-app/Tidehaven-TE-G05-macOS.app`, Godot `4.7.2-stable`, Metal Forward+, Apple M4) and **real macOS Google Chrome `158.0.8127.89`** (WebGL2 `gl_compatibility`, local HTTP `127.0.0.1:4215`, W0). Every JPEG is `< 1 MB`.
+
+| File | Size | Coverage & Key Evidence |
+| --- | ---: | --- |
+| [01-g05-life-loop-foraging-and-grocery.jpg](./01-g05-life-loop-foraging-and-grocery.jpg) | ~324 KB | **G05-A First Playable Coastal Life Loop**: intertidal beach collectibles + Cottage→Grocery signpost, Grocery trade counter, return to Cottage daylight with purchased ceramic lamp & coastal plant placed (video frame), and Cottage rainy night with player-purchased glowing beeswax candle & coastal plant persisted across reload (`3/3` loops PASS). |
+| [02-g05-cat-fixed-poses-low-angle.jpg](./02-g05-cat-fixed-poses-low-angle.jpg) | ~288 KB | **G05-B Cat P0 Pose Grounding Fix**: low-angle `sleep`, `rest`, `sit`, and `stand_up` proving torso roll twist & floating eliminated (all 4 paws grounded at `y = 2.68 m`). Remaining crouch arch in `sleep`/`rest` is honestly preserved in `TE-G04-CAT` (`READY_FOR_OWNER_REVIEW`; final art unsigned). |
+| [03-w0-native-vs-chrome-webgl2.jpg](./03-w0-native-vs-chrome-webgl2.jpg) | ~252 KB | **W0 Early Web Feasibility (`WEB_LIMITED`)**: Native Forward+ (Metal) vs real Chrome 158 WebGL2 (`gl_compatibility`, no GI). Rainy night works (`38.78 fps @ 720p Med`, 5 shaders + cat + IndexedDB reload PASS), while daylight interiors collapse without Editor-baked `LightmapGI` and `.pck` is `118.86 MiB`. |
+| [04-g05-cottage-night-lighting-and-eng13.jpg](./04-g05-cottage-night-lighting-and-eng13.jpg) | ~320 KB | **G05-B Bounded `ENG-13` Shadow Budget & Hearth**: Cottage rainy night Hearth ON/OFF (`zeroResidualLight=true`, `fireboxDelta=0.1747`), `1080p Medium` night improved from `48.80 fps / 2,561 DC` (G04) to `57.14 fps / 1,940 DC` (-24.2% draw calls) while preserving real cat shadows under sun, key lights, hearth & all player lamps. Backlit hearth-night cat silhouette darkness is honestly noted. |
+| [05-g05-regressions-and-cross-building.jpg](./05-g05-regressions-and-cross-building.jpg) | ~256 KB | **G04 Regressions & Cross-Building Reuse**: Cottage bedroom daylight lamps-off (`0.3723 >= 0.30`), cat petting reaction (wall-occlusion check + smooth yaw turn), cross-building cat reuse in Coastal Cafe (`catOnFloor=true`), and **Modular 3-Building Coexist** (`coastal_cafe_01 + coastal_grocery_01 + rendering_lab_01`, `isCottageActive=false` — NOT full A-series Cottage + Cafe + Grocery). |
+
+## Gameplay Video
+
+- [te-g05-life-loop-and-cat.mp4](../../videos/te-g05-life-loop-and-cat.mp4) (`8.2 MB`, `1280×720`, `H.264 + AAC`, `27.93 s @ 15 fps`, captured from detached macOS `.app` with ocean + forage pickup chimes + trade bell + hearth + rain + cat purr audio): continuous playthrough showing beach foraging → Cottage→Grocery transition → Grocery exchange → return to Cottage → placing owned glowing items & decor → night rain/hearth & grounded cat companion.

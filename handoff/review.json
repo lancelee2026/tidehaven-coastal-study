@@ -1,43 +1,49 @@
 {
-  "task": "TE-G04",
+  "task": "TE-G05",
   "status": "READY_FOR_OWNER_REVIEW",
   "overallProjectStatus": "PARTIAL",
+  "w0WebVerdict": "WEB_LIMITED",
   "engineLocked": {
     "version": "4.7.2.stable.official.ed1daf0bf",
-    "renderer": "Forward+ (Metal 4.0 on macOS M4)"
+    "nativeRenderer": "Forward+ (Metal 4.0 on macOS M4)",
+    "w0WebRenderer": "Compatibility (WebGL2 single-threaded on Chrome 158.0.8127.89)"
   },
   "goals": {
-    "G1": "PARTIAL (C0 bedroom day auto-lamps-off 0.3730, living 0.4275; matched 3-building night 144.68 fps proving zero G03 regression; Cat ON vs OFF 1080p Med day 57.24 vs 58.02 fps, night 48.80 vs 52.40 fps; 720p High day 57.84 vs 57.94 fps, night 57.56 vs 59.68 fps; 10-min soak 600.0s / 138.44 fps / zero leak; Windows/low-end/mobile NOT_RUN; Metal GPU timer NOT_AVAILABLE)",
-    "G2": "PARTIAL (legal BlenderKit Royalty-Free realistic domestic tabby cat with 32 IK bones, 9 baked skeletal clips, zero import errors, CC0 purr/chirp audio, natural living rhythm, gentle petting, hearth/window companion atmosphere; WET-01 and PROP-07 preserved OPEN; awaiting final owner aesthetic sign-off)",
-    "G3": "READY_FOR_OWNER_REVIEW (reusable CatCompanion.tscn + cat_companion.gd + cat_archetype.json with zero cottage hardcoding, native NavigationRegion3D/NavigationLink3D door-state sync, 12/12 interaction tests, Cafe cross-building reuse, 9/9 placement contract & G03 full regression passing)"
+    "G1": "PARTIAL (ENG-13 bounded shadow budget cut night drawCalls -24.2%: 1080p Med rain night hearth 48.80 -> 57.14 fps, p95 22.32 -> 19.02 ms, 1940 DC avg; 1080p Med day 58.00 fps; 720p High day 57.86 fps, night 59.68 fps; W0 Chrome WebGL2 verdict WEB_LIMITED; Windows/Safari/low-end/mobile NOT_RUN; Metal GPU timer NOT_AVAILABLE)",
+    "G2": "PARTIAL (first playable coastal life loop: intertidal foraging + explicit Cottage<->Grocery transition + real ownership exchange + lamps & 2 non-luminaire decor + atomic v2 save; cat sleep/rest torso roll twist & floating removed with grounded paws, remaining IK crouch arch & backlit hearth darkness preserved honestly in TE-G04-CAT for owner sign-off; WET-01 & PROP-07 preserved OPEN)",
+    "G3": "READY_FOR_OWNER_REVIEW (data-driven items_catalog.json + items_contract.json v1.1.0 + InventorySystem + ShoreForaging + LifeLoopUI + semantic seat tags replacing hardcoded IDs + wall-occluded petting + 3/3 life-loop cycles & 100% G04 regression passing on detached .app)"
   },
   "previousBaselines": {
+    "g04PublicCommit": "d121f6fdcdc02ca765d2766edb783aaa8d3dda4d",
+    "g04LocalCommit": "6e95fede7721ccdf15c907cba00fc32ac595e238",
     "g03PublicCommit": "8ff30e4d5a01e56c25d356e7a64cfd9836d18005",
-    "g03LocalCommit": "c5ceb24f6a91f59d90bddb3b50569d10e5efa678",
     "g02PublicCommit": "1bf60d0",
     "g01PublicCommit": "ad7ea8055eb72d43dcfeca051d1b1867625e5763"
   },
   "standaloneArtifactsLocalOnly": {
-    "macosApp": "dist/Tidehaven-TE-G04-macOS.app",
+    "macosApp": "dist/Tidehaven-TE-G05-macOS.app",
     "macosAppSizeMB": 281,
     "macosDetachedSmokeVerified": true,
-    "windowsExe": "dist/Tidehaven-TE-G04-Windows.exe",
+    "windowsExe": "dist/Tidehaven-TE-G05-Windows.exe",
     "windowsExeSizeMB": 223,
-    "windowsRuntimeStatus": "NOT_RUN"
+    "windowsRuntimeStatus": "NOT_RUN",
+    "w0WebExportDir": "dist/web-te-g05",
+    "w0WebPckMiB": 118.86,
+    "w0WebTotalGzipMiB": 126.55
   },
   "playtest": {
-    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G04/dist/Tidehaven-TE-G04-macOS.app",
-    "godotCliCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
-    "frozenG03App": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G03/dist/Tidehaven-TE-G03-macOS.app"
+    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G05/dist/Tidehaven-TE-G05-macOS.app",
+    "godotCliCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G05/godot --resolution 1280x720",
+    "frozenG04App": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G04/dist/Tidehaven-TE-G04-macOS.app"
   },
   "screenshots": [
-    "handoff/screenshots/te-g04/01-cat-closeup-day-night.jpg",
-    "handoff/screenshots/te-g04/02-cat-walk-sit-rest-sleep.jpg",
-    "handoff/screenshots/te-g04/03-cat-petting-interaction.jpg",
-    "handoff/screenshots/te-g04/04-cat-hearth-and-window-companion.jpg",
-    "handoff/screenshots/te-g04/05-cat-cross-building-and-cottage-overview.jpg"
+    "handoff/screenshots/te-g05/01-g05-life-loop-foraging-and-grocery.jpg",
+    "handoff/screenshots/te-g05/02-g05-cat-fixed-poses-low-angle.jpg",
+    "handoff/screenshots/te-g05/03-w0-native-vs-chrome-webgl2.jpg",
+    "handoff/screenshots/te-g05/04-g05-cottage-night-lighting-and-eng13.jpg",
+    "handoff/screenshots/te-g05/05-g05-regressions-and-cross-building.jpg"
   ],
-  "video": "handoff/videos/te-g04-cat-companion.mp4",
-  "audioSample": "handoff/audio/te-g04-ambience-and-cat-sample.mp3",
-  "auditDoc": "docs/engine/TE-G04-AUDIT.md"
+  "video": "handoff/videos/te-g05-life-loop-and-cat.mp4",
+  "auditDoc": "docs/engine/TE-G05-AUDIT.md",
+  "w0ReportDoc": "docs/engine/TE-G05-W0-WEB-FEASIBILITY.md"
 }

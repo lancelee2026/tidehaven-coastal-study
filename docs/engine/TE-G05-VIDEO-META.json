@@ -1,0 +1,19 @@
+{
+  "coldLoadTimeMs": 1705,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "capture_g05_video",
+  "productionDevToolsDisabled": true,
+  "qualityTier": "medium",
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "videoCapture": {
+    "durationSec": 28.0,
+    "fps": 15,
+    "frames": 419
+  }
+}

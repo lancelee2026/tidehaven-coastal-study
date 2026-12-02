@@ -19,6 +19,10 @@ const AudioEnvironmentScript = preload("res://scripts/audio_environment.gd")
 const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 const BenchmarkRunnerScript = preload("res://scripts/benchmark_runner.gd")
 const C0AblationScript = preload("res://scripts/c0_ablation.gd")
+const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
+const InventorySystemScript = preload("res://scripts/inventory_system.gd")
+const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
+const LifeLoopUIScript = preload("res://scripts/life_loop_ui.gd")
 const CatCompanionScene = preload("res://scenes/CatCompanion.tscn")
 
 var library
@@ -27,10 +31,19 @@ var worlds
 var luminaires
 var audio_env
 var player
+var inventory: InventorySystem
+var foraging: ShoreForaging
+var life_ui: LifeLoopUI
 var cat_companion = null
 var cat_enabled: bool = true
 var cat_mount_in_non_cottage: bool = false
 var bench_runner: Node = null
+
+# TE-G05 Production ownership & placement mode state
+var dev_tools_enabled: bool = false # Strictly FALSE in production (enable only via --dev-tools)
+var active_place_item_id: String = "" # When non-empty, player is placing this owned inventory item!
+var active_place_yaw_offset: float = 0.0
+var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions!
 
 var current_world: String = "cottage"
 var current_world_def: Dictionary = {}
@@ -45,6 +58,11 @@ var hud_world_opt: OptionButton
 var hud_hidden: bool = false
 var load_time_ms: int = 0
 var _last_usec: int = 0
+var _web_wall_samples: Array = []
+var _web_draw_samples: Array = []
+var _web_recording: bool = false
+var _web_tour_active: bool = false
+var _web_tour_t: float = 0.0
 
 func _ready() -> void:
 	var t0 = Time.get_ticks_msec()
@@ -74,6 +92,16 @@ func _ready() -> void:
 	add_child(audio_env)
 	audio_env.setup()
 
+	inventory = InventorySystemScript.new()
+	inventory.name = "InventorySystem"
+	add_child(inventory)
+	inventory.setup()
+
+	foraging = ShoreForagingScript.new()
+	foraging.name = "ShoreForaging"
+	add_child(foraging)
+	foraging.setup(worlds, inventory)
+
 	player = PlayerControllerScript.new()
 	player.world_loader_ref = worlds
 	add_child(player)
@@ -94,10 +122,13 @@ func _ready() -> void:
 		elif args[i] == "--capture-video": run_mode = "capture_video"
 		elif args[i] == "--standalone-smoke": run_mode = "standalone_smoke"
 		elif args[i] == "--c0-ablation": run_mode = "c0_ablation"
+		elif args[i] == "--g05-verify": run_mode = "g05_verify"
+		elif args[i] == "--capture-g05-video": run_mode = "capture_g05_video"
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
 		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
 		elif args[i] == "--weather" and i + 1 < args.size(): start_weather = args[i + 1]
 		elif args[i] == "--cat" and i + 1 < args.size(): cat_enabled = (args[i + 1].to_lower() != "off")
+		elif args[i] == "--dev-tools": dev_tools_enabled = true
 
 	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
@@ -113,6 +144,11 @@ func _ready() -> void:
 		bench_runner = C0AblationScript.new()
 		add_child(bench_runner)
 		bench_runner.start_run(self)
+	elif run_mode == "g05_verify" or run_mode == "capture_g05_video":
+		player.benchmark_override = true
+		bench_runner = G05VerifyRunnerScript.new()
+		add_child(bench_runner)
+		bench_runner.start_run(run_mode, self)
 	elif run_mode != "interactive":
 		player.benchmark_override = true
 		bench_runner = BenchmarkRunnerScript.new()
@@ -120,7 +156,10 @@ func _ready() -> void:
 		bench_runner.start_run(run_mode, self)
 	else:
 		_build_hud()
+		_setup_life_ui()
 		_refresh_hud_lists()
+		if OS.has_feature("web"):
+			_setup_web_bridge()
 
 func _exit_tree() -> void:
 	_despawn_cat()
@@ -154,8 +193,11 @@ func mount_cat_for_current_world() -> void:
 	cat.configure(current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player)
 	cat_companion = cat
 
-func load_world(world_name: String, with_samples: bool = true, layout_variant: String = "default") -> void:
+func load_world(world_name: String, with_samples: bool = true, layout_variant: String = "default", preserve_current_items: bool = false) -> void:
+	if preserve_current_items and current_world != "" and luminaires != null:
+		placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
 	current_world = world_name
+	active_place_item_id = ""
 	_despawn_cat()
 	luminaires.clear_all()
 	luminaires.storage_scope = world_name + "_" + layout_variant
@@ -190,13 +232,19 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 		worlds.add_ocean_plane(-0.28, -110.0)
 		player.place_at_look(Vector3(0.0, 1.56, 5.2), Vector3(0.0, 1.35, 0.0), 1.56)
 
-	if with_samples:
+	if placed_items_by_world.has(world_name):
+		luminaires.apply_serialized_items(placed_items_by_world[world_name])
+	elif with_samples:
 		luminaires.spawn_sample_set(world_name, current_world_def)
 		var default_lamp_on = (lighting.current_weather != "day")
 		for e in luminaires.entries:
-			luminaires.set_enabled(str(e["id"]), default_lamp_on)
+			if not bool(e.get("ownedByPlayer", false)):
+				luminaires.set_enabled(str(e["id"]), default_lamp_on)
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
 	lighting.set_weather(lighting.current_weather)
+
+	if foraging != null:
+		foraging.mount_for_world(world_name)
 
 	# Spawn reusable domestic cat companion in Cottage (or when cross-building verification is explicitly enabled)
 	if cat_enabled and (world_name == "cottage" or cat_mount_in_non_cottage):
@@ -222,13 +270,14 @@ func _process(delta: float) -> void:
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
 	_last_usec = now_usec
+	if OS.has_feature("web"):
+		_tick_web_bridge(delta, wall_ms)
 
 	if bench_runner == null and player != null:
-		var ptypes = luminaires.get_placeable_types()
-		if selected_type_idx < ptypes.size():
-			var ray = player.get_aim_ray()
-			var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray["origin"], ray["dir"], ptypes[selected_type_idx])
-			player.update_preview(vr)
+		if life_ui != null and not life_ui.any_panel_open():
+			_update_contextual_crosshair_and_preview()
+		elif player.preview_mesh != null:
+			player.preview_mesh.visible = false
 		if player.shoreline_notice_text != "":
 			_set_status(player.shoreline_notice_text)
 
@@ -240,16 +289,174 @@ func _process(delta: float) -> void:
 		var hearth_txt = ("炉火:开" if worlds.hearth_enabled else "炉火:关") if worlds.is_cottage_active else ""
 		var cat_txt = ("猫:%s" % cat_companion.state) if (cat_companion != null and is_instance_valid(cat_companion)) else "猫:关"
 		var aud_txt = "静音" if audio_env.muted else ("音量:%d%%" % int(round(audio_env.master_volume * 100.0)))
-		hud_perf.text = "TE-G04 Godot 4.7 Forward+ | %s | %s | %s | %s | %s %s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
-			current_world, lighting.current_weather, lighting.quality_tier, cat_txt, hearth_txt, aud_txt,
+		var sh_txt = "贝壳值:%d" % (inventory.get_total_shell_value() if inventory != null else 0)
+		hud_perf.text = "TE-G05 Godot 4.7 | %s | %s | %s | %s | %s | %s %s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
+			current_world, lighting.current_weather, lighting.quality_tier, sh_txt, cat_txt, hearth_txt, aud_txt,
 			fps, wall_ms, cpu_ms, int(calls)
 		]
 
-func save_session_state() -> Dictionary:
+func _setup_life_ui() -> void:
+	life_ui = LifeLoopUIScript.new()
+	add_child(life_ui)
+	life_ui.setup(inventory)
+	life_ui.place_item_requested.connect(func(iid: String):
+		active_place_item_id = iid
+		active_place_yaw_offset = 0.0
+		var nm = str(inventory.get_def(iid).get("name", iid))
+		_set_status("进入摆放模式「%s」：对准合法表面按 E 摆放 · Q 旋转 · Esc 取消" % nm)
+	)
+	life_ui.trade_offer_requested.connect(func(oid: String):
+		var tres = execute_trade_offer(oid)
+		life_ui.refresh_shop_ui()
+		life_ui.show_toast(str(tres.get("message", "")))
+		_set_status(str(tres.get("message", "")))
+	)
+	life_ui.save_game_requested.connect(func():
+		var sr = save_session_state()
+		life_ui.show_toast("已保存全部进度（背包 + 摆放物 + 猫咪）" if sr["saved"] else "保存失败")
+	)
+	life_ui.load_game_requested.connect(func():
+		var lr = load_session_state()
+		life_ui.close_all_panels()
+		life_ui.show_toast("已恢复存档进度" if lr["loaded"] else "暂无存档可读取")
+	)
+	life_ui.travel_requested.connect(func(target_w: String):
+		travel_to_world(target_w)
+	)
+	life_ui.panel_visibility_changed.connect(func(any_open: bool):
+		player.ui_input_blocked = any_open
+		if any_open:
+			player.set_mouse_capture(false)
+	)
+
+func _update_contextual_crosshair_and_preview() -> void:
+	var ray = player.get_aim_ray()
+	if active_place_item_id != "":
+		var def = inventory.get_def(active_place_item_id)
+		var aid = str(def.get("assetId", ""))
+		if aid != "":
+			var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray["origin"], ray["dir"], aid)
+			player.update_preview(vr)
+			var nm = str(def.get("name", active_place_item_id))
+			if bool(vr.get("valid", false)):
+				life_ui.set_prompt("[E] 摆放「%s」(%s) · [Q] 旋转 · [Esc] 取消" % [nm, str(vr.get("surfaceType", ""))])
+			else:
+				life_ui.set_prompt("不可摆放「%s」(%s) · [Esc] 取消" % [nm, str(vr.get("reason", ""))])
+			return
+	elif dev_tools_enabled:
+		var ptypes = luminaires.get_placeable_types()
+		if selected_type_idx < ptypes.size():
+			var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray["origin"], ray["dir"], ptypes[selected_type_idx])
+			player.update_preview(vr)
+	else:
+		if player.preview_mesh != null:
+			player.preview_mesh.visible = false
+
+	# Contextual prompt priority (no key conflict!)
+	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"]) if foraging != null else {}
+	if not ftarget.is_empty():
+		var fd = inventory.get_def(str(ftarget["item_id"]))
+		life_ui.set_prompt("[E] 拾取 %s %s（+%d 贝壳值）" % [str(fd.get("icon", "")), str(fd.get("name", "")), int(fd.get("shellValue", 1))])
+		return
+	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"]) if foraging != null else {}
+	if not ztarget.is_empty():
+		life_ui.set_prompt("[E] " + str(ztarget["label"]))
+		return
+	if cat_companion != null and is_instance_valid(cat_companion):
+		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
+			life_ui.set_prompt("[E] 轻抚海边狸花猫")
+			return
+	var itarget = luminaires.find_item_at_ray(get_world_3d().direct_space_state, ray["origin"], ray["dir"])
+	if not itarget.is_empty():
+		var lbl = luminaires.get_label(str(itarget["assetId"]))
+		var own_hint = " · [Z] 收回背包" if bool(itarget.get("ownedByPlayer", false)) else ""
+		if bool(itarget.get("isLuminaire", false)):
+			life_ui.set_prompt("[E] 开关「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
+		else:
+			life_ui.set_prompt("「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
+		return
+	life_ui.set_prompt("")
+
+func travel_to_world(target_world: String) -> void:
+	load_world(target_world, true, "default", true)
+	var msg = "已前往海边杂货铺（显式场景切换，走近柜台按 E 兑换）" if target_world == "grocery" else "已返回海边小屋（按 I 打开背包摆放物品）"
+	_set_status(msg)
+	if life_ui != null: life_ui.show_toast(msg)
+
+func execute_trade_offer(offer_id: String) -> Dictionary:
+	var res = inventory.try_trade_offer(offer_id)
+	if bool(res.get("ok", false)) and foraging != null:
+		foraging.play_trade_chime()
+	return res
+
+func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vector3) -> Dictionary:
+	if inventory.get_count(item_id) <= 0:
+		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
+		return {"ok": false, "reason": "NOT_OWNED_IN_INVENTORY", "message": "背包中没有该物品"}
+	var def = inventory.get_def(item_id)
+	var aid = str(def.get("assetId", ""))
+	if aid == "":
+		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
+		return {"ok": false, "reason": "NOT_PLACEABLE", "message": "该物品不可摆放"}
+	var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray_origin, ray_dir, aid)
+	if not bool(vr.get("valid", false)):
+		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
+		return {"ok": false, "reason": str(vr.get("reason", "INVALID")), "message": "不可摆放（未扣除背包）: " + str(vr.get("reason", "INVALID"))}
+	# Validated! Now atomically deduct from inventory & spawn with preserved metadata!
+	var rem = inventory.remove_item(item_id, 1)
+	if not bool(rem.get("ok", false)):
+		return {"ok": false, "reason": "DEDUCT_FAILED"}
+	var meta: Dictionary = rem.get("meta", {})
+	var init_on = bool(meta.get("enabled", true))
+	var init_scale = float(meta.get("intensityScale", 1.0))
+	var custom_id = str(meta.get("instanceId", ""))
+	var rec = luminaires.spawn(aid, vr["at"], float(vr["yaw"]) + active_place_yaw_offset, init_on, init_scale, custom_id, str(vr["surfaceType"]), true, item_id)
+	selected_lum_id = rec["id"]
+	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
+	inventory.stats["placementsCompleted"] = int(inventory.stats["placementsCompleted"]) + 1
+	if inventory.get_count(item_id) <= 0 and active_place_item_id == item_id:
+		active_place_item_id = ""
+	_refresh_hud_lists()
+	if life_ui != null: life_ui.refresh_inventory_ui()
+	return {"ok": true, "instanceId": rec["id"], "surfaceType": str(vr["surfaceType"]), "remaining": inventory.get_count(item_id), "message": "已摆放「%s」至 %s" % [str(def.get("name", item_id)), str(vr["surfaceType"])]}
+
+func reclaim_placed_item(uid: String) -> Dictionary:
+	if uid == "" or not luminaires.by_id.has(uid):
+		return {"ok": false, "reason": "NOT_FOUND", "message": "未找到目标物品"}
+	var rec = luminaires.by_id[uid]
+	if not bool(rec.get("ownedByPlayer", false)) and not dev_tools_enabled:
+		return {"ok": false, "reason": "NOT_PLAYER_OWNED", "message": "该固定样例物品不可收回"}
+	var iid = str(rec.get("catalogItemId", ""))
+	if iid == "":
+		iid = inventory.get_item_id_for_asset(str(rec["assetId"]))
+	if iid == "":
+		return {"ok": false, "reason": "NO_CATALOG_ID"}
+	var preserve_meta = {
+		"instanceId": uid,
+		"enabled": bool(rec.get("enabled", true)),
+		"intensityScale": float(rec.get("intensityScale", 1.0)),
+	}
+	var add_r = inventory.add_item(iid, 1, preserve_meta)
+	if not bool(add_r.get("ok", false)):
+		return {"ok": false, "reason": "INVENTORY_FULL", "message": "背包已满，无法收回"}
+	luminaires.remove(uid)
+	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
+	inventory.stats["reclaimsCompleted"] = int(inventory.stats["reclaimsCompleted"]) + 1
+	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
+	_refresh_hud_lists()
+	if life_ui != null: life_ui.refresh_inventory_ui()
+	return {"ok": true, "item_id": iid, "instanceId": uid, "count": inventory.get_count(iid), "message": "已将「%s」收回背包（保留原属性）" % str(inventory.get_def(iid).get("name", iid))}
+
+const SAVE_V2_PATH := "user://tidehaven_save_v2.json"
+
+func save_session_state(custom_path: String = "") -> Dictionary:
+	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
 	var lum_res = luminaires.save_to_disk()
-	var sess_path = "user://te_g04_session_" + current_world + ".json"
+	var sess_path = custom_path if custom_path != "" else SAVE_V2_PATH
 	var payload = {
-		"schemaVersion": "1.1.0",
+		"schemaVersion": "2.0.0",
+		"savedAtUnix": int(Time.get_unix_time_from_system()),
 		"world": current_world,
 		"weather": lighting.current_weather,
 		"qualityTier": lighting.quality_tier,
@@ -260,22 +467,64 @@ func save_session_state() -> Dictionary:
 		"player": player.get_pose_dict(),
 		"audio": audio_env.get_state_dict(),
 		"cat": cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else {},
-		"luminaireCount": lum_res["count"],
+		"inventory": inventory.serialize(),
+		"placedByWorld": placed_items_by_world.duplicate(true),
+		"luminaireCount": luminaires.entries.size(),
 	}
-	var f = FileAccess.open(sess_path, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(payload, "  "))
-		f.close()
-	return {"saved": f != null, "path": sess_path, "luminaireCount": lum_res["count"], "payload": payload}
+	var tmp_path = sess_path + ".tmp"
+	var f = FileAccess.open(tmp_path, FileAccess.WRITE)
+	if f == null:
+		return {"saved": false, "path": sess_path, "luminaireCount": lum_res["count"], "payload": payload}
+	f.store_string(JSON.stringify(payload, "  ") + "\n")
+	f.close()
+	var abs_tmp = ProjectSettings.globalize_path(tmp_path)
+	var abs_dst = ProjectSettings.globalize_path(sess_path)
+	if DirAccess.rename_absolute(abs_tmp, abs_dst) != OK:
+		# Fallback direct write (e.g. Web IDBFS where rename across paths can vary)
+		var f2 = FileAccess.open(sess_path, FileAccess.WRITE)
+		if f2 != null:
+			f2.store_string(JSON.stringify(payload, "  ") + "\n")
+			f2.close()
+	return {"saved": true, "path": sess_path, "luminaireCount": luminaires.entries.size(), "payload": payload}
 
-func load_session_state() -> Dictionary:
-	var lum_res = luminaires.load_from_disk()
-	var sess_path = "user://te_g04_session_" + current_world + ".json"
+func load_session_state(custom_path: String = "") -> Dictionary:
+	var sess_path = custom_path if custom_path != "" else SAVE_V2_PATH
+	var migrated_v1 = false
 	if not FileAccess.file_exists(sess_path):
-		return {"loaded": false, "luminaireCount": lum_res["count"]}
-	var d = JSON.parse_string(FileAccess.get_file_as_string(sess_path))
+		# Automatic G04 v1 legacy save migration & backup!
+		var v1_path = "user://te_g04_session_" + current_world + ".json"
+		if custom_path == "" and FileAccess.file_exists(v1_path):
+			var raw_v1 = FileAccess.get_file_as_string(v1_path)
+			var bak = FileAccess.open(v1_path + ".v1.bak", FileAccess.WRITE)
+			if bak != null:
+				bak.store_string(raw_v1)
+				bak.close()
+			sess_path = v1_path
+			migrated_v1 = true
+		else:
+			var lum_fb = luminaires.load_from_disk()
+			return {"loaded": false, "reason": "NO_SAVE_FILE", "luminaireCount": lum_fb["count"]}
+
+	var raw_txt = FileAccess.get_file_as_string(sess_path)
+	var d = JSON.parse_string(raw_txt)
 	if not (d is Dictionary):
-		return {"loaded": false, "luminaireCount": lum_res["count"]}
+		# Safe corrupted-save recovery!
+		return {"loaded": false, "corruptedRecovered": true, "reason": "CORRUPTED_JSON", "luminaireCount": luminaires.entries.size()}
+
+	var target_world = str(d.get("world", current_world))
+	if d.has("inventory") and d["inventory"] is Dictionary:
+		inventory.deserialize(d["inventory"])
+	if d.has("placedByWorld") and d["placedByWorld"] is Dictionary:
+		placed_items_by_world = d["placedByWorld"].duplicate(true)
+	if target_world != current_world:
+		load_world(target_world, false, "default", false)
+	elif placed_items_by_world.has(current_world):
+		luminaires.apply_serialized_items(placed_items_by_world[current_world])
+	else:
+		luminaires.load_from_disk()
+
+	if foraging != null:
+		foraging.refresh_forage_visibility()
 	if d.has("qualityTier"):
 		lighting.set_quality_tier(str(d["qualityTier"]))
 	if d.has("weather"):
@@ -299,7 +548,8 @@ func load_session_state() -> Dictionary:
 			cat_restored = cat_companion.deserialize(d["cat"])
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
 	_refresh_hud_lists()
-	return {"loaded": true, "luminaireCount": lum_res["count"], "catRestored": cat_restored, "state": d}
+	if life_ui != null: life_ui.refresh_inventory_ui()
+	return {"loaded": true, "migratedV1": migrated_v1, "luminaireCount": luminaires.entries.size(), "catRestored": cat_restored, "state": d}
 
 func _action_pet_cat() -> void:
 	if cat_companion == null or not is_instance_valid(cat_companion):
@@ -328,11 +578,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	if bench_runner != null:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_I or event.keycode == KEY_TAB:
+			if life_ui != null: life_ui.toggle_inventory()
+			return
+		if event.keycode == KEY_ESCAPE:
+			if life_ui != null and life_ui.any_panel_open():
+				life_ui.close_all_panels()
+				return
+			if active_place_item_id != "":
+				active_place_item_id = ""
+				_set_status("已取消摆放模式")
+				return
+		# Block all world keys while Inventory or Shop UI is open!
+		if life_ui != null and life_ui.any_panel_open():
+			return
 		match event.keycode:
 			KEY_R:
 				var order = ["day", "overcast", "night"]
 				lighting.set_weather(order[(order.find(lighting.current_weather) + 1) % order.size()])
-				_set_status("切换天气 -> " + lighting.current_weather + " (玩家、猫咪与物品保持不变)")
+				# Notice: player-owned lamps preserve their exact ON/OFF state across weather changes!
+				_set_status("切换天气 -> " + lighting.current_weather + "（自购灯具开关、猫咪与背包保持不变）")
 			KEY_H:
 				if worlds.is_cottage_active:
 					var hon = worlds.toggle_hearth()
@@ -350,18 +615,15 @@ func _unhandled_input(event: InputEvent) -> void:
 						_set_status("已坐下: " + str(seat["label"]) + "（再按 C 起身）")
 			KEY_B:
 				_action_pet_cat()
+			KEY_Z:
+				var ray = player.get_aim_ray()
+				var itarget = luminaires.find_item_at_ray(get_world_3d().direct_space_state, ray["origin"], ray["dir"])
+				var target_uid = str(itarget.get("id", selected_lum_id))
+				var rres = reclaim_placed_item(target_uid)
+				_set_status(str(rres.get("message", "")))
+				if life_ui != null: life_ui.show_toast(str(rres.get("message", "")))
 			KEY_E:
-				# Universal interact key: pet cat if looking closely at cat, else interact with door/window
-				var handled_cat = false
-				if cat_companion != null and is_instance_valid(cat_companion):
-					var ray = player.get_aim_ray()
-					var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
-					if to_c.length() <= 2.35 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
-						var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
-						_set_status(str(pres.get("message", "")))
-						handled_cat = true
-				if not handled_cat:
-					_set_status(worlds.toggle_nearest_door_or_window(player.global_position))
+				_action_contextual_interact()
 			KEY_M:
 				var m_on = audio_env.toggle_mute()
 				_set_status("音频: " + ("已静音" if m_on else "已恢复"))
@@ -403,32 +665,96 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F12:
 				_action_take_screenshot()
 			KEY_1, KEY_2, KEY_3, KEY_4:
+				if not dev_tools_enabled:
+					_set_status("生产模式禁用测试刷物快捷键 — 请按 I 打开背包选择已兑换物品")
+					return
 				selected_type_idx = event.keycode - KEY_1
 				if hud_type_opt: hud_type_opt.selected = selected_type_idx
-				_set_status("已选物品: " + luminaires.get_label(luminaires.get_placeable_types()[selected_type_idx]))
+				_set_status("[开发态] 已选物品: " + luminaires.get_label(luminaires.get_placeable_types()[selected_type_idx]))
 			KEY_P: _action_place_luminaire()
 			KEY_G: _action_move_luminaire()
-			KEY_Q: _action_rotate_luminaire()
+			KEY_Q:
+				if active_place_item_id != "":
+					active_place_yaw_offset += PI * 0.25
+					_set_status("摆放朝向旋转 +45°")
+				else:
+					_action_rotate_luminaire()
 			KEY_T: _action_toggle_luminaire()
 			KEY_X: _action_remove_luminaire()
 			KEY_F5:
 				var sr = save_session_state()
-				_set_status("已保存完整存档（%d件物品+猫咪+天气/壁炉/门窗/音频）" % sr["luminaireCount"])
+				_set_status("已保存完整存档 v2（%d件物品+背包+猫咪）" % sr["luminaireCount"])
 			KEY_F9:
 				var lr = load_session_state()
-				_set_status(("已恢复完整存档（%d件物品, 猫恢复:%s）" % [lr["luminaireCount"], str(lr.get("catRestored", false))]) if lr["loaded"] else "当前场景无独立存档")
+				_set_status(("已恢复完整存档（%d件物品, 猫恢复:%s）" % [lr["luminaireCount"], str(lr.get("catRestored", false))]) if lr["loaded"] else "无可用存档")
+
+func _action_contextual_interact() -> void:
+	var ray = player.get_aim_ray()
+	# 1. Confirm placement of active inventory item
+	if active_place_item_id != "":
+		var pres = place_owned_item_at_ray(active_place_item_id, ray["origin"], ray["dir"])
+		_set_status(str(pres.get("message", "")))
+		if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
+		return
+	# 2. Intertidal beach foraging pickup
+	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"]) if foraging != null else {}
+	if not ftarget.is_empty():
+		var fres = foraging.try_collect_forage_node(str(ftarget["id"]))
+		if bool(fres.get("ok", false)):
+			var msg = "拾取了 %s（当前总贝壳值: %d）" % [str(fres["name"]), int(fres["totalShellValue"])]
+			_set_status(msg)
+			if life_ui != null: life_ui.show_toast(msg)
+		return
+	# 3. Travel signpost or Grocery trade counter
+	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"]) if foraging != null else {}
+	if not ztarget.is_empty():
+		var kind = str(ztarget["kind"])
+		if kind == "travel_grocery":
+			travel_to_world("grocery")
+		elif kind == "travel_cottage":
+			travel_to_world("cottage")
+		elif kind == "open_shop" and life_ui != null:
+			life_ui.open_shop()
+		return
+	# 4. Close unobstructed cat petting
+	if cat_companion != null and is_instance_valid(cat_companion):
+		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
+			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
+			_set_status(str(pres.get("message", "")))
+			if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
+			return
+	# 5. Toggle placed luminaire under crosshair
+	var itarget = luminaires.find_item_at_ray(get_world_3d().direct_space_state, ray["origin"], ray["dir"])
+	if not itarget.is_empty() and bool(itarget.get("isLuminaire", false)):
+		selected_lum_id = str(itarget["id"])
+		var on = luminaires.toggle_enabled(selected_lum_id)
+		_refresh_hud_lists()
+		_set_status("%s %s" % [luminaires.get_label(str(itarget["assetId"])), "已开启" if on else "已关闭"])
+		return
+	# 6. Nearest door or sea window
+	_set_status(worlds.toggle_nearest_door_or_window(player.global_position))
 
 func _action_place_luminaire() -> void:
+	if active_place_item_id != "":
+		var ray = player.get_aim_ray()
+		var pres = place_owned_item_at_ray(active_place_item_id, ray["origin"], ray["dir"])
+		_set_status(str(pres.get("message", "")))
+		return
+	if not dev_tools_enabled:
+		_set_status("生产模式禁用无限生成物品 — 请先赶海拾取、前往杂货铺兑换并按 I 选择摆放")
+		if life_ui != null: life_ui.show_toast("请按 I 打开背包选择已兑换物品摆放")
+		return
 	var aid = luminaires.get_placeable_types()[selected_type_idx]
 	var ray = player.get_aim_ray()
 	var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray["origin"], ray["dir"], aid)
 	if not bool(vr.get("valid", false)):
 		_set_status("拒绝摆放(%s): %s" % [luminaires.get_label(aid), str(vr.get("reason", "INVALID"))])
 		return
-	var rec = luminaires.spawn(aid, vr["at"], vr["yaw"], true, 1.0, "", str(vr["surfaceType"]))
+	var rec = luminaires.spawn(aid, vr["at"], vr["yaw"], true, 1.0, "", str(vr["surfaceType"]), false, "")
 	selected_lum_id = rec["id"]
 	_refresh_hud_lists()
-	_set_status("已摆放[%s] -> %s" % [str(vr["surfaceType"]), selected_lum_id])
+	_set_status("[开发态] 已摆放[%s] -> %s" % [str(vr["surfaceType"]), selected_lum_id])
 
 func _action_move_luminaire() -> void:
 	if selected_lum_id == "" or not luminaires.by_id.has(selected_lum_id): return
@@ -579,3 +905,124 @@ func _build_hud() -> void:
 	vb.add_child(row5)
 
 	hud_layer.add_child(panel)
+
+func _setup_web_bridge() -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("window.__teWebReady = true; window.__teWebCmd = null; window.__teWebLastRes = null; window.__teWebState = {};", true)
+
+func _tick_web_bridge(delta: float, wall_ms: float) -> void:
+	if _web_tour_active:
+		_web_tour_t += delta * 0.42
+		player.benchmark_override = true
+		player.set_camera_free_pose(
+			Vector3(-4.8 + sin(_web_tour_t) * 1.15, 4.15, -1.6 + cos(_web_tour_t) * 0.85),
+			Vector3(-4.2 + cos(_web_tour_t * 0.7) * 2.2, 3.25, -4.4)
+		)
+	if _web_recording:
+		_web_wall_samples.append(snapped(wall_ms, 0.02))
+		_web_draw_samples.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+
+	if Engine.get_process_frames() % 6 == 0:
+		var st = {
+			"ready": true,
+			"renderer": RenderingServer.get_current_rendering_method(),
+			"gpu": RenderingServer.get_video_adapter_name(),
+			"viewport": [get_viewport().size.x, get_viewport().size.y],
+			"coldLoadMs": load_time_ms,
+			"world": current_world,
+			"weather": lighting.current_weather,
+			"qualityTier": lighting.quality_tier,
+			"lockExposure": lighting.lock_exposure,
+			"webLightmap": lighting.web_lightmap_enabled,
+			"fps": Engine.get_frames_per_second(),
+			"drawCalls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			"vramMB": snapped(float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) / (1024.0 * 1024.0), 0.1),
+			"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+			"hearthEnabled": worlds.hearth_enabled,
+			"luminaires": luminaires.entries.size(),
+			"catState": cat_companion.state if (cat_companion != null and is_instance_valid(cat_companion)) else "none",
+			"catOnFloor": cat_companion.is_on_floor() if (cat_companion != null and is_instance_valid(cat_companion)) else false,
+			"catPos": [snapped(cat_companion.global_position.x, 0.01), snapped(cat_companion.global_position.y, 0.01), snapped(cat_companion.global_position.z, 0.01)] if (cat_companion != null and is_instance_valid(cat_companion)) else [],
+			"audioMuted": audio_env.muted if audio_env != null else true,
+			"recordingCount": _web_wall_samples.size(),
+		}
+		JavaScriptBridge.eval("window.__teWebState = " + JSON.stringify(st) + ";", true)
+
+	var cmd_raw = JavaScriptBridge.eval("var _c = window.__teWebCmd; window.__teWebCmd = null; _c || '';", true)
+	if typeof(cmd_raw) != TYPE_STRING or cmd_raw == "":
+		return
+	var cmd = JSON.parse_string(cmd_raw)
+	if not (cmd is Dictionary):
+		return
+	var act = str(cmd.get("action", ""))
+	var res: Dictionary = {"action": act, "ok": true}
+	if act == "set_hud":
+		hud_hidden = not bool(cmd.get("visible", true))
+		if hud_layer != null: hud_layer.visible = not hud_hidden
+	elif act == "set_weather":
+		var w = str(cmd.get("weather", "day"))
+		lighting.set_weather(w)
+		var l_on = (w != "day")
+		for e in luminaires.entries:
+			luminaires.set_enabled(str(e["id"]), l_on)
+		worlds.set_hearth_enabled(l_on)
+	elif act == "set_quality":
+		lighting.set_quality_tier(str(cmd.get("tier", "medium")))
+	elif act == "set_lock_exposure":
+		lighting.set_lock_exposure(bool(cmd.get("locked", false)))
+	elif act == "set_lightmap":
+		lighting.set_web_lightmap_enabled(bool(cmd.get("enabled", false)))
+	elif act == "set_cam":
+		var p = cmd.get("pos", [-3.5, 4.1, -0.8])
+		var l = cmd.get("look", [-6.0, 3.6, -4.5])
+		player.benchmark_override = true
+		player.set_camera_free_pose(Vector3(float(p[0]), float(p[1]), float(p[2])), Vector3(float(l[0]), float(l[1]), float(l[2])))
+	elif act == "set_cat":
+		if cat_companion != null:
+			var cp = cmd.get("pos", [-4.95, 2.68, -2.30])
+			cat_companion.global_position = Vector3(float(cp[0]), float(cp[1]), float(cp[2]))
+			cat_companion.rotation.y = float(cmd.get("yaw", -2.55))
+			cat_companion.force_state(str(cmd.get("state", "idle")), 20.0)
+	elif act == "move_table_lamp":
+		var mp = cmd.get("pos", [-10.35, 3.30, -2.75])
+		var target_id = ""
+		for e in luminaires.entries:
+			if str(e.get("assetId", "")) == "lum_table_ceramic":
+				target_id = str(e["id"]); break
+		if target_id != "":
+			luminaires.move_luminaire(target_id, Vector3(float(mp[0]), float(mp[1]), float(mp[2])))
+			luminaires.set_enabled(target_id, bool(cmd.get("on", true)))
+			res["lampId"] = target_id
+		else:
+			res["ok"] = false
+	elif act == "save_session":
+		res["save"] = save_session_state()
+	elif act == "load_session":
+		res["load"] = load_session_state()
+	elif act == "start_perf":
+		_web_wall_samples.clear()
+		_web_draw_samples.clear()
+		_web_tour_t = 0.0
+		_web_tour_active = bool(cmd.get("tour", true))
+		_web_recording = true
+	elif act == "stop_perf":
+		_web_recording = false
+		_web_tour_active = false
+		var sorted_w = _web_wall_samples.duplicate()
+		sorted_w.sort()
+		var n = sorted_w.size()
+		var avg_w = 0.0
+		for v in sorted_w: avg_w += float(v)
+		avg_w = avg_w / float(max(1, n))
+		var avg_dc = 0.0
+		for d in _web_draw_samples: avg_dc += float(d)
+		avg_dc = avg_dc / float(max(1, _web_draw_samples.size()))
+		res["frames"] = n
+		res["avgWallMs"] = snapped(avg_w, 0.02)
+		res["p50WallMs"] = sorted_w[int(n * 0.50)] if n > 0 else 0.0
+		res["p95WallMs"] = sorted_w[int(min(n - 1, n * 0.95))] if n > 0 else 0.0
+		res["p99WallMs"] = sorted_w[int(min(n - 1, n * 0.99))] if n > 0 else 0.0
+		res["maxWallMs"] = sorted_w[n - 1] if n > 0 else 0.0
+		res["avgDrawCalls"] = snapped(avg_dc, 0.1)
+	JavaScriptBridge.eval("window.__teWebLastRes = " + JSON.stringify(res) + ";", true)

@@ -44,6 +44,8 @@ var companion_check_timer: float = 0.0
 var stuck_timer: float = 0.0
 var _last_progress_pos: Vector3 = Vector3.ZERO
 var _decision_accum: float = 0.0
+var _pet_target_yaw: float = 0.0
+var _pet_turning: bool = false
 
 var rng := RandomNumberGenerator.new()
 
@@ -412,6 +414,17 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 	if dot_val < min_dot:
 		stats["petRejected"] += 1
 		return {"accepted": false, "reason": "NOT_LOOKING", "lookDot": snapped(dot_val, 0.02), "message": "需要面向猫咪再抚摸"}
+	# G05-B: Real line-of-sight physics occlusion check (cannot pet through walls, closed doors, or solid furniture!)
+	var space = get_world_3d().direct_space_state
+	if space != null:
+		var occ_q = PhysicsRayQueryParameters3D.create(player_eye, cat_focus, 1) # Layer 1 = walls, doors, structural furniture
+		occ_q.exclude = [get_rid()]
+		var occ_hit = space.intersect_ray(occ_q)
+		if not occ_hit.is_empty():
+			var hit_d = player_eye.distance_to(occ_hit["position"])
+			if hit_d < dist - 0.14:
+				stats["petRejected"] += 1
+				return {"accepted": false, "reason": "OCCLUDED", "blocker": str(occ_hit["collider"].name), "message": "隔着墙壁或家具无法轻抚，绕到正面再试试"}
 	if pet_cooldown > 0.0:
 		stats["petRejected"] += 1
 		return {"accepted": false, "reason": "COOLDOWN", "message": "猫咪刚享受完抚摸，正惬意地呼噜着"}
@@ -423,17 +436,23 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 	# Accepted gentle petting reaction!
 	stats["petAccepted"] += 1
 	pet_cooldown = float(beh.get("petCooldownSec", 3.2))
-	# Turn softly toward player before arching & nuzzling
+	# Smooth target yaw toward player (interpolated in _physics_process — NO unnatural instant snap-turn!)
 	var flat_to_p = Vector2(player_eye.x - global_position.x, player_eye.z - global_position.z)
 	if flat_to_p.length() > 0.05:
-		rotation.y = atan2(-flat_to_p.x, -flat_to_p.y)
+		_pet_target_yaw = atan2(-flat_to_p.x, -flat_to_p.y)
+		_pet_turning = true
 	pending_next_state = ""
-	if state in ["rest", "sleep"]:
-		# Gently acknowledge without breaking floor rest if already curled
+	if state == "sleep":
+		# Deep sleep: gentle calm purr acknowledgement without jarring jump-arch!
+		state_timer = 0.0
+		_play_chirp_if_ready()
+		return {"accepted": true, "reason": "OK_SLEEP_PURR", "distM": snapped(dist, 0.02), "message": "轻抚了熟睡中的狸花猫，它满足地发出温暖呼噜声"}
+	elif state == "rest":
+		# Resting loaf: gentle lifted gaze & purr
 		state = "pet_reaction"
 		state_timer = 0.0
-		state_duration = 2.4
-		_play_anim("pet_reaction", 1.0, 0.20)
+		state_duration = 2.2
+		_play_anim("pet_reaction", 0.85, 0.32)
 	else:
 		_enter_state("pet_reaction", 2.4)
 	_play_chirp_if_ready()
@@ -484,6 +503,13 @@ func _physics_process(delta: float) -> void:
 
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
+	if _pet_turning and state != "sleep":
+		var yd = wrapf(_pet_target_yaw - rotation.y, -PI, PI)
+		if abs(yd) < 0.04:
+			rotation.y = _pet_target_yaw
+			_pet_turning = false
+		else:
+			rotation.y += clamp(yd, -3.2 * delta, 3.2 * delta)
 	_apply_gravity_and_slide(delta)
 
 	_decision_accum += delta
@@ -491,15 +517,15 @@ func _physics_process(delta: float) -> void:
 		return
 	_decision_accum = 0.0
 
-	# Check if player sat down nearby (look at sea / hearth) -> optional natural companion visit!
+	# Check if player sat down nearby -> match generic semantic seat tags (ZERO hardcoded furniture IDs!)
 	if state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated:
 		companion_check_timer += delta
 		if companion_check_timer > 3.5:
 			companion_check_timer = 0.0
 			var prob = float(archetype.get("behavior", {}).get("companionInterestProb", 0.65))
 			if rng.randf() < prob:
-				var seat_id = str(player_ref.active_seat.get("id", ""))
-				var pref = "window" if seat_id == "window_bench" else ("hearth" if seat_id == "living_sofa" else "porch")
+				var seat_tags: Array = player_ref.active_seat.get("semanticTags", [])
+				var pref = str(seat_tags[0]) if not seat_tags.is_empty() else "indoor"
 				var ca = _pick_next_anchor(pref)
 				if not ca.is_empty():
 					_begin_nav_to_anchor(ca, "approach")

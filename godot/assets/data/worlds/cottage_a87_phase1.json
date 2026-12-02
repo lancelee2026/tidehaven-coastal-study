@@ -884,6 +884,7 @@
     {
       "id": "window_bench",
       "label": "观海窗榻",
+      "semanticTags": ["window", "sunspot"],
       "anchor": [
         -0.65,
         3.15,
@@ -908,6 +909,7 @@
     {
       "id": "living_sofa",
       "label": "客厅布艺沙发",
+      "semanticTags": ["hearth", "indoor"],
       "anchor": [
         -2.75,
         3.1,
@@ -932,6 +934,7 @@
     {
       "id": "porch_chair",
       "label": "门廊木椅",
+      "semanticTags": ["porch", "outdoor"],
       "anchor": [
         -4.9,
         3.1,
@@ -976,10 +979,18 @@
         -4.64
       ],
       "color": "#ffe2c1",
-      "intensity": 5.8,
-      "radius": 0.08,
-      "type": "omni",
-      "shadow": true
+      "intensity": 6.4,
+      "radius": 0.09,
+      "type": "spot",
+      "shadow": true,
+      "range": 7.6,
+      "target": [
+        -6.3,
+        2.68,
+        -4.64
+      ],
+      "angle": 1.24,
+      "penumbra": 0.62
     },
     {
       "id": "cottage_porch",
@@ -989,10 +1000,18 @@
         1.55
       ],
       "color": "#ffe5c6",
-      "intensity": 4.4,
-      "radius": 0.08,
-      "type": "omni",
-      "shadow": true
+      "intensity": 4.8,
+      "radius": 0.09,
+      "type": "spot",
+      "shadow": true,
+      "range": 5.4,
+      "target": [
+        -5.0,
+        2.68,
+        1.55
+      ],
+      "angle": 1.18,
+      "penumbra": 0.65
     },
     {
       "id": "cottage_bedside",
@@ -1005,7 +1024,8 @@
       "intensity": 2.9,
       "radius": 0.08,
       "type": "omni",
-      "shadow": true
+      "range": 3.9,
+      "shadow": false
     },
     {
       "id": "cottage_hall",

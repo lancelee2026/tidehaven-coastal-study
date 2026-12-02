@@ -46,7 +46,7 @@ func get_item_spec(asset_id: String) -> Dictionary:
 
 func get_placeable_types() -> Array:
 	var out: Array = []
-	for aid in ["shared_coastal_table_lamp", "shared_coastal_floor_lamp", "shared_coastal_flashlight", "shared_coastal_candlestick"]:
+	for aid in ["shared_coastal_table_lamp", "shared_coastal_floor_lamp", "shared_coastal_flashlight", "shared_coastal_candlestick", "shared_cove_aspidistra", "shared_cove_stoneware"]:
 		if contract["items"].has(aid) and bool(contract["items"][aid].get("placeableByPlayer", false)):
 			out.append(aid)
 	return out
@@ -130,11 +130,12 @@ func validate_placement(space: PhysicsDirectSpaceState3D, ray_origin: Vector3, r
 		"surfaceType": surface_type,
 	}
 
-func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true, intensity_scale: float = 1.0, custom_id: String = "", surface_type: String = "floor") -> Dictionary:
+func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true, intensity_scale: float = 1.0, custom_id: String = "", surface_type: String = "floor", owned_by_player: bool = false, catalog_item_id: String = "") -> Dictionary:
 	var item_spec: Dictionary = get_item_spec(asset_id)
-	var lspec: Dictionary = item_spec["luminaire"]
+	var lspec = item_spec.get("luminaire", null)
+	var is_luminaire = (lspec is Dictionary) and not lspec.is_empty()
 	seq += 1
-	var uid = custom_id if custom_id != "" else ("%s-%s-%d" % [storage_scope, asset_id.replace("shared_coastal_", ""), seq])
+	var uid = custom_id if custom_id != "" else ("%s-%s-%d" % [storage_scope, asset_id.replace("shared_coastal_", "").replace("shared_cove_", ""), seq])
 	if by_id.has(uid):
 		remove(uid)
 
@@ -147,11 +148,12 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 	var model = library.instantiate(asset_id, false)
 	root.add_child(model)
 
-	# Native Godot footprint collider on LAYER_ITEMS (prevents placing another item on top of this one!)
+	# Native Godot footprint collider on LAYER_ITEMS (and LAYER_WALLS on floor/porch/terrain so Cat & Player physically collide!)
 	var he = item_spec["halfExtentsM"]
 	var col_body = StaticBody3D.new()
 	col_body.name = "ItemFootprint_" + uid
-	col_body.collision_layer = LAYER_ITEMS
+	var block_walk = (surface_type in ["floor", "porch", "terrain"])
+	col_body.collision_layer = (LAYER_ITEMS | LAYER_WALLS) if block_walk else LAYER_ITEMS
 	col_body.collision_mask = 0
 	col_body.set_meta("surface_type", "item")
 	col_body.set_meta("item_id", uid)
@@ -165,90 +167,96 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 
 	var emissive_mats: Array = []
 	var shade_mats: Array = []
-	var hints: Array = lspec.get("emissiveMeshHints", [])
-	var shade_hint: String = str(lspec.get("shade", {}).get("shadeMeshHint", ""))
-	var light_col = Color.html(lspec["color"])
-	var shade_col = Color.html(lspec.get("shade", {}).get("translucencyTint", lspec["color"]))
-	_bind_luminaire_meshes(model, hints, shade_hint, light_col, shade_col, emissive_mats, shade_mats)
-
-	var anc = lspec["localEmitterAnchor"]
-	var ldir = lspec["localDirection"]
-	var anchor = Vector3(float(anc[0]), float(anc[1]), float(anc[2]))
-	var dir_v = Vector3(float(ldir[0]), float(ldir[1]), float(ldir[2])).normalized()
-	var beam: Dictionary = lspec["beam"]
-	var lt: String = str(lspec["lightType"])
 	var primary_light: Light3D = null
 	var up_light: SpotLight3D = null
 
-	if lt == "candle-omni":
-		var pt = OmniLight3D.new()
-		pt.name = uid + "_omni"
-		pt.position = anchor
-		pt.light_color = light_col
-		pt.omni_range = float(beam["distance"])
-		pt.omni_attenuation = 2.0
-		pt.light_size = float(lspec["physicalRadiusM"])
-		pt.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
-		pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
-		pt.shadow_bias = 0.035
-		pt.shadow_normal_bias = 1.1
-		root.add_child(pt)
-		primary_light = pt
-	else:
-		var spot = SpotLight3D.new()
-		spot.name = uid + "_primary"
-		spot.position = anchor
-		spot.light_color = light_col
-		spot.spot_range = float(beam["distance"])
-		spot.spot_angle = rad_to_deg(float(beam["angle"]))
-		spot.spot_angle_attenuation = float(beam["penumbra"])
-		spot.spot_attenuation = 2.0
-		spot.light_size = float(lspec["physicalRadiusM"])
-		spot.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
-		spot.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
-		spot.shadow_bias = 0.03
-		spot.shadow_normal_bias = 1.15
-		root.add_child(spot)
-		var up_vec = Vector3.FORWARD if abs(dir_v.y) > 0.9 else Vector3.UP
-		spot.look_at(root.to_global(anchor + dir_v), up_vec)
-		primary_light = spot
+	if is_luminaire:
+		var hints: Array = lspec.get("emissiveMeshHints", [])
+		var shade_hint: String = str(lspec.get("shade", {}).get("shadeMeshHint", ""))
+		var light_col = Color.html(lspec["color"])
+		var shade_col = Color.html(lspec.get("shade", {}).get("translucencyTint", lspec["color"]))
+		_bind_luminaire_meshes(model, hints, shade_hint, light_col, shade_col, emissive_mats, shade_mats)
 
-		var up_ratio = float(beam.get("upwardFillRatio", 0.0))
-		if up_ratio > 0.01:
-			var us = SpotLight3D.new()
-			us.name = uid + "_shade_up"
-			var up_off = 0.14 if lt == "shaded-floor" else 0.10
-			us.position = anchor + Vector3(0.0, up_off, 0.0)
-			us.light_color = shade_col
-			us.spot_range = float(beam["distance"]) * 0.85
-			us.spot_angle = rad_to_deg(1.38)
-			us.spot_angle_attenuation = 0.90
-			us.spot_attenuation = 2.0
-			us.light_indirect_energy = SHADE_UP_INDIRECT_ENERGY
-			us.shadow_enabled = false
-			root.add_child(us)
-			us.look_at(root.to_global(us.position + Vector3.UP), Vector3.FORWARD)
-			up_light = us
+		var anc = lspec["localEmitterAnchor"]
+		var ldir = lspec["localDirection"]
+		var anchor = Vector3(float(anc[0]), float(anc[1]), float(anc[2]))
+		var dir_v = Vector3(float(ldir[0]), float(ldir[1]), float(ldir[2])).normalized()
+		var beam: Dictionary = lspec["beam"]
+		var lt: String = str(lspec["lightType"])
+
+		if lt == "candle-omni":
+			var pt = OmniLight3D.new()
+			pt.name = uid + "_omni"
+			pt.position = anchor
+			pt.light_color = light_col
+			pt.omni_range = float(beam["distance"])
+			pt.omni_attenuation = 2.0
+			pt.light_size = float(lspec["physicalRadiusM"])
+			pt.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
+			pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
+			pt.shadow_bias = 0.035
+			pt.shadow_normal_bias = 1.1
+			root.add_child(pt)
+			primary_light = pt
+		else:
+			var spot = SpotLight3D.new()
+			spot.name = uid + "_primary"
+			spot.position = anchor
+			spot.light_color = light_col
+			spot.spot_range = float(beam["distance"])
+			spot.spot_angle = rad_to_deg(float(beam["angle"]))
+			spot.spot_angle_attenuation = float(beam["penumbra"])
+			spot.spot_attenuation = 2.0
+			spot.light_size = float(lspec["physicalRadiusM"])
+			spot.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
+			spot.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
+			spot.shadow_bias = 0.03
+			spot.shadow_normal_bias = 1.15
+			root.add_child(spot)
+			var up_vec = Vector3.FORWARD if abs(dir_v.y) > 0.9 else Vector3.UP
+			spot.look_at(root.to_global(anchor + dir_v), up_vec)
+			primary_light = spot
+
+			var up_ratio = float(beam.get("upwardFillRatio", 0.0))
+			if up_ratio > 0.01:
+				var us = SpotLight3D.new()
+				us.name = uid + "_shade_up"
+				var up_off = 0.14 if lt == "shaded-floor" else 0.10
+				us.position = anchor + Vector3(0.0, up_off, 0.0)
+				us.light_color = shade_col
+				us.spot_range = float(beam["distance"]) * 0.85
+				us.spot_angle = rad_to_deg(1.38)
+				us.spot_angle_attenuation = 0.90
+				us.spot_attenuation = 2.0
+				us.light_indirect_energy = SHADE_UP_INDIRECT_ENERGY
+				us.shadow_enabled = false
+				root.add_child(us)
+				us.look_at(root.to_global(us.position + Vector3.UP), Vector3.FORWARD)
+				up_light = us
 
 	var rec = {
 		"id": uid,
 		"assetId": asset_id,
+		"catalogItemId": catalog_item_id,
+		"ownedByPlayer": owned_by_player,
+		"isLuminaire": is_luminaire,
 		"itemSpec": item_spec,
-		"spec": lspec,
+		"spec": lspec if is_luminaire else {},
 		"root": root,
 		"colliderBody": col_body,
 		"primaryLight": primary_light,
 		"upLight": up_light,
 		"emissiveMats": emissive_mats,
 		"shadeMats": shade_mats,
-		"enabled": enabled,
+		"enabled": enabled if is_luminaire else false,
 		"intensityScale": intensity_scale,
 		"surfaceType": surface_type,
 		"worldScope": storage_scope,
 	}
 	entries.append(rec)
 	by_id[uid] = rec
-	_apply_state(rec)
+	if is_luminaire:
+		_apply_state(rec)
 	lighting.refresh_reflection_probes()
 	return rec
 
@@ -274,6 +282,8 @@ func _bind_luminaire_meshes(node: Node, hints: Array, shade_hint: String, light_
 		_bind_luminaire_meshes(c, hints, shade_hint, light_col, shade_col, emissive_mats, shade_mats)
 
 func _apply_state(rec: Dictionary) -> void:
+	if not bool(rec.get("isLuminaire", true)) or rec.get("primaryLight", null) == null:
+		return
 	var eff = max(0.0, float(rec["intensityScale"])) if bool(rec["enabled"]) else 0.0
 	var spec: Dictionary = rec["spec"]
 	var base_i = float(spec["intensity"]) * eff
@@ -300,15 +310,30 @@ func _apply_state(rec: Dictionary) -> void:
 	for m in rec["shadeMats"]:
 		m.emission_energy_multiplier = shade_e
 
-func move_luminaire(uid: String, at: Vector3, yaw: float, surface_type: String = "") -> bool:
+func move_luminaire(uid: String, at: Vector3, yaw: float = 0.0, surface_type: String = "") -> bool:
 	if not by_id.has(uid): return false
 	var rec = by_id[uid]
 	rec["root"].position = at
 	rec["root"].rotation.y = yaw
 	if surface_type != "":
 		rec["surfaceType"] = surface_type
+		var block_walk = (surface_type in ["floor", "porch", "terrain"])
+		if is_instance_valid(rec["colliderBody"]):
+			rec["colliderBody"].collision_layer = (LAYER_ITEMS | LAYER_WALLS) if block_walk else LAYER_ITEMS
 	lighting.refresh_reflection_probes()
 	return true
+
+func find_item_at_ray(space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3, max_dist: float = 3.2) -> Dictionary:
+	var q = PhysicsRayQueryParameters3D.create(origin, origin + dir.normalized() * max_dist, LAYER_ITEMS | LAYER_WALLS)
+	var hit = space.intersect_ray(q)
+	if hit.is_empty():
+		return {}
+	var col = hit.get("collider", null)
+	if col != null and col.has_meta("item_id"):
+		var uid = str(col.get_meta("item_id", ""))
+		if by_id.has(uid):
+			return by_id[uid]
+	return {}
 
 func rotate_by(uid: String, delta_rad: float) -> bool:
 	if not by_id.has(uid): return false
@@ -356,6 +381,8 @@ func serialize() -> Dictionary:
 		items_out.append({
 			"instanceId": rec["id"],
 			"assetId": rec["assetId"],
+			"catalogItemId": str(rec.get("catalogItemId", "")),
+			"ownedByPlayer": bool(rec.get("ownedByPlayer", false)),
 			"worldScope": storage_scope,
 			"surfaceType": rec.get("surfaceType", "floor"),
 			"at": [snapped(p.x, 0.0001), snapped(p.y, 0.0001), snapped(p.z, 0.0001)],
@@ -368,6 +395,22 @@ func serialize() -> Dictionary:
 		"worldScope": storage_scope,
 		"items": items_out,
 	}
+
+func apply_serialized_items(items_list: Array) -> void:
+	clear_all()
+	for rec in items_list:
+		var a = rec["at"]
+		spawn(
+			str(rec["assetId"]),
+			Vector3(float(a[0]), float(a[1]), float(a[2])),
+			float(rec["yaw"]),
+			bool(rec.get("enabled", true)),
+			float(rec.get("intensityScale", 1.0)),
+			str(rec["instanceId"]),
+			str(rec.get("surfaceType", "floor")),
+			bool(rec.get("ownedByPlayer", false)),
+			str(rec.get("catalogItemId", ""))
+		)
 
 func _save_path() -> String:
 	return "user://te_g02_items_" + storage_scope + ".json"
@@ -392,18 +435,7 @@ func load_from_disk() -> Dictionary:
 		return {"loaded": false, "count": 0, "payload": {}}
 	if str(parsed.get("worldScope", "")) != storage_scope:
 		return {"loaded": false, "count": 0, "reason": "SCOPE_MISMATCH", "payload": {}}
-	clear_all()
-	for rec in parsed["items"]:
-		var a = rec["at"]
-		spawn(
-			str(rec["assetId"]),
-			Vector3(float(a[0]), float(a[1]), float(a[2])),
-			float(rec["yaw"]),
-			bool(rec["enabled"]),
-			float(rec.get("intensityScale", 1.0)),
-			str(rec["instanceId"]),
-			str(rec.get("surfaceType", "floor"))
-		)
+	apply_serialized_items(parsed["items"])
 	return {"loaded": true, "count": entries.size(), "payload": serialize()}
 
 func spawn_sample_set(world_name: String, world_def: Dictionary = {}) -> void:
