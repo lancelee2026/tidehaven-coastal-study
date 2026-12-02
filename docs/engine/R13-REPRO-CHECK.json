@@ -1,0 +1,34 @@
+{
+  "grocery.json": {
+    "sizeA": 8992,
+    "sizeB": 8992,
+    "sha256Match": true,
+    "sha256A": "a02a34c5420a899a618936ff4d38726f31f71477156e34e3ff29edad512467d7",
+    "sha256B": "a02a34c5420a899a618936ff4d38726f31f71477156e34e3ff29edad512467d7"
+  },
+  "grocery.rgba16f": {
+    "sizeA": 86400,
+    "sizeB": 86400,
+    "sha256Match": true,
+    "sha256A": "ee5cfcc63cdeff84a53151b551b99d4698b85988d0194f909520ff5098d8f34a",
+    "sha256B": "ee5cfcc63cdeff84a53151b551b99d4698b85988d0194f909520ff5098d8f34a",
+    "maxAbsFloatDiff": 0.0,
+    "meanAbsFloatDiff": 0.0
+  },
+  "grocery-refl.json": {
+    "sizeA": 8425,
+    "sizeB": 8425,
+    "sha256Match": true,
+    "sha256A": "3faed6456cb870fac583543f8432f91741b5d70610abe6808ed0b41baf7ada38",
+    "sha256B": "3faed6456cb870fac583543f8432f91741b5d70610abe6808ed0b41baf7ada38"
+  },
+  "grocery-refl.rgba16f": {
+    "sizeA": 2621440,
+    "sizeB": 2621440,
+    "sha256Match": true,
+    "sha256A": "68712197e9b9220be35f2e634a5c52d8b145b06d1b53fdccf0d52c7a33e9da59",
+    "sha256B": "68712197e9b9220be35f2e634a5c52d8b145b06d1b53fdccf0d52c7a33e9da59",
+    "maxAbsFloatDiff": 0.0,
+    "meanAbsFloatDiff": 0.0
+  }
+}

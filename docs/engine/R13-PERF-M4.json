@@ -1,0 +1,582 @@
+{
+  "browserTarget": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "shadowQuality": "medium"
+  },
+  "isolation": "solo headless Chrome run, zero concurrent Blender or WebGL tasks",
+  "thermalStart": {
+    "thermalStateCode": 0,
+    "thermalState": "Nominal",
+    "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "soloRuns": [
+    {
+      "label": "grocery-solo-day",
+      "sample": 1,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.299999999996,
+      "actualMeanFps": 60.00236610274551,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821718,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.433009438932372,
+        "p50": 4.5,
+        "p95": 5.0999999940395355,
+        "p99": 5.299999997019768
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 12.7946945069252,
+        "p50": 12.779125,
+        "p95": 14.088708,
+        "p99": 14.538625
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "day",
+      "calls": 304,
+      "triangles": 319108,
+      "peakTextureCount": 36,
+      "peakGeometryCount": 76,
+      "probeBytes": 86400,
+      "reflectionVramBytes": 1900544,
+      "townStats": null,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "active": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 0,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [
+            "cbaa06d8-8d6d-4dd1-a42a-71aff9fbd835"
+          ],
+          "spot": [],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 13299827
+    },
+    {
+      "label": "grocery-solo-day",
+      "sample": 2,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.3,
+      "actualMeanFps": 60.002366102745505,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821718,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.522209883129213,
+        "p50": 4.5,
+        "p95": 5.100000008940697,
+        "p99": 5.300000011920929
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 13.252733019390583,
+        "p50": 13.169833,
+        "p95": 14.559916,
+        "p99": 15.04825
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "day",
+      "calls": 304,
+      "triangles": 319108,
+      "peakTextureCount": 36,
+      "peakGeometryCount": 76,
+      "probeBytes": 86400,
+      "reflectionVramBytes": 1900544,
+      "townStats": null,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "active": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 0,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [
+            "395c5fac-ab78-4b36-8e24-b67dd23fe6ec"
+          ],
+          "spot": [],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 13299827
+    },
+    {
+      "label": "grocery-solo-day",
+      "sample": 3,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.299999999996,
+      "actualMeanFps": 60.00236610274551,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821718,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.747057190542417,
+        "p50": 4.799999997019768,
+        "p95": 5.299999997019768,
+        "p99": 5.5
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 11.140334299168973,
+        "p50": 11.122958,
+        "p95": 12.679583,
+        "p99": 13.142791
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "day",
+      "calls": 304,
+      "triangles": 319108,
+      "peakTextureCount": 36,
+      "peakGeometryCount": 76,
+      "probeBytes": 86400,
+      "reflectionVramBytes": 1900544,
+      "townStats": null,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "active": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 0,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [
+            "6339ba94-2e9d-457f-b257-b3385dd6c030"
+          ],
+          "spot": [],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 13299827
+    },
+    {
+      "label": "grocery-solo-night",
+      "sample": 1,
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 60014.299999999996,
+      "actualMeanFps": 60.00236610274551,
+      "rafMs": {
+        "samples": 3601,
+        "mean": 16.666009441821718,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291
+      },
+      "renderSubmitMs": {
+        "samples": 3602,
+        "mean": 4.497556912884952,
+        "p50": 4.5,
+        "p95": 5.100000008940697,
+        "p99": 5.4000000059604645
+      },
+      "gpuMs": {
+        "samples": 361,
+        "mean": 12.424857883656518,
+        "p50": 12.387416,
+        "p95": 13.858458,
+        "p99": 14.420249
+      },
+      "gpuQueries": 361,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "night",
+      "calls": 305,
+      "triangles": 319108,
+      "peakTextureCount": 40,
+      "peakGeometryCount": 77,
+      "probeBytes": 86400,
+      "reflectionVramBytes": 1900544,
+      "townStats": null,
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 3,
+          "point": 0
+        },
+        "active": {
+          "dir": 0,
+          "spot": 3,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 0,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "pendant-sales-w",
+            "pendant-sales-e",
+            "pendant-storage"
+          ],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 13299827
+    }
+  ],
+  "coexistRuns": [
+    {
+      "label": "r13-coexist-3bld-day",
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 30015.5,
+      "actualMeanFps": 60.002332128400326,
+      "rafMs": {
+        "samples": 1801,
+        "mean": 16.66601887840089,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000004366,
+        "p99": 16.800000000000182
+      },
+      "renderSubmitMs": {
+        "samples": 1802,
+        "mean": 8.678301886964453,
+        "p50": 8.700000002980232,
+        "p95": 9,
+        "p99": 9.200000002980232
+      },
+      "gpuMs": {
+        "samples": 181,
+        "mean": 12.274864430939223,
+        "p50": 12.067124,
+        "p95": 14.254416,
+        "p99": 14.782
+      },
+      "gpuQueries": 181,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "day",
+      "calls": 858,
+      "triangles": 940924,
+      "peakTextureCount": 48,
+      "peakGeometryCount": 95,
+      "probeBytes": 5908656,
+      "reflectionVramBytes": 1900544,
+      "townStats": {
+        "budget": {
+          "maxActiveBuildings": 3,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 3,
+        "visibleBuildings": 3,
+        "activeBuildings": 3,
+        "evictedBuildings": 0,
+        "gpuVramBytes": 5908656,
+        "activeIds": [
+          "grocery-main",
+          "cafe-duplex",
+          "lab-studio"
+        ],
+        "evictedIds": [],
+        "rawCacheBytes": 6869715,
+        "rawCacheEntries": 16,
+        "rawFetches": 16,
+        "rawEvictions": 0,
+        "hydrateOps": 0,
+        "evictOps": 0
+      },
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "active": {
+          "dir": 1,
+          "spot": 0,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 0,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [
+            "55fa2e85-86bc-447b-8be9-1dc21863116b"
+          ],
+          "spot": [],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 17431070
+    },
+    {
+      "label": "r13-coexist-3bld-night",
+      "thermalBefore": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "thermalAfter": {
+        "thermalStateCode": 0,
+        "thermalState": "Nominal",
+        "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "elapsedMs": 30015.499999999996,
+      "actualMeanFps": 60.00233212840033,
+      "rafMs": {
+        "samples": 1801,
+        "mean": 16.666018878400887,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000109
+      },
+      "renderSubmitMs": {
+        "samples": 1802,
+        "mean": 8.88057713638102,
+        "p50": 8.800000011920929,
+        "p95": 9.299999997019768,
+        "p99": 9.599999994039536
+      },
+      "gpuMs": {
+        "samples": 181,
+        "mean": 11.468375563535913,
+        "p50": 11.410916,
+        "p95": 12.799958,
+        "p99": 13.860958
+      },
+      "gpuQueries": 181,
+      "disjoint": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "weather": "night",
+      "calls": 859,
+      "triangles": 940924,
+      "peakTextureCount": 54,
+      "peakGeometryCount": 96,
+      "probeBytes": 5908656,
+      "reflectionVramBytes": 1900544,
+      "townStats": {
+        "budget": {
+          "maxActiveBuildings": 3,
+          "maxGpuVramBytes": 16777216,
+          "maxRawCacheBytes": 33554432
+        },
+        "totalBuildings": 3,
+        "visibleBuildings": 3,
+        "activeBuildings": 3,
+        "evictedBuildings": 0,
+        "gpuVramBytes": 5908656,
+        "activeIds": [
+          "grocery-main",
+          "cafe-duplex",
+          "lab-studio"
+        ],
+        "evictedIds": [],
+        "rawCacheBytes": 6869715,
+        "rawCacheEntries": 16,
+        "rawFetches": 16,
+        "rawEvictions": 0,
+        "hydrateOps": 0,
+        "evictOps": 0
+      },
+      "shadowStats": {
+        "budget": {
+          "dir": 1,
+          "spot": 4,
+          "point": 2
+        },
+        "candidates": {
+          "dir": 0,
+          "spot": 6,
+          "point": 0
+        },
+        "active": {
+          "dir": 0,
+          "spot": 4,
+          "point": 0
+        },
+        "demoted": {
+          "dir": 0,
+          "spot": 2,
+          "point": 0
+        },
+        "swaps": 0,
+        "slots": {
+          "dir": [],
+          "spot": [
+            "grocery-main/pendant-sales-e",
+            "cafe-duplex/pendant-0",
+            "cafe-duplex/pendant-1",
+            "lab-studio/pendant-0"
+          ],
+          "point": []
+        }
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "transferContentLength": 17431070
+    }
+  ],
+  "thermalEnd": {
+    "thermalStateCode": 0,
+    "thermalState": "Nominal",
+    "pmsetTherm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}

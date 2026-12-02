@@ -1,6 +1,6 @@
 {
   "originalBaseline": "fcb7dbddfbdb956f8845bbf2d20319b00cb7e861",
-  "sourceCommit": "cc645d8205fe057b1f5b04408591edc83ab73735",
+  "sourceCommit": "c1bffe66f1175d677283c0e443b4837dbd90ec1c",
   "excludedLocalDirectories": [
     "reference/",
     "review/"
@@ -31,8 +31,8 @@
       "bytes": 116028
     },
     "art/QUALITY_BACKLOG.md": {
-      "sha256": "1cf50c352f5e1aaf80876b546bdfd3b57cd1579e4b2d98885a15051254a99036",
-      "bytes": 15186
+      "sha256": "eaaf135520fd56dfd8723553c8dc170656c71f929c877cbc91c4ea98eadcb2e7",
+      "bytes": 16600
     },
     "art/Tidehaven Cove A3.blend": {
       "sha256": "8b62e6f0537d61394ce20c1f2d74fc7e8b7eac8ff7741cfdbd4a84c341096c7b",
@@ -1462,6 +1462,42 @@
       "sha256": "a9d39605778c04ddedac2a1d967db6e216295c2b36bc8b9b11f4896c9bbe20c0",
       "bytes": 5007
     },
+    "docs/engine/R13-AUDIT.md": {
+      "sha256": "412b53c0e4c71b628779fe290d8ecd01c5efdbf2774eda9e1a585527695eb36d",
+      "bytes": 18578
+    },
+    "docs/engine/R13-FROZEN-HASHES.json": {
+      "sha256": "cf0c6a8e6f0f243d1e95a24f7a7fc766ce309b501040b54126e325d39d268ccc",
+      "bytes": 7890
+    },
+    "docs/engine/R13-LINEAR-COMPARISON.json": {
+      "sha256": "46ed97516df2414d304ebea79b4ca757559e6b75f6d261db2fe8dca8a48ab231",
+      "bytes": 45765
+    },
+    "docs/engine/R13-PERF-M4.json": {
+      "sha256": "4990ced6aa1d0f87c001bc8c6479f8771458cab229be261f6b7b97cc2d564114",
+      "bytes": 16615
+    },
+    "docs/engine/R13-PREREGISTRATION.json": {
+      "sha256": "40acb2c270e7b6703372aa33ad6a874e3a8418534b1b9570cda198e1aa51a68b",
+      "bytes": 9739
+    },
+    "docs/engine/R13-PREREGISTRATION.md": {
+      "sha256": "e9f9c437b0f829c908f2afc50c9e9c246afe87e39c85809597c30ba42d0f1f69",
+      "bytes": 5497
+    },
+    "docs/engine/R13-REGRESSION-F09.json": {
+      "sha256": "98d3ad103761dd7a047b0662452a8a187a3ff03925f9c05e23ec17dde4de5e9e",
+      "bytes": 1263
+    },
+    "docs/engine/R13-REPRO-CHECK.json": {
+      "sha256": "4e5595f47c38a12de161e4d489b84af9cb419fd0fd85fbf444f264833da9845b",
+      "bytes": 1153
+    },
+    "docs/engine/R13-WEBGL-VERIFY.json": {
+      "sha256": "31e17fa5cb11783a97582652fa075fddb9952442e1b7e3fa80fd23629f9ea829",
+      "bytes": 29651
+    },
     "docs/engine/RENDERING_CONTRACT.md": {
       "sha256": "45e6557d2b6967149d9b3a105b4f47230733dad4a2877cb38ed8b86557588461",
       "bytes": 4187
@@ -1599,20 +1635,44 @@
       "bytes": 8144
     },
     "handoff/REVIEW.md": {
-      "sha256": "9ef4fe80d15cd3611f84c2944dc5afb1143321626d021f5235cdce0d9fae19b3",
-      "bytes": 2244
+      "sha256": "63c1e16a2dfb26cc377e64110a395c68adeb20d84d7ef5aace84e297ec6ebf95",
+      "bytes": 2743
     },
     "handoff/TE02_RESUME.md": {
       "sha256": "b548f3beae1d9ffedfed9edfb66495e613522f37657369d2ff5e7cb68febbc21",
       "bytes": 7701
     },
     "handoff/TE03_RESUME.md": {
-      "sha256": "033d5fdc07da74e48bb75fc5bf0cc1119e9fb2f58a15b59790dabe9bfa4f2ad6",
-      "bytes": 20510
+      "sha256": "96940b294882c2c6e47178a9986c89ebe3184df2a99155e114c7f6e516995e00",
+      "bytes": 23177
     },
     "handoff/review.json": {
-      "sha256": "fdd0660fdb40ae4f24d97fb5de1ccb344e1091708543500bac00afbfa441d766",
-      "bytes": 5943
+      "sha256": "812dc1a7d5621660c07ed913cf99d451eac5c40c35780a33930a6f12bbb701e9",
+      "bytes": 7316
+    },
+    "handoff/screenshots/r13/INDEX.md": {
+      "sha256": "3d5f2b9e41d37cacf77f505c5e59222e79aefe11ceb7d902a9dc32afd2fbb102",
+      "bytes": 1392
+    },
+    "handoff/screenshots/r13/grocery-doorway-materials.jpg": {
+      "sha256": "3854c673ddf81b03459808fd1bd0696ecae802ae120ac381ed70fc5cacf50278",
+      "bytes": 91845
+    },
+    "handoff/screenshots/r13/grocery-sales-day.jpg": {
+      "sha256": "1d5e1f784c035274a4426238f66e74b044e0180a5fa34edeacff926e39133f23",
+      "bytes": 82972
+    },
+    "handoff/screenshots/r13/grocery-sales-night.jpg": {
+      "sha256": "666c9dec0efff0761ff8f81c4104a66c1bb8d3b5023cc406acbd520f37fddf50",
+      "bytes": 120553
+    },
+    "handoff/screenshots/r13/grocery-storage-night.jpg": {
+      "sha256": "d46dc8e6815494ec60df8b8e549d1283e4b922055a9fdc6b1555a7e01a317166",
+      "bytes": 81500
+    },
+    "handoff/screenshots/r13/r13-coexist-town.jpg": {
+      "sha256": "6dede2a6bc199689353f27b5c4a48d5979afe2f81e5c66be972d42293fcd77bb",
+      "bytes": 160760
     },
     "handoff/screenshots/te03-n01/INDEX.md": {
       "sha256": "a3f61c86380c67ef73088b32f20faa1234a0a91c0acc5708a8fc35ff12367280",
@@ -2178,6 +2238,10 @@
       "sha256": "1eab2915e9dd4b230d78e607668f3b4a18cfa34f9abbac1edc901c2930c02ad8",
       "bytes": 7964
     },
+    "tools/blender/render_r13_cycles.py": {
+      "sha256": "b7944db838a63d096744f67cd71c7cdb8d1005ac9620792c8d8e2b12053f3ce1",
+      "bytes": 4106
+    },
     "tools/blender/residence.py": {
       "sha256": "5bac3c4df9ff7f5ab8b07ee9846bedd6ed14ebeead48676ec36fff9b2252a1c8",
       "bytes": 10616
@@ -2302,6 +2366,10 @@
       "sha256": "cdb0c7b34913f437eb314c3c3c0e28ae409ac9633e2f1798bb79ffa4e8b8753e",
       "bytes": 10295
     },
+    "tools/visual/benchmark-r13.cjs": {
+      "sha256": "bb9a605785cfed0d342298eeb03bd61dd8d41ff86b07e604b1ac3cbac34c1a10",
+      "bytes": 10220
+    },
     "tools/visual/benchmark-te03.cjs": {
       "sha256": "4b032345a2dfc43927e9fcf52da91b4ae84809a5ee5a5de18077b7d86eed18a9",
       "bytes": 5323
@@ -2333,6 +2401,10 @@
     "tools/visual/compare_n02_shadows.py": {
       "sha256": "264bc1d5d2e620fe05c404c15f744539121d092f1eaa007cb28a1334a66e7637",
       "bytes": 6909
+    },
+    "tools/visual/compare_r13_grocery.py": {
+      "sha256": "cb7eccfca4d975d02a8043d21afb3a898bade986a19eca346d1b44fb07e2c4e8",
+      "bytes": 7243
     },
     "tools/visual/compare_te03.py": {
       "sha256": "f268e80d17b50ed929a500878379aca3000bf50409ae42a96c4a4b5e2e39c65f",
@@ -2389,6 +2461,10 @@
     "tools/visual/verify-n04-engine.cjs": {
       "sha256": "0f3b172135684fdfd1dc0910e6d9d3f3b14c72ba0fcc6e19e582cc0a1a3cf1d4",
       "bytes": 19651
+    },
+    "tools/visual/verify-r13-grocery.cjs": {
+      "sha256": "c6b81c236f8be86036079c4110a8640449122a7a446e57c26bc4fd302df13290",
+      "bytes": 25336
     },
     "tools/visual/verify-te01.cjs": {
       "sha256": "ca29cd9f8a916df1c95ca6c557f27f531c18625afb8a464d10a943cebe139274",
@@ -2673,6 +2749,38 @@
     "web/assets/te02/cafe.rgba16f": {
       "sha256": "3593d1339c0fbab4b3037813efc05e1a5d0ecd94f522835395158a94cfc0582f",
       "bytes": 75600
+    },
+    "web/assets/te02/grocery-closed-refl.json": {
+      "sha256": "a8c15b1ef2202a2a5adbdd72d0c4ce4b9e7dad22a27cbb72423188072b1c0621",
+      "bytes": 8432
+    },
+    "web/assets/te02/grocery-closed-refl.rgba16f": {
+      "sha256": "f9bc890cbcdac492df628c782869f90b6d36b8892e4e48d5479221a4f320e290",
+      "bytes": 2621440
+    },
+    "web/assets/te02/grocery-closed.json": {
+      "sha256": "ed06e33b43342536afc63354d447567a1f92c8ce06b952d1f132ea445e308f59",
+      "bytes": 9000
+    },
+    "web/assets/te02/grocery-closed.rgba16f": {
+      "sha256": "0c6007797c14b7904be9b93e70b22f10e1f14afce6ca25ebf19f3963e2ddaaf5",
+      "bytes": 86400
+    },
+    "web/assets/te02/grocery-refl.json": {
+      "sha256": "3faed6456cb870fac583543f8432f91741b5d70610abe6808ed0b41baf7ada38",
+      "bytes": 8425
+    },
+    "web/assets/te02/grocery-refl.rgba16f": {
+      "sha256": "68712197e9b9220be35f2e634a5c52d8b145b06d1b53fdccf0d52c7a33e9da59",
+      "bytes": 2621440
+    },
+    "web/assets/te02/grocery.json": {
+      "sha256": "a02a34c5420a899a618936ff4d38726f31f71477156e34e3ff29edad512467d7",
+      "bytes": 8992
+    },
+    "web/assets/te02/grocery.rgba16f": {
+      "sha256": "ee5cfcc63cdeff84a53151b551b99d4698b85988d0194f909520ff5098d8f34a",
+      "bytes": 86400
     },
     "web/assets/te02/lab-refl.json": {
       "sha256": "5854b595c66aca2e166eb7eb0acf43aaf2bc66e3258367b694944a408c2f5649",
@@ -2994,6 +3102,14 @@
       "sha256": "baa4c3b384b91f998a7edf1ec700e26f295e80d3212bdfc2128a9d4a2765e7af",
       "bytes": 10568
     },
+    "web/r13-entry.js": {
+      "sha256": "74510e5c0219d241f60dd77d60193de76f3c7cb17161d6b01f0e7680e3fa2dd6",
+      "bytes": 13117
+    },
+    "web/r13.html": {
+      "sha256": "cf8d4c1c9acd9b428cf4c425d47dd1d3d02b734327a74bfcd69481df0b76870d",
+      "bytes": 4104
+    },
     "web/rain-a6.js": {
       "sha256": "b33065b383c7efc2fcce8cd3be2664e02a59757d9edabc35198be174ea9b3f4b",
       "bytes": 3843
@@ -3070,17 +3186,25 @@
       "sha256": "24d155dcd1a9cd9add44fee2b08b08aa444db7980db5aafc061d18c15caf503b",
       "bytes": 13079
     },
+    "web/worlds/coastal_grocery_01.json": {
+      "sha256": "fab0848820757628be02c789a3c132db0bb8e6543202abff7eae425124c3f6fe",
+      "bytes": 9072
+    },
     "web/worlds/coastal_town_01.json": {
       "sha256": "f3ae4bb71394dd2eab8b6a146d7f4d7725642b84b17e0d62bcc4e4760c6d56ad",
       "bytes": 1113
+    },
+    "web/worlds/r13_coexist.json": {
+      "sha256": "2c6f4108fc9da7c0e92c7644cc0c42fc61efd8c6ddcd811ca5ca9b6b526bcc69",
+      "bytes": 925
     },
     "web/worlds/rendering_lab_01.json": {
       "sha256": "c87a99c3a9b4afe4d05270a27acfa7cebf47a5559e59dbfa7ba7603698f77048",
       "bytes": 10790
     },
     "web/worlds/transport.json": {
-      "sha256": "6b0a871d6b3d0f46aaf8ede4c0208186da7754ed05fbfc773addc850d7a862ca",
-      "bytes": 3521
+      "sha256": "d2355732d74a08ef27965cf82362de41511b891387455b58d97b13a16c4c9d8e",
+      "bytes": 5092
     },
     "启动试玩.command": {
       "sha256": "12e29e4c51c2324872586acd8886b43e2c6c15817454aab75fcb744f3ef32b0d",

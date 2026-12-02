@@ -117,3 +117,15 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - 3×60 s 正式 `cafe-day`（Apple M4 `1280×720 DPR 1`，全程 Nominal 热态）：GPU P95 `12.39–13.39 ms` / P99 `13.43–13.89 ms`，Submit P99 `4.60–5.50 ms`，rAF P95 `16.70–16.80 ms`（彻底消除 N03 `submit P99` 尖刺）；1/5/10/20 栋真实多建筑压测探针+反射 VRAM 封顶 `7.74 MiB`，1–5 栋同屏 60 fps、10 栋 30 fps、20 栋同屏受未合批 `4,940` Draw Calls 限制降至 15 fps（记入 `ENG-05`）。
   - 回归零退化：36 组标准件 `Failures: []`、N02 11 组阴影 SHA-256 位级一致、修复后 N03 反射套件通过、`verify-te02.cjs` 全通过。
 - **门禁与等待决策**：整体维持 **`PARTIAL`**，正式美术、N05 与 **R13 独立复用盲测**严格冻结，由负责人与外审根据 [TE03-N04-AUDIT.md](../docs/engine/TE03-N04-AUDIT.md)、[PRODUCTION_PIPELINE.md](../docs/engine/PRODUCTION_PIPELINE.md) 与 [te03-n04 图集](screenshots/te03-n04/INDEX.md) 决定是否批准引擎冻结并放行 R13。
+
+## 检查点 R13 · RC1 冻结引擎独立建筑生产验证（`coastal_grocery_01`）
+
+- **起点与隔离**：以 N04 RC1（本地 `cc645d8` / 公开 `2bebb01`）为硬冻结基线，在独立工作树 `HS09-R13-GROCERY`、分支 `te03/r13-grocery`、端口 `4212` 执行；`4207–4211` 保持原样未动。先记录 70 个冻结文件 SHA-256 并提交预登记（`d969c33`），再进行首次烘焙与渲染。
+- **冻结证明（F01）**：交付前复核 70/70 冻结文件 SHA-256 零偏差、`git diff cc645d8 -- <all frozen paths>` = `0 B`；未修改任何 `web/engine/*`、`bake_te02.py`、Three.js 依赖、环境预设或历史世界/测试阈值。
+- **生产与烘焙（F02/F07）**：搭建西 2 开间营业区 + 东 1 开间储藏间、3 吊灯 `coastal_grocery_01`（`70` 实例、`21/21` 现有目录资产 `100%` 复用）；冻结 `bake_te02.py --validate-only` `2.6 s` 一次通过，双态烘焙 `grocery` / `grocery-closed` 耗时 `64.93 s`，重烘 SHA-256 逐字节一致，陈旧包明确拒绝，零运行报错。
+- **核心验证结果（F03–F09）**：
+  - F03：12 视图 × 46 预登记 3D 锚点 ROI（Chrome RGBA32F vs Cycles 32-bit EXR 64 spp），41 个 `Y >= 0.01` 有意义测区中位相对误差 `12.86%`、均值 `18.38%`，`35/41` 落在 `30%` 观察线内（6 项超线及 5 项极暗测区全数保留，含雨夜盆栽叶片 `146.7%` 偏亮发现）；
+  - F04/F05/F06：双室开态门洞平滑过渡（最大步差 `11.1%`）、封门隔离有效；`test-chair`/`test-plant` 四站迁移 `zeroMaterialEdits=true`；三栋共存（`grocery-main + cafe-duplex + lab-studio`）独立灯组零串扰（`0.000000`），`maxActive 3->2->3` 淘汰/恢复窗面与曝光差值 `0.0` 且多轮零纹理累积泄漏；
+  - F08/F09：M4 `1280×720 DPR 1` 默认 `medium` 独立跑满 `3×60 s` 晴天 + `1×60 s` 雨夜均 **`60.00 fps`**（`rAF P95 = 16.70 ms <= 16.9 ms`，热态全程 `Nominal`），三栋共存 30 s 晴/夜亦 `60.00 fps`；原 36 组标准件（36/36 位级一致、`Failures: []`）、N02 11 组阴影（11/11 位级一致）、修复后 N03、TE02 与 N04 全量零回归。
+- **真实暴露的 RC1 边界**：已登记 `ENG-06`（`start.js:WORLD_FILES` 硬编码）、`ENG-07`（`bake_te02.py:PACKS` + 全局 `assetsSHA256` 阻断独立新 GLB）与 `ENG-08`（`WORLD_IDS` 硬编码与夜间盆栽双面叶片偏亮）。
+- **状态与下一步**：R13 自评 **`READY_FOR_OWNER_REVIEW`**，引擎整体维持 **`PARTIAL`**，禁止自动进入 TE04/N05；待负责人与外审根据 [R13-AUDIT.md](../docs/engine/R13-AUDIT.md) 决定是否授权小规模 RC2 工具补丁或放行下一阶段。

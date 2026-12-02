@@ -1,0 +1,45 @@
+{
+  "id": "r13_coexist",
+  "label": "R13 杂货铺 + 咖啡馆 + Lab 多建筑共存",
+  "spawn": [1.0, 2.3, 14.5],
+  "lookAt": [0.0, 1.4, 0.0],
+  "budget": {
+    "maxActiveBuildings": 3,
+    "maxGpuVramBytes": 16777216,
+    "maxRawCacheBytes": 33554432
+  },
+  "shadowBudget": {
+    "dir": 1,
+    "spot": 4,
+    "point": 2
+  },
+  "buildings": [
+    {
+      "id": "grocery-main",
+      "world": "coastal_grocery_01",
+      "variant": "default",
+      "at": [-11.5, 0, 0.5],
+      "yaw": 0,
+      "scale": 1,
+      "skipTerrain": false
+    },
+    {
+      "id": "cafe-duplex",
+      "world": "coastal_cafe_01",
+      "variant": "partitioned",
+      "at": [0, 0, 0],
+      "yaw": 0,
+      "scale": 1,
+      "skipTerrain": true
+    },
+    {
+      "id": "lab-studio",
+      "world": "rendering_lab_01",
+      "variant": "default",
+      "at": [11.5, 0, 0.5],
+      "yaw": 0,
+      "scale": 1,
+      "skipTerrain": true
+    }
+  ]
+}

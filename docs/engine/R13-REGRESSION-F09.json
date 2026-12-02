@@ -1,0 +1,49 @@
+{
+  "f01FinalFreezeProof": {
+    "checkedFiles": 70,
+    "sha256Mismatches": [],
+    "gitDiffBytes": 0,
+    "ok": true
+  },
+  "te03Fixtures36": {
+    "count": 36,
+    "bitExactMatchVsN04Count": 36,
+    "compareExitCode": 0,
+    "compareStdout": "Measurements: 36 Failures: []",
+    "failures": []
+  },
+  "n02Shadows11": {
+    "count": 11,
+    "bitExactMatchVsN04Count": 11,
+    "allBitExactMatchVsN04": true
+  },
+  "n03Reflections": {
+    "exitCode": 0,
+    "artifacts": [
+      "n03-cafe-default-mirror.jpg",
+      "n03-cafe-night-beauty.jpg",
+      "n03-cafe-night-fixtures-off.jpg",
+      "n03-cafe-night-no-local-refl.jpg",
+      "n03-cafe-rotated-mirror.jpg",
+      "n03-cafe-window-exterior-day.jpg",
+      "n03-lab-open-mirror.jpg",
+      "n03-lab-rack-doorway-day.jpg",
+      "n03-lab-rack-indoor-day-no-local-refl.jpg",
+      "n03-lab-rack-indoor-day.jpg",
+      "n03-lab-rack-indoor-night-off.jpg",
+      "n03-lab-rack-indoor-night-on.jpg",
+      "n03-lab-rack-outdoor-day.jpg",
+      "n03-lab-sealed-mirror.jpg",
+      "n03-reflections.json"
+    ]
+  },
+  "te02Regression": {
+    "exitCode": 0
+  },
+  "n04Engine": {
+    "exitCode": 0,
+    "multiRoomOpenStep": 0.010446478705268176,
+    "temporalDayMaxStep": null,
+    "temporalNightMaxStep": null
+  }
+}

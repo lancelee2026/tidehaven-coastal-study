@@ -1,0 +1,241 @@
+{
+  "id": "R13-PREREGISTRATION",
+  "title": "R13 · Tidehaven Engine 1.0 RC1 Coastal Grocery Independent Building Production Verification Pre-Registration",
+  "registeredBeforeFirstGroceryRender": true,
+  "baseline": {
+    "publicCommit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3",
+    "localCommit": "cc645d8205fe057b1f5b04408591edc83ab73735",
+    "branch": "te03/r13-grocery",
+    "port": 4212,
+    "frozenHashManifest": "docs/engine/R13-FROZEN-HASHES.json"
+  },
+  "building": {
+    "id": "coastal_grocery_01",
+    "label": "海边小镇杂货铺",
+    "footprintMeters": [7.2, 4.8],
+    "roof": [4.0, 0.335],
+    "portalHeight": [2.34, 2.53],
+    "grid": [6, 5, 6],
+    "frontEntry": {
+      "bay": [-2.4, 0, 2.4],
+      "portal": [-2.4, 0.62],
+      "canopy": [[-3.6, 2.44], [-1.2, 4.08], 2.91]
+    },
+    "rooms": [
+      {
+        "id": "sales-room",
+        "label": "营业区",
+        "min": [-3.6, -0.42, -2.4],
+        "max": [1.2, 3.31, 2.4],
+        "sampleMin": [-3.32, 0.13, -2.205],
+        "sampleMax": [0.98, 3.7, 2.205],
+        "probe": [-1.2, 1.5, 0.35]
+      },
+      {
+        "id": "storage-room",
+        "label": "后方储藏间",
+        "min": [1.2, -0.42, -2.4],
+        "max": [3.6, 3.31, 2.4],
+        "sampleMin": [1.42, 0.13, -2.205],
+        "sampleMax": [3.32, 3.7, 2.205],
+        "probe": [2.4, 1.5, 0.35]
+      }
+    ],
+    "interiorJoin": {
+      "id": "interior-doorway",
+      "zones": [0, 1],
+      "min": [0.88, -0.1, -1.84],
+      "max": [1.52, 2.36, -0.56],
+      "axis": 0,
+      "variants": {
+        "default": { "file": "grocery", "open": true, "doorAsset": "coastal_entry_bay" },
+        "closed": { "file": "grocery-closed", "open": false, "doorAsset": "coastal_lime_wall" }
+      }
+    },
+    "fixtures": [
+      {
+        "id": "pendant-sales-w",
+        "room": "sales-room",
+        "type": "spot",
+        "at": [-2.15, 2.68, 0.15],
+        "target": [-2.15, 0.76, -0.15],
+        "intensity": 30,
+        "color": "#ffdcb6",
+        "angle": 0.95,
+        "shadow": true
+      },
+      {
+        "id": "pendant-sales-e",
+        "room": "sales-room",
+        "type": "spot",
+        "at": [-0.35, 2.68, -0.55],
+        "target": [-0.35, 0.76, -0.75],
+        "intensity": 34,
+        "color": "#ffdab2",
+        "angle": 0.95,
+        "shadow": true
+      },
+      {
+        "id": "pendant-storage",
+        "room": "storage-room",
+        "type": "spot",
+        "at": [2.42, 2.64, 0.05],
+        "target": [2.42, 0.76, 0.15],
+        "intensity": 24,
+        "color": "#ffe4c4",
+        "angle": 0.92,
+        "shadow": true
+      }
+    ],
+    "assetPolicy": {
+      "reuseExistingNormativePacks": ["kit.glb", "props.glb"],
+      "newGlbPacks": [],
+      "reason": "Frozen tools/blender/bake_te02.py hardcodes PACKS=['kit','props'] and validates global assetsSHA256 across all baked packs; mutating kit.glb/props.glb would invalidate frozen N04 lab/cafe packs and adding a 3rd GLB pack is blocked without modifying frozen bake_te02.py."
+    }
+  },
+  "cameras": [
+    {
+      "id": "sales-overview",
+      "layout": "default",
+      "weathers": ["day", "overcast", "night"],
+      "pos": [-2.85, 1.56, 1.85],
+      "lookAt": [0.35, 1.05, -1.35],
+      "fov": 58,
+      "width": 1280,
+      "height": 720,
+      "cyclesSamples": 64,
+      "rois": [
+        { "id": "sales_north_wall", "worldPoint": [-0.45, 1.85, -2.26], "category": "indoor-wall", "boxRadiusPx": 10 },
+        { "id": "sales_counter_top", "worldPoint": [-0.50, 1.056, -1.55], "category": "indoor-wood-counter", "boxRadiusPx": 8 },
+        { "id": "sales_counter_stoneware", "worldPoint": [0.12, 1.12, -1.62], "category": "indoor-ceramic", "boxRadiusPx": 6 },
+        { "id": "sales_counter_linen", "worldPoint": [-0.42, 1.09, -1.62], "category": "indoor-fabric", "boxRadiusPx": 6 },
+        { "id": "sales_oak_floor", "worldPoint": [-0.95, 0.02, -0.35], "category": "indoor-floor", "boxRadiusPx": 12 },
+        { "id": "sales_partition_wall", "worldPoint": [1.06, 1.55, 0.55], "category": "indoor-wall", "boxRadiusPx": 10 },
+        { "id": "storage_through_door", "worldPoint": [2.25, 1.20, -1.55], "category": "cross-room-view", "boxRadiusPx": 8 }
+      ]
+    },
+    {
+      "id": "doorway-threshold",
+      "layout": "default",
+      "weathers": ["day", "overcast", "night"],
+      "pos": [-2.40, 1.48, 4.35],
+      "lookAt": [-1.40, 1.18, -0.60],
+      "fov": 58,
+      "width": 1280,
+      "height": 720,
+      "cyclesSamples": 64,
+      "rois": [
+        { "id": "exterior_porch_paving", "worldPoint": [-2.40, 0.03, 3.25], "category": "outdoor-paving", "boxRadiusPx": 12 },
+        { "id": "exterior_south_wall", "worldPoint": [-1.35, 1.50, 2.55], "category": "outdoor-wall", "boxRadiusPx": 10 },
+        { "id": "front_doorway_floor", "worldPoint": [-2.40, 0.02, 2.38], "category": "doorway-threshold", "boxRadiusPx": 10 },
+        { "id": "indoor_floor_past_door", "worldPoint": [-2.10, 0.02, 0.85], "category": "indoor-floor", "boxRadiusPx": 10 },
+        { "id": "shopfront_glass_ext", "worldPoint": [-0.25, 1.45, 2.40], "category": "glass-exterior", "boxRadiusPx": 10 }
+      ]
+    },
+    {
+      "id": "storage-interior",
+      "layout": "default",
+      "weathers": ["day", "night"],
+      "pos": [2.35, 1.52, 1.85],
+      "lookAt": [2.25, 1.08, -1.65],
+      "fov": 58,
+      "width": 1280,
+      "height": 720,
+      "cyclesSamples": 64,
+      "rois": [
+        { "id": "storage_east_wall", "worldPoint": [3.46, 1.55, -0.45], "category": "storage-wall", "boxRadiusPx": 10 },
+        { "id": "storage_oak_floor", "worldPoint": [2.25, 0.02, 0.10], "category": "storage-floor", "boxRadiusPx": 12 },
+        { "id": "storage_table_top", "worldPoint": [2.45, 0.761, -1.35], "category": "storage-wood", "boxRadiusPx": 8 },
+        { "id": "storage_partition_side", "worldPoint": [1.34, 1.55, 0.45], "category": "storage-wall", "boxRadiusPx": 10 }
+      ]
+    },
+    {
+      "id": "storage-closed",
+      "layout": "closed",
+      "weathers": ["day", "night"],
+      "pos": [2.35, 1.52, 1.85],
+      "lookAt": [2.25, 1.08, -1.65],
+      "fov": 58,
+      "width": 1280,
+      "height": 720,
+      "cyclesSamples": 64,
+      "rois": [
+        { "id": "storage_closed_east_wall", "worldPoint": [3.46, 1.55, -0.45], "category": "storage-wall", "boxRadiusPx": 10 },
+        { "id": "storage_closed_oak_floor", "worldPoint": [2.25, 0.02, 0.10], "category": "storage-floor", "boxRadiusPx": 12 },
+        { "id": "storage_closed_sealed_wall", "worldPoint": [1.34, 1.55, -1.20], "category": "storage-sealed-wall", "boxRadiusPx": 10 }
+      ]
+    },
+    {
+      "id": "sales-window-materials",
+      "layout": "default",
+      "weathers": ["day", "night"],
+      "pos": [-1.15, 1.42, -0.25],
+      "lookAt": [-0.05, 1.05, 2.25],
+      "fov": 58,
+      "width": 1280,
+      "height": 720,
+      "cyclesSamples": 64,
+      "rois": [
+        { "id": "shopfront_glass_int", "worldPoint": [0.0, 1.45, 2.40], "category": "glass-interior", "boxRadiusPx": 10 },
+        { "id": "window_bench_linen", "worldPoint": [-0.25, 0.54, 1.92], "category": "indoor-fabric", "boxRadiusPx": 6 },
+        { "id": "window_bench_plant", "worldPoint": [0.52, 0.66, 1.94], "category": "indoor-foliage", "boxRadiusPx": 6 },
+        { "id": "sales_south_floor", "worldPoint": [-0.35, 0.02, 1.25], "category": "indoor-floor", "boxRadiusPx": 12 }
+      ]
+    }
+  ],
+  "f04DoorwayTrace": {
+    "axis": "x",
+    "start": [0.55, 1.1, -1.2],
+    "end": [1.85, 1.1, -1.2],
+    "steps": 13,
+    "normal": [0, 1, 0],
+    "expectedContinuousOpen": true,
+    "maxAdjacentStepFractionOpen": 0.35
+  },
+  "f05MovingPropTest": {
+    "propId": "test-chair",
+    "asset": "shared_cove_chair",
+    "companionPropId": "test-plant",
+    "companionAsset": "shared_cove_aspidistra",
+    "stations": [
+      { "id": "indoor-sales", "at": [-1.75, 0, 0.95], "yaw": 0.45 },
+      { "id": "front-doorway", "at": [-2.40, 0, 2.38], "yaw": 0.45 },
+      { "id": "porch-canopy", "at": [-2.40, 0, 3.30], "yaw": 0.45 },
+      { "id": "outdoor-sun", "at": [-2.40, 0, 5.40], "yaw": 0.45 }
+    ],
+    "zeroMaterialModificationRequired": true
+  },
+  "f06Coexistence": {
+    "configFile": "web/worlds/r13_coexist.json",
+    "buildings": [
+      { "id": "grocery-main", "world": "coastal_grocery_01", "variant": "default", "at": [-11.5, 0, 0.5], "yaw": 0, "scale": 1, "skipTerrain": false },
+      { "id": "cafe-duplex", "world": "coastal_cafe_01", "variant": "partitioned", "at": [0, 0, 0], "yaw": 0, "scale": 1, "skipTerrain": true },
+      { "id": "lab-studio", "world": "rendering_lab_01", "variant": "default", "at": [11.5, 0, 0.5], "yaw": 0, "scale": 1, "skipTerrain": true }
+    ],
+    "tests": [
+      "Toggle grocery-main fixtures OFF while cafe-duplex & lab-studio stay ON at night: grocery indoor drops substantially, neighbor buildings exhibit zero luminance bleed (< 1e-4 delta).",
+      "Eviction/hydration budget test: lower maxActive from 3 to 2 while camera faces cafe-duplex & lab-studio (evicting distant grocery-main), then restore camera/budget to 3 and record window glass, light level, exposure, and texture continuity."
+    ]
+  },
+  "thresholds": {
+    "f01FrozenDiffBytes": 0,
+    "f02ConsoleErrors": 0,
+    "f03MeaningfulLuminanceMinY": 0.01,
+    "f03RelativeErrorObservationLine": 0.30,
+    "f03NightNonEmissiveMaxAnomaly": "Reported directly against Cycles reference (no silent suppression)",
+    "f08SoloRuns": {
+      "dayCount": 3,
+      "dayDurationSeconds": 60,
+      "nightCount": 1,
+      "nightDurationSeconds": 60,
+      "viewport": [1280, 720],
+      "dpr": 1,
+      "shadowQuality": "medium",
+      "targetRafP95Ms": 16.9
+    },
+    "f08CoexistObservationRuns": {
+      "dayDurationSeconds": 30,
+      "nightDurationSeconds": 30
+    }
+  }
+}
