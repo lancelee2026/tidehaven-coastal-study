@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": "1.0.0",
+  "godotTargetVersion": "4.7.2.stable.official.ed1daf0bf",
+  "sourceWebReadOnly": true,
+  "fileCount": 253,
+  "totalBytes": 117826335,
+  "creditsSource": "art/credits.json",
+  "creditsEntryCount": 41,
+  "licenseSummary": {
+    "CC0 1.0": 36,
+    "Project generated artwork, reused under project owner authorization": 1,
+    "Public domain / The Met Open Access": 1,
+    "MIT, see web/vendor/LICENSE": 1,
+    "Local visual comparison only; outside web root.": 1,
+    "New project work": 1
+  },
+  "files": {
+    "sky/physical-day.exr": {
+      "bytes": 11726,
+      "sha256": "2586931590c6af14908bae55faab6f89431ee487d77fe6cda1e53d3d355e003a"
+    },
+    "sky/physical-night.exr": {
+      "bytes": 1543,
+      "sha256": "5d4e0ec7b11006640cd69946d980f551a72d9cfcb5c84033ee50343f140f336e"
+    },
+    "sky/physical-overcast.exr": {
+      "bytes": 1473,
+      "sha256": "24361e8e51ae6590b39e35e341a32f32c81bc7897ca9f8d6780b2a26c23e7626"
+    },
+    "data/catalog.json": {
+      "bytes": 9125,
+      "sha256": "818897f98f143ba0020d0bf346541397b3993d16c96cbe0c7e9b4d887f08bf26"
+    },
+    "data/environment-presets.json": {
+      "bytes": 1082,
+      "sha256": "45e415276e32f75c01d295cb2b8d7d330ac5449467ed2621f2f133db901e8d71"
+    },
+    "data/ground-height.bin": {
+      "bytes": 201716,
+      "sha256": "9f20fbb32a987f252d5f8383999741f30313c89c54dfcceeef3a8ca16fe35b0f"
+    },
+    "data/items_contract.json": {
+      "bytes": 7118,
+      "sha256": "53859d5ee12202c7cadf87e3049a66702c5e64cde10c8f342189a0fd70ed07dd"
+    },
+    "data/worlds/coastal_cafe_01.json": {
+      "bytes": 13079,
+      "sha256": "24d155dcd1a9cd9add44fee2b08b08aa444db7980db5aafc061d18c15caf503b"
+    },
+    "data/worlds/coastal_grocery_01.json": {
+      "bytes": 9072,
+      "sha256": "fab0848820757628be02c789a3c132db0bb8e6543202abff7eae425124c3f6fe"
+    },
+    "data/worlds/cottage_a87_phase1.json": {
+      "bytes": 10527,
+      "sha256": "20be0539289df4fd9793f78342b5d61fe06d5c6f0b9f456c9a3d4adf3274b1ef"
+    },
+    "data/worlds/rendering_lab_01.json": {
+      "bytes": 10790,
+      "sha256": "c87a99c3a9b4afe4d05270a27acfa7cebf47a5559e59dbfa7ba7603698f77048"
+    },
+    "data/worlds/transport.json": {
+      "bytes": 5092,
+      "sha256": "d2355732d74a08ef27965cf82362de41511b891387455b58d97b13a16c4c9d8e"
+    },
+    "glb/cottage_a87_phase1.glb": {
+      "bytes": 70508976,
+      "sha256": "81dce4a25a8746cd25237ad4f113cdbc0cefbc087b2a2fc97e380d7c94ae84d0"
+    },
+    "glb/cottage_a87_phase1_1095091350a8bae5.jpg": {
+      "bytes": 1111,
+      "sha256": "2ee875f79ebb38dc465a2be9fa4dfe03685d6d70701a4cf0c0bd77d7ba77762a"
+    },
+    "glb/cottage_a87_phase1_56cdae412a8eb726.jpg": {
+      "bytes": 1112,
+      "sha256": "382fc1d6d72202fbd9534e630b8a5674c841528552a8569d78ced7cc051831fe"
+    },
+    "glb/cottage_a87_phase1_793f26666fded2eb.jpg": {
+      "bytes": 1112,
+      "sha256": "2002564f0b85346c036d92cd64748e3f6eb42a63cac4d76bdb2837edf4b560f6"
+    },
+    "glb/cottage_a87_phase1_9fa33565fec230fa.jpg": {
+      "bytes": 1112,
+      "sha256": "ecc6f65296b93882c95c79ea8bdea6d603387557b83a52cf5ca07ce9d77baaec"
+    },
+    "glb/cottage_a87_phase1_A5 bed duvet color.jpg": {
+      "bytes": 67077,
+      "sha256": "e2de69a6841c8a5bc98c15eca266d27d5dd526edc74f515e7d74a831b89c6008"
+    },
+    "glb/cottage_a87_phase1_A5 bed throw color.jpg": {
+      "bytes": 29335,
+      "sha256": "0059c1c16d9db58c349c2e784d3c6c0c05c1cc13ab9bb818174b00a1a62d31ff"
+    },
+    "glb/cottage_a87_phase1_A5 chalk-painted dining chair color.jpg": {
+      "bytes": 190730,
+      "sha256": "853d38e10dd5dd259aec5231220cb12b9d66aacde638e2716d82c0992229efba"
+    },
+    "glb/cottage_a87_phase1_Image_0.jpg": {
+      "bytes": 6794,
+      "sha256": "2f4bfe9ab7e3fe24a61d3b1131e051f81779a4d042c0ea329d11a7c1a1bd716b"
+    },
+    "glb/cottage_a87_phase1_Image_0_153.jpg": {
+      "bytes": 31315,
+      "sha256": "bdad93847161afa1f7c8a70f7752db4bc69d4464131d61886c2a34cd446ad263"
+    },
+    "glb/cottage_a87_phase1_Image_0_201.png": {
+      "bytes": 159546,
+      "sha256": "5ae879ed30da9a0d2fbb7e20a34c18c2e161580c2f490ba7c76d29f3f9d67e51"
+    },
+    "glb/cottage_a87_phase1_Image_1.jpg": {
+      "bytes": 69901,
+      "sha256": "1d2aec92cec276d8f8cd81be7e151da9ab510facbf52793180bec9269ae4206e"
+    },
+    "glb/cottage_a87_phase1_Image_10.jpg": {
+      "bytes": 78147,
+      "sha256": "1031badcf0f12f2e1c165f7127b18b0e573b5f3e3c83fae289b7d2141f00d8e9"
+    },
+    "glb/cottage_a87_phase1_Image_10_134.jpg": {
+      "bytes": 512623,
+      "sha256": "3a98facc32af66daf36d577d35054989c1c2f6318edcff3eb1892fb8fa5beaa3"
+    },
+    "glb/cottage_a87_phase1_Image_11-Image_8.jpg": {
+      "bytes": 200438,
+      "sha256": "8090ec7508e43db37778b779470c80646a63337e8dcb13415785b512af74ecb2"
+    },
+    "glb/cottage_a87_phase1_Image_13.jpg": {
+      "bytes": 106820,
+      "sha256": "e4190bbe175af067828c3122ab2232b29249caff8c28c017b7b4785b60a90ffd"
+    },
+    "glb/cottage_a87_phase1_Image_14.jpg": {
+      "bytes": 120131,
+      "sha256": "fcaa762f168cc2a2dfadc32f6d1e87fdb507b6109d01e08a389dfa8e38608a0a"
+    },
+    "glb/cottage_a87_phase1_Image_15-Image_12.jpg": {
+      "bytes": 85586,
+      "sha256": "4f60a3df31fba30bb9f808708412bfa2e0dcfe6137eb34ac1de88b9687b4c73f"
+    },
+    "glb/cottage_a87_phase1_Image_1_121.jpg": {
+      "bytes": 61307,
+      "sha256": "ae207fb81267c925bf8a62a9b2e97c61fd5012c5ee9d389c8b8b333631627a04"
+    },
+    "glb/cottage_a87_phase1_Image_1_13.jpg": {
+      "bytes": 33183,
+      "sha256": "c7df9c102cb2a39673ad74db4359198dd2ac419cbaeb5281b38bcfff99b231e3"
+    },
+    "glb/cottage_a87_phase1_Image_1_130.jpg": {
+      "bytes": 338142,
+      "sha256": "7a7359081a14320fd3c5cf3af0323b78eff7260c8c7687af0cfe9097f658bacc"
+    },
+    "glb/cottage_a87_phase1_Image_1_142.jpg": {
+      "bytes": 32282,
+      "sha256": "b69334f915a0bf9901322588d00f4809f385e0b18a23e368cc58538eb479f5a6"
+    },
+    "glb/cottage_a87_phase1_Image_1_152.png": {
+      "bytes": 212824,
+      "sha256": "cb8eba5e0a919a4792f25e349000f527945ff9abc1f188729186826a8a3c5535"
+    },
+    "glb/cottage_a87_phase1_Image_1_16.jpg": {
+      "bytes": 16310,
+      "sha256": "9c43d9bccc607c418265d77c5b214193505acb02114601f3133d2348265bf452"
+    },
+    "glb/cottage_a87_phase1_Image_1_173.png": {
+      "bytes": 93935,
+      "sha256": "7db47a0aec36fd28d5e753a068e535cc1d0e556296f45cf1bfa1d00900d2035b"
+    },
+    "glb/cottage_a87_phase1_Image_1_184.jpg": {
+      "bytes": 53885,
+      "sha256": "5955719490b03bcab3f09a9853a14bc111b80a9e2ad4435699a809a82e1ccda0"
+    },
+    "glb/cottage_a87_phase1_Image_1_196.jpg": {
+      "bytes": 131736,
+      "sha256": "ce376120c549d4d89dd0975ac14605767aa877f2807ac3a3514896a730ffd0e3"
+    },
+    "glb/cottage_a87_phase1_Image_1_199.jpg": {
+      "bytes": 75325,
+      "sha256": "0b1bb4078b0ea01f496ff2de1d9ebb8d7a37741e708022e755b6f0e0dada9484"
+    },
+    "glb/cottage_a87_phase1_Image_1_200.jpg": {
+      "bytes": 65789,
+      "sha256": "e8ce2593c4538319d0b80faa212ee8917881ecf6076f75946955a2947483a0fb"
+    },
+    "glb/cottage_a87_phase1_Image_1_24.jpg": {
+      "bytes": 69696,
+      "sha256": "09707f6ad546068aaba1f2b45d8c2a40d4ca9f76aa63f04ddf763082ab004a27"
+    },
+    "glb/cottage_a87_phase1_Image_1_37.jpg": {
+      "bytes": 50053,
+      "sha256": "dea9d90830e52964cc38562be59c849e906fa81060e8fa3c1d51c160962d918d"
+    },
+    "glb/cottage_a87_phase1_Image_1_4.jpg": {
+      "bytes": 20624,
+      "sha256": "f1c82de040026365131566b1c584cf457019093c6d30f6b830f1d698bab1873f"
+    },
+    "glb/cottage_a87_phase1_Image_1_40.jpg": {
+      "bytes": 99139,
+      "sha256": "1aa85aea7d94107cd02a1656d0ce4eae5a0f172aa4579944a1c0952b56387132"
+    },
+    "glb/cottage_a87_phase1_Image_1_43.jpg": {
+      "bytes": 84717,
+      "sha256": "865c1805e0277a3adfbe2ba000a6bba23edbe26c6304eb60dfa4fecdf2c32d32"
+    },
+    "glb/cottage_a87_phase1_Image_1_49.jpg": {
+      "bytes": 7205,
+      "sha256": "e46f3bc9d49ca93de5e89813151cb1197378a1ed80a881f7b87aa3b6e8f0a833"
+    },
+    "glb/cottage_a87_phase1_Image_1_52.jpg": {
+      "bytes": 98293,
+      "sha256": "f9798b11709e1b12668aff5c34e35ffc3bc7ff1b9ac016781b54a54fed69bcff"
+    },
+    "glb/cottage_a87_phase1_Image_1_57.jpg": {
+      "bytes": 55992,
+      "sha256": "07406ada08613446675b7b5032f3a088bd2e0fb95dfe59d577b1af2fe494a3da"
+    },
+    "glb/cottage_a87_phase1_Image_1_59.jpg": {
+      "bytes": 32408,
+      "sha256": "8678bdbb47c9234732727b921fd963692d985cb390f7fe2c76eab19776b0f7d0"
+    },
+    "glb/cottage_a87_phase1_Image_1_63.jpg": {
+      "bytes": 117170,
+      "sha256": "cf64d4edf78a1cd7949da53b9519425085239caa70c19f70c6c9ae84a4a35029"
+    },
+    "glb/cottage_a87_phase1_Image_1_67.jpg": {
+      "bytes": 83008,
+      "sha256": "88b4381fb42856f1a682ce742612403e904cd4cbd03a43599840f9b089323e85"
+    },
+    "glb/cottage_a87_phase1_Image_1_72.jpg": {
+      "bytes": 48759,
+      "sha256": "de1882187a78cb13cab6a668dc4e319bd7c826956c938e537bc0e8376c08717b"
+    },
+    "glb/cottage_a87_phase1_Image_1_75.jpg": {
+      "bytes": 62783,
+      "sha256": "bab2812481a0a6c73e1b7d8a76616f9e2c4c1e85aed12a6836b61d149f460cf6"
+    },
+    "glb/cottage_a87_phase1_Image_1_78.jpg": {
+      "bytes": 62783,
+      "sha256": "bab2812481a0a6c73e1b7d8a76616f9e2c4c1e85aed12a6836b61d149f460cf6"
+    },
+    "glb/cottage_a87_phase1_Image_1_81.jpg": {
+      "bytes": 48759,
+      "sha256": "de1882187a78cb13cab6a668dc4e319bd7c826956c938e537bc0e8376c08717b"
+    },
+    "glb/cottage_a87_phase1_Image_1_84.jpg": {
+      "bytes": 48759,
+      "sha256": "de1882187a78cb13cab6a668dc4e319bd7c826956c938e537bc0e8376c08717b"
+    },
+    "glb/cottage_a87_phase1_Image_2.001-Image_0.jpg": {
+      "bytes": 16614,
+      "sha256": "fe7e563c1f35974fcb5d8ccc2812f32977eac991b4deef2f481db1d739c2b123"
+    },
+    "glb/cottage_a87_phase1_Image_2.012-Image_0.jpg": {
+      "bytes": 15833,
+      "sha256": "ba8eacfdc3983a5af4ae2902028b6a4b6d4d80f78c2eb9cf1e307203bcf8805e"
+    },
+    "glb/cottage_a87_phase1_Image_2.014-Image_0.jpg": {
+      "bytes": 60607,
+      "sha256": "681f79e12c792da2bb7dd367db7a50b8861b97fc292b72e6331ecd0b05b24851"
+    },
+    "glb/cottage_a87_phase1_Image_2.jpg": {
+      "bytes": 8072,
+      "sha256": "92f757f7fb6a7ba8088ce722538e3795b6a06679a86d96b3e8d0c0bcf5d71546"
+    },
+    "glb/cottage_a87_phase1_Image_2_119.jpg": {
+      "bytes": 65841,
+      "sha256": "981498d6b9be3f5efc6b7aa19a552214f601b5549ce661ba59694539485a19c8"
+    },
+    "glb/cottage_a87_phase1_Image_2_128.jpg": {
+      "bytes": 423152,
+      "sha256": "0fd1625f9a581bf97cd0d5eabd66ed77ebfc4ad6034466c4d3bd76cdb970ee2c"
+    },
+    "glb/cottage_a87_phase1_Image_2_14.jpg": {
+      "bytes": 11282,
+      "sha256": "8989c947a92cdbd555cc8d3fda5961af2ad533c91497f2b6c0605d7b5560383d"
+    },
+    "glb/cottage_a87_phase1_Image_2_140.jpg": {
+      "bytes": 83483,
+      "sha256": "e884b5d9cdf5e1d573bb552bb01f7a639dbdaf4a1b6df6920dc60a1c5e7bbb4f"
+    },
+    "glb/cottage_a87_phase1_Image_2_151.jpg": {
+      "bytes": 61475,
+      "sha256": "c030e0fa7bcf821e5b355e4648d6d934b6a2f1526355d408510a897e48807767"
+    },
+    "glb/cottage_a87_phase1_Image_2_171.jpg": {
+      "bytes": 11540,
+      "sha256": "e9be4dacce86febe2aa61b017e87e769fa59645509405eb04cdc80a7f1e2f030"
+    },
+    "glb/cottage_a87_phase1_Image_2_182.jpg": {
+      "bytes": 41967,
+      "sha256": "5b10b5fb188e3d8bdf4af4bb746738f355b2c0dc25290bd362077ae39fa8d3e8"
+    },
+    "glb/cottage_a87_phase1_Image_2_185.jpg": {
+      "bytes": 307870,
+      "sha256": "954b7f5218ed4ee36095d6876929dcd3d7049e75189d320ca9947bd6a0f684e3"
+    },
+    "glb/cottage_a87_phase1_Image_2_191.jpg": {
+      "bytes": 357682,
+      "sha256": "81c8b66b64a03ea2e42e37c1796716fa1654ae22ec6fb26939f24dd7e36288ee"
+    },
+    "glb/cottage_a87_phase1_Image_2_194.jpg": {
+      "bytes": 75317,
+      "sha256": "86bcd5def724778e3e897b1f458fe956471bde5b7b7a495759dc406c61cda94d"
+    },
+    "glb/cottage_a87_phase1_Image_2_197.jpg": {
+      "bytes": 8890,
+      "sha256": "6c2241e8b587e3b790c5181ff1a9ce5323c9ce3df4928592c20d4ad17d39b361"
+    },
+    "glb/cottage_a87_phase1_Image_2_3.jpg": {
+      "bytes": 8681,
+      "sha256": "8d5a12c09755365b997c8a8abd993296c5adf140dab6845e5fea9560a549c278"
+    },
+    "glb/cottage_a87_phase1_Image_2_35.jpg": {
+      "bytes": 37793,
+      "sha256": "b4ddba26e38db0dd09cae4094a82191aee35547455de6c3d81d344375e1579e8"
+    },
+    "glb/cottage_a87_phase1_Image_2_38.jpg": {
+      "bytes": 8001,
+      "sha256": "816a8f1ccef039285979be7789a98f63813fc103120079b1b2a35e25bbb7da7b"
+    },
+    "glb/cottage_a87_phase1_Image_2_41.jpg": {
+      "bytes": 54788,
+      "sha256": "6124d84cebd2c2aa1da3591fbc89dee7e936ec3e7ce37fd8a9b8c3885333d2e5"
+    },
+    "glb/cottage_a87_phase1_Image_2_47.jpg": {
+      "bytes": 2893,
+      "sha256": "db07ad343db2171f0dd6b2f1b3d6200cc2bd7fa3425896d81311631bb19c92bb"
+    },
+    "glb/cottage_a87_phase1_Image_2_50.jpg": {
+      "bytes": 38687,
+      "sha256": "40be7226a935afff25d6d9de93b2f03d1900b1a8244052d873c12035b186971f"
+    },
+    "glb/cottage_a87_phase1_Image_2_61.jpg": {
+      "bytes": 12386,
+      "sha256": "6e4a0582724d590fb3cb6e2093e50989708ca804bb60dd4c1af9fc081ffc56a5"
+    },
+    "glb/cottage_a87_phase1_Image_2_65.jpg": {
+      "bytes": 80055,
+      "sha256": "8d48145e7e07f497433353cf3f5f63ecf7a13d6c5dea904b93e8674e1640bbbd"
+    },
+    "glb/cottage_a87_phase1_Image_2_70.jpg": {
+      "bytes": 16860,
+      "sha256": "b79326e22e8256808a35291b418948129c414679fa5f37f2f011675d802c5d37"
+    },
+    "glb/cottage_a87_phase1_Image_2_73.jpg": {
+      "bytes": 13994,
+      "sha256": "17aa1265318a7ba608faceec3418016faae50559c4bb3bb50c26da8bee2faac0"
+    },
+    "glb/cottage_a87_phase1_Image_2_76.jpg": {
+      "bytes": 13994,
+      "sha256": "17aa1265318a7ba608faceec3418016faae50559c4bb3bb50c26da8bee2faac0"
+    },
+    "glb/cottage_a87_phase1_Image_2_79.jpg": {
+      "bytes": 16860,
+      "sha256": "b79326e22e8256808a35291b418948129c414679fa5f37f2f011675d802c5d37"
+    },
+    "glb/cottage_a87_phase1_Image_2_82.jpg": {
+      "bytes": 16860,
+      "sha256": "b79326e22e8256808a35291b418948129c414679fa5f37f2f011675d802c5d37"
+    },
+    "glb/cottage_a87_phase1_Image_3-Image_0.jpg": {
+      "bytes": 61625,
+      "sha256": "cbf4e3f6b48b8fef6346142142428b90562ff6cdc517d5b915a18222d098d303"
+    },
+    "glb/cottage_a87_phase1_Image_3-Image_0_129.jpg": {
+      "bytes": 168122,
+      "sha256": "739312a6c7b9cf2cd4053fd2b1650301731ad072c72a63d4501c8c1b3327407b"
+    },
+    "glb/cottage_a87_phase1_Image_3.001-Image_0.jpg": {
+      "bytes": 15283,
+      "sha256": "2715268798f6ac63c3d41c919887090f3ab8c769630633529257ae8c91894479"
+    },
+    "glb/cottage_a87_phase1_Image_3.002-Image_0.jpg": {
+      "bytes": 61524,
+      "sha256": "7c9614ae11bc0a3801543731554012ab188ebf810d9ffb9414840738a59a5ac4"
+    },
+    "glb/cottage_a87_phase1_Image_3.003-Image_0.jpg": {
+      "bytes": 15524,
+      "sha256": "46b6c99eeb8c9b272c1b67fff0a9c496ee8de242eb6ca01fd6fe1453125febd4"
+    },
+    "glb/cottage_a87_phase1_Image_3.004-Image_0.jpg": {
+      "bytes": 29881,
+      "sha256": "089a3fcc3319c425266d7b405aa34550f85eb3ec63248f5fbf38bd21cc002618"
+    },
+    "glb/cottage_a87_phase1_Image_3.005-Image_0.jpg": {
+      "bytes": 8739,
+      "sha256": "f2d0e9711570770448ea24d00632bb07d8ea7321ea24440a2e9e4e7f02823d0d"
+    },
+    "glb/cottage_a87_phase1_Image_3.005-Image_0_141.jpg": {
+      "bytes": 9718,
+      "sha256": "65bf8ed2665ee3aa41bb1474207dcb95399554a2e44a7fa00998e86e144bceb3"
+    },
+    "glb/cottage_a87_phase1_Image_3.005-Image_0_71.jpg": {
+      "bytes": 20346,
+      "sha256": "8d4f35334354b8c84e0679830dc526389b08f0f60b0008626fc45efc5182203b"
+    },
+    "glb/cottage_a87_phase1_Image_3.006-Image_0.jpg": {
+      "bytes": 68710,
+      "sha256": "40d52a7748e1eece8b2f234605f7e5e8f4105b70e89715596eb80a0d2f705126"
+    },
+    "glb/cottage_a87_phase1_Image_3.006-Image_0_195.jpg": {
+      "bytes": 132047,
+      "sha256": "a96c0322f8be31c7b5608af1649731f8005b630db77ad77ad4f334dc6c01ebe3"
+    },
+    "glb/cottage_a87_phase1_Image_3.006-Image_0_74.jpg": {
+      "bytes": 28282,
+      "sha256": "8e30a3238f4409305c6881ec7c73209c0dbde0b336b285baf7d281b366b3872e"
+    },
+    "glb/cottage_a87_phase1_Image_3.007-Image_0.jpg": {
+      "bytes": 28282,
+      "sha256": "8e30a3238f4409305c6881ec7c73209c0dbde0b336b285baf7d281b366b3872e"
+    },
+    "glb/cottage_a87_phase1_Image_3.007-Image_0_172.jpg": {
+      "bytes": 10921,
+      "sha256": "8d3bfbc4a7409dc5caaf1d59252e532377fb78666347437b5ea9eb3d18252cc3"
+    },
+    "glb/cottage_a87_phase1_Image_3.008-Image_0.jpg": {
+      "bytes": 20346,
+      "sha256": "8d4f35334354b8c84e0679830dc526389b08f0f60b0008626fc45efc5182203b"
+    },
+    "glb/cottage_a87_phase1_Image_3.008-Image_0_192.jpg": {
+      "bytes": 258328,
+      "sha256": "788100cedbe8f844901921a897fa36207ce0a120a25d9b8eba5a6e8014f21306"
+    },
+    "glb/cottage_a87_phase1_Image_3.009-Image_0.jpg": {
+      "bytes": 50488,
+      "sha256": "f329e23811592095237e483ae8fc26c08519b13927f61ff6bc93033b2a77c8d2"
+    },
+    "glb/cottage_a87_phase1_Image_3.009-Image_0_186.jpg": {
+      "bytes": 370186,
+      "sha256": "d6646f839507bfcbcc20c7a7ee0c3f2659526bc15da600a81cb53cdf9a6d0dc9"
+    },
+    "glb/cottage_a87_phase1_Image_3.009-Image_0_83.jpg": {
+      "bytes": 20346,
+      "sha256": "8d4f35334354b8c84e0679830dc526389b08f0f60b0008626fc45efc5182203b"
+    },
+    "glb/cottage_a87_phase1_Image_3.010-Image_0.jpg": {
+      "bytes": 85649,
+      "sha256": "b1aec0d431b440b3355041f3e58232a8fdce3bb5c95441a5cd454894fdab43eb"
+    },
+    "glb/cottage_a87_phase1_Image_3.010-Image_0_183.jpg": {
+      "bytes": 52270,
+      "sha256": "f033014fa427bc687aff5ace864a45edc76e0725740fed00ffbb197467f74d36"
+    },
+    "glb/cottage_a87_phase1_Image_3.011-Image_0.jpg": {
+      "bytes": 5319,
+      "sha256": "f67d99de8a1defc7a80ab7dd30122fa0ec7ca9a6c56475d9125b1fe3605ae3b5"
+    },
+    "glb/cottage_a87_phase1_Image_3.011-Image_0_198.jpg": {
+      "bytes": 14164,
+      "sha256": "c0ab189ce039387ea97d4d091626bb63a2fbd9447401201c4450d71d082d2a3b"
+    },
+    "glb/cottage_a87_phase1_Image_3.jpg": {
+      "bytes": 8194,
+      "sha256": "914dea860fcd07fea69b5780512f37bb8cfbd030df755909924baa7fd1935186"
+    },
+    "glb/cottage_a87_phase1_Image_3_150.jpg": {
+      "bytes": 9681,
+      "sha256": "a25bb75efd657ef1eda445ddbbd417a15869b1d4c85fe953b9dd9b8f6e5ce9fe"
+    },
+    "glb/cottage_a87_phase1_Image_3_28.jpg": {
+      "bytes": 117179,
+      "sha256": "20717b9ec919090bf45edf3ce60501ee681776207bdbf658f80430e36f24dcc1"
+    },
+    "glb/cottage_a87_phase1_Image_4.png": {
+      "bytes": 60416,
+      "sha256": "b7efd73a7a789ab0a17dde0feea5a893f7a92960ebec3da1ff76f4ea36371fcd"
+    },
+    "glb/cottage_a87_phase1_Image_4_149.jpg": {
+      "bytes": 55903,
+      "sha256": "e1ca1e9bfad4cb8a9e9755e7838ae0277ba7330e6a313313ee19d70a7a23c516"
+    },
+    "glb/cottage_a87_phase1_Image_4_27.jpg": {
+      "bytes": 71540,
+      "sha256": "1d63f646f815095b5a816b0d378e82a8fbb191fe05977fa3f8328e143ff08555"
+    },
+    "glb/cottage_a87_phase1_Image_5.jpg": {
+      "bytes": 30614,
+      "sha256": "9dc55a6c6958806796c8435c2467576c244c7dcefb1c72b8fad8e4a6433f4ea3"
+    },
+    "glb/cottage_a87_phase1_Image_5_133.jpg": {
+      "bytes": 34869,
+      "sha256": "9b6cdae462828da3a9a821237d7b107a8be94b7872107052e77cae3af69f25b1"
+    },
+    "glb/cottage_a87_phase1_Image_5_148.jpg": {
+      "bytes": 36089,
+      "sha256": "ccfca870c1099133ccb5f9f319318d49166569d94da3f697d1535fe9c751fb17"
+    },
+    "glb/cottage_a87_phase1_Image_5_176.jpg": {
+      "bytes": 61872,
+      "sha256": "d10044ef2e61cc596bda248ac123006475a86469c9df1ba604e99520a066945e"
+    },
+    "glb/cottage_a87_phase1_Image_5_30.jpg": {
+      "bytes": 79773,
+      "sha256": "31832d8ea13c9f6f2966dc796d8d08c00a74b8cdc415b31f71a6c26a5c235f69"
+    },
+    "glb/cottage_a87_phase1_Image_6.jpg": {
+      "bytes": 87278,
+      "sha256": "d6723186b86ffd7a74b084572197a84c90c4adb0038ee9acd97a07ba909ee9dc"
+    },
+    "glb/cottage_a87_phase1_Image_6_131.jpg": {
+      "bytes": 119204,
+      "sha256": "2bb22ad10b00e11b630fba9b3dd84150e9b2d22ec69ce4866a14517072fa3cb2"
+    },
+    "glb/cottage_a87_phase1_Image_6_174.jpg": {
+      "bytes": 11540,
+      "sha256": "e9be4dacce86febe2aa61b017e87e769fa59645509405eb04cdc80a7f1e2f030"
+    },
+    "glb/cottage_a87_phase1_Image_7-Image_4.jpg": {
+      "bytes": 78079,
+      "sha256": "8868fabb33ab6d1ed75d360fdcb5e6f5b354c708815618f464bcc8644a3d0cd8"
+    },
+    "glb/cottage_a87_phase1_Image_7.001-Image_4.jpg": {
+      "bytes": 10921,
+      "sha256": "8d3bfbc4a7409dc5caaf1d59252e532377fb78666347437b5ea9eb3d18252cc3"
+    },
+    "glb/cottage_a87_phase1_Image_8.jpg": {
+      "bytes": 87278,
+      "sha256": "d6723186b86ffd7a74b084572197a84c90c4adb0038ee9acd97a07ba909ee9dc"
+    },
+    "glb/cottage_a87_phase1_Image_9.jpg": {
+      "bytes": 300021,
+      "sha256": "fa833043171ac0f9858214bf3fc894e89f10401da8c15e39f79515cb717ed397"
+    },
+    "glb/cottage_a87_phase1_Rockingchair_01_diff.jpg": {
+      "bytes": 227360,
+      "sha256": "abcdb14b37987bf485726162143d417b51841783f33fa2ed1ec9344507f7f8db"
+    },
+    "glb/cottage_a87_phase1_Rockingchair_01_metallic-Rockingchair_01_roughness.jpg": {
+      "bytes": 222907,
+      "sha256": "929d4c7e50e2ce0532253df255e0eab404e520282fbe8c0af78f5efced64dc25"
+    },
+    "glb/cottage_a87_phase1_Rockingchair_01_nor_gl.jpg": {
+      "bytes": 259312,
+      "sha256": "3d6d978d4b53ae29e2070d49ac2d48ffc16cea40a2ac3c994bb1e26e38a11b48"
+    },
+    "glb/cottage_a87_phase1_antique_ceramic_vase_01_diff.jpg": {
+      "bytes": 300324,
+      "sha256": "67d5243e0751602575fe0ce5f884c7edea13fe77afbc937804f6211c88925501"
+    },
+    "glb/cottage_a87_phase1_antique_ceramic_vase_01_metal-antique_ceramic_vase_01_rough.jpg": {
+      "bytes": 145006,
+      "sha256": "1fa67e2ea6a67740ddd4381cbe919a160ee16a56351bd898347edcbbd394bb7d"
+    },
+    "glb/cottage_a87_phase1_antique_ceramic_vase_01_nor_gl.jpg": {
+      "bytes": 59606,
+      "sha256": "8dc5f6fa7cdd33fd048fe3e64e551b9139f7fdf30cf743929d7bdff33835ee93"
+    },
+    "glb/cottage_a87_phase1_bed-frame.jpg": {
+      "bytes": 232139,
+      "sha256": "c87b48f3070f156b2044a29ba69a2baef0ac619faccf4082fe97d45512547c56"
+    },
+    "glb/cottage_a87_phase1_bed-sheet.jpg": {
+      "bytes": 104856,
+      "sha256": "87b2a4bb6b9ebb8f7fe34f3a723a54fc5441c9a072bdd2c17db5a77046f1c5d9"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_cover_diff.jpg": {
+      "bytes": 192253,
+      "sha256": "67d188b2445c260f2bc2f4e3d063ad3fc26a8089799843cf750c1b934616753d"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_cover_metallic-book_encyclopedia_set_01_cover_roughness.jpg": {
+      "bytes": 327346,
+      "sha256": "dcc13b2e383582436be17780d75db35b796ade827a0fd5426bf73d80defa2f13"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_cover_nor_gl.jpg": {
+      "bytes": 34223,
+      "sha256": "19afdb9f2e243c50f226ff58a063a6f788df29f45828f31e4511023d055f46f1"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_paper_diff.jpg": {
+      "bytes": 177419,
+      "sha256": "9d5aa54e850415736a75bb0d34e1ff614ac9e1eeb6a1b2027fc8192d3512b1cf"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_paper_nor_gl.jpg": {
+      "bytes": 339491,
+      "sha256": "c37a4d82015f781ea29b6659d11bb7fe5673c4e1b6c8083c5ec8bab06cc7e1b6"
+    },
+    "glb/cottage_a87_phase1_book_encyclopedia_set_01_paper_roughness.jpg": {
+      "bytes": 29302,
+      "sha256": "8500ee8f985ee8b2ce8390e1526cdf3456e69da15d279a5117a3003f83e5e852"
+    },
+    "glb/cottage_a87_phase1_braided-oval-rug coastal weave.jpg": {
+      "bytes": 193121,
+      "sha256": "cdad90b39532fd55374eba5c4e11674f046b866e93188c39a957009a0c417fac"
+    },
+    "glb/cottage_a87_phase1_c5f795dd110b9797.jpg": {
+      "bytes": 1113,
+      "sha256": "72e0403c929cbb4c483aadc31ed0392b7ef771d1cb9e6d70ec7afd8c489b7f27"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_diff.jpg": {
+      "bytes": 154727,
+      "sha256": "b5fce2735e5258ab4d3d03350a7bf536898405963da782aa234c81c9e79046b6"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_diff_123.jpg": {
+      "bytes": 154727,
+      "sha256": "b5fce2735e5258ab4d3d03350a7bf536898405963da782aa234c81c9e79046b6"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_nor_gl.jpg": {
+      "bytes": 272519,
+      "sha256": "2976abb707cf89a38f8e3a93a3cf6cc554850cecf61f0367d2f400b80c106b06"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_nor_gl_122.jpg": {
+      "bytes": 272519,
+      "sha256": "2976abb707cf89a38f8e3a93a3cf6cc554850cecf61f0367d2f400b80c106b06"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_rough.jpg": {
+      "bytes": 308145,
+      "sha256": "bcc24dd07754838e8540c247f7fd923808b440bd75ef36b7ba9b964bcba41635"
+    },
+    "glb/cottage_a87_phase1_ceramic_vase_02_rough_124.jpg": {
+      "bytes": 308145,
+      "sha256": "bcc24dd07754838e8540c247f7fd923808b440bd75ef36b7ba9b964bcba41635"
+    },
+    "glb/cottage_a87_phase1_coastal-ground.jpg": {
+      "bytes": 630597,
+      "sha256": "6d620d8d333f834ebe0e180ddacae23e666921cdbf31b6375f38330b7ea23e6d"
+    },
+    "glb/cottage_a87_phase1_coffee.jpg": {
+      "bytes": 44665,
+      "sha256": "f25aa48ef5518849f250e361f124f9f4fb75bb14ed982394a90d8b926608184c"
+    },
+    "glb/cottage_a87_phase1_d966172d8b7db081.jpg": {
+      "bytes": 1113,
+      "sha256": "59da668b79fca9cd4d46f0ced78221de142683325ba1e83f31d4267db20459ff"
+    },
+    "glb/cottage_a87_phase1_deck-stripe.jpg": {
+      "bytes": 305617,
+      "sha256": "1e42fbb9c7f8f11a5c23dc0fc08f3369f5618c57d169d0a6a0790766301c2cc0"
+    },
+    "glb/cottage_a87_phase1_door-handle_body_basecolor.jpg": {
+      "bytes": 104098,
+      "sha256": "81ae952ce2b58b12eebd6932ff6c7e37b3a08e146bf39163f6f0f4d7dbdabe11"
+    },
+    "glb/cottage_a87_phase1_door-handle_body_metallic-door-handle_body_roughness.jpg": {
+      "bytes": 100679,
+      "sha256": "9bb83062e8aeee4697fbf54a2edeba16b2b1098bb26cf64120de15f93c8b5e98"
+    },
+    "glb/cottage_a87_phase1_door-handle_body_normal.jpg": {
+      "bytes": 30878,
+      "sha256": "e007b9419e1034dfdf02fac8091a7dbf96dc029af1ebe190dc71926f4f9d75c7"
+    },
+    "glb/cottage_a87_phase1_door-handle_lever_basecolor.jpg": {
+      "bytes": 30395,
+      "sha256": "449d23640a81e5d3755a4bf507b046bfec6dde363d68a30840beed49afe86487"
+    },
+    "glb/cottage_a87_phase1_door-handle_lever_metallic-door-handle_lever_roughness.jpg": {
+      "bytes": 33894,
+      "sha256": "cb375c4bcf41e5b1ac70fde124bbe8f8aa1e74176063122a971ab063cc17505c"
+    },
+    "glb/cottage_a87_phase1_door-handle_lever_normal.jpg": {
+      "bytes": 30475,
+      "sha256": "9dc7ec615b9ad4a191210f4188bcd5622a7c61fae56cdf028e60ef052c06c723"
+    },
+    "glb/cottage_a87_phase1_fern_02_arm_1k.jpg": {
+      "bytes": 144377,
+      "sha256": "75a2588e5274beff2cbb0458521416808a5c106b1fe5b8a978f6528f384437d9"
+    },
+    "glb/cottage_a87_phase1_fern_02_diff_1k.jpg": {
+      "bytes": 165345,
+      "sha256": "773019a30f86d602e943d46078b88e940c7a688472753b7dc3e58560cbba4194"
+    },
+    "glb/cottage_a87_phase1_fern_02_nor_gl_1k.jpg": {
+      "bytes": 192773,
+      "sha256": "cd2b47d8e9a9b838101d19f49d3f4b0d034f8e85c6bc289c1f70094b94233ae8"
+    },
+    "glb/cottage_a87_phase1_flatweave-kilim-rug coastal weave.jpg": {
+      "bytes": 167808,
+      "sha256": "79ea48d48ef23a1a418814587405c2b218aa7d30e7d6b6dc82da81ed6ddfb790"
+    },
+    "glb/cottage_a87_phase1_flax-knit.jpg": {
+      "bytes": 310427,
+      "sha256": "92fd6997c34324ebeac84dee128c14b55165fea3ba91cd977e6f572c92abef41"
+    },
+    "glb/cottage_a87_phase1_floor.jpg": {
+      "bytes": 321977,
+      "sha256": "eb18ef72028c08855ef79dd17d30210d8d2d2cd44dd1ce0bd938306e10fe4e2e"
+    },
+    "glb/cottage_a87_phase1_floor_103.jpg": {
+      "bytes": 321977,
+      "sha256": "eb18ef72028c08855ef79dd17d30210d8d2d2cd44dd1ce0bd938306e10fe4e2e"
+    },
+    "glb/cottage_a87_phase1_floor_94.jpg": {
+      "bytes": 321977,
+      "sha256": "eb18ef72028c08855ef79dd17d30210d8d2d2cd44dd1ce0bd938306e10fe4e2e"
+    },
+    "glb/cottage_a87_phase1_floral.jpg": {
+      "bytes": 667192,
+      "sha256": "af531c2bd7d5538b772ac0cee9a0ca1d151a0cf2339a43602ce94a4263b86738"
+    },
+    "glb/cottage_a87_phase1_granite.jpg": {
+      "bytes": 410575,
+      "sha256": "771785f730d69aeb286e7b07ba97d9ccbe683b617f9c4deede721277a2056f85"
+    },
+    "glb/cottage_a87_phase1_linen-normal.jpg": {
+      "bytes": 359828,
+      "sha256": "728a676f2c95001f27764fdc9ab73283885bf1e4c53536474b6d5311146fcbdd"
+    },
+    "glb/cottage_a87_phase1_linen.jpg": {
+      "bytes": 301434,
+      "sha256": "fb96877cf84564b89f197b31175c896114ff9d87038558c6f029bde602c6fac0"
+    },
+    "glb/cottage_a87_phase1_mantel_clock_01_diff.jpg": {
+      "bytes": 263990,
+      "sha256": "23ad932f79f8929bedb95271c77a1ac8a36a89501e8c150246b2820b33c5e452"
+    },
+    "glb/cottage_a87_phase1_mantel_clock_01_diff_146.jpg": {
+      "bytes": 263990,
+      "sha256": "23ad932f79f8929bedb95271c77a1ac8a36a89501e8c150246b2820b33c5e452"
+    },
+    "glb/cottage_a87_phase1_mantel_clock_01_metal-mantel_clock_01_rough.jpg": {
+      "bytes": 379262,
+      "sha256": "67e78f4dad42c04cbfde80a89e6081c76ae8e57e1021eaa6b9d45e8c9b1292f6"
+    },
+    "glb/cottage_a87_phase1_mantel_clock_01_nor_gl.jpg": {
+      "bytes": 268144,
+      "sha256": "667ac18aae336b0c849187f5f34e469eb05c963f7972e1f72b4c1b5b473d6745"
+    },
+    "glb/cottage_a87_phase1_mantel_clock_01_rough.jpg": {
+      "bytes": 242495,
+      "sha256": "4d6ea5132bdf9bad195bb4afd93afac8dd3005605cd9d5e2bd5e705f77c011a3"
+    },
+    "glb/cottage_a87_phase1_oak.jpg": {
+      "bytes": 418755,
+      "sha256": "e7e4eefe0a722b521536e605cadb9dcc99ff4fd7987619ffe91462c2be65edbc"
+    },
+    "glb/cottage_a87_phase1_oak_170.jpg": {
+      "bytes": 418755,
+      "sha256": "e7e4eefe0a722b521536e605cadb9dcc99ff4fd7987619ffe91462c2be65edbc"
+    },
+    "glb/cottage_a87_phase1_pages.jpg": {
+      "bytes": 86854,
+      "sha256": "359455d8e453d845660def6ea78c2367cf24ba7b2106b728cd35aac50c39dfb5"
+    },
+    "glb/cottage_a87_phase1_painted_wooden_chair_01_arm_2k.jpg": {
+      "bytes": 251193,
+      "sha256": "22c0336f8e399d6e6ac33cea5dbe3b554a6973e6fa322c7643f2ad76e1f9c964"
+    },
+    "glb/cottage_a87_phase1_painted_wooden_chair_01_nor_gl_2k.jpg": {
+      "bytes": 238499,
+      "sha256": "d9c6f6e2fe358a7dc6443d7eb84b191f6cb168ea10b2b7d53912cc1f84981841"
+    },
+    "glb/cottage_a87_phase1_painted_wooden_nightstand_arm_1k.jpg": {
+      "bytes": 219563,
+      "sha256": "863038e923f71f7048e8c17e1045e64679d1bcd902b4b62b266eccc921840779"
+    },
+    "glb/cottage_a87_phase1_painted_wooden_nightstand_diff_1k.jpg": {
+      "bytes": 283395,
+      "sha256": "9c0b69be5a039260a472aaf34f2971cd2a666260699e90c81c113d7075f6a5ab"
+    },
+    "glb/cottage_a87_phase1_painted_wooden_nightstand_nor_gl_1k.jpg": {
+      "bytes": 370466,
+      "sha256": "4e71b4f0fa949629540340d0531c2c30c0928a870d1edbccee0d3e2a7e3bbf80"
+    },
+    "glb/cottage_a87_phase1_picture.jpg": {
+      "bytes": 93432,
+      "sha256": "847768fbba098d97f3d95954fc98348c480bcf2dff0798638d48aa75d9175100"
+    },
+    "glb/cottage_a87_phase1_plaster-normal.jpg": {
+      "bytes": 321707,
+      "sha256": "73f06b6159c9568501ecb81432ddae7a2a092f6c00006dca3909a18b79c6a2dc"
+    },
+    "glb/cottage_a87_phase1_plaster.jpg": {
+      "bytes": 120131,
+      "sha256": "c25ae980cd8a4c21e0936881401b5f31897f64fcacd8f4ce6c0818486c95adb8"
+    },
+    "glb/cottage_a87_phase1_rug.jpg": {
+      "bytes": 377745,
+      "sha256": "038cdca3dca6bd50224445140b67f1e0c8f8dc928056ef11fa69ed842e7a8090"
+    },
+    "glb/cottage_a87_phase1_sea-fan.jpg": {
+      "bytes": 115989,
+      "sha256": "efa9c9737b7aeec606389f3fc7a8fe571d3dcb1781000a9023ddee42bdd16624"
+    },
+    "glb/cottage_a87_phase1_searsia_lucida_arm_1k.jpg": {
+      "bytes": 197640,
+      "sha256": "04e6e6e8ca06502379e3b9ae81a8bb77258bad0f23300f7bcf760de1d92d6392"
+    },
+    "glb/cottage_a87_phase1_searsia_lucida_diff_1k.png": {
+      "bytes": 1303373,
+      "sha256": "679b38ba79e1a7772eedb60afd51c79edca3eefcfa7cb3528d87c2282a3b0ece"
+    },
+    "glb/cottage_a87_phase1_searsia_lucida_nor_gl_1k.jpg": {
+      "bytes": 440601,
+      "sha256": "5fe4004f7bccd12f990912a2bf26220585830e1689972f9d29adbac43a3afa80"
+    },
+    "glb/cottage_a87_phase1_shore-quilt.jpg": {
+      "bytes": 173431,
+      "sha256": "af30efc815166121876670811b5c8d2489a68b6868bce6a3a7d586e9e0a111c4"
+    },
+    "glb/cottage_a87_phase1_shrub_sorrel_01_arm_1k.jpg": {
+      "bytes": 88583,
+      "sha256": "b01a19dedc703294eea075046b1080269237a422fa5c12930cc016430e1eba91"
+    },
+    "glb/cottage_a87_phase1_shrub_sorrel_01_diff_1k.jpg": {
+      "bytes": 187157,
+      "sha256": "0983e2ecdeaa0f4069ba17928db4a7acf3ae87ffd166bfbf958aa734240e4b07"
+    },
+    "glb/cottage_a87_phase1_shrub_sorrel_01_nor_gl_1k.jpg": {
+      "bytes": 246990,
+      "sha256": "b0570087773a4e374b691f724c105f22c712c494bb3dc4f0885aac86c6cc7502"
+    },
+    "glb/cottage_a87_phase1_slates.jpg": {
+      "bytes": 302489,
+      "sha256": "3715676fbc9981afcd6985fffc9eb077ca15538173d7035348b379655cb4ee0f"
+    },
+    "glb/cottage_a87_phase1_stonework.jpg": {
+      "bytes": 601890,
+      "sha256": "ca4a569a3729a67e7c31a3600f5b59fbd8bea36911645cdbf2afc3aeabff5f05"
+    },
+    "glb/cottage_a87_phase1_surface_normal.jpg": {
+      "bytes": 3200,
+      "sha256": "bcd9e82f08a58ace78a1216799812a084ebd86f8989335306c6a9a3550df966c"
+    },
+    "glb/cottage_a87_phase1_tea_set_01_arm_2k.jpg": {
+      "bytes": 279075,
+      "sha256": "af75aa9c1c9fb5c4f113b2d16c0b8d3c4649e2a215869a7fd08c935544b9b79e"
+    },
+    "glb/cottage_a87_phase1_tea_set_01_diff_2k.jpg": {
+      "bytes": 202702,
+      "sha256": "2b156a68d2893fce887c1add6d212519af2040c4a4094ed63600a7a960b83b47"
+    },
+    "glb/cottage_a87_phase1_tea_set_01_nor_gl_2k.jpg": {
+      "bytes": 99028,
+      "sha256": "5f0934b05bc9d94ca136b210eef80081477652a19949bcda1b937faa08bac8c7"
+    },
+    "glb/cottage_a87_phase1_tiles.jpg": {
+      "bytes": 119325,
+      "sha256": "96b474da8f27c0529d9778b9ef4bfe734bf5fe84aa525708c38333a4ca09bf5f"
+    },
+    "glb/cottage_a87_phase1_timber-normal.jpg": {
+      "bytes": 286415,
+      "sha256": "d272ec116b500f5e555af40a951e6e9a7d57233137b122564c34a19aacdcac15"
+    },
+    "glb/cottage_a87_phase1_timber-normal_169.jpg": {
+      "bytes": 286415,
+      "sha256": "d272ec116b500f5e555af40a951e6e9a7d57233137b122564c34a19aacdcac15"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_diff.jpg": {
+      "bytes": 275374,
+      "sha256": "326c6dbbdbfc6302fc8253936287f2044a9e794a2fa591dda6b4c7535064470e"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_flame_diff-vintage_oil_lamp_flame_alpha.jpg": {
+      "bytes": 66294,
+      "sha256": "43cc098b80840927635a02da6eb72b7eed7f5c9e06b120e9074d939f831df7f0"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_flame_diff.jpg": {
+      "bytes": 66294,
+      "sha256": "43cc098b80840927635a02da6eb72b7eed7f5c9e06b120e9074d939f831df7f0"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_glass_diff-vintage_oil_lamp_glass_alpha.jpg": {
+      "bytes": 41823,
+      "sha256": "27efdeb5f6e54cc587a3b7175ea2610eb3ee5413ff583d95285bb9ddba834101"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_glass_metal-vintage_oil_lamp_glass_rough.jpg": {
+      "bytes": 170918,
+      "sha256": "df9e9cb59efe42e22112f8da914e2edf8c6a77db7112d2dd5af4b1f2b54573c9"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_glass_nor_gl.jpg": {
+      "bytes": 42597,
+      "sha256": "9d873481ddfa78bd620f2488f1733899783693f7b5b86195b04fe695e385ffdc"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_metal-vintage_oil_lamp_rough.jpg": {
+      "bytes": 352343,
+      "sha256": "0eaca95a0d32d231a17349c05c93b11561120e986492b046d18dae4271d06f0d"
+    },
+    "glb/cottage_a87_phase1_vintage_oil_lamp_nor_gl.jpg": {
+      "bytes": 137802,
+      "sha256": "d0b3f3cd6bec5015e2aec135981fa866591f01c51391a6d82c01d4a6d18425cd"
+    },
+    "glb/cottage_a87_phase1_weave-normal.jpg": {
+      "bytes": 496490,
+      "sha256": "b2d5e53da8be8e590c2b9faa2944cce086fbbc4325824773e42480d565fecb65"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_diff.jpg": {
+      "bytes": 333028,
+      "sha256": "bf7aab1f0bddbfb2366b8b368cc23a3eec74bebcad5bfe17ba6e2d24f53bb0fb"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_diff_138.jpg": {
+      "bytes": 333028,
+      "sha256": "bf7aab1f0bddbfb2366b8b368cc23a3eec74bebcad5bfe17ba6e2d24f53bb0fb"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_diff_166.jpg": {
+      "bytes": 333028,
+      "sha256": "bf7aab1f0bddbfb2366b8b368cc23a3eec74bebcad5bfe17ba6e2d24f53bb0fb"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_nor_gl.jpg": {
+      "bytes": 239049,
+      "sha256": "1bbc60c160aceae7dd1bf56134db7e19752b1dae56d41fcf86f036c3d7273af2"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_nor_gl_137.jpg": {
+      "bytes": 239049,
+      "sha256": "1bbc60c160aceae7dd1bf56134db7e19752b1dae56d41fcf86f036c3d7273af2"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_nor_gl_165.jpg": {
+      "bytes": 239049,
+      "sha256": "1bbc60c160aceae7dd1bf56134db7e19752b1dae56d41fcf86f036c3d7273af2"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_rough.jpg": {
+      "bytes": 524412,
+      "sha256": "dfc45ace26859542cf924bb15b49bc6096ce86a0c4042f6cc18a5307ac13f92f"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_rough_139.jpg": {
+      "bytes": 524412,
+      "sha256": "dfc45ace26859542cf924bb15b49bc6096ce86a0c4042f6cc18a5307ac13f92f"
+    },
+    "glb/cottage_a87_phase1_wicker_basket_01_rough_167.jpg": {
+      "bytes": 524412,
+      "sha256": "dfc45ace26859542cf924bb15b49bc6096ce86a0c4042f6cc18a5307ac13f92f"
+    },
+    "glb/cottage_a87_phase1_wooden-table-02 coastal weave.jpg": {
+      "bytes": 228798,
+      "sha256": "78c5be22d4f691807b3c5f62ee3bd8ce538e073a2111b8f68b2741f2fe8032aa"
+    },
+    "glb/cottage_a87_phase1_wooden_bookshelf_worn_arm_2k.jpg": {
+      "bytes": 340909,
+      "sha256": "f73c24e9e2ebc6574e20380da101d3633eb12b52df76d368a4e688bfd78a09f8"
+    },
+    "glb/cottage_a87_phase1_wooden_bookshelf_worn_diff_2k.jpg": {
+      "bytes": 388762,
+      "sha256": "b8ffefd5a9c1375945beb585e4a31f19444aab23d848b06f9b55ad845be39357"
+    },
+    "glb/cottage_a87_phase1_wooden_bookshelf_worn_nor_gl_2k.jpg": {
+      "bytes": 506328,
+      "sha256": "1b7bba1a842b6bc01a3aa327b619d854e84520c7f02534c99fa0fa7c8591137a"
+    },
+    "glb/cottage_a87_phase1_wooden_table_02_arm_2k.jpg": {
+      "bytes": 281252,
+      "sha256": "b3dd15a89f06a9756909f73ece168c037b925a8710b659856a22cea4b4ef959e"
+    },
+    "glb/cottage_a87_phase1_wooden_table_02_nor_gl_2k.jpg": {
+      "bytes": 206798,
+      "sha256": "9942d83ef876f2853d021c779478f29b49bd8f76dd45e0c9a7a92374b8992226"
+    },
+    "glb/kit.glb": {
+      "bytes": 3314144,
+      "sha256": "672876b97efc2363dc0948f11dec3dc03e4f5e930c31be0951757a32c3517cdd"
+    },
+    "glb/kit_fieldstone.jpg": {
+      "bytes": 186758,
+      "sha256": "b624975bd600b844ba88cbb8888ee4a687c74a891a04fa04f1e64bb1e6f8fb95"
+    },
+    "glb/kit_floor-c.jpg": {
+      "bytes": 77228,
+      "sha256": "cce606c312f186d70b5e284f20aaad453da1cfee2372eec56cea12312667170c"
+    },
+    "glb/kit_linen-c.jpg": {
+      "bytes": 48550,
+      "sha256": "84b8ad3396a587b1078b81a569ae556104e71e4a2d4a478c84c074a8e93c8ed9"
+    },
+    "glb/kit_linen-n.jpg": {
+      "bytes": 54151,
+      "sha256": "39cb7cb3432dadd7baa8b31302ffb543acb5397fc73b1fb1f7d975daddf27185"
+    },
+    "glb/kit_plaster-n.jpg": {
+      "bytes": 32527,
+      "sha256": "62798065c533ad8b6e57be7a0c035f0cb50bf16d90d744e839479fea716b352a"
+    },
+    "glb/kit_rocky_trail.jpg": {
+      "bytes": 132081,
+      "sha256": "1e64d71e376dda87befde5d43f28b178878260dfeda5a13fbc1d6b929e4045be"
+    },
+    "glb/kit_timber-c.jpg": {
+      "bytes": 105140,
+      "sha256": "62433204a3374f10cfa7d4d0d0bd0dfb1c0118b8cb2d1e50e32dff9cfe7cd080"
+    },
+    "glb/kit_timber-n.jpg": {
+      "bytes": 28002,
+      "sha256": "1845c72aa7078d6ea7869f72fc820acf0841335131b2ae9655fdc102b4b28078"
+    },
+    "glb/luminaires.glb": {
+      "bytes": 203736,
+      "sha256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d"
+    },
+    "glb/props.glb": {
+      "bytes": 5346276,
+      "sha256": "a95768e52487bd9cdc14db42ec65ece3ab8ccf5ea9b0b677fd830c8ba6e1b81a"
+    },
+    "glb/props_A5 bed throw color.jpg": {
+      "bytes": 16755,
+      "sha256": "cb0254c07d4219546e2b48a1f57db76f6eb6266fb0d2fe604424b037023ce80a"
+    },
+    "glb/props_A5 chalk-painted dining chair color.jpg": {
+      "bytes": 132887,
+      "sha256": "1364713619c1b14caf554d940f8f89471ba9c31ae32836674e7ddc90bc082d68"
+    },
+    "glb/props_Image_10.jpg": {
+      "bytes": 78147,
+      "sha256": "1031badcf0f12f2e1c165f7127b18b0e573b5f3e3c83fae289b7d2141f00d8e9"
+    },
+    "glb/props_Image_2.png": {
+      "bytes": 771231,
+      "sha256": "b47e8637f7edb37d5106a3596ab91bfaf30fca1638ee36289e6ad62dcc75157f"
+    },
+    "glb/props_Image_4.png": {
+      "bytes": 779727,
+      "sha256": "a241e975bc0c127401e1e973c167d747f4d9a80560ea86896ae4eee365e10968"
+    },
+    "glb/props_bark.jpg": {
+      "bytes": 86095,
+      "sha256": "3f063a6de739082b3c6e9f5950924dcc75d373dfee6aa918d5f0c4c152b36fb0"
+    },
+    "glb/props_coast_rocks_05_arm_2k.jpg": {
+      "bytes": 76459,
+      "sha256": "41472f3c4993504f6084f9f1b3926029d45fcb4572f6ed28080655506256696d"
+    },
+    "glb/props_coast_rocks_05_diff_2k.jpg": {
+      "bytes": 276291,
+      "sha256": "86e05e83b2145720e4f620a5099a76327ede701b338c545a4f832e7ca1061404"
+    },
+    "glb/props_coast_rocks_05_nor_gl_2k.jpg": {
+      "bytes": 552705,
+      "sha256": "910c9326510740a04ca9b93e049a58f11010608c6ba4b82cabbbe13e6f139422"
+    },
+    "glb/props_coffee.jpg": {
+      "bytes": 44665,
+      "sha256": "f25aa48ef5518849f250e361f124f9f4fb75bb14ed982394a90d8b926608184c"
+    },
+    "glb/props_grass_medium_02_diff_1k.png": {
+      "bytes": 155198,
+      "sha256": "e2bdce99f497a1441f83fc01325191206dc6cd8d63dbf27a844893c0adcc91d7"
+    },
+    "glb/props_leaf-detail.jpg": {
+      "bytes": 6287,
+      "sha256": "5354079944935bfdb5fc2dc230764376aff3036ff8b6a9d9a9d84c2918d68c95"
+    },
+    "glb/props_painted_wooden_chair_01_arm_2k.jpg": {
+      "bytes": 170709,
+      "sha256": "17dd5377221b6e5a7b4930311b00e834afae828c2955c3e07b4e73aa29788248"
+    },
+    "glb/props_painted_wooden_chair_01_nor_gl_2k.jpg": {
+      "bytes": 163894,
+      "sha256": "cacad107bc0037ff8c3ca2d9bd7cef29153879eb14eec1042c1f8daf9d3e9845"
+    }
+  }
+}

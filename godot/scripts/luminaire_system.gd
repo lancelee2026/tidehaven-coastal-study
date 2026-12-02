@@ -1,56 +1,145 @@
 extends Node3D
 class_name LuminaireSystem
 
-# Declarative Luminaire Runtime for TE-G01 Godot Pilot.
-# - 100% driven by web/assets/rc2/luminaires.json (zero per-room or per-prop light tweaks!).
-# - Supports all 5 formal luminaires: coastal_opal_pendant, shared_coastal_table_lamp,
-#   shared_coastal_floor_lamp, shared_coastal_flashlight, shared_coastal_candlestick.
-# - Single enabled/intensity state drives both emissive/shade materials & real lights (no double-count).
-# - Real JSON save & reload to user://te_g01_luminaires_<scope>.json.
+# TE-G02 Unified Public Item & Luminaire Runtime (schemaVersion 1.0.0).
+# - 100% driven by res://assets/data/items_contract.json (shared by placeable lamps AND held flashlight!).
+# - STRICT Godot native physics placement validation (raycast + allowed surface_type + BoxShape3D overlap check):
+#   * REJECTS ray miss (ZERO fixed-height fallback!), steep slopes, disallowed surfaces (walls/doors/tabletop for floor lamp),
+#     out-of-range, wall clipping, and overlapping with other placed items!
+#   * Failed move preserves the item's original transform untouched.
+# - Stable instanceIds, world-scoped user:// persistence (no cross-scene bleed).
 
-# Transparent, documented mapping from luminaires.json relative intensity -> Godot light_energy
+const SCHEMA_VERSION := "1.0.0"
 const SPOT_ENERGY_SCALE := 0.30
 const OMNI_ENERGY_SCALE := 0.34
 const SHADE_UP_INDIRECT_ENERGY := 1.45
 const PRIMARY_INDIRECT_ENERGY := 1.35
 
+# Physics layers:
+#   Layer 1 (bit 1): Walls, doors, structural colliders, floors/terrain
+#   Layer 2 (bit 2): Support surfaces tagged with meta "surface_type" (floor/porch/terrain/tabletop/counter/desk/bench/shelf)
+#   Layer 4 (bit 4): Player capsule
+#   Layer 8 (bit 8): Placed item footprint colliders (prevents overlapping items!)
+const LAYER_WALLS := 1
+const LAYER_SURFACES := 2
+const LAYER_ITEMS := 8
+
 var contract: Dictionary = {}
 var library
 var lighting
-var storage_scope: String = "cafe"
+var storage_scope: String = "cottage"
 
 var entries: Array = [] # Array[Dictionary]
 var by_id: Dictionary = {}
 var seq: int = 0
 
-func setup(repo_root: String, p_library, p_lighting) -> void:
+func setup(p_library, p_lighting) -> void:
 	library = p_library
 	lighting = p_lighting
-	var cpath = repo_root.path_join("web/assets/rc2/luminaires.json")
-	contract = JSON.parse_string(FileAccess.get_file_as_string(cpath))
-	assert(contract is Dictionary and contract.has("luminaires"), "Invalid luminaires.json")
+	var ctxt = FileAccess.get_file_as_string("res://assets/data/items_contract.json")
+	contract = JSON.parse_string(ctxt)
+	assert(contract is Dictionary and contract.has("items"), "Invalid res://assets/data/items_contract.json")
+
+func get_item_spec(asset_id: String) -> Dictionary:
+	assert(contract["items"].has(asset_id), "Unknown item assetId in contract: " + asset_id)
+	return contract["items"][asset_id]
 
 func get_placeable_types() -> Array:
-	return [
-		"shared_coastal_table_lamp",
-		"shared_coastal_floor_lamp",
-		"shared_coastal_flashlight",
-		"shared_coastal_candlestick",
-	]
+	var out: Array = []
+	for aid in ["shared_coastal_table_lamp", "shared_coastal_floor_lamp", "shared_coastal_flashlight", "shared_coastal_candlestick"]:
+		if contract["items"].has(aid) and bool(contract["items"][aid].get("placeableByPlayer", false)):
+			out.append(aid)
+	return out
 
 func get_label(asset_id: String) -> String:
-	return str(contract["luminaires"].get(asset_id, {}).get("label", asset_id))
+	return str(contract["items"].get(asset_id, {}).get("label", asset_id))
 
-func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true, intensity_scale: float = 1.0, custom_id: String = "") -> Dictionary:
-	assert(contract["luminaires"].has(asset_id), "Unknown luminaire contract id: " + asset_id)
-	var spec: Dictionary = contract["luminaires"][asset_id]
+func validate_placement(space: PhysicsDirectSpaceState3D, ray_origin: Vector3, ray_dir: Vector3, asset_id: String, ignore_uid: String = "") -> Dictionary:
+	if not contract["items"].has(asset_id):
+		return {"valid": false, "reason": "UNKNOWN_ITEM"}
+	var spec: Dictionary = contract["items"][asset_id]
+	if not bool(spec.get("placeableByPlayer", false)):
+		return {"valid": false, "reason": "NOT_PLACEABLE_FIXED_TYPE"}
+
+	var max_dist = float(spec.get("maxPlaceDistM", 4.2))
+	var exclude_rids: Array = []
+	if ignore_uid != "" and by_id.has(ignore_uid):
+		var col_body = by_id[ignore_uid].get("colliderBody", null)
+		if is_instance_valid(col_body):
+			exclude_rids.append(col_body.get_rid())
+
+	# 1. Raycast against BOTH walls/doors (layer 1) AND support surfaces (layer 2) AND items (layer 8)
+	var ray_q = PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_dir.normalized() * max_dist, LAYER_WALLS | LAYER_SURFACES | LAYER_ITEMS)
+	ray_q.exclude = exclude_rids
+	var hit = space.intersect_ray(ray_q)
+	if hit.is_empty():
+		return {"valid": false, "reason": "NO_SURFACE_HIT_OUT_OF_RANGE"}
+
+	var collider = hit["collider"]
+	var hit_pos: Vector3 = hit["position"]
+	var hit_norm: Vector3 = hit["normal"]
+	var max_slope_cos = float(contract.get("maxSlopeCos", 0.90))
+	if hit_norm.y < max_slope_cos:
+		return {"valid": false, "reason": "SURFACE_TOO_STEEP_OR_WALL", "at": hit_pos}
+
+	var surface_type = str(collider.get_meta("surface_type", "wall")) if collider != null else "unknown"
+	var allowed: Array = spec.get("allowedSurfaces", [])
+	if not (surface_type in allowed):
+		return {"valid": false, "reason": "DISALLOWED_SURFACE:" + surface_type, "at": hit_pos, "surfaceType": surface_type}
+
+	# 2. Native Godot BoxShape3D clearance & overlap query (reject wall clipping, door clipping, or item overlap!)
+	var he = spec["halfExtentsM"]
+	var half_ext = Vector3(float(he[0]), float(he[1]), float(he[2]))
+	var clearance = float(spec.get("minClearanceM", 0.02))
+	var shape = BoxShape3D.new()
+	# Lift box slightly above supporting surface (+0.03m) so we only test side/top obstruction & other items
+	shape.size = Vector3(max(0.04, half_ext.x * 2.0), max(0.04, half_ext.y * 2.0 - 0.04), max(0.04, half_ext.z * 2.0))
+	var shape_q = PhysicsShapeQueryParameters3D.new()
+	shape_q.shape = shape
+	var yaw = atan2(ray_dir.x, ray_dir.z)
+	var center = hit_pos + Vector3(0.0, half_ext.y + clearance, 0.0)
+	shape_q.transform = Transform3D(Basis(Vector3.UP, yaw), center)
+	shape_q.collision_mask = LAYER_WALLS | LAYER_ITEMS
+	var shape_exclude = exclude_rids.duplicate()
+	if collider != null and collider is CollisionObject3D:
+		shape_exclude.append(collider.get_rid())
+	shape_q.exclude = shape_exclude
+
+	var hits = space.intersect_shape(shape_q, 4)
+	if not hits.is_empty():
+		var blocker = hits[0].get("collider", null)
+		var bname = str(blocker.name) if blocker != null else "obstacle"
+		return {"valid": false, "reason": "OVERLAP_OR_CLIPPING:" + bname, "at": hit_pos, "surfaceType": surface_type}
+
+	# 3. Four-corner support check for elevated surfaces (prevents overhanging half-floating off table edge!)
+	if surface_type in ["tabletop", "counter", "desk", "bench", "shelf"]:
+		var r_chk = min(half_ext.x, half_ext.z) * 0.72
+		for offs in [Vector3(r_chk, 0, r_chk), Vector3(-r_chk, 0, r_chk), Vector3(r_chk, 0, -r_chk), Vector3(-r_chk, 0, -r_chk)]:
+			var cp = hit_pos + offs
+			var dq = PhysicsRayQueryParameters3D.create(cp + Vector3(0, 0.08, 0), cp - Vector3(0, 0.10, 0), LAYER_SURFACES)
+			dq.exclude = exclude_rids
+			var dh = space.intersect_ray(dq)
+			if dh.is_empty() or abs(dh["position"].y - hit_pos.y) > 0.04:
+				return {"valid": false, "reason": "UNSUPPORTED_OVERHANG", "at": hit_pos, "surfaceType": surface_type}
+
+	return {
+		"valid": true,
+		"reason": "OK",
+		"at": hit_pos + Vector3(0.0, float(spec.get("bottomAnchorY", 0.0)), 0.0),
+		"yaw": yaw,
+		"surfaceType": surface_type,
+	}
+
+func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true, intensity_scale: float = 1.0, custom_id: String = "", surface_type: String = "floor") -> Dictionary:
+	var item_spec: Dictionary = get_item_spec(asset_id)
+	var lspec: Dictionary = item_spec["luminaire"]
 	seq += 1
-	var uid = custom_id if custom_id != "" else ("dyn-" + asset_id.replace("shared_coastal_", "") + "-" + str(seq))
+	var uid = custom_id if custom_id != "" else ("%s-%s-%d" % [storage_scope, asset_id.replace("shared_coastal_", ""), seq])
 	if by_id.has(uid):
 		remove(uid)
 
 	var root = Node3D.new()
-	root.name = "luminaire_" + uid
+	root.name = "item_" + uid
 	root.position = at
 	root.rotation.y = yaw
 	add_child(root)
@@ -58,20 +147,36 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 	var model = library.instantiate(asset_id, false)
 	root.add_child(model)
 
+	# Native Godot footprint collider on LAYER_ITEMS (prevents placing another item on top of this one!)
+	var he = item_spec["halfExtentsM"]
+	var col_body = StaticBody3D.new()
+	col_body.name = "ItemFootprint_" + uid
+	col_body.collision_layer = LAYER_ITEMS
+	col_body.collision_mask = 0
+	col_body.set_meta("surface_type", "item")
+	col_body.set_meta("item_id", uid)
+	var cs = CollisionShape3D.new()
+	var cbox = BoxShape3D.new()
+	cbox.size = Vector3(float(he[0]) * 2.0, float(he[1]) * 2.0, float(he[2]) * 2.0)
+	cs.shape = cbox
+	cs.position = Vector3(0.0, float(he[1]), 0.0)
+	col_body.add_child(cs)
+	root.add_child(col_body)
+
 	var emissive_mats: Array = []
 	var shade_mats: Array = []
-	var hints: Array = spec.get("emissiveMeshHints", [])
-	var shade_hint: String = str(spec.get("shade", {}).get("shadeMeshHint", ""))
-	var light_col = Color.html(spec["color"])
-	var shade_col = Color.html(spec.get("shade", {}).get("translucencyTint", spec["color"]))
+	var hints: Array = lspec.get("emissiveMeshHints", [])
+	var shade_hint: String = str(lspec.get("shade", {}).get("shadeMeshHint", ""))
+	var light_col = Color.html(lspec["color"])
+	var shade_col = Color.html(lspec.get("shade", {}).get("translucencyTint", lspec["color"]))
 	_bind_luminaire_meshes(model, hints, shade_hint, light_col, shade_col, emissive_mats, shade_mats)
 
-	var anc = spec["localEmitterAnchor"]
-	var ldir = spec["localDirection"]
+	var anc = lspec["localEmitterAnchor"]
+	var ldir = lspec["localDirection"]
 	var anchor = Vector3(float(anc[0]), float(anc[1]), float(anc[2]))
 	var dir_v = Vector3(float(ldir[0]), float(ldir[1]), float(ldir[2])).normalized()
-	var beam: Dictionary = spec["beam"]
-	var lt: String = str(spec["lightType"])
+	var beam: Dictionary = lspec["beam"]
+	var lt: String = str(lspec["lightType"])
 	var primary_light: Light3D = null
 	var up_light: SpotLight3D = null
 
@@ -82,9 +187,9 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 		pt.light_color = light_col
 		pt.omni_range = float(beam["distance"])
 		pt.omni_attenuation = 2.0
-		pt.light_size = float(spec["physicalRadiusM"])
+		pt.light_size = float(lspec["physicalRadiusM"])
 		pt.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
-		pt.shadow_enabled = bool(spec.get("shadowPolicy", {}).get("castShadow", true))
+		pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
 		pt.shadow_bias = 0.035
 		pt.shadow_normal_bias = 1.1
 		root.add_child(pt)
@@ -98,9 +203,9 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 		spot.spot_angle = rad_to_deg(float(beam["angle"]))
 		spot.spot_angle_attenuation = float(beam["penumbra"])
 		spot.spot_attenuation = 2.0
-		spot.light_size = float(spec["physicalRadiusM"])
+		spot.light_size = float(lspec["physicalRadiusM"])
 		spot.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
-		spot.shadow_enabled = bool(spec.get("shadowPolicy", {}).get("castShadow", true))
+		spot.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
 		spot.shadow_bias = 0.03
 		spot.shadow_normal_bias = 1.15
 		root.add_child(spot)
@@ -128,14 +233,18 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 	var rec = {
 		"id": uid,
 		"assetId": asset_id,
-		"spec": spec,
+		"itemSpec": item_spec,
+		"spec": lspec,
 		"root": root,
+		"colliderBody": col_body,
 		"primaryLight": primary_light,
 		"upLight": up_light,
 		"emissiveMats": emissive_mats,
 		"shadeMats": shade_mats,
 		"enabled": enabled,
 		"intensityScale": intensity_scale,
+		"surfaceType": surface_type,
+		"worldScope": storage_scope,
 	}
 	entries.append(rec)
 	by_id[uid] = rec
@@ -183,7 +292,6 @@ func _apply_state(rec: Dictionary) -> void:
 			u_light.light_energy = base_i * up_ratio * 0.58 * SPOT_ENERGY_SCALE
 			u_light.visible = eff > 0.001
 
-	# Single state drives both emissive bulb & translucent shade (zero double-counting!)
 	var bulb_e = min(1.8, 0.95 * eff) if eff > 0.001 else 0.0
 	for m in rec["emissiveMats"]:
 		m.emission_energy_multiplier = bulb_e
@@ -192,11 +300,13 @@ func _apply_state(rec: Dictionary) -> void:
 	for m in rec["shadeMats"]:
 		m.emission_energy_multiplier = shade_e
 
-func move_luminaire(uid: String, at: Vector3, yaw: float) -> bool:
+func move_luminaire(uid: String, at: Vector3, yaw: float, surface_type: String = "") -> bool:
 	if not by_id.has(uid): return false
 	var rec = by_id[uid]
 	rec["root"].position = at
 	rec["root"].rotation.y = yaw
+	if surface_type != "":
+		rec["surfaceType"] = surface_type
 	lighting.refresh_reflection_probes()
 	return true
 
@@ -215,13 +325,6 @@ func toggle_enabled(uid: String) -> bool:
 	lighting.refresh_reflection_probes()
 	return bool(rec["enabled"])
 
-func set_enabled(uid: String, enabled: bool) -> void:
-	if not by_id.has(uid): return
-	var rec = by_id[uid]
-	rec["enabled"] = enabled
-	_apply_state(rec)
-	lighting.refresh_reflection_probes()
-
 func remove(uid: String) -> bool:
 	if not by_id.has(uid): return false
 	var rec = by_id[uid]
@@ -238,56 +341,81 @@ func clear_all() -> void:
 	for rec in entries.duplicate():
 		remove(rec["id"])
 
-func serialize() -> Array:
-	var out: Array = []
+func serialize() -> Dictionary:
+	var items_out: Array = []
 	for rec in entries:
 		var p: Vector3 = rec["root"].position
-		out.append({
-			"id": rec["id"],
+		items_out.append({
+			"instanceId": rec["id"],
 			"assetId": rec["assetId"],
+			"worldScope": storage_scope,
+			"surfaceType": rec.get("surfaceType", "floor"),
 			"at": [snapped(p.x, 0.0001), snapped(p.y, 0.0001), snapped(p.z, 0.0001)],
 			"yaw": snapped(rec["root"].rotation.y, 0.0001),
 			"enabled": bool(rec["enabled"]),
 			"intensityScale": snapped(float(rec["intensityScale"]), 0.001),
 		})
-	return out
+	return {
+		"schemaVersion": SCHEMA_VERSION,
+		"worldScope": storage_scope,
+		"items": items_out,
+	}
 
 func _save_path() -> String:
-	return "user://te_g01_luminaires_" + storage_scope + ".json"
+	return "user://te_g02_items_" + storage_scope + ".json"
 
 func save_to_disk() -> Dictionary:
-	var data = serialize()
+	var payload = serialize()
 	var f = FileAccess.open(_save_path(), FileAccess.WRITE)
-	f.store_string(JSON.stringify(data, "  ") + "\n")
+	f.store_string(JSON.stringify(payload, "  ") + "\n")
 	f.close()
-	return {"path": ProjectSettings.globalize_path(_save_path()), "count": data.size(), "records": data}
+	return {
+		"path": ProjectSettings.globalize_path(_save_path()),
+		"count": payload["items"].size(),
+		"payload": payload,
+	}
 
 func load_from_disk() -> Dictionary:
 	var p = _save_path()
 	if not FileAccess.file_exists(p):
-		return {"loaded": false, "count": 0, "records": []}
+		return {"loaded": false, "count": 0, "payload": {}}
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(p))
-	if not (parsed is Array):
-		return {"loaded": false, "count": 0, "records": []}
+	if not (parsed is Dictionary) or not parsed.has("items"):
+		return {"loaded": false, "count": 0, "payload": {}}
+	if str(parsed.get("worldScope", "")) != storage_scope:
+		return {"loaded": false, "count": 0, "reason": "SCOPE_MISMATCH", "payload": {}}
 	clear_all()
-	for rec in parsed:
+	for rec in parsed["items"]:
 		var a = rec["at"]
-		spawn(str(rec["assetId"]), Vector3(float(a[0]), float(a[1]), float(a[2])), float(rec["yaw"]), bool(rec["enabled"]), float(rec.get("intensityScale", 1.0)), str(rec["id"]))
-	return {"loaded": true, "count": entries.size(), "records": serialize()}
+		spawn(
+			str(rec["assetId"]),
+			Vector3(float(a[0]), float(a[1]), float(a[2])),
+			float(rec["yaw"]),
+			bool(rec["enabled"]),
+			float(rec.get("intensityScale", 1.0)),
+			str(rec["instanceId"]),
+			str(rec.get("surfaceType", "floor"))
+		)
+	return {"loaded": true, "count": entries.size(), "payload": serialize()}
 
-func spawn_sample_set(world_name: String, base_offset: Vector3 = Vector3.ZERO) -> void:
+func spawn_sample_set(world_name: String, world_def: Dictionary = {}) -> void:
 	clear_all()
+	if world_def.has("sampleLuminaires"):
+		for item in world_def["sampleLuminaires"]:
+			var a = item["at"]
+			spawn(str(item["assetId"]), Vector3(float(a[0]), float(a[1]), float(a[2])), float(item.get("yaw", 0.0)), true, 1.0, str(item["id"]))
+		return
 	if world_name == "cafe":
-		spawn("shared_coastal_table_lamp", base_offset + Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "demo-table")
-		spawn("shared_coastal_floor_lamp", base_offset + Vector3(2.90, 0.0, -1.80), -0.6, true, 1.0, "demo-floor")
-		spawn("shared_coastal_candlestick", base_offset + Vector3(-0.59, 0.76, -1.37), 0.2, true, 1.0, "demo-candle")
-		spawn("shared_coastal_flashlight", base_offset + Vector3(-2.18, 1.056, -0.30), 1.45, true, 1.0, "demo-torch")
+		spawn("shared_coastal_table_lamp", Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "cafe-table-1", "tabletop")
+		spawn("shared_coastal_floor_lamp", Vector3(2.90, 0.0, -1.80), -0.6, true, 1.0, "cafe-floor-1", "floor")
+		spawn("shared_coastal_candlestick", Vector3(-0.59, 0.76, -1.37), 0.2, true, 1.0, "cafe-candle-1", "tabletop")
+		spawn("shared_coastal_flashlight", Vector3(-2.18, 1.056, -0.30), 1.45, true, 1.0, "cafe-torch-1", "counter")
 	elif world_name == "grocery":
-		spawn("shared_coastal_table_lamp", base_offset + Vector3(-0.35, 0.76, 0.35), 0.2, true, 1.0, "groc-table")
-		spawn("shared_coastal_floor_lamp", base_offset + Vector3(-3.05, 0.0, -1.80), 0.5, true, 1.0, "groc-floor")
-		spawn("shared_coastal_candlestick", base_offset + Vector3(2.45, 0.76, -1.35), 0.0, true, 1.0, "groc-candle")
-		spawn("shared_coastal_flashlight", base_offset + Vector3(-0.45, 1.056, -1.45), 0.15, true, 1.0, "groc-torch")
+		spawn("shared_coastal_table_lamp", Vector3(-0.35, 0.76, 0.35), 0.2, true, 1.0, "groc-table-1", "tabletop")
+		spawn("shared_coastal_floor_lamp", Vector3(-3.05, 0.0, -1.80), 0.5, true, 1.0, "groc-floor-1", "floor")
+		spawn("shared_coastal_candlestick", Vector3(2.45, 0.76, -1.35), 0.0, true, 1.0, "groc-candle-1", "tabletop")
+		spawn("shared_coastal_flashlight", Vector3(-0.45, 1.056, -1.45), 0.15, true, 1.0, "groc-torch-1", "counter")
 	elif world_name == "coexist":
-		spawn("shared_coastal_table_lamp", Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "co-table")
-		spawn("shared_coastal_floor_lamp", Vector3(11.5 - 2.4, 0.0, -1.0 - 1.5), 0.5, true, 1.0, "co-floor")
-		spawn("shared_coastal_candlestick", Vector3(-10.0 + 0.3, 0.0, -2.0 - 0.6), 0.0, true, 1.0, "co-candle")
+		spawn("shared_coastal_table_lamp", Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "co-table-1", "tabletop")
+		spawn("shared_coastal_floor_lamp", Vector3(11.5 - 2.4, 0.0, -1.0 - 1.5), 0.5, true, 1.0, "co-floor-1", "floor")
+		spawn("shared_coastal_candlestick", Vector3(-10.0 + 0.3, 0.0, -2.0 - 0.6), 0.0, true, 1.0, "co-candle-1", "floor")

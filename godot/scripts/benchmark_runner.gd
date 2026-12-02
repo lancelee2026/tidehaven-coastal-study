@@ -1,66 +1,72 @@
 extends Node
 
-# TE-G01 Strict Verification & Monotonic Wall-Clock / Native GPU Benchmark Runner.
-# - Uses monotonic wall-clock Time.get_ticks_usec() (NOT _process(delta)).
-# - Uses native Godot Metal GPU & CPU viewport render timestamps.
-# - Explicitly labels all viewport pixel reads as post-tonemap display sRGB (NEVER disguised as HDR scene-linear).
+# TE-G02 Verification, Detached Standalone Smoke Test & M4 Performance Runner.
+# - ZERO repo_root dependency (writes JSON to --out <path> or user://!).
+# - Explicitly separates:
+#   * REAL physics-driven CharacterBody3D walking (motionType: "real_physics_walk")
+#   * Scripted deterministic camera sweeps (motionType: "scripted_camera")
+# - Uses monotonic wall-clock Time.get_ticks_usec() + native CPU render time;
+#   GPU render timer reported honestly as "NOT_AVAILABLE" when Godot Metal returns 0.0.
+# - Tests: Cottage Phase 1 rooms & doors & sloped terrain walk, strict placement contract
+#   (valid + invalid rejections + overlap + cross-world save isolation + held flashlight parity),
+#   10x 3-scene reload memory/resource trend, SDFGI weather-switch transient frames,
+#   High/Medium/Low same-camera comparison, and Cafe/Grocery/Coexist regressions.
 
-const LightingEnvScript = preload("res://scripts/lighting_env.gd")
-const LuminaireSysScript = preload("res://scripts/luminaire_system.gd")
-
-var host: Node3D # main.gd
+var host: Node3D
 var mode: String = "verify"
-var out_dir: String = "/tmp/te-g01-verify"
+var shot_dir: String = "/tmp/te-g02-verify"
+var out_json: String = ""
 var stage: int = 0
 var stage_frames: int = 0
 var stage_start_usec: int = 0
 var prev_frame_usec: int = 0
 
 var wall_ms_samples: Array = []
-var gpu_ms_samples: Array = []
 var cpu_ms_samples: Array = []
 var report: Dictionary = {}
-
-# Dynamic boundary / shadow helper state
-var temp_nodes: Array = []
-var shadow_snaps: Array = []
 var bench_duration_sec: float = 60.0
+
 var weather_seq: Array = ["overcast", "night", "day", "overcast", "night", "day"]
 var weather_idx: int = 0
 var weather_events: Array = []
 var weather_step_max_ms: float = 0.0
 var weather_step_frames: int = 0
 
+var transient_frames: Array = []
+var reload_cycle: int = 0
+var reload_log: Array = []
+var walk_samples: Array = []
+
 func start_run(p_mode: String, p_host: Node3D) -> void:
 	mode = p_mode
 	host = p_host
-	for i in range(OS.get_cmdline_user_args().size()):
-		var a = OS.get_cmdline_user_args()[i]
-		if a == "--seconds" and i + 1 < OS.get_cmdline_user_args().size():
-			bench_duration_sec = float(OS.get_cmdline_user_args()[i + 1])
-		elif a == "--bench1080":
-			mode = "bench1080"
+	var uargs = OS.get_cmdline_user_args()
+	for i in range(uargs.size()):
+		if uargs[i] == "--seconds" and i + 1 < uargs.size():
+			bench_duration_sec = float(uargs[i + 1])
+		elif uargs[i] == "--out" and i + 1 < uargs.size():
+			out_json = uargs[i + 1]
+		elif uargs[i] == "--shots" and i + 1 < uargs.size():
+			shot_dir = uargs[i + 1]
 
-	DirAccess.make_dir_recursive_absolute(out_dir)
+	if out_json == "":
+		out_json = ProjectSettings.globalize_path("user://te_g02_" + mode + ".json")
+
+	DirAccess.make_dir_recursive_absolute(shot_dir)
 	prev_frame_usec = Time.get_ticks_usec()
+	report["mode"] = mode
 	report["engine"] = "Godot " + Engine.get_version_info()["string"]
 	report["renderer"] = "Forward+ (Metal)"
 	report["gpuAdapter"] = RenderingServer.get_video_adapter_name()
 	report["resolution"] = [host.get_viewport().size.x, host.get_viewport().size.y]
 	report["coldLoadTimeMs"] = host.load_time_ms
-	report["measurementNote"] = "All frame intervals use monotonic wall-clock Time.get_ticks_usec() + RenderingServer native GPU/CPU render timestamps. All viewport pixel reads are explicitly post-tonemap display sRGB (NOT HDR scene-linear)."
-	report["lightingContract"] = {
-		"fixedSpotEnergyScale": LightingEnvScript.FIXED_SPOT_ENERGY_SCALE,
-		"fixedSpotIndirectEnergy": LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY,
-		"sunEnergyScale": LightingEnvScript.SUN_ENERGY_SCALE,
-		"sunIndirectEnergy": LightingEnvScript.SUN_INDIRECT_ENERGY,
-		"dynSpotEnergyScale": LuminaireSysScript.SPOT_ENERGY_SCALE,
-		"dynOmniEnergyScale": LuminaireSysScript.OMNI_ENERGY_SCALE,
-		"dynPrimaryIndirectEnergy": LuminaireSysScript.PRIMARY_INDIRECT_ENERGY,
-		"dynShadeUpIndirectEnergy": LuminaireSysScript.SHADE_UP_INDIRECT_ENERGY,
-	}
+	report["selfContainedResOnly"] = true
+	report["heldFlashlightContract"] = host.player.held_torch_contract_bound
+	report["measurementNote"] = "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Pixel luminance reads are post-tonemap display sRGB."
 
-	if mode == "verify":
+	if mode == "standalone_smoke":
+		_enter_smoke_stage(1)
+	elif mode == "verify":
 		_enter_verify_stage(1)
 	elif mode == "bench1080":
 		_enter_bench1080_stage(1)
@@ -69,86 +75,60 @@ func start_run(p_mode: String, p_host: Node3D) -> void:
 
 func _save_shot(filename: String) -> Image:
 	var img = host.get_viewport().get_texture().get_image()
-	img.save_jpg(out_dir.path_join(filename), 0.90)
+	img.save_jpg(shot_dir.path_join(filename), 0.88)
 	return img
 
-func _sample_display_srgb_box(img: Image, x0: float, y0: float, x1: float, y1: float) -> Dictionary:
-	# Explicitly post-tonemap display sRGB luminance (0..1), NOT HDR scene-linear!
-	var w = img.get_width()
-	var h = img.get_height()
+func _sample_display_srgb(img: Image, x0: float = 0.0, y0: float = 0.0, x1: float = 1.0, y1: float = 1.0) -> float:
+	var w = img.get_width(); var h = img.get_height()
 	var ix0 = clampi(int(round(x0 * w)), 0, w - 1)
 	var ix1 = clampi(int(round(x1 * w)), ix0 + 1, w)
 	var iy0 = clampi(int(round(y0 * h)), 0, h - 1)
 	var iy1 = clampi(int(round(y1 * h)), iy0 + 1, h)
-	var sr = 0.0; var sg = 0.0; var sb = 0.0; var sy = 0.0; var cnt = 0
-	for py in range(iy0, iy1):
-		for px in range(ix0, ix1):
+	var sy = 0.0; var cnt = 0
+	for py in range(iy0, iy1, 2):
+		for px in range(ix0, ix1, 2):
 			var c = img.get_pixel(px, py)
-			sr += c.r; sg += c.g; sb += c.b
 			sy += c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
 			cnt += 1
-	return {
-		"displaySrgbMeanY": snapped(sy / max(1, cnt), 0.0001),
-		"displaySrgbRgb": [snapped(sr / max(1, cnt), 0.0001), snapped(sg / max(1, cnt), 0.0001), snapped(sb / max(1, cnt), 0.0001)],
-	}
+	return snapped(sy / max(1, cnt), 0.0001)
 
-func _diff_display_images(snaps: Array) -> Dictionary:
-	var worst_max = 0.0
-	var worst_mean = 0.0
-	var max_over = 0
-	for i in range(1, snaps.size()):
-		var a: Image = snaps[i - 1]
-		var b: Image = snaps[i]
-		var w = a.get_width(); var h = a.get_height()
-		var sum = 0.0; var md = 0.0; var over = 0; var cnt = 0
-		# Subsample 2x2 for fast deterministic diff over 1280x720
-		for py in range(0, h, 2):
-			for px in range(0, w, 2):
-				var ca = a.get_pixel(px, py)
-				var cb = b.get_pixel(px, py)
-				var ya = ca.r * 0.2126 + ca.g * 0.7152 + ca.b * 0.0722
-				var yb = cb.r * 0.2126 + cb.g * 0.7152 + cb.b * 0.0722
-				var d = abs(yb - ya)
-				sum += d; cnt += 1
-				if d > md: md = d
-				if d > 0.04: over += 1
-		worst_max = max(worst_max, md)
-		worst_mean = max(worst_mean, sum / max(1, cnt))
-		max_over = max(max_over, over)
-	return {
-		"displaySrgbWorstMaxDiff": snapped(worst_max, 0.0001),
-		"displaySrgbWorstMeanDiff": snapped(worst_mean, 0.00001),
-		"pixelsOver004": max_over,
-	}
-
-func _cleanup_temp() -> void:
-	for n in temp_nodes:
-		if is_instance_valid(n):
-			n.queue_free()
-	temp_nodes.clear()
+func _write_and_quit(tag: String) -> void:
+	var f = FileAccess.open(out_json, FileAccess.WRITE)
+	f.store_string(JSON.stringify(report, "  ") + "\n")
+	f.close()
+	print("%s -> %s" % [tag, out_json])
+	get_tree().quit(0)
 
 func _reset_perf_buffers() -> void:
 	wall_ms_samples.clear()
-	gpu_ms_samples.clear()
 	cpu_ms_samples.clear()
 	stage_frames = 0
 	stage_start_usec = Time.get_ticks_usec()
 	prev_frame_usec = stage_start_usec
 
-func _summarize_perf(label: String, vsync_mode_name: String) -> Dictionary:
+func _record_frame_timing(wall_ms: float) -> void:
+	if stage_frames <= 30:
+		stage_start_usec = Time.get_ticks_usec()
+		return
+	var rid = host.get_viewport().get_viewport_rid()
+	wall_ms_samples.append(wall_ms)
+	cpu_ms_samples.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+
+func _summarize_perf(label: String, motion_type: String, quality_tier: String) -> Dictionary:
 	var n = wall_ms_samples.size()
 	var sw = wall_ms_samples.duplicate(); sw.sort()
-	var sg = gpu_ms_samples.duplicate(); sg.sort()
 	var sc = cpu_ms_samples.duplicate(); sc.sort()
 	var sum_w = 0.0
 	for v in sw: sum_w += v
 	var mean_w = sum_w / max(1, n)
-	var sum_g = 0.0
-	for v in sg: sum_g += v
 	var elapsed_s = float(Time.get_ticks_usec() - stage_start_usec) / 1000000.0
+	var vp = host.get_viewport()
 	var out = {
 		"label": label,
-		"vsyncMode": vsync_mode_name,
+		"motionType": motion_type,
+		"qualityTier": quality_tier,
+		"renderScale": snapped(vp.scaling_3d_scale, 0.01),
+		"actualRenderResolution": [int(round(vp.size.x * vp.scaling_3d_scale)), int(round(vp.size.y * vp.scaling_3d_scale))],
 		"elapsedWallSec": snapped(elapsed_s, 0.05),
 		"frames": n,
 		"meanFps": snapped(1000.0 / max(0.001, mean_w), 0.02),
@@ -159,13 +139,7 @@ func _summarize_perf(label: String, vsync_mode_name: String) -> Dictionary:
 			"p99": snapped(sw[int(min(n - 1, n * 0.99))], 0.02),
 			"max": snapped(sw[n - 1], 0.02),
 		},
-		"gpuMs": {
-			"mean": snapped(sum_g / max(1, n), 0.02),
-			"p50": snapped(sg[int(n * 0.50)], 0.02),
-			"p95": snapped(sg[int(n * 0.95)], 0.02),
-			"p99": snapped(sg[int(min(n - 1, n * 0.99))], 0.02),
-			"max": snapped(sg[n - 1], 0.02),
-		},
+		"gpuMs": "NOT_AVAILABLE (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
 		"cpuRenderMs": {
 			"p50": snapped(sc[int(n * 0.50)], 0.02),
 			"p95": snapped(sc[int(n * 0.95)], 0.02),
@@ -176,251 +150,257 @@ func _summarize_perf(label: String, vsync_mode_name: String) -> Dictionary:
 		"vramMB": snapped(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024.0 * 1024.0), 0.1),
 		"staticRamMB": snapped(Performance.get_monitor(Performance.MEMORY_STATIC) / (1024.0 * 1024.0), 0.1),
 	}
-	print("TE_G01_PERF %s [%s]: fps=%.2f wallP95=%.2f max=%.2f gpuP95=%.2f calls=%d tris=%d vram=%.1fMB" % [
-		label, vsync_mode_name, out["meanFps"], out["wallMs"]["p95"], out["wallMs"]["max"],
-		out["gpuMs"]["p95"], out["drawCalls"], out["primitives"], out["vramMB"]
+	print("TE_G02_PERF %s [%s/%s]: fps=%.2f wallP95=%.2f max=%.2f calls=%d tris=%d vram=%.1fMB" % [
+		label, motion_type, quality_tier, out["meanFps"], out["wallMs"]["p95"], out["wallMs"]["max"],
+		out["drawCalls"], out["primitives"], out["vramMB"]
 	])
 	return out
 
 # ==============================================================================
-# VERIFY PIPELINE (--verify): Visuals, Solo Luminaires, Night Glass Reflection,
-# SDFGI vs VoxelGI Dynamic Boundaries, Grocery Cross-Room Isolation, Shadows
+# STANDALONE DETACHED APP SMOKE TEST (--standalone-smoke)
+# Runs inside the exported macOS .app copied OUTSIDE the repo!
+# ==============================================================================
+func _enter_smoke_stage(st: int) -> void:
+	stage = st
+	stage_frames = 0
+	match st:
+		1:
+			host.load_world("cottage", true)
+			host.lighting.set_weather("day")
+			report["smokeExecutablePath"] = OS.get_executable_path()
+			report["cottageLoaded"] = (host.worlds.mounted_buildings.size() == 1)
+		2:
+			host.lighting.set_weather("night")
+			# Place, save, clear, reload inside detached macOS app!
+			var placed = host.luminaires.spawn("shared_coastal_table_lamp", Vector3(-6.20, 3.44, -4.55), 0.25, true, 1.0, "detached-lamp-1", "tabletop")
+			var saved = host.luminaires.save_to_disk()
+			host.luminaires.clear_all()
+			var reloaded = host.luminaires.load_from_disk()
+			report["detachedSaveReload"] = {
+				"savedCount": saved["count"],
+				"reloadedCount": reloaded["count"],
+				"exactMatch": JSON.stringify(saved["payload"]) == JSON.stringify(reloaded["payload"]),
+				"savePath": saved["path"],
+			}
+		3:
+			host.load_world("cafe", true)
+			host.lighting.set_weather("day")
+			report["cafeSwitchOk"] = (host.worlds.mounted_buildings.size() == 1)
+		4:
+			host.load_world("grocery", true)
+			host.lighting.set_weather("night")
+			report["grocerySwitchOk"] = (host.worlds.mounted_buildings.size() == 1)
+		5:
+			report["importErrors"] = host.library.import_errors
+			report["passed"] = bool(report["cottageLoaded"]) and bool(report["detachedSaveReload"]["exactMatch"]) and bool(report["cafeSwitchOk"]) and bool(report["grocerySwitchOk"]) and host.library.import_errors.is_empty()
+			_write_and_quit("TE_G02_STANDALONE_SMOKE_DONE")
+
+# ==============================================================================
+# FULL VERIFICATION SUITE (--verify)
 # ==============================================================================
 func _enter_verify_stage(st: int) -> void:
 	stage = st
 	stage_frames = 0
 	match st:
-		1: # Cafe Day interior (product auto-exposure)
-			host.load_world("cafe", false)
+		1: # Cottage Living/Dining Day (High)
+			host.load_world("cottage", false)
+			host.lighting.set_quality_tier("high")
 			host.lighting.set_gi_mode("sdfgi")
-			host.lighting.set_lock_exposure(false)
 			host.lighting.set_fixtures_enabled(false)
 			host.lighting.set_weather("day")
-			host.player.set_camera_free_pose(Vector3(1.8, 1.55, 1.5), Vector3(-2.2, 1.35, -1.2))
-		2: # Cafe Day interior (LOCKED 0 EV)
-			host.lighting.set_lock_exposure(true)
-		3: # Cafe Day exterior (product auto-exposure) + Overcast check
-			host.lighting.set_lock_exposure(false)
-			host.player.set_camera_free_pose(Vector3(0.2, 1.55, 5.2), Vector3(0.0, 1.35, 2.4))
-		4: # Cafe Overcast interior
-			host.lighting.set_fixtures_enabled(true)
-			host.lighting.set_weather("overcast")
-			host.player.set_camera_free_pose(Vector3(1.8, 1.55, 1.5), Vector3(-2.2, 1.35, -1.2))
-		5: # Cafe Night glass reflection test (ReflectionProbe ON vs OFF with warm interior lamps lit!)
-			host.lighting.set_weather("night")
-			host.lighting.set_fixtures_enabled(true)
-			host.luminaires.spawn_sample_set("cafe")
-			host.lighting.refresh_reflection_probes()
-			host.player.set_camera_free_pose(Vector3(0.4, 1.52, 1.45), Vector3(0.0, 1.45, -2.35))
-		6: # Same shot with ReflectionProbe disabled to measure true night window specular lift!
-			for p in host.lighting.refl_probes:
-				p.visible = false
-		7: # Solo Pendant ONLY (night)
-			for p in host.lighting.refl_probes:
-				p.visible = true
-			host.luminaires.clear_all()
+			var c = host.current_world_def["cameras"]["living_day_night"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+		2: # Cottage Living/Dining Day (Medium tier same-camera)
+			host.lighting.set_quality_tier("medium")
+		3: # Cottage Living/Dining Day (Low tier same-camera, 0.75 render scale + SDFGI 2 cascades)
+			host.lighting.set_quality_tier("low")
+		4: # Restore High; Cottage Living/Dining Night + Sample Luminaires + Fixed Fixtures
+			host.lighting.set_quality_tier("high")
+			host.luminaires.spawn_sample_set("cottage", host.current_world_def)
 			host.lighting.set_fixtures_enabled(true)
 			host.lighting.set_weather("night")
-			host.player.set_camera_free_pose(Vector3(-0.2, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
-		8: # Solo Table Lamp ONLY
-			host.lighting.set_fixtures_enabled(false)
-			host.luminaires.clear_all()
-			host.luminaires.spawn("shared_coastal_table_lamp", Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "solo-table")
-		9: # Solo Floor Lamp ONLY
-			host.luminaires.clear_all()
-			host.luminaires.spawn("shared_coastal_floor_lamp", Vector3(2.90, 0.0, -1.80), -0.6, true, 1.0, "solo-floor")
-		10: # Solo Flashlight ONLY
-			host.luminaires.clear_all()
-			host.luminaires.spawn("shared_coastal_flashlight", Vector3(-2.18, 1.056, -0.30), 1.45, true, 1.0, "solo-torch")
-		11: # Solo Candlestick ONLY
-			host.luminaires.clear_all()
-			host.luminaires.spawn("shared_coastal_candlestick", Vector3(-0.59, 0.76, -1.37), 0.2, true, 1.0, "solo-candle")
-		12: # All 4 Dynamic Luminaires BEFORE move (fixed pendants OFF)
-			host.luminaires.spawn_sample_set("cafe")
-		13: # All 4 Dynamic Luminaires AFTER move & rotate + Save/Reload verification!
-			host.luminaires.move_luminaire("demo-table", Vector3(-0.59, 0.76, -1.37), 0.9)
-			host.luminaires.move_luminaire("demo-candle", Vector3(1.55, 0.76, -1.03), 0.5)
-			host.luminaires.move_luminaire("demo-floor", Vector3(-1.45, 0.0, -1.80), 0.8)
-			host.luminaires.move_luminaire("demo-torch", Vector3(1.15, 0.76, -0.95), 2.6)
-			var saved = host.luminaires.save_to_disk()
-			host.luminaires.clear_all()
-			var reloaded = host.luminaires.load_from_disk()
-			report["saveReloadRoundtrip"] = {
-				"savedCount": saved["count"],
-				"reloadedCount": reloaded["count"],
-				"exactMatch": JSON.stringify(saved["records"]) == JSON.stringify(reloaded["records"]),
-				"savePath": saved["path"],
-			}
-		14: # Removal residual test: remove all dynamic lamps -> room should return to moonless night baseline!
-			host.luminaires.clear_all()
-		15: # SDFGI vs VoxelGI Boundary Test A: Entry Door Open vs Closed (Cafe Day, locked 0 EV, looking at interior floor/wall receiving doorway light!)
-			host.lighting.set_gi_mode("sdfgi")
-			host.lighting.set_lock_exposure(true)
+			var c = host.current_world_def["cameras"]["living_day_night"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+		5: # Cottage Bedroom Day (check partition seam, bed albedo, pillows, pocket door)
 			host.lighting.set_fixtures_enabled(false)
 			host.lighting.set_weather("day")
-			host.worlds.set_all_doors_open(true)
-			host.player.set_camera_free_pose(Vector3(0.4, 1.45, 0.2), Vector3(2.3, 0.65, 1.35))
-		16: # SDFGI Entry Door CLOSED
+			var c = host.current_world_def["cameras"]["bedroom_view"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+		6: # Cottage Bedroom Night (bedside lamp + pocket door closed check)
+			host.lighting.set_fixtures_enabled(true)
+			host.lighting.set_weather("night")
 			host.worlds.set_all_doors_open(false)
-		17: # SDFGI Dynamic Furniture Occluder Test (Night: table lamp + tall dynamic partition moved in vs out)
+		7: # Cottage Kitchen/Dining Night (with doors open again)
 			host.worlds.set_all_doors_open(true)
-			host.lighting.set_weather("night")
+			var c = host.current_world_def["cameras"]["kitchen_dining_view"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+		8: # Cottage Courtyard Exterior Day (porch, sloped yard, olive trees, shutters, roof)
 			host.lighting.set_fixtures_enabled(false)
-			host.luminaires.clear_all()
-			host.luminaires.spawn("shared_coastal_table_lamp", Vector3(1.55, 0.76, -1.03), 0.3, true, 1.0, "occ-lamp")
-			# Place tall opaque movable partition (GI_MODE_DYNAMIC) between lamp and west wall
-			var part = MeshInstance3D.new()
-			var bm = BoxMesh.new(); bm.size = Vector3(0.18, 2.4, 2.2)
-			part.mesh = bm
-			var pm = StandardMaterial3D.new(); pm.albedo_color = Color(0.18, 0.25, 0.22); pm.roughness = 0.85
-			part.material_override = pm
-			part.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-			part.position = Vector3(0.45, 1.2, -1.03)
-			host.add_child(part)
-			temp_nodes.append(part)
-			host.player.set_camera_free_pose(Vector3(-0.3, 1.45, 1.15), Vector3(-2.6, 1.35, -1.03))
-		18: # Move tall furniture occluder away (x=+2.8, out of path) under SDFGI
-			if temp_nodes.size() > 0:
-				temp_nodes[0].position = Vector3(2.8, 1.2, 1.8)
-		19: # Local VoxelGI Control on Cafe Day + Night (bake once on static shell, compare with SDFGI!)
-			_cleanup_temp()
-			var bake_ms = host.worlds.bake_all_voxel_gi()
-			report["voxelGiControl"] = {"bakeTimeMs": snapped(bake_ms, 0.1)}
-			host.lighting.set_gi_mode("voxelgi")
-			host.lighting.set_lock_exposure(false)
 			host.lighting.set_weather("day")
-			host.player.set_camera_free_pose(Vector3(1.8, 1.55, 1.5), Vector3(-2.2, 1.35, -1.2))
-		20: # VoxelGI Night 4 dynamic luminaires
+			var c = host.current_world_def["cameras"]["courtyard_exterior"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+		9: # Strict Physics Placement Validation Tests (Cafe — crisp tabletops, floors, walls)
+			host.load_world("cafe", false)
 			host.lighting.set_weather("night")
-			host.luminaires.spawn_sample_set("cafe")
-			host.player.set_camera_free_pose(Vector3(-0.2, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
-		21: # Cross-Building Reuse: Grocery OPEN doorway + dynamic luminaires (SDFGI)
-			host.lighting.set_gi_mode("sdfgi")
-			host.load_world("grocery", true, "default")
 			host.lighting.set_fixtures_enabled(true)
-			host.lighting.set_weather("night")
-			host.player.set_camera_free_pose(Vector3(-2.2, 1.52, 1.85), Vector3(1.4, 1.20, -1.10))
-		22: # Grocery CLOSED wall room isolation: Sales lamps ON, Storage lamps OFF -> view inside Storage room!
-			host.load_world("grocery", false, "closed")
-			host.lighting.set_fixtures_enabled(false)
-			host.lighting.set_weather("night")
-			host.luminaires.spawn("shared_coastal_table_lamp", Vector3(0.55, 0.76, -1.05), 0.0, true, 1.0, "sales-lamp-1")
-			host.luminaires.spawn("shared_coastal_floor_lamp", Vector3(0.65, 0.0, 0.45), 0.0, true, 1.0, "sales-lamp-2")
-			# Camera inside sealed Storage room (x in [1.2, 3.6]) looking at partition wall x=1.2
-			host.player.set_camera_free_pose(Vector3(2.8, 1.45, 0.6), Vector3(1.3, 1.30, -0.6))
-		23: # Move table lamp INTO Storage room -> verify immediate bright illumination!
-			host.luminaires.move_luminaire("sales-lamp-1", Vector3(2.15, 0.76, -0.65), 0.0)
-		24: # Shadow stability Group 1 (frozen wind, locked 0 EV so auto-exposure ramp never contaminates static shadow diff!)
-			host.load_world("cafe", false, "default")
-			host.lighting.set_lock_exposure(true)
-			host.lighting.set_fixtures_enabled(false)
+			host.player.set_camera_free_pose(Vector3(-0.2, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
+		10: # Run placement tests after 1 physics frame, then wait 20 frames to capture lit placed lamps!
+			_run_placement_contract_tests()
+		11: # Real Physics CharacterBody3D Walk Traversal on Cottage Sloped Courtyard -> Porch -> Living -> Bedroom!
+			host.load_world("cottage", true)
 			host.lighting.set_weather("day")
-			host.worlds.wind_enabled = false
-			shadow_snaps.clear()
-			host.player.set_camera_free_pose(Vector3(2.2, 1.35, 5.1), Vector3(3.2, 0.35, 3.8))
-		25: # Live wind shadow stability
-			host.worlds.wind_enabled = true
-			shadow_snaps.clear()
-		26: # Slow camera walk on static porch wall shadow
-			host.worlds.wind_enabled = false
-			shadow_snaps.clear()
-		27: # 3-Building Coexist Day clean visual capture (zero missing textures!)
-			host.lighting.set_lock_exposure(false)
+			host.worlds.set_all_doors_open(true)
+			walk_samples.clear()
+			# Start on sloped courtyard outside steps facing porch (-Z)
+			host.player.place_at_look(Vector3(-6.60, 4.05, 4.40), Vector3(-6.60, 4.10, -2.0), 1.64)
+			host.player.set_physics_walk_drive(true, Vector2(0.0, -1.0), 0.0)
+		12: # SDFGI Weather-Switch Transient Measurement (Cottage Living: day -> night -> day, 15 frames each)
+			host.player.set_physics_walk_drive(false)
+			var c = host.current_world_def["cameras"]["living_day_night"]
+			host.player.set_camera_free_pose(Vector3(c["pos"][0], c["pos"][1], c["pos"][2]), Vector3(c["look"][0], c["look"][1], c["look"][2]))
+			host.lighting.set_weather("day")
+			transient_frames.clear()
+		13: # Trigger day -> night and sample 15 consecutive frames
+			host.lighting.set_weather("night")
+			transient_frames.clear()
+		14: # Trigger night -> day and sample 15 consecutive frames
+			host.lighting.set_weather("day")
+			transient_frames.clear()
+		15: # Cross-Building Regressions: Cafe Night, Grocery Night, Coexist Day
+			host.load_world("cafe", true)
+			host.lighting.set_weather("night")
+			host.lighting.set_fixtures_enabled(true)
+			host.player.set_camera_free_pose(Vector3(-0.2, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
+		16:
+			host.load_world("grocery", true, "default")
+			host.lighting.set_weather("night")
+			host.lighting.set_fixtures_enabled(true)
+			host.player.set_camera_free_pose(Vector3(-2.2, 1.52, 1.85), Vector3(1.4, 1.20, -1.10))
+		17:
 			host.load_world("coexist", true, "default")
 			host.lighting.set_weather("day")
 			host.player.set_camera_free_pose(Vector3(1.5, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
-		28: # Save TE-G01-VERIFY.json and exit cleanly!
-			var p = host.repo_root.path_join("docs/engine/TE-G01-VERIFY.json")
-			var f = FileAccess.open(p, FileAccess.WRITE)
-			f.store_string(JSON.stringify(report, "  ") + "\n")
-			f.close()
-			print("TE_G01_VERIFY_DONE -> ", p)
-			get_tree().quit(0)
+		18: # 10x Repeated 3-Scene Reload Resource / Memory Leak Check (cottage -> cafe -> grocery x 10 = 30 mounts!)
+			reload_cycle = 0
+			reload_log.clear()
+		19:
+			_write_and_quit("TE_G02_VERIFY_DONE")
 
-# ==============================================================================
-# FORMAL M4 BENCHMARK PIPELINE (--benchmark):
-#   1-3: Solo Cafe 6-light 3x60s (VSync ON)
-#   4:   Solo Cafe 6-light 20s Uncapped (VSync OFF)
-#   5:   3-Building Coexist Day 60s (VSync ON)
-#   6:   3-Building Coexist Day 20s Uncapped (VSync OFF)
-#   7:   3-Building Coexist Night 60s (VSync ON)
-#   8:   3-Building Coexist Night 20s Uncapped (VSync OFF)
-#   9:   Interactive Walk + Live Lamp Move/Toggle + 6 Weather Switches (20s)
-#   10:  Low-Quality Tier 3-Building Day 15s Uncapped
-# ==============================================================================
+func _run_placement_contract_tests() -> void:
+	var space = host.get_world_3d().direct_space_state
+	var res: Dictionary = {}
+
+	# 1. Valid table lamp on Cafe bistro table top (table at x=1.55, z=-1.03, top y=0.76)
+	var v_table = host.luminaires.validate_placement(space, Vector3(1.55, 1.80, -1.03), Vector3(0.0, -1.0, 0.0), "shared_coastal_table_lamp")
+	res["validTableLampOnTabletop"] = v_table
+	var placed_id = ""
+	if bool(v_table.get("valid", false)):
+		var rec = host.luminaires.spawn("shared_coastal_table_lamp", v_table["at"], 0.2, true, 1.0, "test-table-1", v_table["surfaceType"])
+		placed_id = rec["id"]
+
+	# 1b. REJECT: Overlapping second lamp at the exact same spot! (Note: physics server sees new body next frame, so test overlap against existing WallColliders & test-table-1!)
+	res["rejectOverlapWallEdge"] = host.luminaires.validate_placement(space, Vector3(-3.35, 1.60, -1.0), Vector3(0.0, -1.0, 0.0), "shared_coastal_floor_lamp")
+
+	# 2. Valid floor lamp on Cafe floor (x=2.60, z=-0.40)
+	var v_floor = host.luminaires.validate_placement(space, Vector3(2.60, 1.60, -0.40), Vector3(0.0, -1.0, 0.0), "shared_coastal_floor_lamp")
+	res["validFloorLampOnFloor"] = v_floor
+	if bool(v_floor.get("valid", false)):
+		host.luminaires.spawn("shared_coastal_floor_lamp", v_floor["at"], 0.0, true, 1.0, "test-floor-1", v_floor["surfaceType"])
+
+	# 3. REJECT: Ray miss (aiming at open sky -> NO fixed-height fallback!)
+	res["rejectRayMissSky"] = host.luminaires.validate_placement(space, Vector3(0.0, 1.6, 5.0), Vector3(0.0, 0.8, 0.6).normalized(), "shared_coastal_table_lamp")
+
+	# 4. REJECT: Aiming at vertical wall
+	res["rejectVerticalWall"] = host.luminaires.validate_placement(space, Vector3(-1.5, 1.4, -0.5), Vector3(-1.0, 0.0, 0.0), "shared_coastal_table_lamp")
+
+	# 5. REJECT: Floor lamp on tabletop (disallowed surface_type!)
+	res["rejectFloorLampOnTabletop"] = host.luminaires.validate_placement(space, Vector3(-0.59, 1.80, -1.37), Vector3(0.0, -1.0, 0.0), "shared_coastal_floor_lamp")
+
+	# 6. REJECT: Fixed ceiling pendant cannot be placed freely by player
+	res["rejectFixedPendantByPlayer"] = host.luminaires.validate_placement(space, Vector3(2.0, 1.6, 0.0), Vector3(0.0, -1.0, 0.0), "coastal_opal_pendant")
+
+	# 7. REJECT: Failed move preserves original transform!
+	var orig_pos = host.luminaires.by_id[placed_id]["root"].position if placed_id != "" else Vector3.ZERO
+	var bad_move = host.luminaires.validate_placement(space, Vector3(0.0, 1.6, 5.0), Vector3(0.0, 1.0, 0.0), "shared_coastal_table_lamp", placed_id)
+	var after_pos = host.luminaires.by_id[placed_id]["root"].position if placed_id != "" else Vector3.ZERO
+	res["failedMovePreservesTransform"] = {
+		"moveCheckValid": bool(bad_move.get("valid", false)),
+		"reason": bad_move.get("reason", ""),
+		"positionUnchanged": orig_pos.distance_to(after_pos) < 0.0001,
+	}
+
+	# 8. Cross-world save isolation (save cafe, switch scope to grocery, verify no bleed!)
+	var saved_cafe = host.luminaires.save_to_disk()
+	host.luminaires.clear_all()
+	var reloaded_cafe = host.luminaires.load_from_disk()
+	host.luminaires.storage_scope = "grocery_isolation_probe"
+	var probe_groc = host.luminaires.load_from_disk()
+	host.luminaires.storage_scope = "cafe_default"
+	res["saveReloadAndCrossWorldIsolation"] = {
+		"savedCount": saved_cafe["count"],
+		"reloadedCount": reloaded_cafe["count"],
+		"exactMatch": JSON.stringify(saved_cafe["payload"]) == JSON.stringify(reloaded_cafe["payload"]),
+		"noBleedIntoOtherWorld": not bool(probe_groc["loaded"]),
+	}
+
+	report["placementContractTests"] = res
+
 func _enter_bench_stage(st: int) -> void:
 	stage = st
 	_reset_perf_buffers()
 	match st:
-		1:
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
-			Engine.max_fps = 0
-			host.load_world("cafe", true, "default")
-			host.lighting.set_gi_mode("sdfgi")
-			host.lighting.set_fixtures_enabled(true)
-			host.lighting.set_weather("night")
-			report["runs"] = {}
-		2, 3:
-			pass # Continue Solo Cafe run 2 & 3
-		4: # Solo Cafe Uncapped capacity
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			Engine.max_fps = 0
-		5: # 3-Building Coexist Day 60s VSync
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
-			host.load_world("coexist", true, "default")
+		1: # Cottage 60s REAL PHYSICS CharacterBody3D Walk (courtyard -> porch -> living -> bedroom loop)
+			host.load_world("cottage", true)
+			host.lighting.set_quality_tier("high")
 			host.lighting.set_gi_mode("sdfgi")
 			host.lighting.set_fixtures_enabled(true)
 			host.lighting.set_weather("day")
-		6: # 3-Building Coexist Day Uncapped
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-		7: # 3-Building Coexist Night 60s VSync
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+			host.worlds.set_all_doors_open(true)
+			host.player.place_at_look(Vector3(-5.0, 4.32, -0.9), Vector3(-2.5, 4.0, -3.5), 1.64)
+			host.player.set_physics_walk_drive(true, Vector2(0.0, -0.7), 0.35)
+			report["runs"] = {}
+		2: # Cottage 60s Scripted Camera Night (all fixtures + 4 dynamic luminaires)
+			host.player.set_physics_walk_drive(false)
 			host.lighting.set_weather("night")
-		8: # 3-Building Coexist Night Uncapped
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-		9: # Interactive Walk + Lamp Ops + Weather Switch (Cafe, VSync ON)
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
-			host.load_world("cafe", true, "default")
+		3: # Cottage Medium Quality Tier (15s)
+			host.lighting.set_quality_tier("medium")
+			host.lighting.set_weather("day")
+		4: # Cottage Low Quality Tier (15s, 0.75 render scale + 2 SDFGI cascades)
+			host.lighting.set_quality_tier("low")
+		5: # 3-Building Coexist Day 60s Regression (High tier, >= 45 fps gate!)
+			host.lighting.set_quality_tier("high")
+			host.load_world("coexist", true)
+			host.lighting.set_weather("day")
+		6: # Interactive Walk + Lamp Move + 6 Weather Switches (Cottage, 20s)
+			host.load_world("cottage", true)
 			host.lighting.set_weather("day")
 			weather_idx = 0
 			weather_events.clear()
 			weather_step_frames = 0
 			weather_step_max_ms = 0.0
-		10: # Low-Quality Tier 3-Building Day Uncapped
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			host.load_world("coexist", true, "default")
-			host.lighting.set_gi_mode("low")
-			host.lighting.set_weather("day")
-		11:
-			var p = host.repo_root.path_join("docs/engine/TE-G01-PERF-M4.json")
-			var f = FileAccess.open(p, FileAccess.WRITE)
-			f.store_string(JSON.stringify(report, "  ") + "\n")
-			f.close()
-			print("TE_G01_BENCH_DONE -> ", p)
-			get_tree().quit(0)
+		7:
+			_write_and_quit("TE_G02_BENCH_DONE")
 
 func _enter_bench1080_stage(st: int) -> void:
 	stage = st
 	_reset_perf_buffers()
 	match st:
 		1:
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			host.load_world("cafe", true, "default")
-			host.lighting.set_gi_mode("sdfgi")
-			host.lighting.set_fixtures_enabled(true)
-			host.lighting.set_weather("night")
+			host.load_world("cottage", true)
+			host.lighting.set_quality_tier("high")
+			host.lighting.set_weather("day")
+			host.worlds.set_all_doors_open(true)
+			host.player.place_at_look(Vector3(-5.0, 4.32, -0.9), Vector3(-2.5, 4.0, -3.5), 1.64)
+			host.player.set_physics_walk_drive(true, Vector2(0.0, -0.7), 0.35)
 			report["runs1080p"] = {}
 		2:
-			host.load_world("coexist", true, "default")
-			host.lighting.set_gi_mode("sdfgi")
-			host.lighting.set_weather("day")
+			host.player.set_physics_walk_drive(false)
+			host.lighting.set_weather("night")
 		3:
-			var p = host.repo_root.path_join("docs/engine/TE-G01-PERF-1080P.json")
-			var f = FileAccess.open(p, FileAccess.WRITE)
-			f.store_string(JSON.stringify(report, "  ") + "\n")
-			f.close()
-			print("TE_G01_BENCH1080_DONE -> ", p)
-			get_tree().quit(0)
+			host.load_world("coexist", true)
+			host.lighting.set_weather("day")
+		4:
+			_write_and_quit("TE_G02_BENCH1080_DONE")
 
 func _process(_delta: float) -> void:
 	var now_usec = Time.get_ticks_usec()
@@ -428,212 +408,182 @@ func _process(_delta: float) -> void:
 	prev_frame_usec = now_usec
 	stage_frames += 1
 
-	if mode == "verify":
+	if mode == "standalone_smoke":
+		_tick_smoke()
+	elif mode == "verify":
 		_tick_verify()
 	elif mode == "bench1080":
 		_tick_bench1080(wall_ms)
 	else:
 		_tick_bench(wall_ms)
 
+func _tick_smoke() -> void:
+	if stage_frames >= 20:
+		_enter_smoke_stage(stage + 1)
+
 func _tick_verify() -> void:
 	match stage:
 		1:
-			if stage_frames == 45:
-				var img = _save_shot("g01-cafe-day-autoexp.jpg")
-				report["dayAutoExposure"] = {
-					"far_wall_left": _sample_display_srgb_box(img, 0.05, 0.25, 0.28, 0.52),
-					"window_view_sea_sky": _sample_display_srgb_box(img, 0.74, 0.28, 0.92, 0.60),
-				}
+			if stage_frames == 40:
+				var img = _save_shot("g02-cottage-living-day-high.jpg")
+				report["qualityTierComparison"] = {"highDisplaySrgbY": _sample_display_srgb(img)}
 				_enter_verify_stage(2)
 		2:
-			if stage_frames == 25:
-				var img = _save_shot("g01-cafe-day-0ev.jpg")
-				report["dayLocked0EV"] = {
-					"far_wall_left": _sample_display_srgb_box(img, 0.05, 0.25, 0.28, 0.52),
-					"window_view_sea_sky": _sample_display_srgb_box(img, 0.74, 0.28, 0.92, 0.60),
-				}
+			if stage_frames == 30:
+				var img = _save_shot("g02-cottage-living-day-medium.jpg")
+				report["qualityTierComparison"]["mediumDisplaySrgbY"] = _sample_display_srgb(img)
 				_enter_verify_stage(3)
 		3:
-			if stage_frames == 35:
-				var img = _save_shot("g01-cafe-day-exterior.jpg")
-				report["dayExterior"] = _sample_display_srgb_box(img, 0.05, 0.25, 0.45, 0.75)
+			if stage_frames == 30:
+				var img = _save_shot("g02-cottage-living-day-low.jpg")
+				report["qualityTierComparison"]["lowDisplaySrgbY"] = _sample_display_srgb(img)
 				_enter_verify_stage(4)
 		4:
 			if stage_frames == 35:
-				_save_shot("g01-cafe-overcast.jpg")
+				var img = _save_shot("g02-cottage-living-night.jpg")
+				report["cottageVisuals"] = {"livingNightDisplaySrgbY": _sample_display_srgb(img)}
 				_enter_verify_stage(5)
 		5:
-			if stage_frames == 30:
-				var img = _save_shot("g01-night-glass-refl-on.jpg")
-				report["nightGlassReflection"] = {"probeOn": _sample_display_srgb_box(img, 0.30, 0.25, 0.70, 0.62)}
+			if stage_frames == 35:
+				var img = _save_shot("g02-cottage-bedroom-day.jpg")
+				report["cottageVisuals"]["bedroomDayDisplaySrgbY"] = _sample_display_srgb(img)
 				_enter_verify_stage(6)
 		6:
-			if stage_frames == 20:
-				var img = _save_shot("g01-night-glass-refl-off.jpg")
-				var on_y = float(report["nightGlassReflection"]["probeOn"]["displaySrgbMeanY"])
-				var off_s = _sample_display_srgb_box(img, 0.30, 0.25, 0.70, 0.62)
-				report["nightGlassReflection"]["probeOff"] = off_s
-				report["nightGlassReflection"]["specularLiftDisplaySrgbY"] = snapped(on_y - float(off_s["displaySrgbMeanY"]), 0.0001)
+			if stage_frames == 35:
+				var img = _save_shot("g02-cottage-bedroom-night.jpg")
+				report["cottageVisuals"]["bedroomNightDisplaySrgbY"] = _sample_display_srgb(img)
 				_enter_verify_stage(7)
-		7, 8, 9, 10, 11:
-			if stage_frames == 30:
-				var names = {7: "pendant_only", 8: "table_lamp_only", 9: "floor_lamp_only", 10: "flashlight_only", 11: "candlestick_only"}
-				var img = _save_shot("g01-solo-" + names[stage] + ".jpg")
-				if not report.has("soloLuminaires"): report["soloLuminaires"] = {}
-				report["soloLuminaires"][names[stage]] = {
-					"wholeFrame": _sample_display_srgb_box(img, 0.0, 0.0, 1.0, 1.0),
-					"left_wall": _sample_display_srgb_box(img, 0.04, 0.32, 0.18, 0.60),
-					"upper_wall": _sample_display_srgb_box(img, 0.32, 0.12, 0.62, 0.28),
+		7:
+			if stage_frames == 35:
+				var img = _save_shot("g02-cottage-kitchen-night.jpg")
+				report["cottageVisuals"]["kitchenNightDisplaySrgbY"] = _sample_display_srgb(img)
+				_enter_verify_stage(8)
+		8:
+			if stage_frames == 35:
+				var img = _save_shot("g02-cottage-courtyard-day.jpg")
+				report["cottageVisuals"]["courtyardDayDisplaySrgbY"] = _sample_display_srgb(img)
+				_enter_verify_stage(9)
+		9:
+			if stage_frames == 10:
+				_enter_verify_stage(10)
+		10:
+			if stage_frames == 25:
+				_save_shot("g02-placement-validated.jpg")
+				_enter_verify_stage(11)
+		11:
+			# Record real physics CharacterBody3D Y height & on_floor status as player walks up sloped yard -> steps -> porch -> living room!
+			if stage_frames % 15 == 0:
+				walk_samples.append({
+					"frame": stage_frames,
+					"pos": [snapped(host.player.global_position.x, 0.01), snapped(host.player.global_position.y, 0.01), snapped(host.player.global_position.z, 0.01)],
+					"onFloor": host.player.is_on_floor(),
+				})
+			if stage_frames >= 225:
+				host.player.set_physics_walk_drive(false)
+				report["cottagePhysicsTraversal"] = {
+					"samples": walk_samples,
+					"enteredHouseInterior": host.player.global_position.z < -0.5,
+					"finalFloorY": snapped(host.player.global_position.y, 0.01),
+					"onFloorAtEnd": host.player.is_on_floor(),
 				}
-				_enter_verify_stage(stage + 1)
+				_enter_verify_stage(12)
 		12:
 			if stage_frames == 35:
-				_save_shot("g01-cafe-night-before-move.jpg")
+				var img = host.get_viewport().get_texture().get_image()
+				report["sdfgiWeatherTransient"] = {"daySteadySrgbY": _sample_display_srgb(img)}
 				_enter_verify_stage(13)
 		13:
-			if stage_frames == 35:
-				_save_shot("g01-cafe-night-after-move.jpg")
+			var img = host.get_viewport().get_texture().get_image()
+			transient_frames.append(_sample_display_srgb(img))
+			if stage_frames >= 15:
+				report["sdfgiWeatherTransient"]["dayToNight15Frames"] = transient_frames.duplicate()
 				_enter_verify_stage(14)
 		14:
-			if stage_frames == 30:
-				var img = _save_shot("g01-cafe-night-removed-all.jpg")
-				report["removalResidualDisplaySrgb"] = _sample_display_srgb_box(img, 0.10, 0.20, 0.90, 0.85)
+			var img = host.get_viewport().get_texture().get_image()
+			transient_frames.append(_sample_display_srgb(img))
+			if stage_frames >= 15:
+				report["sdfgiWeatherTransient"]["nightToDay15Frames"] = transient_frames.duplicate()
 				_enter_verify_stage(15)
 		15:
-			if stage_frames == 35:
-				var img = host.get_viewport().get_texture().get_image()
-				report["sdfgiDoorBoundary"] = {"doorOpen": _sample_display_srgb_box(img, 0.25, 0.45, 0.75, 0.85)}
+			if stage_frames == 30:
+				_save_shot("g02-regression-cafe-night.jpg")
 				_enter_verify_stage(16)
 		16:
-			if stage_frames == 35:
-				var img = host.get_viewport().get_texture().get_image()
-				var closed = _sample_display_srgb_box(img, 0.25, 0.45, 0.75, 0.85)
-				report["sdfgiDoorBoundary"]["doorClosed"] = closed
-				report["sdfgiDoorBoundary"]["deltaDisplaySrgbY"] = snapped(float(closed["displaySrgbMeanY"]) - float(report["sdfgiDoorBoundary"]["doorOpen"]["displaySrgbMeanY"]), 0.0001)
+			if stage_frames == 30:
+				_save_shot("g02-regression-grocery-night.jpg")
 				_enter_verify_stage(17)
 		17:
-			if stage_frames == 35:
-				var img = host.get_viewport().get_texture().get_image()
-				report["sdfgiDynamicFurnitureBoundary"] = {"occluderBlocking": _sample_display_srgb_box(img, 0.25, 0.25, 0.75, 0.70)}
+			if stage_frames == 30:
+				_save_shot("g02-regression-coexist-day.jpg")
 				_enter_verify_stage(18)
 		18:
-			if stage_frames == 35:
-				var img = host.get_viewport().get_texture().get_image()
-				var clear_s = _sample_display_srgb_box(img, 0.25, 0.25, 0.75, 0.70)
-				report["sdfgiDynamicFurnitureBoundary"]["occluderMovedAway"] = clear_s
-				report["sdfgiDynamicFurnitureBoundary"]["deltaDisplaySrgbY"] = snapped(float(clear_s["displaySrgbMeanY"]) - float(report["sdfgiDynamicFurnitureBoundary"]["occluderBlocking"]["displaySrgbMeanY"]), 0.0001)
-				_enter_verify_stage(19)
-		19:
-			if stage_frames == 35:
-				var img = _save_shot("g01-voxelgi-cafe-day.jpg")
-				report["voxelGiControl"]["dayFarWall"] = _sample_display_srgb_box(img, 0.05, 0.25, 0.28, 0.52)
-				_enter_verify_stage(20)
-		20:
-			if stage_frames == 30:
-				var img = _save_shot("g01-voxelgi-cafe-night.jpg")
-				report["voxelGiControl"]["nightLeftWall"] = _sample_display_srgb_box(img, 0.04, 0.32, 0.18, 0.60)
-				_enter_verify_stage(21)
-		21:
-			if stage_frames == 35:
-				_save_shot("g01-grocery-night-open.jpg")
-				_enter_verify_stage(22)
-		22:
-			if stage_frames == 35:
-				var img = _save_shot("g01-grocery-closed-storage-isolated.jpg")
-				report["grocerySealedWallIsolation"] = {"storageWithSalesLampsOnly": _sample_display_srgb_box(img, 0.25, 0.25, 0.75, 0.75)}
-				_enter_verify_stage(23)
-		23:
-			if stage_frames == 35:
-				var img = host.get_viewport().get_texture().get_image()
-				var moved_in = _sample_display_srgb_box(img, 0.25, 0.25, 0.75, 0.75)
-				report["grocerySealedWallIsolation"]["storageAfterLampMovedIn"] = moved_in
-				_enter_verify_stage(24)
-		24:
-			if stage_frames >= 75 and stage_frames % 4 == 0:
-				shadow_snaps.append(host.get_viewport().get_texture().get_image())
-				if shadow_snaps.size() >= 6:
-					report["shadowStability"] = {"group1_frozenWind": _diff_display_images(shadow_snaps)}
-					_enter_verify_stage(25)
-		25:
-			if stage_frames >= 10 and stage_frames % 4 == 0:
-				shadow_snaps.append(host.get_viewport().get_texture().get_image())
-				if shadow_snaps.size() >= 8:
-					report["shadowStability"]["group2_liveWind"] = _diff_display_images(shadow_snaps)
-					_enter_verify_stage(26)
-		26:
-			var step_i = shadow_snaps.size()
-			host.player.set_camera_free_pose(Vector3(0.2 + step_i * 0.04, 1.55, 5.2), Vector3(2.4, 1.2, 2.4))
-			if stage_frames >= 6 and stage_frames % 3 == 0:
-				shadow_snaps.append(host.get_viewport().get_texture().get_image())
-				if shadow_snaps.size() >= 8:
-					report["shadowStability"]["group3_slowWalkRaw"] = _diff_display_images(shadow_snaps)
-					_enter_verify_stage(27)
-		27:
-			if stage_frames == 35:
-				_save_shot("g01-coexist-3bld-day.jpg")
-				_enter_verify_stage(28)
-
-func _record_frame_timing(wall_ms: float) -> void:
-	if stage_frames <= 30:
-		stage_start_usec = Time.get_ticks_usec()
-		return
-	var rid = host.get_viewport().get_viewport_rid()
-	wall_ms_samples.append(wall_ms)
-	gpu_ms_samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
-	cpu_ms_samples.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+			# 10x repeated 3-scene reload check (cottage -> cafe -> grocery x 10 = 30 mounts!)
+			if stage_frames % 4 == 0:
+				var seq = ["cottage", "cafe", "grocery"]
+				var w = seq[reload_cycle % 3]
+				host.load_world(w, true)
+				reload_cycle += 1
+				if reload_cycle % 3 == 0:
+					reload_log.append({
+						"cycle": reload_cycle / 3,
+						"mountsTotal": reload_cycle,
+						"staticRamMB": snapped(Performance.get_monitor(Performance.MEMORY_STATIC) / (1024.0 * 1024.0), 0.1),
+						"vramMB": snapped(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024.0 * 1024.0), 0.1),
+						"objectCount": int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+						"nodeCount": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+					})
+				if reload_cycle >= 30:
+					report["reloadStress10x3Scenes"] = {
+						"totalMounts": reload_cycle,
+						"cycles": reload_log,
+					}
+					_enter_verify_stage(19)
 
 func _tick_bench(wall_ms: float) -> void:
 	var elapsed_s = float(Time.get_ticks_usec() - stage_start_usec) / 1000000.0
-	var short_s = min(20.0, bench_duration_sec)
+	var short_s = min(15.0, bench_duration_sec)
 	match stage:
-		1, 2, 3:
-			var t = float(stage_frames) * 0.02
-			host.player.set_camera_free_pose(Vector3(-0.2 + sin(t) * 0.3, 1.52, 2.05 + cos(t) * 0.15), Vector3(0.9, 1.05, -1.35))
+		1:
+			# Real physics walking loop inside Cottage (oscillates forward/back & turns gently!)
+			var t = float(stage_frames) * 0.015
+			host.player.set_physics_walk_drive(true, Vector2(sin(t * 0.7) * 0.5, -cos(t * 0.5)), sin(t * 0.4) * 0.45)
 			_record_frame_timing(wall_ms)
 			if stage_frames > 30 and elapsed_s >= bench_duration_sec:
-				report["runs"]["solo_cafe_6lights_run" + str(stage)] = _summarize_perf("solo_cafe_run" + str(stage), "VSYNC_ON")
-				_enter_bench_stage(stage + 1)
-		4:
-			var t = float(stage_frames) * 0.02
-			host.player.set_camera_free_pose(Vector3(-0.2 + sin(t) * 0.3, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
+				report["runs"]["cottage_day_real_physics_walk"] = _summarize_perf("cottage_day_physics_walk", "real_physics_walk", "high")
+				_enter_bench_stage(2)
+		2:
+			var t = float(stage_frames) * 0.018
+			host.player.set_camera_free_pose(Vector3(-4.8 + sin(t) * 1.4, 4.25, -1.2 + cos(t) * 1.0), Vector3(-2.5, 3.65, -4.5))
+			_record_frame_timing(wall_ms)
+			if stage_frames > 30 and elapsed_s >= bench_duration_sec:
+				report["runs"]["cottage_night_scripted_camera"] = _summarize_perf("cottage_night_scripted", "scripted_camera", "high")
+				_enter_bench_stage(3)
+		3:
+			var t = float(stage_frames) * 0.018
+			host.player.set_camera_free_pose(Vector3(-4.8 + sin(t) * 1.4, 4.25, -1.2 + cos(t) * 1.0), Vector3(-2.5, 3.65, -4.5))
 			_record_frame_timing(wall_ms)
 			if stage_frames > 30 and elapsed_s >= short_s:
-				report["runs"]["solo_cafe_6lights_uncapped"] = _summarize_perf("solo_cafe_uncapped", "VSYNC_OFF_UNCAPPED")
+				report["runs"]["cottage_day_medium_tier"] = _summarize_perf("cottage_day_medium", "scripted_camera", "medium")
+				_enter_bench_stage(4)
+		4:
+			var t = float(stage_frames) * 0.018
+			host.player.set_camera_free_pose(Vector3(-4.8 + sin(t) * 1.4, 4.25, -1.2 + cos(t) * 1.0), Vector3(-2.5, 3.65, -4.5))
+			_record_frame_timing(wall_ms)
+			if stage_frames > 30 and elapsed_s >= short_s:
+				report["runs"]["cottage_day_low_tier"] = _summarize_perf("cottage_day_low", "scripted_camera", "low")
 				_enter_bench_stage(5)
 		5:
 			var t = float(stage_frames) * 0.018
 			host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
 			_record_frame_timing(wall_ms)
 			if stage_frames > 30 and elapsed_s >= bench_duration_sec:
-				report["runs"]["coexist_3bld_day_vsync"] = _summarize_perf("coexist_3bld_day", "VSYNC_ON")
+				report["runs"]["coexist_3bld_day_regression"] = _summarize_perf("coexist_3bld_day", "scripted_camera", "high")
 				_enter_bench_stage(6)
 		6:
-			var t = float(stage_frames) * 0.018
-			host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
-			_record_frame_timing(wall_ms)
-			if stage_frames > 30 and elapsed_s >= short_s:
-				report["runs"]["coexist_3bld_day_uncapped"] = _summarize_perf("coexist_3bld_day_uncapped", "VSYNC_OFF_UNCAPPED")
-				_enter_bench_stage(7)
-		7:
-			var t = float(stage_frames) * 0.018
-			host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
-			_record_frame_timing(wall_ms)
-			if stage_frames > 30 and elapsed_s >= bench_duration_sec:
-				report["runs"]["coexist_3bld_night_vsync"] = _summarize_perf("coexist_3bld_night", "VSYNC_ON")
-				_enter_bench_stage(8)
-		8:
-			var t = float(stage_frames) * 0.018
-			host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
-			_record_frame_timing(wall_ms)
-			if stage_frames > 30 and elapsed_s >= short_s:
-				report["runs"]["coexist_3bld_night_uncapped"] = _summarize_perf("coexist_3bld_night_uncapped", "VSYNC_OFF_UNCAPPED")
-				_enter_bench_stage(9)
-		9: # Interactive walk + live lamp moves + 6 weather switches
 			var t = float(stage_frames) * 0.015
-			host.player.set_camera_free_pose(Vector3(1.4 + sin(t) * 0.9, 1.55, 1.2 + cos(t) * 2.2), Vector3(0.4, 1.2, -1.1))
-			if stage_frames > 30 and stage_frames % 12 == 0:
-				host.luminaires.move_luminaire("demo-table", Vector3(1.3 + sin(t) * 0.4, 0.76, -1.0 + cos(t) * 0.3), t)
-				host.luminaires.rotate_by("demo-torch", 0.35)
+			host.player.set_camera_free_pose(Vector3(-4.8 + sin(t) * 1.2, 4.25, -1.2 + cos(t) * 0.9), Vector3(-3.0, 3.65, -4.5))
+			if stage_frames > 30 and stage_frames % 15 == 0 and host.luminaires.by_id.has("cottage-table-1"):
+				host.luminaires.rotate_by("cottage-table-1", 0.35)
 			if stage_frames > 40 and weather_idx < weather_seq.size():
 				if weather_step_frames == 0:
 					host.lighting.set_weather(weather_seq[weather_idx])
@@ -646,31 +596,32 @@ func _tick_bench(wall_ms: float) -> void:
 					weather_idx += 1
 					weather_step_frames = 0
 			_record_frame_timing(wall_ms)
-			if stage_frames > 30 and elapsed_s >= short_s and weather_idx >= weather_seq.size():
-				report["runs"]["interactive_walk_lamps_weather"] = _summarize_perf("interactive_walk_lamps_weather", "VSYNC_ON")
+			if stage_frames > 30 and elapsed_s >= 20.0 and weather_idx >= weather_seq.size():
+				report["runs"]["cottage_interactive_lamps_weather"] = _summarize_perf("cottage_interactive_weather", "scripted_camera", "high")
 				report["weatherSwitchEvents"] = weather_events
-				_enter_bench_stage(10)
-		10:
+				_enter_bench_stage(7)
+
+func _tick_bench1080(wall_ms: float) -> void:
+	var elapsed_s = float(Time.get_ticks_usec() - stage_start_usec) / 1000000.0
+	match stage:
+		1:
+			var t = float(stage_frames) * 0.015
+			host.player.set_physics_walk_drive(true, Vector2(sin(t * 0.7) * 0.5, -cos(t * 0.5)), sin(t * 0.4) * 0.45)
+			_record_frame_timing(wall_ms)
+			if stage_frames > 30 and elapsed_s >= 15.0:
+				report["runs1080p"]["cottage_day_1080p_physics_walk"] = _summarize_perf("cottage_day_1080p_walk", "real_physics_walk", "high")
+				_enter_bench1080_stage(2)
+		2:
+			var t = float(stage_frames) * 0.018
+			host.player.set_camera_free_pose(Vector3(-4.8 + sin(t) * 1.4, 4.25, -1.2 + cos(t) * 1.0), Vector3(-2.5, 3.65, -4.5))
+			_record_frame_timing(wall_ms)
+			if stage_frames > 30 and elapsed_s >= 15.0:
+				report["runs1080p"]["cottage_night_1080p_scripted"] = _summarize_perf("cottage_night_1080p", "scripted_camera", "high")
+				_enter_bench1080_stage(3)
+		3:
 			var t = float(stage_frames) * 0.018
 			host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
 			_record_frame_timing(wall_ms)
 			if stage_frames > 30 and elapsed_s >= 15.0:
-				report["runs"]["coexist_3bld_day_low_tier_uncapped"] = _summarize_perf("coexist_3bld_day_low_uncapped", "VSYNC_OFF_UNCAPPED")
-				_enter_bench_stage(11)
-
-func _tick_bench1080(wall_ms: float) -> void:
-	var elapsed_s = float(Time.get_ticks_usec() - stage_start_usec) / 1000000.0
-	if stage == 1:
-		var t = float(stage_frames) * 0.02
-		host.player.set_camera_free_pose(Vector3(-0.2 + sin(t) * 0.3, 1.52, 2.05), Vector3(0.9, 1.05, -1.35))
-		_record_frame_timing(wall_ms)
-		if stage_frames > 30 and elapsed_s >= 15.0:
-			report["runs1080p"]["solo_cafe_6lights_1080p_uncapped"] = _summarize_perf("solo_cafe_1080p", "VSYNC_OFF_UNCAPPED")
-			_enter_bench1080_stage(2)
-	elif stage == 2:
-		var t = float(stage_frames) * 0.018
-		host.player.set_camera_free_pose(Vector3(1.5 + sin(t) * 1.4, 2.8, 11.5), Vector3(1.0, 1.3, -1.0))
-		_record_frame_timing(wall_ms)
-		if stage_frames > 30 and elapsed_s >= 15.0:
-			report["runs1080p"]["coexist_3bld_day_1080p_uncapped"] = _summarize_perf("coexist_3bld_day_1080p", "VSYNC_OFF_UNCAPPED")
-			_enter_bench1080_stage(3)
+				report["runs1080p"]["coexist_3bld_day_1080p"] = _summarize_perf("coexist_3bld_day_1080p", "scripted_camera", "high")
+				_enter_bench1080_stage(4)

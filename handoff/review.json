@@ -1,33 +1,40 @@
 {
-  "task": "TE-G01",
+  "task": "TE-G02",
   "status": "READY_FOR_OWNER_REVIEW",
   "overallProjectStatus": "PARTIAL",
-  "goals": {
-    "G1": "PARTIAL (M4 720p 60.00 fps across 3x60s cafe + 60s 3-bld day/night & 1080p 3-bld 60.06 fps / cafe 6-light 57.16 fps; SDFGI dynamic furniture/door boundary logged as ENG-11; Windows/low-end/mobile NOT_RUN)",
-    "G2": "READY_FOR_OWNER_REVIEW (25/25 standardized glTF 2.0 assets, 0 broken textures, 5 formal luminaires; full-world art remains frozen)",
-    "G3": "PARTIAL (zero per-building rendering code across cafe/grocery/lab/coexist; historical Three.js 4207-4214 & backlog items preserved intact; Godot regression suite pending migration approval)"
+  "engineLocked": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "renderer": "Forward+ (Metal 4.0 on macOS M4)"
   },
-  "migrationApprovalStatus": "AWAITING_OWNER_PLAYTEST_AND_DECISION",
+  "goals": {
+    "G1": "PARTIAL (detached macOS .app 720p Cottage 60s real_physics_walk 112.52 fps, Night 14-light 79.16 fps, 3-bld Coexist 118.34 fps; 1080p Cottage day walk 59.34 fps, Night 14-light 43.22 fps & 2.09 GB VRAM logged as ENG-12; Windows/low-end/mobile NOT_RUN)",
+    "G2": "PARTIAL (Seaside Cottage Phase 1 415 valid real A8.5/A8.7 meshes migrated with zero white-box placeholders; ocean/rain/fireplace flames/botany/cat/fine art polish retained in backlog)",
+    "G3": "READY_FOR_OWNER_REVIEW (100% res:// self-contained packaging, unified items_contract.json v1.0.0 9/9 physics placement validation + held flashlight parity, cross-building Cottage/Cafe/Grocery/Coexist reuse with zero per-building shaders)"
+  },
   "previousBaselines": {
-    "rc2FinalPublicCommit": "80398d99c00e1e8b67379d54f4ccc6649b7e749f",
-    "rc2FinalLocalCommit": "a5c996e961897586dc3decd442e503c973614403",
-    "rc2PublicCommit": "47fd5e995e4b26895db0c2720c14678177480c22",
-    "r13PublicCommit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
-    "n04PublicCommit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3"
+    "g01PublicCommit": "ad7ea8055eb72d43dcfeca051d1b1867625e5763",
+    "g01LocalCommit": "8d7d23b8d171b051a025bcba9abaebbed26f2818",
+    "rc2FinalPublicCommit": "80398d99c00e1e8b67379d54f4ccc6649b7e749f"
+  },
+  "standaloneArtifactsLocalOnly": {
+    "macosApp": "dist/Tidehaven-TE-G02-macOS.app",
+    "macosAppSizeMB": 332,
+    "macosDetachedSmokeVerified": true,
+    "windowsExe": "dist/Tidehaven-TE-G02-Windows.exe",
+    "windowsExeSizeMB": 273,
+    "windowsRuntimeStatus": "NOT_RUN"
   },
   "playtest": {
-    "godotCleanCheckoutCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
-    "godotVerifyCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720 -- --verify",
-    "godotBenchmarkCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720 -- --benchmark --seconds 60",
+    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G02/dist/Tidehaven-TE-G02-macOS.app",
+    "godotCliCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
     "frozenPlanAUrl": "http://127.0.0.1:4214/te01.html?world=cafe&weather=day"
   },
-  "renderMode": "Godot 4.7.2 Forward+ Metal (calibrated SDFGI + SSIL + SSAO + clearcoat glass + box-projected ReflectionProbe + optional local VoxelGI control)",
   "screenshots": [
-    "handoff/screenshots/te-g01/te-g01-day-indoor-outdoor.jpg",
-    "handoff/screenshots/te-g01/te-g01-solo-luminaires.jpg",
-    "handoff/screenshots/te-g01/te-g01-night-dynamic-move.jpg",
-    "handoff/screenshots/te-g01/te-g01-grocery-cross-building.jpg",
-    "handoff/screenshots/te-g01/te-g01-coexist-3bld-clean.jpg"
+    "handoff/screenshots/te-g02/te-g02-cottage-living-day-night.jpg",
+    "handoff/screenshots/te-g02/te-g02-cottage-bedroom-day-night.jpg",
+    "handoff/screenshots/te-g02/te-g02-cottage-courtyard-exterior.jpg",
+    "handoff/screenshots/te-g02/te-g02-item-placement-contract.jpg",
+    "handoff/screenshots/te-g02/te-g02-cross-building-regression.jpg"
   ],
-  "auditDoc": "docs/engine/TE-G01-AUDIT.md"
+  "auditDoc": "docs/engine/TE-G02-AUDIT.md"
 }

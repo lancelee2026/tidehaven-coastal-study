@@ -1,0 +1,114 @@
+{
+  "coldLoadTimeMs": 2648,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Pixel luminance reads are post-tonemap display sRGB.",
+  "mode": "bench1080",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "runs1080p": {
+    "coexist_3bld_day_1080p": {
+      "actualRenderResolution": [
+        1920,
+        1080
+      ],
+      "cpuRenderMs": {
+        "p50": 1.04,
+        "p95": 1.66,
+        "p99": 1.96
+      },
+      "drawCalls": 1051,
+      "elapsedWallSec": 15.0,
+      "frames": 901,
+      "gpuMs": "NOT_AVAILABLE (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+      "label": "coexist_3bld_day_1080p",
+      "meanFps": 60.0,
+      "motionType": "scripted_camera",
+      "primitives": 2207246,
+      "qualityTier": "high",
+      "renderScale": 1.0,
+      "staticRamMB": 0.0,
+      "vramMB": 1218.6,
+      "wallMs": {
+        "max": 23.64,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 18.42,
+        "p99": 20.72
+      }
+    },
+    "cottage_day_1080p_physics_walk": {
+      "actualRenderResolution": [
+        1920,
+        1080
+      ],
+      "cpuRenderMs": {
+        "p50": 0.5,
+        "p95": 0.96,
+        "p99": 1.2
+      },
+      "drawCalls": 229,
+      "elapsedWallSec": 15.0,
+      "frames": 891,
+      "gpuMs": "NOT_AVAILABLE (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+      "label": "cottage_day_1080p_walk",
+      "meanFps": 59.34,
+      "motionType": "real_physics_walk",
+      "primitives": 549900,
+      "qualityTier": "high",
+      "renderScale": 1.0,
+      "staticRamMB": 0.0,
+      "vramMB": 2064.4,
+      "wallMs": {
+        "max": 25.54,
+        "mean": 16.86,
+        "p50": 16.72,
+        "p95": 18.12,
+        "p99": 22.88
+      }
+    },
+    "cottage_night_1080p_scripted": {
+      "actualRenderResolution": [
+        1920,
+        1080
+      ],
+      "cpuRenderMs": {
+        "p50": 0.72,
+        "p95": 0.92,
+        "p99": 1.04
+      },
+      "drawCalls": 238,
+      "elapsedWallSec": 15.0,
+      "frames": 649,
+      "gpuMs": "NOT_AVAILABLE (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+      "label": "cottage_night_1080p",
+      "meanFps": 43.22,
+      "motionType": "scripted_camera",
+      "primitives": 559232,
+      "qualityTier": "high",
+      "renderScale": 1.0,
+      "staticRamMB": 0.0,
+      "vramMB": 2094.0,
+      "wallMs": {
+        "max": 31.34,
+        "mean": 23.14,
+        "p50": 22.98,
+        "p95": 25.38,
+        "p99": 29.86
+      }
+    }
+  },
+  "selfContainedResOnly": true
+}

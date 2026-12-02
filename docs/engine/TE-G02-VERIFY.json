@@ -1,0 +1,350 @@
+{
+  "coldLoadTimeMs": 2339,
+  "cottagePhysicsTraversal": {
+    "enteredHouseInterior": true,
+    "finalFloorY": 2.68,
+    "onFloorAtEnd": true,
+    "samples": [
+      {
+        "frame": 15,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.62,
+          3.32
+        ]
+      },
+      {
+        "frame": 30,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.72,
+          2.97
+        ]
+      },
+      {
+        "frame": 45,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          2.63
+        ]
+      },
+      {
+        "frame": 60,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          2.25
+        ]
+      },
+      {
+        "frame": 75,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          1.91
+        ]
+      },
+      {
+        "frame": 90,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          1.52
+        ]
+      },
+      {
+        "frame": 105,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          1.18
+        ]
+      },
+      {
+        "frame": 120,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          0.8
+        ]
+      },
+      {
+        "frame": 135,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          0.46
+        ]
+      },
+      {
+        "frame": 150,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          0.07
+        ]
+      },
+      {
+        "frame": 165,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          -0.27
+        ]
+      },
+      {
+        "frame": 180,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          -0.65
+        ]
+      },
+      {
+        "frame": 195,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          -0.99
+        ]
+      },
+      {
+        "frame": 210,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          -1.38
+        ]
+      },
+      {
+        "frame": 225,
+        "onFloor": true,
+        "pos": [
+          -6.6,
+          2.68,
+          -1.72
+        ]
+      }
+    ]
+  },
+  "cottageVisuals": {
+    "bedroomDayDisplaySrgbY": 0.2198,
+    "bedroomNightDisplaySrgbY": 0.2322,
+    "courtyardDayDisplaySrgbY": 0.5992,
+    "kitchenNightDisplaySrgbY": 0.1711,
+    "livingNightDisplaySrgbY": 0.1599
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Pixel luminance reads are post-tonemap display sRGB.",
+  "mode": "verify",
+  "placementContractTests": {
+    "failedMovePreservesTransform": {
+      "moveCheckValid": false,
+      "positionUnchanged": true,
+      "reason": "NO_SURFACE_HIT_OUT_OF_RANGE"
+    },
+    "rejectFixedPendantByPlayer": {
+      "reason": "NOT_PLACEABLE_FIXED_TYPE",
+      "valid": false
+    },
+    "rejectFloorLampOnTabletop": {
+      "at": "(-0.59, 0.758, -1.37)",
+      "reason": "DISALLOWED_SURFACE:tabletop",
+      "surfaceType": "tabletop",
+      "valid": false
+    },
+    "rejectOverlapWallEdge": {
+      "at": "(-3.35, 0.0, -1.0)",
+      "reason": "OVERLAP_OR_CLIPPING:Surface_wall",
+      "surfaceType": "floor",
+      "valid": false
+    },
+    "rejectRayMissSky": {
+      "reason": "NO_SURFACE_HIT_OUT_OF_RANGE",
+      "valid": false
+    },
+    "rejectVerticalWall": {
+      "at": "(-3.468, 1.4, -0.5)",
+      "reason": "SURFACE_TOO_STEEP_OR_WALL",
+      "valid": false
+    },
+    "saveReloadAndCrossWorldIsolation": {
+      "exactMatch": true,
+      "noBleedIntoOtherWorld": true,
+      "reloadedCount": 2,
+      "savedCount": 2
+    },
+    "validFloorLampOnFloor": {
+      "at": "(2.6, 0.0, -0.4)",
+      "reason": "OK",
+      "surfaceType": "floor",
+      "valid": true,
+      "yaw": 0.0
+    },
+    "validTableLampOnTabletop": {
+      "at": "(1.55, 0.758, -1.03)",
+      "reason": "OK",
+      "surfaceType": "tabletop",
+      "valid": true,
+      "yaw": 0.0
+    }
+  },
+  "qualityTierComparison": {
+    "highDisplaySrgbY": 0.3139,
+    "lowDisplaySrgbY": 0.3231,
+    "mediumDisplaySrgbY": 0.314
+  },
+  "reloadStress10x3Scenes": {
+    "cycles": [
+      {
+        "cycle": 1,
+        "mountsTotal": 3,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1100.9
+      },
+      {
+        "cycle": 2,
+        "mountsTotal": 6,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 3,
+        "mountsTotal": 9,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 4,
+        "mountsTotal": 12,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 5,
+        "mountsTotal": 15,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 6,
+        "mountsTotal": 18,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 7,
+        "mountsTotal": 21,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 8,
+        "mountsTotal": 24,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 9,
+        "mountsTotal": 27,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      },
+      {
+        "cycle": 10,
+        "mountsTotal": 30,
+        "nodeCount": 490,
+        "objectCount": 2436,
+        "staticRamMB": 0.0,
+        "vramMB": 1101.0
+      }
+    ],
+    "totalMounts": 30
+  },
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sdfgiWeatherTransient": {
+    "daySteadySrgbY": 0.2934,
+    "dayToNight15Frames": [
+      0.2283,
+      0.2396,
+      0.2395,
+      0.2385,
+      0.2381,
+      0.2364,
+      0.2355,
+      0.2336,
+      0.2329,
+      0.2192,
+      0.2179,
+      0.216,
+      0.2147,
+      0.212,
+      0.2123
+    ],
+    "nightToDay15Frames": [
+      0.2593,
+      0.2583,
+      0.2561,
+      0.255,
+      0.2542,
+      0.253,
+      0.2519,
+      0.2518,
+      0.2509,
+      0.2502,
+      0.2496,
+      0.2496,
+      0.2495,
+      0.2494,
+      0.2492
+    ]
+  },
+  "selfContainedResOnly": true
+}

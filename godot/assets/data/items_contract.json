@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "web/assets/rc2/luminaires.json",
+  "surfaceTypes": [
+    "floor",
+    "porch",
+    "terrain",
+    "tabletop",
+    "counter",
+    "desk",
+    "bench",
+    "shelf",
+    "wall",
+    "ceiling"
+  ],
+  "maxSlopeCos": 0.9,
+  "items": {
+    "coastal_opal_pendant": {
+      "assetId": "coastal_opal_pendant",
+      "label": "海岸乳白玻璃吊灯",
+      "category": "fixed_fixture",
+      "placeableByPlayer": false,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "ceiling"
+      ],
+      "halfExtentsM": [
+        0.18,
+        0.22,
+        0.18
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.04,
+      "maxPlaceDistM": 0.0,
+      "heldOffsetLocal": null,
+      "luminaire": {
+        "lightType": "shaded-pendant",
+        "color": "#ffdab2",
+        "intensity": 28.0,
+        "physicalRadiusM": 0.14,
+        "localEmitterAnchor": [
+          0.0,
+          -0.02,
+          0.0
+        ],
+        "localDirection": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "beam": {
+          "angle": 1.02,
+          "penumbra": 0.56,
+          "distance": 8.5,
+          "upwardFillRatio": 0.22
+        },
+        "shade": {
+          "class": "translucent-opal",
+          "translucencyTint": "#ffe6c8",
+          "shadeEmissiveGain": 0.48
+        },
+        "emissiveMeshHints": [
+          "Opal globe"
+        ],
+        "shadowPolicy": {
+          "castShadow": true,
+          "priority": 0.9,
+          "mapSize": 1024
+        }
+      }
+    },
+    "shared_coastal_table_lamp": {
+      "assetId": "shared_coastal_table_lamp",
+      "label": "陶釉亚麻台灯",
+      "category": "luminaire",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "tabletop",
+        "counter",
+        "desk",
+        "bench",
+        "shelf",
+        "floor"
+      ],
+      "halfExtentsM": [
+        0.16,
+        0.27,
+        0.16
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.03,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": null,
+      "luminaire": {
+        "lightType": "shaded-table",
+        "color": "#ffd19e",
+        "intensity": 9.0,
+        "physicalRadiusM": 0.13,
+        "localEmitterAnchor": [
+          0.0,
+          0.33,
+          0.0
+        ],
+        "localDirection": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "beam": {
+          "angle": 1.08,
+          "penumbra": 0.72,
+          "distance": 6.5,
+          "upwardFillRatio": 0.48
+        },
+        "shade": {
+          "class": "translucent-drum",
+          "translucencyTint": "#ffdfb2",
+          "shadeMeshHint": "table_lamp_linen_shade",
+          "shadeEmissiveGain": 0.36
+        },
+        "emissiveMeshHints": [
+          "table_lamp_bulb"
+        ],
+        "shadowPolicy": {
+          "castShadow": true,
+          "priority": 1.0,
+          "mapSize": 1024
+        }
+      }
+    },
+    "shared_coastal_floor_lamp": {
+      "assetId": "shared_coastal_floor_lamp",
+      "label": "橡木黄铜落地灯",
+      "category": "luminaire",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "floor",
+        "porch",
+        "terrain"
+      ],
+      "halfExtentsM": [
+        0.22,
+        0.78,
+        0.22
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.05,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": null,
+      "luminaire": {
+        "lightType": "shaded-floor",
+        "color": "#ffd5a4",
+        "intensity": 13.5,
+        "physicalRadiusM": 0.18,
+        "localEmitterAnchor": [
+          0.0,
+          1.36,
+          0.0
+        ],
+        "localDirection": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "beam": {
+          "angle": 1.15,
+          "penumbra": 0.74,
+          "distance": 8.0,
+          "upwardFillRatio": 0.54
+        },
+        "shade": {
+          "class": "translucent-drum",
+          "translucencyTint": "#ffe3ba",
+          "shadeMeshHint": "floor_lamp_linen_shade",
+          "shadeEmissiveGain": 0.34
+        },
+        "emissiveMeshHints": [
+          "floor_lamp_bulb"
+        ],
+        "shadowPolicy": {
+          "castShadow": true,
+          "priority": 0.95,
+          "mapSize": 1024
+        }
+      }
+    },
+    "shared_coastal_flashlight": {
+      "assetId": "shared_coastal_flashlight",
+      "label": "海风金属手电筒",
+      "category": "luminaire_handheld",
+      "placeableByPlayer": true,
+      "holdableByPlayer": true,
+      "allowedSurfaces": [
+        "tabletop",
+        "counter",
+        "desk",
+        "bench",
+        "shelf",
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.06,
+        0.04,
+        0.12
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.02,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": [
+        0.18,
+        -0.14,
+        -0.25
+      ],
+      "luminaire": {
+        "lightType": "flashlight-beam",
+        "color": "#fff4e0",
+        "intensity": 22.0,
+        "physicalRadiusM": 0.026,
+        "localEmitterAnchor": [
+          0.0,
+          0.03,
+          0.125
+        ],
+        "localDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "beam": {
+          "angle": 0.36,
+          "penumbra": 0.44,
+          "distance": 11.5,
+          "upwardFillRatio": 0.0
+        },
+        "shade": {
+          "class": "directional-beam",
+          "translucencyTint": "#fff4e0",
+          "shadeEmissiveGain": 0.0
+        },
+        "emissiveMeshHints": [
+          "flashlight_emitter"
+        ],
+        "shadowPolicy": {
+          "castShadow": true,
+          "priority": 1.15,
+          "mapSize": 1024
+        }
+      }
+    },
+    "shared_coastal_candlestick": {
+      "assetId": "shared_coastal_candlestick",
+      "label": "陶碟蜂蜡烛台",
+      "category": "luminaire",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "tabletop",
+        "counter",
+        "desk",
+        "bench",
+        "shelf",
+        "floor"
+      ],
+      "halfExtentsM": [
+        0.075,
+        0.13,
+        0.075
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.02,
+      "maxPlaceDistM": 4.2,
+      "heldOffsetLocal": null,
+      "luminaire": {
+        "lightType": "candle-omni",
+        "color": "#ffab54",
+        "intensity": 1.55,
+        "physicalRadiusM": 0.018,
+        "localEmitterAnchor": [
+          0.0,
+          0.205,
+          0.0
+        ],
+        "localDirection": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "beam": {
+          "angle": 3.14159,
+          "penumbra": 1.0,
+          "distance": 3.8,
+          "upwardFillRatio": 1.0
+        },
+        "shade": {
+          "class": "open-omni",
+          "translucencyTint": "#ffbd6b",
+          "shadeEmissiveGain": 0.0
+        },
+        "emissiveMeshHints": [
+          "candlestick_flame_bead"
+        ],
+        "shadowPolicy": {
+          "castShadow": true,
+          "priority": 0.72,
+          "mapSize": 512
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "cafeSwitchOk": true,
+  "coldLoadTimeMs": 13493,
+  "cottageLoaded": true,
+  "detachedSaveReload": {
+    "exactMatch": true,
+    "reloadedCount": 5,
+    "savePath": "/Users/lancelee/Library/Application Support/Godot/app_userdata/Tidehaven TE-G02/te_g02_items_cottage_default.json",
+    "savedCount": 5
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "grocerySwitchOk": true,
+  "heldFlashlightContract": {
+    "assetId": "shared_coastal_flashlight",
+    "color": "#fff4e0",
+    "intensity": 22.0,
+    "lightEnergy": 6.6,
+    "physicalRadiusM": 0.0260000005364418,
+    "spotAngleDeg": 20.63,
+    "spotRange": 11.5
+  },
+  "importErrors": [],
+  "measurementNote": "Frame times measured with monotonic Time.get_ticks_usec(). Godot 4.7 Metal viewport GPU timer returns 0.0 (reported as NOT_AVAILABLE). Pixel luminance reads are post-tonemap display sRGB.",
+  "mode": "standalone_smoke",
+  "passed": true,
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true,
+  "smokeExecutablePath": "/private/tmp/te-g02-detached-app/Tidehaven-TE-G02-macOS.app/Contents/MacOS/Tidehaven TE-G02"
+}

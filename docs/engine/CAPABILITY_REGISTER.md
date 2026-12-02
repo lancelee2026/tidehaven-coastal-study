@@ -48,3 +48,11 @@
 | 第一人称碰撞交互、铰链门与玩家动态灯具全流程 | `player_controller.gd`（`CharacterBody3D` 鼠标环视/WASD/Shift/碰撞/手持手电 `F`）、`world_loader.gd`（可开关铰链门 `E`）、`luminaire_system.gd`（5 类正式灯具 `1-4/P/G/Q/T/X` + `F5/F9` `user://` 存档） | VERIFIED（4/4 存取 `exactMatch=true`、全移除残光 `0.0000`、咖啡馆/杂货铺/三建筑共存零特供代码） |
 | 校准自然光/夜海雾/清漆玻璃反射、SDFGI vs VoxelGI 边界与阴影稳定性 | `lighting_env.gd`（有界自动曝光 vs `0 EV`、天气切换 SDFGI 级联刷新、夜间清漆玻璃直接高光+盒投影 `ReflectionProbe`、局部 `VoxelGI` `571.3 ms` 对照） | PARTIAL / 原生替代待验证（静止阴影 `0` 像素越界、杂货铺封墙 `4.6×` 隔离；如实披露 SDFGI 动态家具 `-0.0013` 与旋转门不重算静态体素边界，记 `ENG-11`） |
 | 单调墙钟长时性能（Apple M4 720p / 1080p / Low 档） | `benchmark_runner.gd`（`Time.get_ticks_usec()` + 原生 CPU 计时 + `pmset -g therm`）：720p 单栋 `3×60s` & 三栋昼/夜各 `60s` 均 `60.00 fps`，互动+6 次切天气 `59.94 fps`（峰值 `21.26 ms`），Low 档省 `-306 MB` VRAM；1080p 三栋晴 `60.06 fps`、单栋 6 灯夜 `57.16 fps` | PARTIAL（M4 原生达标；Godot Metal `gpuMs=0.0` API 局限；Windows/独显/核显/移动均 `NOT_RUN`） |
+
+## TE-G02 扩展（Godot 4.7.2 Forward+ 正式生产转轨与海边小屋第一阶段迁移）
+
+| 能力 | 实现与验证路径 | 当前状态与边界 |
+|---|---|---|
+| 脱离仓库独立发行管线与双端打包 | `tools/godot/sync_godot_resources.py` + `godot/export_presets.cfg` + `godot/assets/data/manifest.json`；实际导出 macOS Universal `.app`（`332 MB`）与 Windows x86_64 `.exe`（`273 MB`） | VERIFIED on macOS（已复制至 `/tmp/te-g02-detached-app/` 脱离源码启动，冒烟 5/5 存档与三场景切换通过，10× 重载零泄漏）；Windows 导出成功、实机 `NOT_RUN`；退出 7 纹理 RID 告警留档 `ENG-12` |
+| 统一物品/灯具摆放物理契约与手持手电共享 | `godot/assets/data/items_contract.json` v1.0.0 + `luminaire_system.gd:validate_placement()` + `player_controller.gd:bind_held_flashlight_contract()` | VERIFIED（9/9 合法/天空 miss/竖墙/跨面/固定吊灯/贴墙穿模/移动失败保原位/跨世界防串档全部通过，零固定高度 fallback，手持手电 100% 共享契约） |
+| 海边小屋第一阶段迁移（客厅/卧室/餐厨/门廊/坡地庭院） | `tools/godot/build_cottage_phase1_glb.py` -> `cottage_a87_phase1.glb`（415 有效网格）+ `world_loader.gd`（`HeightMapShape3D` 坡地 + 前门/卧室移门 + A8.5 实灯，零小屋特供渲染） | PARTIAL / READY_FOR_OWNER_REVIEW（真实物理走动从坡地经石阶/门廊穿前门进入客厅通过；720p 真实行走 `112.52 fps`、夜 14 灯 `79.16 fps`、三建筑回归 `118.34 fps`；1080p 夜 14 灯 `43.22 fps` 与 2 GB VRAM 记 `ENG-12`；海洋/雨窗/壁炉火焰/植被精修/猫咪保留至后续阶段） |

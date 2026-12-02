@@ -5,3 +5,13 @@ review/candidates/
 web/conversion/
 node_modules/
 .venv/
+
+# TE-G02 local standalone native build outputs (not pushed to Git)
+dist/
+godot/.godot/
+godot/assets/glb/*.import
+godot/assets/glb/*.jpg
+godot/assets/glb/*.png
+godot/assets/glb/*.jpg.import
+godot/assets/glb/*.png.import
+godot/assets/sky/*.import

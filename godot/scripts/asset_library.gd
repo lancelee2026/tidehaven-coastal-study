@@ -1,22 +1,32 @@
 extends RefCounted
 class_name AssetLibrary
 
-# Strictly validated glTF 2.0 Asset Library for TE-G01.
-# - Loads sanitized GLBs from res://assets/glb/ (zero developer-machine absolute paths).
-# - NEVER silently skips a missing assetId: fails loudly with error log + assertion.
-# - Properly frees prototype roots on dispose() -> zero leaked RIDs/ObjectDBs at exit.
+# Self-Contained glTF 2.0 / PackedScene Asset Library for TE-G02.
+# - Loads 100% from res://assets/ (ZERO repo_root or developer-machine absolute paths!).
+# - Prefers Godot native imported PackedScene via ResourceLoader.load() (works inside exported .pck!),
+#   with in-memory GLTFDocument.append_from_buffer() fallback for unimported CLI runs.
+# - NEVER silently skips a missing assetId.
+# - Properly frees cached template roots on dispose() for clean reload & exit.
 
-var repo_root: String = ""
 var catalog: Dictionary = {}
+var manifest: Dictionary = {}
 var _pack_roots: Array = []
 var templates: Dictionary = {} # assetId -> Node3D
 var import_errors: Array = []
+var glass_override_mat: StandardMaterial3D
 
-func initialize(p_repo_root: String) -> void:
-	repo_root = p_repo_root
-	var cat_path = repo_root.path_join("web/assets/te01/catalog.json")
-	catalog = JSON.parse_string(FileAccess.get_file_as_string(cat_path))
-	assert(catalog is Dictionary and catalog.size() > 0, "Failed to parse catalog.json: " + cat_path)
+func initialize() -> void:
+	import_errors.clear()
+	_build_shared_materials()
+
+	var cat_txt = FileAccess.get_file_as_string("res://assets/data/catalog.json")
+	catalog = JSON.parse_string(cat_txt)
+	assert(catalog is Dictionary and catalog.size() > 0, "Failed to parse res://assets/data/catalog.json")
+
+	if FileAccess.file_exists("res://assets/data/manifest.json"):
+		var m_parsed = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/manifest.json"))
+		if m_parsed is Dictionary:
+			manifest = m_parsed
 
 	var packs = [
 		"res://assets/glb/kit.glb",
@@ -24,21 +34,9 @@ func initialize(p_repo_root: String) -> void:
 		"res://assets/glb/luminaires.glb",
 	]
 	for res_path in packs:
-		var abs_path = ProjectSettings.globalize_path(res_path)
-		if not FileAccess.file_exists(abs_path):
-			var msg = "Missing sanitized GLB pack: " + abs_path
-			import_errors.append(msg)
-			push_error(msg)
+		var root_node = _load_glb_scene(res_path)
+		if root_node == null:
 			continue
-		var doc = GLTFDocument.new()
-		var state = GLTFState.new()
-		var err = doc.append_from_file(abs_path, state)
-		if err != OK:
-			var msg = "GLTFDocument load error (%d) on %s" % [err, res_path]
-			import_errors.append(msg)
-			push_error(msg)
-			continue
-		var root_node = doc.generate_scene(state)
 		_pack_roots.append(root_node)
 		for child in root_node.get_children():
 			var aid: String = child.name
@@ -50,12 +48,55 @@ func initialize(p_repo_root: String) -> void:
 				import_errors.append("Duplicate assetId across packs: " + aid)
 			templates[aid] = child
 
-	# Strict catalog completeness verification (ZERO silent skips!)
 	for aid in catalog.keys():
 		if not templates.has(aid):
 			var msg = "Catalog assetId missing from Godot GLB packs: " + str(aid)
 			import_errors.append(msg)
 			push_error(msg)
+
+func _build_shared_materials() -> void:
+	glass_override_mat = StandardMaterial3D.new()
+	glass_override_mat.resource_name = "TE_G02_Clear_Architectural_Glass"
+	glass_override_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass_override_mat.albedo_color = Color(0.95, 0.99, 0.99, 0.09)
+	glass_override_mat.roughness = 0.025
+	glass_override_mat.metallic = 0.04
+	glass_override_mat.metallic_specular = 0.95
+	glass_override_mat.clearcoat_enabled = true
+	glass_override_mat.clearcoat = 0.85
+	glass_override_mat.clearcoat_roughness = 0.03
+	glass_override_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+
+func _load_glb_scene(res_path: String) -> Node3D:
+	# 1. Native Godot imported PackedScene (always used in exported .pck & post-import runs!)
+	if ResourceLoader.exists(res_path):
+		var res = ResourceLoader.load(res_path)
+		if res is PackedScene:
+			var inst = res.instantiate()
+			if inst is Node3D:
+				return inst
+	# 2. Clean in-memory buffer fallback (works even from res:// without globalize_path!)
+	if not FileAccess.file_exists(res_path):
+		var msg = "Missing GLB resource: " + res_path
+		import_errors.append(msg)
+		push_error(msg)
+		return null
+	var bytes = FileAccess.get_file_as_bytes(res_path)
+	var doc = GLTFDocument.new()
+	var state = GLTFState.new()
+	var err = doc.append_from_buffer(bytes, "", state)
+	if err != OK:
+		var msg = "GLTFDocument buffer error (%d) on %s" % [err, res_path]
+		import_errors.append(msg)
+		push_error(msg)
+		return null
+	return doc.generate_scene(state)
+
+func load_monolithic_world_glb(res_path: String, fixture_emissive_out: Array) -> Node3D:
+	var root = _load_glb_scene(res_path)
+	assert(root != null, "Failed to load monolithic world GLB: " + res_path)
+	_configure_cottage_subtree(root, fixture_emissive_out)
+	return root
 
 func has_asset(asset_id: String) -> bool:
 	return templates.has(asset_id)
@@ -85,21 +126,7 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 				var mname = mat.resource_name.to_lower()
 				if "glazing" in nm or ("glass" in mname and not ("opal" in mname or "bulb" in mname or "lens" in mname or "jar" in mname or "bottle" in mname)):
 					is_glass = true
-					var gm = StandardMaterial3D.new()
-					gm.resource_name = "TE_G01_Clear_Architectural_Glass"
-					# Alpha-blended physical Fresnel clear glass:
-					# Godot preserves 100% specular reflection on alpha materials so night
-					# box-projected ReflectionProbe reflections remain crisp without frosting daylight!
-					gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-					gm.albedo_color = Color(0.95, 0.99, 0.99, 0.09)
-					gm.roughness = 0.025
-					gm.metallic = 0.04
-					gm.metallic_specular = 0.95
-					gm.clearcoat_enabled = true
-					gm.clearcoat = 0.85
-					gm.clearcoat_roughness = 0.03
-					gm.cull_mode = BaseMaterial3D.CULL_DISABLED
-					mi.set_surface_override_material(s, gm)
+					mi.set_surface_override_material(s, glass_override_mat)
 				elif "foliage" in nm or "leaf" in mname or "grass" in nm or "olive" in nm:
 					is_foliage = true
 					if mat is StandardMaterial3D:
@@ -119,10 +146,65 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		else:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-			# Explicitly distinguish static shell (contributes to SDFGI/VoxelGI) vs movable/foliage (receives GI dynamically)
 			mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC if (is_static_gi and not is_foliage) else GeometryInstance3D.GI_MODE_DYNAMIC
 	for child in node.get_children():
 		_configure_subtree(child, is_static_gi, uv_repeat)
+
+func _configure_cottage_subtree(node: Node, fixture_emissive_out: Array) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node
+		var nm = mi.name.to_lower()
+		var is_glass = false
+		var is_fixture_emit = false
+		var is_curtain = false
+		var is_ground = ("ground" in nm or "far meadow" in nm or "cove and intertidal" in nm)
+		var is_door_or_prop = ("door" in nm or "pocket" in nm or "chair" in nm or "cup" in nm or "book" in nm or "kettle" in nm or "aspidistra" in nm)
+		if mi.mesh:
+			for s in range(mi.mesh.get_surface_count()):
+				var mat = mi.get_active_material(s)
+				if mat == null:
+					continue
+				var mname = mat.resource_name.to_lower()
+				if "casement glass" in mname or "casement glass" in nm:
+					is_glass = true
+					mi.set_surface_override_material(s, glass_override_mat)
+				elif mname.begins_with("a5 light") or mname.begins_with("a85 light") or mname == "a5 bedside linen" or mname == "glass lamp":
+					is_fixture_emit = true
+					if mat is StandardMaterial3D:
+						var em: StandardMaterial3D = mat.duplicate()
+						em.emission_enabled = true
+						em.emission = Color.html("#ffe2c1")
+						em.emission_energy_multiplier = 0.0
+						mi.set_surface_override_material(s, em)
+						fixture_emissive_out.append({
+							"mat": em,
+							"nightEnergy": 0.65 if "linen" in mname else 1.25,
+						})
+				elif "curtain" in nm or "curtains_open" in mname:
+					is_curtain = true
+					if mat is StandardMaterial3D:
+						var cm: StandardMaterial3D = mat.duplicate()
+						cm.cull_mode = BaseMaterial3D.CULL_DISABLED
+						mi.set_surface_override_material(s, cm)
+				elif "leaves" in mname or "leaf" in mname or "vine" in mname or "aspidistra" in nm:
+					if mat is StandardMaterial3D:
+						var fm: StandardMaterial3D = mat.duplicate()
+						fm.cull_mode = BaseMaterial3D.CULL_DISABLED
+						if fm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:
+							fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+							fm.alpha_scissor_threshold = 0.45
+						mi.set_surface_override_material(s, fm)
+		if is_glass:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		elif is_fixture_emit or is_curtain:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		else:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if is_ground else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if is_door_or_prop else GeometryInstance3D.GI_MODE_STATIC
+	for child in node.get_children():
+		_configure_cottage_subtree(child, fixture_emissive_out)
 
 func dispose() -> void:
 	templates.clear()
@@ -130,3 +212,4 @@ func dispose() -> void:
 		if is_instance_valid(r):
 			r.free()
 	_pack_roots.clear()
+	glass_override_mat = null
