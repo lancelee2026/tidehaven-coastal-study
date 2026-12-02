@@ -1,5 +1,5 @@
 {
-  "task": "TE-G03",
+  "task": "TE-G04",
   "status": "READY_FOR_OWNER_REVIEW",
   "overallProjectStatus": "PARTIAL",
   "engineLocked": {
@@ -7,34 +7,37 @@
     "renderer": "Forward+ (Metal 4.0 on macOS M4)"
   },
   "goals": {
-    "G1": "PARTIAL (global daylight/night lighting recalibrated with zero hidden fills; detached macOS .app M4 720p High Cottage 60s 57.83 fps, 1080p Medium Shore Day 59.46 fps, 1080p Medium Rain Night+Hearth 46.46 fps, VRAM reduced from 2090 MB to 1550 MB; Windows/low-end/mobile NOT_RUN)",
-    "G2": "PARTIAL (A6 textiles, A8.7 cleanup PROP-08..14, A7 coastal ocean+foam, A8 tri-blend terrain & 1587 MultiMesh outdoors with weathered coastal granite rocks, 3D roof-occluded rain, realistic rainy windows, 7-tongue hearth fireplace, and 5-track CC0 spatial audio integrated; awaiting final owner aesthetic sign-off)",
-    "G3": "READY_FOR_OWNER_REVIEW (100% res:// self-contained packaging, open/closed door leaf collision fixed across all buildings, unified shaders/lighting/audio/items_contract 9/9 passing across Cottage, Cafe, Grocery, and 3-Building Coexist)"
+    "G1": "PARTIAL (C0 bedroom day auto-lamps-off 0.3730, living 0.4275; matched 3-building night 144.68 fps proving zero G03 regression; Cat ON vs OFF 1080p Med day 57.24 vs 58.02 fps, night 48.80 vs 52.40 fps; 720p High day 57.84 vs 57.94 fps, night 57.56 vs 59.68 fps; 10-min soak 600.0s / 138.44 fps / zero leak; Windows/low-end/mobile NOT_RUN; Metal GPU timer NOT_AVAILABLE)",
+    "G2": "PARTIAL (legal BlenderKit Royalty-Free realistic domestic tabby cat with 32 IK bones, 9 baked skeletal clips, zero import errors, CC0 purr/chirp audio, natural living rhythm, gentle petting, hearth/window companion atmosphere; WET-01 and PROP-07 preserved OPEN; awaiting final owner aesthetic sign-off)",
+    "G3": "READY_FOR_OWNER_REVIEW (reusable CatCompanion.tscn + cat_companion.gd + cat_archetype.json with zero cottage hardcoding, native NavigationRegion3D/NavigationLink3D door-state sync, 12/12 interaction tests, Cafe cross-building reuse, 9/9 placement contract & G03 full regression passing)"
   },
   "previousBaselines": {
+    "g03PublicCommit": "8ff30e4d5a01e56c25d356e7a64cfd9836d18005",
+    "g03LocalCommit": "c5ceb24f6a91f59d90bddb3b50569d10e5efa678",
     "g02PublicCommit": "1bf60d0",
-    "g02LocalCommit": "c780ad2",
     "g01PublicCommit": "ad7ea8055eb72d43dcfeca051d1b1867625e5763"
   },
   "standaloneArtifactsLocalOnly": {
-    "macosApp": "dist/Tidehaven-TE-G03-macOS.app",
-    "macosAppSizeMB": 279,
+    "macosApp": "dist/Tidehaven-TE-G04-macOS.app",
+    "macosAppSizeMB": 281,
     "macosDetachedSmokeVerified": true,
-    "windowsExe": "dist/Tidehaven-TE-G03-Windows.exe",
-    "windowsExeSizeMB": 221,
+    "windowsExe": "dist/Tidehaven-TE-G04-Windows.exe",
+    "windowsExeSizeMB": 223,
     "windowsRuntimeStatus": "NOT_RUN"
   },
   "playtest": {
-    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G03/dist/Tidehaven-TE-G03-macOS.app",
+    "macosStandaloneCmd": "open /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G04/dist/Tidehaven-TE-G04-macOS.app",
     "godotCliCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
-    "frozenG02App": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G02/dist/Tidehaven-TE-G02-macOS.app"
+    "frozenG03App": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G03/dist/Tidehaven-TE-G03-macOS.app"
   },
   "screenshots": [
-    "handoff/screenshots/te-g03/01-cottage-living-day-high-med-low.jpg",
-    "handoff/screenshots/te-g03/02-cottage-living-rain-night.jpg",
-    "handoff/screenshots/te-g03/03-cottage-bedroom-and-hearth-on-off.jpg",
-    "handoff/screenshots/te-g03/04-cottage-ocean-courtyard-weather.jpg",
-    "handoff/screenshots/te-g03/05-rain-window-and-regressions.jpg"
+    "handoff/screenshots/te-g04/01-cat-closeup-day-night.jpg",
+    "handoff/screenshots/te-g04/02-cat-walk-sit-rest-sleep.jpg",
+    "handoff/screenshots/te-g04/03-cat-petting-interaction.jpg",
+    "handoff/screenshots/te-g04/04-cat-hearth-and-window-companion.jpg",
+    "handoff/screenshots/te-g04/05-cat-cross-building-and-cottage-overview.jpg"
   ],
-  "auditDoc": "docs/engine/TE-G03-AUDIT.md"
+  "video": "handoff/videos/te-g04-cat-companion.mp4",
+  "audioSample": "handoff/audio/te-g04-ambience-and-cat-sample.mp3",
+  "auditDoc": "docs/engine/TE-G04-AUDIT.md"
 }

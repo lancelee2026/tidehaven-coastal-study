@@ -29,8 +29,9 @@ var hearth_fire_mat: ShaderMaterial = null
 
 var current_weather: String = "day"
 var gi_mode: String = "sdfgi" # "sdfgi", "voxelgi"
-var quality_tier: String = "high" # "high", "medium", "low"
+var quality_tier: String = "medium" # TE-G04 recommended default: 1080p Medium / 720p High
 var lock_exposure: bool = false
+var sdfgi_flush_on_weather: bool = false # C0 ablated: toggling SDFGI off/on caused 50ms spikes; keep false unless night-residual requires flush!
 var fixed_lights: Array = [] # [{light: Light3D, baseEnergy: float, buildingId: String}]
 var fixture_emissive_mats: Array = [] # [{mat: StandardMaterial3D, nightEnergy: float}]
 var refl_probes: Array = []  # [ReflectionProbe]
@@ -106,10 +107,10 @@ func setup() -> void:
 
 	cam_attrs = CameraAttributesPractical.new()
 	cam_attrs.auto_exposure_enabled = true
-	cam_attrs.auto_exposure_scale = 0.30
+	cam_attrs.auto_exposure_scale = 0.34
 	cam_attrs.auto_exposure_speed = 3.2
 	cam_attrs.auto_exposure_min_sensitivity = 115.0
-	cam_attrs.auto_exposure_max_sensitivity = 300.0
+	cam_attrs.auto_exposure_max_sensitivity = 360.0
 	world_env.camera_attributes = cam_attrs
 	add_child(world_env)
 
@@ -247,12 +248,12 @@ func set_weather(mode_id: String) -> void:
 
 	env_res.sky = sky_mats[mode_id]
 	if mode_id == "day":
-		env_res.background_energy_multiplier = 0.92
+		env_res.background_energy_multiplier = 0.94
 		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-		env_res.ambient_light_sky_contribution = 0.85
-		env_res.ambient_light_energy = 1.12
+		env_res.ambient_light_sky_contribution = 0.88
+		env_res.ambient_light_energy = 1.24
 		env_res.sdfgi_read_sky_light = true
-		env_res.sdfgi_energy = 1.55
+		env_res.sdfgi_energy = 1.65
 		env_res.fog_density = 0.0018
 		env_res.fog_light_color = Color(0.64, 0.75, 0.82)
 		env_res.fog_light_energy = 0.75
@@ -291,8 +292,8 @@ func set_weather(mode_id: String) -> void:
 		sun_light.light_angular_distance = 1.4
 		sun_light.shadow_enabled = true
 
-	# Flush SDFGI cascades cleanly on weather switch (prevents residual day irradiance at night!)
-	if gi_mode == "sdfgi":
+	# C0 ablated SDFGI flush toggle (only flush cascades when explicitly requested for A/B testing)
+	if gi_mode == "sdfgi" and sdfgi_flush_on_weather:
 		env_res.sdfgi_enabled = false
 		env_res.sdfgi_enabled = true
 
@@ -379,7 +380,7 @@ func trigger_probe_refresh() -> void:
 	for p in refl_probes:
 		if is_instance_valid(p):
 			p.update_mode = ReflectionProbe.UPDATE_ALWAYS
-	_probe_refresh_frames = 3
+	_probe_refresh_frames = 1
 
 func refresh_reflection_probes() -> void:
 	trigger_probe_refresh()

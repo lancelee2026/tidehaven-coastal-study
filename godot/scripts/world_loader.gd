@@ -44,6 +44,9 @@ var sea_window_anchor: Vector3 = Vector3(-0.35, 4.10, -2.52)
 var seating_spots: Array = []
 var outdoors_summary: Dictionary = {}
 var _cottage_stone_ref_mat: StandardMaterial3D = null
+var door_nav_links: Dictionary = {} # door_id -> NavigationLink3D
+var active_cat_anchors: Array = []
+var active_cat_hazards: Array = []
 
 func setup(p_library, p_lighting) -> void:
 	library = p_library
@@ -66,6 +69,9 @@ func clear_all() -> void:
 	sea_window_open = false
 	seating_spots.clear()
 	outdoors_summary.clear()
+	door_nav_links.clear()
+	active_cat_anchors.clear()
+	active_cat_hazards.clear()
 	for c in get_children():
 		remove_child(c)
 		c.free()
@@ -165,6 +171,9 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	# 8. Hook BOTH interactive doors with ALWAYS-ENABLED real leaf-position collision!
 	_setup_cottage_doors(bld_root, glb_root, def.get("doors", []))
 
+	# 8b. Build native Godot NavigationRegion3D + door-linked NavigationLink3D for reusable animal companions!
+	_build_cottage_navigation(bld_root, def)
+
 	# 9. Build E3 Layered Hearth Fireplace (7-tongue flame + rising embers + warm light, H toggle)
 	if def.has("hearth"):
 		_build_cottage_hearth(bld_root, def["hearth"])
@@ -212,24 +221,14 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 			bld_root.add_child(pt)
 			lighting.register_fixed_light(pt, base_e, world_id)
 
-	# 11. Per-room Box-Projected ReflectionProbes + optional VoxelGI
+	# 11. Per-room Box-Projected ReflectionProbes (unified public probe contract) + optional VoxelGI
 	var probes: Array = []
 	for rm in def.get("rooms", []):
 		var rmin = Vector3(float(rm["min"][0]), float(rm["min"][1]), float(rm["min"][2]))
 		var rmax = Vector3(float(rm["max"][0]), float(rm["max"][1]), float(rm["max"][2]))
 		var rc = (rmin + rmax) * 0.5
 		var rs = (rmax - rmin)
-		var probe = ReflectionProbe.new()
-		probe.name = world_id + "_" + str(rm["id"]) + "_ReflProbe"
-		probe.position = rc
-		probe.size = rs + Vector3(0.2, 0.25, 0.2)
-		probe.box_projection = true
-		probe.interior = false
-		probe.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
-		probe.enable_shadows = true
-		probe.intensity = 1.0
-		probe.max_distance = 18.0
-		probe.update_mode = ReflectionProbe.UPDATE_ONCE
+		var probe = _create_room_reflection_probe(world_id + "_" + str(rm["id"]) + "_ReflProbe", rc, rs + Vector3(0.2, 0.25, 0.2), bool(rm.get("windowless", false)))
 		bld_root.add_child(probe)
 		lighting.register_reflection_probe(probe)
 		probes.append(probe)
@@ -516,8 +515,15 @@ func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
 					node.set_surface_override_material(si, rw_mat)
 					node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				elif smat is StandardMaterial3D:
+					if "curtain" in nm_low or "curtain" in mname or "sheer" in mname:
+						var cdup: StandardMaterial3D = smat.duplicate()
+						cdup.render_priority = 4 # Always draw interior sheer curtains IN FRONT of exterior rain glass!
+						node.set_surface_override_material(si, cdup)
 					if mname == "footing" and _cottage_stone_ref_mat == null:
 						_cottage_stone_ref_mat = smat
+					# Prevent thin translucent cloth/glass lampshades from casting harsh self-shadow stripes
+					if "shade" in mname or "shade" in nm_low or ("lamp" in nm_low and ("bedside" in nm_low or "table" in nm_low or "reading" in nm_low)):
+						node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 					# Guarantee zero accidental night glow on non-lamp foliage / wood / props
 					if not ("lamp" in mname or "bulb" in mname or "shade" in mname or "window light" in mname or "candle" in mname or "ember" in mname):
 						if smat.emission_enabled and smat.emission_energy_multiplier > 0.0:
@@ -996,6 +1002,10 @@ func _apply_door_state(d: Dictionary) -> void:
 	else:
 		if is_instance_valid(d["pivot"]):
 			d["pivot"].rotation.y = d["openYaw"] if bool(d["isOpen"]) else d["closedYaw"]
+	# Live door-state navigation sync: closed door immediately disables NavigationLink3D (zero rebake hitch!)
+	var did = str(d.get("id", ""))
+	if door_nav_links.has(did) and is_instance_valid(door_nav_links[did]):
+		door_nav_links[did].enabled = bool(d["isOpen"])
 
 func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String) -> Dictionary:
 	var instances: Array = def["instances"].duplicate(true)
@@ -1109,16 +1119,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 	var rcenter = (rmin + rmax) * 0.5
 	var rsize = (rmax - rmin)
 
-	var probe = ReflectionProbe.new()
-	probe.name = world_id + "_ReflProbe"
-	probe.position = Vector3(rcenter.x, 1.55, rcenter.z)
-	probe.size = rsize + Vector3(0.15, 0.25, 0.15)
-	probe.box_projection = true
-	probe.interior = true
-	probe.enable_shadows = true
-	probe.intensity = 1.0
-	probe.max_distance = 18.0
-	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	var probe = _create_room_reflection_probe(world_id + "_ReflProbe", Vector3(rcenter.x, 1.55, rcenter.z), rsize + Vector3(0.15, 0.25, 0.15), bool(def.get("windowless", false)))
 	bld_root.add_child(probe)
 	lighting.register_reflection_probe(probe)
 
@@ -1142,7 +1143,27 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		"voxelGI": vgi,
 	}
 	mounted_buildings.append(rec)
+	if mounted_buildings.size() == 1:
+		_build_modular_navigation(bld_root, world_id, def)
 	return rec
+
+func _create_room_reflection_probe(pname: String, pos: Vector3, sz: Vector3, windowless: bool) -> ReflectionProbe:
+	# Unified Public ReflectionProbe Contract (TE-G04 G03-DIFF-02):
+	# - Windowed sunlit rooms (Cottage, Cafe, Grocery): interior=false + AMBIENT_ENVIRONMENT so sky/SDFGI
+	#   daylight enters naturally while box-projected local specular reflections stay accurate.
+	# - Strictly windowless enclosed rooms: interior=true to isolate sky ambient.
+	var probe = ReflectionProbe.new()
+	probe.name = pname
+	probe.position = pos
+	probe.size = sz
+	probe.box_projection = true
+	probe.interior = windowless
+	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED if windowless else ReflectionProbe.AMBIENT_ENVIRONMENT
+	probe.enable_shadows = true
+	probe.intensity = 0.88
+	probe.max_distance = 18.0
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	return probe
 
 func _surface_type_for_asset(aid: String) -> String:
 	match aid:
@@ -1323,3 +1344,146 @@ func update_wind(dt: float) -> void:
 		if is_instance_valid(f["node"]):
 			f["node"].rotation.x = f["baseX"] + sin(wind_time * 1.62 + f["phase"]) * amp * 0.65
 			f["node"].rotation.z = f["baseZ"] + sin(wind_time * 1.29 + f["phase"] * 0.71) * amp
+
+func _make_nav_region_from_rects(rname: String, rects: Array, sample_terrain: bool = false) -> NavigationRegion3D:
+	# Builds a clean, deterministic native Godot NavigationRegion3D from verified non-overlapping floor/ground rects.
+	# Adjacent touching rects share exact vertices so NavigationServer3D merges edges automatically!
+	var reg = NavigationRegion3D.new()
+	reg.name = rname
+	var nm = NavigationMesh.new()
+	var verts := PackedVector3Array()
+	var vert_map: Dictionary = {}
+	var polys: Array = []
+	for r in rects:
+		var x0 = float(r[0]); var x1 = float(r[1])
+		var z0 = float(r[2]); var z1 = float(r[3])
+		var y_def = float(r[4])
+		var pts = [
+			Vector3(x0, sample_bed_height(x0, z0) if sample_terrain else y_def, z0),
+			Vector3(x1, sample_bed_height(x1, z0) if sample_terrain else y_def, z0),
+			Vector3(x1, sample_bed_height(x1, z1) if sample_terrain else y_def, z1),
+			Vector3(x0, sample_bed_height(x0, z1) if sample_terrain else y_def, z1),
+		]
+		var pidx := PackedInt32Array()
+		for p in pts:
+			var k = "%d_%d_%d" % [int(round(p.x * 1000.0)), int(round(p.y * 1000.0)), int(round(p.z * 1000.0))]
+			if not vert_map.has(k):
+				vert_map[k] = verts.size()
+				verts.append(p)
+			pidx.append(int(vert_map[k]))
+		polys.append(pidx)
+	nm.set_vertices(verts)
+	for p in polys:
+		nm.add_polygon(p)
+	reg.navigation_mesh = nm
+	return reg
+
+func _add_door_nav_link(parent: Node3D, link_name: String, door_id: String, p_start: Vector3, p_end: Vector3) -> NavigationLink3D:
+	var lnk = NavigationLink3D.new()
+	lnk.name = link_name
+	lnk.bidirectional = true
+	lnk.start_position = p_start
+	lnk.end_position = p_end
+	var init_open = true
+	for d in interactive_doors:
+		if str(d.get("id", "")) == door_id:
+			init_open = bool(d.get("isOpen", true))
+			break
+	lnk.enabled = init_open
+	parent.add_child(lnk)
+	if door_id != "":
+		door_nav_links[door_id] = lnk
+	return lnk
+
+func _build_cottage_navigation(bld_root: Node3D, def: Dictionary) -> void:
+	var fy = float(def.get("floorY", 2.68))
+	var nav_root = Node3D.new()
+	nav_root.name = "CottageNavigation"
+	bld_root.add_child(nav_root)
+
+	# Island 1: Living / Dining / Kitchen / Hearth-Approach clear floor corridors.
+	# Built as a T-junction-free rectilinear grid with exact shared vertices so NavigationServer3D
+	# merges every interior polygon edge reliably across the entire living/hearth/sea-window floor!
+	var x_cuts = [-8.95, -8.10, -7.15, -5.30, -4.30, -1.05]
+	var z_cuts = [-6.05, -4.15, -3.80, -2.95, -1.25, -0.45]
+	# Each cell (ix, iz) enabled if it lies inside any clear walkable zone
+	var living_zones = [
+		[-8.10, -4.30, -3.80, -0.45], # Main living rug & front doorway vestibule
+		[-4.30, -1.05, -2.95, -1.25], # Sea window & sofa companion zone
+		[-5.30, -4.30, -6.05, -3.80], # Passage south of coffee table toward kitchen
+		[-8.10, -7.15, -6.05, -3.80], # Warm hearth stone mat (strictly >=0.75m from firebox)
+		[-8.95, -8.10, -4.15, -2.95], # Bedroom pocket doorway east approach (exact shared edge!)
+	]
+	var living_rects: Array = []
+	for ix in range(x_cuts.size() - 1):
+		for iz in range(z_cuts.size() - 1):
+			var cx = 0.5 * (x_cuts[ix] + x_cuts[ix + 1])
+			var cz = 0.5 * (z_cuts[iz] + z_cuts[iz + 1])
+			var inside = false
+			for lz in living_zones:
+				if cx >= float(lz[0]) and cx <= float(lz[1]) and cz >= float(lz[2]) and cz <= float(lz[3]):
+					inside = true
+					break
+			if inside:
+				living_rects.append([x_cuts[ix], x_cuts[ix + 1], z_cuts[iz], z_cuts[iz + 1], fy])
+	nav_root.add_child(_make_nav_region_from_rects("Nav_CottageLiving", living_rects, false))
+
+	# Island 2: Bedroom interior clear floor (separated by bedroom pocket door!)
+	var bed_rects = [
+		[-11.30, -9.40, -4.35, -2.55, fy],
+	]
+	nav_root.add_child(_make_nav_region_from_rects("Nav_CottageBedroom", bed_rects, false))
+
+	# Island 3: Wooden Front Porch Deck (separated by front hinged door!)
+	var porch_rects = [
+		[-7.65, -4.45, 0.45, 2.75, fy],
+	]
+	nav_root.add_child(_make_nav_region_from_rects("Nav_CottagePorch", porch_rects, false))
+
+	# Island 4: Dry Sloped Courtyard Garden (strictly clear of deep water!)
+	var yard_rects = [
+		[-9.60, -6.60, 4.00, 7.00, 2.25],
+		[-6.60, -3.40, 4.00, 7.00, 2.15],
+	]
+	nav_root.add_child(_make_nav_region_from_rects("Nav_CottageCourtyard", yard_rects, true))
+
+	# Live door-linked NavigationLink3D bridges (closing a door disables its link instantly!)
+	_add_door_nav_link(nav_root, "NavLink_BedroomDoor", "cottage_bedroom_door", Vector3(-8.45, fy, -3.55), Vector3(-9.75, fy, -3.55))
+	_add_door_nav_link(nav_root, "NavLink_FrontDoor", "cottage_front_door", Vector3(-6.48, fy, -0.58), Vector3(-6.48, fy, 0.65))
+	_add_door_nav_link(nav_root, "NavLink_PorchSteps", "", Vector3(-6.60, fy, 2.65), Vector3(-6.60, sample_bed_height(-6.60, 4.15), 4.15))
+
+	# Named safe rest & companion anchors (data-driven for CatCompanion!)
+	active_cat_anchors = [
+		{"id": "living_rug_center", "pos": [-5.15, fy, -2.25], "yaw": -0.75, "tags": ["spawn", "indoor", "sunspot"]},
+		{"id": "sea_window_floor", "pos": [-1.65, fy, -2.15], "yaw": -1.55, "tags": ["indoor", "window", "sunspot"]},
+		{"id": "hearth_mat", "pos": [-8.02, fy, -4.95], "yaw": 1.65, "tags": ["indoor", "hearth"]},
+		{"id": "living_entry_mat", "pos": [-6.45, fy, -1.15], "yaw": 0.0, "tags": ["indoor"]},
+		{"id": "bedroom_rug", "pos": [-10.20, fy, -3.65], "yaw": -1.15, "tags": ["indoor", "bedroom"]},
+		{"id": "porch_sunspot", "pos": [-5.45, fy, 1.85], "yaw": 2.65, "tags": ["porch", "sunspot"]},
+		{"id": "courtyard_lawn", "pos": [-6.40, sample_bed_height(-6.40, 5.10), 5.10], "yaw": 2.90, "tags": ["outdoor", "sunspot"]},
+	]
+	active_cat_hazards = [
+		{"center": Vector3(-8.81, fy, -5.83), "radius": 0.72, "label": "hearth_firebox"},
+	]
+
+func _build_modular_navigation(bld_root: Node3D, world_id: String, _def: Dictionary) -> void:
+	# Generic navigation builder for Cafe / Grocery cross-building companion reuse (ZERO cat code changes!)
+	var nav_root = Node3D.new()
+	nav_root.name = world_id + "_Navigation"
+	bld_root.add_child(nav_root)
+	var indoor_rects = [
+		[-2.40, 2.20, -2.20, 2.20, 0.0],
+	]
+	var patio_rects = [
+		[-2.60, 2.60, 3.60, 6.20, 0.0],
+	]
+	nav_root.add_child(_make_nav_region_from_rects("Nav_ModularIndoor", indoor_rects, false))
+	nav_root.add_child(_make_nav_region_from_rects("Nav_ModularPatio", patio_rects, false))
+	var first_door = str(interactive_doors[0]["id"]) if not interactive_doors.is_empty() else ""
+	_add_door_nav_link(nav_root, "NavLink_EntryDoor", first_door, Vector3(0.0, 0.0, 2.05), Vector3(0.0, 0.0, 3.75))
+	active_cat_anchors = [
+		{"id": world_id + "_indoor_center", "pos": [-0.85, 0.0, 0.45], "yaw": 0.5, "tags": ["spawn", "indoor", "sunspot"]},
+		{"id": world_id + "_window_spot", "pos": [1.35, 0.0, -1.10], "yaw": -0.8, "tags": ["indoor", "window"]},
+		{"id": world_id + "_patio_spot", "pos": [0.95, 0.0, 4.85], "yaw": 2.8, "tags": ["outdoor", "sunspot"]},
+	]
+	active_cat_hazards = []

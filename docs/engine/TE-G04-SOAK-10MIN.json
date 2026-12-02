@@ -1,0 +1,562 @@
+{
+  "catEnabled": true,
+  "coldLoadTimeMs": 1771,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "soak",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true,
+  "soak10Min": {
+    "avgFps": 138.44,
+    "catFinalDebug": {
+      "animationsAvailable": [
+        "idle",
+        "pet_reaction",
+        "rest",
+        "sit",
+        "sleep",
+        "stand_up",
+        "turn_left",
+        "turn_right",
+        "walk"
+      ],
+      "catId": "tidehaven_cat_01",
+      "currentAnim": "walk",
+      "lastAnchorId": "living_rug_center",
+      "onFloor": true,
+      "pos": [
+        -6.13,
+        2.68,
+        -1.5
+      ],
+      "state": "roam",
+      "stats": {
+        "blockedPathReplans": 0,
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 67.067,
+        "pathRequests": 15,
+        "petAccepted": 0,
+        "petAttempts": 0,
+        "petRejected": 0,
+        "stateTransitions": 48,
+        "stuckRecoveries": 4,
+        "visitedAnchors": {
+          "bedroom_rug": 1,
+          "hearth_mat": 2,
+          "living_entry_mat": 3,
+          "living_rug_center": 3,
+          "sea_window_floor": 2
+        },
+        "visitedStates": {
+          "approach": 1,
+          "idle": 9,
+          "rest": 8,
+          "roam": 14,
+          "sit": 5,
+          "sleep": 3,
+          "stand_up": 8
+        }
+      },
+      "worldScope": "cottage",
+      "yaw": 2.38
+    },
+    "elapsedSec": 600.0,
+    "frames": 83059,
+    "samples": [
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.58,
+          2.68,
+          2.84
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 5.782,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 2,
+        "sec": 30,
+        "stateTransitions": 5,
+        "stuckRecoveries": 1,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -1.88,
+          2.68,
+          -2.08
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 13.991,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 2,
+        "sec": 60,
+        "stateTransitions": 6,
+        "stuckRecoveries": 1,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -1.88,
+          2.68,
+          -2.08
+        ],
+        "catState": "sleep",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 13.991,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 2,
+        "sec": 90,
+        "stateTransitions": 7,
+        "stuckRecoveries": 1,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -2.0,
+          2.68,
+          -2.1
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 14.089,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 3,
+        "sec": 120,
+        "stateTransitions": 9,
+        "stuckRecoveries": 1,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.56,
+          2.68,
+          2.16
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 22.123,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 4,
+        "sec": 150,
+        "stateTransitions": 11,
+        "stuckRecoveries": 1,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -4.14,
+          2.68,
+          -1.34
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 28.702,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3873,
+          "vramBytes": 1694236672,
+          "vramMB": 1615.8
+        },
+        "onFloor": true,
+        "pathRequests": 5,
+        "sec": 180,
+        "stateTransitions": 14,
+        "stuckRecoveries": 2,
+        "weather": "overcast"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -4.08,
+          2.68,
+          -1.62
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 33.364,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3870,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 6,
+        "sec": 210,
+        "stateTransitions": 17,
+        "stuckRecoveries": 2,
+        "weather": "overcast"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.22,
+          2.68,
+          -1.2
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 35.552,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3870,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 6,
+        "sec": 240,
+        "stateTransitions": 19,
+        "stuckRecoveries": 2,
+        "weather": "overcast"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.22,
+          2.68,
+          -1.2
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 35.552,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3870,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 6,
+        "sec": 270,
+        "stateTransitions": 20,
+        "stuckRecoveries": 2,
+        "weather": "overcast"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -7.96,
+          2.68,
+          -4.72
+        ],
+        "catState": "sleep",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 39.533,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 7,
+        "sec": 300,
+        "stateTransitions": 23,
+        "stuckRecoveries": 2,
+        "weather": "night"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -7.96,
+          2.68,
+          -4.72
+        ],
+        "catState": "sleep",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 39.533,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 7,
+        "sec": 330,
+        "stateTransitions": 23,
+        "stuckRecoveries": 2,
+        "weather": "night"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -2.52,
+          2.68,
+          -2.38
+        ],
+        "catState": "sit",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 45.541,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 8,
+        "sec": 360,
+        "stateTransitions": 26,
+        "stuckRecoveries": 3,
+        "weather": "night"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.22,
+          2.68,
+          -1.22
+        ],
+        "catState": "idle",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 49.461,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 10,
+        "sec": 390,
+        "stateTransitions": 32,
+        "stuckRecoveries": 4,
+        "weather": "night"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -9.96,
+          2.68,
+          -3.6
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 54.169,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 11,
+        "sec": 420,
+        "stateTransitions": 34,
+        "stuckRecoveries": 4,
+        "weather": "night"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -7.0,
+          2.68,
+          -2.52
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 59.79,
+        "mem": {
+          "drawCalls": 2313,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1750810624,
+          "vramMB": 1669.7
+        },
+        "onFloor": true,
+        "pathRequests": 13,
+        "sec": 450,
+        "stateTransitions": 38,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.48,
+          2.68,
+          -3.28
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 64.395,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1577943040,
+          "vramMB": 1504.8
+        },
+        "onFloor": true,
+        "pathRequests": 14,
+        "sec": 480,
+        "stateTransitions": 41,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -5.34,
+          2.68,
+          -2.4
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 65.835,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1577943040,
+          "vramMB": 1504.8
+        },
+        "onFloor": true,
+        "pathRequests": 14,
+        "sec": 510,
+        "stateTransitions": 42,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -5.34,
+          2.68,
+          -2.4
+        ],
+        "catState": "sleep",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 65.835,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1577943040,
+          "vramMB": 1504.8
+        },
+        "onFloor": true,
+        "pathRequests": 14,
+        "sec": 540,
+        "stateTransitions": 44,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -5.34,
+          2.68,
+          -2.4
+        ],
+        "catState": "rest",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 65.835,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1577943040,
+          "vramMB": 1504.8
+        },
+        "onFloor": true,
+        "pathRequests": 14,
+        "sec": 570,
+        "stateTransitions": 45,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      },
+      {
+        "blockedPathReplans": 0,
+        "catPos": [
+          -6.12,
+          2.68,
+          -1.5
+        ],
+        "catState": "roam",
+        "chirpsPlayed": 0,
+        "distanceWalkedM": 67.067,
+        "mem": {
+          "drawCalls": 535,
+          "nodes": 669,
+          "objects": 3871,
+          "vramBytes": 1577943040,
+          "vramMB": 1504.8
+        },
+        "onFloor": true,
+        "pathRequests": 15,
+        "sec": 600,
+        "stateTransitions": 48,
+        "stuckRecoveries": 4,
+        "weather": "day"
+      }
+    ],
+    "wallMs": {
+      "avg": 7.22,
+      "max": 235.5,
+      "n": 83059,
+      "p50": 6.94,
+      "p95": 7.68,
+      "p99": 16.9
+    }
+  }
+}

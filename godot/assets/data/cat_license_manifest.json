@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "assetName": "Domestic cat (rigged)",
+    "author": "Paweł Wałasiewicz",
+    "platform": "BlenderKit (Free Plan)",
+    "assetBaseId": "6b3bbcc7-db99-4424-9436-8e6678ee9354",
+    "assetVersionId": "731d9ed6-cbe6-4ab5-b9cc-105f021457ba",
+    "pageUrl": "https://www.blenderkit.com/asset-gallery-detail/6b3bbcc7-db99-4424-9436-8e6678ee9354/",
+    "downloadApiUrl": "https://www.blenderkit.com/api/v1/downloads/135f4faf-ca8d-43dd-a744-a8d343fbc770/",
+    "licenseName": "BlenderKit Royalty-Free License",
+    "licenseUrl": "https://www.blenderkit.com/docs/licenses/",
+    "commercialGameUsePermitted": true,
+    "attributionRequired": false,
+    "attributionProvided": "Domestic cat (rigged) by Paweł Wałasiewicz via BlenderKit Royalty-Free",
+    "publicSourceModelRedistributionAllowed": false,
+    "expectedSourceSha256": "db053bd34b7397f536c040dbd56cab17daba91c4609b7a998189f1131df66a1b"
+  },
+  "verifiedSourceSha256": "db053bd34b7397f536c040dbd56cab17daba91c4609b7a998189f1131df66a1b",
+  "sourceMatchesExpected": true,
+  "builtGlbPathLocalOnly": "godot/assets/glb/cat_domestic_tabby.glb",
+  "builtGlbSha256": "01c53a092404e09e3be42b473c2e671ad4a15ac654593c34d11b1d28f5c5277b",
+  "builtGlbMB": 1.438,
+  "buildAudit": {
+    "bodyVertices": 9024,
+    "bodyPolygons": 9008,
+    "eyeVertices": 1928,
+    "armatureBones": 32,
+    "restDimensionsM": {
+      "widthX": 0.1023,
+      "lengthY": 0.527,
+      "heightZ": 0.3005,
+      "originalMinZ": 0.0001
+    },
+    "clipsExported": [
+      "idle",
+      "walk",
+      "turn_left",
+      "turn_right",
+      "sit",
+      "rest",
+      "sleep",
+      "stand_up",
+      "pet_reaction"
+    ],
+    "clipFrames": {
+      "idle": 96,
+      "walk": 24,
+      "turn_left": 20,
+      "turn_right": 20,
+      "sit": 72,
+      "rest": 96,
+      "sleep": 120,
+      "stand_up": 18,
+      "pet_reaction": 58
+    },
+    "walkStrideM": 0.34,
+    "outputGlbBytes": 1508000,
+    "sanitizedImages": [
+      {
+        "index": 0,
+        "name": "cat_eye_512",
+        "origFormat": "PNG",
+        "origMode": "RGBA",
+        "origMime": "image/png",
+        "origBytes": 34461,
+        "sanitizedMime": "image/png",
+        "sanitizedBytes": 25585,
+        "dimensions": [
+          512,
+          512
+        ],
+        "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+      },
+      {
+        "index": 1,
+        "name": "cat_tabby_coat_1024",
+        "origFormat": "PNG",
+        "origMode": "RGB",
+        "origMime": "image/png",
+        "origBytes": 1075795,
+        "sanitizedMime": "image/jpeg",
+        "sanitizedBytes": 258894,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+      }
+    ]
+  },
+  "reproducibleFetchCommand": "python3 tools/godot/fetch_and_build_cat_asset.py",
+  "legalDistributionNote": "Per BlenderKit Royalty-Free License, the compiled game build (.app/.exe) legally bundles the derived character asset for commercial/personal game distribution, while the standalone raw .blend/.glb source model is intentionally excluded from the public GitHub repository and reproducibly fetched directly from BlenderKit by authorized developers."
+}

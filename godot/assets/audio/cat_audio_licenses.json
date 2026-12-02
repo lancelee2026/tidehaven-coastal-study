@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "license": "CC0-1.0",
+  "generator": "tools/godot/generate_cat_audio.py",
+  "files": {
+    "cat_purr.wav": {
+      "bytes": 264644,
+      "sha256": "90b9a90777a5918e4a312232d462e0de0b53bf4a04b187712327b05e064b9c31",
+      "sampleRateHz": 22050,
+      "channels": 1,
+      "license": "CC0-1.0",
+      "origin": "Original deterministic procedural audio synthesized by tools/godot/generate_cat_audio.py (NOT an external field recording)",
+      "description": "6.0 s seamless warm 26 Hz feline purr loop"
+    },
+    "cat_chirp.wav": {
+      "bytes": 27386,
+      "sha256": "3b17a05bc820644e8e982030f769cdbe8a02e1045a07bb0a87cc386a3facf1ed",
+      "sampleRateHz": 22050,
+      "channels": 1,
+      "license": "CC0-1.0",
+      "origin": "Original deterministic procedural audio synthesized by tools/godot/generate_cat_audio.py (NOT an external field recording)",
+      "description": "0.62 s soft affectionate feline greeting trill"
+    }
+  }
+}

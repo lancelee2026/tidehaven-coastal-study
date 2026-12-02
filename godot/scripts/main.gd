@@ -1,14 +1,15 @@
 extends Node3D
 
-# TE-G03 · 海边小屋完整环境生产与生活体验 · Godot 4.7.2 Forward+ Entry (res:// ONLY).
+# TE-G04 · 海边小屋猫咪陪伴正式生产与环境收口 · Godot 4.7.2 Forward+ Entry (res:// ONLY).
 # Interactive Controls:
 #   Left-Click = mouse look (ESC release) | WASD = walk | Shift = sprint
-#   E = interact with door or sea window | H = toggle hearth fireplace | C = sit / stand
+#   E = pet cat (when looking nearby) OR open/close door & sea window | B = pet cat directly
+#   H = toggle hearth fireplace | C = sit / stand (cat may come rest nearby!)
 #   R = cycle weather (day / overcast / night rainstorm) | L = fixed lights
 #   U = quality tier (High / Medium / Low) | V = toggle SDFGI / VoxelGI | O = lock 0 EV
 #   M = mute audio | - / = = audio volume | F = held flashlight (shared contract) | K = wind sway
 #   1-4 = pick lamp | P = place (strict physics) | G = move | Q = rotate +45° | T = toggle | X = remove
-#   F1 = hide/show HUD | F5 = full session save | F9 = full session reload | F12 = save native PNG screenshot
+#   F1 = hide/show HUD | F5 = full session save (incl. cat) | F9 = full session reload | F12 = save native PNG
 
 const AssetLibraryScript = preload("res://scripts/asset_library.gd")
 const LightingEnvironmentScript = preload("res://scripts/lighting_env.gd")
@@ -17,6 +18,8 @@ const LuminaireSystemScript = preload("res://scripts/luminaire_system.gd")
 const AudioEnvironmentScript = preload("res://scripts/audio_environment.gd")
 const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 const BenchmarkRunnerScript = preload("res://scripts/benchmark_runner.gd")
+const C0AblationScript = preload("res://scripts/c0_ablation.gd")
+const CatCompanionScene = preload("res://scenes/CatCompanion.tscn")
 
 var library
 var lighting
@@ -24,6 +27,9 @@ var worlds
 var luminaires
 var audio_env
 var player
+var cat_companion = null
+var cat_enabled: bool = true
+var cat_mount_in_non_cottage: bool = false
 var bench_runner: Node = null
 
 var current_world: String = "cottage"
@@ -78,27 +84,36 @@ func _ready() -> void:
 	var args = OS.get_cmdline_user_args()
 	var run_mode = "interactive"
 	var start_world = "cottage"
-	var start_quality = "high"
+	var start_quality = "medium" # TE-G04 recommended default tier
 	var start_weather = "day"
 	for i in range(args.size()):
 		if args[i] == "--verify": run_mode = "verify"
 		elif args[i] == "--benchmark": run_mode = "benchmark"
 		elif args[i] == "--bench1080": run_mode = "bench1080"
+		elif args[i] == "--soak": run_mode = "soak"
+		elif args[i] == "--capture-video": run_mode = "capture_video"
 		elif args[i] == "--standalone-smoke": run_mode = "standalone_smoke"
+		elif args[i] == "--c0-ablation": run_mode = "c0_ablation"
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
 		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
 		elif args[i] == "--weather" and i + 1 < args.size(): start_weather = args[i + 1]
+		elif args[i] == "--cat" and i + 1 < args.size(): cat_enabled = (args[i + 1].to_lower() != "off")
 
 	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
 	lighting.set_weather(start_weather)
 	load_time_ms = Time.get_ticks_msec() - t0
 	_last_usec = Time.get_ticks_usec()
-	print("TE_G03_READY mode=%s world=%s quality=%s load_ms=%d gpu=%s" % [
-		run_mode, current_world, lighting.quality_tier, load_time_ms, RenderingServer.get_video_adapter_name()
+	print("TE_G04_READY mode=%s world=%s quality=%s cat=%s load_ms=%d gpu=%s" % [
+		run_mode, current_world, lighting.quality_tier, str(cat_companion != null), load_time_ms, RenderingServer.get_video_adapter_name()
 	])
 
-	if run_mode != "interactive":
+	if run_mode == "c0_ablation":
+		player.benchmark_override = true
+		bench_runner = C0AblationScript.new()
+		add_child(bench_runner)
+		bench_runner.start_run(self)
+	elif run_mode != "interactive":
 		player.benchmark_override = true
 		bench_runner = BenchmarkRunnerScript.new()
 		add_child(bench_runner)
@@ -108,6 +123,7 @@ func _ready() -> void:
 		_refresh_hud_lists()
 
 func _exit_tree() -> void:
+	_despawn_cat()
 	if worlds != null:
 		worlds.clear_all()
 	if luminaires != null:
@@ -115,8 +131,32 @@ func _exit_tree() -> void:
 	if library != null:
 		library.dispose()
 
+func _despawn_cat() -> void:
+	if cat_companion != null and is_instance_valid(cat_companion):
+		remove_child(cat_companion)
+		cat_companion.free()
+	cat_companion = null
+
+func set_cat_enabled(enabled: bool) -> void:
+	cat_enabled = enabled
+	if not enabled:
+		_despawn_cat()
+	elif cat_companion == null and (current_world == "cottage" or cat_mount_in_non_cottage):
+		mount_cat_for_current_world()
+
+func mount_cat_for_current_world() -> void:
+	_despawn_cat()
+	if not cat_enabled or worlds.active_cat_anchors.is_empty():
+		return
+	var cat = CatCompanionScene.instantiate()
+	cat.name = "CatCompanion_" + current_world
+	add_child(cat)
+	cat.configure(current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player)
+	cat_companion = cat
+
 func load_world(world_name: String, with_samples: bool = true, layout_variant: String = "default") -> void:
 	current_world = world_name
+	_despawn_cat()
 	luminaires.clear_all()
 	luminaires.storage_scope = world_name + "_" + layout_variant
 	worlds.clear_all()
@@ -152,8 +192,16 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	if with_samples:
 		luminaires.spawn_sample_set(world_name, current_world_def)
+		var default_lamp_on = (lighting.current_weather != "day")
+		for e in luminaires.entries:
+			luminaires.set_enabled(str(e["id"]), default_lamp_on)
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
 	lighting.set_weather(lighting.current_weather)
+
+	# Spawn reusable domestic cat companion in Cottage (or when cross-building verification is explicitly enabled)
+	if cat_enabled and (world_name == "cottage" or cat_mount_in_non_cottage):
+		mount_cat_for_current_world()
+
 	if hud_layer != null:
 		_refresh_hud_lists()
 
@@ -190,17 +238,18 @@ func _process(delta: float) -> void:
 		var fps = Engine.get_frames_per_second()
 		var calls = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 		var hearth_txt = ("炉火:开" if worlds.hearth_enabled else "炉火:关") if worlds.is_cottage_active else ""
+		var cat_txt = ("猫:%s" % cat_companion.state) if (cat_companion != null and is_instance_valid(cat_companion)) else "猫:关"
 		var aud_txt = "静音" if audio_env.muted else ("音量:%d%%" % int(round(audio_env.master_volume * 100.0)))
-		hud_perf.text = "TE-G03 Godot 4.7 Forward+ | %s | 天气:%s | 画质:%s | %s %s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
-			current_world, lighting.current_weather, lighting.quality_tier, hearth_txt, aud_txt,
+		hud_perf.text = "TE-G04 Godot 4.7 Forward+ | %s | %s | %s | %s | %s %s | %d FPS | Wall:%.1fms CPU:%.2fms | Calls:%d" % [
+			current_world, lighting.current_weather, lighting.quality_tier, cat_txt, hearth_txt, aud_txt,
 			fps, wall_ms, cpu_ms, int(calls)
 		]
 
 func save_session_state() -> Dictionary:
 	var lum_res = luminaires.save_to_disk()
-	var sess_path = "user://te_g03_session_" + current_world + ".json"
+	var sess_path = "user://te_g04_session_" + current_world + ".json"
 	var payload = {
-		"schemaVersion": "1.0.0",
+		"schemaVersion": "1.1.0",
 		"world": current_world,
 		"weather": lighting.current_weather,
 		"qualityTier": lighting.quality_tier,
@@ -210,6 +259,7 @@ func save_session_state() -> Dictionary:
 		"doors": worlds.get_doors_state_dict(),
 		"player": player.get_pose_dict(),
 		"audio": audio_env.get_state_dict(),
+		"cat": cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else {},
 		"luminaireCount": lum_res["count"],
 	}
 	var f = FileAccess.open(sess_path, FileAccess.WRITE)
@@ -220,7 +270,7 @@ func save_session_state() -> Dictionary:
 
 func load_session_state() -> Dictionary:
 	var lum_res = luminaires.load_from_disk()
-	var sess_path = "user://te_g03_session_" + current_world + ".json"
+	var sess_path = "user://te_g04_session_" + current_world + ".json"
 	if not FileAccess.file_exists(sess_path):
 		return {"loaded": false, "luminaireCount": lum_res["count"]}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(sess_path))
@@ -243,9 +293,21 @@ func load_session_state() -> Dictionary:
 	if d.has("player") and d["player"] is Dictionary:
 		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world == "cottage" else Vector3(0.0, 0.0, 4.0)
 		player.apply_pose_dict(d["player"], safe_fb)
+	var cat_restored = false
+	if d.has("cat") and d["cat"] is Dictionary and not d["cat"].is_empty():
+		if cat_companion != null and is_instance_valid(cat_companion):
+			cat_restored = cat_companion.deserialize(d["cat"])
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
 	_refresh_hud_lists()
-	return {"loaded": true, "luminaireCount": lum_res["count"], "state": d}
+	return {"loaded": true, "luminaireCount": lum_res["count"], "catRestored": cat_restored, "state": d}
+
+func _action_pet_cat() -> void:
+	if cat_companion == null or not is_instance_valid(cat_companion):
+		_set_status("当前场景没有陪伴猫咪")
+		return
+	var ray = player.get_aim_ray()
+	var res = cat_companion.try_pet(ray["origin"], ray["dir"])
+	_set_status(str(res.get("message", "")))
 
 func _action_take_screenshot() -> void:
 	var was_hidden = hud_hidden
@@ -254,7 +316,7 @@ func _action_take_screenshot() -> void:
 	await get_tree().process_frame
 	var dir_path = ProjectSettings.globalize_path("user://screenshots")
 	DirAccess.make_dir_recursive_absolute(dir_path)
-	var fname = "tidehaven_g03_%s_%s_%d.png" % [current_world, lighting.current_weather, Time.get_ticks_msec()]
+	var fname = "tidehaven_g04_%s_%s_%d.png" % [current_world, lighting.current_weather, Time.get_ticks_msec()]
 	var full = dir_path.path_join(fname)
 	var img = get_viewport().get_texture().get_image()
 	img.save_png(full)
@@ -270,11 +332,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_R:
 				var order = ["day", "overcast", "night"]
 				lighting.set_weather(order[(order.find(lighting.current_weather) + 1) % order.size()])
-				_set_status("切换天气 -> " + lighting.current_weather + " (玩家位置与物品保持不变)")
+				_set_status("切换天气 -> " + lighting.current_weather + " (玩家、猫咪与物品保持不变)")
 			KEY_H:
 				if worlds.is_cottage_active:
 					var hon = worlds.toggle_hearth()
-					_set_status("壁炉炉火: " + ("已点燃（火焰+火光+木柴噼啪声）" if hon else "已熄灭（零残留）"))
+					_set_status("壁炉炉火: " + ("已点燃" if hon else "已熄灭（零残留）"))
 			KEY_C:
 				if player.is_seated:
 					player.stand_up()
@@ -286,6 +348,20 @@ func _unhandled_input(event: InputEvent) -> void:
 					else:
 						player.sit_at(seat)
 						_set_status("已坐下: " + str(seat["label"]) + "（再按 C 起身）")
+			KEY_B:
+				_action_pet_cat()
+			KEY_E:
+				# Universal interact key: pet cat if looking closely at cat, else interact with door/window
+				var handled_cat = false
+				if cat_companion != null and is_instance_valid(cat_companion):
+					var ray = player.get_aim_ray()
+					var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+					if to_c.length() <= 2.35 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
+						var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
+						_set_status(str(pres.get("message", "")))
+						handled_cat = true
+				if not handled_cat:
+					_set_status(worlds.toggle_nearest_door_or_window(player.global_position))
 			KEY_M:
 				var m_on = audio_env.toggle_mute()
 				_set_status("音频: " + ("已静音" if m_on else "已恢复"))
@@ -314,8 +390,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_O:
 				lighting.set_lock_exposure(not lighting.lock_exposure)
 				_set_status("曝光模式: " + ("锁定 0 EV" if lighting.lock_exposure else "产品自动曝光"))
-			KEY_E:
-				_set_status(worlds.toggle_nearest_door_or_window(player.global_position))
 			KEY_F:
 				var on = player.toggle_held_flashlight()
 				_set_status("手持手电(共享契约): " + ("开" if on else "关"))
@@ -339,10 +413,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_X: _action_remove_luminaire()
 			KEY_F5:
 				var sr = save_session_state()
-				_set_status("已保存完整存档（%d件物品+天气/壁炉/门窗/音频）" % sr["luminaireCount"])
+				_set_status("已保存完整存档（%d件物品+猫咪+天气/壁炉/门窗/音频）" % sr["luminaireCount"])
 			KEY_F9:
 				var lr = load_session_state()
-				_set_status(("已恢复完整存档（%d件物品）" % lr["luminaireCount"]) if lr["loaded"] else "当前场景无独立存档")
+				_set_status(("已恢复完整存档（%d件物品, 猫恢复:%s）" % [lr["luminaireCount"], str(lr.get("catRestored", false))]) if lr["loaded"] else "当前场景无独立存档")
 
 func _action_place_luminaire() -> void:
 	var aid = luminaires.get_placeable_types()[selected_type_idx]
@@ -422,10 +496,10 @@ func _build_hud() -> void:
 	var top_vb = VBoxContainer.new()
 	top_panel.add_child(top_vb)
 	hud_perf = Label.new()
-	hud_perf.text = "TE-G03 Godot 4.7 Forward+"
+	hud_perf.text = "TE-G04 Godot 4.7 Forward+"
 	top_vb.add_child(hud_perf)
 	hud_status = Label.new()
-	hud_status.text = "左键环视(ESC释放) | WASD | E开关门窗 | H壁炉 | C落座 | R天气 | M静音 | F1隐藏HUD | F12截图 | P摆/G移/Q转/T关/X删 | F5存/F9读"
+	hud_status.text = "左键环视(ESC) | WASD | E交互(抚摸猫/门窗) | B轻抚猫 | H壁炉 | C落座 | R天气 | M静音 | F1隐HUD | F5存/F9读 | F12截图"
 	top_vb.add_child(hud_status)
 	hud_layer.add_child(top_panel)
 
@@ -484,7 +558,7 @@ func _build_hud() -> void:
 	vb.add_child(row3)
 
 	var row4 = HBoxContainer.new()
-	for spec in [["壁炉(H)", func():
+	for spec in [["抚摸猫(B)", _action_pet_cat], ["壁炉(H)", func():
 		if worlds.is_cottage_active:
 			_set_status("壁炉: " + ("开" if worlds.toggle_hearth() else "关"))
 	], ["门窗(E)", func(): _set_status(worlds.toggle_nearest_door_or_window(player.global_position))], ["静音(M)", func():
@@ -496,7 +570,7 @@ func _build_hud() -> void:
 	var row5 = HBoxContainer.new()
 	for spec in [["保存(F5)", func():
 		var sr = save_session_state()
-		_set_status("已保存完整存档 (%d件)" % sr["luminaireCount"])
+		_set_status("已保存完整存档 (%d件+猫)" % sr["luminaireCount"])
 	], ["恢复(F9)", func():
 		var lr = load_session_state()
 		_set_status("已恢复完整存档" if lr["loaded"] else "无存档")

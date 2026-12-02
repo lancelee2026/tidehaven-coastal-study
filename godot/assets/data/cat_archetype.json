@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "archetypeId": "domestic_tabby_cat",
+  "displayName": "海边狸花猫",
+  "glbResPath": "res://assets/glb/cat_domestic_tabby.glb",
+  "modelYawOffsetRad": 3.14159265,
+  "bodyLengthM": 0.49,
+  "shoulderHeightM": 0.25,
+  "collisionRadiusM": 0.14,
+  "collisionHeightM": 0.26,
+  "locomotion": {
+    "walkSpeedMps": 0.36,
+    "approachSpeedMps": 0.44,
+    "turnSpeedRadPerSec": 2.4,
+    "walkStrideM": 0.34,
+    "arrivalRadiusM": 0.26,
+    "stuckTimeoutSec": 4.0
+  },
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "turn_left": "turn_left",
+    "turn_right": "turn_right",
+    "sit": "sit",
+    "rest": "rest",
+    "sleep": "sleep",
+    "stand_up": "stand_up",
+    "pet_reaction": "pet_reaction"
+  },
+  "behavior": {
+    "idleDurationRangeSec": [4.0, 9.0],
+    "sitDurationRangeSec": [8.0, 18.0],
+    "restDurationRangeSec": [14.0, 32.0],
+    "sleepDurationRangeSec": [24.0, 55.0],
+    "roamCooldownSec": 6.0,
+    "petCooldownSec": 3.2,
+    "petMaxDistM": 2.35,
+    "petMinLookDot": 0.55,
+    "chirpCooldownSec": 18.0,
+    "companionInterestProb": 0.65,
+    "ignoreWhenDeepSleepProb": 0.30,
+    "lodFarDistanceM": 9.5
+  },
+  "audio": {
+    "purrResPath": "res://assets/audio/cat_purr.wav",
+    "chirpResPath": "res://assets/audio/cat_chirp.wav",
+    "purrMaxDistM": 4.8,
+    "chirpMaxDistM": 9.0
+  }
+}

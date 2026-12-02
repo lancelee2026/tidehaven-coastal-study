@@ -1,0 +1,97 @@
+{
+  "catEnabled": false,
+  "coldLoadTimeMs": 1832,
+  "cottage_day_matched": {
+    "avgFps": 58.02,
+    "catEnabled": false,
+    "cpuRenderMs": {
+      "avg": 0.92,
+      "max": 1.96,
+      "n": 3482,
+      "p50": 0.94,
+      "p95": 1.42,
+      "p99": 1.64
+    },
+    "drawCalls": {
+      "avg": 1271.88,
+      "max": 1831.0,
+      "n": 3482,
+      "p50": 1473.0,
+      "p95": 1796.0,
+      "p99": 1818.0
+    },
+    "elapsedSec": 60.02,
+    "frames": 3482,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 862,
+      "nodes": 656,
+      "objects": 3827,
+      "vramBytes": 1761820672,
+      "vramMB": 1680.2
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 16.66,
+      "max": 24.76,
+      "n": 3482,
+      "p50": 16.68,
+      "p95": 18.36,
+      "p99": 19.88
+    },
+    "weather": "day"
+  },
+  "cottage_rain_night_hearth_matched": {
+    "avgFps": 52.4,
+    "catEnabled": false,
+    "cpuRenderMs": {
+      "avg": 0.98,
+      "max": 2.04,
+      "n": 3145,
+      "p50": 0.98,
+      "p95": 1.5,
+      "p99": 1.7
+    },
+    "drawCalls": {
+      "avg": 1271.18,
+      "max": 1848.0,
+      "n": 3145,
+      "p50": 1472.0,
+      "p95": 1810.0,
+      "p99": 1833.0
+    },
+    "elapsedSec": 60.02,
+    "frames": 3145,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 878,
+      "nodes": 656,
+      "objects": 3827,
+      "vramBytes": 1818804224,
+      "vramMB": 1734.5
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 18.96,
+      "max": 28.16,
+      "n": 3145,
+      "p50": 18.74,
+      "p95": 20.92,
+      "p99": 24.4
+    },
+    "weather": "night"
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "bench1080",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "selfContainedResOnly": true
+}

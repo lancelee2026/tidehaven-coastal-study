@@ -17,3 +17,8 @@ godot/assets/glb/*.png.import
 godot/assets/sky/*.import
 godot/assets/audio/*.import
 godot/assets/textures/*.import
+
+# TE-G04 third-party Royalty-Free raw 3D source model (legally bundled into compiled builds, NOT redistributed in public Git)
+.cache/
+godot/assets/glb/cat_domestic_tabby.glb
+godot/assets/glb/cat_domestic_tabby.glb.import

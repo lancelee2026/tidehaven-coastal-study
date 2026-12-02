@@ -1,0 +1,97 @@
+{
+  "catEnabled": true,
+  "coldLoadTimeMs": 1785,
+  "cottage_day_matched": {
+    "avgFps": 57.24,
+    "catEnabled": true,
+    "cpuRenderMs": {
+      "avg": 0.86,
+      "max": 1.94,
+      "n": 3434,
+      "p50": 0.9,
+      "p95": 1.26,
+      "p99": 1.42
+    },
+    "drawCalls": {
+      "avg": 1282.14,
+      "max": 1840.0,
+      "n": 3434,
+      "p50": 1510.0,
+      "p95": 1802.0,
+      "p99": 1827.0
+    },
+    "elapsedSec": 60.0,
+    "frames": 3434,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 864,
+      "nodes": 669,
+      "objects": 3874,
+      "vramBytes": 1771520000,
+      "vramMB": 1689.5
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 16.66,
+      "max": 24.5,
+      "n": 3434,
+      "p50": 16.68,
+      "p95": 18.44,
+      "p99": 20.36
+    },
+    "weather": "day"
+  },
+  "cottage_rain_night_hearth_matched": {
+    "avgFps": 48.8,
+    "catEnabled": true,
+    "cpuRenderMs": {
+      "avg": 1.56,
+      "max": 2.56,
+      "n": 2929,
+      "p50": 1.58,
+      "p95": 1.9,
+      "p99": 2.02
+    },
+    "drawCalls": {
+      "avg": 2561.26,
+      "max": 3493.0,
+      "n": 2929,
+      "p50": 2828.0,
+      "p95": 3332.0,
+      "p99": 3434.0
+    },
+    "elapsedSec": 60.02,
+    "frames": 2929,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 2227,
+      "nodes": 669,
+      "objects": 3875,
+      "vramBytes": 1829027840,
+      "vramMB": 1744.3
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 20.36,
+      "max": 1028.68,
+      "n": 2929,
+      "p50": 20.82,
+      "p95": 22.32,
+      "p99": 26.24
+    },
+    "weather": "night"
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "bench1080",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "selfContainedResOnly": true
+}

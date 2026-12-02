@@ -317,6 +317,14 @@ func rotate_by(uid: String, delta_rad: float) -> bool:
 	lighting.refresh_reflection_probes()
 	return true
 
+func set_enabled(uid: String, on: bool) -> bool:
+	if not by_id.has(uid): return false
+	var rec = by_id[uid]
+	rec["enabled"] = on
+	_apply_state(rec)
+	lighting.refresh_reflection_probes()
+	return on
+
 func toggle_enabled(uid: String) -> bool:
 	if not by_id.has(uid): return false
 	var rec = by_id[uid]

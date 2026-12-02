@@ -1,0 +1,20 @@
+{
+  "catEnabled": true,
+  "coldLoadTimeMs": 1736,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "capture_video",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true,
+  "videoCapture": {
+    "durationSec": 24.0,
+    "fps": 15,
+    "frames": 359
+  }
+}

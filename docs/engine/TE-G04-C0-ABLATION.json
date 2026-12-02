@@ -1,0 +1,182 @@
+{
+  "coexistLeakCheck": {
+    "fixedLightsCount": 6,
+    "isCottageActive": false,
+    "probeInteriorFlags": [
+      false,
+      false,
+      false
+    ],
+    "probesCount": 3,
+    "rainActive": false
+  },
+  "coexist_720p_High_Day_G02Matched": {
+    "avgFps": 85.42,
+    "cpuRenderMs": {
+      "avg": 0.68,
+      "max": 2.54,
+      "n": 5126,
+      "p50": 0.62,
+      "p95": 1.14,
+      "p99": 2.12
+    },
+    "desc": "G02-matched 720p High Day scripted_camera 60s",
+    "drawCalls": {
+      "avg": 726.16,
+      "max": 736.0,
+      "n": 5126,
+      "p50": 732.0,
+      "p95": 732.0,
+      "p99": 734.0
+    },
+    "elapsedSec": 60.0,
+    "frames": 5126,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "vramMB": 1057.1,
+    "wallMs": {
+      "avg": 11.64,
+      "max": 1021.68,
+      "n": 5126,
+      "p50": 6.96,
+      "p95": 35.4,
+      "p99": 37.02
+    }
+  },
+  "coexist_720p_High_Night_Matched": {
+    "avgFps": 144.68,
+    "cpuRenderMs": {
+      "avg": 0.62,
+      "max": 0.62,
+      "n": 8682,
+      "p50": 0.62,
+      "p95": 0.62,
+      "p99": 0.62
+    },
+    "desc": "Matched 720p High Night scripted_camera 60s (all 3-bld lights ON)",
+    "drawCalls": {
+      "avg": 732.0,
+      "max": 732.0,
+      "n": 8682,
+      "p50": 732.0,
+      "p95": 732.0,
+      "p99": 732.0
+    },
+    "elapsedSec": 60.0,
+    "frames": 8682,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "vramMB": 1057.1,
+    "wallMs": {
+      "avg": 6.9,
+      "max": 8.36,
+      "n": 8682,
+      "p50": 6.9,
+      "p95": 7.38,
+      "p99": 7.7
+    }
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "gpuRenderMs": "NOT_AVAILABLE",
+  "lightingC0": {
+    "bedroomDayAutoLampsOff": 0.2315,
+    "bedroomDayLocked0EvLampsOff": 0.1412,
+    "bedroomNightLuma": 0.2794,
+    "cottageProbeInteriorFlags": [
+      false,
+      false
+    ],
+    "livingDayAutoLampsOff": 0.4148
+  },
+  "resolution": [
+    1280,
+    720
+  ],
+  "weatherAblation_FlushFalse": [
+    {
+      "maxFrameMsAfterSwitch": 58.8,
+      "p95FrameMsAfterSwitch": 38.2,
+      "settledLumaAfter25f": 0.3302,
+      "switchCallMs": 0.1,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 59.54,
+      "p95FrameMsAfterSwitch": 39.8,
+      "settledLumaAfter25f": 0.2787,
+      "switchCallMs": 0.08,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 52.32,
+      "p95FrameMsAfterSwitch": 32.72,
+      "settledLumaAfter25f": 0.3195,
+      "switchCallMs": 0.24,
+      "to": "day"
+    },
+    {
+      "maxFrameMsAfterSwitch": 60.44,
+      "p95FrameMsAfterSwitch": 42.22,
+      "settledLumaAfter25f": 0.3133,
+      "switchCallMs": 0.06,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 60.22,
+      "p95FrameMsAfterSwitch": 39.36,
+      "settledLumaAfter25f": 0.276,
+      "switchCallMs": 0.06,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 51.78,
+      "p95FrameMsAfterSwitch": 34.5,
+      "settledLumaAfter25f": 0.3207,
+      "switchCallMs": 0.26,
+      "to": "day"
+    }
+  ],
+  "weatherAblation_FlushTrue": [
+    {
+      "maxFrameMsAfterSwitch": 58.1,
+      "p95FrameMsAfterSwitch": 38.02,
+      "settledLumaAfter25f": 0.3206,
+      "switchCallMs": 0.06,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 60.28,
+      "p95FrameMsAfterSwitch": 39.46,
+      "settledLumaAfter25f": 0.2778,
+      "switchCallMs": 0.06,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 52.3,
+      "p95FrameMsAfterSwitch": 33.52,
+      "settledLumaAfter25f": 0.3169,
+      "switchCallMs": 0.24,
+      "to": "day"
+    },
+    {
+      "maxFrameMsAfterSwitch": 58.52,
+      "p95FrameMsAfterSwitch": 42.98,
+      "settledLumaAfter25f": 0.3182,
+      "switchCallMs": 0.06,
+      "to": "overcast"
+    },
+    {
+      "maxFrameMsAfterSwitch": 58.38,
+      "p95FrameMsAfterSwitch": 39.58,
+      "settledLumaAfter25f": 0.2776,
+      "switchCallMs": 0.08,
+      "to": "night"
+    },
+    {
+      "maxFrameMsAfterSwitch": 52.14,
+      "p95FrameMsAfterSwitch": 33.46,
+      "settledLumaAfter25f": 0.3226,
+      "switchCallMs": 0.24,
+      "to": "day"
+    }
+  ]
+}
