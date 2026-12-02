@@ -1,0 +1,1056 @@
+{
+  "title": "TE-G01 Godot glTF 2.0 Asset Sanitization & Completeness Audit",
+  "frozenWebAssetsModified": false,
+  "totalCatalogAssets": 25,
+  "missingCatalogAssets": [],
+  "missingLuminaireAssets": [],
+  "worlds": {
+    "coastal_cafe_01": {
+      "instanceCount": 64,
+      "uniqueAssets": 19,
+      "fixtureCount": 2,
+      "colliderCount": 15,
+      "missingAssets": [],
+      "reuseSuccessRatePct": 100.0
+    },
+    "coastal_grocery_01": {
+      "instanceCount": 70,
+      "uniqueAssets": 20,
+      "fixtureCount": 3,
+      "colliderCount": 17,
+      "missingAssets": [],
+      "reuseSuccessRatePct": 100.0
+    },
+    "rendering_lab_01": {
+      "instanceCount": 52,
+      "uniqueAssets": 19,
+      "fixtureCount": 1,
+      "colliderCount": 11,
+      "missingAssets": [],
+      "reuseSuccessRatePct": 100.0
+    }
+  },
+  "packs": {
+    "kit.glb": {
+      "sourceFile": "web/assets/te01/kit.glb",
+      "sourceSHA256": "2d9051803035574f0657af98c599fa3879a37003b939b45d454b7e46f756fb56",
+      "sourceBytes": 2921488,
+      "godotFile": "godot/assets/glb/kit.glb",
+      "godotSHA256": "672876b97efc2363dc0948f11dec3dc03e4f5e930c31be0951757a32c3517cdd",
+      "godotBytes": 3314144,
+      "assetIds": [
+        "cafe_bistro_table",
+        "cafe_service_counter",
+        "cafe_window_bench",
+        "coastal_entry_bay",
+        "coastal_gravel_terrain",
+        "coastal_lime_wall",
+        "coastal_oak_floor",
+        "coastal_opal_pendant",
+        "coastal_pitched_gable",
+        "coastal_porch_shade",
+        "coastal_roof_bay",
+        "coastal_stone_paving",
+        "coastal_window_bay"
+      ],
+      "meshCount": 38,
+      "materialCount": 16,
+      "materials": [
+        {
+          "name": "Deep bay green joinery",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Oiled oak",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Aged brass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Glazed navy stoneware tiles",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Dark roof oak",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Oiled oak",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Heavy striped linen",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Cabinet inset",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Honed limestone",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Chalk and lime render",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Light coast path aggregate",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Opal glass envelope",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Chalk and lime render",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Fired tile dark variation",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Fired orange roof tiles",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "Clear greengrey window glass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": true,
+          "materialClass": null
+        }
+      ],
+      "uvMismatchWarnings": [],
+      "images": [
+        {
+          "index": 0,
+          "name": "timber-n",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 4624,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 28002,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 1,
+          "name": "floor-c",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 24882,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 77228,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 2,
+          "name": "timber-c",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 40126,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 105140,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 3,
+          "name": "linen-n",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 12698,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 54151,
+          "dimensions": [
+            575,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 4,
+          "name": "linen-c",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 11354,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 48550,
+          "dimensions": [
+            575,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 5,
+          "name": "fieldstone",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 94812,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 186758,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 6,
+          "name": "plaster-n",
+          "origFormat": "WEBP",
+          "origMode": "RGB",
+          "origMime": "image/webp",
+          "origBytes": 6710,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 32527,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 7,
+          "name": "rocky_trail",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 76276,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 132081,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        }
+      ]
+    },
+    "props.glb": {
+      "sourceFile": "web/assets/te01/props.glb",
+      "sourceSHA256": "093004757a4ab253b5371ef0d7d9ca751931f273d645edae2cdba0afdbd9e2d3",
+      "sourceBytes": 5053872,
+      "godotFile": "godot/assets/glb/props.glb",
+      "godotSHA256": "a95768e52487bd9cdc14db42ec65ece3ab8ccf5ea9b0b677fd830c8ba6e1b81a",
+      "godotBytes": 5346276,
+      "assetIds": [
+        "shared_coastal_rock",
+        "shared_cove_aspidistra",
+        "shared_cove_chair",
+        "shared_cove_grass",
+        "shared_cove_linen",
+        "shared_cove_olive_mid",
+        "shared_cove_olive_near",
+        "shared_cove_stoneware"
+      ],
+      "meshCount": 17,
+      "materialCount": 17,
+      "materials": [
+        {
+          "name": "coast_rocks_05",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 aspidistra leaf 0",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 aspidistra leaf 1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 aspidistra leaf 2",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 aspidistra stems",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 green grey pot",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A87 soil and dried mulch",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A5 chalk-painted dining chair",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "grass_medium_02.002",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A5 bed throw.001",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "olive_bark_lod1.003",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "olive_leaves_lod1.003",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "foliage"
+        },
+        {
+          "name": "olive_bark.002",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "olive_twig.002",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "olive_leaves.002",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "foliage"
+        },
+        {
+          "name": "A85 crema and coffee",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        },
+        {
+          "name": "A85 warm stoneware cup",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": null
+        }
+      ],
+      "uvMismatchWarnings": [
+        {
+          "material": "A5 bed throw.001",
+          "baseColorTexCoord": 0,
+          "normalTexCoord": 1
+        }
+      ],
+      "images": [
+        {
+          "index": 0,
+          "name": "coast_rocks_05_nor_gl_2k",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 456411,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 552705,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 1,
+          "name": "coast_rocks_05_diff_2k",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 232614,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 276291,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 2,
+          "name": "coast_rocks_05_arm_2k",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 63696,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 76459,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 3,
+          "name": "leaf-detail",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 4605,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 6287,
+          "dimensions": [
+            160,
+            192
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 4,
+          "name": "painted_wooden_chair_01_nor_gl_2k",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 130063,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 163894,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 5,
+          "name": "A5 chalk-painted dining chair color",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 113849,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 132887,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 6,
+          "name": "painted_wooden_chair_01_arm_2k",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 146642,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 170709,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 7,
+          "name": "grass_medium_02_diff_1k.001",
+          "origFormat": "PNG",
+          "origMode": "RGBA",
+          "origMime": "image/png",
+          "origBytes": 174519,
+          "sanitizedMime": "image/png",
+          "sanitizedBytes": 155198,
+          "dimensions": [
+            512,
+            512
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 8,
+          "name": "Image_10.002",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 34682,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 78147,
+          "dimensions": [
+            512,
+            512
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 9,
+          "name": "A5 bed throw color.001",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 7196,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 16755,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 10,
+          "name": "bark",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 55962,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 86095,
+          "dimensions": [
+            576,
+            576
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 11,
+          "name": "Image_2.042",
+          "origFormat": "PNG",
+          "origMode": "RGBA",
+          "origMime": "image/png",
+          "origBytes": 771231,
+          "sanitizedMime": "image/png",
+          "sanitizedBytes": 771231,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 12,
+          "name": "Image_4.006",
+          "origFormat": "PNG",
+          "origMode": "RGBA",
+          "origMime": "image/png",
+          "origBytes": 779727,
+          "sanitizedMime": "image/png",
+          "sanitizedBytes": 779727,
+          "dimensions": [
+            768,
+            768
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        },
+        {
+          "index": 13,
+          "name": "coffee",
+          "origFormat": "JPEG",
+          "origMode": "RGB",
+          "origMime": "image/jpeg",
+          "origBytes": 47422,
+          "sanitizedMime": "image/jpeg",
+          "sanitizedBytes": 44665,
+          "dimensions": [
+            512,
+            512
+          ],
+          "reencodedReason": "non-baseline/webp -> glTF 2.0 core baseline RGB JPEG or RGBA PNG"
+        }
+      ]
+    },
+    "luminaires.glb": {
+      "sourceFile": "web/assets/rc2/luminaires.glb",
+      "sourceSHA256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+      "sourceBytes": 203736,
+      "godotFile": "godot/assets/glb/luminaires.glb",
+      "godotSHA256": "00e0b07c71b1076e1385ac11442ab1b51edf3468392cf154d2e8c36301e0b98d",
+      "godotBytes": 203736,
+      "assetIds": [
+        "shared_coastal_candlestick",
+        "shared_coastal_flashlight",
+        "shared_coastal_floor_lamp",
+        "shared_coastal_table_lamp"
+      ],
+      "meshCount": 22,
+      "materialCount": 11,
+      "materials": [
+        {
+          "name": "NaturalBeeswax",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "CoastalTerracottaDish",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "CandleFlameEmitter",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "emissive"
+        },
+        {
+          "name": "CandleWick",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "MarineAnodizedMetal",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "BrushedCoastalBrass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "FlashlightLED",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "emissive"
+        },
+        {
+          "name": "WarmOpalBulb",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "emissive"
+        },
+        {
+          "name": "WarmLinenLampShade",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmissionExt": false,
+          "materialClass": "fabric"
+        },
+        {
+          "name": "TurnedCoastalOak",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        },
+        {
+          "name": "CoastalGlazedCeramic",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmissionExt": false,
+          "materialClass": "opaque"
+        }
+      ],
+      "uvMismatchWarnings": [],
+      "images": []
+    }
+  },
+  "catalogAssets": {
+    "cafe_bistro_table": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.738,
+        0.758,
+        0.738
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "cafe_service_counter": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.49,
+        1.05,
+        0.985
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "cafe_window_bench": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        1.87,
+        0.506,
+        0.56
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_entry_bay": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.4,
+        3.12,
+        1.453
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_gravel_terrain": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        1.0,
+        0.12,
+        1.0
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_lime_wall": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.4,
+        3.12,
+        0.299
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_oak_floor": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.4,
+        0.154,
+        2.4
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_opal_pendant": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.47,
+        0.805,
+        0.47
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_pitched_gable": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.228,
+        0.898,
+        4.829
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_porch_shade": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.489,
+        2.967,
+        2.309
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_roof_bay": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.416,
+        3.296,
+        5.489
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_stone_paving": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.385,
+        0.052,
+        2.385
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "coastal_window_bay": {
+      "pack": "kit.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.4,
+        3.12,
+        0.34
+      ],
+      "license": "Project-original / CC0 (see art/asset-manifest.json)",
+      "presentInGodotGlb": true
+    },
+    "shared_coastal_candlestick": {
+      "pack": "luminaires.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.167,
+        0.211,
+        0.14
+      ],
+      "license": "MIT (project-original procedural)",
+      "presentInGodotGlb": true
+    },
+    "shared_coastal_flashlight": {
+      "pack": "luminaires.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.062,
+        0.062,
+        0.233
+      ],
+      "license": "MIT (project-original procedural)",
+      "presentInGodotGlb": true
+    },
+    "shared_coastal_floor_lamp": {
+      "pack": "luminaires.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.406,
+        1.532,
+        0.406
+      ],
+      "license": "MIT (project-original procedural)",
+      "presentInGodotGlb": true
+    },
+    "shared_coastal_rock": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        2.858,
+        0.939,
+        2.661
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_coastal_table_lamp": {
+      "pack": "luminaires.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.284,
+        0.478,
+        0.284
+      ],
+      "license": "MIT (project-original procedural)",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_aspidistra": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.388,
+        0.331,
+        0.406
+      ],
+      "license": "Project artwork, owner-authorized with CC0 leaf scan",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_chair": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.717,
+        0.955,
+        0.658
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_grass": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.119,
+        0.157,
+        0.12
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_linen": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        1.087,
+        0.144,
+        0.339
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_olive_mid": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        3.938,
+        3.013,
+        3.809
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_olive_near": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        3.971,
+        3.131,
+        3.715
+      ],
+      "license": "CC0 1.0",
+      "presentInGodotGlb": true
+    },
+    "shared_cove_stoneware": {
+      "pack": "props.glb",
+      "units": "m",
+      "up": "+Y",
+      "sizeM": [
+        0.1,
+        0.066,
+        0.09
+      ],
+      "license": "Project artwork, owner-authorized",
+      "presentInGodotGlb": true
+    }
+  }
+}

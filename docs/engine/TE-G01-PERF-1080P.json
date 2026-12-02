@@ -1,0 +1,83 @@
+{
+  "coldLoadTimeMs": 124,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "lightingContract": {
+    "dynOmniEnergyScale": 0.34,
+    "dynPrimaryIndirectEnergy": 1.35,
+    "dynShadeUpIndirectEnergy": 1.45,
+    "dynSpotEnergyScale": 0.3,
+    "fixedSpotEnergyScale": 0.24,
+    "fixedSpotIndirectEnergy": 1.25,
+    "sunEnergyScale": 0.9,
+    "sunIndirectEnergy": 1.0
+  },
+  "measurementNote": "All frame intervals use monotonic wall-clock Time.get_ticks_usec() + RenderingServer native GPU/CPU render timestamps. All viewport pixel reads are explicitly post-tonemap display sRGB (NOT HDR scene-linear).",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "runs1080p": {
+    "coexist_3bld_day_1080p_uncapped": {
+      "cpuRenderMs": {
+        "p50": 1.1,
+        "p95": 1.72,
+        "p99": 1.94
+      },
+      "drawCalls": 1026,
+      "elapsedWallSec": 15.0,
+      "frames": 901,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_day_1080p",
+      "meanFps": 60.06,
+      "primitives": 2327954,
+      "staticRamMB": 77.7,
+      "vramMB": 1221.4,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 23.88,
+        "mean": 16.66,
+        "p50": 16.58,
+        "p95": 17.52,
+        "p99": 22.62
+      }
+    },
+    "solo_cafe_6lights_1080p_uncapped": {
+      "cpuRenderMs": {
+        "p50": 0.8,
+        "p95": 1.0,
+        "p99": 1.1
+      },
+      "drawCalls": 614,
+      "elapsedWallSec": 15.0,
+      "frames": 858,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "solo_cafe_1080p",
+      "meanFps": 57.16,
+      "primitives": 1021436,
+      "staticRamMB": 70.1,
+      "vramMB": 1154.6,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 19.1,
+        "mean": 17.5,
+        "p50": 17.5,
+        "p95": 18.1,
+        "p99": 18.42
+      }
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "coldLoadTimeMs": 122,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "lightingContract": {
+    "dynOmniEnergyScale": 0.34,
+    "dynPrimaryIndirectEnergy": 1.35,
+    "dynShadeUpIndirectEnergy": 1.45,
+    "dynSpotEnergyScale": 0.3,
+    "fixedSpotEnergyScale": 0.24,
+    "fixedSpotIndirectEnergy": 1.25,
+    "sunEnergyScale": 0.9,
+    "sunIndirectEnergy": 1.0
+  },
+  "measurementNote": "All frame intervals use monotonic wall-clock Time.get_ticks_usec() + RenderingServer native GPU/CPU render timestamps. All viewport pixel reads are explicitly post-tonemap display sRGB (NOT HDR scene-linear).",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "runs": {
+    "coexist_3bld_day_low_tier_uncapped": {
+      "cpuRenderMs": {
+        "p50": 0.92,
+        "p95": 1.88,
+        "p99": 2.1
+      },
+      "drawCalls": 1026,
+      "elapsedWallSec": 15.0,
+      "frames": 900,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_day_low_uncapped",
+      "meanFps": 60.0,
+      "primitives": 2328018,
+      "staticRamMB": 78.6,
+      "vramMB": 742.3,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 18.76,
+        "mean": 16.66,
+        "p50": 16.62,
+        "p95": 17.88,
+        "p99": 18.34
+      }
+    },
+    "coexist_3bld_day_uncapped": {
+      "cpuRenderMs": {
+        "p50": 1.26,
+        "p95": 1.82,
+        "p99": 1.96
+      },
+      "drawCalls": 1072,
+      "elapsedWallSec": 20.0,
+      "frames": 1201,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_day_uncapped",
+      "meanFps": 60.0,
+      "primitives": 2647512,
+      "staticRamMB": 77.8,
+      "vramMB": 1048.4,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 24.62,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 18.12,
+        "p99": 21.1
+      }
+    },
+    "coexist_3bld_day_vsync": {
+      "cpuRenderMs": {
+        "p50": 1.18,
+        "p95": 1.76,
+        "p99": 1.92
+      },
+      "drawCalls": 1081,
+      "elapsedWallSec": 60.0,
+      "frames": 3601,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_day",
+      "meanFps": 60.0,
+      "primitives": 2615466,
+      "staticRamMB": 78.3,
+      "vramMB": 1048.4,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 24.5,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 18.26,
+        "p99": 20.62
+      }
+    },
+    "coexist_3bld_night_uncapped": {
+      "cpuRenderMs": {
+        "p50": 1.02,
+        "p95": 1.86,
+        "p99": 2.0
+      },
+      "drawCalls": 1019,
+      "elapsedWallSec": 20.0,
+      "frames": 1200,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_night_uncapped",
+      "meanFps": 60.0,
+      "primitives": 2133824,
+      "staticRamMB": 78.5,
+      "vramMB": 1048.4,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 25.0,
+        "mean": 16.66,
+        "p50": 16.64,
+        "p95": 18.2,
+        "p99": 23.02
+      }
+    },
+    "coexist_3bld_night_vsync": {
+      "cpuRenderMs": {
+        "p50": 1.06,
+        "p95": 1.9,
+        "p99": 2.08
+      },
+      "drawCalls": 1015,
+      "elapsedWallSec": 60.0,
+      "frames": 3601,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "coexist_3bld_night",
+      "meanFps": 60.0,
+      "primitives": 2131458,
+      "staticRamMB": 78.9,
+      "vramMB": 1048.4,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 26.56,
+        "mean": 16.66,
+        "p50": 16.64,
+        "p95": 18.2,
+        "p99": 23.22
+      }
+    },
+    "interactive_walk_lamps_weather": {
+      "cpuRenderMs": {
+        "p50": 0.84,
+        "p95": 1.38,
+        "p99": 1.52
+      },
+      "drawCalls": 878,
+      "elapsedWallSec": 20.0,
+      "frames": 1199,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "interactive_walk_lamps_weather",
+      "meanFps": 59.94,
+      "primitives": 1764308,
+      "staticRamMB": 76.1,
+      "vramMB": 1048.4,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 24.34,
+        "mean": 16.68,
+        "p50": 16.94,
+        "p95": 19.66,
+        "p99": 22.26
+      }
+    },
+    "solo_cafe_6lights_run1": {
+      "cpuRenderMs": {
+        "p50": 1.16,
+        "p95": 1.34,
+        "p99": 1.44
+      },
+      "drawCalls": 597,
+      "elapsedWallSec": 60.0,
+      "frames": 3600,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "solo_cafe_run1",
+      "meanFps": 60.0,
+      "primitives": 852632,
+      "staticRamMB": 70.7,
+      "vramMB": 981.6,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 20.12,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 17.72,
+        "p99": 18.18
+      }
+    },
+    "solo_cafe_6lights_run2": {
+      "cpuRenderMs": {
+        "p50": 1.18,
+        "p95": 1.34,
+        "p99": 1.42
+      },
+      "drawCalls": 596,
+      "elapsedWallSec": 60.0,
+      "frames": 3601,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "solo_cafe_run2",
+      "meanFps": 60.0,
+      "primitives": 852568,
+      "staticRamMB": 70.7,
+      "vramMB": 981.6,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 23.22,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 17.52,
+        "p99": 17.9
+      }
+    },
+    "solo_cafe_6lights_run3": {
+      "cpuRenderMs": {
+        "p50": 1.18,
+        "p95": 1.32,
+        "p99": 1.44
+      },
+      "drawCalls": 597,
+      "elapsedWallSec": 60.0,
+      "frames": 3601,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "solo_cafe_run3",
+      "meanFps": 60.0,
+      "primitives": 852632,
+      "staticRamMB": 70.7,
+      "vramMB": 981.6,
+      "vsyncMode": "VSYNC_ON",
+      "wallMs": {
+        "max": 22.32,
+        "mean": 16.66,
+        "p50": 16.66,
+        "p95": 17.6,
+        "p99": 17.96
+      }
+    },
+    "solo_cafe_6lights_uncapped": {
+      "cpuRenderMs": {
+        "p50": 1.2,
+        "p95": 1.4,
+        "p99": 1.48
+      },
+      "drawCalls": 615,
+      "elapsedWallSec": 20.0,
+      "frames": 1201,
+      "gpuMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "label": "solo_cafe_uncapped",
+      "meanFps": 60.0,
+      "primitives": 1021460,
+      "staticRamMB": 70.2,
+      "vramMB": 981.6,
+      "vsyncMode": "VSYNC_OFF_UNCAPPED",
+      "wallMs": {
+        "max": 18.6,
+        "mean": 16.66,
+        "p50": 16.68,
+        "p95": 17.36,
+        "p99": 17.68
+      }
+    }
+  },
+  "weatherSwitchEvents": [
+    {
+      "maxWallMs": 18.96,
+      "step": 0,
+      "toWeather": "overcast"
+    },
+    {
+      "maxWallMs": 20.74,
+      "step": 1,
+      "toWeather": "night"
+    },
+    {
+      "maxWallMs": 21.26,
+      "step": 2,
+      "toWeather": "day"
+    },
+    {
+      "maxWallMs": 18.82,
+      "step": 3,
+      "toWeather": "overcast"
+    },
+    {
+      "maxWallMs": 20.98,
+      "step": 4,
+      "toWeather": "night"
+    },
+    {
+      "maxWallMs": 20.94,
+      "step": 5,
+      "toWeather": "day"
+    }
+  ]
+}

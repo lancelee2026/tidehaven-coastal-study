@@ -39,3 +39,12 @@
 | 清晰薄玻璃与离线漫射透光 | Plan A F1：`materials.js` 薄透明玻璃（砍半 Draw Calls、窗景清晰度 `+47%`）+ `bake_te02.py` 绕过 `Is Shadow + Is Diffuse`（直天光 `+250%`） | REGRESSED on N03（`ENG-10`：透明 `opacity=0.12` 同步削弱夜间窗面室内反射）；Plan B 原生 Alpha 透明保留完整菲涅尔反射 |
 | 物理相机眼适应（Auto-Exposure） | Plan A F1：`environment.js:updateEyeAdaptation`（晴天室内 `2.45` / 室外 `1.0`，夜间锁 `1.0`，`lockExposure=1` 与 `captureLinear` 零干扰）；Plan B：`CameraAttributesPractical` | VERIFIED（解决 F0 证实的 Cycles/WebGL 同源 `3.8–5.4 EV` 室内外动态范围落差，不改变线性物理量纲） |
 | 天气切换零顿挫与多建筑性能 | Plan A F1：天气冷/暖切换 `16.8 ms / 0` 重编译；单栋 Cafe/Grocery 均 `60.00 fps`，慢走/移灯 `60.06/60.08 fps`，三栋晴天 `44.54 fps`（未过 45 fps 门禁 `ENG-09`）；Plan B Godot 4.7：天气切换 `16.66 ms`，单栋 `60.00 fps`，三栋共存 `59.90 / 60.00 fps` | Plan A PARTIAL（已冻结待路线决策）；Plan B VERIFIED（原生 Metal M4；移动端 `NOT_RUN`） |
+
+## TE-G01 扩展（Godot 4.7.2 Forward+ 独立原生生产候选，未批准全量迁移）
+
+| 能力 | 实现与验证路径 | 当前状态与边界 |
+|---|---|---|
+| 干净检出可运行工程与 glTF 2.0 标准化资产管线 | `godot/`（7 脚本共 `2,124` 行 `wc -l`，零绝对路径、`preload()` 零缓存依赖）+ `tools/godot/prepare_godot_assets.py`（`225` 行）输出 `godot/assets/glb/`，冻结 `web/assets/` 零修改 | VERIFIED（25/25 目录资产、64/64 咖啡馆、70/70 杂货铺、0 贴图报错、0 缺失、`122–248 ms` 冷加载；保留 1 条 `props.glb` 双 UV 告警与退出 7 纹理 RID 警告待迁入） |
+| 第一人称碰撞交互、铰链门与玩家动态灯具全流程 | `player_controller.gd`（`CharacterBody3D` 鼠标环视/WASD/Shift/碰撞/手持手电 `F`）、`world_loader.gd`（可开关铰链门 `E`）、`luminaire_system.gd`（5 类正式灯具 `1-4/P/G/Q/T/X` + `F5/F9` `user://` 存档） | VERIFIED（4/4 存取 `exactMatch=true`、全移除残光 `0.0000`、咖啡馆/杂货铺/三建筑共存零特供代码） |
+| 校准自然光/夜海雾/清漆玻璃反射、SDFGI vs VoxelGI 边界与阴影稳定性 | `lighting_env.gd`（有界自动曝光 vs `0 EV`、天气切换 SDFGI 级联刷新、夜间清漆玻璃直接高光+盒投影 `ReflectionProbe`、局部 `VoxelGI` `571.3 ms` 对照） | PARTIAL / 原生替代待验证（静止阴影 `0` 像素越界、杂货铺封墙 `4.6×` 隔离；如实披露 SDFGI 动态家具 `-0.0013` 与旋转门不重算静态体素边界，记 `ENG-11`） |
+| 单调墙钟长时性能（Apple M4 720p / 1080p / Low 档） | `benchmark_runner.gd`（`Time.get_ticks_usec()` + 原生 CPU 计时 + `pmset -g therm`）：720p 单栋 `3×60s` & 三栋昼/夜各 `60s` 均 `60.00 fps`，互动+6 次切天气 `59.94 fps`（峰值 `21.26 ms`），Low 档省 `-306 MB` VRAM；1080p 三栋晴 `60.06 fps`、单栋 6 灯夜 `57.16 fps` | PARTIAL（M4 原生达标；Godot Metal `gpuMs=0.0` API 局限；Windows/独显/核显/移动均 `NOT_RUN`） |

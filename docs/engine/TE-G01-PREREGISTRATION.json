@@ -1,0 +1,58 @@
+{
+  "id": "TE-G01-PREREGISTRATION",
+  "title": "TE-G01 · Godot 4.7.2 Forward+ Native Production Pilot Pre-Registration",
+  "registeredBeforeImplementation": true,
+  "baseline": {
+    "publicCommit": "80398d99c00e1e8b67379d54f4ccc6649b7e749f",
+    "localCommit": "a5c996e961897586dc3decd442e503c973614403",
+    "planAFrozenPort": 4214,
+    "preservedHistoricalPorts": [4207, 4208, 4209, 4210, 4211, 4212, 4213],
+    "worktree": "HS09-TE-G01",
+    "branch": "te-g01/godot-pilot",
+    "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+    "renderBackend": "Forward+ (Metal 4.0, Apple M4)"
+  },
+  "priorCorrectionsAcknowledged": [
+    "experiments/planb-godot/main.gd was 718 lines (not 260); exact line counts will be measured via wc -l.",
+    "Prior Godot bench was 600 frames (~10s) using _process(delta) under 60Hz display sync; TE-G01 uses monotonic wall-clock usec + native GPU/CPU render timestamps + full 3x60s solo & 60s 3-building + uncapped capacity test.",
+    "sRGB screenshot inverse-conversion will NEVER be reported as HDR scene-linear radiance; display post-tonemap metrics are explicitly labeled as display/sRGB.",
+    "Missing assetId MUST fail loudly (zero silent continue); zero white-box placeholders permitted."
+  ],
+  "budget": {
+    "activeEngineeringMaxMin": 120,
+    "optionalBoundedPolishMaxMin": 60,
+    "testWaitTrackedSeparately": true
+  },
+  "cameras": {
+    "cafe_day_interior": { "at": [1.8, 1.55, 1.5], "look": [-2.2, 1.35, -1.2], "fovYDeg": 58 },
+    "cafe_day_exterior": { "at": [0.2, 1.55, 5.2], "look": [0.0, 1.35, 2.4], "fovYDeg": 58 },
+    "cafe_night_interior": { "at": [-0.2, 1.52, 2.05], "look": [0.9, 1.05, -1.35], "fovYDeg": 58 },
+    "grocery_night_interior": { "at": [-2.2, 1.52, 1.85], "look": [1.4, 1.20, -1.10], "fovYDeg": 58 },
+    "coexist_3bld_overview": { "at": [1.5, 2.8, 11.5], "look": [1.0, 1.3, -1.0], "fovYDeg": 58 }
+  },
+  "lightingMappingContract": {
+    "policy": "Single deterministic formula from luminaires.json & world fixtures; zero per-room/per-prop light overrides; zero hidden ambient fill lights.",
+    "exposureModesTested": ["locked_0EV (auto_exposure=false, exposure=1.0)", "product_auto_exposure (CameraAttributesPractical bounded)"],
+    "giModesCompared": ["SDFGI + SSIL + SSAO + BoxReflectionProbe", "VoxelGI (local interior) + SSAO + BoxReflectionProbe"],
+    "glassPolicy": "StandardMaterial3D TRANSPARENCY_ALPHA roughness=0.02 + per-building box-projected ReflectionProbe for crisp clear daylight view AND visible night interior reflections (no Plan A N03 regression)."
+  },
+  "functionalAndBoundaryChecks": [
+    "Zero-error glTF import audit (all 25 catalog assetIds, 64 Cafe instances, 70 Grocery instances, 0 missing textures, 0 silent skips)",
+    "Real first-person CharacterBody3D: mouse look, WASD, wall/counter/door collision, indoor-outdoor walk, interactive hinged door open/close",
+    "Real player luminaire UI & controls: place, pick-up/move, rotate 45 deg, toggle, remove, save & reload from user:// JSON across Cafe & Grocery",
+    "Solo luminaire tests: pendant, table lamp, floor lamp, flashlight (held & placed), candlestick individually",
+    "SDFGI vs VoxelGI dynamic boundary tests: door open/close, large furniture move, lamp toggle/move/remove, room-to-room wall isolation (Grocery open vs closed), convergence latency & residual check",
+    "Shadow stability: frozen wind, live foliage wind sway, slow camera walk (world-aligned & visual)"
+  ],
+  "performanceGates": {
+    "resolutionPrimary": [1280, 720],
+    "resolutionHigh": [1920, 1080],
+    "soloCafeRuns": "3 x 60s (6 live lights: 2 fixed + 4 dynamic), target ~60 fps",
+    "coexist3BldRuns": "60s Day + 60s Night (Cafe + Grocery + Lab + 3 dynamic lamps), pre-registered gate >= 45 fps",
+    "interactiveRun": "Free walk + weather switch (day/overcast/night) + live lamp move/toggle, no perceptible hitch",
+    "uncappedCapacityRun": "VSync OFF / max_fps=0 to measure real headroom (never confuse 60Hz cap with infinite headroom)",
+    "shortExtraRuns": ["1080p Solo Cafe + 3-Bld Day", "Low-quality tier (SDFGI off or reduced cascades / shadow 1024)"],
+    "timingMethod": "Monotonic wall-clock Time.get_ticks_usec() + RenderingServer viewport GPU & CPU render timestamps + pmset thermal + VRAM/RAM",
+    "notRunPlatforms": ["Windows", "Low-end GPU", "Mobile"]
+  }
+}

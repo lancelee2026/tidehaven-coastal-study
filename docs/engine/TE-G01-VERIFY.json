@@ -1,0 +1,322 @@
+{
+  "coldLoadTimeMs": 125,
+  "dayAutoExposure": {
+    "far_wall_left": {
+      "displaySrgbMeanY": 0.4881,
+      "displaySrgbRgb": [
+        0.6013,
+        0.4676,
+        0.3582
+      ]
+    },
+    "window_view_sea_sky": {
+      "displaySrgbMeanY": 0.7402,
+      "displaySrgbRgb": [
+        0.6927,
+        0.7514,
+        0.7687
+      ]
+    }
+  },
+  "dayExterior": {
+    "displaySrgbMeanY": 0.8099,
+    "displaySrgbRgb": [
+      0.8322,
+      0.8094,
+      0.7487
+    ]
+  },
+  "dayLocked0EV": {
+    "far_wall_left": {
+      "displaySrgbMeanY": 0.2663,
+      "displaySrgbRgb": [
+        0.3504,
+        0.2502,
+        0.1778
+      ]
+    },
+    "window_view_sea_sky": {
+      "displaySrgbMeanY": 0.5702,
+      "displaySrgbRgb": [
+        0.494,
+        0.5877,
+        0.6211
+      ]
+    }
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "grocerySealedWallIsolation": {
+    "storageAfterLampMovedIn": {
+      "displaySrgbMeanY": 0.2616,
+      "displaySrgbRgb": [
+        0.3233,
+        0.2534,
+        0.1608
+      ]
+    },
+    "storageWithSalesLampsOnly": {
+      "displaySrgbMeanY": 0.057,
+      "displaySrgbRgb": [
+        0.0782,
+        0.054,
+        0.0246
+      ]
+    }
+  },
+  "lightingContract": {
+    "dynOmniEnergyScale": 0.34,
+    "dynPrimaryIndirectEnergy": 1.35,
+    "dynShadeUpIndirectEnergy": 1.45,
+    "dynSpotEnergyScale": 0.3,
+    "fixedSpotEnergyScale": 0.24,
+    "fixedSpotIndirectEnergy": 1.25,
+    "sunEnergyScale": 0.9,
+    "sunIndirectEnergy": 1.0
+  },
+  "measurementNote": "All frame intervals use monotonic wall-clock Time.get_ticks_usec() + RenderingServer native GPU/CPU render timestamps. All viewport pixel reads are explicitly post-tonemap display sRGB (NOT HDR scene-linear).",
+  "nightGlassReflection": {
+    "probeOff": {
+      "displaySrgbMeanY": 0.206,
+      "displaySrgbRgb": [
+        0.2904,
+        0.1925,
+        0.0901
+      ]
+    },
+    "probeOn": {
+      "displaySrgbMeanY": 0.2036,
+      "displaySrgbRgb": [
+        0.2873,
+        0.1903,
+        0.0889
+      ]
+    },
+    "specularLiftDisplaySrgbY": -0.0024
+  },
+  "removalResidualDisplaySrgb": {
+    "displaySrgbMeanY": 0.0,
+    "displaySrgbRgb": [
+      0.0002,
+      0.0,
+      0.0
+    ]
+  },
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "saveReloadRoundtrip": {
+    "exactMatch": true,
+    "reloadedCount": 4,
+    "savePath": "/Users/lancelee/Library/Application Support/Godot/app_userdata/Tidehaven TE-G01 · Godot Forward+ Production Pilot/te_g01_luminaires_cafe_default.json",
+    "savedCount": 4
+  },
+  "sdfgiDoorBoundary": {
+    "deltaDisplaySrgbY": 0.0298,
+    "doorClosed": {
+      "displaySrgbMeanY": 0.0923,
+      "displaySrgbRgb": [
+        0.1159,
+        0.0874,
+        0.0714
+      ]
+    },
+    "doorOpen": {
+      "displaySrgbMeanY": 0.0625,
+      "displaySrgbRgb": [
+        0.0778,
+        0.0594,
+        0.0487
+      ]
+    }
+  },
+  "sdfgiDynamicFurnitureBoundary": {
+    "deltaDisplaySrgbY": -0.0013,
+    "occluderBlocking": {
+      "displaySrgbMeanY": 0.0134,
+      "displaySrgbRgb": [
+        0.0322,
+        0.0091,
+        0.0011
+      ]
+    },
+    "occluderMovedAway": {
+      "displaySrgbMeanY": 0.0121,
+      "displaySrgbRgb": [
+        0.03,
+        0.008,
+        0.0007
+      ]
+    }
+  },
+  "shadowStability": {
+    "group1_frozenWind": {
+      "displaySrgbWorstMaxDiff": 0.0036,
+      "displaySrgbWorstMeanDiff": 0.0,
+      "pixelsOver004": 0
+    },
+    "group2_liveWind": {
+      "displaySrgbWorstMaxDiff": 0.5033,
+      "displaySrgbWorstMeanDiff": 0.00014,
+      "pixelsOver004": 208
+    },
+    "group3_slowWalkRaw": {
+      "displaySrgbWorstMaxDiff": 0.8741,
+      "displaySrgbWorstMeanDiff": 0.04849,
+      "pixelsOver004": 67780
+    }
+  },
+  "soloLuminaires": {
+    "candlestick_only": {
+      "left_wall": {
+        "displaySrgbMeanY": 0.0707,
+        "displaySrgbRgb": [
+          0.1245,
+          0.0605,
+          0.0128
+        ]
+      },
+      "upper_wall": {
+        "displaySrgbMeanY": 0.0264,
+        "displaySrgbRgb": [
+          0.0561,
+          0.02,
+          0.0022
+        ]
+      },
+      "wholeFrame": {
+        "displaySrgbMeanY": 0.0403,
+        "displaySrgbRgb": [
+          0.0737,
+          0.0337,
+          0.0083
+        ]
+      }
+    },
+    "flashlight_only": {
+      "left_wall": {
+        "displaySrgbMeanY": 0.0,
+        "displaySrgbRgb": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "upper_wall": {
+        "displaySrgbMeanY": 0.0041,
+        "displaySrgbRgb": [
+          0.0066,
+          0.0037,
+          0.0013
+        ]
+      },
+      "wholeFrame": {
+        "displaySrgbMeanY": 0.0362,
+        "displaySrgbRgb": [
+          0.0411,
+          0.0356,
+          0.0272
+        ]
+      }
+    },
+    "floor_lamp_only": {
+      "left_wall": {
+        "displaySrgbMeanY": 0.0002,
+        "displaySrgbRgb": [
+          0.0007,
+          0.0,
+          0.0
+        ]
+      },
+      "upper_wall": {
+        "displaySrgbMeanY": 0.0832,
+        "displaySrgbRgb": [
+          0.1075,
+          0.0797,
+          0.0463
+        ]
+      },
+      "wholeFrame": {
+        "displaySrgbMeanY": 0.0816,
+        "displaySrgbRgb": [
+          0.1088,
+          0.0769,
+          0.048
+        ]
+      }
+    },
+    "pendant_only": {
+      "left_wall": {
+        "displaySrgbMeanY": 0.0609,
+        "displaySrgbRgb": [
+          0.0915,
+          0.0555,
+          0.0246
+        ]
+      },
+      "upper_wall": {
+        "displaySrgbMeanY": 0.0832,
+        "displaySrgbRgb": [
+          0.1309,
+          0.0743,
+          0.0315
+        ]
+      },
+      "wholeFrame": {
+        "displaySrgbMeanY": 0.1056,
+        "displaySrgbRgb": [
+          0.1715,
+          0.0927,
+          0.0387
+        ]
+      }
+    },
+    "table_lamp_only": {
+      "left_wall": {
+        "displaySrgbMeanY": 0.0019,
+        "displaySrgbRgb": [
+          0.0055,
+          0.001,
+          0.0
+        ]
+      },
+      "upper_wall": {
+        "displaySrgbMeanY": 0.1157,
+        "displaySrgbRgb": [
+          0.1525,
+          0.1102,
+          0.061
+        ]
+      },
+      "wholeFrame": {
+        "displaySrgbMeanY": 0.0581,
+        "displaySrgbRgb": [
+          0.0937,
+          0.051,
+          0.0236
+        ]
+      }
+    }
+  },
+  "voxelGiControl": {
+    "bakeTimeMs": 571.3,
+    "dayFarWall": {
+      "displaySrgbMeanY": 0.5636,
+      "displaySrgbRgb": [
+        0.6526,
+        0.5487,
+        0.4493
+      ]
+    },
+    "nightLeftWall": {
+      "displaySrgbMeanY": 0.1767,
+      "displaySrgbRgb": [
+        0.2596,
+        0.164,
+        0.0587
+      ]
+    }
+  }
+}

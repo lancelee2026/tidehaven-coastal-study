@@ -154,3 +154,11 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
 - **Plan B Godot 4.7.2 Forward+ Metal 最小同场景对照（[RC2-FINAL-PLANB-GODOT.json](../docs/engine/RC2-FINAL-PLANB-GODOT.json)）**：
   - 复用既有 GLB、世界 JSON 与 `luminaires.json`（仅 `260` 行 GDScript，0 离线烘焙、0 自定义渲染 Shader），实测晴天真实木地板暖反弹与接触 AO、夜间移动/旋转灯具多跳 SDFGI+SSIL 实时跟随、家具间接遮挡 **`-90.7%`**（对 Cycles `-92.2%`）、天气切换 **`16.66 ms`**、单栋 **`60.00 fps`**、三栋共存 **`59.90 / 60.00 fps`**（`822 ms` 加载，`663.3 MB` VRAM）。限制：Web Compatibility 不支持 Forward+ SDFGI/SSIL；旧 GLB 中 2 张贴图需改为标准 PNG/JPEG 导出（`ENG-10`）。
 - **状态与等待负责人决策**：整体仍 `PARTIAL`；详见 [RC2-FINAL-AUDIT.md](../docs/engine/RC2-FINAL-AUDIT.md) 与 [rc2-final 图集](screenshots/rc2-final/INDEX.md)。未获批准不启动全量迁移、TE04、RC3 或正式美术。
+
+## 检查点 TE-G01 · Godot 4.7.2 Forward+ 原生生产候选验证（未批准全量迁移）
+
+- **隔离环境与基线**：独立工作树 `HS09-TE-G01`、分支 `te-g01/godot-pilot`，从冻结 `TE-RC2-FINAL`（本地 `a5c996e` / 公开 `80398d9`）分出；冻结入口 `4207–4214` 与 `web/assets/` 零修改。先提交预登记 `da4234f`（[TE-G01-PREREGISTRATION.md](../docs/engine/TE-G01-PREREGISTRATION.md)）。
+- **干净检出工程与标准化资产**：`godot/` 模块化 7 脚本共 `2,124` 行（`wc -l` 实测；同期纠正上轮 `experiments/planb-godot/main.gd` 实为 `718` 行），零绝对路径、显式 `preload()` 零 `.godot/` 缓存依赖，冷加载 `122–248 ms`；`tools/godot/prepare_godot_assets.py`（`225` 行）输出 glTF 2.0 Core-Spec `godot/assets/glb/{kit,props,luminaires}.glb`，彻底修复 2 张损坏贴图（25/25 资产、64/64 咖啡馆、70/70 杂货铺 0 缺失、0 白盒、0 贴图报错；保留上游 1 条 `props.glb` 双 UV 告警与退出 7 纹理 RID 警告）。
+- **实机功能与视觉校准**：完整第一人称 `CharacterBody3D` 环视/走动/碰撞、可开关铰链门（`E`）、手持手电（`F`）、5 类灯具单灯/摆放/移位/旋转/开关/移除/`user://` 存取（`4/4 exactMatch`，全移除残光 `0.0000`）；天气切换刷新 SDFGI 级联并降低夜海雾能彻底消除夜间灰蓝亮带；物理清漆窗玻璃兼顾白天清透与夜间烛火/灯斑反射；杂货铺零特供代码复用且封墙储藏间 `4.6×` 隔离；静止阴影零闪烁（`pixelsOver004 = 0`）。
+- **诚实边界与无竞争 M4 压测（`Time.get_ticks_usec()`）**：如实验证 SDFGI 动态家具（`-0.0013`）与实时门扇不阻断静态体素间接反弹（记 `ENG-11`）并附局部 `VoxelGI`（`571.3 ms`）对照；720p 单栋 `3×60 s` 与三建筑昼/夜各 `60 s` 均 **`60.00 fps`**、互动+6 次切天气 **`59.94 fps`**（单帧峰值 `21.26 ms`）、Low 档省 `-306 MB` VRAM；1080p 三建筑晴 **`60.06 fps`**，单栋 6 灯夜 **`57.16 fps`**（`1.15 GB` VRAM）；Godot Metal `gpuMs=0.0` API 局限与 Windows/低配/移动 `NOT_RUN` 均如实登记。
+- **状态与决策等待**：自评 **`READY_FOR_OWNER_REVIEW`**，整体仍 **`PARTIAL`**；所有历史 `OUT/PROP/ARCH/LGT/WET/ENG` 与 `A8.7.1/A8.8/R01–R15` 原样保留不自动关闭。详见 [TE-G01-AUDIT.md](../docs/engine/TE-G01-AUDIT.md) 与 [te-g01 图集](screenshots/te-g01/INDEX.md)。未获负责人批准不启动全量迁移、TE04 或正式美术。

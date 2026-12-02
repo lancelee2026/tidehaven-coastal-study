@@ -1,32 +1,33 @@
 {
-  "task": "TE-RC2-FINAL",
-  "status": "PARTIAL_PLAN_A_FROZEN_PLAN_B_BENCHMARKED",
+  "task": "TE-G01",
+  "status": "READY_FOR_OWNER_REVIEW",
+  "overallProjectStatus": "PARTIAL",
   "goals": {
-    "G1": "PARTIAL (Plan A F1 3-bld day 44.54 fps < 45 fps, foliage/occlusion limits; Plan B Godot 4.7 Forward+ 59.9/60.0 fps & -90.7% occlusion, native-only)",
-    "G2": "READY_FOR_OWNER_REVIEW (5 formal luminaires only; full-world art remains frozen)",
-    "G3": "PARTIAL (36 fixtures, 11 N02 shadows, TE02, N04 PASS; N03 night window specular regressed ENG-10; ENG-08b OPEN)"
+    "G1": "PARTIAL (M4 720p 60.00 fps across 3x60s cafe + 60s 3-bld day/night & 1080p 3-bld 60.06 fps / cafe 6-light 57.16 fps; SDFGI dynamic furniture/door boundary logged as ENG-11; Windows/low-end/mobile NOT_RUN)",
+    "G2": "READY_FOR_OWNER_REVIEW (25/25 standardized glTF 2.0 assets, 0 broken textures, 5 formal luminaires; full-world art remains frozen)",
+    "G3": "PARTIAL (zero per-building rendering code across cafe/grocery/lab/coexist; historical Three.js 4207-4214 & backlog items preserved intact; Godot regression suite pending migration approval)"
   },
-  "routeDecisionCategory": "PLAN_A_UNMET_MINIMAL_PLAN_B_EXECUTED_AWAITING_OWNER_CHOICE",
-  "previousBaseline": {
+  "migrationApprovalStatus": "AWAITING_OWNER_PLAYTEST_AND_DECISION",
+  "previousBaselines": {
+    "rc2FinalPublicCommit": "80398d99c00e1e8b67379d54f4ccc6649b7e749f",
+    "rc2FinalLocalCommit": "a5c996e961897586dc3decd442e503c973614403",
     "rc2PublicCommit": "47fd5e995e4b26895db0c2720c14678177480c22",
-    "rc2LocalCommit": "577194ceec5f962d7b0bb5de0c68c307a74ff8d3",
     "r13PublicCommit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
     "n04PublicCommit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3"
   },
   "playtest": {
-    "planA_day": "http://127.0.0.1:4214/te01.html?world=cafe&weather=day",
-    "planA_night": "http://127.0.0.1:4214/te01.html?world=cafe&weather=night&luminaires=sample",
-    "planA_grocery": "http://127.0.0.1:4214/te01.html?world=grocery&weather=night&luminaires=sample",
-    "planA_coexist": "http://127.0.0.1:4214/te01.html?world=coexist&weather=day",
-    "planB_godot_cmd": "/Applications/Godot.app/Contents/MacOS/Godot --path experiments/planb-godot --resolution 1280x720"
+    "godotCleanCheckoutCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720",
+    "godotVerifyCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720 -- --verify",
+    "godotBenchmarkCmd": "/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1280x720 -- --benchmark --seconds 60",
+    "frozenPlanAUrl": "http://127.0.0.1:4214/te01.html?world=cafe&weather=day"
   },
-  "renderMode": "Plan A: Three.js WebGL2 (bilinear PCSS + cached raycast dynamic bounce + eye adaptation) vs Plan B: Godot 4.7.2 Forward+ Metal (real-time SDFGI + SSIL + SSAO, zero bake)",
+  "renderMode": "Godot 4.7.2 Forward+ Metal (calibrated SDFGI + SSIL + SSAO + clearcoat glass + box-projected ReflectionProbe + optional local VoxelGI control)",
   "screenshots": [
-    "handoff/screenshots/rc2-final/rc2-final-day-comparison.jpg",
-    "handoff/screenshots/rc2-final/rc2-final-night-comparison.jpg",
-    "handoff/screenshots/rc2-final/rc2-final-solo-luminaires.jpg",
-    "handoff/screenshots/rc2-final/rc2-final-planb-godot-dynamic-move.jpg",
-    "handoff/screenshots/rc2-final/rc2-final-planb-godot-3bld-coexist.jpg"
+    "handoff/screenshots/te-g01/te-g01-day-indoor-outdoor.jpg",
+    "handoff/screenshots/te-g01/te-g01-solo-luminaires.jpg",
+    "handoff/screenshots/te-g01/te-g01-night-dynamic-move.jpg",
+    "handoff/screenshots/te-g01/te-g01-grocery-cross-building.jpg",
+    "handoff/screenshots/te-g01/te-g01-coexist-3bld-clean.jpg"
   ],
-  "auditDoc": "docs/engine/RC2-FINAL-AUDIT.md"
+  "auditDoc": "docs/engine/TE-G01-AUDIT.md"
 }
