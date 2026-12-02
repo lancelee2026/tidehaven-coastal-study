@@ -39,7 +39,54 @@ export async function loadEnvironment(scene, renderer) {
   let groupEnabled = true;
   let fixtures = [];
   const fixtureGroups = [];
+  let lockExposure = false;
+  let currentExposure = 1.0;
   const fixtureLevel = () => groupEnabled ? state.preset.fixture : 0;
+  function setLockExposure(v) {
+    lockExposure = Boolean(v);
+    if (lockExposure && state.preset) {
+      currentExposure = state.preset.exposure;
+      renderer.toneMappingExposure = currentExposure;
+    }
+  }
+  const tmpCamLocal = new T.Vector3();
+  /**
+   * Physical camera eye adaptation (F1-2): real sunlit coastal exterior (~0.83 Y) vs shaded
+   * north-facing interior (~0.020 Y) spans 4-5 EV even in zero-glass Cycles path tracing.
+   * Adapts display tone-mapping exposure smoothly as camera enters/exits interior regions,
+   * while leaving linear float capture (toneMapping=NoToneMapping) and lockExposure=1 untouched.
+   */
+  function updateEyeAdaptation(camera, dt, targets = [], isBeauty = true) {
+    if (!state.preset) return;
+    const baseExp = state.preset.exposure;
+    if (lockExposure || !isBeauty || state.id === 'night') {
+      currentExposure = baseExp;
+      renderer.toneMappingExposure = baseExp;
+      return;
+    }
+    let insideFactor = 0.0;
+    for (const t of targets) {
+      if (!t?.space?.localFromWorld || !t?.region?.metadata?.region) continue;
+      tmpCamLocal.copy(camera.position).applyMatrix4(t.space.localFromWorld);
+      const r = t.region.metadata.region;
+      const dx = Math.min(tmpCamLocal.x - r.min[0], r.max[0] - tmpCamLocal.x);
+      const dy = Math.min(tmpCamLocal.y - r.min[1], r.max[1] - tmpCamLocal.y);
+      const dz = Math.min(tmpCamLocal.z - r.min[2], r.max[2] - tmpCamLocal.z);
+      const m = Math.min(dx, dy, dz);
+      // Smooth 0.9m transition across doorways/walls
+      const w = Math.max(0, Math.min(1, (m + 0.35) / 0.90));
+      if (w > insideFactor) insideFactor = w;
+    }
+    const indoorExp = state.id === 'day' ? 2.45 : (state.id === 'overcast' ? 1.65 : baseExp);
+    const targetExp = baseExp + (indoorExp - baseExp) * insideFactor;
+    if (dt === null || dt <= 0) {
+      currentExposure = targetExp;
+    } else {
+      const k = 1 - Math.exp(-dt * 2.4);
+      currentExposure += (targetExp - currentExposure) * k;
+    }
+    renderer.toneMappingExposure = currentExposure;
+  }
   function refresh() {
     const p = state.preset;
     const sunSpec = physical[state.id].sun;
@@ -81,7 +128,7 @@ export async function loadEnvironment(scene, renderer) {
     return specs.map(spec => {
       if (ids.has(spec.id) || spec.type !== 'spot') throw new Error('Invalid fixture ' + spec.id);
       ids.add(spec.id);
-      const light = new T.SpotLight(spec.color, 0, (spec.distance ?? 7.5) * scale, spec.angle, spec.penumbra ?? .72, 2);
+      const light = new T.SpotLight(spec.color, 0, (spec.distance ?? 7.5) * scale, spec.angle, spec.penumbra ?? .56, 2);
       light.name = prefix ? prefix + '/' + spec.id : spec.id;
       light.userData.lightRadius = (spec.radius ?? 0.045) * scale;
       light.userData.wantsShadow = Boolean(spec.shadow);
@@ -159,5 +206,5 @@ export async function loadEnvironment(scene, renderer) {
     for (const grp of fixtureGroups) grp.setEnabled(groupEnabled);
     refresh();
   }
-  return {state,config,skyHashes,select,refresh,mountFixtures,mountFixtureGroup,setSunTarget,sun,direct,indirect,fixtureLevel,setFixtures,modes:Object.keys(config.modes)};
+  return {state,config,skyHashes,select,refresh,mountFixtures,mountFixtureGroup,setSunTarget,updateEyeAdaptation,setLockExposure,get currentExposure(){return currentExposure;},sun,direct,indirect,fixtureLevel,setFixtures,modes:Object.keys(config.modes)};
 }

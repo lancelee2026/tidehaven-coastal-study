@@ -17,19 +17,19 @@
       "localDirection": [0.0, -1.0, 0.0],
       "lightType": "shaded-pendant",
       "physicalRadiusM": 0.14,
-      "intensity": 20.0,
+      "intensity": 28.0,
       "kelvin": 2850,
-      "color": "#ffdcb4",
+      "color": "#ffdab2",
       "beam": {
-        "angle": 1.24,
-        "penumbra": 0.78,
+        "angle": 1.02,
+        "penumbra": 0.56,
         "distance": 8.5,
-        "upwardFillRatio": 0.24
+        "upwardFillRatio": 0.22
       },
       "shade": {
         "class": "translucent-opal",
         "translucencyTint": "#ffe6c8",
-        "shadeEmissiveGain": 0.45
+        "shadeEmissiveGain": 0.48
       },
       "emissiveMeshHints": ["Opal globe"],
       "shadowPolicy": {
@@ -39,9 +39,9 @@
       },
       "indirectPolicy": {
         "enabled": true,
-        "bounceGain": 0.28,
-        "bounceRadiusM": 6.5,
-        "ceilingBounceBias": 0.35
+        "bounceGain": 0.42,
+        "bounceRadiusM": 7.0,
+        "ceilingBounceBias": 0.40
       }
     },
     "shared_coastal_table_lamp": {
@@ -53,20 +53,20 @@
       "localDirection": [0.0, -1.0, 0.0],
       "lightType": "shaded-table",
       "physicalRadiusM": 0.13,
-      "intensity": 9.5,
+      "intensity": 9.0,
       "kelvin": 2700,
       "color": "#ffd19e",
       "beam": {
-        "angle": 1.18,
-        "penumbra": 0.82,
+        "angle": 1.08,
+        "penumbra": 0.72,
         "distance": 6.5,
-        "upwardFillRatio": 0.42
+        "upwardFillRatio": 0.48
       },
       "shade": {
         "class": "translucent-drum",
         "translucencyTint": "#ffdfb2",
         "shadeMeshHint": "table_lamp_linen_shade",
-        "shadeEmissiveGain": 0.34
+        "shadeEmissiveGain": 0.36
       },
       "emissiveMeshHints": ["table_lamp_bulb"],
       "shadowPolicy": {
@@ -76,9 +76,9 @@
       },
       "indirectPolicy": {
         "enabled": true,
-        "bounceGain": 0.28,
-        "bounceRadiusM": 5.2,
-        "ceilingBounceBias": 0.55
+        "bounceGain": 0.62,
+        "bounceRadiusM": 6.2,
+        "ceilingBounceBias": 0.62
       }
     },
     "shared_coastal_floor_lamp": {
@@ -94,16 +94,16 @@
       "kelvin": 2750,
       "color": "#ffd5a4",
       "beam": {
-        "angle": 1.22,
-        "penumbra": 0.80,
-        "distance": 7.8,
-        "upwardFillRatio": 0.48
+        "angle": 1.15,
+        "penumbra": 0.74,
+        "distance": 8.0,
+        "upwardFillRatio": 0.54
       },
       "shade": {
         "class": "translucent-drum",
         "translucencyTint": "#ffe3ba",
         "shadeMeshHint": "floor_lamp_linen_shade",
-        "shadeEmissiveGain": 0.32
+        "shadeEmissiveGain": 0.34
       },
       "emissiveMeshHints": ["floor_lamp_bulb"],
       "shadowPolicy": {
@@ -113,9 +113,9 @@
       },
       "indirectPolicy": {
         "enabled": true,
-        "bounceGain": 0.32,
-        "bounceRadiusM": 6.4,
-        "ceilingBounceBias": 0.62
+        "bounceGain": 0.72,
+        "bounceRadiusM": 7.2,
+        "ceilingBounceBias": 0.68
       }
     },
     "shared_coastal_flashlight": {
@@ -127,12 +127,12 @@
       "localDirection": [0.0, 0.0, 1.0],
       "lightType": "flashlight-beam",
       "physicalRadiusM": 0.026,
-      "intensity": 24.0,
+      "intensity": 22.0,
       "kelvin": 4600,
       "color": "#fff4e0",
       "beam": {
-        "angle": 0.38,
-        "penumbra": 0.48,
+        "angle": 0.36,
+        "penumbra": 0.44,
         "distance": 11.5,
         "upwardFillRatio": 0.0
       },
@@ -149,8 +149,8 @@
       },
       "indirectPolicy": {
         "enabled": true,
-        "bounceGain": 0.22,
-        "bounceRadiusM": 5.5,
+        "bounceGain": 0.36,
+        "bounceRadiusM": 5.8,
         "ceilingBounceBias": 0.18
       }
     },
@@ -162,14 +162,14 @@
       "localEmitterAnchor": [0.0, 0.205, 0.0],
       "localDirection": [0.0, 1.0, 0.0],
       "lightType": "candle-omni",
-      "physicalRadiusM": 0.025,
-      "intensity": 4.5,
+      "physicalRadiusM": 0.018,
+      "intensity": 1.55,
       "kelvin": 2050,
-      "color": "#ffaa52",
+      "color": "#ffab54",
       "beam": {
         "angle": 3.14159,
         "penumbra": 1.0,
-        "distance": 4.4,
+        "distance": 3.8,
         "upwardFillRatio": 1.0
       },
       "shade": {
@@ -185,9 +185,9 @@
       },
       "indirectPolicy": {
         "enabled": true,
-        "bounceGain": 0.28,
+        "bounceGain": 0.58,
         "bounceRadiusM": 3.6,
-        "ceilingBounceBias": 0.45
+        "ceilingBounceBias": 0.48
       }
     }
   }

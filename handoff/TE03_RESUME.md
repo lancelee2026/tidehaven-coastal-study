@@ -141,3 +141,16 @@ node tools/visual/stress-te03.cjs http://127.0.0.1:4210 /tmp/te03-stress.json
   - 修复 `ENG-06`（`worlds.json`）、`ENG-07`（按包哈希不破坏旧包）、`ENG-08a`（`bake_te02.py` 泛化）；`ENG-08b`（夜间盆栽材质分类）如实留 `OPEN`。
 - **关键实测**：动态台灯邻墙间接 `+0.01768 Y`、手电定向偏移 `+0.14606 Y`、烛台移除残光 `0.000000`、杂货铺封墙穿透 `0.000000`、Cycles 4 动态灯全画幅 `0.1821` 对 WebGL `0.1458`；M4 咖啡馆 6 灯 `60.00 fps`（3×60s 夜 + 60s 晴，Nominal）、杂货铺 7 灯 `55.35 fps`、三栋共存含动态灯 `38.05–41.31 fps`（登记 `ENG-09`）；36 组标准件 `Failures: []`、N02 11 组尺寸阴影单调通过、N03/TE02/N04 全量通过。
 - **决策建议与状态**：G1 `PARTIAL`、G2（灯具）`READY_FOR_OWNER_REVIEW`、G3 `PARTIAL`；建议保留 **Plan A（Three.js）**，不自动进入 TE04 或 Plan B，待负责人实机交互走动最终签收（详见 [RC2-AUDIT.md](../docs/engine/RC2-AUDIT.md)）。
+
+## 检查点 TE-RC2-FINAL · 照明根因诊断、唯一收口（Plan A 冻结）与 Plan B Godot 实机对照
+
+- **隔离环境与基线**：独立工作树 `HS09-TE-RC2-FINAL`、分支 `te-rc2/final-lighting`、Plan A 端口 `4214`、Plan B 最小工程 `experiments/planb-godot/`（Godot 4.7.2 Forward+ Metal）；完整保留 `4207–4213`、RC2（`47fd5e9`）、R13（`7cabfa5`）与 N04（`2bebb01`）零改动。先提交预登记 `065358e`。
+- **F0 核心根因证据（[RC2-FINAL-F0-DIAGNOSIS.json](../docs/engine/RC2-FINAL-F0-DIAGNOSIS.json)）**：
+  1. 玻璃三态双端实测（含重烘临时探针）：原玻璃半分辨率透射致窗景暗化 `-45%` 且每帧翻倍全场景 Draw Pass，离线未绕过 `Is Diffuse Ray` 阻挡 `71%` 直接天光；但**纯 Cycles 无玻璃（`C_no_glass`）**室内墙面在锁定 `0 EV` 仍仅 `0.0197 Y` 对室外日照灰泥 `0.8315 Y`（`3.8–5.4 EV` 动态范围落差），证明白天偏暗主因是缺物理眼适应而非 6 向探针漏算。
+  2. 逐灯实测定位：台灯无阴影点光穿桌（地板 `3.00×` Cycles）、烛台过亮及点光 4-tap 波点噪环、吊灯 `penumbra` 烘焙/运行不一致，及原动态反弹缺表面反照率与家具遮挡响应。
+- **Plan A F1 唯一有限收口实测（`4214`，已冻结）**：
+  - 清晰薄玻璃 + 重烘 `cafe` + 物理眼适应 + 上下双开口灯罩 + 缓存射线反照率反弹 + 平滑点光 PCSS：6 项夜间 ROI 误差收敛至 `4.0%–30.2%`（`left_wall_indirect` `4.0%`、`upper_wall_bounce` `9.3%`、`table_lamp_floor_pool` `9.1%`），白/黑/红墙响应 `-83.3%` / `15.98×`，单栋咖啡馆/杂货铺均达 **`60.00 fps`**，慢走/移灯 `60.06/60.08 fps`，天气切换稳锁 `16.8 ms / 0` 重编译；
+  - **未达标项（触发 Plan B 停止条件）**：三栋共存晴天 **`44.54 fps < 45 fps`**（`ENG-09`）、风动植物影仍 `worstMax=0.38–0.45`、复杂家具间接遮挡受限，且透明玻璃引起 `N03` 夜窗镜面反射回归（`ENG-10`）；36 标准件、N02 11 阴影、TE02、N04 通过，`ENG-08b` 留 `OPEN`。
+- **Plan B Godot 4.7.2 Forward+ Metal 最小同场景对照（[RC2-FINAL-PLANB-GODOT.json](../docs/engine/RC2-FINAL-PLANB-GODOT.json)）**：
+  - 复用既有 GLB、世界 JSON 与 `luminaires.json`（仅 `260` 行 GDScript，0 离线烘焙、0 自定义渲染 Shader），实测晴天真实木地板暖反弹与接触 AO、夜间移动/旋转灯具多跳 SDFGI+SSIL 实时跟随、家具间接遮挡 **`-90.7%`**（对 Cycles `-92.2%`）、天气切换 **`16.66 ms`**、单栋 **`60.00 fps`**、三栋共存 **`59.90 / 60.00 fps`**（`822 ms` 加载，`663.3 MB` VRAM）。限制：Web Compatibility 不支持 Forward+ SDFGI/SSIL；旧 GLB 中 2 张贴图需改为标准 PNG/JPEG 导出（`ENG-10`）。
+- **状态与等待负责人决策**：整体仍 `PARTIAL`；详见 [RC2-FINAL-AUDIT.md](../docs/engine/RC2-FINAL-AUDIT.md) 与 [rc2-final 图集](screenshots/rc2-final/INDEX.md)。未获批准不启动全量迁移、TE04、RC3 或正式美术。

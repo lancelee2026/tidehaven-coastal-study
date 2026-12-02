@@ -29,3 +29,13 @@
 | 有限光源半影 | TE02 PCF、接触遮蔽、材质 AO | PARTIAL（N02/N04 进阶），R08。`web/engine/shadows.js` 公共 WebGL2 PCSS 新增视锥/距离/光强/滞回动态调度（7 候选聚光灯动态分配 4 槽零错位，降级即释放 `shadow.map`）并通过 20 帧移动视角时间稳定性实测（`ENG-01`/`ENG-02` 转 REVIEW）；11 组 N02 阴影回归 SHA-256 位级一致；不支持 `RectAreaLight` 阴影，待负责人验收 |
 | 生产预检和失效 | TE01 资产 ID 与再现源，TE02 布局和 SHA | PARTIAL（N04 进阶），R12。完整固化单室/多室数据契约与可重复生产命令（[PRODUCTION_PIPELINE.md](PRODUCTION_PIPELINE.md)），覆盖 6 套布局漫反射+反射 SHA-256 严格失效校验，以及 `probe-cache.js` / `building-manager.js` 加载、LRU 淘汰、重载与零泄漏释放；R13 独立盲测冻结待批准 |
 | 质量等级与性能 | TE02 Chrome 测量 | PARTIAL（N04 进阶），R14。完成 M4 `1280×720 DPR 1` 正式 3×60 s 单建筑（GPU P99 `13.43–13.89 ms`，Submit P99 `4.6–5.5 ms`，60 fps，Nominal 热态）、双室及 1/5/10/20 栋真实多建筑扩展实测：探针+反射 VRAM 严格封顶 `7.74 MiB`，1–5 栋同屏 60 fps、10 栋 30 fps、20 栋同屏受未合批 `4,940` Draw Calls 限制为 15 fps（记入 `ENG-05`）；移动端 30 fps `NOT_RUN`（无真机） |
+
+## TE-RC2 / TE-RC2-FINAL 扩展（Plan A 收口与 Plan B 最小对照）
+
+| 能力 | 实现与验证路径 | 当前状态与边界 |
+|---|---|---|
+| 可移植声明式灯具契约与 5 类正式灯具 | `web/assets/rc2/luminaires.json`、`web/assets/rc2/luminaires.glb`、`tools/blender/build_rc2_luminaires.py`；Plan A (`luminaires.js`) 与 Plan B (`experiments/planb-godot/main.gd`) 共用同一 JSON 与 GLB | VERIFIED（跨建筑 Lab/Cafe/Grocery 与跨引擎 Three.js/Godot/Cycles 复用已实测）；资产正式签收待负责人 |
+| 动态灯具实时局部间接光与遮挡 | Plan A F1：`luminaires.js` 缓存 `THREE.Raycaster` 反照率采样 + 房间隔离 + 双开口灯罩（6 项夜间 ROI 误差 `4.0%–30.2%`，黑墙 `-83.3%`，红墙 `15.98×`）；Plan B：`Godot 4.7 Forward+` 原生实时 `SDFGI + SSIL`（0 烘焙，家具遮挡 `-90.7%` 对 Cycles `-92.2%`） | Plan A PARTIAL（4 轴家具遮挡近似受限）；Plan B VERIFIED（原生桌面端，Web Compatibility 不支持 SDFGI/SSIL） |
+| 清晰薄玻璃与离线漫射透光 | Plan A F1：`materials.js` 薄透明玻璃（砍半 Draw Calls、窗景清晰度 `+47%`）+ `bake_te02.py` 绕过 `Is Shadow + Is Diffuse`（直天光 `+250%`） | REGRESSED on N03（`ENG-10`：透明 `opacity=0.12` 同步削弱夜间窗面室内反射）；Plan B 原生 Alpha 透明保留完整菲涅尔反射 |
+| 物理相机眼适应（Auto-Exposure） | Plan A F1：`environment.js:updateEyeAdaptation`（晴天室内 `2.45` / 室外 `1.0`，夜间锁 `1.0`，`lockExposure=1` 与 `captureLinear` 零干扰）；Plan B：`CameraAttributesPractical` | VERIFIED（解决 F0 证实的 Cycles/WebGL 同源 `3.8–5.4 EV` 室内外动态范围落差，不改变线性物理量纲） |
+| 天气切换零顿挫与多建筑性能 | Plan A F1：天气冷/暖切换 `16.8 ms / 0` 重编译；单栋 Cafe/Grocery 均 `60.00 fps`，慢走/移灯 `60.06/60.08 fps`，三栋晴天 `44.54 fps`（未过 45 fps 门禁 `ENG-09`）；Plan B Godot 4.7：天气切换 `16.66 ms`，单栋 `60.00 fps`，三栋共存 `59.90 / 60.00 fps` | Plan A PARTIAL（已冻结待路线决策）；Plan B VERIFIED（原生 Metal M4；移动端 `NOT_RUN`） |

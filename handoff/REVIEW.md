@@ -1,13 +1,10 @@
-# TE-RC2 复核 · 产品级照明、可摆放发光物品与引擎路线决策（Plan A）
+# TE-RC2-FINAL 复核 · 整体照明根因诊断、最后收口与 Plan A / Plan B 决策对照
 
-**G1：`PARTIAL / READY_FOR_OWNER_REVIEW` · G2（灯具候选）：`READY_FOR_OWNER_REVIEW`（全量场景 G2 冻结）· G3：`PARTIAL / READY_FOR_OWNER_REVIEW` · 路线建议：保留 Plan A（Three.js WebGL2），由负责人实机交互走动最终签收。**
+**状态：整体 G1/G2/G3 仍 `PARTIAL`；Plan A 在 F1 有限收口后三建筑晴天 `44.54 fps < 45 fps` 且引入 `N03` 夜窗反射回归，已冻结 Plan A 并完成 Plan B（Godot 4.7.2 Forward+ Metal）同资产同机位最小实机对照，提交路线决策权衡。**
 
-- **A0→A1 核心问题根治**：
-  - **天气切换卡顿归零（RC-02）**：保持方向光与固定灯阴影槽位恒定 + 零光强片元 PCSS 提前返回 + PMREM 按状态缓存预热，使 `cafe`/`grocery`/`coexist` 冷切换最大帧间隔从 **`383.4 / 449.9 / 866.6 ms`** 全部降至 **`16.8 ms`**（`programsDelta = 0`，暖态 P95 `16.7–16.8 ms`）。
-  - **阴影锯齿与静态蠕动根治（RC-01）**：升级 2×2 双线性深度比较 PCSS + 太阳世界纹素对齐 + 移除盲目 4 Hz 静态重绘，墙面雨棚影与石板椅影平滑抗锯齿，纯阴影静态测区帧间跳变 **`0.000000`**。
-  - **清晰窗玻璃与 5 类可摆放正式灯具（RC-03）**：修正透明建筑玻璃粗糙度（`0.14 → 0.035`）；建立可移植声明式灯具契约 [luminaires.json](../web/assets/rc2/luminaires.json) 与公共运行层 [luminaires.js](../web/engine/luminaires.js)，Blender 产出 4 款正式灯具 `web/assets/rc2/luminaires.glb`（台灯、落地灯、手电、烛台）+ 升级既有吊灯，支持自由摆放、移动、旋转、开关、移除、跨室、跨建筑、房间级墙体隔离实时局部间接反弹（封墙穿透 `0.000000`、移除残光 `0.000000`）、0/1/3/6/8 超预算降级与最小状态保存/恢复。
-- **性能与回归实证**：
-  - M4 `1280×720 DPR 1` 默认 `medium`：带 4 盏动态灯 + 2 盏固定吊灯的 `cafe` 3×60s 雨夜与 60s 晴天均稳锁 **`60.00 fps`**（GPU `P95 = 12.71–14.09 ms`，`Nominal`）；7 灯双室杂货铺 `55.35 fps`；三栋共存含动态灯 `38.05–41.31 fps`（受 `ENG-05` 未合批 892 calls 限制，低于 45 fps 预登记线，已登记 `ENG-09`）；移动端 `NOT_RUN`。
-  - `ENG-06`/`ENG-07`/`ENG-08a` 已修复（`/te01.html?world=grocery` 原生可用，新包零破坏旧包），`ENG-08b` 夜间盆栽如实保留 `OPEN`；36 组标准件（`Failures: []`）、N02 11 组尺寸阴影、N03 反射、TE02 与 N04 全量通过。
+- **F0 根因查明**：(1) 原玻璃运行时半分辨率透射使窗景暗化 `-45%` 并翻倍 Draw Calls，离线烘焙未绕过 `Is Diffuse Ray` 阻挡 `71%` 直接天光；但**纯 Cycles 无玻璃**室内墙面在 `0 EV` 仍仅 `0.0197 Y`（室外日照灰泥 `0.8315 Y`），证实白天偏暗主因是 `3.8–5.4 EV` 室内外动态范围落差缺物理眼适应。(2) 逐灯拆解定位台灯无阴影补光穿桌（`3.00×`）、烛台过亮及点光波点噪环、吊灯 `penumbra` 烘焙/运行不一致，及 Plan A 盲盒反弹缺反照率/遮挡响应。
+- **Plan A F1 收口实测（`4214`）**：换薄玻璃+眼适应+双开口灯罩+射线反照率反弹后，6 项夜间 ROI 误差收敛至 **`4.0%–30.2%`**（`left_wall_indirect` `4.0%`、`upper_wall_bounce` `9.3%`），单栋咖啡馆/杂货铺均稳锁 **`60.00 fps`**，天气切换保持 `16.8 ms`；但三栋晴天 **`44.54 fps < 45 fps`**、风动影与家具遮挡近似仍受限、且透明玻璃导致 `N03` 夜窗局部反射退化（`ENG-10`），`ENG-08b` 仍 `OPEN`。
+- **Plan B Godot 4.7 Forward+ 最小对照**：复用全部既有 GLB、世界 JSON 与 `luminaires.json`，0 离线烘焙下实测晴/夜多跳自然反弹、家具遮挡 **`-90.7%`**（对 Cycles `-92.2%`）、天气切换 `16.66 ms`、单栋 **`60.00 fps`**、三栋共存 **`59.90 / 60.00 fps`**；代价为 Web Compatibility 不支持 SDFGI/SSIL 及 2 张旧贴图需重导标准格式。
+- **建议**：若主面向 Steam/原生桌面，建议批准转向 Godot Forward+；仅当浏览器免安装为硬约束时保留 Plan A（需接受上述代价与 TE04 合批成本）。未获批准前不启动迁移、TE04 或正式美术。
 
-[RC2 审计与路线决策](../docs/engine/RC2-AUDIT.md) · [RC2 预登记](../docs/engine/RC2-PREREGISTRATION.md) · [RC2 实机图集](screenshots/rc2/INDEX.md) · [可移植灯具契约](../web/assets/rc2/luminaires.json) · [M4 性能 JSON](../docs/engine/RC2-PERF-M4.json) · [质量待办](../art/QUALITY_BACKLOG.md) · [接力](TE03_RESUME.md)
+[RC2-FINAL 审计与 A/B 决策](../docs/engine/RC2-FINAL-AUDIT.md) · [预登记](../docs/engine/RC2-FINAL-PREREGISTRATION.md) · [5 张对比图集](screenshots/rc2-final/INDEX.md) · [Plan A 性能](../docs/engine/RC2-FINAL-PERF-M4.json) · [Plan B Godot 数据](../docs/engine/RC2-FINAL-PLANB-GODOT.json) · [质量待办](../art/QUALITY_BACKLOG.md)

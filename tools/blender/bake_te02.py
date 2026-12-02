@@ -74,16 +74,22 @@ def categories(o):
 def glass_for_transport(material):
     if material in GEOMETRIC_STATES:return GEOMETRIC_STATES[material]
     m=material.copy()
-    m.name+=' · thin direct transport'
+    m.name+=' · thin clear architectural transport'
     nodes=m.node_tree.nodes
     links=m.node_tree.links
     output=next(n for n in nodes if n.type=='OUTPUT_MATERIAL')
     source=output.inputs['Surface'].links[0].from_socket
     path=nodes.new('ShaderNodeLightPath')
+    # Pass BOTH shadow rays AND diffuse sky/bounce rays cleanly through thin window glazing (F1-1)
+    bypass=nodes.new('ShaderNodeMath'); bypass.operation='MAXIMUM'
+    links.new(path.outputs['Is Shadow Ray'],bypass.inputs[0])
+    links.new(path.outputs['Is Diffuse Ray'],bypass.inputs[1])
     mix=nodes.new('ShaderNodeMixShader')
-    links.new(path.outputs['Is Shadow Ray'],mix.inputs[0])
+    links.new(bypass.outputs[0],mix.inputs[0])
     links.new(source,mix.inputs[1])
-    links.new(nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[2])
+    transp=nodes.new('ShaderNodeBsdfTransparent')
+    transp.inputs['Color'].default_value=(1.0,1.0,1.0,1.0)
+    links.new(transp.outputs[0],mix.inputs[2])
     links.new(mix.outputs[0],output.inputs['Surface'])
     GEOMETRIC_STATES[material]=m
     return m
@@ -173,7 +179,7 @@ def lighting(s,world,transform,sun_normal=None,fixture=0):
         data=bpy.data.lights.new(spec['id'],'SPOT')
         data.energy=4*math.pi*spec['intensity']*scale*scale*fixture
         data.color=color(spec['color']);data.spot_size=2*spec['angle']
-        data.spot_blend=.49;data.shadow_soft_size=.015*scale
+        data.spot_blend=spec.get('penumbra',.56);data.shadow_soft_size=.045*scale
         o=bpy.data.objects.new(data.name,data);s.collection.objects.link(o)
         o.location=matrix@Vector(web(spec['at']))
         o.rotation_euler=(matrix@Vector(web(spec['target']))-o.location).to_track_quat('-Z','Y').to_euler()

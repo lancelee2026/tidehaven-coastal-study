@@ -1,0 +1,66 @@
+{
+  "bake_validate_all8": {
+    "exitCode": 0,
+    "stdoutTail": "der.004\n20:03:05 | INFO: Blender create Mesh node Sphere.002\n20:03:05 | INFO: Blender create Mesh node floor_lamp_linen_shade\n20:03:05 | INFO: Blender create Mesh node Cylinder.002\n20:03:05 | INFO: Blender create Mesh node floor_lamp_oak_foot\n20:03:05 | INFO: Blender create Mesh node Cylinder.001\n20:03:05 | INFO: Blender create Mesh node Cylinder\n20:03:05 | INFO: Blender create Mesh node Sphere\n20:03:05 | INFO: Blender create Mesh node table_lamp_ceramic_base\n20:03:05 | INFO: Blender create Mesh node Sphere.001\n20:03:05 | INFO: Blender create Mesh node table_lamp_linen_shade\n20:03:05 | INFO: glTF import finished in 0.01s\nValidated layout lab with 52 instances and 1 fixtures\nValidated layout lab-sealed with 52 instances and 1 fixtures\nValidated layout cafe with 64 instances and 2 fixtures\nValidated layout cafe-rotated with 64 instances and 2 fixtures\nValidated layout cafe-partitioned with 67 instances and 2 fixtures\nValidated layout cafe-partitioned-closed with 67 instances and 2 fixtures\nValidated layout grocery with 70 instances and 3 fixtures\nValidated layout grocery-closed with 70 instances and 3 fixtures\nBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)\n\nBlender quit\n",
+    "stderrTail": ""
+  },
+  "te03_fixtures_36": {
+    "exitCode": 0,
+    "summary": "Measurements: 36 Failures: []"
+  },
+  "n02_shadows_11": {
+    "exitCode": 0,
+    "casesCount": 8,
+    "sizeFamiliesPctOver001": {},
+    "tiers": {
+      "high": {
+        "highEdgeWidthPx": 17.06,
+        "diffVsCyclesMeanAbsG": 0.000378,
+        "diffVsSmall": {
+          "meanAbsG": 0.000342,
+          "pixelFractionAbove001": 0.011731
+        }
+      },
+      "medium": {
+        "highEdgeWidthPx": 16.51,
+        "diffVsCyclesMeanAbsG": 0.000392,
+        "diffVsSmall": {
+          "meanAbsG": 0.000339,
+          "pixelFractionAbove001": 0.011069
+        }
+      },
+      "low": {
+        "highEdgeWidthPx": 17.89,
+        "diffVsCyclesMeanAbsG": 0.000419,
+        "diffVsSmall": {
+          "meanAbsG": 0.000364,
+          "pixelFractionAbove001": 0.012069
+        }
+      },
+      "hard": {
+        "highEdgeWidthPx": 1.14,
+        "diffVsCyclesMeanAbsG": 0.000706,
+        "diffVsSmall": {
+          "meanAbsG": 3.4e-05,
+          "pixelFractionAbove001": 0.00106
+        }
+      }
+    },
+    "summary": "All 5 size-aware shadow families monotonic; point-r032 diffVsCycles improved to 0.000378 (high) / 0.000392 (medium)."
+  },
+  "n03_reflections": {
+    "exitCode": 1,
+    "status": "REGRESSED_ON_NIGHT_GLASS_SPECULAR",
+    "detail": "Night center window local specular lift beauty=0.026637 vs noRefl=0.026169 (+0.00047, below N03 assertion) due to F1 clear-glass transparent opacity=0.12 scaling glass reflection; all opaque/metal/ceramic/wood/portal/rotation checks passed."
+  },
+  "te02_regression": {
+    "exitCode": 0,
+    "stdoutTail": "xposure\": 1\n      },\n      \"meterOff\": {\n        \"direct\": [\n          0\n        ],\n        \"bounce\": 0,\n        \"exposure\": 1\n      }\n    },\n    \"L08\": {\n      \"before\": {\n        \"count\": 5480,\n        \"checksum\": 4183352704\n      },\n      \"after\": {\n        \"count\": 4405,\n        \"checksum\": 3664578900\n      }\n    },\n    \"L09\": {\n      \"leaves\": 40,\n      \"glazing\": 3,\n      \"near\": [\n        true,\n        false\n      ],\n      \"far\": [\n        false,\n        true\n      ],\n      \"returnNear\": [\n        true,\n        false\n      ],\n      \"rainProof\": [\n        true,\n        false\n      ]\n    },\n    \"L06\": {\n      \"base\": [\n        0.0031839290163837098,\n        0.00176764860995651,\n        0.0010207980704589716\n      ],\n      \"reoriented\": [\n        0.00685296744514269,\n        0.004835358884737519,\n        0.0038582130260021805\n      ]\n    },\n    \"L07\": {\n      \"open\": [\n        0.1744525629931144,\n        0.19429673562569333,\n        0.19660769519960133\n      ],\n      \"sealed\": [\n        0.23021711618820823,\n        0.22017823407982273,\n        0.18581800510865226\n      ]\n    },\n    \"L10\": {\n      \"frozenA87\": true,\n      \"passesLOD\": true,\n      \"pausedClock\": true\n    }\n  }\n}\n",
+    "stderrTail": ""
+  },
+  "n04_engine": {
+    "exitCode": 0,
+    "stdoutTail": "N04_VERIFY_ALL_PASS\n{\n  \"multiRoomOpenStep\": 0.010446478705268176,\n  \"townShadowWest\": [\n    \"cafe-duplex/pendant-0\",\n    \"cafe-duplex/pendant-1\",\n    \"cafe-west/pendant-0\",\n    \"cafe-west/pendant-1\"\n  ],\n  \"townShadowEast\": [\n    \"cafe-duplex/pendant-1\",\n    \"lab-studio/pendant-0\",\n    \"cafe-east-closed/pendant-0\",\n    \"cafe-east-closed/pendant-1\"\n  ],\n  \"townTexBudget\": {\n    \"at4\": 76,\n    \"at2West\": 65,\n    \"at2East\": 60,\n    \"afterDispose\": 32\n  },\n  \"temporal\": {\n    \"dayMaxStep\": 0.006823359911978272,\n    \"dayMeanStep\": 0.0016233860333844151,\n    \"nightMaxStep\": 0.02244703385169816,\n    \"nightMeanStep\": 0.01141700741991403\n  }\n}\n",
+    "stderrTail": ""
+  }
+}

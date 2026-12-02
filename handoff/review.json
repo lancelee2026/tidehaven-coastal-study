@@ -1,201 +1,32 @@
 {
-  "task": "TE-RC2-PRODUCT-LIGHTING",
-  "review_status": "READY_FOR_OWNER_REVIEW",
-  "engine_route_recommendation": "PLAN_A_THREEJS",
-  "goals_status": {
-    "G1": "PARTIAL",
-    "G2_luminaires_only": "READY_FOR_OWNER_REVIEW",
-    "G2_full_world_art": "FROZEN",
-    "G3": "PARTIAL"
+  "task": "TE-RC2-FINAL",
+  "status": "PARTIAL_PLAN_A_FROZEN_PLAN_B_BENCHMARKED",
+  "goals": {
+    "G1": "PARTIAL (Plan A F1 3-bld day 44.54 fps < 45 fps, foliage/occlusion limits; Plan B Godot 4.7 Forward+ 59.9/60.0 fps & -90.7% occlusion, native-only)",
+    "G2": "READY_FOR_OWNER_REVIEW (5 formal luminaires only; full-world art remains frozen)",
+    "G3": "PARTIAL (36 fixtures, 11 N02 shadows, TE02, N04 PASS; N03 night window specular regressed ENG-10; ENG-08b OPEN)"
   },
-  "rc2_branch": "te-rc2/product-lighting",
-  "rc2_worktree": "HS09-TE-RC2",
-  "rc2_preregistration_commit": "5d6768f",
-  "rc2_play_urls": {
-    "cafe_night_luminaires": "http://127.0.0.1:4213/te01.html?world=cafe&weather=night&luminaires=sample",
-    "cafe_day_clear": "http://127.0.0.1:4213/te01.html?world=cafe&weather=day",
-    "grocery_night_luminaires": "http://127.0.0.1:4213/te01.html?world=grocery&weather=night&luminaires=sample",
-    "lab_night_luminaires": "http://127.0.0.1:4213/te01.html?world=lab&weather=night&luminaires=sample",
-    "coexist_3bld": "http://127.0.0.1:4213/te01.html?world=coexist&weather=night"
+  "routeDecisionCategory": "PLAN_A_UNMET_MINIMAL_PLAN_B_EXECUTED_AWAITING_OWNER_CHOICE",
+  "previousBaseline": {
+    "rc2PublicCommit": "47fd5e995e4b26895db0c2720c14678177480c22",
+    "rc2LocalCommit": "577194ceec5f962d7b0bb5de0c68c307a74ff8d3",
+    "r13PublicCommit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
+    "n04PublicCommit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3"
   },
-  "rc2_audit": "docs/engine/RC2-AUDIT.md",
-  "rc2_preregistration": "docs/engine/RC2-PREREGISTRATION.json",
-  "rc2_luminaire_contract": "web/assets/rc2/luminaires.json",
-  "rc2_perf": "docs/engine/RC2-PERF-M4.json",
-  "rc2_verify": "docs/engine/RC2-VERIFY-ALL.json",
-  "rc2_regression": "docs/engine/RC2-REGRESSION-G3.json",
-  "rc2_screenshots_index": "handoff/screenshots/rc2/INDEX.md",
-  "rc2_screenshots": [
-    "handoff/screenshots/rc2/rc2-cafe-day-clear-glass.jpg",
-    "handoff/screenshots/rc2/rc2-cafe-day-smooth-shadows.jpg",
-    "handoff/screenshots/rc2/rc2-cafe-night-luminaires-before.jpg",
-    "handoff/screenshots/rc2/rc2-cafe-night-luminaires-after.jpg",
-    "handoff/screenshots/rc2/rc2-grocery-night-luminaires.jpg"
-  ],
-  "frozen_r13_grocery": {
-    "task": "R13-RC1-GROCERY",
-    "remote_commit": "7cabfa5645576a7810d87fd241c65f4b53dc37d9",
-    "local_source_commit": "c1bffe66f1175d677283c0e443b4837dbd90ec1c",
-    "play_url": "http://127.0.0.1:4212/r13.html?mode=solo"
+  "playtest": {
+    "planA_day": "http://127.0.0.1:4214/te01.html?world=cafe&weather=day",
+    "planA_night": "http://127.0.0.1:4214/te01.html?world=cafe&weather=night&luminaires=sample",
+    "planA_grocery": "http://127.0.0.1:4214/te01.html?world=grocery&weather=night&luminaires=sample",
+    "planA_coexist": "http://127.0.0.1:4214/te01.html?world=coexist&weather=day",
+    "planB_godot_cmd": "/Applications/Godot.app/Contents/MacOS/Godot --path experiments/planb-godot --resolution 1280x720"
   },
-  "engine_overall_status": "PARTIAL",
-  "engine_candidate": true,
-  "r13_blind_test": "READY_FOR_OWNER_REVIEW",
-  "r13_branch": "te03/r13-grocery",
-  "r13_worktree": "HS09-R13-GROCERY",
-  "r13_preregistration_commit": "d969c33",
-  "r13_frozen_engine_diff_bytes": 0,
-  "r13_solo_open_url": "http://127.0.0.1:4212/r13.html?mode=solo",
-  "r13_solo_closed_url": "http://127.0.0.1:4212/r13.html?mode=solo&layout=closed",
-  "r13_coexist_url": "http://127.0.0.1:4212/r13.html?mode=coexist",
-  "r13_audit": "docs/engine/R13-AUDIT.md",
-  "r13_preregistration": "docs/engine/R13-PREREGISTRATION.json",
-  "r13_linear_comparison": "docs/engine/R13-LINEAR-COMPARISON.json",
-  "r13_perf": "docs/engine/R13-PERF-M4.json",
-  "r13_regression": "docs/engine/R13-REGRESSION-F09.json",
-  "r13_screenshots_index": "handoff/screenshots/r13/INDEX.md",
-  "r13_screenshots": [
-    "handoff/screenshots/r13/grocery-sales-day.jpg",
-    "handoff/screenshots/r13/grocery-sales-night.jpg",
-    "handoff/screenshots/r13/grocery-doorway-materials.jpg",
-    "handoff/screenshots/r13/grocery-storage-night.jpg",
-    "handoff/screenshots/r13/r13-coexist-town.jpg"
-  ],
-  "frozen_n04_rc1": {
-    "task": "TE03-N04",
-    "remote_commit": "2bebb014ffb332a6cebbe84b3e081cd21d96c9c3",
-    "local_source_commit": "cc645d8205fe057b1f5b04408591edc83ab73735",
-    "play_url": "http://127.0.0.1:4211/te03.html",
-    "audit": "docs/engine/TE03-N04-AUDIT.md"
-  },
-  "continuation_branch": "te03/neon-continuation",
-  "previous_n03_checkpoint": {
-    "task": "TE03-N03",
-    "remote_commit": "6ca64b29ba2fec6b2fd6442c20ed5d22604a397f",
-    "local_source_commit": "376cca3cbfa7870ac138affbbcb6935906f580ba",
-    "audit": "docs/engine/TE03-N03-AUDIT.md",
-    "screenshots_index": "handoff/screenshots/te03-n03/INDEX.md"
-  },
-  "previous_n02_checkpoint": {
-    "task": "TE03-N02",
-    "remote_commit": "00ef5312ca2f691c6f211582142278d7e1ab0f93",
-    "local_source_commit": "7c8d55dcf52aec9070fba8e893edec8922687daa",
-    "audit": "docs/engine/TE03-N02-AUDIT.md",
-    "screenshots_index": "handoff/screenshots/te03-n02/INDEX.md"
-  },
-  "previous_n01_checkpoint": {
-    "task": "TE03-N01",
-    "remote_commit": "5b18ef6070c5ed946c76d534096d29e1e6b246e2",
-    "local_source_commit": "2e9c417205f0005c46295a142c65a24db71c5133",
-    "audit": "docs/engine/TE03-NEON-AUDIT.md",
-    "screenshots_index": "handoff/screenshots/te03-n01/INDEX.md"
-  },
-  "previous_te03_baseline": {
-    "task": "TE03",
-    "remote_commit": "fcb7dbddfbdb956f8845bbf2d20319b00cb7e861",
-    "local_source_commit": "064624a3ee87757dd334962b0c7881a39dd86492",
-    "substantive_source_commit": "b615a9020931201a26f84cda4b2a9aa1d24a717b",
-    "independent_worktree": "HS09-TE03",
-    "play_url": "http://127.0.0.1:4210/te03.html"
-  },
-  "previous_accepted_version": {
-    "task": "HS09-T01.6.4-A",
-    "scope": "professional asset replacements, stage-level owner acceptance",
-    "remote_commit": "400fdccc7dfd3b119c6a5c12b34b729955f9d760"
-  },
-  "development_baseline": {
-    "task": "TE02",
-    "remote_commit": "7e1bb2a202eb8a87aa62a7c912c5441558767d90",
-    "local_source_commit": "e0dea10",
-    "independent_worktree": "HS09-TE02",
-    "play_url": "http://127.0.0.1:4209/te01.html?world=lab"
-  },
-  "play_url": "http://127.0.0.1:4211/te03.html",
-  "town_multi_building_play_url": "http://127.0.0.1:4211/te01.html?world=town",
-  "partitioned_cafe_open_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=partitioned",
-  "partitioned_cafe_closed_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=partitioned-closed",
-  "rendering_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab",
-  "sealed_lab_play_url": "http://127.0.0.1:4211/te01.html?world=lab&layout=sealed-window",
-  "coastal_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe",
-  "rotated_cafe_play_url": "http://127.0.0.1:4211/te01.html?world=cafe&layout=rotated",
-  "a87_baseline_play_url": "http://127.0.0.1:4207/",
-  "render_modes": {
-    "te03_webgl2_linear": "Chrome WebGL2 RGBA32F Linear-sRGB, Reinhard at 0 EV, dynamic-scheduled PCSS + multi-room local CubeUV PMREM",
-    "te03_cycles_linear": "Blender 5.3 Cycles 32-bit EXR Linear Rec.709, same display mapping",
-    "te03_production_display": "Three.js r185 ACESFilmicToneMapping at exposure 1.0, unified physical sky + dynamic PCSS + multi-room/multi-building budgeted local HDR PMREM & two-sided glass"
-  },
-  "production_manifest": "art/asset-manifest.json",
-  "production_pipeline": "docs/engine/PRODUCTION_PIPELINE.md",
-  "quality_backlog": "art/QUALITY_BACKLOG.md",
-  "audit": "docs/engine/TE03-N04-AUDIT.md",
-  "n03_audit": "docs/engine/TE03-N03-AUDIT.md",
-  "n02_audit": "docs/engine/TE03-N02-AUDIT.md",
-  "n01_audit": "docs/engine/TE03-NEON-AUDIT.md",
-  "historical_audit": "docs/engine/TE03-AUDIT.md",
+  "renderMode": "Plan A: Three.js WebGL2 (bilinear PCSS + cached raycast dynamic bounce + eye adaptation) vs Plan B: Godot 4.7.2 Forward+ Metal (real-time SDFGI + SSIL + SSAO, zero bake)",
   "screenshots": [
-    {
-      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-day.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
-      "layout": "partitioned",
-      "weather": "day",
-      "camera": "partitioned-doorway"
-    },
-    {
-      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-night.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
-      "layout": "partitioned",
-      "weather": "night",
-      "camera": "partitioned-doorway"
-    },
-    {
-      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-room0-night.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
-      "layout": "partitioned",
-      "weather": "night",
-      "camera": "partitioned-room0"
-    },
-    {
-      "path": "handoff/screenshots/te03-n04/n04-cafe-partitioned-closed-night.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_cafe_01",
-      "layout": "partitioned-closed",
-      "weather": "night",
-      "camera": "partitioned-closed"
-    },
-    {
-      "path": "handoff/screenshots/te03-n04/n04-town-overview-day.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_town_01",
-      "weather": "day",
-      "camera": "town-overview"
-    },
-    {
-      "path": "handoff/screenshots/te03-n04/n04-town-overview-night.jpg",
-      "mode": "te03_production_display",
-      "world": "coastal_town_01",
-      "weather": "night",
-      "camera": "town-overview"
-    }
+    "handoff/screenshots/rc2-final/rc2-final-day-comparison.jpg",
+    "handoff/screenshots/rc2-final/rc2-final-night-comparison.jpg",
+    "handoff/screenshots/rc2-final/rc2-final-solo-luminaires.jpg",
+    "handoff/screenshots/rc2-final/rc2-final-planb-godot-dynamic-move.jpg",
+    "handoff/screenshots/rc2-final/rc2-final-planb-godot-3bld-coexist.jpg"
   ],
-  "frozen_a87": {
-    "task": "HS09-T01.6.9-A8.7",
-    "remote_commit": "a450565a0c39e6c2e99e14a1d66f107cbfd2afd3",
-    "local_source_commit": "f18b9cc1375044afb7bd9d8b7113309ae83c1700",
-    "review_status": "PARTIAL. Owner acceptance pending",
-    "play_url": "http://127.0.0.1:4207/",
-    "independent_worktree": "HS09-T01.6-A8.7"
-  },
-  "resume": "handoff/TE03_RESUME.md",
-  "capability_register": "docs/engine/CAPABILITY_REGISTER.md",
-  "browser_results": "docs/engine/TE03-N04-LINEAR.json",
-  "engine_verify_results": "docs/engine/TE03-N04-ENGINE-VERIFY.json",
-  "reflection_recheck_results": "docs/engine/TE03-N04-N03-RECHECK.json",
-  "diagnostic_evidence": "handoff/screenshots/te03-n04/INDEX.md",
-  "rendering_contract": "docs/engine/RENDERING_CONTRACT.md",
-  "performance": "docs/engine/TE03-N04-PERF.json",
-  "stress_legacy": "docs/engine/TE03-N04-STRESS-LEGACY.json",
-  "regression": "docs/engine/TE03-N04-TE02-REGRESSION.json"
+  "auditDoc": "docs/engine/RC2-FINAL-AUDIT.md"
 }

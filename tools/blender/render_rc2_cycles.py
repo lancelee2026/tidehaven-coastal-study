@@ -61,7 +61,7 @@ def mount_dynamic_luminaires(scene, lum_contract, placements):
             lights.append(lo)
         else:
             up_ratio = spec['beam'].get('upwardFillRatio', 0.0)
-            primary_share = (1.0 - up_ratio * 0.38) if up_ratio > 0.01 else 1.0
+            primary_share = (1.0 - up_ratio * 0.36) if up_ratio > 0.01 else 1.0
             ld = bpy.data.lights.new(p['id'] + '_primary', 'SPOT')
             ld.energy = energy * primary_share
             ld.color = col
@@ -74,13 +74,17 @@ def mount_dynamic_luminaires(scene, lum_contract, placements):
             lo.rotation_euler = dir_bl.to_track_quat('-Z', 'Y').to_euler()
             lights.append(lo)
             if up_ratio > 0.01:
-                fd = bpy.data.lights.new(p['id'] + '_fill', 'POINT')
-                fd.energy = energy * up_ratio * 0.36
+                # Upward shade opening cone matching runtime luminaires.js (F1-3)
+                fd = bpy.data.lights.new(p['id'] + '_up', 'SPOT')
+                fd.energy = energy * up_ratio * 0.62
                 fd.color = b2.color(spec['shade'].get('translucencyTint', spec['color']))
+                fd.spot_size = 2.0 * 1.38
+                fd.spot_blend = 0.90
                 fd.shadow_soft_size = spec['physicalRadiusM']
                 fo = bpy.data.objects.new(fd.name, fd)
                 scene.collection.objects.link(fo)
-                fo.location = loc_bl + Vector((0, 0, 0.12 if spec['lightType'] == 'shaded-floor' else 0.05))
+                fo.location = loc_bl + Vector((0, 0, 0.14 if spec['lightType'] == 'shaded-floor' else 0.10))
+                fo.rotation_euler = Vector((0, 0, 1)).to_track_quat('-Z', 'Y').to_euler()
                 lights.append(fo)
     return objs, lights
 

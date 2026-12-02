@@ -1,12 +1,14 @@
 /**
- * Portable Declarative Luminaire Runtime & Room-Aware Dynamic Local Indirect Bounce.
+ * Portable Declarative Luminaire Runtime & Scene-Aware Dynamic Local Indirect Bounce (TE-RC2-FINAL).
  *
  * Drives all 5 formal luminaire types (pendant, table lamp, floor lamp, flashlight, candlestick)
  * from a single engine-agnostic JSON contract (/assets/rc2/luminaires.json).
- * - Model transforms automatically propagate to lights, emitters, and local bounce VPLs.
- * - Single enabled/intensity state drives both emissive/shade meshes and real illumination (no double-counting).
- * - Dynamic indirect bounce is room-zone bounded & wall-occluded (zero leak through sealed walls,
- *   zero offline rebake, zero residual when moved/toggled/removed).
+ * - Shaded lamps (table/floor/pendant) emit physically separated downward + upward shade-opening
+ *   cones so tabletops block downward pools while upper walls & ceilings receive natural upward wash.
+ * - Dynamic indirect bounce uses cached scene raycasting (on spawn/move/rotate/toggle ONLY -> 0 ms/frame
+ *   steady-state CPU) to sample REAL surface hit positions, normals, linear material albedos (producing
+ *   authentic white/dark/colored wall bounce), AND 4-axis local furniture occlusion distances, while
+ *   strictly honoring room-zone wall isolation (0.000000 sealed-wall leak, 0 offline rebake).
  */
 import * as T from 'three';
 
@@ -17,6 +19,7 @@ export const dynamicBounceGLSL = `
   uniform vec4 teDynBouncePos[${MAX_DYNAMIC_BOUNCE}];
   uniform vec4 teDynBounceColor[${MAX_DYNAMIC_BOUNCE}];
   uniform vec4 teDynBounceDir[${MAX_DYNAMIC_BOUNCE}];
+  uniform vec4 teDynBounceOcc[${MAX_DYNAMIC_BOUNCE}];
   uniform float teDynBounceCount;
 
   vec3 teEvalDynamicBounce(vec3 roomPos, vec3 localNormal, float regionW) {
@@ -40,15 +43,12 @@ export const dynamicBounceGLSL = `
       int lightZone = int(floor(bc.w + 0.5));
       float zoneWeight = 0.0;
       if (lightZone < 0) {
-        // Outdoor dynamic luminaire: illuminates exterior + soft spill through front portal only
         if (regionW < 0.99) {
           zoneWeight = 1.0 - regionW;
         }
-        // Soft spill just inside open exterior front portal
         float portalD = length(vec2(roomPos.x - tePortal.x, roomPos.z - teRegionMax.z));
-        zoneWeight = max(zoneWeight, regionW * smoothstep(2.2, 0.25, portalD) * 0.65);
+        zoneWeight = max(zoneWeight, regionW * (1.0 - smoothstep(0.25, 2.2, portalD)) * 0.65);
       } else {
-        // Indoor luminaire in room lightZone: strict wall isolation!
         if (fragZone == lightZone) {
           zoneWeight = 1.0;
         } else if (fragZone >= 0) {
@@ -56,14 +56,13 @@ export const dynamicBounceGLSL = `
             if (teJoinFade > 0.5) {
               vec3 joinMid = 0.5 * (teJoinMin + teJoinMax);
               float dDoor = length(roomPos - joinMid) + length(bp.xyz - joinMid);
-              zoneWeight = smoothstep(radius * 1.15, 0.6, dDoor) * 0.52;
+              zoneWeight = (1.0 - smoothstep(0.6, max(0.7, radius * 1.15), dDoor)) * 0.52;
             }
           #endif
         } else {
-          // Exterior surface near front portal can receive warm indoor doorway spill
           float portalD = length(vec2(roomPos.x - tePortal.x, roomPos.z - teRegionMax.z));
           float lightPortalD = length(vec2(bp.x - tePortal.x, bp.z - teRegionMax.z));
-          zoneWeight = smoothstep(2.8, 0.3, portalD) * smoothstep(3.6, 0.5, lightPortalD) * 0.45;
+          zoneWeight = (1.0 - smoothstep(0.3, 2.8, portalD)) * (1.0 - smoothstep(0.5, 3.6, lightPortalD)) * 0.45;
         }
       }
       if (zoneWeight <= 0.001) continue;
@@ -73,20 +72,41 @@ export const dynamicBounceGLSL = `
       if (dist >= radius) continue;
       vec3 dirToFrag = toFrag / max(dist, 0.001);
       float edgeFade = 1.0 - dist / radius;
-      float att = (edgeFade * edgeFade) / (0.42 + dist * dist * 0.52);
+      float att = (edgeFade * edgeFade) / (0.36 + dist * dist * 0.44);
 
-      // Directional surface-to-surface indirect response (wrapped diffuse + ceiling/floor bounce bias)
+      // 4-axis local furniture/partition occlusion around VPL (strict edge0 < edge1 for GLSL ES 3.00!)
+      vec4 occ = teDynBounceOcc[i];
+      float hLen = length(toFrag.xz);
+      float occVis = 1.0;
+      if (hLen > 0.12) {
+        vec2 hDir = toFrag.xz / hLen;
+        float occX = hDir.x >= 0.0 ? occ.x : occ.y;
+        float occZ = hDir.y >= 0.0 ? occ.z : occ.w;
+        float wx = hDir.x * hDir.x;
+        float wz = hDir.y * hDir.y;
+        float axisOccDist = (wx * occX + wz * occZ) / max(wx + wz, 0.001);
+        float loOcc = max(0.0, axisOccDist - 0.12);
+        float hiOcc = loOcc + 0.54;
+        occVis = mix(1.0, 0.10, smoothstep(loOcc, hiOcc, hLen));
+      }
+
+      // Directional surface-to-surface indirect response
       vec4 bd = teDynBounceDir[i];
-      float facing = 0.32 + 0.68 * max(0.0, dot(localNormal, -dirToFrag));
+      float facing = 0.28 + 0.72 * max(0.0, dot(localNormal, -dirToFrag));
+      // For directional VPLs (bd.w < 0 encodes surface normal emission lobe)
+      float emitterLobe = 1.0;
       float upBias = bd.w;
-      // Upward light hits ceiling -> bounces down onto upward normals; downward pool bounces up onto walls/ceiling
+      if (upBias < 0.0) {
+        emitterLobe = 0.18 + 0.82 * max(0.0, dot(normalize(bd.xyz), dirToFrag));
+        upBias = 0.25;
+      }
       float verticalBounce = mix(
-        0.55 + 0.45 * max(0.0, -localNormal.y),
-        0.48 + 0.52 * max(0.0, localNormal.y),
+        0.52 + 0.48 * max(0.0, -localNormal.y),
+        0.46 + 0.54 * max(0.0, localNormal.y),
         upBias
       );
-      float hemi = mix(facing, verticalBounce, 0.38);
-      total += bc.rgb * (att * hemi * zoneWeight);
+      float hemi = mix(facing, verticalBounce, 0.34) * emitterLobe;
+      total += bc.rgb * (att * hemi * zoneWeight * occVis);
     }
     return total;
   }
@@ -97,6 +117,7 @@ export function createDynamicBounceUniforms() {
     teDynBouncePos: {value: Array.from({length: MAX_DYNAMIC_BOUNCE}, () => new T.Vector4(0, 0, 0, 0))},
     teDynBounceColor: {value: Array.from({length: MAX_DYNAMIC_BOUNCE}, () => new T.Vector4(0, 0, 0, -1))},
     teDynBounceDir: {value: Array.from({length: MAX_DYNAMIC_BOUNCE}, () => new T.Vector4(0, -1, 0, 0.5))},
+    teDynBounceOcc: {value: Array.from({length: MAX_DYNAMIC_BOUNCE}, () => new T.Vector4(10, 10, 10, 10))},
     teDynBounceCount: {value: 0},
   };
 }
@@ -110,20 +131,40 @@ export async function loadLuminaireContract(url = '/assets/rc2/luminaires.json')
   return cachedContract;
 }
 
-/**
- * Compute analytic ray hit distance inside an axis-aligned box [bMin, bMax] for flashlight VPL bounce.
- */
-function rayBoxHitDistance(origin, dir, bMin, bMax, maxDist) {
-  let tMax = maxDist;
-  for (let a = 0; a < 3; a++) {
-    const d = dir.getComponent(a);
-    const o = origin.getComponent(a);
-    if (Math.abs(d) < 1e-5) continue;
-    const bound = d > 0 ? bMax[a] : bMin[a];
-    const t = (bound - o) / d;
-    if (t > 0.08 && t < tMax) tMax = t;
+const texAvgCache = new WeakMap();
+const tmpTexColor = new T.Color();
+function sampleMaterialLinearAlbedo(mat, outColor) {
+  outColor.setRGB(0.65, 0.62, 0.56);
+  if (!mat) return outColor;
+  if (mat.color) outColor.copy(mat.color);
+  if (mat.map && mat.map.image) {
+    let avg = texAvgCache.get(mat.map);
+    if (!avg) {
+      avg = [1, 1, 1];
+      try {
+        const img = mat.map.image;
+        if (img.width && img.height && typeof document !== 'undefined') {
+          const c = document.createElement('canvas');
+          c.width = 8; c.height = 8;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, 8, 8);
+          const data = ctx.getImageData(0, 0, 8, 8).data;
+          let sr = 0, sg = 0, sb = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            tmpTexColor.setRGB(data[i] / 255, data[i + 1] / 255, data[i + 2] / 255, T.SRGBColorSpace);
+            sr += tmpTexColor.r; sg += tmpTexColor.g; sb += tmpTexColor.b;
+          }
+          const n = data.length / 4;
+          avg = [sr / n, sg / n, sb / n];
+        }
+      } catch {}
+      texAvgCache.set(mat.map, avg);
+    }
+    outColor.r *= avg[0];
+    outColor.g *= avg[1];
+    outColor.b *= avg[2];
   }
-  return tMax;
+  return outColor;
 }
 
 function classifyLocalZone(localPos, regionMeta) {
@@ -146,16 +187,38 @@ function classifyLocalZone(localPos, regionMeta) {
   return 0;
 }
 
+const HEMISPHERE_DIRS = [
+  new T.Vector3(0, 1, 0),
+  new T.Vector3(0.70, 0.71, 0),
+  new T.Vector3(-0.70, 0.71, 0),
+  new T.Vector3(0, 0.71, 0.70),
+  new T.Vector3(0, 0.71, -0.70),
+  new T.Vector3(1, 0.15, 0).normalize(),
+  new T.Vector3(-1, 0.15, 0).normalize(),
+  new T.Vector3(0, 0.15, 1).normalize(),
+  new T.Vector3(0, 0.15, -1).normalize(),
+  new T.Vector3(0.65, -0.45, 0.61).normalize(),
+  new T.Vector3(-0.65, -0.45, -0.61).normalize(),
+  new T.Vector3(0, -1, 0),
+];
+
+const LOCAL_OCC_AXES = [
+  new T.Vector3(1, 0, 0),
+  new T.Vector3(-1, 0, 0),
+  new T.Vector3(0, 0, 1),
+  new T.Vector3(0, 0, -1),
+];
+
 /**
  * Create a building-agnostic dynamic luminaire manager.
  * Works identically in single-building (Lab, Cafe, Grocery) and multi-building (Town / Coexist) worlds.
- * `getTargets()` returns array of `{id, space, region, binding, bounceUniforms}`.
  */
 export function createLuminaireManager({scene, renderer, env, store, getTargets, storageScope = 'default'}) {
   const items = [];
   const byId = new Map();
   let contract = null;
   let seq = 0;
+  const raycaster = new T.Raycaster();
   const tmpWorldPos = new T.Vector3();
   const tmpWorldDir = new T.Vector3();
   const tmpQuat = new T.Quaternion();
@@ -163,6 +226,36 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
   const tmpLocalDir = new T.Vector3();
   const tmpCamPos = new T.Vector3();
   const tmpColor = new T.Color();
+  const tmpAlbedo = new T.Color();
+  const tmpRayDir = new T.Vector3();
+  const tmpNormalMat = new T.Matrix3();
+  const tmpHitNorm = new T.Vector3();
+
+  let cachedSceneMeshes = null;
+  function getBounceSceneMeshes() {
+    if (cachedSceneMeshes) return cachedSceneMeshes;
+    const list = [];
+    scene.traverse(o => {
+      if (!o.isMesh || !o.visible) return;
+      const cls = o.userData.materialClass;
+      if (cls === 'glass' || cls === 'water' || cls === 'emissive' || cls === 'foliage') return;
+      if (o.name === 'Shared local weather rain' || o.name === 'Coastal water plane') return;
+      // Exclude dynamic luminaire meshes themselves from bounce raycasts
+      let p = o;
+      while (p) {
+        if (p.userData?.luminaireId) return;
+        p = p.parent;
+      }
+      list.push(o);
+    });
+    cachedSceneMeshes = list;
+    return list;
+  }
+
+  function invalidateSceneCache() {
+    cachedSceneMeshes = null;
+    for (const e of items) e.bounceCache.clear();
+  }
 
   async function init() {
     contract = await loadLuminaireContract();
@@ -178,27 +271,6 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     return targets[0];
   }
 
-  function resolveContainingTarget(worldPos) {
-    const targets = getTargets();
-    for (const t of targets) {
-      tmpLocalPos.copy(worldPos).applyMatrix4(t.space.localFromWorld);
-      const r = t.region.metadata.region;
-      if (
-        tmpLocalPos.x >= r.min[0] - 0.5 && tmpLocalPos.x <= r.max[0] + 0.5 &&
-        tmpLocalPos.y >= r.min[1] - 0.5 && tmpLocalPos.y <= r.max[1] + 0.8 &&
-        tmpLocalPos.z >= r.min[2] - 0.5 && tmpLocalPos.z <= r.max[2] + 1.5
-      ) return t;
-    }
-    // Nearest building fallback
-    let best = targets[0], bestDist = Infinity;
-    for (const t of targets) {
-      const c = t.space.point([0, 1.2, 0]);
-      const d = c.distanceToSquared(worldPos);
-      if (d < bestDist) { bestDist = d; best = t; }
-    }
-    return best;
-  }
-
   async function spawn({id = null, assetId, buildingId = null, at = [0, 0, 0], yaw = 0, pitch = 0, enabled = true, intensityScale = 1.0, worldCoords = false}) {
     if (!contract) await init();
     const spec = contract.luminaires[assetId];
@@ -211,9 +283,9 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     model.userData.luminaireId = uid;
     model.userData.luminaireAssetId = assetId;
 
-    // Place in world space directly so moving across buildings works seamlessly!
     const root = new T.Group();
     root.name = 'luminaire:' + uid;
+    root.userData.luminaireId = uid;
     if (worldCoords) {
       root.position.fromArray(at);
     } else {
@@ -225,7 +297,6 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     root.add(model);
     scene.add(root);
 
-    // Collect emissive bulb meshes & translucent shade meshes from the instantiated GLB
     const emissiveMats = [];
     const shadeMats = [];
     const emitterHints = new Set(spec.emissiveMeshHints ?? []);
@@ -233,7 +304,6 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     model.traverse(mesh => {
       if (!mesh.isMesh) return;
       const mat = mesh.material;
-      // Avoid shadow self-occlusion from thin lamp shade/emitter around internal bulb!
       if (emitterHints.has(mesh.name) || mesh.userData.materialClass === 'emissive') {
         mesh.castShadow = false;
         mat.emissive = new T.Color(spec.color);
@@ -245,7 +315,6 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
       }
     });
 
-    // Build physical light rig matching declarative luminaire contract (NOT uniform bare spots!)
     const lightGroup = new T.Group();
     lightGroup.name = 'rig:' + uid;
     root.add(lightGroup);
@@ -268,8 +337,8 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
       pt.shadow.mapSize.set(shadowMapSize, shadowMapSize);
       pt.shadow.camera.near = 0.08;
       pt.shadow.camera.far = spec.beam.distance;
-      pt.shadow.bias = -0.0012;
-      pt.shadow.normalBias = 0.016;
+      pt.shadow.bias = -0.0014;
+      pt.shadow.normalBias = 0.014;
       lightGroup.add(pt);
       primaryLight = pt;
     } else {
@@ -291,15 +360,20 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
       spot.shadow.normalBias = 0.015;
       primaryLight = spot;
 
-      // Shaded lamps (table/floor/pendant) emit soft translucent/upward wrap through linen/opal shade
+      // Physically separated UPWARD shade opening cone (F1-3): washes upper walls & ceiling
+      // without bleeding downward through solid tabletops!
       if ((spec.beam.upwardFillRatio ?? 0) > 0.01) {
-        const fill = new T.PointLight(spec.shade?.translucencyTint ?? spec.color, 0, spec.beam.distance * 0.65, 2);
-        fill.name = uid + '/shade-fill';
-        fill.position.copy(anchor).add(new T.Vector3(0, spec.lightType === 'shaded-floor' ? 0.12 : 0.05, 0));
-        fill.castShadow = false;
-        fill.userData.wantsShadow = false;
-        lightGroup.add(fill);
-        fillLight = fill;
+        const upSpot = new T.SpotLight(spec.shade?.translucencyTint ?? spec.color, 0, spec.beam.distance * 0.85, 1.38, 0.90, 2);
+        upSpot.name = uid + '/shade-up';
+        const upOffsetY = spec.lightType === 'shaded-floor' ? 0.14 : 0.10;
+        upSpot.position.copy(anchor).add(new T.Vector3(0, upOffsetY, 0));
+        const upTgt = new T.Object3D();
+        upTgt.position.copy(upSpot.position).add(new T.Vector3(0, 1.0, 0));
+        lightGroup.add(upSpot, upTgt);
+        upSpot.target = upTgt;
+        upSpot.castShadow = false;
+        upSpot.userData.wantsShadow = false;
+        fillLight = upSpot;
       }
     }
 
@@ -318,6 +392,7 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
       enabled: Boolean(enabled),
       intensityScale: Number(intensityScale),
       degraded: false,
+      bounceCache: new Map(),
     };
 
     items.push(entry);
@@ -336,18 +411,16 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     if (entry.primaryLight.isPointLight) {
       entry.primaryLight.intensity = baseI;
     } else {
-      // Split lamp energy conservatively between primary downward/beam cone & shade fill (zero double-counting!)
-      const primaryShare = entry.fillLight ? (1.0 - upRatio * 0.38) : 1.0;
+      const primaryShare = entry.fillLight ? (1.0 - upRatio * 0.36) : 1.0;
       entry.primaryLight.intensity = baseI * primaryShare;
       if (entry.fillLight) {
-        entry.fillLight.intensity = baseI * upRatio * 0.36;
+        entry.fillLight.intensity = baseI * upRatio * 0.62;
       }
     }
     entry.primaryLight.visible = eff > 0;
     if (entry.fillLight) entry.fillLight.visible = eff > 0;
 
-    // Single state drives emissive bulb + translucent linen shade!
-    const bulbEmissive = eff > 0 ? Math.min(2.4, 0.95 * eff) : 0.0;
+    const bulbEmissive = eff > 0 ? Math.min(2.2, 0.90 * eff) : 0.0;
     for (const m of entry.emissiveMats) m.emissiveIntensity = bulbEmissive;
     const shadeGain = entry.spec.shade?.shadeEmissiveGain ?? 0;
     for (const m of entry.shadeMats) m.emissiveIntensity = eff > 0 ? shadeGain * Math.min(1.5, eff) : 0.0;
@@ -367,6 +440,7 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     if (yaw !== undefined) entry.root.rotation.y = yaw;
     if (pitch !== undefined) entry.root.rotation.x = pitch;
     entry.root.updateMatrixWorld(true);
+    entry.bounceCache.clear();
     renderer.shadowMap.needsUpdate = true;
     return entry;
   }
@@ -412,15 +486,123 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
   }
 
   /**
-   * Synchronize all dynamic luminaire direct states and upload room-aware bounded bounce uniforms
-   * to each building target (max MAX_DYNAMIC_BOUNCE=6 per building, priority-sorted).
+   * Compute cached real surface-albedo & 4-axis furniture-occluded VPL for one luminaire in one building target.
+   * Runs ONLY on spawn/move/rotate/invalidation -> ZERO per-frame CPU raycasting during steady gameplay!
    */
+  function computeSceneBounceVPL(entry, worldPos, worldDir, target) {
+    const cacheKey = target.id + ':' + worldPos.x.toFixed(3) + ',' + worldPos.y.toFixed(3) + ',' + worldPos.z.toFixed(3) + ':' + worldDir.x.toFixed(3) + ',' + worldDir.y.toFixed(3) + ',' + worldDir.z.toFixed(3);
+    const cached = entry.bounceCache.get(cacheKey);
+    if (cached) return cached;
+
+    const ip = entry.spec.indirectPolicy;
+    const meshes = getBounceSceneMeshes();
+    const localFromWorld = target.space.localFromWorld;
+    const worldFromLocal = target.space.group.matrixWorld;
+
+    tmpLocalPos.copy(worldPos).applyMatrix4(localFromWorld);
+    tmpLocalDir.copy(worldDir).transformDirection(localFromWorld).normalize();
+    const lightZone = classifyLocalZone(tmpLocalPos, target.region.metadata);
+
+    let vplWorldPos = worldPos.clone();
+    let vplLocalDir = tmpLocalDir.clone();
+    let upBiasOut = ip.ceilingBounceBias ?? 0.45;
+    let avgAlbedo = new T.Color(0.58, 0.54, 0.48);
+
+    if (entry.spec.lightType === 'flashlight-beam') {
+      // Cast primary ray along beam to hit REAL wall or furniture mesh and read its REAL linear albedo!
+      raycaster.near = 0.08;
+      raycaster.far = Math.min(ip.bounceRadiusM, 7.5);
+      raycaster.set(worldPos, worldDir);
+      const hits = raycaster.intersectObjects(meshes, false);
+      if (hits.length > 0) {
+        const h = hits[0];
+        tmpNormalMat.getNormalMatrix(h.object.matrixWorld);
+        tmpHitNorm.copy(h.face.normal).applyMatrix3(tmpNormalMat).normalize();
+        if (tmpHitNorm.dot(worldDir) > 0) tmpHitNorm.negate();
+        vplWorldPos.copy(h.point).addScaledVector(tmpHitNorm, 0.14);
+        sampleMaterialLinearAlbedo(h.object.material, avgAlbedo);
+        // Scale bounce by hit surface reflectance & beam inverse-square falloff
+        const hitDistScale = 1.0 / (0.65 + h.distance * h.distance * 0.18);
+        avgAlbedo.multiplyScalar(Math.min(1.6, hitDistScale * 1.45));
+        vplLocalDir.copy(tmpHitNorm).transformDirection(localFromWorld).normalize();
+        upBiasOut = -1.0; // Signal directional hemisphere emission along hit surface normal!
+      } else {
+        vplWorldPos.copy(worldPos).addScaledVector(worldDir, 2.2);
+        avgAlbedo.setRGB(0.25, 0.25, 0.25);
+      }
+    } else {
+      // Hemisphere/lobe raycast for shaded lamps & candle -> average REAL surrounding wall/ceiling/floor albedo!
+      let wSum = 0;
+      let ar = 0, ag = 0, ab = 0;
+      let px = 0, py = 0, pz = 0;
+      raycaster.near = 0.12;
+      raycaster.far = Math.min(ip.bounceRadiusM, 5.5);
+      for (const d of HEMISPHERE_DIRS) {
+        // Weight rays by luminaire emission bias (upward shade opening vs omni)
+        let w = 1.0;
+        if (entry.spec.lightType === 'shaded-table' || entry.spec.lightType === 'shaded-floor') {
+          w = d.y > 0.2 ? 1.5 : (d.y < -0.2 ? 0.9 : 0.7);
+        }
+        tmpRayDir.copy(d);
+        raycaster.set(worldPos, tmpRayDir);
+        const hits = raycaster.intersectObjects(meshes, false);
+        if (hits.length > 0) {
+          const h = hits[0];
+          sampleMaterialLinearAlbedo(h.object.material, tmpAlbedo);
+          const distW = w / (0.55 + h.distance * h.distance * 0.28);
+          ar += tmpAlbedo.r * distW;
+          ag += tmpAlbedo.g * distW;
+          ab += tmpAlbedo.b * distW;
+          px += h.point.x * distW;
+          py += h.point.y * distW;
+          pz += h.point.z * distW;
+          wSum += distW;
+        }
+      }
+      if (wSum > 1e-4) {
+        // Normalize albedo by ray weights (preserve physical reflectance ratio: dark wall -> tiny albedo, red wall -> red!)
+        avgAlbedo.setRGB(ar / wSum, ag / wSum, ab / wSum);
+        // Pull VPL gently toward weighted bounce center (ceiling/adjacent wall) without leaving the room
+        vplWorldPos.set(
+          worldPos.x * 0.65 + (px / wSum) * 0.35,
+          worldPos.y * 0.60 + (py / wSum) * 0.40,
+          worldPos.z * 0.65 + (pz / wSum) * 0.35
+        );
+      }
+    }
+
+    // Measure 4-axis local occlusion distance from VPL (captures intervening furniture/partitions!)
+    const occDists = [ip.bounceRadiusM, ip.bounceRadiusM, ip.bounceRadiusM, ip.bounceRadiusM];
+    raycaster.near = 0.08;
+    raycaster.far = ip.bounceRadiusM;
+    for (let a = 0; a < 4; a++) {
+      tmpRayDir.copy(LOCAL_OCC_AXES[a]).transformDirection(worldFromLocal).normalize();
+      raycaster.set(vplWorldPos, tmpRayDir);
+      const hits = raycaster.intersectObjects(meshes, false);
+      if (hits.length > 0) {
+        // Add small clearance so the hit wall surface itself stays lit, while surfaces BEHIND an occluder are shadowed!
+        occDists[a] = hits[0].distance + 0.14;
+      }
+    }
+
+    const vplLocalPos = vplWorldPos.clone().applyMatrix4(localFromWorld);
+    const result = {
+      localPos: vplLocalPos,
+      localDir: vplLocalDir,
+      upBias: upBiasOut,
+      albedo: avgAlbedo,
+      lightZone,
+      occ: new T.Vector4(occDists[0], occDists[1], occDists[2], occDists[3]),
+    };
+    entry.bounceCache.set(cacheKey, result);
+    return result;
+  }
+
   function sync(camera = null) {
     const targets = getTargets();
     if (camera) camera.getWorldPosition(tmpCamPos);
     const indirectOn = env.indirect.value;
 
-    // Refresh direct intensities & collect active bounce candidates
     const candidates = [];
     for (const entry of items) {
       applyEntryVisuals(entry);
@@ -441,23 +623,20 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
     }
     candidates.sort((a, b) => b.priority - a.priority);
 
-    // Push per-building room-local bounce slots (strictly wall-occluded & bounded!)
     for (const target of targets) {
       const bu = target.bounceUniforms;
       if (!bu) continue;
       const posArr = bu.teDynBouncePos.value;
       const colArr = bu.teDynBounceColor.value;
       const dirArr = bu.teDynBounceDir.value;
+      const occArr = bu.teDynBounceOcc.value;
       if (!indirectOn || !candidates.length) {
         bu.teDynBounceCount.value = 0;
         for (let i = 0; i < MAX_DYNAMIC_BOUNCE; i++) posArr[i].set(0, 0, 0, 0);
         continue;
       }
 
-      const rMeta = target.region.metadata;
-      const rBox = rMeta.region;
       const bCenter = target.space.point([0, 1.2, 0]);
-      // Sort candidates relevant to this building
       const localList = candidates
         .map(c => {
           const dBld = c.worldPos.distanceTo(bCenter);
@@ -472,30 +651,27 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
         if (i >= used) {
           posArr[i].set(0, 0, 0, 0);
           colArr[i].set(0, 0, 0, -1);
+          occArr[i].set(10, 10, 10, 10);
           continue;
         }
         const {entry, worldPos, worldDir} = localList[i];
         const ip = entry.spec.indirectPolicy;
-        tmpLocalPos.copy(worldPos).applyMatrix4(target.space.localFromWorld);
-        tmpLocalDir.copy(worldDir).transformDirection(target.space.localFromWorld).normalize();
-        const lightZone = classifyLocalZone(tmpLocalPos, rMeta);
+        const vpl = computeSceneBounceVPL(entry, worldPos, worldDir, target);
 
-        // For directional flashlight, project virtual bounce spot onto the wall/floor/ceiling hit point!
-        let bouncePos = tmpLocalPos.clone();
-        if (entry.spec.lightType === 'flashlight-beam') {
-          const zBox = (lightZone >= 0 && rMeta.zones?.[lightZone]) ? rMeta.zones[lightZone] : rBox;
-          const hitD = rayBoxHitDistance(tmpLocalPos, tmpLocalDir, zBox.min, zBox.max, Math.min(ip.bounceRadiusM, 5.0));
-          bouncePos.addScaledVector(tmpLocalDir, Math.max(0.15, hitD - 0.14));
-        }
-
-        // Convert relative intensity to linear irradiance scale consistent with TE03 white-Lambert (I / (4*pi) * bounceGain)
+        // Linear irradiance modulated by REAL sampled surface albedo (normalized around ~0.55 neutral plaster)
         tmpColor.set(entry.spec.color);
         const energy = (entry.spec.intensity * entry.intensityScale * ip.bounceGain) / (4.0 * Math.PI);
-        posArr[i].set(bouncePos.x, bouncePos.y, bouncePos.z, ip.bounceRadiusM);
-        colArr[i].set(tmpColor.r * energy, tmpColor.g * energy, tmpColor.b * energy, lightZone);
-        dirArr[i].set(tmpLocalDir.x, tmpLocalDir.y, tmpLocalDir.z, ip.ceilingBounceBias ?? 0.45);
+        const albedoScale = 1.75; // Restores energy after multiplying by real surface linear albedo (~0.55)
+        posArr[i].set(vpl.localPos.x, vpl.localPos.y, vpl.localPos.z, ip.bounceRadiusM);
+        colArr[i].set(
+          tmpColor.r * vpl.albedo.r * albedoScale * energy,
+          tmpColor.g * vpl.albedo.g * albedoScale * energy,
+          tmpColor.b * vpl.albedo.b * albedoScale * energy,
+          vpl.lightZone
+        );
+        dirArr[i].set(vpl.localDir.x, vpl.localDir.y, vpl.localDir.z, vpl.upBias);
+        occArr[i].copy(vpl.occ);
       }
-      // Mark overflow luminaires beyond MAX_DYNAMIC_BOUNCE as degraded
       for (let i = MAX_DYNAMIC_BOUNCE; i < localList.length; i++) {
         localList[i].entry.degraded = true;
       }
@@ -551,6 +727,7 @@ export function createLuminaireManager({scene, renderer, env, store, getTargets,
 
   return {
     init,
+    invalidateSceneCache,
     get contract() { return contract; },
     get items() { return items; },
     get(id) { return byId.get(id); },

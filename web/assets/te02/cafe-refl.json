@@ -5,21 +5,6 @@
     256,
     128
   ],
-  "probe": [
-    0.0,
-    1.5,
-    0.0
-  ],
-  "boxMin": [
-    -3.54,
-    0,
-    -2.34
-  ],
-  "boxMax": [
-    3.54,
-    4.0,
-    2.34
-  ],
   "components": [
     "day",
     "overcast",
@@ -28,7 +13,7 @@
     "fixtures"
   ],
   "file": "cafe-refl.rgba16f",
-  "sha256": "da89051b258337f9a10d9611771e0498c44f6b9474e702a0b55d356ba69f71c7",
+  "sha256": "5690910ec3e1fd2a9fddeec62a27e27d390fd7c1aabfdc9a5eb0bf10038b45eb",
   "transform": {
     "at": [
       0,
@@ -443,6 +428,21 @@
     "overcast": "7666958c9be5f5b0c0f75f2a08cb09d658e9ea23c876d47b654764782e74c561",
     "night": "0958e249884ec9daac88e0c1ea4a0c9253f3bbb73ea83887f4c23262405c0f51"
   },
-  "samples": 64,
-  "transport": "linear 5-component building-local equirectangular HDR reflection probe; glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel"
+  "samples": 32,
+  "transport": "linear 5-component building-local equirectangular HDR reflection probe(s); glass hidden; movable props excluded; fixed fixture envelopes included in fixtures channel",
+  "probe": [
+    0.0,
+    1.5,
+    0.0
+  ],
+  "boxMin": [
+    -3.54,
+    0,
+    -2.34
+  ],
+  "boxMax": [
+    3.54,
+    4.0,
+    2.34
+  ]
 }

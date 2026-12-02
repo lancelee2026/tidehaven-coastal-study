@@ -1,0 +1,89 @@
+{
+  "id": "TE-RC2-FINAL-PREREGISTRATION",
+  "title": "TE-RC2-FINAL · Lighting Root-Cause Diagnosis, Final Closure & Plan B Pre-Registration",
+  "registeredBeforeF0Experiments": true,
+  "baseline": {
+    "rc2PublicCommit": "47fd5e995e4b26895db0c2720c14678177480c22",
+    "rc2LocalCommit": "577194ceec5f962d7b0bb5de0c68c307a74ff8d3",
+    "snapshotDiffConfirmed": "Only excluded local-only dirs/files (.snapshot, art/Tidehaven Cove.blend, reference/, review/, web/assets/cove.glb, __pycache__); all tracked source/asset/doc files identical.",
+    "worktree": "HS09-TE-RC2-FINAL",
+    "branch": "te-rc2/final-lighting",
+    "port": 4214,
+    "preservedPorts": [4207, 4208, 4209, 4210, 4211, 4212, 4213]
+  },
+  "budgetAccounting": {
+    "originalRc2PlanABudget": "A0 (60-90 min) + A1 (2h) + at most 1 bounded polish pass (<= 2h). Not reset.",
+    "priorRc2ObservedWallClockMin": 50,
+    "priorRc2EstimatedActiveEngMin": 35,
+    "priorRc2TestAndRenderWaitMin": 15,
+    "priorRc2QuotaInterruptions": 0,
+    "remainingFinalClosureBudget": "F0 diagnosis (60-90 min active) + at most 1 final F1 closure pass (<= 2h active). If core gates remain unmet or no short reliable path exists, freeze Plan A and execute Plan B Godot Forward+ minimal control (<= 2h active)."
+  },
+  "f0Experiments": {
+    "F0_1_glassThreeState": {
+      "world": "coastal_cafe_01",
+      "weather": "day",
+      "exposure": 1.0,
+      "resolution": [1280, 720],
+      "camera": { "at": [1.8, 1.55, 1.5], "look": [-2.2, 1.35, -1.2], "fovYDeg": 58 },
+      "outdoorCheckCamera": { "at": [0.2, 1.55, 5.2], "look": [0.0, 1.35, 2.4], "fovYDeg": 58 },
+      "states": {
+        "A_rc2_glass": "Original RC2 Window_glazing (#d6ecea, IOR 1.47, transmission 0.96, WebGL roughness 0.035 half-res transmission; Cycles kit.glb roughness 0.14 with Is Shadow Ray thin bypass)",
+        "B_ideal_clear_glass": "Colorless ideal clear thin architectural glass (WebGL clear glass without half-res frost/tint; Cycles transparent to Shadow+Diffuse rays, crisp specular reflection on camera/glossy rays)",
+        "C_no_glass": "Window_glazing meshes completely removed while preserving window openings and frames"
+      },
+      "rebakePolicy": "Temp Cycles cafe transport packs baked separately for A, B, and C at identical settings so offline transport occlusion is strictly isolated from runtime glazing.",
+      "diagnosticRefThreshold": "5% relative change (plus absolute diff & noise floor in dark ROIs) used as investigation trigger, not a pass gate.",
+      "rois": [
+        { "id": "far_wall_left", "normBox": [0.05, 0.25, 0.28, 0.52], "desc": "Far dark lime plaster wall (shaded)" },
+        { "id": "mid_wall_behind_counter", "normBox": [0.30, 0.25, 0.48, 0.48], "desc": "Mid interior lime plaster wall" },
+        { "id": "sunlit_floor", "normBox": [0.20, 0.78, 0.42, 0.92], "desc": "Direct sunlit oak floor patch" },
+        { "id": "shaded_floor", "normBox": [0.52, 0.78, 0.74, 0.94], "desc": "Shaded interior oak floor" },
+        { "id": "window_inner_wall", "normBox": [0.64, 0.22, 0.68, 0.56], "desc": "Interior lime pier between windows" },
+        { "id": "upper_wall_ceiling", "normBox": [0.46, 0.04, 0.72, 0.18], "desc": "Interior roof tiles/rafters ceiling" },
+        { "id": "window_view_sea_sky", "normBox": [0.74, 0.28, 0.92, 0.60], "desc": "Exterior sea & sky viewed through window" }
+      ]
+    },
+    "F0_2_daytimeIndirectAudit": {
+      "passes": ["beauty", "direct-diffuse", "diffuse-only", "indirect", "no-contact", "no-local-refl", "no-probe"],
+      "checks": [
+        "Verify Cycles daytime reference brightness & glass transport (A vs B vs C vs raw unpatched solid glass)",
+        "Compare white-Lambert probe raw values (sky direct+indirect, sun indirect, fixtures indirect) across A/B/C",
+        "Check pi factor, environment intensity, 6-direction normal weights, region weight, contact/AO, BRDF albedo, exposure",
+        "Run small-scope UV2 Lightmap vs 6-normal Probe comparison on Cafe interior wall/floor if low-frequency probe loss is evidenced"
+      ]
+    },
+    "F0_3_singleLuminaireAndDynamicBounce": {
+      "camera": { "at": [-0.2, 1.52, 2.05], "look": [0.9, 1.05, -1.35], "fovYDeg": 58 },
+      "luminairesTestedSolo": [
+        "coastal_opal_pendant",
+        "shared_coastal_table_lamp",
+        "shared_coastal_floor_lamp",
+        "shared_coastal_flashlight",
+        "shared_coastal_candlestick"
+      ],
+      "original6NightRois": [
+        "table_lamp_floor_pool",
+        "floor_lamp_bench_wall",
+        "candlestick_left_table",
+        "left_wall_indirect",
+        "center_floor_bounce",
+        "upper_wall_bounce"
+      ],
+      "coloredWallTest": "Neutral test wall adjacent to White (#dcdcdc), Dark (#1f1f1f), and Red (#b83228) bounce surface under fixed luminaire, comparing Cycles vs WebGL dynamic bounce + furniture occlusion.",
+      "dynamicShadowGroups": [
+        "static_cam_live_wind_foliage_and_ground_shadow",
+        "static_cam_frozen_wind",
+        "slow_walk_cam_static_wall_world_aligned_vs_raw"
+      ]
+    }
+  },
+  "inheritedGatesUnchanged": {
+    "G1a": "Believable daylight & night lighting, clear glass, all 5 luminaires individually credible, report all 6 original night ROIs including left_wall_indirect.",
+    "G1b": "Dynamic place/move/rotate/toggle/remove/save/restore, zero offline rebake, adjacent indirect >= 0.005Y, sealed wall leak <= 0.0005Y, removed residual <= 0.0002Y, non-sample placement tested.",
+    "G1c": "Static foliage shadow jump <= 0.03Y + honest dynamic wind/walk shadow verification; weather switch programsDelta=0, warm P95 <= 33.3ms, flag >50ms.",
+    "G1d": "M4 1280x720 DPR1 medium: solo 3x60s ~60fps, 3-building coexist >= 45fps (original gate strictly retained, no projected batching credit), mobile NOT_RUN.",
+    "G2": "5 formal luminaire candidates only; full-world art remains frozen.",
+    "G3": "Cross Lab/Cafe/Grocery reuse + 36 fixtures, TE02, N02 11 shadows, N03, N04/R13, RC2 dynamic luminaires; ENG-08b tracked honestly."
+  }
+}

@@ -47,13 +47,22 @@ export function createMaterialBinding(environment, region, contact, shadows = nu
       }
     }
     if (kind === 'glass') {
-      material.transparent = false;
-      material.depthWrite = true;
       mesh.castShadow = false;
-      // Clear architectural window glazing: kit.glb ships roughness=0.14 which blurs half-res
-      // transmission into frosted glass; clamp clear transmissive panes to realistic clear glass (RC-03).
-      if ((material.transmission ?? 0) > 0.5 && material.roughness > 0.05) {
-        material.roughness = 0.035;
+      // Architectural thin clear glazing (F1-1): kit.glb ships solid transmission=0.96, roughness=0.14,
+      // tint #d6ecea which triggers a full extra half-res opaque scene render pass every frame and blurs/dims
+      // the exterior view by -45%. Convert flat transmissive panes into crisp physical Fresnel clear glass.
+      if ((material.transmission ?? 0) > 0.5) {
+        material.transmission = 0;
+        material.transparent = true;
+        material.depthWrite = false;
+        material.premultipliedAlpha = true;
+        material.opacity = 0.12;
+        material.roughness = 0.02;
+        material.color.set('#ffffff');
+        material.envMapIntensity = 1.0;
+      } else {
+        material.transparent = false;
+        material.depthWrite = true;
       }
     }
     if (kind === 'emissive' && config.id) {

@@ -1,0 +1,376 @@
+{
+  "origin": "http://127.0.0.1:4214",
+  "timestamp": "2026-12-02T12:01:05.199Z",
+  "g1a_dayClearGlassAndEyeAdapt": {
+    "outdoorExposure": 1,
+    "indoorExposure": 2.45,
+    "glassInfo": [
+      {
+        "name": "Window_glazing",
+        "transmission": 0,
+        "transparent": true,
+        "opacity": 0.12,
+        "roughness": 0.02,
+        "color": "#ffffff"
+      },
+      {
+        "name": "Window_glazing",
+        "transmission": 0,
+        "transparent": true,
+        "opacity": 0.12,
+        "roughness": 0.02,
+        "color": "#ffffff"
+      }
+    ],
+    "linearRois": {
+      "far_wall_left": 0.023712,
+      "mid_wall_behind_counter": 0.027044,
+      "sunlit_floor": 0.098375,
+      "shaded_floor": 0.018933,
+      "window_inner_wall": 0.022244,
+      "upper_wall_ceiling": 0.022787,
+      "window_view_sea_sky": 0.173043
+    }
+  },
+  "g1a_night6RoisWebGL": {
+    "beauty": {
+      "table_lamp_floor_pool": 0.120346,
+      "floor_lamp_bench_wall": 0.089196,
+      "candlestick_left_table": 0.16252,
+      "left_wall_indirect": 0.023058,
+      "center_floor_bounce": 0.043283,
+      "upper_wall_bounce": 0.071401,
+      "_wholeFrame": {
+        "meanY": 0.081781,
+        "p50Y": 0.038036,
+        "p95Y": 0.228911
+      }
+    },
+    "direct": {
+      "table_lamp_floor_pool": 0.08505,
+      "floor_lamp_bench_wall": 0.078322,
+      "candlestick_left_table": 0.143126,
+      "left_wall_indirect": 0.020818,
+      "center_floor_bounce": 0.016697,
+      "upper_wall_bounce": 0.052133,
+      "_wholeFrame": {
+        "meanY": 0.063396,
+        "p50Y": 0.023132,
+        "p95Y": 0.181346
+      }
+    },
+    "indirect": {
+      "table_lamp_floor_pool": 0.034909,
+      "floor_lamp_bench_wall": 0.017786,
+      "candlestick_left_table": 0.019427,
+      "left_wall_indirect": 0.003441,
+      "center_floor_bounce": 0.020433,
+      "upper_wall_bounce": 0.019872,
+      "_wholeFrame": {
+        "meanY": 0.0198,
+        "p50Y": 0.011352,
+        "p95Y": 0.063856
+      }
+    }
+  },
+  "g1a_soloLuminaires": {
+    "pendant_only": {
+      "beauty": {
+        "table_lamp_floor_pool": 0.174785,
+        "floor_lamp_bench_wall": 0.070992,
+        "candlestick_left_table": 0.289631,
+        "left_wall_indirect": 0.085504,
+        "center_floor_bounce": 0.314018,
+        "upper_wall_bounce": 0.039458,
+        "_wholeFrame": {
+          "meanY": 0.145808,
+          "p50Y": 0.079155,
+          "p95Y": 0.424514
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": 0.131889,
+        "floor_lamp_bench_wall": 0.028301,
+        "candlestick_left_table": 0.191553,
+        "left_wall_indirect": 0.047354,
+        "center_floor_bounce": 0.277249,
+        "upper_wall_bounce": 0.000637,
+        "_wholeFrame": {
+          "meanY": 0.095523,
+          "p50Y": 0.003054,
+          "p95Y": 0.365988
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": 0.033795,
+        "floor_lamp_bench_wall": 0.041917,
+        "candlestick_left_table": 0.090835,
+        "left_wall_indirect": 0.038247,
+        "center_floor_bounce": 0.026283,
+        "upper_wall_bounce": 0.038543,
+        "_wholeFrame": {
+          "meanY": 0.045973,
+          "p50Y": 0.030109,
+          "p95Y": 0.116929
+        }
+      }
+    },
+    "table_lamp_only": {
+      "beauty": {
+        "table_lamp_floor_pool": 0.033244,
+        "floor_lamp_bench_wall": 0.007163,
+        "candlestick_left_table": 0.008492,
+        "left_wall_indirect": 0.002224,
+        "center_floor_bounce": 0.034027,
+        "upper_wall_bounce": 0.039838,
+        "_wholeFrame": {
+          "meanY": 0.023526,
+          "p50Y": 0.007469,
+          "p95Y": 0.064758
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": 0.006208,
+        "floor_lamp_bench_wall": 0.001543,
+        "candlestick_left_table": 0.000085,
+        "left_wall_indirect": 0.001345,
+        "center_floor_bounce": 0.012833,
+        "upper_wall_bounce": 0.027801,
+        "_wholeFrame": {
+          "meanY": 0.012986,
+          "p50Y": 0.000989,
+          "p95Y": 0.039669
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": 0.022806,
+        "floor_lamp_bench_wall": 0.007034,
+        "candlestick_left_table": 0.008465,
+        "left_wall_indirect": 0.002082,
+        "center_floor_bounce": 0.014878,
+        "upper_wall_bounce": 0.012507,
+        "_wholeFrame": {
+          "meanY": 0.009949,
+          "p50Y": 0.005344,
+          "p95Y": 0.030071
+        }
+      }
+    },
+    "floor_lamp_only": {
+      "beauty": {
+        "table_lamp_floor_pool": 0.076832,
+        "floor_lamp_bench_wall": 0.048812,
+        "candlestick_left_table": 0.001991,
+        "left_wall_indirect": 0.001696,
+        "center_floor_bounce": 0.005031,
+        "upper_wall_bounce": 0.025188,
+        "_wholeFrame": {
+          "meanY": 0.032882,
+          "p50Y": 0.003728,
+          "p95Y": 0.156775
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": 0.072083,
+        "floor_lamp_bench_wall": 0.045556,
+        "candlestick_left_table": 0.000085,
+        "left_wall_indirect": 0.001345,
+        "center_floor_bounce": 0.002235,
+        "upper_wall_bounce": 0.018559,
+        "_wholeFrame": {
+          "meanY": 0.028431,
+          "p50Y": 0.000852,
+          "p95Y": 0.137309
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": 0.008699,
+        "floor_lamp_bench_wall": 0.010395,
+        "candlestick_left_table": 0.001978,
+        "left_wall_indirect": 0.001555,
+        "center_floor_bounce": 0.003011,
+        "upper_wall_bounce": 0.007106,
+        "_wholeFrame": {
+          "meanY": 0.006973,
+          "p50Y": 0.002356,
+          "p95Y": 0.026576
+        }
+      }
+    },
+    "flashlight_only": {
+      "beauty": {
+        "table_lamp_floor_pool": 0.008506,
+        "floor_lamp_bench_wall": 0.0371,
+        "candlestick_left_table": 0.000422,
+        "left_wall_indirect": 0.001528,
+        "center_floor_bounce": 0.001179,
+        "upper_wall_bounce": 0.001414,
+        "_wholeFrame": {
+          "meanY": 0.012843,
+          "p50Y": 0.00102,
+          "p95Y": 0.108054
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": 0.005026,
+        "floor_lamp_bench_wall": 0.034721,
+        "candlestick_left_table": 0.000085,
+        "left_wall_indirect": 0.001345,
+        "center_floor_bounce": 0.00006,
+        "upper_wall_bounce": 0.00091,
+        "_wholeFrame": {
+          "meanY": 0.01065,
+          "p50Y": 0.000117,
+          "p95Y": 0.103339
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": 0.003503,
+        "floor_lamp_bench_wall": 0.003954,
+        "candlestick_left_table": 0.000412,
+        "left_wall_indirect": 0.001387,
+        "center_floor_bounce": 0.00116,
+        "upper_wall_bounce": 0.001409,
+        "_wholeFrame": {
+          "meanY": 0.002673,
+          "p50Y": 0.001003,
+          "p95Y": 0.012001
+        }
+      }
+    },
+    "candlestick_only": {
+      "beauty": {
+        "table_lamp_floor_pool": 0.002211,
+        "floor_lamp_bench_wall": 0.001508,
+        "candlestick_left_table": 0.151963,
+        "left_wall_indirect": 0.022184,
+        "center_floor_bounce": 0.003426,
+        "upper_wall_bounce": 0.007016,
+        "_wholeFrame": {
+          "meanY": 0.014104,
+          "p50Y": 0.00265,
+          "p95Y": 0.049314
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": 0.001969,
+        "floor_lamp_bench_wall": 0.001318,
+        "candlestick_left_table": 0.143126,
+        "left_wall_indirect": 0.020818,
+        "center_floor_bounce": 0.001749,
+        "upper_wall_bounce": 0.006823,
+        "_wholeFrame": {
+          "meanY": 0.01289,
+          "p50Y": 0.00099,
+          "p95Y": 0.048023
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": 0.000306,
+        "floor_lamp_bench_wall": 0.001391,
+        "candlestick_left_table": 0.008892,
+        "left_wall_indirect": 0.002568,
+        "center_floor_bounce": 0.001716,
+        "upper_wall_bounce": 0.000887,
+        "_wholeFrame": {
+          "meanY": 0.001711,
+          "p50Y": 0.000825,
+          "p95Y": 0.007519
+        }
+      }
+    }
+  },
+  "g1b_coloredWallAndOcclusion": {
+    "variants": {
+      "white_wall": {
+        "meanY": 0.002844,
+        "rgbMean": [
+          0.003103,
+          0.002818,
+          0.002343
+        ]
+      },
+      "dark_wall": {
+        "meanY": 0.000474,
+        "rgbMean": [
+          0.000508,
+          0.000471,
+          0.000409
+        ]
+      },
+      "red_wall": {
+        "meanY": 0.004323,
+        "rgbMean": [
+          0.016631,
+          0.001041,
+          0.000603
+        ]
+      },
+      "white_wall_with_furniture_occluder": {
+        "meanY": 0.016325,
+        "rgbMean": [
+          0.01786,
+          0.016169,
+          0.013344
+        ]
+      }
+    },
+    "darkDropPct": -83.3,
+    "redToGreenRatio": 15.98,
+    "whiteToGreenRatio": 1.1,
+    "furnitureOcclusionDropPct": 474
+  },
+  "g1b_nonSampleAndDynamic": {
+    "nonSamplePosition": [
+      -2.75,
+      0,
+      1.35
+    ],
+    "baseIndirectY": 0.000095,
+    "withFloorLampIndirectY": 0.31192,
+    "indirectDeltaY": 0.311825,
+    "removedResidualY": 0
+  },
+  "g1c_shadow3Groups": {
+    "group1_liveWind_defaultRuntime_shadowPatch": {
+      "worstMaxAbsY": 0.38101,
+      "worstMeanAbsY": 0.000017,
+      "maxPixelsOver002": 5
+    },
+    "group1_liveWind_forcedShadowUpdate_shadowPatch": {
+      "worstMaxAbsY": 0.24066,
+      "worstMeanAbsY": 0.000011,
+      "maxPixelsOver002": 6
+    },
+    "group2_frozenWind": {
+      "worstMaxAbsY": 0,
+      "worstMeanAbsY": 0,
+      "maxPixelsOver002": 0
+    },
+    "group3_slowWalk_worldAligned3x3": {
+      "pointsTracked": 25,
+      "meanStepAbsY": 0.016947,
+      "maxStepAbsY": 0.17999
+    }
+  },
+  "g1c_weatherSwitch": {
+    "cafe-solo": {
+      "coldMaxMs": 16.8,
+      "warmP95MaxMs": 16.8,
+      "warmWorstMaxMs": 16.8,
+      "maxProgramsDelta": 0
+    },
+    "grocery-solo": {
+      "coldMaxMs": 16.8,
+      "warmP95MaxMs": 16.8,
+      "warmWorstMaxMs": 16.8,
+      "maxProgramsDelta": 0
+    },
+    "coexist-3bld": {
+      "coldMaxMs": 16.7,
+      "warmP95MaxMs": 16.7,
+      "warmWorstMaxMs": 16.8,
+      "maxProgramsDelta": 0
+    }
+  }
+}

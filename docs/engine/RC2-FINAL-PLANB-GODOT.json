@@ -1,0 +1,192 @@
+{
+  "coloredWallAndOcclusion": {
+    "darkDropPct": -54.8,
+    "furnitureOcclusionDropPct": -90.7,
+    "redToGreenRatio": 1.96,
+    "variants": {
+      "dark_wall": {
+        "meanY": 0.004801,
+        "rgbMean": [
+          0.005477,
+          0.004726,
+          0.003546
+        ]
+      },
+      "red_wall": {
+        "meanY": 0.005739,
+        "rgbMean": [
+          0.009474,
+          0.004842,
+          0.003623
+        ]
+      },
+      "white_wall": {
+        "meanY": 0.01062,
+        "rgbMean": [
+          0.011718,
+          0.010502,
+          0.008553
+        ]
+      },
+      "white_wall_with_furniture_occluder": {
+        "meanY": 0.000989,
+        "rgbMean": [
+          0.001148,
+          0.000972,
+          0.00069
+        ]
+      }
+    }
+  },
+  "dayCafeIndoor": {
+    "far_wall_left": {
+      "meanY": 0.383753,
+      "rgbMean": [
+        0.539742,
+        0.354916,
+        0.210091
+      ]
+    },
+    "window_view_sea_sky": {
+      "meanY": 0.776205,
+      "rgbMean": [
+        0.65387,
+        0.806365,
+        0.83767
+      ]
+    }
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "giConfig": {
+    "autoExposure": true,
+    "offlineRebakeRequired": false,
+    "sdfgi": true,
+    "ssao": true,
+    "ssil": true
+  },
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "loadTimeMs": 822,
+  "nightCafeDynBefore": {
+    "candlestick_left_table": {
+      "meanY": 0.203471,
+      "rgbMean": [
+        0.31797,
+        0.18354,
+        0.063753
+      ]
+    },
+    "center_floor_bounce": {
+      "meanY": 0.065533,
+      "rgbMean": [
+        0.158114,
+        0.043165,
+        0.014496
+      ]
+    },
+    "floor_lamp_bench_wall": {
+      "meanY": 0.310469,
+      "rgbMean": [
+        0.323313,
+        0.308639,
+        0.290787
+      ]
+    },
+    "left_wall_indirect": {
+      "meanY": 0.09333,
+      "rgbMean": [
+        0.120081,
+        0.086055,
+        0.086628
+      ]
+    },
+    "table_lamp_floor_pool": {
+      "meanY": 0.195048,
+      "rgbMean": [
+        0.314678,
+        0.170674,
+        0.084235
+      ]
+    },
+    "upper_wall_bounce": {
+      "meanY": 0.186686,
+      "rgbMean": [
+        0.284214,
+        0.168185,
+        0.08277
+      ]
+    }
+  },
+  "perfCoexist3BldDay": {
+    "drawCalls": 726.0,
+    "fps": 59.9,
+    "frames": 600,
+    "maxMs": 22.1,
+    "meanFrameMs": 16.7,
+    "p50Ms": 16.66,
+    "p95Ms": 16.66,
+    "p99Ms": 18.06,
+    "primitives": 1737562.0,
+    "vramMB": 663.3
+  },
+  "perfCoexist3BldNight": {
+    "drawCalls": 141.0,
+    "fps": 60.0,
+    "frames": 600,
+    "maxMs": 18.06,
+    "meanFrameMs": 16.66,
+    "p50Ms": 16.66,
+    "p95Ms": 16.66,
+    "p99Ms": 16.66,
+    "primitives": 455568.0,
+    "vramMB": 663.3
+  },
+  "perfSoloCafe6Lights": {
+    "drawCalls": 60.0,
+    "fps": 60.0,
+    "frames": 600,
+    "maxMs": 16.66,
+    "meanFrameMs": 16.66,
+    "p50Ms": 16.66,
+    "p95Ms": 16.66,
+    "p99Ms": 16.66,
+    "primitives": 102482.0,
+    "vramMB": 663.3
+  },
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "weatherSwitch": [
+    {
+      "maxFrameMs": 16.66,
+      "step": 0,
+      "toWeather": "overcast"
+    },
+    {
+      "maxFrameMs": 16.66,
+      "step": 1,
+      "toWeather": "night"
+    },
+    {
+      "maxFrameMs": 16.66,
+      "step": 2,
+      "toWeather": "day"
+    },
+    {
+      "maxFrameMs": 16.66,
+      "step": 3,
+      "toWeather": "overcast"
+    },
+    {
+      "maxFrameMs": 16.66,
+      "step": 4,
+      "toWeather": "night"
+    },
+    {
+      "maxFrameMs": 16.66,
+      "step": 5,
+      "toWeather": "day"
+    }
+  ]
+}

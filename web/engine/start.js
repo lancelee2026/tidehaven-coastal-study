@@ -177,6 +177,7 @@ async function startTown(def, build, flags, navName) {
   addEventListener('resize',resize);
 
   const env=await loadEnvironment(scene,renderer);
+  if (flags.get('lockExposure') === '1') env.setLockExposure(true);
   const maxActive=Number(flags.get('maxActive')||def.budget?.maxActiveBuildings||4);
   const maxVramMiB=Number(flags.get('maxVramMiB')||0);
   const budget={
@@ -304,9 +305,10 @@ async function startTown(def, build, flags, navName) {
   });
 
   let last=performance.now(), frame=0;
-  function draw(){
+  function draw(dt = null){
     effects.update(camera);
     manager.update(camera, null);
+    env.updateEyeAdaptation(camera, dt, manager.buildings, viewSelect.value === 'beauty');
     luminaires.sync(camera);
     shadowSystem.sync(scene, camera, renderer);
     renderer.render(scene,camera);
@@ -318,7 +320,7 @@ async function startTown(def, build, flags, navName) {
     env.state.time+=dt;
     walk.advance(dt);
     manager.store?.sway(env.state.time,env.state.wind);
-    draw();
+    draw(dt);
   }
   function visibility(){
     last=performance.now();
@@ -369,6 +371,7 @@ async function start(){
   addEventListener('resize',resize);
   scene.add(world.group);
   const env=await loadEnvironment(scene,renderer);
+  if (flags.get('lockExposure') === '1') env.setLockExposure(true);
   const [region,reflections]=await Promise.all([
     loadRegion(layout,world.localFromWorld,world.group.matrixWorld,env),
     loadReflections(layout,renderer,env),
@@ -507,9 +510,11 @@ async function start(){
   });
 
   let last=performance.now(), frame=0;
-  function draw(){
+  const soloTargets = [{space: world, region}];
+  function draw(dt = null){
     effects.update(camera);
     contact.update();
+    env.updateEyeAdaptation(camera, dt, soloTargets, viewSelect.value === 'beauty');
     luminaires.sync(camera);
     shadowSystem.sync(scene,camera,renderer);
     renderer.render(scene,camera);
@@ -521,7 +526,7 @@ async function start(){
     env.state.time+=dt;
     walk.advance(dt);
     store.sway(env.state.time,env.state.wind);
-    draw();
+    draw(dt);
   }
   function visibility(){
     last=performance.now();

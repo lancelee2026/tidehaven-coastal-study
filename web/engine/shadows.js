@@ -291,7 +291,8 @@ export const shadowGLSL = `
         float minUV = param.z;
         float maxUV = param.w;
         vec2 slope = teShadowPlaneSlope(sc);
-        float phi = teShadowIGN(gl_FragCoord.xy) * 6.28318530718;
+        // World/shadow-space stable phase: eliminates camera-walk screen-space shimmer (F1-4)
+        float phi = 0.37;
         int blockerTaps, pcfTaps;
         teShadowTaps(blockerTaps, pcfTaps);
 
@@ -343,7 +344,8 @@ export const shadowGLSL = `
         float minUV = 0.75 * texel;
         float dR = teLinDepth(sc.z, nearZ, farZ);
         vec2 slope = teShadowPlaneSlope(sc);
-        float phi = teShadowIGN(gl_FragCoord.xy) * 6.28318530718;
+        // World/shadow-space stable phase: eliminates camera-walk screen-space shimmer (F1-4)
+        float phi = 0.37;
         int blockerTaps, pcfTaps;
         teShadowTaps(blockerTaps, pcfTaps);
 
@@ -404,9 +406,11 @@ export const shadowGLSL = `
         vec3 tangent = absDir.x > absDir.z ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
         tangent = normalize(cross(bd3D, tangent));
         vec3 bitangent = cross(bd3D, tangent);
-        float phi = teShadowIGN(gl_FragCoord.xy) * 6.28318530718;
+        // Deterministic smooth point-shadow phase + denser taps (fixes candlestick dither ring, F1-4)
+        float phi = 0.42;
         int blockerTaps, pcfTaps;
         teShadowTaps(blockerTaps, pcfTaps);
+        int ptPcfTaps = (teShadowQuality >= 2.5) ? 12 : ((teShadowQuality >= 1.5) ? 8 : 6);
 
         float dBlockerSum = 0.0;
         int blockers = 0;
@@ -433,20 +437,19 @@ export const shadowGLSL = `
           float avgDB = dBlockerSum / float(blockers);
           filterAng = clamp((lightRadius / max(distR, 1e-4)) * max(distR - avgDB, 0.0) / max(avgDB, 1e-4), minAng, 0.16);
         }
-        int taps = (filterAng <= minAng * 1.8) ? min(pcfTaps, 5) : pcfTaps;
         float lit = 0.0;
-        for(int i = 0; i < 16; i++){
-          if(i >= taps) break;
-          vec2 off = teVogel(i, taps, phi + 1.13) * filterAng;
+        for(int i = 0; i < 12; i++){
+          if(i >= ptPcfTaps) break;
+          vec2 off = teVogel(i, ptPcfTaps, phi + 1.13) * filterAng;
           vec3 s = normalize(bd3D + tangent * off.x + bitangent * off.y);
           float rawD = textureCube(shadowMap, s).r;
           vec3 as = abs(s);
           float distB = teLinDepth(rawD, shadowCameraNear, shadowCameraFar) / max(max(as.x, as.y), as.z);
           float sn = dot(s, worldNormal);
           float distPlane = (vn < -1e-4 && sn < -0.15) ? clamp(vn / sn, distR * 0.7, distR * 1.35) : distR;
-          lit += step(distPlane - worldBias, distB);
+          lit += smoothstep(-0.010, 0.010, distB - (distPlane - worldBias));
         }
-        return mix(1.0, lit / float(taps), shadowIntensity);
+        return mix(1.0, lit / float(ptPcfTaps), shadowIntensity);
       }
     #endif
   #endif

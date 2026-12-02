@@ -1,0 +1,5395 @@
+{
+  "cyclesDayGlass": {
+    "timestamp": "2026-12-02T11:38:25Z",
+    "scene": "coastal_cafe_01",
+    "weather": "day",
+    "cyclesSettings": {
+      "diffuse_bounces": 5,
+      "transmission_bounces": 6,
+      "caustics_reflective": true,
+      "caustics_refractive": true,
+      "sample_clamp_direct": 0.0,
+      "sample_clamp_indirect": 10.0
+    },
+    "renderStates": {
+      "A_rc2_glass": {
+        "renderSec": 15.86,
+        "beauty": {
+          "far_wall_left": {
+            "meanY": 0.021774,
+            "p50Y": 0.015799,
+            "rgbMean": [
+              0.026141,
+              0.02123,
+              0.014308
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.019425,
+            "p50Y": 0.015336,
+            "rgbMean": [
+              0.020411,
+              0.019569,
+              0.015103
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.122217,
+            "p50Y": 0.095246,
+            "rgbMean": [
+              0.172552,
+              0.112969,
+              0.065608
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.011286,
+            "p50Y": 0.006989,
+            "rgbMean": [
+              0.013985,
+              0.010872,
+              0.007439
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.019498,
+            "p50Y": 0.014659,
+            "rgbMean": [
+              0.023115,
+              0.019083,
+              0.012957
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.005024,
+            "p50Y": 0.002795,
+            "rgbMean": [
+              0.009663,
+              0.003955,
+              0.001948
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.13759,
+            "p50Y": 0.143497,
+            "rgbMean": [
+              0.087195,
+              0.147824,
+              0.184603
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.040718,
+            "p50Y": 0.013209,
+            "p95Y": 0.198954
+          }
+        },
+        "directDiffuse": {
+          "far_wall_left": {
+            "meanY": 4.6e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              4.1e-05,
+              4.7e-05,
+              5.1e-05
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 8.7e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              7.9e-05,
+              8.8e-05,
+              9.3e-05
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.077904,
+            "p50Y": 0.026671,
+            "rgbMean": [
+              0.115216,
+              0.070578,
+              0.040612
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.000125,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.00014,
+              0.000122,
+              0.000112
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 4.8e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              4.4e-05,
+              4.9e-05,
+              4.9e-05
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 1.2e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              1.3e-05,
+              1.1e-05,
+              8e-06
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.000211,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000132,
+              0.000228,
+              0.000267
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.004609,
+            "p50Y": 0.0,
+            "p95Y": 0.002824
+          }
+        },
+        "indirectDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.021276,
+            "p50Y": 0.015425,
+            "rgbMean": [
+              0.025585,
+              0.020739,
+              0.013907
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.0189,
+            "p50Y": 0.014888,
+            "rgbMean": [
+              0.019907,
+              0.019035,
+              0.014599
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.038367,
+            "p50Y": 0.016494,
+            "rgbMean": [
+              0.051045,
+              0.036419,
+              0.020328
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.009616,
+            "p50Y": 0.005625,
+            "rgbMean": [
+              0.012433,
+              0.009166,
+              0.005777
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.018935,
+            "p50Y": 0.014255,
+            "rgbMean": [
+              0.022501,
+              0.018525,
+              0.012497
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.004531,
+            "p50Y": 0.002396,
+            "rgbMean": [
+              0.009064,
+              0.003479,
+              0.001599
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.001367,
+            "p50Y": 4e-06,
+            "rgbMean": [
+              0.001001,
+              0.001494,
+              0.001191
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.014235,
+            "p50Y": 0.0073,
+            "p95Y": 0.052451
+          }
+        }
+      },
+      "A_raw_solid_glass": {
+        "renderSec": 16.11,
+        "beauty": {
+          "far_wall_left": {
+            "meanY": 0.010106,
+            "p50Y": 0.007935,
+            "rgbMean": [
+              0.009815,
+              0.010384,
+              0.008209
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.012774,
+            "p50Y": 0.010609,
+            "rgbMean": [
+              0.011763,
+              0.013245,
+              0.011085
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.012857,
+            "p50Y": 0.00328,
+            "rgbMean": [
+              0.015683,
+              0.01255,
+              0.007577
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.007664,
+            "p50Y": 0.004495,
+            "rgbMean": [
+              0.008609,
+              0.007588,
+              0.005634
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.01176,
+            "p50Y": 0.008776,
+            "rgbMean": [
+              0.012024,
+              0.011966,
+              0.008951
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.002673,
+            "p50Y": 0.00135,
+            "rgbMean": [
+              0.004587,
+              0.002251,
+              0.001211
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.135678,
+            "p50Y": 0.141157,
+            "rgbMean": [
+              0.085355,
+              0.145863,
+              0.18297
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.028429,
+            "p50Y": 0.006864,
+            "p95Y": 0.182577
+          }
+        },
+        "directDiffuse": {
+          "far_wall_left": {
+            "meanY": 4e-06,
+            "p50Y": 0.0,
+            "rgbMean": [
+              4e-06,
+              4e-06,
+              4e-06
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 2.4e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              2.2e-05,
+              2.4e-05,
+              2.2e-05
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.0,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 2.6e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              2.8e-05,
+              2.6e-05,
+              2.5e-05
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 2.3e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              2.1e-05,
+              2.3e-05,
+              2.2e-05
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 1e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              1e-05,
+              1e-05,
+              7e-06
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 7.2e-05,
+            "p50Y": 0.0,
+            "rgbMean": [
+              3.6e-05,
+              8e-05,
+              9e-05
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 8.8e-05,
+            "p50Y": 0.0,
+            "p95Y": 0.0
+          }
+        },
+        "indirectDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.009888,
+            "p50Y": 0.00776,
+            "rgbMean": [
+              0.009617,
+              0.010159,
+              0.008
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.012451,
+            "p50Y": 0.010339,
+            "rgbMean": [
+              0.01149,
+              0.012909,
+              0.01075
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.012016,
+            "p50Y": 0.002917,
+            "rgbMean": [
+              0.014916,
+              0.011675,
+              0.006858
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.006435,
+            "p50Y": 0.003619,
+            "rgbMean": [
+              0.00759,
+              0.006308,
+              0.00429
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.011415,
+            "p50Y": 0.008525,
+            "rgbMean": [
+              0.011697,
+              0.011612,
+              0.008634
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.002391,
+            "p50Y": 0.001122,
+            "rgbMean": [
+              0.004289,
+              0.001969,
+              0.000987
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.00094,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000598,
+              0.001046,
+              0.000903
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.00724,
+            "p50Y": 0.003604,
+            "p95Y": 0.024189
+          }
+        }
+      },
+      "B_ideal_clear_glass": {
+        "renderSec": 16.57,
+        "beauty": {
+          "far_wall_left": {
+            "meanY": 0.019614,
+            "p50Y": 0.018869,
+            "rgbMean": [
+              0.02247,
+              0.019205,
+              0.015253
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.022647,
+            "p50Y": 0.021786,
+            "rgbMean": [
+              0.023937,
+              0.022584,
+              0.019479
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.092804,
+            "p50Y": 0.043393,
+            "rgbMean": [
+              0.133408,
+              0.08498,
+              0.050738
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.011004,
+            "p50Y": 0.009704,
+            "rgbMean": [
+              0.013689,
+              0.010431,
+              0.008785
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.019017,
+            "p50Y": 0.018898,
+            "rgbMean": [
+              0.023592,
+              0.018208,
+              0.013556
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.00545,
+            "p50Y": 0.004141,
+            "rgbMean": [
+              0.01099,
+              0.004138,
+              0.002135
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.180865,
+            "p50Y": 0.183514,
+            "rgbMean": [
+              0.137872,
+              0.187577,
+              0.240984
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.040579,
+            "p50Y": 0.014941,
+            "p95Y": 0.237892
+          }
+        },
+        "directDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.00348,
+            "p50Y": 0.003169,
+            "rgbMean": [
+              0.003149,
+              0.003546,
+              0.00379
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.006667,
+            "p50Y": 0.004347,
+            "rgbMean": [
+              0.006074,
+              0.006802,
+              0.007068
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.081716,
+            "p50Y": 0.030769,
+            "rgbMean": [
+              0.119646,
+              0.074268,
+              0.043814
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.005648,
+            "p50Y": 0.004895,
+            "rgbMean": [
+              0.006345,
+              0.005507,
+              0.004987
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.004136,
+            "p50Y": 0.003047,
+            "rgbMean": [
+              0.003796,
+              0.004234,
+              0.004166
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.000102,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000112,
+              0.000102,
+              7e-05
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.018136,
+            "p50Y": 0.000871,
+            "rgbMean": [
+              0.002774,
+              0.021681,
+              0.028254
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.01054,
+            "p50Y": 0.002568,
+            "p95Y": 0.052566
+          }
+        },
+        "indirectDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.015718,
+            "p50Y": 0.014962,
+            "rgbMean": [
+              0.018872,
+              0.015248,
+              0.01108
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.015439,
+            "p50Y": 0.014527,
+            "rgbMean": [
+              0.01734,
+              0.015236,
+              0.011847
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.006517,
+            "p50Y": 0.005862,
+            "rgbMean": [
+              0.008856,
+              0.006156,
+              0.003209
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.003578,
+            "p50Y": 0.002707,
+            "rgbMean": [
+              0.00565,
+              0.003143,
+              0.001785
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.014357,
+            "p50Y": 0.013646,
+            "rgbMean": [
+              0.019189,
+              0.013468,
+              0.008944
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.004804,
+            "p50Y": 0.00355,
+            "rgbMean": [
+              0.010178,
+              0.003523,
+              0.001667
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.000679,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000392,
+              0.000771,
+              0.000612
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.007725,
+            "p50Y": 0.00529,
+            "p95Y": 0.02316
+          }
+        }
+      },
+      "C_no_glass": {
+        "renderSec": 14.61,
+        "beauty": {
+          "far_wall_left": {
+            "meanY": 0.019713,
+            "p50Y": 0.01908,
+            "rgbMean": [
+              0.02257,
+              0.019304,
+              0.015362
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.022807,
+            "p50Y": 0.021982,
+            "rgbMean": [
+              0.024129,
+              0.022736,
+              0.019615
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.092885,
+            "p50Y": 0.043526,
+            "rgbMean": [
+              0.133459,
+              0.085068,
+              0.05085
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.01224,
+            "p50Y": 0.010978,
+            "rgbMean": [
+              0.014949,
+              0.011648,
+              0.010122
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.0192,
+            "p50Y": 0.019101,
+            "rgbMean": [
+              0.023829,
+              0.018379,
+              0.013701
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.005506,
+            "p50Y": 0.004235,
+            "rgbMean": [
+              0.011126,
+              0.004174,
+              0.002146
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.192335,
+            "p50Y": 0.192314,
+            "rgbMean": [
+              0.146002,
+              0.19956,
+              0.2572
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.046407,
+            "p50Y": 0.016104,
+            "p95Y": 0.263846
+          }
+        },
+        "directDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.003494,
+            "p50Y": 0.003179,
+            "rgbMean": [
+              0.003163,
+              0.003561,
+              0.003806
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.006703,
+            "p50Y": 0.004365,
+            "rgbMean": [
+              0.006107,
+              0.006839,
+              0.007107
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.081848,
+            "p50Y": 0.030891,
+            "rgbMean": [
+              0.119787,
+              0.074398,
+              0.043933
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.006286,
+            "p50Y": 0.005524,
+            "rgbMean": [
+              0.007101,
+              0.006122,
+              0.005518
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.004139,
+            "p50Y": 0.00305,
+            "rgbMean": [
+              0.003798,
+              0.004237,
+              0.004169
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.000102,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000112,
+              0.000102,
+              7e-05
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.019756,
+            "p50Y": 0.000969,
+            "rgbMean": [
+              0.00306,
+              0.02361,
+              0.030742
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.011321,
+            "p50Y": 0.002821,
+            "p95Y": 0.057757
+          }
+        },
+        "indirectDiffuse": {
+          "far_wall_left": {
+            "meanY": 0.0158,
+            "p50Y": 0.015168,
+            "rgbMean": [
+              0.018956,
+              0.015329,
+              0.01117
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.015558,
+            "p50Y": 0.014796,
+            "rgbMean": [
+              0.017494,
+              0.015348,
+              0.01194
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.006451,
+            "p50Y": 0.005861,
+            "rgbMean": [
+              0.008758,
+              0.006095,
+              0.003176
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.003532,
+            "p50Y": 0.002713,
+            "rgbMean": [
+              0.005613,
+              0.003094,
+              0.001743
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.014524,
+            "p50Y": 0.013975,
+            "rgbMean": [
+              0.019411,
+              0.013622,
+              0.00907
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.004852,
+            "p50Y": 0.003639,
+            "rgbMean": [
+              0.010305,
+              0.003552,
+              0.001676
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.000705,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000411,
+              0.000801,
+              0.000618
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.007777,
+            "p50Y": 0.005326,
+            "p95Y": 0.022675
+          }
+        }
+      }
+    },
+    "probeBakes": {
+      "A_rc2_glass": {
+        "sky_direct": {
+          "meanY": 0.004913,
+          "p50Y": 0.001403,
+          "p95Y": 0.020087,
+          "maxY": 0.144267
+        },
+        "sky_indirect": {
+          "meanY": 0.018375,
+          "p50Y": 0.015355,
+          "p95Y": 0.041517,
+          "maxY": 0.094564
+        },
+        "sky_total": {
+          "meanY": 0.023288,
+          "p50Y": 0.017574,
+          "p95Y": 0.061327,
+          "maxY": 0.169594
+        },
+        "sun_indirect_unit": {
+          "meanY": 0.009741,
+          "p50Y": 0.005087,
+          "p95Y": 0.030339,
+          "maxY": 0.216003
+        },
+        "day_plus_sun_indirect": {
+          "meanY": 0.058303,
+          "p50Y": 0.039047,
+          "p95Y": 0.16329,
+          "maxY": 0.886388
+        },
+        "probePackPath": "/tmp/rc2-final-f0/cafe-probe-A_rc2_glass.rgba16f",
+        "validProbes": 250
+      },
+      "B_ideal_clear_glass": {
+        "sky_direct": {
+          "meanY": 0.017178,
+          "p50Y": 0.006718,
+          "p95Y": 0.07001,
+          "maxY": 0.152581
+        },
+        "sky_indirect": {
+          "meanY": 0.013044,
+          "p50Y": 0.012565,
+          "p95Y": 0.022974,
+          "maxY": 0.037113
+        },
+        "sky_total": {
+          "meanY": 0.030222,
+          "p50Y": 0.022552,
+          "p95Y": 0.082365,
+          "maxY": 0.169938
+        },
+        "sun_indirect_unit": {
+          "meanY": 0.004095,
+          "p50Y": 0.002583,
+          "p95Y": 0.011563,
+          "maxY": 0.159382
+        },
+        "day_plus_sun_indirect": {
+          "meanY": 0.045043,
+          "p50Y": 0.03603,
+          "p95Y": 0.113858,
+          "maxY": 0.606561
+        },
+        "probePackPath": "/tmp/rc2-final-f0/cafe-probe-B_ideal_clear_glass.rgba16f",
+        "validProbes": 250
+      },
+      "C_no_glass": {
+        "sky_direct": {
+          "meanY": 0.017178,
+          "p50Y": 0.006718,
+          "p95Y": 0.07001,
+          "maxY": 0.152581
+        },
+        "sky_indirect": {
+          "meanY": 0.013307,
+          "p50Y": 0.012922,
+          "p95Y": 0.022745,
+          "maxY": 0.037842
+        },
+        "sky_total": {
+          "meanY": 0.030485,
+          "p50Y": 0.022678,
+          "p95Y": 0.083084,
+          "maxY": 0.170891
+        },
+        "sun_indirect_unit": {
+          "meanY": 0.004051,
+          "p50Y": 0.002546,
+          "p95Y": 0.011287,
+          "maxY": 0.159208
+        },
+        "day_plus_sun_indirect": {
+          "meanY": 0.045146,
+          "p50Y": 0.036324,
+          "p95Y": 0.113675,
+          "maxY": 0.605363
+        },
+        "probePackPath": "/tmp/rc2-final-f0/cafe-probe-C_no_glass.rgba16f",
+        "validProbes": 250
+      }
+    },
+    "outdoorPlasterRef": {
+      "meanY": 0.404968,
+      "p50Y": 0.231992,
+      "p95Y": 0.831499
+    }
+  },
+  "cyclesLuminairesAndColoredWall": {
+    "soloLuminaires": {
+      "pendant_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.175932,
+            "p50Y": 0.1022,
+            "rgbMean": [
+              0.313741,
+              0.146453,
+              0.062151
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.091598,
+            "p50Y": 0.022684,
+            "rgbMean": [
+              0.134469,
+              0.083694,
+              0.043652
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.392905,
+            "p50Y": 0.449791,
+            "rgbMean": [
+              0.636384,
+              0.343703,
+              0.163351
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.088333,
+            "p50Y": 0.040829,
+            "rgbMean": [
+              0.129651,
+              0.080985,
+              0.039456
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.35282,
+            "p50Y": 0.402984,
+            "rgbMean": [
+              0.651396,
+              0.287625,
+              0.119433
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.033732,
+            "p50Y": 0.016533,
+            "rgbMean": [
+              0.063116,
+              0.027355,
+              0.010374
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.161722,
+            "p50Y": 0.079386,
+            "p95Y": 0.511803
+          }
+        },
+        "directDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.127605,
+            "p50Y": 0.038124,
+            "rgbMean": [
+              0.220343,
+              0.108146,
+              0.047283
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.048682,
+            "p50Y": 0.000262,
+            "rgbMean": [
+              0.068137,
+              0.045254,
+              0.025351
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.294731,
+            "p50Y": 0.35836,
+            "rgbMean": [
+              0.451522,
+              0.264468,
+              0.132832
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.04936,
+            "p50Y": 0.009453,
+            "rgbMean": [
+              0.068741,
+              0.046201,
+              0.023582
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.290451,
+            "p50Y": 0.343969,
+            "rgbMean": [
+              0.534428,
+              0.237476,
+              0.096794
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 1e-06,
+            "p50Y": 0.0,
+            "rgbMean": [
+              1e-06,
+              1e-06,
+              1e-06
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.110215,
+            "p50Y": 0.000536,
+            "p95Y": 0.416843
+          }
+        },
+        "indirectDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.033106,
+            "p50Y": 0.024715,
+            "rgbMean": [
+              0.069997,
+              0.024704,
+              0.007707
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.0323,
+            "p50Y": 0.006655,
+            "rgbMean": [
+              0.051752,
+              0.028481,
+              0.012854
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.081455,
+            "p50Y": 0.085942,
+            "rgbMean": [
+              0.15979,
+              0.064159,
+              0.022114
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.021601,
+            "p50Y": 0.00688,
+            "rgbMean": [
+              0.038165,
+              0.018185,
+              0.006665
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.029887,
+            "p50Y": 0.02554,
+            "rgbMean": [
+              0.069429,
+              0.020554,
+              0.005897
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.030218,
+            "p50Y": 0.010898,
+            "rgbMean": [
+              0.057332,
+              0.024325,
+              0.008754
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.038758,
+            "p50Y": 0.022113,
+            "p95Y": 0.122006
+          }
+        }
+      },
+      "table_lamp_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.031502,
+            "p50Y": 0.010269,
+            "rgbMean": [
+              0.055659,
+              0.026466,
+              0.010256
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.030604,
+            "p50Y": 0.015458,
+            "rgbMean": [
+              0.04125,
+              0.02905,
+              0.014653
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.028132,
+            "p50Y": 0.02179,
+            "rgbMean": [
+              0.045931,
+              0.024617,
+              0.010542
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.00536,
+            "p50Y": 0.002144,
+            "rgbMean": [
+              0.008073,
+              0.004855,
+              0.002372
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.044397,
+            "p50Y": 0.038666,
+            "rgbMean": [
+              0.084991,
+              0.035508,
+              0.012924
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.041873,
+            "p50Y": 0.012325,
+            "rgbMean": [
+              0.063765,
+              0.037846,
+              0.017298
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.045286,
+            "p50Y": 0.016498,
+            "p95Y": 0.143068
+          }
+        },
+        "directDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.014853,
+            "p50Y": 5e-06,
+            "rgbMean": [
+              0.024501,
+              0.012942,
+              0.005379
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.011965,
+            "p50Y": 0.002451,
+            "rgbMean": [
+              0.015496,
+              0.011515,
+              0.006019
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.013257,
+            "p50Y": 0.012656,
+            "rgbMean": [
+              0.018593,
+              0.012384,
+              0.006186
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001583,
+            "p50Y": 0.00026,
+            "rgbMean": [
+              0.002097,
+              0.001513,
+              0.00077
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.027297,
+            "p50Y": 0.027023,
+            "rgbMean": [
+              0.051683,
+              0.022004,
+              0.00793
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.018005,
+            "p50Y": 0.004858,
+            "rgbMean": [
+              0.023565,
+              0.017262,
+              0.008999
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.024823,
+            "p50Y": 0.006275,
+            "p95Y": 0.073477
+          }
+        },
+        "indirectDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.01124,
+            "p50Y": 0.007115,
+            "rgbMean": [
+              0.022941,
+              0.008637,
+              0.002571
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.008563,
+            "p50Y": 0.001288,
+            "rgbMean": [
+              0.013601,
+              0.007628,
+              0.002996
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.013387,
+            "p50Y": 0.007646,
+            "rgbMean": [
+              0.025081,
+              0.01089,
+              0.003692
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002508,
+            "p50Y": 0.000385,
+            "rgbMean": [
+              0.004414,
+              0.002119,
+              0.000745
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.010618,
+            "p50Y": 0.006402,
+            "rgbMean": [
+              0.023565,
+              0.007625,
+              0.002141
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.019923,
+            "p50Y": 0.00239,
+            "rgbMean": [
+              0.035188,
+              0.016784,
+              0.006061
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.015238,
+            "p50Y": 0.005049,
+            "p95Y": 0.054471
+          }
+        }
+      },
+      "floor_lamp_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.145977,
+            "p50Y": 0.042746,
+            "rgbMean": [
+              0.256306,
+              0.122795,
+              0.050737
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.207022,
+            "p50Y": 0.056575,
+            "rgbMean": [
+              0.27867,
+              0.196144,
+              0.103803
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.015569,
+            "p50Y": 0.010919,
+            "rgbMean": [
+              0.027379,
+              0.013113,
+              0.005116
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.003948,
+            "p50Y": 0.001496,
+            "rgbMean": [
+              0.006056,
+              0.003544,
+              0.001744
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.024799,
+            "p50Y": 0.014624,
+            "rgbMean": [
+              0.047982,
+              0.019687,
+              0.00718
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.035297,
+            "p50Y": 0.015084,
+            "rgbMean": [
+              0.051653,
+              0.032416,
+              0.015675
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.071382,
+            "p50Y": 0.017403,
+            "p95Y": 0.286793
+          }
+        },
+        "directDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.07341,
+            "p50Y": 0.009968,
+            "rgbMean": [
+              0.135795,
+              0.060004,
+              0.022501
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.078839,
+            "p50Y": 0.01061,
+            "rgbMean": [
+              0.107305,
+              0.074345,
+              0.039532
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.003209,
+            "p50Y": 0.002926,
+            "rgbMean": [
+              0.004479,
+              0.003,
+              0.001543
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.000401,
+            "p50Y": 0.0,
+            "rgbMean": [
+              0.000566,
+              0.000373,
+              0.000191
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.008444,
+            "p50Y": 0.002233,
+            "rgbMean": [
+              0.015399,
+              0.006958,
+              0.00268
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.012733,
+            "p50Y": 0.004146,
+            "rgbMean": [
+              0.016006,
+              0.012355,
+              0.006832
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.031537,
+            "p50Y": 0.003401,
+            "p95Y": 0.1066
+          }
+        },
+        "indirectDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.028847,
+            "p50Y": 0.013013,
+            "rgbMean": [
+              0.058132,
+              0.022363,
+              0.006852
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.063332,
+            "p50Y": 0.005227,
+            "rgbMean": [
+              0.094176,
+              0.057968,
+              0.025646
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.011301,
+            "p50Y": 0.006846,
+            "rgbMean": [
+              0.021253,
+              0.009168,
+              0.003122
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.00245,
+            "p50Y": 0.000333,
+            "rgbMean": [
+              0.004165,
+              0.002109,
+              0.000775
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.011751,
+            "p50Y": 0.006689,
+            "rgbMean": [
+              0.025522,
+              0.008592,
+              0.002496
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.018424,
+            "p50Y": 0.003322,
+            "rgbMean": [
+              0.030437,
+              0.016066,
+              0.006406
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.025418,
+            "p50Y": 0.006629,
+            "p95Y": 0.092214
+          }
+        }
+      },
+      "flashlight_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.010968,
+            "p50Y": 0.005038,
+            "rgbMean": [
+              0.015115,
+              0.010248,
+              0.005881
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.031823,
+            "p50Y": 0.014467,
+            "rgbMean": [
+              0.033512,
+              0.032193,
+              0.023182
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.003253,
+            "p50Y": 0.002378,
+            "rgbMean": [
+              0.00462,
+              0.003014,
+              0.001593
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001461,
+            "p50Y": 0.000521,
+            "rgbMean": [
+              0.001683,
+              0.001437,
+              0.001046
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.003127,
+            "p50Y": 0.002528,
+            "rgbMean": [
+              0.005418,
+              0.002643,
+              0.001172
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.005023,
+            "p50Y": 0.002927,
+            "rgbMean": [
+              0.00611,
+              0.004887,
+              0.003163
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.016039,
+            "p50Y": 0.003409,
+            "p95Y": 0.127143
+          }
+        },
+        "directDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.006198,
+            "p50Y": 1e-05,
+            "rgbMean": [
+              0.007684,
+              0.005995,
+              0.003839
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.022943,
+            "p50Y": 0.006616,
+            "rgbMean": [
+              0.024766,
+              0.023061,
+              0.016395
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 3e-06,
+            "p50Y": 1e-06,
+            "rgbMean": [
+              3e-06,
+              3e-06,
+              3e-06
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 3e-06,
+            "p50Y": 0.0,
+            "rgbMean": [
+              3e-06,
+              3e-06,
+              3e-06
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 8.8e-05,
+            "p50Y": 1e-06,
+            "rgbMean": [
+              0.000108,
+              8.6e-05,
+              5.6e-05
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 9e-06,
+            "p50Y": 4e-06,
+            "rgbMean": [
+              9e-06,
+              9e-06,
+              7e-06
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.011045,
+            "p50Y": 5e-06,
+            "p95Y": 0.112181
+          }
+        },
+        "indirectDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.004164,
+            "p50Y": 0.003628,
+            "rgbMean": [
+              0.006666,
+              0.003673,
+              0.001665
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.002505,
+            "p50Y": 0.000165,
+            "rgbMean": [
+              0.003174,
+              0.002421,
+              0.00137
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.003072,
+            "p50Y": 0.002135,
+            "rgbMean": [
+              0.004392,
+              0.00284,
+              0.001481
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.000931,
+            "p50Y": 2e-06,
+            "rgbMean": [
+              0.001213,
+              0.000893,
+              0.000473
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.00268,
+            "p50Y": 0.002169,
+            "rgbMean": [
+              0.004831,
+              0.002218,
+              0.000916
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.003781,
+            "p50Y": 0.001011,
+            "rgbMean": [
+              0.004865,
+              0.003633,
+              0.002059
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.003482,
+            "p50Y": 0.001651,
+            "p95Y": 0.011896
+          }
+        }
+      },
+      "candlestick_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.016338,
+            "p50Y": 0.01352,
+            "rgbMean": [
+              0.040728,
+              0.010591,
+              0.001452
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.013046,
+            "p50Y": 0.008053,
+            "rgbMean": [
+              0.026236,
+              0.010232,
+              0.002083
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.344221,
+            "p50Y": 0.041548,
+            "rgbMean": [
+              0.803162,
+              0.238718,
+              0.037911
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.055247,
+            "p50Y": 0.016643,
+            "rgbMean": [
+              0.111297,
+              0.043365,
+              0.007899
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.019649,
+            "p50Y": 0.017141,
+            "rgbMean": [
+              0.052085,
+              0.011837,
+              0.00152
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.029752,
+            "p50Y": 0.016212,
+            "rgbMean": [
+              0.062215,
+              0.022676,
+              0.004256
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.053123,
+            "p50Y": 0.018343,
+            "p95Y": 0.161232
+          }
+        },
+        "directDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.007176,
+            "p50Y": 0.004264,
+            "rgbMean": [
+              0.016529,
+              0.005043,
+              0.000762
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.004182,
+            "p50Y": 0.001182,
+            "rgbMean": [
+              0.008108,
+              0.003375,
+              0.000614
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.255549,
+            "p50Y": 9e-06,
+            "rgbMean": [
+              0.605822,
+              0.17455,
+              0.026496
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.03848,
+            "p50Y": 0.005638,
+            "rgbMean": [
+              0.076947,
+              0.030385,
+              0.005406
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.004094,
+            "p50Y": 2e-06,
+            "rgbMean": [
+              0.010248,
+              0.002641,
+              0.000361
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.015562,
+            "p50Y": 0.005778,
+            "rgbMean": [
+              0.030354,
+              0.012506,
+              0.00228
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.032799,
+            "p50Y": 0.004714,
+            "p95Y": 0.111448
+          }
+        },
+        "indirectDiffuse": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.007667,
+            "p50Y": 0.00629,
+            "rgbMean": [
+              0.020855,
+              0.00447,
+              0.000503
+            ]
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.004583,
+            "p50Y": 0.00107,
+            "rgbMean": [
+              0.010577,
+              0.003217,
+              0.000463
+            ]
+          },
+          "candlestick_left_table": {
+            "meanY": 0.032603,
+            "p50Y": 0.019211,
+            "rgbMean": [
+              0.084814,
+              0.020132,
+              0.002395
+            ]
+          },
+          "left_wall_indirect": {
+            "meanY": 0.008827,
+            "p50Y": 0.00141,
+            "rgbMean": [
+              0.020723,
+              0.006101,
+              0.000798
+            ]
+          },
+          "center_floor_bounce": {
+            "meanY": 0.011609,
+            "p50Y": 0.010395,
+            "rgbMean": [
+              0.033313,
+              0.006263,
+              0.000654
+            ]
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.010088,
+            "p50Y": 0.002783,
+            "rgbMean": [
+              0.024776,
+              0.006652,
+              0.000867
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.012177,
+            "p50Y": 0.007912,
+            "p95Y": 0.03636
+          }
+        }
+      }
+    },
+    "coloredWallBounce": {
+      "white_wall": {
+        "beauty": {
+          "meanY": 0.013456,
+          "p50Y": 0.012418,
+          "rgbMean": [
+            0.014739,
+            0.013327,
+            0.010961
+          ]
+        },
+        "indirectDiffuse": {
+          "meanY": 0.011897,
+          "p50Y": 0.01102,
+          "rgbMean": [
+            0.013024,
+            0.011783,
+            0.009708
+          ]
+        }
+      },
+      "dark_wall": {
+        "beauty": {
+          "meanY": 0.000644,
+          "p50Y": 0.000578,
+          "rgbMean": [
+            0.000706,
+            0.000638,
+            0.000525
+          ]
+        },
+        "indirectDiffuse": {
+          "meanY": 0.000559,
+          "p50Y": 0.000508,
+          "rgbMean": [
+            0.000612,
+            0.000553,
+            0.000456
+          ]
+        }
+      },
+      "red_wall": {
+        "beauty": {
+          "meanY": 0.002843,
+          "p50Y": 0.002628,
+          "rgbMean": [
+            0.009931,
+            0.000959,
+            0.000634
+          ]
+        },
+        "indirectDiffuse": {
+          "meanY": 0.002504,
+          "p50Y": 0.002322,
+          "rgbMean": [
+            0.008771,
+            0.000837,
+            0.000552
+          ]
+        }
+      },
+      "white_wall_with_furniture_occluder": {
+        "beauty": {
+          "meanY": 0.001737,
+          "p50Y": 2.2e-05,
+          "rgbMean": [
+            0.001717,
+            0.00178,
+            0.001372
+          ]
+        },
+        "indirectDiffuse": {
+          "meanY": 0.000926,
+          "p50Y": 1e-06,
+          "rgbMean": [
+            0.000826,
+            0.000975,
+            0.00073
+          ]
+        }
+      }
+    }
+  },
+  "webglDiagnostics": {
+    "origin": "http://127.0.0.1:4214",
+    "timestamp": "2026-12-02T11:43:15.279Z",
+    "hasTempRebakedProbes": [
+      "A_rc2_glass",
+      "B_ideal_clear_glass",
+      "C_no_glass"
+    ],
+    "f0_1_glassThreeState": {
+      "A_rc2_glass": {
+        "runtimeOnly": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.118247,
+              "p50Y": 0.063821,
+              "rgbMean": [
+                0.168401,
+                0.108807,
+                0.064072
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.117438,
+              "p50Y": 0.129628,
+              "rgbMean": [
+                0.063161,
+                0.129895,
+                0.153859
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.043507,
+              "p50Y": 0.026679,
+              "p95Y": 0.157814
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.000327,
+              "p50Y": 0.000322,
+              "rgbMean": [
+                0.000244,
+                0.000344,
+                0.000402
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.005359,
+              "p50Y": 0.000421,
+              "p95Y": 0.001002
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.027413,
+              "p50Y": 0.027209,
+              "rgbMean": [
+                0.032494,
+                0.026832,
+                0.0182
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.025562,
+              "p50Y": 0.025024,
+              "rgbMean": [
+                0.026964,
+                0.025659,
+                0.020474
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.031577,
+              "p50Y": 0.030296,
+              "rgbMean": [
+                0.04099,
+                0.030149,
+                0.018003
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.01702,
+              "p50Y": 0.015891,
+              "rgbMean": [
+                0.021132,
+                0.016335,
+                0.011695
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.026006,
+              "p50Y": 0.02854,
+              "rgbMean": [
+                0.030829,
+                0.025434,
+                0.017466
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.01958,
+              "p50Y": 0.022573,
+              "rgbMean": [
+                0.037643,
+                0.015425,
+                0.007546
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.028337,
+              "p50Y": 0.029814,
+              "rgbMean": [
+                0.025938,
+                0.029441,
+                0.024466
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.024034,
+              "p50Y": 0.024625,
+              "p95Y": 0.03941
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.033448,
+              "p50Y": 0.032144,
+              "rgbMean": [
+                0.043182,
+                0.031967,
+                0.019457
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.030726,
+              "p50Y": 0.031256,
+              "rgbMean": [
+                0.028258,
+                0.031843,
+                0.026927
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.025963,
+              "p50Y": 0.02588,
+              "p95Y": 0.043089
+            }
+          }
+        },
+        "withRebakedProbe": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.024305,
+              "p50Y": 0.02457,
+              "rgbMean": [
+                0.029847,
+                0.023474,
+                0.016226
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.027196,
+              "p50Y": 0.026927,
+              "rgbMean": [
+                0.029536,
+                0.027124,
+                0.021021
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.125006,
+              "p50Y": 0.070101,
+              "rgbMean": [
+                0.179096,
+                0.114786,
+                0.066969
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.021345,
+              "p50Y": 0.021151,
+              "rgbMean": [
+                0.024695,
+                0.02082,
+                0.016681
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02136,
+              "p50Y": 0.020978,
+              "rgbMean": [
+                0.02452,
+                0.020997,
+                0.015657
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022727,
+              "p50Y": 0.030818,
+              "rgbMean": [
+                0.040511,
+                0.018651,
+                0.010734
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.117358,
+              "p50Y": 0.129506,
+              "rgbMean": [
+                0.063018,
+                0.129828,
+                0.153837
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.04334,
+              "p50Y": 0.025508,
+              "p95Y": 0.157785
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.000327,
+              "p50Y": 0.000322,
+              "rgbMean": [
+                0.000244,
+                0.000344,
+                0.000402
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.005359,
+              "p50Y": 0.000421,
+              "p95Y": 0.001002
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.023595,
+              "p50Y": 0.023865,
+              "rgbMean": [
+                0.029096,
+                0.022774,
+                0.015528
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026218,
+              "p50Y": 0.025913,
+              "rgbMean": [
+                0.028575,
+                0.026149,
+                0.019969
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.03831,
+              "p50Y": 0.036226,
+              "rgbMean": [
+                0.051655,
+                0.036103,
+                0.02088
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.017659,
+              "p50Y": 0.016875,
+              "rgbMean": [
+                0.021707,
+                0.017017,
+                0.012104
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.020512,
+              "p50Y": 0.02014,
+              "rgbMean": [
+                0.023599,
+                0.020166,
+                0.014857
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.019467,
+              "p50Y": 0.02238,
+              "rgbMean": [
+                0.037515,
+                0.015309,
+                0.007518
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.027197,
+              "p50Y": 0.028011,
+              "rgbMean": [
+                0.023844,
+                0.028503,
+                0.024141
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.023708,
+              "p50Y": 0.023033,
+              "p95Y": 0.042341
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.024305,
+              "p50Y": 0.02457,
+              "rgbMean": [
+                0.029847,
+                0.023474,
+                0.016226
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.027196,
+              "p50Y": 0.026927,
+              "rgbMean": [
+                0.029536,
+                0.027124,
+                0.021021
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.040208,
+              "p50Y": 0.038125,
+              "rgbMean": [
+                0.053877,
+                0.037947,
+                0.022353
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.021345,
+              "p50Y": 0.021151,
+              "rgbMean": [
+                0.024695,
+                0.02082,
+                0.016681
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02136,
+              "p50Y": 0.020978,
+              "rgbMean": [
+                0.02452,
+                0.020997,
+                0.015657
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022727,
+              "p50Y": 0.030818,
+              "rgbMean": [
+                0.040511,
+                0.018651,
+                0.010734
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.029586,
+              "p50Y": 0.029467,
+              "rgbMean": [
+                0.026163,
+                0.030905,
+                0.026601
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.025637,
+              "p50Y": 0.024375,
+              "p95Y": 0.044857
+            }
+          }
+        }
+      },
+      "B_ideal_clear_glass": {
+        "runtimeOnly": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.118247,
+              "p50Y": 0.063821,
+              "rgbMean": [
+                0.168401,
+                0.108807,
+                0.064072
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.173799,
+              "p50Y": 0.190405,
+              "rgbMean": [
+                0.135635,
+                0.180109,
+                0.223668
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.052246,
+              "p50Y": 0.026679,
+              "p95Y": 0.232018
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.124378,
+              "p50Y": 0.140555,
+              "rgbMean": [
+                0.094321,
+                0.129607,
+                0.161087
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.023857,
+              "p50Y": 0.00047,
+              "p95Y": 0.21591
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.027413,
+              "p50Y": 0.027209,
+              "rgbMean": [
+                0.032494,
+                0.026832,
+                0.0182
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.025562,
+              "p50Y": 0.025024,
+              "rgbMean": [
+                0.026964,
+                0.025659,
+                0.020474
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.031577,
+              "p50Y": 0.030296,
+              "rgbMean": [
+                0.04099,
+                0.030149,
+                0.018003
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.01702,
+              "p50Y": 0.015891,
+              "rgbMean": [
+                0.021132,
+                0.016335,
+                0.011695
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.026006,
+              "p50Y": 0.02854,
+              "rgbMean": [
+                0.030829,
+                0.025434,
+                0.017466
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.01958,
+              "p50Y": 0.022573,
+              "rgbMean": [
+                0.037643,
+                0.015425,
+                0.007546
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.126281,
+              "p50Y": 0.128331,
+              "rgbMean": [
+                0.10256,
+                0.129735,
+                0.161913
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.038672,
+              "p50Y": 0.025182,
+              "p95Y": 0.217407
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.033448,
+              "p50Y": 0.032144,
+              "rgbMean": [
+                0.043182,
+                0.031967,
+                0.019457
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.155173,
+              "p50Y": 0.170887,
+              "rgbMean": [
+                0.125925,
+                0.159364,
+                0.199777
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.044494,
+              "p50Y": 0.02658,
+              "p95Y": 0.219242
+            }
+          }
+        },
+        "withRebakedProbe": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.022644,
+              "p50Y": 0.022645,
+              "rgbMean": [
+                0.028103,
+                0.021718,
+                0.015742
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026475,
+              "p50Y": 0.025231,
+              "rgbMean": [
+                0.029906,
+                0.025978,
+                0.021293
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.098555,
+              "p50Y": 0.038789,
+              "rgbMean": [
+                0.143216,
+                0.08981,
+                0.053663
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.019479,
+              "p50Y": 0.020058,
+              "rgbMean": [
+                0.023407,
+                0.018624,
+                0.016387
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.019997,
+              "p50Y": 0.020684,
+              "rgbMean": [
+                0.025434,
+                0.018973,
+                0.014122
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022707,
+              "p50Y": 0.031127,
+              "rgbMean": [
+                0.040963,
+                0.018506,
+                0.01057
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.172762,
+              "p50Y": 0.18891,
+              "rgbMean": [
+                0.134733,
+                0.178989,
+                0.223061
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.047222,
+              "p50Y": 0.02164,
+              "p95Y": 0.226852
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.124378,
+              "p50Y": 0.140555,
+              "rgbMean": [
+                0.094321,
+                0.129607,
+                0.161087
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.023857,
+              "p50Y": 0.00047,
+              "p95Y": 0.21591
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.021936,
+              "p50Y": 0.021941,
+              "rgbMean": [
+                0.027354,
+                0.02102,
+                0.015044
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.025498,
+              "p50Y": 0.024277,
+              "rgbMean": [
+                0.028945,
+                0.025004,
+                0.02024
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.011963,
+              "p50Y": 0.012405,
+              "rgbMean": [
+                0.01588,
+                0.011233,
+                0.00766
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.015798,
+              "p50Y": 0.015718,
+              "rgbMean": [
+                0.02042,
+                0.014827,
+                0.01181
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.019151,
+              "p50Y": 0.019831,
+              "rgbMean": [
+                0.024512,
+                0.018145,
+                0.013325
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.019448,
+              "p50Y": 0.022618,
+              "rgbMean": [
+                0.037966,
+                0.015165,
+                0.007356
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.125244,
+              "p50Y": 0.127143,
+              "rgbMean": [
+                0.101657,
+                0.128614,
+                0.161306
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.033662,
+              "p50Y": 0.019482,
+              "p95Y": 0.215875
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.022644,
+              "p50Y": 0.022645,
+              "rgbMean": [
+                0.028103,
+                0.021718,
+                0.015742
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026475,
+              "p50Y": 0.025231,
+              "rgbMean": [
+                0.029906,
+                0.025978,
+                0.021293
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.013756,
+              "p50Y": 0.013963,
+              "rgbMean": [
+                0.017997,
+                0.012971,
+                0.009048
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.019479,
+              "p50Y": 0.020058,
+              "rgbMean": [
+                0.023407,
+                0.018624,
+                0.016387
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.019997,
+              "p50Y": 0.020684,
+              "rgbMean": [
+                0.025434,
+                0.018973,
+                0.014122
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022707,
+              "p50Y": 0.031127,
+              "rgbMean": [
+                0.040963,
+                0.018506,
+                0.01057
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.154136,
+              "p50Y": 0.169362,
+              "rgbMean": [
+                0.125022,
+                0.158244,
+                0.19917
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.03947,
+              "p50Y": 0.02107,
+              "p95Y": 0.217908
+            }
+          }
+        }
+      },
+      "C_no_glass": {
+        "runtimeOnly": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.118247,
+              "p50Y": 0.063821,
+              "rgbMean": [
+                0.168401,
+                0.108807,
+                0.064072
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.213511,
+              "p50Y": 0.234575,
+              "rgbMean": [
+                0.163364,
+                0.221756,
+                0.2795
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.058176,
+              "p50Y": 0.026679,
+              "p95Y": 0.280553
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.160517,
+              "p50Y": 0.1814,
+              "rgbMean": [
+                0.121727,
+                0.167264,
+                0.207897
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.029245,
+              "p50Y": 0.00047,
+              "p95Y": 0.269779
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.027413,
+              "p50Y": 0.027209,
+              "rgbMean": [
+                0.032494,
+                0.026832,
+                0.0182
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.025562,
+              "p50Y": 0.025024,
+              "rgbMean": [
+                0.026964,
+                0.025659,
+                0.020474
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.031577,
+              "p50Y": 0.030296,
+              "rgbMean": [
+                0.04099,
+                0.030149,
+                0.018003
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.01702,
+              "p50Y": 0.015891,
+              "rgbMean": [
+                0.021132,
+                0.016335,
+                0.011695
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.026006,
+              "p50Y": 0.02854,
+              "rgbMean": [
+                0.030829,
+                0.025434,
+                0.017466
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.01958,
+              "p50Y": 0.022573,
+              "rgbMean": [
+                0.037643,
+                0.015425,
+                0.007546
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.15287,
+              "p50Y": 0.154203,
+              "rgbMean": [
+                0.121349,
+                0.157431,
+                0.200502
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.042646,
+              "p50Y": 0.02497,
+              "p95Y": 0.269491
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.028128,
+              "p50Y": 0.027912,
+              "rgbMean": [
+                0.033248,
+                0.027537,
+                0.018902
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026539,
+              "p50Y": 0.025989,
+              "rgbMean": [
+                0.027923,
+                0.026633,
+                0.021527
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.033448,
+              "p50Y": 0.032144,
+              "rgbMean": [
+                0.043182,
+                0.031967,
+                0.019457
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.020704,
+              "p50Y": 0.020323,
+              "rgbMean": [
+                0.02412,
+                0.020136,
+                0.01627
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.02686,
+              "p50Y": 0.029409,
+              "rgbMean": [
+                0.031758,
+                0.026271,
+                0.018269
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022839,
+              "p50Y": 0.031384,
+              "rgbMean": [
+                0.040639,
+                0.018768,
+                0.010761
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.189458,
+              "p50Y": 0.208811,
+              "rgbMean": [
+                0.150824,
+                0.194967,
+                0.24865
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.049597,
+              "p50Y": 0.02658,
+              "p95Y": 0.271201
+            }
+          }
+        },
+        "withRebakedProbe": {
+          "beauty": {
+            "far_wall_left": {
+              "meanY": 0.023033,
+              "p50Y": 0.022814,
+              "rgbMean": [
+                0.028584,
+                0.02209,
+                0.016027
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026546,
+              "p50Y": 0.025079,
+              "rgbMean": [
+                0.029906,
+                0.026067,
+                0.021401
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.098525,
+              "p50Y": 0.038861,
+              "rgbMean": [
+                0.143261,
+                0.089759,
+                0.053634
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.019587,
+              "p50Y": 0.020124,
+              "rgbMean": [
+                0.023554,
+                0.018723,
+                0.016462
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.020444,
+              "p50Y": 0.021561,
+              "rgbMean": [
+                0.025954,
+                0.019408,
+                0.014476
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022737,
+              "p50Y": 0.031212,
+              "rgbMean": [
+                0.04101,
+                0.018531,
+                0.0106
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.213492,
+              "p50Y": 0.234575,
+              "rgbMean": [
+                0.163365,
+                0.221729,
+                0.279504
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.053446,
+              "p50Y": 0.021727,
+              "p95Y": 0.273644
+            }
+          },
+          "direct-diffuse": {
+            "far_wall_left": {
+              "meanY": 0.000501,
+              "p50Y": 0.000495,
+              "rgbMean": [
+                0.000374,
+                0.000527,
+                0.000616
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.000794,
+              "p50Y": 0.000785,
+              "rgbMean": [
+                0.000592,
+                0.000835,
+                0.000975
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.083003,
+              "p50Y": 0.023476,
+              "rgbMean": [
+                0.123126,
+                0.075093,
+                0.043213
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.000298,
+              "p50Y": 0.000281,
+              "rgbMean": [
+                0.000222,
+                0.000314,
+                0.000366
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.000544,
+              "p50Y": 0.000543,
+              "rgbMean": [
+                0.000406,
+                0.000573,
+                0.000669
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.000555,
+              "p50Y": 0.00054,
+              "rgbMean": [
+                0.000414,
+                0.000584,
+                0.000682
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.160517,
+              "p50Y": 0.1814,
+              "rgbMean": [
+                0.121727,
+                0.167264,
+                0.207897
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.029245,
+              "p50Y": 0.00047,
+              "p95Y": 0.269779
+            }
+          },
+          "diffuse-only": {
+            "far_wall_left": {
+              "meanY": 0.022324,
+              "p50Y": 0.022123,
+              "rgbMean": [
+                0.027835,
+                0.021392,
+                0.015329
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.025569,
+              "p50Y": 0.02414,
+              "rgbMean": [
+                0.028945,
+                0.025093,
+                0.020348
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.011934,
+              "p50Y": 0.012422,
+              "rgbMean": [
+                0.015924,
+                0.011182,
+                0.007631
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.015906,
+              "p50Y": 0.015775,
+              "rgbMean": [
+                0.020567,
+                0.014926,
+                0.011885
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.019597,
+              "p50Y": 0.02069,
+              "rgbMean": [
+                0.025031,
+                0.01858,
+                0.013679
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.019478,
+              "p50Y": 0.022665,
+              "rgbMean": [
+                0.038013,
+                0.015189,
+                0.007385
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.152852,
+              "p50Y": 0.154203,
+              "rgbMean": [
+                0.121351,
+                0.157405,
+                0.200506
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.03793,
+              "p50Y": 0.019731,
+              "p95Y": 0.269491
+            }
+          },
+          "indirect": {
+            "far_wall_left": {
+              "meanY": 0.023033,
+              "p50Y": 0.022814,
+              "rgbMean": [
+                0.028584,
+                0.02209,
+                0.016027
+              ]
+            },
+            "mid_wall_behind_counter": {
+              "meanY": 0.026546,
+              "p50Y": 0.025079,
+              "rgbMean": [
+                0.029906,
+                0.026067,
+                0.021401
+              ]
+            },
+            "sunlit_floor": {
+              "meanY": 0.013727,
+              "p50Y": 0.013974,
+              "rgbMean": [
+                0.018042,
+                0.012919,
+                0.009018
+              ]
+            },
+            "shaded_floor": {
+              "meanY": 0.019587,
+              "p50Y": 0.020124,
+              "rgbMean": [
+                0.023554,
+                0.018723,
+                0.016462
+              ]
+            },
+            "window_inner_wall": {
+              "meanY": 0.020444,
+              "p50Y": 0.021561,
+              "rgbMean": [
+                0.025954,
+                0.019408,
+                0.014476
+              ]
+            },
+            "upper_wall_ceiling": {
+              "meanY": 0.022737,
+              "p50Y": 0.031212,
+              "rgbMean": [
+                0.04101,
+                0.018531,
+                0.0106
+              ]
+            },
+            "window_view_sea_sky": {
+              "meanY": 0.18944,
+              "p50Y": 0.208811,
+              "rgbMean": [
+                0.150826,
+                0.194941,
+                0.248654
+              ]
+            },
+            "_wholeFrame": {
+              "meanY": 0.044868,
+              "p50Y": 0.021154,
+              "p95Y": 0.271201
+            }
+          }
+        }
+      }
+    },
+    "f0_2_daytimeAblation": {
+      "ablation": {
+        "beauty": {
+          "far_wall_left": {
+            "meanY": 0.028128,
+            "p50Y": 0.027912,
+            "rgbMean": [
+              0.033248,
+              0.027537,
+              0.018902
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.026539,
+            "p50Y": 0.025989,
+            "rgbMean": [
+              0.027923,
+              0.026633,
+              0.021527
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.118247,
+            "p50Y": 0.063821,
+            "rgbMean": [
+              0.168401,
+              0.108807,
+              0.064072
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.020704,
+            "p50Y": 0.020323,
+            "rgbMean": [
+              0.02412,
+              0.020136,
+              0.01627
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.02686,
+            "p50Y": 0.029409,
+            "rgbMean": [
+              0.031758,
+              0.026271,
+              0.018269
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.022839,
+            "p50Y": 0.031384,
+            "rgbMean": [
+              0.040639,
+              0.018768,
+              0.010761
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.117438,
+            "p50Y": 0.129628,
+            "rgbMean": [
+              0.063161,
+              0.129895,
+              0.153859
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.043507,
+            "p50Y": 0.026679,
+            "p95Y": 0.157814
+          }
+        },
+        "direct-diffuse": {
+          "far_wall_left": {
+            "meanY": 0.000501,
+            "p50Y": 0.000495,
+            "rgbMean": [
+              0.000374,
+              0.000527,
+              0.000616
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.000794,
+            "p50Y": 0.000785,
+            "rgbMean": [
+              0.000592,
+              0.000835,
+              0.000975
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.083003,
+            "p50Y": 0.023476,
+            "rgbMean": [
+              0.123126,
+              0.075093,
+              0.043213
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.000298,
+            "p50Y": 0.000281,
+            "rgbMean": [
+              0.000222,
+              0.000314,
+              0.000366
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.000544,
+            "p50Y": 0.000543,
+            "rgbMean": [
+              0.000406,
+              0.000573,
+              0.000669
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.000555,
+            "p50Y": 0.00054,
+            "rgbMean": [
+              0.000414,
+              0.000584,
+              0.000682
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.000327,
+            "p50Y": 0.000322,
+            "rgbMean": [
+              0.000244,
+              0.000344,
+              0.000402
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.005359,
+            "p50Y": 0.000421,
+            "p95Y": 0.001002
+          }
+        },
+        "diffuse-only": {
+          "far_wall_left": {
+            "meanY": 0.027413,
+            "p50Y": 0.027209,
+            "rgbMean": [
+              0.032494,
+              0.026832,
+              0.0182
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.025562,
+            "p50Y": 0.025024,
+            "rgbMean": [
+              0.026964,
+              0.025659,
+              0.020474
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.031577,
+            "p50Y": 0.030296,
+            "rgbMean": [
+              0.04099,
+              0.030149,
+              0.018003
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.01702,
+            "p50Y": 0.015891,
+            "rgbMean": [
+              0.021132,
+              0.016335,
+              0.011695
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.026006,
+            "p50Y": 0.02854,
+            "rgbMean": [
+              0.030829,
+              0.025434,
+              0.017466
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.01958,
+            "p50Y": 0.022573,
+            "rgbMean": [
+              0.037643,
+              0.015425,
+              0.007546
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.028337,
+            "p50Y": 0.029814,
+            "rgbMean": [
+              0.025938,
+              0.029441,
+              0.024466
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.024034,
+            "p50Y": 0.024625,
+            "p95Y": 0.03941
+          }
+        },
+        "indirect": {
+          "far_wall_left": {
+            "meanY": 0.028128,
+            "p50Y": 0.027912,
+            "rgbMean": [
+              0.033248,
+              0.027537,
+              0.018902
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.026539,
+            "p50Y": 0.025989,
+            "rgbMean": [
+              0.027923,
+              0.026633,
+              0.021527
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.033448,
+            "p50Y": 0.032144,
+            "rgbMean": [
+              0.043182,
+              0.031967,
+              0.019457
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.020704,
+            "p50Y": 0.020323,
+            "rgbMean": [
+              0.02412,
+              0.020136,
+              0.01627
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.02686,
+            "p50Y": 0.029409,
+            "rgbMean": [
+              0.031758,
+              0.026271,
+              0.018269
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.022839,
+            "p50Y": 0.031384,
+            "rgbMean": [
+              0.040639,
+              0.018768,
+              0.010761
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.030726,
+            "p50Y": 0.031256,
+            "rgbMean": [
+              0.028258,
+              0.031843,
+              0.026927
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.025963,
+            "p50Y": 0.02588,
+            "p95Y": 0.043089
+          }
+        },
+        "no-contact": {
+          "far_wall_left": {
+            "meanY": 0.028128,
+            "p50Y": 0.027912,
+            "rgbMean": [
+              0.033248,
+              0.027537,
+              0.018902
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.026539,
+            "p50Y": 0.025989,
+            "rgbMean": [
+              0.027923,
+              0.026633,
+              0.021527
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.118247,
+            "p50Y": 0.063821,
+            "rgbMean": [
+              0.168401,
+              0.108807,
+              0.064072
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.020759,
+            "p50Y": 0.020339,
+            "rgbMean": [
+              0.024187,
+              0.020189,
+              0.016312
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.02686,
+            "p50Y": 0.029409,
+            "rgbMean": [
+              0.031758,
+              0.026271,
+              0.018269
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.022839,
+            "p50Y": 0.031384,
+            "rgbMean": [
+              0.040639,
+              0.018768,
+              0.010761
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.117438,
+            "p50Y": 0.129628,
+            "rgbMean": [
+              0.063161,
+              0.129895,
+              0.153859
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.043509,
+            "p50Y": 0.026679,
+            "p95Y": 0.157814
+          }
+        },
+        "no-local-refl": {
+          "far_wall_left": {
+            "meanY": 0.031743,
+            "p50Y": 0.03154,
+            "rgbMean": [
+              0.036246,
+              0.031256,
+              0.023304
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.030016,
+            "p50Y": 0.029382,
+            "rgbMean": [
+              0.030819,
+              0.03021,
+              0.025733
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.135919,
+            "p50Y": 0.080987,
+            "rgbMean": [
+              0.18276,
+              0.126868,
+              0.087643
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.035596,
+            "p50Y": 0.036448,
+            "rgbMean": [
+              0.036895,
+              0.035237,
+              0.03532
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.031273,
+            "p50Y": 0.033504,
+            "rgbMean": [
+              0.035389,
+              0.030814,
+              0.023696
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.025896,
+            "p50Y": 0.032488,
+            "rgbMean": [
+              0.04327,
+              0.021921,
+              0.014106
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.127967,
+            "p50Y": 0.138555,
+            "rgbMean": [
+              0.071265,
+              0.140904,
+              0.166785
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.051974,
+            "p50Y": 0.033069,
+            "p95Y": 0.168927
+          }
+        },
+        "no-probe": {
+          "far_wall_left": {
+            "meanY": 0.209421,
+            "p50Y": 0.209394,
+            "rgbMean": [
+              0.193017,
+              0.214065,
+              0.211731
+            ]
+          },
+          "mid_wall_behind_counter": {
+            "meanY": 0.209764,
+            "p50Y": 0.209744,
+            "rgbMean": [
+              0.193249,
+              0.214426,
+              0.212223
+            ]
+          },
+          "sunlit_floor": {
+            "meanY": 0.17996,
+            "p50Y": 0.118815,
+            "rgbMean": [
+              0.238937,
+              0.168374,
+              0.121061
+            ]
+          },
+          "shaded_floor": {
+            "meanY": 0.108508,
+            "p50Y": 0.109669,
+            "rgbMean": [
+              0.122688,
+              0.105896,
+              0.092627
+            ]
+          },
+          "window_inner_wall": {
+            "meanY": 0.200157,
+            "p50Y": 0.212798,
+            "rgbMean": [
+              0.183237,
+              0.204888,
+              0.203111
+            ]
+          },
+          "upper_wall_ceiling": {
+            "meanY": 0.051945,
+            "p50Y": 0.040485,
+            "rgbMean": [
+              0.07578,
+              0.046629,
+              0.034419
+            ]
+          },
+          "window_view_sea_sky": {
+            "meanY": 0.119166,
+            "p50Y": 0.128065,
+            "rgbMean": [
+              0.063009,
+              0.132085,
+              0.156558
+            ]
+          },
+          "_wholeFrame": {
+            "meanY": 0.141809,
+            "p50Y": 0.138302,
+            "p95Y": 0.213066
+          }
+        }
+      },
+      "outdoorRef": {
+        "meanY": 0.401328,
+        "p50Y": 0.217236,
+        "p95Y": 0.794372
+      },
+      "probeCheck": {
+        "farWallCenter": [
+          0.03445,
+          0.03509,
+          0.03215
+        ],
+        "midRoomUp": [
+          0.04744,
+          0.04908,
+          0.05425
+        ],
+        "nearNorthWinUp": [
+          0.06518,
+          0.07628,
+          0.08594
+        ],
+        "midRoomSkyOnly": [
+          0.03145,
+          0.03917,
+          0.04765
+        ],
+        "midRoomSunOnly": [
+          0.00406,
+          0.00281,
+          0.00216
+        ],
+        "midRoomFixOnly": [
+          0.10683,
+          0.03414,
+          0.01205
+        ]
+      }
+    },
+    "f0_3_soloLuminaires": {
+      "pendant_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.17748,
+            "p50Y": 0.114504,
+            "maxY": 0.952338
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.049358,
+            "p50Y": 0.006009,
+            "maxY": 0.46286
+          },
+          "candlestick_left_table": {
+            "meanY": 0.259619,
+            "p50Y": 0.28709,
+            "maxY": 0.630862
+          },
+          "left_wall_indirect": {
+            "meanY": 0.048126,
+            "p50Y": 0.004959,
+            "maxY": 1.045068
+          },
+          "center_floor_bounce": {
+            "meanY": 0.303222,
+            "p50Y": 0.349315,
+            "maxY": 0.508163
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.031502,
+            "p50Y": 0.011256,
+            "maxY": 0.139097
+          },
+          "_wholeFrame": {
+            "meanY": 0.132275,
+            "maxY": 1.270739
+          }
+        },
+        "direct": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.131374,
+            "p50Y": 0.015651,
+            "maxY": 0.922551
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.021998,
+            "p50Y": 0.002334,
+            "maxY": 0.35543
+          },
+          "candlestick_left_table": {
+            "meanY": 0.155693,
+            "p50Y": 0.168211,
+            "maxY": 0.592737
+          },
+          "left_wall_indirect": {
+            "meanY": 0.027324,
+            "p50Y": 0.001595,
+            "maxY": 1.017461
+          },
+          "center_floor_bounce": {
+            "meanY": 0.263578,
+            "p50Y": 0.322215,
+            "maxY": 0.473422
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.000742,
+            "p50Y": 0.000132,
+            "maxY": 0.136792
+          },
+          "_wholeFrame": {
+            "meanY": 0.085743,
+            "maxY": 1.245516
+          }
+        },
+        "indirect": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.045979,
+            "p50Y": 0.031951,
+            "maxY": 0.16401
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.029572,
+            "p50Y": 0.005907,
+            "maxY": 0.147201
+          },
+          "candlestick_left_table": {
+            "meanY": 0.103877,
+            "p50Y": 0.122536,
+            "maxY": 0.250192
+          },
+          "left_wall_indirect": {
+            "meanY": 0.022538,
+            "p50Y": 0.004837,
+            "maxY": 0.12712
+          },
+          "center_floor_bounce": {
+            "meanY": 0.039486,
+            "p50Y": 0.031406,
+            "maxY": 0.173995
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.031502,
+            "p50Y": 0.011256,
+            "maxY": 0.139097
+          },
+          "_wholeFrame": {
+            "meanY": 0.046775,
+            "maxY": 0.278715
+          }
+        },
+        "diffuse-only": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.0361,
+            "p50Y": 0.023303,
+            "maxY": 0.152424
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.027519,
+            "p50Y": 0.005072,
+            "maxY": 0.147201
+          },
+          "candlestick_left_table": {
+            "meanY": 0.096316,
+            "p50Y": 0.103966,
+            "maxY": 0.243863
+          },
+          "left_wall_indirect": {
+            "meanY": 0.021137,
+            "p50Y": 0.004111,
+            "maxY": 0.121244
+          },
+          "center_floor_bounce": {
+            "meanY": 0.028324,
+            "p50Y": 0.021259,
+            "maxY": 0.131331
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.030707,
+            "p50Y": 0.008837,
+            "maxY": 0.136792
+          },
+          "_wholeFrame": {
+            "meanY": 0.042247,
+            "maxY": 0.260007
+          }
+        }
+      },
+      "table_lamp_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.094639,
+            "p50Y": 0.080765,
+            "maxY": 0.838552
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.017041,
+            "p50Y": 0.004971,
+            "maxY": 0.131601
+          },
+          "candlestick_left_table": {
+            "meanY": 0.016753,
+            "p50Y": 0.011641,
+            "maxY": 0.073897
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002945,
+            "p50Y": 0.001461,
+            "maxY": 0.024305
+          },
+          "center_floor_bounce": {
+            "meanY": 0.069172,
+            "p50Y": 0.065936,
+            "maxY": 0.436726
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.021983,
+            "p50Y": 0.006385,
+            "maxY": 0.136662
+          },
+          "_wholeFrame": {
+            "meanY": 0.037177,
+            "maxY": 13.616471
+          }
+        },
+        "direct": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.062465,
+            "p50Y": 0.058497,
+            "maxY": 0.852047
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.013804,
+            "p50Y": 0.004346,
+            "maxY": 0.104631
+          },
+          "candlestick_left_table": {
+            "meanY": 0.012135,
+            "p50Y": 0.008821,
+            "maxY": 0.059869
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002464,
+            "p50Y": 0.001153,
+            "maxY": 0.020428
+          },
+          "center_floor_bounce": {
+            "meanY": 0.049745,
+            "p50Y": 0.049378,
+            "maxY": 0.127419
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.017489,
+            "p50Y": 0.004877,
+            "maxY": 0.136662
+          },
+          "_wholeFrame": {
+            "meanY": 0.030273,
+            "maxY": 13.550523
+          }
+        },
+        "indirect": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.018518,
+            "p50Y": 0.017885,
+            "maxY": 0.068332
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.004896,
+            "p50Y": 0.002281,
+            "maxY": 0.027067
+          },
+          "candlestick_left_table": {
+            "meanY": 0.004705,
+            "p50Y": 0.003943,
+            "maxY": 0.014106
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002216,
+            "p50Y": 0.001253,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.010414,
+            "p50Y": 0.009558,
+            "maxY": 0.033659
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.005195,
+            "p50Y": 0.001489,
+            "maxY": 0.136662
+          },
+          "_wholeFrame": {
+            "meanY": 0.006138,
+            "maxY": 0.159313
+          }
+        },
+        "diffuse-only": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.018447,
+            "p50Y": 0.017805,
+            "maxY": 0.068118
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.004777,
+            "p50Y": 0.002147,
+            "maxY": 0.027029
+          },
+          "candlestick_left_table": {
+            "meanY": 0.004687,
+            "p50Y": 0.003913,
+            "maxY": 0.014074
+          },
+          "left_wall_indirect": {
+            "meanY": 0.00208,
+            "p50Y": 0.001145,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.010368,
+            "p50Y": 0.009513,
+            "maxY": 0.033542
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.005183,
+            "p50Y": 0.001449,
+            "maxY": 0.136662
+          },
+          "_wholeFrame": {
+            "meanY": 0.006094,
+            "maxY": 0.159148
+          }
+        }
+      },
+      "floor_lamp_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.120843,
+            "p50Y": 0.057767,
+            "maxY": 0.614613
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.0813,
+            "p50Y": 0.007362,
+            "maxY": 1.699092
+          },
+          "candlestick_left_table": {
+            "meanY": 0.004645,
+            "p50Y": 0.003309,
+            "maxY": 0.027151
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002236,
+            "p50Y": 0.001253,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.01497,
+            "p50Y": 0.012104,
+            "maxY": 0.08599
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.020501,
+            "p50Y": 0.003615,
+            "maxY": 0.315098
+          },
+          "_wholeFrame": {
+            "meanY": 0.042514,
+            "maxY": 44.220489
+          }
+        },
+        "direct": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.110318,
+            "p50Y": 0.039466,
+            "maxY": 0.586546
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.077744,
+            "p50Y": 0.00452,
+            "maxY": 1.589007
+          },
+          "candlestick_left_table": {
+            "meanY": 0.002662,
+            "p50Y": 0.001933,
+            "maxY": 0.022149
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001877,
+            "p50Y": 0.000834,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.012191,
+            "p50Y": 0.008761,
+            "maxY": 0.082754
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.013663,
+            "p50Y": 0.001768,
+            "maxY": 0.249322
+          },
+          "_wholeFrame": {
+            "meanY": 0.036779,
+            "maxY": 44.156904
+          }
+        },
+        "indirect": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.011256,
+            "p50Y": 0.009163,
+            "maxY": 0.03413
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.015139,
+            "p50Y": 0.00535,
+            "maxY": 0.137994
+          },
+          "candlestick_left_table": {
+            "meanY": 0.002069,
+            "p50Y": 0.001729,
+            "maxY": 0.005376
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002094,
+            "p50Y": 0.001089,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.003313,
+            "p50Y": 0.003035,
+            "maxY": 0.009336
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.007431,
+            "p50Y": 0.001345,
+            "maxY": 0.065914
+          },
+          "_wholeFrame": {
+            "meanY": 0.008576,
+            "maxY": 0.18814
+          }
+        },
+        "diffuse-only": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.011203,
+            "p50Y": 0.00911,
+            "maxY": 0.033974
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.015,
+            "p50Y": 0.005282,
+            "maxY": 0.137798
+          },
+          "candlestick_left_table": {
+            "meanY": 0.002057,
+            "p50Y": 0.001716,
+            "maxY": 0.005368
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001958,
+            "p50Y": 0.00101,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.003288,
+            "p50Y": 0.003009,
+            "maxY": 0.009288
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.007416,
+            "p50Y": 0.001326,
+            "maxY": 0.065819
+          },
+          "_wholeFrame": {
+            "meanY": 0.00852,
+            "maxY": 0.187915
+          }
+        }
+      },
+      "flashlight_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.020655,
+            "p50Y": 0.014365,
+            "maxY": 0.29179
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.042668,
+            "p50Y": 0.007361,
+            "maxY": 0.359044
+          },
+          "candlestick_left_table": {
+            "meanY": 0.001266,
+            "p50Y": 0.001053,
+            "maxY": 0.005164
+          },
+          "left_wall_indirect": {
+            "meanY": 0.002033,
+            "p50Y": 0.001134,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.004301,
+            "p50Y": 0.003803,
+            "maxY": 0.02381
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.003211,
+            "p50Y": 0.001253,
+            "maxY": 0.139908
+          },
+          "_wholeFrame": {
+            "meanY": 0.025103,
+            "maxY": 0.416593
+          }
+        },
+        "direct": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.00555,
+            "p50Y": 7.8e-05,
+            "maxY": 0.279554
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.020395,
+            "p50Y": 0.002151,
+            "maxY": 0.160025
+          },
+          "candlestick_left_table": {
+            "meanY": 8.5e-05,
+            "p50Y": 9.6e-05,
+            "maxY": 0.000116
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001783,
+            "p50Y": 0.000826,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 7.8e-05,
+            "p50Y": 5.8e-05,
+            "maxY": 0.01069
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.001134,
+            "p50Y": 0.000132,
+            "maxY": 0.139908
+          },
+          "_wholeFrame": {
+            "meanY": 0.010558,
+            "maxY": 0.335044
+          }
+        },
+        "indirect": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.015114,
+            "p50Y": 0.013707,
+            "maxY": 0.052608
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.024462,
+            "p50Y": 0.006915,
+            "maxY": 0.19915
+          },
+          "candlestick_left_table": {
+            "meanY": 0.001266,
+            "p50Y": 0.001053,
+            "maxY": 0.005164
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001984,
+            "p50Y": 0.001081,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.004283,
+            "p50Y": 0.003803,
+            "maxY": 0.014365
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.003211,
+            "p50Y": 0.001253,
+            "maxY": 0.139908
+          },
+          "_wholeFrame": {
+            "meanY": 0.015185,
+            "maxY": 0.258091
+          }
+        },
+        "diffuse-only": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.015054,
+            "p50Y": 0.013655,
+            "maxY": 0.052418
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.024306,
+            "p50Y": 0.006872,
+            "maxY": 0.198915
+          },
+          "candlestick_left_table": {
+            "meanY": 0.001255,
+            "p50Y": 0.001039,
+            "maxY": 0.005151
+          },
+          "left_wall_indirect": {
+            "meanY": 0.001848,
+            "p50Y": 0.000853,
+            "maxY": 0.011674
+          },
+          "center_floor_bounce": {
+            "meanY": 0.004255,
+            "p50Y": 0.003775,
+            "maxY": 0.014297
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.003203,
+            "p50Y": 0.001253,
+            "maxY": 0.139908
+          },
+          "_wholeFrame": {
+            "meanY": 0.015125,
+            "maxY": 0.25779
+          }
+        }
+      },
+      "candlestick_only": {
+        "beauty": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.006838,
+            "p50Y": 0.002476,
+            "maxY": 0.090254
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.002039,
+            "p50Y": 0.000854,
+            "maxY": 0.011674
+          },
+          "candlestick_left_table": {
+            "meanY": 0.44862,
+            "p50Y": 0.013183,
+            "maxY": 22.32606
+          },
+          "left_wall_indirect": {
+            "meanY": 0.040984,
+            "p50Y": 0.004961,
+            "maxY": 0.772656
+          },
+          "center_floor_bounce": {
+            "meanY": 0.007796,
+            "p50Y": 0.003418,
+            "maxY": 0.046515
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.014517,
+            "p50Y": 0.004292,
+            "maxY": 0.153192
+          },
+          "_wholeFrame": {
+            "meanY": 0.033804,
+            "maxY": 39.918227
+          }
+        },
+        "direct": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.006467,
+            "p50Y": 0.002337,
+            "maxY": 0.088674
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.001828,
+            "p50Y": 0.0007,
+            "maxY": 0.011674
+          },
+          "candlestick_left_table": {
+            "meanY": 0.435715,
+            "p50Y": 0.000106,
+            "maxY": 22.262067
+          },
+          "left_wall_indirect": {
+            "meanY": 0.039293,
+            "p50Y": 0.00407,
+            "maxY": 0.758888
+          },
+          "center_floor_bounce": {
+            "meanY": 0.005237,
+            "p50Y": 6.7e-05,
+            "maxY": 0.045442
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.014205,
+            "p50Y": 0.00423,
+            "maxY": 0.149628
+          },
+          "_wholeFrame": {
+            "meanY": 0.032131,
+            "maxY": 39.847542
+          }
+        },
+        "indirect": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.000449,
+            "p50Y": 0.000305,
+            "maxY": 0.001939
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.00187,
+            "p50Y": 0.000706,
+            "maxY": 0.011674
+          },
+          "candlestick_left_table": {
+            "meanY": 0.012991,
+            "p50Y": 0.011621,
+            "maxY": 0.064057
+          },
+          "left_wall_indirect": {
+            "meanY": 0.003426,
+            "p50Y": 0.00162,
+            "maxY": 0.013807
+          },
+          "center_floor_bounce": {
+            "meanY": 0.002619,
+            "p50Y": 0.002329,
+            "maxY": 0.007637
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.001746,
+            "p50Y": 0.001211,
+            "maxY": 0.138956
+          },
+          "_wholeFrame": {
+            "meanY": 0.002378,
+            "maxY": 0.146185
+          }
+        },
+        "diffuse-only": {
+          "table_lamp_floor_pool": {
+            "meanY": 0.000433,
+            "p50Y": 0.000289,
+            "maxY": 0.001909
+          },
+          "floor_lamp_bench_wall": {
+            "meanY": 0.001757,
+            "p50Y": 0.000682,
+            "maxY": 0.011674
+          },
+          "candlestick_left_table": {
+            "meanY": 0.01295,
+            "p50Y": 0.0116,
+            "maxY": 0.063951
+          },
+          "left_wall_indirect": {
+            "meanY": 0.003288,
+            "p50Y": 0.001389,
+            "maxY": 0.013727
+          },
+          "center_floor_bounce": {
+            "meanY": 0.002596,
+            "p50Y": 0.002306,
+            "maxY": 0.00761
+          },
+          "upper_wall_bounce": {
+            "meanY": 0.001741,
+            "p50Y": 0.001208,
+            "maxY": 0.138956
+          },
+          "_wholeFrame": {
+            "meanY": 0.002342,
+            "maxY": 0.146185
+          }
+        }
+      }
+    },
+    "f0_3_original6NightRois": {
+      "beauty": {
+        "table_lamp_floor_pool": {
+          "meanY": 0.242544,
+          "p50Y": 0.19539,
+          "maxY": 1.232572
+        },
+        "floor_lamp_bench_wall": {
+          "meanY": 0.13633,
+          "p50Y": 0.009895,
+          "maxY": 1.766758
+        },
+        "candlestick_left_table": {
+          "meanY": 0.471088,
+          "p50Y": 0.047773,
+          "maxY": 22.335695
+        },
+        "left_wall_indirect": {
+          "meanY": 0.042195,
+          "p50Y": 0.004961,
+          "maxY": 0.804298
+        },
+        "center_floor_bounce": {
+          "meanY": 0.095877,
+          "p50Y": 0.089934,
+          "maxY": 0.478778
+        },
+        "upper_wall_bounce": {
+          "meanY": 0.057313,
+          "p50Y": 0.021039,
+          "maxY": 0.395586
+        },
+        "_wholeFrame": {
+          "meanY": 0.136942,
+          "maxY": 44.267704
+        }
+      },
+      "direct": {
+        "table_lamp_floor_pool": {
+          "meanY": 0.184564,
+          "p50Y": 0.122103,
+          "maxY": 0.915074
+        },
+        "floor_lamp_bench_wall": {
+          "meanY": 0.107686,
+          "p50Y": 0.005037,
+          "maxY": 1.612551
+        },
+        "candlestick_left_table": {
+          "meanY": 0.450478,
+          "p50Y": 0.023924,
+          "maxY": 22.262067
+        },
+        "left_wall_indirect": {
+          "meanY": 0.040067,
+          "p50Y": 0.00407,
+          "maxY": 0.784742
+        },
+        "center_floor_bounce": {
+          "meanY": 0.06707,
+          "p50Y": 0.065842,
+          "maxY": 0.183472
+        },
+        "upper_wall_bounce": {
+          "meanY": 0.043671,
+          "p50Y": 0.01779,
+          "maxY": 0.307988
+        },
+        "_wholeFrame": {
+          "meanY": 0.108049,
+          "maxY": 44.195216
+        }
+      },
+      "indirect": {
+        "table_lamp_floor_pool": {
+          "meanY": 0.044912,
+          "p50Y": 0.044151,
+          "maxY": 0.122435
+        },
+        "floor_lamp_bench_wall": {
+          "meanY": 0.039856,
+          "p50Y": 0.009861,
+          "maxY": 0.235675
+        },
+        "candlestick_left_table": {
+          "meanY": 0.020698,
+          "p50Y": 0.021053,
+          "maxY": 0.073692
+        },
+        "left_wall_indirect": {
+          "meanY": 0.003863,
+          "p50Y": 0.001776,
+          "maxY": 0.019594
+        },
+        "center_floor_bounce": {
+          "meanY": 0.020269,
+          "p50Y": 0.018964,
+          "maxY": 0.05685
+        },
+        "upper_wall_bounce": {
+          "meanY": 0.014685,
+          "p50Y": 0.003437,
+          "maxY": 0.136753
+        },
+        "_wholeFrame": {
+          "meanY": 0.03037,
+          "maxY": 0.283606
+        }
+      },
+      "diffuse-only": {
+        "table_lamp_floor_pool": {
+          "meanY": 0.044756,
+          "p50Y": 0.043995,
+          "maxY": 0.122023
+        },
+        "floor_lamp_bench_wall": {
+          "meanY": 0.039668,
+          "p50Y": 0.009797,
+          "maxY": 0.235398
+        },
+        "candlestick_left_table": {
+          "meanY": 0.020641,
+          "p50Y": 0.021007,
+          "maxY": 0.07357
+        },
+        "left_wall_indirect": {
+          "meanY": 0.003723,
+          "p50Y": 0.001576,
+          "maxY": 0.019491
+        },
+        "center_floor_bounce": {
+          "meanY": 0.020195,
+          "p50Y": 0.018895,
+          "maxY": 0.056672
+        },
+        "upper_wall_bounce": {
+          "meanY": 0.014659,
+          "p50Y": 0.003402,
+          "maxY": 0.136753
+        },
+        "_wholeFrame": {
+          "meanY": 0.030269,
+          "maxY": 0.283276
+        }
+      }
+    },
+    "f0_3_dynamicShadows": {
+      "group1a_staticCam_liveWind_forcedShadowUpdate_foliageView": {
+        "worstMaxAbsY": 0.24715,
+        "worstMeanAbsY": 1.9e-05,
+        "maxPixelsOver002": 13,
+        "frameDiffs": [
+          {
+            "meanAbsY": 4e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.15353,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 1e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.02176,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 7e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.10177,
+            "pixelsOver002": 7
+          },
+          {
+            "meanAbsY": 1e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.00531,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 5e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.24597,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 1.2e-05,
+            "p99AbsY": 0,
+            "maxAbsY": 0.22346,
+            "pixelsOver002": 6
+          },
+          {
+            "meanAbsY": 2e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.04152,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 1.9e-05,
+            "p99AbsY": 0,
+            "maxAbsY": 0.24715,
+            "pixelsOver002": 13
+          },
+          {
+            "meanAbsY": 6e-06,
+            "p99AbsY": 0,
+            "maxAbsY": 0.17122,
+            "pixelsOver002": 3
+          }
+        ]
+      },
+      "group1b_staticCam_liveWind_forcedShadowUpdate_shadowPatch": {
+        "worstMaxAbsY": 0.45408,
+        "worstMeanAbsY": 3.2e-05,
+        "maxPixelsOver002": 19,
+        "frameDiffs": [
+          {
+            "meanAbsY": 8e-06,
+            "p99AbsY": 6e-05,
+            "maxAbsY": 0.11779,
+            "pixelsOver002": 2
+          },
+          {
+            "meanAbsY": 1.9e-05,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.27022,
+            "pixelsOver002": 8
+          },
+          {
+            "meanAbsY": 1.2e-05,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.16505,
+            "pixelsOver002": 5
+          },
+          {
+            "meanAbsY": 7e-06,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.08002,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 2.3e-05,
+            "p99AbsY": 9e-05,
+            "maxAbsY": 0.45408,
+            "pixelsOver002": 11
+          },
+          {
+            "meanAbsY": 1e-05,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.12657,
+            "pixelsOver002": 2
+          },
+          {
+            "meanAbsY": 2.7e-05,
+            "p99AbsY": 0.0001,
+            "maxAbsY": 0.07517,
+            "pixelsOver002": 19
+          },
+          {
+            "meanAbsY": 1.4e-05,
+            "p99AbsY": 8e-05,
+            "maxAbsY": 0.12649,
+            "pixelsOver002": 6
+          },
+          {
+            "meanAbsY": 3.2e-05,
+            "p99AbsY": 9e-05,
+            "maxAbsY": 0.17214,
+            "pixelsOver002": 19
+          }
+        ]
+      },
+      "group1c_staticCam_liveWind_defaultRuntime_shadowPatch": {
+        "worstMaxAbsY": 0.35376,
+        "worstMeanAbsY": 2.1e-05,
+        "maxPixelsOver002": 10,
+        "frameDiffs": [
+          {
+            "meanAbsY": 7e-06,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.05689,
+            "pixelsOver002": 3
+          },
+          {
+            "meanAbsY": 5e-06,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.01833,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 1.2e-05,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.23602,
+            "pixelsOver002": 3
+          },
+          {
+            "meanAbsY": 6e-06,
+            "p99AbsY": 7e-05,
+            "maxAbsY": 0.04179,
+            "pixelsOver002": 3
+          },
+          {
+            "meanAbsY": 2.1e-05,
+            "p99AbsY": 6e-05,
+            "maxAbsY": 0.31268,
+            "pixelsOver002": 10
+          },
+          {
+            "meanAbsY": 9e-06,
+            "p99AbsY": 6e-05,
+            "maxAbsY": 0.23245,
+            "pixelsOver002": 3
+          },
+          {
+            "meanAbsY": 1.1e-05,
+            "p99AbsY": 5e-05,
+            "maxAbsY": 0.35376,
+            "pixelsOver002": 2
+          },
+          {
+            "meanAbsY": 5e-06,
+            "p99AbsY": 4e-05,
+            "maxAbsY": 0.12133,
+            "pixelsOver002": 1
+          },
+          {
+            "meanAbsY": 1e-05,
+            "p99AbsY": 3e-05,
+            "maxAbsY": 0.16481,
+            "pixelsOver002": 4
+          }
+        ]
+      },
+      "group2_staticCam_frozenWind": {
+        "worstMaxAbsY": 0,
+        "worstMeanAbsY": 0,
+        "maxPixelsOver002": 0,
+        "frameDiffs": [
+          {
+            "meanAbsY": 0,
+            "p99AbsY": 0,
+            "maxAbsY": 0,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 0,
+            "p99AbsY": 0,
+            "maxAbsY": 0,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 0,
+            "p99AbsY": 0,
+            "maxAbsY": 0,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 0,
+            "p99AbsY": 0,
+            "maxAbsY": 0,
+            "pixelsOver002": 0
+          },
+          {
+            "meanAbsY": 0,
+            "p99AbsY": 0,
+            "maxAbsY": 0,
+            "pixelsOver002": 0
+          }
+        ]
+      },
+      "group3_slowWalk_rawUnaligned": {
+        "worstMaxAbsY": 0.87436,
+        "worstMeanAbsY": 0.022147,
+        "maxPixelsOver002": 11663,
+        "frameDiffs": [
+          {
+            "meanAbsY": 0.021775,
+            "p99AbsY": 0.26957,
+            "maxAbsY": 0.75954,
+            "pixelsOver002": 11432
+          },
+          {
+            "meanAbsY": 0.021063,
+            "p99AbsY": 0.26501,
+            "maxAbsY": 0.67783,
+            "pixelsOver002": 11364
+          },
+          {
+            "meanAbsY": 0.021829,
+            "p99AbsY": 0.2699,
+            "maxAbsY": 0.75395,
+            "pixelsOver002": 11488
+          },
+          {
+            "meanAbsY": 0.021518,
+            "p99AbsY": 0.2672,
+            "maxAbsY": 0.76082,
+            "pixelsOver002": 11472
+          },
+          {
+            "meanAbsY": 0.022147,
+            "p99AbsY": 0.27241,
+            "maxAbsY": 0.72059,
+            "pixelsOver002": 11663
+          },
+          {
+            "meanAbsY": 0.021675,
+            "p99AbsY": 0.26929,
+            "maxAbsY": 0.75534,
+            "pixelsOver002": 11488
+          },
+          {
+            "meanAbsY": 0.021102,
+            "p99AbsY": 0.26251,
+            "maxAbsY": 0.7607,
+            "pixelsOver002": 11372
+          },
+          {
+            "meanAbsY": 0.02168,
+            "p99AbsY": 0.27162,
+            "maxAbsY": 0.87436,
+            "pixelsOver002": 11292
+          },
+          {
+            "meanAbsY": 0.021672,
+            "p99AbsY": 0.272,
+            "maxAbsY": 0.75416,
+            "pixelsOver002": 11288
+          }
+        ]
+      },
+      "group3_slowWalk_worldAligned3x3": {
+        "pointsTracked": 25,
+        "meanStepAbsY": 0.017397,
+        "maxStepAbsY": 0.16799
+      }
+    }
+  }
+}
