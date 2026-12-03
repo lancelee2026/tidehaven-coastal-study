@@ -31,6 +31,10 @@ var is_seated: bool = false
 var active_seat: Dictionary = {}
 var _pre_seat_pos: Vector3 = Vector3.ZERO
 var _last_safe_ground_pos: Vector3 = Vector3(-5.03, 2.68, -0.92)
+enum WaterMode { LAND, SURFACE_SWIM, SUBMERGED }
+var water_mode: WaterMode = WaterMode.LAND
+var water_notice := ""
+var water_recovery_notice := ""
 var shoreline_notice_timer: float = 0.0
 var shoreline_notice_text: String = ""
 
@@ -137,6 +141,11 @@ func update_preview(val_result: Dictionary) -> void:
 		preview_mesh.visible = false
 
 func place_at_look(eye_pos: Vector3, look_target: Vector3, p_eye_height: float = DEFAULT_EYE_HEIGHT) -> void:
+	water_mode = WaterMode.LAND
+	motion_mode = MOTION_MODE_GROUNDED
+	water_notice = ""
+	camera.environment = null
+	velocity = Vector3.ZERO
 	is_seated = false
 	active_seat = {}
 	eye_height = p_eye_height
@@ -231,14 +240,31 @@ func apply_pose_dict(d: Dictionary, safe_fallback: Vector3) -> void:
 	var p_arr = d.get("pos", null)
 	if p_arr is Array and p_arr.size() == 3:
 		var p = Vector3(float(p_arr[0]), float(p_arr[1]), float(p_arr[2]))
-		# Safe shoreline fallback if saved coordinate is in deep water
-		if world_loader_ref != null and world_loader_ref.is_deep_water_pos(p):
-			p = safe_fallback
+		var reef = world_loader_ref.reef_water if world_loader_ref != null else null
+		water_mode = WaterMode.LAND
+		motion_mode = MOTION_MODE_GROUNDED
+		water_notice = ""
+		water_recovery_notice = ""
+		velocity = Vector3.ZERO
+		if reef != null and reef.contains(p) and p.y < reef.waterline() - 0.24 and p.y > -36.0:
+			# A save can load before Godot has synchronized the new world physics.
+			# Start this pose safely at the surface in the same water column.
+			water_mode = WaterMode.SURFACE_SWIM
+			motion_mode = MOTION_MODE_FLOATING
+			p.y = reef.waterline() - 0.43
+			water_recovery_notice = "已在存档海域上浮。背包物品已保留。"
+		elif world_loader_ref != null and (world_loader_ref.is_deep_water_pos(p) or p.y < -36.0):
+			if reef != null:
+				p = reef.safe_shore()
+				p.y = world_loader_ref.sample_bed_height(p.x, p.z) + 0.06
+				water_recovery_notice = "存档位置已超出安全水域，已回到岸边。背包物品已保留。"
+			else:
+				p = safe_fallback
 		is_seated = false
 		active_seat = {}
 		global_position = p
 		_last_safe_ground_pos = p
-		head.position = Vector3(0.0, eye_height, 0.0)
+		head.position = Vector3(0.0, eye_height if water_mode == WaterMode.LAND else 0.66, 0.0)
 		rotation.y = float(d.get("yaw", rotation.y))
 		pitch_rad = clamp(float(d.get("pitch", 0.0)), -1.42, 1.42)
 		head.rotation = Vector3(pitch_rad, 0.0, 0.0)
@@ -286,22 +312,81 @@ func _physics_process(delta: float) -> void:
 
 	if input_vec.length_squared() > 0.001:
 		input_vec = input_vec.normalized()
+	var reef = world_loader_ref.reef_water if world_loader_ref != null else null
+	if reef != null and (water_mode != WaterMode.LAND or reef.contains(global_position)):
+		if _move_in_water(reef, input_vec, delta):
+			return
+
+	water_notice = ""
+	head.position.y = move_toward(head.position.y, eye_height, delta * 4.0)
 	var move_dir = (transform.basis * Vector3(input_vec.x, 0.0, input_vec.y)).normalized()
 	velocity.x = move_dir.x * spd
 	velocity.z = move_dir.z * spd
 	if not is_on_floor():
 		velocity.y -= 14.0 * delta
 	else:
-		velocity.y = 0.0
+		velocity.y = minf(velocity.y, 0.0)
 
 	var prev_pos = global_position
 	move_and_slide()
-
-	# Deep-water shoreline safety boundary (prevents walking off into deep sea)
-	if world_loader_ref != null and world_loader_ref.is_deep_water_pos(global_position):
+	if reef == null and world_loader_ref != null and world_loader_ref.is_deep_water_pos(global_position):
 		global_position = prev_pos
 		velocity = Vector3.ZERO
-		shoreline_notice_text = "水深危险，止步于浅滩"
+		shoreline_notice_text = "当前海岸仅开放浅滩"
 		shoreline_notice_timer = 2.4
 	elif is_on_floor():
 		_last_safe_ground_pos = global_position
+
+
+func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
+	var line: float = reef.waterline()
+	var shore_position: bool = global_position.x < float(reef.survey["seamX"])
+	var shore_bed: float = world_loader_ref.sample_bed_height(global_position.x, global_position.z) if shore_position else -3.0
+	var dive := Input.is_physical_key_pressed(KEY_CTRL)
+	var rise := Input.is_physical_key_pressed(KEY_SPACE)
+	if water_mode == WaterMode.LAND:
+		if global_position.y > line - 0.23 or shore_bed >= line - 0.32:
+			return false
+		water_mode = WaterMode.SURFACE_SWIM
+		motion_mode = MOTION_MODE_FLOATING
+	elif shore_position and shore_bed > line - 0.26 and global_position.y >= shore_bed - 0.10 and not dive:
+		water_mode = WaterMode.LAND
+		motion_mode = MOTION_MODE_GROUNDED
+		velocity.y = 0.0
+		return false
+
+	if global_position.y < -37.0:
+		global_position = reef.safe_shore()
+		global_position.y = world_loader_ref.sample_bed_height(global_position.x, global_position.z) + 0.06
+		water_mode = WaterMode.LAND
+		motion_mode = MOTION_MODE_GROUNDED
+		velocity = Vector3.ZERO
+		water_recovery_notice = "已从海域边缘安全返岸。"
+		return true
+
+	if water_mode == WaterMode.SURFACE_SWIM and dive:
+		water_mode = WaterMode.SUBMERGED
+	elif water_mode == WaterMode.SUBMERGED and not dive and global_position.y >= line - 0.65:
+		water_mode = WaterMode.SURFACE_SWIM
+
+	var submerged := water_mode == WaterMode.SUBMERGED
+	var basis_now := head.global_basis if submerged else global_basis
+	var target := basis_now * Vector3(input_vec.x, 0.0, input_vec.y) * (3.15 if submerged else 3.55)
+	if submerged:
+		target.y = -2.55 if dive else (2.65 if rise else target.y)
+	else:
+		target.y = clampf((line - 0.43 - global_position.y) * 4.8, -1.8, 2.25)
+	var recovery: Vector3 = reef.recovery_current(global_position)
+	# The shore stays open along X. The lateral sector limits still apply
+	# in shallower columns, where the player can also swim along Z.
+	if shore_position:
+		recovery.x = 0.0
+	if recovery.length_squared() > 0.0225:
+		target += recovery
+		water_notice = "外海水流较强 · 朝小屋方向返航"
+	else:
+		water_notice = "潜游 · 空格上浮 · Ctrl 下潜" if submerged else "海面 · Ctrl 潜入"
+	head.position.y = move_toward(head.position.y, 0.66, delta * 4.5)
+	velocity = velocity.lerp(target, 1.0 - exp(-delta * 7.5))
+	move_and_slide()
+	return true

@@ -8,6 +8,7 @@ render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
 uniform sampler2D heights : filter_nearest, repeat_disable;
 uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
 uniform vec4 survey = vec4(-24.0, -24.0, 14.0, 26.0);
+uniform float reef_seam_x = 10000.0;
 uniform float waterline_y = 0.034;
 
 uniform float swell = 1.0;
@@ -158,7 +159,12 @@ void fragment() {
 	float haze = 1.0 - exp(-fog_extinction * dist);
 	color = mix(color, fog_color, clamp(haze, 0.0, 0.92));
 
+	float below = smoothstep(0.04, 0.48, waterline_y - cam_w.y);
+	float sky_aperture = smoothstep(0.64, 0.83, abs(dot(nrm, view_dir)));
+	vec3 under_color = mix(vec3(0.026, 0.17, 0.22), eval_sky_radiance(vec3(view_dir.x, abs(view_dir.y), view_dir.z), 3.5), sky_aperture);
+	color = mix(color, under_color * mix(0.85, 0.29, storm), below * step(5.0, cam_w.x));
 	float shore_alpha = smoothstep(0.004, 0.14, depth);
-	ALPHA = clamp(max(shore_alpha, foam * 0.90), 0.0, 0.97);
+	float reef_transparency = mix(1.0, 0.77, smoothstep(reef_seam_x, reef_seam_x + 12.0, v_world.x));
+	ALPHA = clamp(max(shore_alpha * reef_transparency, foam * 0.90), 0.0, 0.97);
 	ALBEDO = color;
 }

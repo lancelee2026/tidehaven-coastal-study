@@ -10,7 +10,10 @@ uniform vec2 wind_slant = vec2(-2.2, 0.9);
 uniform vec3 volume_center = vec3(-5.0, 4.0, -2.0);
 uniform vec3 rain_color = vec3(0.68, 0.76, 0.84);
 
+uniform float min_precipitation_y = -10000.0;
+
 varying float v_alpha;
+varying float v_world_y;
 
 bool is_sheltered(vec3 wp) {
 	// Main cottage gable roof + eaves: x in [-13.45, 0.58], z in [-7.95, 0.58]
@@ -53,6 +56,7 @@ void vertex() {
 	float shelter = is_sheltered(drop_center) ? 0.0 : 1.0;
 
 	v_alpha = rain_intensity * near_fade * far_fade * shelter * (0.28 + 0.24 * seed.x);
+	v_world_y = wp.y;
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(wp, 1.0);
 }
 
@@ -60,7 +64,7 @@ void fragment() {
 	float v_taper = sin(clamp(UV.y, 0.0, 1.0) * 3.14159265);
 	float u_taper = 1.0 - abs(UV.x * 2.0 - 1.0);
 	float a = v_alpha * v_taper * u_taper;
-	if (a < 0.01) {
+	if (a < 0.01 || v_world_y < min_precipitation_y) {
 		discard;
 	}
 	ALBEDO = rain_color;

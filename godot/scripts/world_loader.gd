@@ -12,6 +12,7 @@ class_name WorldLoader
 #       layered 7-tongue hearth fireplace + embers + flickering light (H toggle, zero residual when OFF),
 #       and seating anchors (window bench, living sofa, porch chair).
 
+const ReefWaterScript = preload("res://scripts/reef_water.gd")
 const LightingEnvScript = preload("res://scripts/lighting_env.gd")
 
 var library
@@ -24,6 +25,7 @@ var wind_enabled: bool = true
 var wind_time: float = 0.0
 
 # Cottage E1/E2/E3 live state
+var reef_water = null
 var is_cottage_active: bool = false
 var height_samples: PackedFloat32Array = PackedFloat32Array()
 var height_grid: Array = [] # [xmin, xmax, ymin, ymax, nx, ny]
@@ -53,6 +55,7 @@ func setup(p_library, p_lighting) -> void:
 	lighting = p_lighting
 
 func clear_all() -> void:
+	reef_water = null
 	lighting.clear_scene_bindings()
 	interactive_doors.clear()
 	foliage_nodes.clear()
@@ -127,6 +130,14 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	var glb_root = library.load_monolithic_world_glb(str(def["glbResPath"]), fixture_emissives)
 	bld_root.add_child(glb_root)
 	lighting.register_fixture_emissives(fixture_emissives)
+
+	var reef_candidate = ReefWaterScript.new()
+	bld_root.add_child(reef_candidate)
+	if reef_candidate.setup():
+		reef_water = reef_candidate
+	else:
+		reef_candidate.queue_free()
+		push_warning("Reef Canyon assets unavailable. The existing shore stays in safe-wading mode.")
 
 	# 1. Build HeightMapShape3D sloped terrain + interior/porch floor slab + steps ramp
 	_build_cottage_terrain_and_floor_colliders(bld_root, def)
@@ -278,13 +289,14 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 		if floats.size() == nx * ny:
 			height_samples = floats
 			var map_data := PackedFloat32Array()
-			map_data.resize(nx * ny)
+			var collision_width: int = nx if reef_water == null else int(reef_water.survey["cottageCutColumn"]) + 1
+			map_data.resize(collision_width * ny)
 			for iz in range(ny):
 				var by_idx = (ny - 1) - iz
-				for ix in range(nx):
-					map_data[iz * nx + ix] = floats[by_idx * nx + ix]
+				for ix in range(collision_width):
+					map_data[iz * collision_width + ix] = floats[by_idx * nx + ix]
 			var hm = HeightMapShape3D.new()
-			hm.map_width = nx
+			hm.map_width = collision_width
 			hm.map_depth = ny
 			hm.map_data = map_data
 			var tbody = StaticBody3D.new()
@@ -297,7 +309,7 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 			var sx = (xmax - xmin) / float(nx - 1)
 			var sz = (ymax - ymin) / float(ny - 1)
 			tcs.scale = Vector3(sx, 1.0, sz)
-			tcs.position = Vector3((xmin + xmax) * 0.5, 0.0, -(ymin + ymax) * 0.5)
+			tcs.position = Vector3(xmin + float(collision_width - 1) * sx * 0.5, 0.0, -(ymin + ymax) * 0.5)
 			tbody.add_child(tcs)
 			bld_root.add_child(tbody)
 
@@ -446,6 +458,8 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	sm.shader = sh
 	sm.set_shader_parameter("survey", Vector4(xmin, ymin, xmax, ymax))
 	sm.set_shader_parameter("waterline_y", wl)
+	if reef_water != null:
+		sm.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 
 	# Upload raw float32 bathymetry directly to GPU FORMAT_RF texture
 	var hpath = str(terr["heightFile"])
@@ -500,6 +514,8 @@ func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
 				if mname == "ground" or ("cove and intertidal" in nm_low and "ground" in nm_low):
 					var tmat = ShaderMaterial.new()
 					tmat.shader = terrain_sh
+					if reef_water != null:
+						tmat.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 					if smat is StandardMaterial3D and smat.albedo_texture != null:
 						tmat.set_shader_parameter("base_map", smat.albedo_texture)
 						tmat.set_shader_parameter("has_base_map", 1.0)
@@ -704,6 +720,8 @@ func _build_cottage_rain(bld_root: Node3D) -> void:
 	rain_drops_mat = ShaderMaterial.new()
 	rain_drops_mat.shader = sh
 	rain_drops_mat.set_shader_parameter("rain_intensity", 0.0)
+	if reef_water != null:
+		rain_drops_mat.set_shader_parameter("min_precipitation_y", reef_water.waterline())
 
 	var mm = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

@@ -305,7 +305,7 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	var keys_lbl = Label.new()
 	keys_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_style_label(keys_lbl, 13, Color(0.82, 0.85, 0.84))
-	keys_lbl.text = "操作速览：左键环视 · WASD 行走 · Shift 慢跑 · E 拾贝/切场/兑换/轻抚猫/门窗 · I 背包与摆放 · Q 旋转 · Z 收回 · H 壁炉 · C 落座 · R 天气 · F 手电 · F5 保存"
+	keys_lbl.text = "操作速览：左键环视 · WASD 行走/游泳 · Ctrl 下潜 · 空格上浮 · Shift 慢跑 · E 拾贝/切场/兑换/轻抚猫/门窗 · I 背包与摆放 · Q 旋转 · Z 收回 · H 壁炉 · C 落座 · R 天气 · F 手电 · F5 保存"
 	mvb.add_child(keys_lbl)
 
 	menu_status_label = Label.new(); menu_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -329,13 +329,13 @@ func update_top_status(world_name: String, weather: String, shell_value: int, ca
 	top_bar_label.text = "%s · %s | 贝壳值: %d | [I] 背包 · [Esc] 菜单" % [w_zh, wt_zh, shell_value]
 	if guide_visible and guide_label != null:
 		if world_name == "grocery":
-			guide_label.text = "海边杂货铺\n· 走向木质兑换柜台按 [E] 用海滩拾物等价兑换灯具或器物\n· 兑换完成后沿门口路牌按 [E] 返回海边小屋布置"
+			guide_label.text = "海边杂货铺\n· 走向木质兑换柜台按 [E] 用岸边拾物和水下渔获等价兑换灯具或器物\n· 兑换完成后沿门口路牌按 [E] 返回海边小屋布置"
 		elif shell_value == 0 and inventory != null and inventory.get_placeable_inventory_items().is_empty():
-			guide_label.text = "海边生活轻提示（Esc 菜单可关闭）\n· 自由看海、靠近狸花猫按 [E] 轻抚，或走出门廊沿石阶去沙滩拾贝\n· 随时按 [R] 切天气、[H] 点壁炉、[C] 落座"
+			guide_label.text = "海边生活轻提示（Esc 菜单可关闭）\n· 下坡入水，Ctrl 下潜，空格上浮。对准水下采集物按 E；岸边也可拾贝\n· 随时按 [R] 切天气、[H] 点壁炉、[C] 落座"
 		elif inventory != null and not inventory.get_placeable_inventory_items().is_empty():
 			guide_label.text = "已兑换好家居器物\n· 按 [I] 打开背包选定物品，对准桌面或地面按 [E] 摆放、[Q] 旋转\n· 随时按 [Z] 收回背包，[F5] 或 [Esc] 菜单保存进度"
 		else:
-			guide_label.text = "已拾获海滩贝壳（当前 %d 贝壳值）\n· 沿沙滩木牌按 [E] 前往海边杂货铺兑换温润灯具或盆栽" % shell_value
+			guide_label.text = "已取得海岸资源（当前 %d 贝壳值）\n· 沿沙滩木牌按 [E] 前往海边杂货铺兑换温润灯具或盆栽" % shell_value
 
 func set_prompt(text: String) -> void:
 	if prompt_panel == null: return
@@ -352,6 +352,9 @@ func show_toast(text: String, duration: float = 3.2) -> void:
 	toast_timer = duration
 	if menu_status_label != null and menu_panel.visible:
 		menu_status_label.text = text
+
+func is_pause_menu_open() -> bool:
+	return menu_panel != null and menu_panel.visible
 
 func any_panel_open() -> bool:
 	return (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible)
@@ -399,9 +402,13 @@ func open_shop() -> void:
 func _format_resource_line() -> String:
 	var parts: Array = []
 	for r in inventory.get_resource_items():
+		if int(r["count"]) == 0:
+			continue
 		var d: Dictionary = r["def"]
 		parts.append("%s ×%d(值%d)" % [str(d.get("name", r["item_id"])), int(r["count"]), int(d.get("shellValue", 1))])
-	return "岸边拾获（总贝壳值 %d）：" % inventory.get_total_shell_value() + "  |  ".join(parts)
+	if parts.is_empty():
+		return "背包暂无可兑换资源"
+	return "背包资源（总贝壳值 %d）：" % inventory.get_total_shell_value() + "  |  ".join(parts)
 
 func refresh_inventory_ui() -> void:
 	if inventory == null or inv_res_label == null: return
@@ -411,7 +418,7 @@ func refresh_inventory_ui() -> void:
 	var placeables = inventory.get_placeable_inventory_items()
 	if placeables.is_empty():
 		var empty_lbl = Label.new()
-		empty_lbl.text = "暂无已兑换的家居物品。可先到海滩拾取贝壳，再沿路牌前往海边杂货铺兑换。"
+		empty_lbl.text = "暂无已兑换的家居物品。可先到海滩拾贝或潜游捕捞，再沿路牌前往海边杂货铺兑换。"
 		empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_style_label(empty_lbl, 14, Color(0.76, 0.80, 0.80))
 		inv_items_box.add_child(empty_lbl)

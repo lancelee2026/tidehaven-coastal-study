@@ -19,6 +19,7 @@ var wind_player: AudioStreamPlayer
 var rain_ext_player: AudioStreamPlayer
 var rain_glass_player: AudioStreamPlayer3D
 var hearth_player: AudioStreamPlayer3D
+var reef_ambience: AudioStreamPlayer
 
 var current_cutoff_hz: float = 18000.0
 var current_outdoor_db: float = 0.0
@@ -165,7 +166,12 @@ func _build_players() -> void:
 	if s_hearth:
 		hearth_player.play()
 
-func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool) -> void:
+func set_paused(paused: bool) -> void:
+	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience]:
+		if stream_player != null:
+			stream_player.stream_paused = paused
+
+func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool, water_mix: float = 0.0) -> void:
 	# Indoor vs outdoor acoustic occlusion + door/window openness
 	var openness = 1.0
 	if is_indoors:
@@ -176,8 +182,21 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 			openness += 0.42
 		openness = clamp(openness, 0.0, 0.85)
 
-	var target_cutoff = lerpf(640.0, 18000.0, openness * openness)
-	var target_out_db = lerpf(-11.5, 0.0, openness)
+	if water_mix > 0.02 and reef_ambience == null:
+		var stream := _load_wav_loop("res://assets/audio/reef_water_recording.wav")
+		if stream != null:
+			reef_ambience = AudioStreamPlayer.new()
+			reef_ambience.name = "ReefCanyonWater"
+			reef_ambience.volume_db = -80.0
+			reef_ambience.stream = stream
+			add_child(reef_ambience)
+			reef_ambience.play()
+	if reef_ambience != null:
+		var reef_gain_db := lerpf(-80.0, -19.0, smoothstep(0.0, 1.0, water_mix))
+		reef_ambience.volume_db = lerpf(reef_ambience.volume_db, reef_gain_db, clampf(delta * 7.0, 0.0, 1.0))
+
+	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 490.0, water_mix)
+	var target_out_db = lerpf(lerpf(-11.5, 0.0, openness), -23.0, water_mix)
 	var k = clamp(delta * 5.0, 0.0, 1.0)
 	current_cutoff_hz = lerpf(current_cutoff_hz, target_cutoff, k)
 	current_outdoor_db = lerpf(current_outdoor_db, target_out_db, k)

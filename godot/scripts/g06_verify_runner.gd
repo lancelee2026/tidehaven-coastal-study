@@ -297,7 +297,7 @@ func _run_g06_verify() -> void:
 	await _wait_phys(6)
 	host.worlds.set_hearth_enabled(true)
 	var test_door_id = str(host.worlds.interactive_doors[0]["id"]) if not host.worlds.interactive_doors.is_empty() else "cottage_front_door"
-	host.worlds.set_door_open(test_door_id, true)
+	host.worlds.set_door_open_by_id(test_door_id, true)
 	var custom_cat_pos = Vector3(-5.62, 2.68, -2.38)
 	host.cat_companion.global_position = custom_cat_pos
 	host.cat_companion.rotation.y = 1.25
@@ -354,7 +354,7 @@ func _run_save_step() -> void:
 		host.foraging.try_collect_forage_node("cove_conch_01")
 		host.foraging.try_collect_forage_node("cove_glass_01") # total value = 4
 		host.worlds.set_hearth_enabled(true)
-		host.worlds.set_door_open("cottage_front_door", true)
+		host.worlds.set_door_open_by_id("cottage_front_door", true)
 		host.cat_companion.global_position = Vector3(-5.55, 2.68, -2.35)
 		host.cat_companion.rotation.y = 1.15
 		host.cat_companion.force_state("sit", 40.0)

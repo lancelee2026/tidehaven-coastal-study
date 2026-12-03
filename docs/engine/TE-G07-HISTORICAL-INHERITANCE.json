@@ -1,0 +1,541 @@
+{
+  "task": "TE-G07",
+  "sourceArchive": {
+    "path": "../HS09-Tidehaven/baselines/reef-source.tar.gz",
+    "sha256": "054fa58f539950438b3f665f26d3190b356f75f788a64641538b0c1678a54648",
+    "bytes": 93836079
+  },
+  "previewArchive": {
+    "path": "../HS09-Tidehaven/baselines/reef-preview.zip",
+    "sha256": "e872510c35848f92294bc5483f37dcc3fd2e52505ecef1c08764fc5c60cb7270",
+    "bytes": 9994207
+  },
+  "historicalEvidence": {
+    "diveOriginal": {
+      "path": "../HS09-Tidehaven/qa/t01/comparison/dive-underwater-original.png",
+      "sha256": "91f87765549cbdeea570d1fc3b22f7c20c205f3d84b5098e85de604accd60a63",
+      "bytes": 593703
+    },
+    "webReplay": {
+      "build": "reef-preview SHA256 e872510c...",
+      "browser": "Google Chrome actual WebGL",
+      "input": "click, q+w, e",
+      "depth": "2.0 m",
+      "end": "0.0 m"
+    }
+  },
+  "files": [
+    {
+      "id": "WORLD-REEF",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/open-water.ts",
+          "sha256": "b323cf7475e990515c96b9ed456192a40fd10c46b0b79e946dc02c64dcac9924",
+          "bytes": 10995,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/landscape.ts",
+          "sha256": "8e1dc20cb28684315da157d7315a4a199b7757786e3f0e0cd24e7cb72ca8ed30",
+          "bytes": 18480,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/reef-profiles.ts",
+          "sha256": "0de16d4e357dad5a28c8e31e051b4ca5d47da16263179c0d53969adaada50f94",
+          "bytes": 22375,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/REEF_SURFACES.json",
+          "sha256": "58c60eedb0124b223c5d58e90ef0da9deb3523a3e8e592a2466210dbd09ed0b8",
+          "bytes": 1288,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": "Owner-authored height mesh and Poly Haven CC0 profiles/sand/stone; derived assets public",
+      "inherited_capability": "Original shallow shelf, metre pitch, sea-floor triangles, scanned-rock normalized profiles and authored canyon bank coordinates",
+      "target": [
+        "godot/assets/reef/reef-canyon-terrain.glb",
+        "godot/scripts/reef_water.gd"
+      ],
+      "method": "Transform original meshes and referenced colors; preserve rigid placement and physics triangle collision; blend existing shore by sampled height",
+      "new_evidence": [
+        "route deep_canyon_observed",
+        "handoff/screenshots/te-g07/01-reef-history-to-godot.jpg"
+      ],
+      "status": "MIGRATED",
+      "remaining": "Archive infinite environment and additional biomes out of current bounded native sector; lower-frequency ocean attenuation differs",
+      "follow_up": "G07 visual review / future sector extension"
+    },
+    {
+      "id": "ECO-REEF",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/ecology.ts",
+          "sha256": "b2acf3129885b471d9d511c966351fe83ddfe619ab54fa7aceda38d15a0a813c",
+          "bytes": 5667,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/sea-life.ts",
+          "sha256": "be63cd818ebda44980803ddbee82f0d0a578791379a2c24870328a4c3ad2c164",
+          "bytes": 16581,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/reef-discoveries.ts",
+          "sha256": "14494bcd3e19083936c2f5ce1c004c4d1a955b146073bedd82d3b4ef4166e32c",
+          "bytes": 10982,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/audited-models.ts",
+          "sha256": "fb80c7fe76287c3a2ffed60176cc8cb7ff3e277065406e67a4347e177e8d5193",
+          "bytes": 2508304,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/reef-profiles.ts",
+          "sha256": "0de16d4e357dad5a28c8e31e051b4ca5d47da16263179c0d53969adaada50f94",
+          "bytes": 22375,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": "Original plant geometry; CC BY 4.0 TheRLab coral; CC0 ffish.asia herring. See runtime credits",
+      "inherited_capability": "Kelp and seagrass meshes, two photographed coral shapes, shoals, burrow discovery and other native animals",
+      "target": [
+        "godot/assets/reef/reef-canyon-ecology.glb",
+        "godot/scripts/reef_water.gd"
+      ],
+      "method": "Decode historical meshes, preserve original attachment and habitat functions; native bounded school movement",
+      "new_evidence": [
+        "handoff/screenshots/te-g07/03-shallow-deep-and-up.jpg"
+      ],
+      "status": "PARTIAL",
+      "remaining": "Many original species, collision envelopes, school LOD model variants, burrow response and plant motion not restored",
+      "follow_up": "G07 later art/behavior"
+    },
+    {
+      "id": "PLAY-DIVE",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/dive-entry.ts",
+          "sha256": "9143905e49dd78aa797592ed06e4eaf24789b91d9af68bd3349905d604cf7d9a",
+          "bytes": 2394,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/dive-controls.ts",
+          "sha256": "4902a614a67abfdfd5ec6b0e35e6d11ac504928365067449cde93054fcd2e90d",
+          "bytes": 2275,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/snorkel.ts",
+          "sha256": "891e8af4ac54973f3d8a2e2825040a81f06044fbc3138b169191a2d70db3d2a2",
+          "bytes": 13942,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/main.ts",
+          "sha256": "74fc8c21326232465d0730f64e7fb71a49aecd6e99ec60a8b632f89887a537d2",
+          "bytes": 12545,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": "Project-owned controls; source archived, migration written in Godot",
+      "inherited_capability": "Web directional first-person swim, surface camera, direct vertical control, historical record of optional breathing effects",
+      "target": [
+        "godot/scripts/player_controller.gd",
+        "godot/scripts/reef_water.gd"
+      ],
+      "method": "Move on actual CharacterBody, surface and submerged modes share input, motion and collision",
+      "new_evidence": [
+        "Original Chrome q+w to 2.0 m then e to 0.0 m",
+        "G07 video and native detached QA route"
+      ],
+      "status": "PARTIAL",
+      "remaining": "No complete scuba equipment, oxygen economy or decompression claimed; exact old touch controls remain Web",
+      "follow_up": "G07 owner review / future optional equipment"
+    },
+    {
+      "id": "PLAY-CATCH",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/catch-log.ts",
+          "sha256": "759048d0951a5596d0baeae102c1cc0ace06e3acf2510b2ce22f2e4d943e601c",
+          "bytes": 15134,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/shallow-life.ts",
+          "sha256": "f053559d5561b0c49802e43945af86fc2fcf5ade7e9f2c07459a571a55caa1a8",
+          "bytes": 29149,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/sea-life.ts",
+          "sha256": "be63cd818ebda44980803ddbee82f0d0a578791379a2c24870328a4c3ad2c164",
+          "bytes": 16581,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/snorkel.ts",
+          "sha256": "891e8af4ac54973f3d8a2e2825040a81f06044fbc3138b169191a2d70db3d2a2",
+          "bytes": 13942,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/wildlife-assets.ts",
+          "sha256": "9f6e9c7126962a7912c46406e959a7586c7c11167af71f462ff6ffd97937c143",
+          "bytes": 701752,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/AUDITED_MODELS.json",
+          "sha256": "f03565a6e21c0935a19fcc596399d98a484bef4b79bc6594744e9e4df67e683d",
+          "bytes": 1448,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": {
+        "conch": {
+          "name": "conch",
+          "source": "crown-conch/usnm-877275.glb",
+          "sha256": "f9ea8368d03258de1b15ff63b06d09583df8b33cc7ca6485803e21e9e2537546",
+          "sourceFaces": 150000,
+          "faces": 5500,
+          "vertices": 4329,
+          "textures": [
+            "color",
+            "normal"
+          ],
+          "license": "CC0-1.0"
+        },
+        "cucumber": {
+          "title": "Japanese Spiky Sea Cucumber (Apostichopus japonicus)",
+          "creator": "ffish.asia / floraZia.com",
+          "license": "CC0-1.0",
+          "source": "https://sketchfab.com/3d-models/cc0-japanese-spiky-sea-cucumber-6f011a5c78cf4a1296d537156bd2769b",
+          "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-113/6f011a5c78cf4a1296d537156bd2769b.glb",
+          "sha256": "0a9dcca8bd4dd6bb67214303c93f3f8fd02343dc64951144cde7ed43535a1b1f"
+        },
+        "scallop": {
+          "title": "Sea Scallop Shell",
+          "creator": "Tyler Jackson",
+          "license": "CC-BY-4.0",
+          "source": "https://sketchfab.com/3d-models/sea-scallop-shell-26563b2166ce49d6a80b77d02983357d",
+          "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-020/26563b2166ce49d6a80b77d02983357d.glb",
+          "sha256": "a2c5913c95af94fdd44ae9e95efb4a2b3b2a6cf950a40c66b4849d36ebc871a2"
+        }
+      },
+      "inherited_capability": "Old harvestable conch, cucumber, scallop, star, crab, urchin and abalone, with separate Web log, inventory and points",
+      "target": [
+        "godot/assets/reef/reef-canyon-specimens.glb",
+        "godot/scripts/shore_foraging.gd",
+        "godot/scripts/inventory_system.gd"
+      ],
+      "method": "Direct decode of three real harvest models; share G06 persistent stable IDs, prices, sphere/aim/occlusion, exact trade and placement",
+      "new_evidence": [
+        "Two captured for five existing exchange units on actual input path; third model present"
+      ],
+      "status": "PARTIAL",
+      "remaining": "No old points import or dual payout. Crab pursuit, remaining catches and web logs stay archived",
+      "follow_up": "G07 / future content",
+      "persistence": {
+        "new": "G06 user save transaction, one-time underwater IDs per saved profile",
+        "legacy": "Web localStorage/IndexedDB archived; no import or deletion"
+      }
+    },
+    {
+      "id": "REEF-OPTICS",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/engine.ts",
+          "sha256": "2466016147c11a9ddd13ef2063c313330624c07c7f94a623903f9067eab237ee",
+          "bytes": 56495,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/surface-view.ts",
+          "sha256": "9a90bd10a704f42a16f6e7ed633e8a207384b3516c915801670eb0f8e2aecf14",
+          "bytes": 5443,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/surface-foam.ts",
+          "sha256": "78aa71da8e6f458c5eec61dd0715fb7d249f6759b7be64b16c541fe34cac4945",
+          "bytes": 7512,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": "Project implementation and project-original caustic density; CC0 photos listed separately",
+      "inherited_capability": "In-water attenuation, coherent sea bottom view, rain weather hooks, texture-projected caustics",
+      "target": [
+        "godot/shaders/coastal_ocean.gdshader",
+        "godot/shaders/reef_substrate.gdshader",
+        "godot/scripts/reef_water.gd"
+      ],
+      "method": "Reuse G06 sea mesh and sunlight with new underside response and depth shading, Godot camera fog",
+      "new_evidence": [
+        "handoff/screenshots/te-g07/02-water-transition.jpg",
+        "handoff/screenshots/te-g07/03-shallow-deep-and-up.jpg"
+      ],
+      "status": "PARTIAL",
+      "remaining": "Depth-color and seabed caustic contrast differ from archived Web; underwater direct shadows not signed off",
+      "follow_up": "G07 visuals"
+    },
+    {
+      "id": "REEF-AUDIO",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/dive-sound.ts",
+          "sha256": "1a74d2b9dd6ca4b926909bc8eb5f16e26837a9c04dafad297a943bcaaba171a3",
+          "bytes": 7926,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/scuba-recording.ts",
+          "sha256": "de62bd3d4b9680b5a5de9e51b93aabb3f2dca0e7fecd7b58455d1939120de833",
+          "bytes": 861443,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/SCUBA_AUDIO.json",
+          "sha256": "f180074c02996278d9fab82560d7d6c7786a4d1922627382aa33615b88a5fe8b",
+          "bytes": 1032,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/surface-recordings.ts",
+          "sha256": "77cd7cefb5abdb8aebf099aaef1b2a2413e08cb30d55eb1c35357d713863ba14",
+          "bytes": 196387,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": "timsc Freesound 274491 CC0 for used archived ambience. Other recordings remain archived.",
+      "inherited_capability": "Water ambience, scuba breath samples and surface recordings",
+      "target": [
+        "godot/assets/audio/reef_water_recording.wav",
+        "godot/scripts/audio_environment.gd"
+      ],
+      "method": "Decode archived companding into native PCM, drive original air bus wet/dry cutoff and continuously mix archived water ambience",
+      "new_evidence": [
+        "Native in-engine audio recording in local video"
+      ],
+      "status": "PARTIAL",
+      "remaining": "No actual equipment breath/respiration system; human headphone sign-off needed",
+      "follow_up": "G07 review / future equipment"
+    },
+    {
+      "id": "G06-COAST",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "HS09-TE-G06@2585535",
+      "source_files": [
+        {
+          "path": "godot/scripts/main.gd",
+          "sha256": "776a4be6570cf76281eb4a81b591a6773f4e13c46ea6e8f7ca816a8d6994605a",
+          "bytes": 61490,
+          "verifiedCommit": "25855357eb4a30bd0f518afcfe2848cb4b8bbda1"
+        },
+        {
+          "path": "godot/scripts/inventory_system.gd",
+          "sha256": "abf5c744ac84b93f156204c2fee11c4899e608c970f2404221ceea9a69e66499",
+          "bytes": 12594,
+          "verifiedCommit": "25855357eb4a30bd0f518afcfe2848cb4b8bbda1"
+        },
+        {
+          "path": "godot/scripts/shore_foraging.gd",
+          "sha256": "9867b01d8ddc89ba17ff72b660186bbe6b6150db5f3b5d719a174aafa42c325e",
+          "bytes": 16433,
+          "verifiedCommit": "25855357eb4a30bd0f518afcfe2848cb4b8bbda1"
+        }
+      ],
+      "license": "G06 assets retain prior terms; cat source local-only",
+      "inherited_capability": "Functional cottage, beach and grocery with cat/state, shoreline forage, exact trade, placement",
+      "target": [
+        "godot/assets/data/worlds/cottage_a87_phase1.json",
+        "godot/scripts/main.gd"
+      ],
+      "method": "Integrate original coast as land base; no separate economy or save map",
+      "new_evidence": [
+        "docs/engine/g07-evidence/native-input-unrecorded.json",
+        "docs/engine/g07-evidence/g06-verify.json",
+        "docs/engine/g07-evidence/g06-shore-real-input.json"
+      ],
+      "status": "MIGRATED",
+      "remaining": "Final aesthetics and cat curled sleep remain OPEN; Web intentionally frozen",
+      "follow_up": "G07/G11"
+    },
+    {
+      "id": "WORLD-COAST-TRANSIT",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "HS09-Tidehaven@95d766b: t01/coast-art.js, world-driver.js, geo.js, qa/t01/",
+      "source_files": [
+        {
+          "path": "t01/coast-art.js",
+          "sha256": "28c3f673e89d9b0e77ed4b231b066a3868550654f9fa6bb549aea733cd53c0a4",
+          "bytes": 17068,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "t01/world-driver.js",
+          "sha256": "b8ead44e1f46e231cb3ae3887783a7b96bb866b78354f478bd2a49f19719bef9",
+          "bytes": 6916,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "t01/geo.js",
+          "sha256": "50c8d699abfba83c85ecc58270d42d47e8990f46035b4165dec96a0500bdf6d0",
+          "bytes": 1982,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "qa/t01/route.json",
+          "sha256": "33e5accadd32de4b642eb52466980d58bf393e992df53494737fbdc8ad13e4a5",
+          "bytes": 11510,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "qa/t01/inventory.json",
+          "sha256": "9077a8c9e848b8659a01d68626a7a3a09e48453d72bb1fc17a8b2c6cf33a7192",
+          "bytes": 100,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "qa/t01/02-lighthouse.jpg",
+          "sha256": "a1ac26558ab2d3b5e4a857ecd4cb4452c33795de6ba14372404e9e279074d798",
+          "bytes": 129887,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "qa/t01/04-boat.jpg",
+          "sha256": "53077e0c2e49ce46ad8af12f14109c3542ac933b131e74f6cae17cde4b32b1d5",
+          "bytes": 163893,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        },
+        {
+          "path": "qa/t01/07-cargo.jpg",
+          "sha256": "c52dcf5e739992f374d56e0df83eba8d6520d797700a3d9b612b39391279a543",
+          "bytes": 152634,
+          "verifiedCommit": "95d766ba8e51bf6cc111c126832e98349aebce28"
+        }
+      ],
+      "license": "Original Web assemblies. Cross-engine asset packaging and fixtures not license-audited as independent parts.",
+      "inherited_capability": "Actual lighthouse, pier, route, boat and cabin boarding with travel-state continuity",
+      "target": [],
+      "method": "Preserve frozen executable T01, no new Godot vehicle work",
+      "new_evidence": [
+        "qa/t01/02-lighthouse.jpg, 03-pier.jpg, 04-boat.jpg, 07-cargo.jpg, route.json and 64.99 s historical voyage film"
+      ],
+      "status": "DEFERRED",
+      "remaining": "No ready isolated Godot-compatible ship/cabin and boarding collision or low-cost quality parity",
+      "follow_up": "G08"
+    },
+    {
+      "id": "REEF-WRECK",
+      "versions": {
+        "T01": "95d766ba8e51bf6cc111c126832e98349aebce28",
+        "sourceRepo": "72c124f",
+        "archive": "HS09-Tidehaven/baselines/reef-source.tar.gz"
+      },
+      "source": "/Users/lancelee/Desktop/编程/XHS游戏工厂/海下拾光/apps/blue-hour/studies/reef-canyon",
+      "source_files": [
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/wreck.ts",
+          "sha256": "e761ea4f2a5675445447e0e7643bde27bad6c7d963f5e58a7c9f95fbcdebe210",
+          "bytes": 4315,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/moon-jellies.ts",
+          "sha256": "86c94354c5472c063aa51b77d858685de968ae40b95738656e9818ad48ec67e0",
+          "bytes": 12351,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/octopus.ts",
+          "sha256": "23432ae891c1dab5c8608ae72ec7b95601218aab54b8f0a8deb571cfde33a4ce",
+          "bytes": 27464,
+          "matching_current_repo_file": true
+        },
+        {
+          "path": "apps/blue-hour/studies/reef-canyon/open-water.ts",
+          "sha256": "b323cf7475e990515c96b9ed456192a40fd10c46b0b79e946dc02c64dcac9924",
+          "bytes": 10995,
+          "matching_current_repo_file": true
+        }
+      ],
+      "license": {
+        "wreck": {
+          "title": "Point Reyes Shipwreck - Marin County",
+          "creator": "David Antalek",
+          "license": "CC-BY-4.0",
+          "source": "https://sketchfab.com/3d-models/point-reyes-shipwreck-marin-county-b93140adf486475db064eab7da4a675a",
+          "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-028/b93140adf486475db064eab7da4a675a.glb",
+          "sha256": "f8126d7f0b7df7612af2b02f8f39dd74ffb7993aa9bfc8aed381997880d2c972"
+        },
+        "note": "Remaining textures and animated asset variants need item-by-item migration"
+      },
+      "inherited_capability": "Historical shipwreck, open-water streaming, octopus hideouts/hunting and jellyfish",
+      "target": [],
+      "method": "Keep independent Web executable and all source archives intact",
+      "new_evidence": "T01 and original Web historical reports",
+      "status": "DEFERRED",
+      "remaining": "Outside bounded product slice and current collision/performance scope",
+      "follow_up": "Later underwater content budget"
+    }
+  ],
+  "unverified": [
+    "Standalone historical Rednote host on current device",
+    "Full historical scuba kit as a separate optional equipment mode",
+    "Complete redistributable Godot-ready lighthouse/vessel authoring source"
+  ],
+  "credits": "godot/assets/reef/LICENSES.md",
+  "evidenceBuild": "te-g07-reef-recovery-05"
+}

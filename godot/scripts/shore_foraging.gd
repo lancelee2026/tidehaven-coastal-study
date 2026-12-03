@@ -70,6 +70,7 @@ func mount_for_world(world_name: String) -> void:
 	clear_all()
 	if world_name == "cottage":
 		_mount_cottage_intertidal_foraging()
+		_mount_reef_foraging()
 		_mount_cottage_to_grocery_signpost()
 	elif world_name == "grocery":
 		_mount_grocery_trade_counter_and_return()
@@ -148,6 +149,37 @@ func _mount_cottage_intertidal_foraging() -> void:
 			"shape": cs,
 			"pos": pos,
 		})
+
+func _mount_reef_foraging() -> void:
+	var reef = world_loader.reef_water if world_loader != null else null
+	if reef == null:
+		return
+	for spec in reef.survey["spawns"]:
+		var root: Node3D = reef.spawn_mesh(spec)
+		if root == null:
+			continue
+		root.name = str(spec["id"])
+		var pos: Vector3 = reef.vector(spec["at"])
+		root.position = pos
+		add_child(root)
+		var body := StaticBody3D.new()
+		body.name = "ReefCaptureShape"
+		body.collision_layer = LAYER_INTERACT
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		var hit := SphereShape3D.new()
+		hit.radius = 0.24
+		cs.shape = hit
+		cs.position.y = 0.12
+		body.add_child(cs)
+		root.add_child(body)
+		forage_nodes.append({
+			"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
+			"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
+			"pos": pos, "aim_height": 0.12, "one_time": true,
+		})
+	refresh_forage_visibility()
+
 
 func _build_collectible_mesh(item_id: String, nid: String) -> Node3D:
 	var root = Node3D.new()
@@ -311,7 +343,7 @@ func refresh_forage_visibility() -> void:
 		return
 	var now_sec = Time.get_unix_time_from_system()
 	for rec in forage_nodes:
-		var avail = inventory.is_forage_available(str(rec["id"]), now_sec)
+		var avail = inventory.is_forage_available(str(rec["id"]), now_sec, bool(rec.get("one_time", false)))
 		if is_instance_valid(rec["node"]):
 			rec["node"].visible = avail
 		if is_instance_valid(rec["shape"]):
@@ -336,23 +368,26 @@ func _has_clear_line_of_sight(space_state: PhysicsDirectSpaceState3D, from_eye: 
 	# Allow hitting the sand ground right beneath the shell within tolerance_m, block walls/furniture/rocks in between!
 	return hit_dist >= (dist - tolerance_m)
 
-func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float = 2.6, space_state: PhysicsDirectSpaceState3D = null) -> Dictionary:
+func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float = 2.6, space_state: PhysicsDirectSpaceState3D = null, underwater: bool = false) -> Dictionary:
 	# G06-03: Strict facing cone (>= 0.65 even when close — NEVER behind back!) + real 3D physics ray occlusion check!
 	var now_sec = Time.get_unix_time_from_system()
 	var best: Dictionary = {}
 	var best_score = 999.0
 	var ad = aim_dir.normalized()
 	for rec in forage_nodes:
-		if not inventory.is_forage_available(str(rec["id"]), now_sec):
+		if not inventory.is_forage_available(str(rec["id"]), now_sec, bool(rec.get("one_time", false))):
 			continue
-		var target_pt: Vector3 = rec["pos"] + Vector3(0.0, 0.05, 0.0)
+		var in_reef: bool = rec.has("water_id")
+		if in_reef != underwater:
+			continue
+		var target_pt: Vector3 = rec["pos"] + Vector3(0.0, float(rec.get("aim_height", 0.05)), 0.0)
 		var d = player_eye.distance_to(target_pt)
 		if d > max_dist:
 			continue
 		var to_n = (target_pt - player_eye).normalized()
 		var dot_v = ad.dot(to_n)
 		# Strict forward visibility requirement (no behind-back pickup at any distance!)
-		if dot_v < 0.65:
+		if dot_v < (0.94 if in_reef else 0.65):
 			continue
 		if not _has_clear_line_of_sight(space_state, player_eye, target_pt, 0.24):
 			continue
@@ -390,7 +425,7 @@ func try_collect_forage_node(node_id: String) -> Dictionary:
 	if rec.is_empty():
 		return {"ok": false, "reason": "NOT_FOUND"}
 	var now_sec = Time.get_unix_time_from_system()
-	var res = inventory.record_forage_pickup(node_id, str(rec["item_id"]), now_sec)
+	var res = inventory.record_forage_pickup(node_id, str(rec["item_id"]), now_sec, bool(rec.get("one_time", false)))
 	if bool(res.get("ok", false)):
 		rec["node"].visible = false
 		rec["shape"].disabled = true

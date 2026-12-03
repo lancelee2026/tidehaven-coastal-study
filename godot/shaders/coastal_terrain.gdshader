@@ -15,6 +15,7 @@ uniform sampler2D ground_light : filter_linear_mipmap, repeat_disable;
 
 uniform float rain_wetness = 0.0;
 uniform float has_base_map = 1.0;
+uniform float reef_seam_x = 10000.0;
 
 varying vec3 v_world;
 varying vec3 v_wnormal;
@@ -42,6 +43,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (v_world.x > reef_seam_x) { discard; }
 	vec2 p = vec2(v_world.x, -v_world.z);
 	// Organic macro & micro terrain variation noise (breaks up any flat carpet uniformity!)
 	float macro_n = vnoise(p * 0.24) * 0.65 + vnoise(p * 0.68 + vec2(5.1, -3.4)) * 0.35;

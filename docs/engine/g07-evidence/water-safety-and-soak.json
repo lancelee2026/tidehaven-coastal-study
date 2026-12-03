@@ -1,0 +1,569 @@
+{
+  "adapter": "Apple M4 (Apple9)",
+  "build": "te-g07-reef-recovery-05",
+  "checks": {
+    "bad_water_returns_shore": true,
+    "capture_back_rejected": true,
+    "capture_clear": true,
+    "capture_distance_rejected": true,
+    "capture_out_of_water_rejected": true,
+    "capture_wall_rejected": true,
+    "full_stack_no_loss": true,
+    "g06_save_read_without_rewrite": true,
+    "input_departure": true,
+    "invalid_input_no_state": true,
+    "lateral_boundary_returned_to_land": true,
+    "lateral_current_on_shallow_side": true,
+    "no_duplicate_or_ttl": true,
+    "pause_underwater_audio": true,
+    "pause_underwater_input": true,
+    "rain_stops_at_waterline": true,
+    "underwater_quality_handler_roundtrip": true,
+    "valid_water_restore": true,
+    "water_loops": true
+  },
+  "cycles": [
+    {
+      "ashore": true,
+      "cycle": 1,
+      "dove": true,
+      "duration_ms": 11083.993,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4846.0,
+        "static_bytes": 191179906.0,
+        "video_bytes": 1838628864.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 2,
+      "dove": true,
+      "duration_ms": 10683.087,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4846.0,
+        "static_bytes": 191180010.0,
+        "video_bytes": 1838628864.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 3,
+      "dove": true,
+      "duration_ms": 30287.356,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4847.0,
+        "static_bytes": 194001222.0,
+        "video_bytes": 1869725696.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 4,
+      "dove": true,
+      "duration_ms": 37653.118,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194339486.0,
+        "video_bytes": 1869873152.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 5,
+      "dove": true,
+      "duration_ms": 10747.328,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194332494.0,
+        "video_bytes": 1869873152.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 6,
+      "dove": true,
+      "duration_ms": 10717.022,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194334006.0,
+        "video_bytes": 1869873152.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 7,
+      "dove": true,
+      "duration_ms": 22634.193,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194749254.0,
+        "video_bytes": 1865007104.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 8,
+      "dove": true,
+      "duration_ms": 10852.345,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194751310.0,
+        "video_bytes": 1865007104.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 9,
+      "dove": true,
+      "duration_ms": 10680.76,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 194752854.0,
+        "video_bytes": 1865007104.0
+      },
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "cycle": 10,
+      "dove": true,
+      "duration_ms": 10483.435,
+      "entered": true,
+      "memory": {
+        "nodes": 970.0,
+        "objects": 4849.0,
+        "static_bytes": 193625777.0,
+        "video_bytes": 1865269248.0
+      },
+      "surfaced": true
+    }
+  ],
+  "elapsed_sec": 601.998886,
+  "extra_soak_routes": [
+    {
+      "ashore": true,
+      "elapsed_sec": 224.567225,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195345639.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 248.119475,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4851.0,
+        "static_bytes": 195361599.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 272.052619,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195371695.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 295.867981,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195482459.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 319.300553,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195491135.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 342.851136,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195812235.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 366.452596,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195821403.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 390.033088,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195830467.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 413.586646,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195839555.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 437.166985,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195885475.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 460.735033,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195894683.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 484.252138,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195903875.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 507.834452,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195913099.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 531.384642,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195922171.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 554.985037,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195931179.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 578.55023,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195940403.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    },
+    {
+      "ashore": true,
+      "elapsed_sec": 601.998738,
+      "entered": true,
+      "memory": {
+        "nodes": 971.0,
+        "objects": 4850.0,
+        "static_bytes": 195949395.0,
+        "video_bytes": 1882472448.0
+      },
+      "submerged": true,
+      "surfaced": true
+    }
+  ],
+  "initial_weather": "day",
+  "lateral_current_positions": [
+    [
+      17.9989032745361,
+      -0.3960000872612,
+      30.9509334564209
+    ],
+    [
+      17.9900951385498,
+      -0.3960000872612,
+      32.7365608215332
+    ]
+  ],
+  "mode": "Editor runtime safety, normal input after isolated independent save/transaction cases",
+  "renderer": "forward_plus",
+  "soak_requested_seconds": 600.0,
+  "world_reload_cycles": [
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 194782283.0,
+        "video_bytes": 1865695232.0
+      },
+      "cycle": 1,
+      "elapsed_ms": 745.891,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 180922282.0,
+        "video_bytes": 1844412416.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195166451.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 2,
+      "elapsed_ms": 636.396,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181148986.0,
+        "video_bytes": 1844805632.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195176631.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 3,
+      "elapsed_ms": 663.494,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181496028.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195204083.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 4,
+      "elapsed_ms": 636.503,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181515154.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195223169.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 5,
+      "elapsed_ms": 646.431,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181542918.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195222747.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 6,
+      "elapsed_ms": 649.532,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181552074.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195231815.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 7,
+      "elapsed_ms": 636.544,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181561174.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195241131.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 8,
+      "elapsed_ms": 645.194,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181560688.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195249943.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 9,
+      "elapsed_ms": 638.597,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181579646.0,
+        "video_bytes": 1861582848.0
+      }
+    },
+    {
+      "cottage": {
+        "nodes": 971.0,
+        "objects": 4846.0,
+        "static_bytes": 195268725.0,
+        "video_bytes": 1882472448.0
+      },
+      "cycle": 10,
+      "elapsed_ms": 649.182,
+      "grocery": {
+        "nodes": 704.0,
+        "objects": 4433.0,
+        "static_bytes": 181588826.0,
+        "video_bytes": 1861582848.0
+      }
+    }
+  ]
+}

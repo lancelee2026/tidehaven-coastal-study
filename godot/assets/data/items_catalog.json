@@ -106,6 +106,45 @@
       "assetId": "shared_coastal_floor_lamp",
       "license": "Project-original procedural (MIT, luminaires.glb)",
       "version": "1.0.0"
+    },
+    "reef_conch": {
+      "item_id": "reef_conch",
+      "type": "resource",
+      "icon": "🐚",
+      "name": "冠螺",
+      "description": "Reef Canyon 水下采集。可在海边杂货铺等价兑换。",
+      "stackMax": 99,
+      "shellValue": 2,
+      "placeable": false,
+      "assetId": "reef_canyon_conch",
+      "license": "Historical Reef Canyon CC0 specimen",
+      "version": "1.0.0"
+    },
+    "reef_cucumber": {
+      "item_id": "reef_cucumber",
+      "type": "resource",
+      "icon": "🐚",
+      "name": "刺参",
+      "description": "Reef Canyon 水下采集。可在海边杂货铺等价兑换。",
+      "stackMax": 99,
+      "shellValue": 3,
+      "placeable": false,
+      "assetId": "reef_canyon_cucumber",
+      "license": "Historical Reef Canyon CC0 specimen",
+      "version": "1.0.0"
+    },
+    "reef_scallop": {
+      "item_id": "reef_scallop",
+      "type": "resource",
+      "icon": "🐚",
+      "name": "活扇贝",
+      "description": "Reef Canyon 水下采集。可在海边杂货铺等价兑换。",
+      "stackMax": 99,
+      "shellValue": 1,
+      "placeable": false,
+      "assetId": "reef_canyon_scallop",
+      "license": "CC BY 4.0 Tyler Jackson, see reef asset licenses",
+      "version": "1.0.0"
     }
   },
   "groceryOffers": [

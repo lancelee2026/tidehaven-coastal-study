@@ -1,0 +1,49 @@
+{
+  "coldLoadTimeMs": 2183,
+  "engine": "Godot 4.7.2-stable (official)",
+  "g06_01_exchangeAndRollback": {
+    "allPass": true,
+    "grantFailAtomicRollback": true,
+    "insufficientZeroDeduct": true,
+    "oddPriceMixedExactDeduct": true,
+    "oddPriceOnlyValue2Rejected": true,
+    "placeSpawnFailRollsBackInventory": true,
+    "reclaimFullPreservesWorldItem": true,
+    "rewardStackFullZeroDeduct": true
+  },
+  "g06_02_saveFailureInjection": {
+    "allPass": true,
+    "corruptPrimaryRestoresRealA": true,
+    "duplicateInstanceIdRejected": true,
+    "negativeCountRejected": true,
+    "noBackupCorruptUnrecoverableNoOverwrite": true,
+    "renameFailReturnsFalseAndKeepsA": true,
+    "saveAOk": true,
+    "saveBPromotesBackupA": true,
+    "unsupportedSchemaRejected": true,
+    "v1LegacyMigratesAndPreservesOriginal": true,
+    "writeFailReturnsFalse": true
+  },
+  "g06_03_crossSceneAndOcclusion": {
+    "allPass": true,
+    "crossSceneCatDeltaM": 0.0,
+    "crossSceneCatRestored": true,
+    "crossSceneDoorRestored": true,
+    "crossSceneHearthRestored": true,
+    "forageBehindBackRejected": true,
+    "forageClearAccepted": true,
+    "forageThroughWallRejected": true,
+    "prodNoDevHud": true
+  },
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "g06_verify",
+  "productionDevToolsDisabled": true,
+  "productionQaBridgeDisabled": true,
+  "qualityTier": "medium",
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ]
+}

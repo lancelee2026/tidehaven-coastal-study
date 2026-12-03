@@ -1,0 +1,82 @@
+{
+  "source": [
+    {
+      "file": "open-water.ts",
+      "sha256": "b323cf7475e990515c96b9ed456192a40fd10c46b0b79e946dc02c64dcac9924"
+    },
+    {
+      "file": "landscape.ts",
+      "sha256": "8e1dc20cb28684315da157d7315a4a199b7757786e3f0e0cd24e7cb72ca8ed30"
+    },
+    {
+      "file": "reef-profiles.ts",
+      "sha256": "0de16d4e357dad5a28c8e31e051b4ca5d47da16263179c0d53969adaada50f94"
+    },
+    {
+      "file": "ecology.ts",
+      "sha256": "b2acf3129885b471d9d511c966351fe83ddfe619ab54fa7aceda38d15a0a813c"
+    },
+    {
+      "file": "audited-models.ts",
+      "sha256": "fb80c7fe76287c3a2ffed60176cc8cb7ff3e277065406e67a4347e177e8d5193"
+    },
+    {
+      "file": "wildlife-assets.ts",
+      "sha256": "9f6e9c7126962a7912c46406e959a7586c7c11167af71f462ff6ffd97937c143"
+    },
+    {
+      "file": "shallow-life.ts",
+      "sha256": "f053559d5561b0c49802e43945af86fc2fcf5ade7e9f2c07459a571a55caa1a8"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "reef-canyon-terrain.glb",
+      "sha256": "023969f8a29968f61b0820f512fb8bd75fc0fdce27bf8badb0c48bf470f5dcfc"
+    },
+    {
+      "file": "reef-canyon-ecology.glb",
+      "sha256": "9d85e1afb21c46a3b04b04b55b2acb3fd41c228807c6359d1c887d9ce90fffb4"
+    },
+    {
+      "file": "reef-canyon-specimens.glb",
+      "sha256": "ceb505ed71a760be81bf3c9598b4076d38c9ffcdd156012a22bd73525d19671a"
+    },
+    {
+      "file": "reef-canyon-waters.json",
+      "sha256": "b6836479ce9fb40a070d6c9caede0194362d0d2061bfe225dad56142299f20de"
+    },
+    {
+      "file": "reef-sand-color.webp",
+      "sha256": "03fa8d311be8a3d5e656ccee46a205c541514c4d62203cc2ec5f894e61d66e4b"
+    },
+    {
+      "file": "reef-stone-color.webp",
+      "sha256": "8d7d38c4bd70c76bc77e680ef374d9da476f037eeea59b407129f88933633aaa"
+    },
+    {
+      "file": "conch-color.webp",
+      "sha256": "71b67b23611bdb62c9699c47f912f8d43c6d7ef7b7877add2e8bb3c063749a80"
+    },
+    {
+      "file": "benthic-color.webp",
+      "sha256": "19aa740cdfb8998f2a0e6b2e80ee16d3d2fdc5d359ebbf1c86346321a5b5cc3f"
+    },
+    {
+      "file": "branching-color.webp",
+      "sha256": "a551b5f0b13a40f32efb78ff3b4a7b3c515143b8bc013ca4beec274e287ef110"
+    },
+    {
+      "file": "massive-color.webp",
+      "sha256": "501f6bf2f559642a5a56d42ff761456cbb2f3e0d851080ff5ab650bc8b44503b"
+    },
+    {
+      "file": "herring-color.jpg",
+      "sha256": "dd20a39069d407480a60baab5f96f687957b2ff1c77ee0c239132d8f73e5817e"
+    },
+    {
+      "file": "caustics.png",
+      "sha256": "b41f8730a349e002269715ee7617c3a151e45558405a3f79d2f9756ca79e51ff"
+    }
+  ]
+}

@@ -52,3 +52,21 @@
 | W0-WEB | P1 | TE-G05 W0 → TE-G06 W1 Godot Compatibility WebGL2 自主发行评估（`WEB_LIMITED` → `WEB_ROOM_CANDIDATE`） | OPEN | W0 实测未烘焙整包 `.pck` `118.86 MiB`、20 Mbps 冷启 `59.97 s`、`38.78 fps` 且白昼暗部塌陷，裁决 `WEB_LIMITED`。**TE-G06 W1 补测更新（裁决 `WEB_ROOM_CANDIDATE`）**：在隔离工程 `experiments/w1-web-lightmap/` 完成官方 Godot 4.7.2 UV2 (`425` 网格) + 桌面 Editor Metal GPU 真实昼/夜 `LightmapGI` 烘焙（零删室内遮挡）+ 静态预压缩 gzip 与 WebP 优化，Chrome 158 实测总 gzip 降至 **`74.88 MiB <= 80 MiB`**、本地冷启 **`4.89 s`**、20 Mbps 冷启 **`33.31 s <= 45 s`**、60 s 真实键鼠 **`60.01 fps`** (`p95=18.3 ms`)，动态移灯与 `IndexedDB` 恢复及生产 QA 隔离均 PASS；保留单房间范围（不外推完整游戏）、`3.59 s` 昼夜切换顿挫、白墙轻度 UV2 斜纹、未加密 `.pck` 资产许可风险（`index.pck` 需 R2 非 Pages）及 Safari/Windows/移动 `NOT_RUN`，保留 `OPEN` 待负责人拍板。 | `docs/engine/TE-G05-W0-WEB-FEASIBILITY.md`、`docs/engine/TE-G06-W1-WEB-LIGHTMAP.md` |
 | TE-G05-LOOP | P1 | TE-G05 微型海边生活闭环（岸边拾取→杂货铺兑换→所有权摆放→v2 原子存档）待负责人审阅 | READY_FOR_OWNER_REVIEW | 已在脱离仓库 macOS `.app` 完成 `3/3` 连续端到端闭环实测（12 处潮间带拾取、显式路牌切场、杂货铺原子兑换、灯具+2 件非灯具装饰品真实所有权摆放与回收复放、生产模式关闭无限刷物、`schemaVersion: 2` 原子存档与 G04 v1 迁移/损坏恢复）、100% G04 回归与 28 秒实机视频。**TE-G06 收口修复**：已嵌入 SIL OFL 1.1 `NotoSansSC` 彻底修复“杂”字等中文缺字，升级精确子集求等价兑换（7/7 回滚）、原子事务存档（10/10 失败注入 + 3 独立 OS 进程断电恢复 PASS）、跨场景 `world_states` 持久（猫位 `delta=0.0 m`）、3D 射线隔墙拾取拦截，并修复实操暴露的 `coastal_entry_bay` 隐形门洞碰撞。 | `docs/engine/TE-G05-AUDIT.md`、`docs/engine/TE-G06-AUDIT.md` |
 | TE-G06-PROD | P1 | TE-G06 正式产品品质收口、正式 UI、真实键鼠实操与独立发行包待负责人验收 | READY_FOR_OWNER_REVIEW | 已在脱离仓库 macOS `.app` (`289 MB`) 完成：精确子集求兑换与 7/7 回滚、原子事务存档 10/10 失败注入 + 3 独立 OS 进程断电截断恢复 PASS、跨场景完整状态持久、`coastal_entry_bay` 杂货铺隐形门洞碰撞修复、全链路真实键鼠操作录屏与 60 s 实操压测（`allCoreRealInputPass = true`, `58.12 fps`）、正式产品主/暂停菜单与可关闭轻引导（生产版零开发面板/零 QA 桥）、SIL OFL `NotoSansSC` 字体、云层天空与多尺度海岸地貌 Shader、Blender 原创 CC0 精雕贝壳/海螺/海玻璃与杂货铺货架药瓶木箱、三层雨窗与壁炉火星、客厅高光校准及 Wikimedia PD/CC0 真实猫录音；无干扰 60 s M4 基准 1080p Med (`57.94 / 53.46 fps`)、720p High (`57.92 / 59.70 fps`) 及 G04/G05 100% 回归通过。诚实保留：猫咪真实蜷缩睡眠动画 `OPEN`、卧室底板微弱细线接缝、Windows/Safari/移动 `NOT_RUN`、Metal GPU timer `NOT_AVAILABLE`、退出 7 纹理 RID 告警及全部历史待办，未启动 `G07`/小镇/NPC/支付/公网部署。 | `docs/engine/TE-G06-AUDIT.md` |
+
+## G07 继承与长期产品条目
+
+[唯一产品路线](../docs/PRODUCT_ROADMAP.md) · [实物与许可](../docs/engine/TE-G07-HISTORICAL-INHERITANCE.md) · [运行证据](../docs/engine/TE-G07-AUDIT.md)。下列条目均待负责人签收，原有缺陷及门槛保留。
+
+| ID | 优先级 | 状态 | 依赖、触发条件、后续归属 |
+|---|---|---|---|
+| WORLD-REEF | P0 | PARTIAL | 当前历史浅礁/峡谷转换及运行证据见 G07 审计。剩余原远海、沉船、生态密度须按资产与性能预算另行批准 |
+| PLAY-DIVE | P0 | PARTIAL | 已实跑短程自由潜及上浮返岸。历史可选水肺装备、边界/多设备覆盖及连贯视听保留待验收 |
+| PLAY-CATCH | P0 | PARTIAL | 原冠螺、刺参及扇贝。冠螺、刺参与公共换灯路径已经实跑。历史渔获日志、蟹逃跑、更多物种和自然更新继续保留 |
+| G07-PERF-NIGHT | P1 | OPEN | 水域两条运行达标。原小屋雨夜未复现 G06 参考，1080p Medium 43.20 FPS / 26.98 ms，720p High P95 23.42 ms。同会话冻结 G06 同样变慢。保留控制样本，后续需隔离 GPU 与资源驻留后重测。见 G07 审计 |
+| REEF-OPTICS | P1 | PARTIAL | 已有 Godot 海面底侧、天气雾与历史焦散纹理。浅水光斑、近处材质对比、雨夜视距与连续听感需负责人实机验收 |
+| WORLD-COAST-TRANSIT | P1 | OPEN | T01 灯塔/栈桥/小船/船舱历史实物已找到，场景复用与碰撞条件满足后归 G08 |
+| WORLD-TOWN | P1 | OPEN | G08 小街区、公共分区加载和地理动线。依赖可复用岸线和建筑模块 |
+| NPC-STORY | P1 | OPEN | G09 对话、行为与导航，G10 主线。依赖街区与公共状态 |
+| PLAY-TRANSPORT | P2 | OPEN | 自行车与后续海上交通。依赖 G08 持续通行和输入预算 |
+| PLAY-MANAGEMENT | P2 | OPEN | 手工、经营与居所。依赖 G07 经济及独立内容授权 |
+| PLAY-COOP | P2 | OPEN | 可选双人陪伴。依赖单人核心验收、状态隔离和网络决策 |

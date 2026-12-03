@@ -15,6 +15,11 @@ var templates: Dictionary = {} # assetId -> Node3D
 var import_errors: Array = []
 var glass_override_mat: StandardMaterial3D
 
+# The cottage shell and outdoor kit mount together. Retain two imported packs
+# across shop visits while releasing their instance trees and physics.
+const MONOLITHIC_PACK_LIMIT := 2
+var _monolithic_packs: Dictionary[String, PackedScene] = {}
+
 func initialize() -> void:
 	import_errors.clear()
 	_build_shared_materials()
@@ -93,7 +98,14 @@ func _load_glb_scene(res_path: String) -> Node3D:
 	return doc.generate_scene(state)
 
 func load_monolithic_world_glb(res_path: String, fixture_emissive_out: Array) -> Node3D:
-	var root = _load_glb_scene(res_path)
+	var pack: PackedScene = _monolithic_packs.get(res_path)
+	if pack == null and ResourceLoader.exists(res_path):
+		pack = ResourceLoader.load(res_path) as PackedScene
+		if pack != null:
+			if _monolithic_packs.size() == MONOLITHIC_PACK_LIMIT:
+				_monolithic_packs.erase(_monolithic_packs.keys()[0])
+			_monolithic_packs[res_path] = pack
+	var root = pack.instantiate() if pack != null else _load_glb_scene(res_path)
 	assert(root != null, "Failed to load monolithic world GLB: " + res_path)
 	_configure_cottage_subtree(root, fixture_emissive_out)
 	return root
@@ -207,6 +219,7 @@ func _configure_cottage_subtree(node: Node, fixture_emissive_out: Array) -> void
 		_configure_cottage_subtree(child, fixture_emissive_out)
 
 func dispose() -> void:
+	_monolithic_packs.clear()
 	templates.clear()
 	for r in _pack_roots:
 		if is_instance_valid(r):

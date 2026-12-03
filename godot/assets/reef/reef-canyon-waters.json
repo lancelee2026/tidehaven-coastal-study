@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "reef_canyon",
+  "world_id": "cottage",
+  "waterline": 0.034,
+  "cottageCutColumn": 128,
+  "seamX": 21.932773109243698,
+  "bounds": [
+    21.932773109243698,
+    -71,
+    187,
+    38
+  ],
+  "swimBounds": [
+    5,
+    -66,
+    179,
+    33
+  ],
+  "historicalTransform": {
+    "x": 41,
+    "z": 10,
+    "sourceX": 0.8,
+    "sourceZ": 38,
+    "level": 0.034
+  },
+  "safeShore": [
+    3.2,
+    0.66,
+    10.4
+  ],
+  "focus": [
+    42,
+    -1.3659999999999999,
+    10
+  ],
+  "spawns": [
+    {
+      "id": "reef_canyon_conch_01",
+      "item": "reef_conch",
+      "mesh": "conch",
+      "at": [
+        38.5,
+        -2.9747,
+        10.7
+      ],
+      "scale": 3.315,
+      "yaw": 0.6,
+      "water_id": "reef_canyon"
+    },
+    {
+      "id": "reef_canyon_cucumber_01",
+      "item": "reef_cucumber",
+      "mesh": "cucumber",
+      "at": [
+        40.3,
+        -3.0255,
+        8.3
+      ],
+      "scale": 1.04,
+      "yaw": 1.35,
+      "water_id": "reef_canyon"
+    },
+    {
+      "id": "reef_canyon_scallop_01",
+      "item": "reef_scallop",
+      "mesh": "scallop",
+      "at": [
+        42.3,
+        -2.9652,
+        11.65
+      ],
+      "scale": 0.92,
+      "yaw": 1.12,
+      "water_id": "reef_canyon"
+    },
+    {
+      "id": "reef_canyon_conch_02",
+      "item": "reef_conch",
+      "mesh": "conch",
+      "at": [
+        69,
+        -25.0347,
+        12.2
+      ],
+      "scale": 3.12,
+      "yaw": 1,
+      "water_id": "reef_canyon"
+    },
+    {
+      "id": "reef_canyon_cucumber_02",
+      "item": "reef_cucumber",
+      "mesh": "cucumber",
+      "at": [
+        74.5,
+        -25.3246,
+        12.9
+      ],
+      "scale": 1.05,
+      "yaw": 1,
+      "water_id": "reef_canyon"
+    }
+  ],
+  "models": {
+    "conch": {
+      "vertices": 4329,
+      "triangles": 5500,
+      "extents": [
+        0.03845671471208334,
+        0.037020608549937606,
+        0.053955078125
+      ]
+    },
+    "cucumber": {
+      "vertices": 4579,
+      "triangles": 6500,
+      "extents": [
+        0.87945556640625,
+        0.1927490234375,
+        0.202392578125
+      ]
+    },
+    "scallop": {
+      "vertices": 1802,
+      "triangles": 2900,
+      "extents": [
+        0.46893310546875,
+        0.14813232421875,
+        0.4649658203125
+      ]
+    },
+    "branching": {
+      "vertices": 11554,
+      "triangles": 10499,
+      "extents": [
+        1.17645263671875,
+        0.70843505859375,
+        0.58843994140625
+      ]
+    },
+    "massive": {
+      "vertices": 5206,
+      "triangles": 8200,
+      "extents": [
+        1.108154296875,
+        0.5577392578125,
+        1.02685546875
+      ]
+    },
+    "herring": {
+      "vertices": 764,
+      "triangles": 1016,
+      "extents": [
+        1.06610107421875,
+        0.28167724609375,
+        0.1510009765625
+      ]
+    }
+  },
+  "triangles": 152832
+}

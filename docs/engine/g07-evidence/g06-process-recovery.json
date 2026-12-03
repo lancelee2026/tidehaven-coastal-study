@@ -1,0 +1,71 @@
+{
+  "saveA": {
+    "coldLoadTimeMs": 2171,
+    "engine": "Godot 4.7.2-stable (official)",
+    "gpuAdapter": "Apple M4 (Apple9)",
+    "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+    "mode": "g06_save_step",
+    "productionDevToolsDisabled": true,
+    "productionQaBridgeDisabled": true,
+    "qualityTier": "medium",
+    "renderer": "forward_plus",
+    "resolution": [
+      1280,
+      720
+    ],
+    "saved": true,
+    "shellValueAtSave": 4,
+    "step": "save_a",
+    "worldAtSave": "grocery"
+  },
+  "readAAndSaveB": {
+    "catDeltaM": 0.0,
+    "coldLoadTimeMs": 2181,
+    "engine": "Godot 4.7.2-stable (official)",
+    "gpuAdapter": "Apple M4 (Apple9)",
+    "loadedAOk": true,
+    "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+    "mode": "g06_save_step",
+    "productionDevToolsDisabled": true,
+    "productionQaBridgeDisabled": true,
+    "qualityTier": "medium",
+    "renderer": "forward_plus",
+    "resolution": [
+      1280,
+      720
+    ],
+    "returnedCottageDoorOpen": true,
+    "returnedCottageHearthOn": true,
+    "returnedCottageRestoredCat": true,
+    "savedBOk": true,
+    "shellValueB": 6,
+    "step": "verify_a_and_save_b"
+  },
+  "truncatedBRecovery": {
+    "allPass": true,
+    "catDeltaM": 0.0,
+    "coldLoadTimeMs": 2191,
+    "engine": "Godot 4.7.2-stable (official)",
+    "gpuAdapter": "Apple M4 (Apple9)",
+    "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+    "mode": "g06_save_step",
+    "primaryError": "CORRUPTED_JSON_PARSE_FAILED",
+    "productionDevToolsDisabled": true,
+    "productionQaBridgeDisabled": true,
+    "qualityTier": "medium",
+    "recoveredFromBackup": true,
+    "renderer": "forward_plus",
+    "resolution": [
+      1280,
+      720
+    ],
+    "restoredStateACottageCatOk": true,
+    "restoredStateACottageDoorOpen": true,
+    "restoredStateACottageHearthOn": true,
+    "restoredStateAShellValue4": true,
+    "restoredStateAWorldGrocery": true,
+    "step": "verify_backup_recovery",
+    "userMessage": "主存档受损（CORRUPTED_JSON_PARSE_FAILED），已从上次校验备份恢复实际进度！"
+  },
+  "allStepsPass": true
+}

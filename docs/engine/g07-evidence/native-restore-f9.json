@@ -1,0 +1,124 @@
+{
+  "adapter": "Apple M4 (Apple9)",
+  "audio_rate": 48000.0,
+  "build": "te-g07-reef-recovery-05",
+  "draw_calls": {
+    "avg": 810.5,
+    "max": 1064.0,
+    "n": 2,
+    "p50": 557.0,
+    "p95": 557.0,
+    "p99": 557.0
+  },
+  "elapsed_sec": 0.588786,
+  "fps": 52.6507084067896,
+  "frame_count": 31,
+  "gpu_timer": "NOT_AVAILABLE",
+  "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+  "mode": "g07_reload",
+  "peak_nodes": 982.0,
+  "peak_static_bytes": 190353808.0,
+  "peak_video_bytes": 1870774272.0,
+  "pid": 59109,
+  "quality": "medium",
+  "raw_frame_ms": [
+    38.023,
+    9.806,
+    14.231,
+    28.358,
+    8.848,
+    13.152,
+    16.471,
+    16.841,
+    17.245,
+    19.276,
+    18.613,
+    27.021,
+    18.794,
+    19.036,
+    16.805,
+    16.538,
+    15.342,
+    19.225,
+    14.021,
+    17.389,
+    16.027,
+    17.401,
+    16.116,
+    18.892,
+    15.103,
+    16.609,
+    15.67,
+    17.75,
+    16.409,
+    15.45,
+    17.547
+  ],
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "steps": {
+    "restart_catches_not_refunded": {
+      "elapsed_ms": 514.861,
+      "mount_ms": 2049.443,
+      "pass": true,
+      "pos": [
+        -5.23400020599365,
+        2.68099999427795,
+        -0.843999981880188
+      ],
+      "water": 0,
+      "world": "cottage"
+    },
+    "restart_lamp_switch_preserved": {
+      "elapsed_ms": 514.925,
+      "mount_ms": 2049.443,
+      "pass": true,
+      "pos": [
+        -5.23400020599365,
+        2.68099999427795,
+        -0.843999981880188
+      ],
+      "water": 0,
+      "world": "cottage"
+    },
+    "restart_room_state": {
+      "elapsed_ms": 514.972,
+      "mount_ms": 2049.443,
+      "pass": true,
+      "pos": [
+        -5.23400020599365,
+        2.68099999427795,
+        -0.843999981880188
+      ],
+      "water": 0,
+      "world": "cottage"
+    },
+    "restart_unique_lamp": {
+      "elapsed_ms": 514.733,
+      "mount_ms": 2049.443,
+      "pass": true,
+      "pos": [
+        -5.23400020599365,
+        2.68099999427795,
+        -0.843999981880188
+      ],
+      "water": 0,
+      "world": "cottage"
+    }
+  },
+  "thermal": "NOT_MEASURED",
+  "video_timestamps_us": [],
+  "vsync": 1,
+  "wall_ms": {
+    "avg": 17.68,
+    "max": 38.02,
+    "n": 31,
+    "p50": 16.8,
+    "p95": 27.02,
+    "p99": 28.36
+  },
+  "weather": "day"
+}

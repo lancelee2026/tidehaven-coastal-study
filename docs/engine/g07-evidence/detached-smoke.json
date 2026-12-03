@@ -1,0 +1,33 @@
+{
+  "catEnabled": true,
+  "coldLoadTimeMs": 2367,
+  "detachedSmoke": {
+    "catAnimationsCount": 9,
+    "catDayLuma": 0.3879,
+    "catLoaded": true,
+    "catNightHearthLuma": 0.111,
+    "catPosDeltaAfterReloadM": 0.0,
+    "catRestored": true,
+    "mem": {
+      "drawCalls": 1798,
+      "nodes": 903,
+      "objects": 4614,
+      "vramBytes": 1824784384,
+      "vramMB": 1740.3
+    },
+    "sessionLoaded": true,
+    "sessionSaved": true,
+    "weatherRestoredDay": true
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "standalone_smoke",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true
+}

@@ -82,10 +82,11 @@ func get_placeable_inventory_items() -> Array:
 
 func get_resource_items() -> Array:
 	var out: Array = []
-	for iid in ["shell_scallop", "shell_conch", "sea_glass_aqua"]:
-		var cnt = get_count(iid)
-		var d = get_def(iid)
-		out.append({"item_id": iid, "count": cnt, "def": d})
+	for key in items_def:
+		var iid := str(key)
+		var d := get_def(iid)
+		if str(d.get("type", "")) == "resource":
+			out.append({"item_id": iid, "count": get_count(iid), "def": d})
 	return out
 
 func get_total_shell_value() -> int:
@@ -126,10 +127,10 @@ func remove_item(item_id: String, qty: int = 1) -> Dictionary:
 		popped_meta = stored_instance_meta[item_id].pop_back()
 	return {"ok": true, "item_id": item_id, "remaining": nxt, "meta": popped_meta}
 
-func record_forage_pickup(node_id: String, item_id: String, now_sec: float) -> Dictionary:
+func record_forage_pickup(node_id: String, item_id: String, now_sec: float, one_time: bool = false) -> Dictionary:
 	if collected_forage.has(node_id):
 		var dt = now_sec - float(collected_forage[node_id])
-		if dt < forage_respawn_sec:
+		if one_time or dt < forage_respawn_sec:
 			return {"ok": false, "reason": "ALREADY_COLLECTED"}
 	var add_res = add_item(item_id, 1)
 	if not bool(add_res.get("ok", false)):
@@ -145,10 +146,10 @@ func record_forage_pickup(node_id: String, item_id: String, now_sec: float) -> D
 		"totalShellValue": get_total_shell_value(),
 	}
 
-func is_forage_available(node_id: String, now_sec: float) -> bool:
+func is_forage_available(node_id: String, now_sec: float, one_time: bool = false) -> bool:
 	if not collected_forage.has(node_id):
 		return true
-	return (now_sec - float(collected_forage[node_id])) >= forage_respawn_sec
+	return not one_time and (now_sec - float(collected_forage[node_id])) >= forage_respawn_sec
 
 func solve_exact_payment(cost: int) -> Dictionary:
 	# Bounded exact subset-sum DP over owned resource denominations (preferring higher-value items first).

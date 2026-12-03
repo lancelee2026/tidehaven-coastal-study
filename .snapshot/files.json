@@ -1,5 +1,358 @@
 {
-  "sourceLocalCommit": "c780ad24788bac5beaeecfa9754aaeffcbd523cd",
-  "branch": "te-g02/production-transition",
-  "fileCount": 918
+  "branch": "te-g07/underwater-world-recovery",
+  "sourceLocalCommit": "523866aad103cf6a074e8c7d817767e35b90844d",
+  "sourceRuntimeCommit": "ecfc4210890a4a05249b4da90f8d7bbddac46cd7",
+  "previousPublicCommit": "746ee9df33cae059abd6acd4bed29f3c4d49d4be",
+  "previousLocalCommit": "25855357eb4a30bd0f518afcfe2848cb4b8bbda1",
+  "fileCount": 87,
+  "changedFiles": {
+    "AGENTS.md": {
+      "bytes": 4787,
+      "sha256": "b957867e85bc564d558f64ad50f69a53de5dff8dd9d985d4ae5bd56178dba7bb"
+    },
+    "art/QUALITY_BACKLOG.md": {
+      "bytes": 28744,
+      "sha256": "0bf507b35d781abbb65145d364d19a859bb389b49f724b772d64af0351fa856c"
+    },
+    "docs/PRODUCT_ROADMAP.md": {
+      "bytes": 2306,
+      "sha256": "e5d61262fd08b9531ea47b7c1ce8454a384c83ad15a396208ad2415a435fd238"
+    },
+    "docs/engine/CAPABILITY_REGISTER.md": {
+      "bytes": 19460,
+      "sha256": "7eb8ffc698e99e29b3788351d70774408bf595551e5ce621a38e752987dd3dea"
+    },
+    "docs/engine/TE-G07-AUDIT.md": {
+      "bytes": 8920,
+      "sha256": "a0a7023c8df7dff50f3866750b6d856b3e15eaaf7faf011d0943f2f570d9ff29"
+    },
+    "docs/engine/TE-G07-HISTORICAL-INHERITANCE.json": {
+      "bytes": 23825,
+      "sha256": "82438bd2095fd5455ce21d088e1abb59a4c2c80881685b35537472d6aef027af"
+    },
+    "docs/engine/TE-G07-HISTORICAL-INHERITANCE.md": {
+      "bytes": 2743,
+      "sha256": "19ec64384b71c189a6568c9becd8acaf425f0e0f872c447e0007f47e572c91ad"
+    },
+    "docs/engine/TE-G07-PREREGISTRATION.md": {
+      "bytes": 1623,
+      "sha256": "9f500297ab4c1aa20e1a7ffa09fb27ba25fc5ed8e36a4cd96baa9cc0fbce2e81"
+    },
+    "docs/engine/g07-evidence/README.md": {
+      "bytes": 2743,
+      "sha256": "c750974d0595326fefc04af1120699944e54d5c6a1e20cf451859cf4dd8ca63b"
+    },
+    "docs/engine/g07-evidence/artifacts.json": {
+      "bytes": 3934,
+      "sha256": "304be28e7a0cbf0ec635cca0a01c880a2eb0d9ac3f387e3bebe56f13fb5d302e"
+    },
+    "docs/engine/g07-evidence/cottage-1080-medium.json": {
+      "bytes": 2115,
+      "sha256": "021be720b11c7f94739c1939446f3bab842125fb7e8e79ea928be293f0a30f42"
+    },
+    "docs/engine/g07-evidence/cottage-720-high.json": {
+      "bytes": 2112,
+      "sha256": "7bcdb38eeb465f12b69fae69ca03c127861abed0777d2eecb138232445ea088a"
+    },
+    "docs/engine/g07-evidence/detached-smoke.json": {
+      "bytes": 902,
+      "sha256": "ab317aa7d957aaa1f82ab574ef3861f2824b9db383ec44c87123dc867a4a776e"
+    },
+    "docs/engine/g07-evidence/g04-verify.json": {
+      "bytes": 4701,
+      "sha256": "1b488c65010488080b22c3211f58388d6df99ab35013d72d3d86c43b30178887"
+    },
+    "docs/engine/g07-evidence/g05-verify.json": {
+      "bytes": 3783,
+      "sha256": "e0d9421805ae63ec50f75489fc3e94d11fae5899bf54dfccc47bd9d0227fed85"
+    },
+    "docs/engine/g07-evidence/g06-process-recovery.json": {
+      "bytes": 2232,
+      "sha256": "f8e10ae6dae9df15f51a1abe50eaf6afc7d0dffb10cafe1304ba65695e045db5"
+    },
+    "docs/engine/g07-evidence/g06-shore-real-input.json": {
+      "bytes": 1305,
+      "sha256": "2876aad0094a753fe616ce559a02dc1a25f47b91c455d079933ae3426494117c"
+    },
+    "docs/engine/g07-evidence/g06-verify.json": {
+      "bytes": 1541,
+      "sha256": "5e9a4b29f39bc9d9aaf3a6e8664772df014a72233a5be60e49a1d036a57c91dd"
+    },
+    "docs/engine/g07-evidence/historical-chrome.json": {
+      "bytes": 157,
+      "sha256": "3572a525e0251f6896d9206191d5086f1841055b11c79950d792b789b95a3764"
+    },
+    "docs/engine/g07-evidence/native-input-unrecorded.json": {
+      "bytes": 46888,
+      "sha256": "6857ad5e8547b04e300e615dff523b4b3fcdc123b88fb6a383e6358d7349883b"
+    },
+    "docs/engine/g07-evidence/native-input-with-recording.json": {
+      "bytes": 53474,
+      "sha256": "5519330e1e7d5ec9e670c64d4ece70fb5db7584c8dd1be5f7a8f7610fa5b4004"
+    },
+    "docs/engine/g07-evidence/native-restore-f9.json": {
+      "bytes": 2331,
+      "sha256": "00f3d620cac3eb28e2536e814cb779be4f731747d29a105df49168142d63a136"
+    },
+    "docs/engine/g07-evidence/perf-frozen-g06-1080-same-session.json": {
+      "bytes": 2078,
+      "sha256": "a24d62cd47ae0c70fe02c191ca81163beeae457a82559d10c1d90310a7be17c7"
+    },
+    "docs/engine/g07-evidence/perf-frozen-g06-720-same-session.json": {
+      "bytes": 2113,
+      "sha256": "d31ed6f0b85d52eb014787f94f11cf8b4ce6563476c4c5cead74c446dacae8c5"
+    },
+    "docs/engine/g07-evidence/water-1080-day.json": {
+      "bytes": 46044,
+      "sha256": "414de62c388bbd33621dc314f52d33340c434bd60a8874fd8e81df006f02adca"
+    },
+    "docs/engine/g07-evidence/water-720-night.json": {
+      "bytes": 45712,
+      "sha256": "4befadaf8841c4efb71eac9f8ef750f4bc7a338c99086686da8abbb507d10d03"
+    },
+    "docs/engine/g07-evidence/water-safety-and-soak.json": {
+      "bytes": 12874,
+      "sha256": "0fd89ed8b9eb005fb8dc5e91bab8ffbfca13ab96e9c205c68545d79901534a2f"
+    },
+    "godot/assets/audio/g07_reef_audio_license.json": {
+      "bytes": 1368,
+      "sha256": "a9ba8372b6d8f6f26e5d5ef1b3f177992813e8dc419a7a4d478a47e65b5d88f4"
+    },
+    "godot/assets/audio/reef_water_recording.wav": {
+      "bytes": 253164,
+      "sha256": "46e9200a324b69ea0c0916a15ebca07c766477a893b80ed74ac9fc6b3b7bfa1d"
+    },
+    "godot/assets/data/items_catalog.json": {
+      "bytes": 6270,
+      "sha256": "eb05bc3a0c970fcee91a9efd522020213da51bf9e83b1ade88097aa70eec9417"
+    },
+    "godot/assets/reef/LICENSES.md": {
+      "bytes": 2862,
+      "sha256": "747d7ed63e78a551a063a9ef95063ce42719e49e91fb84da6293c1524c816620"
+    },
+    "godot/assets/reef/benthic-color.webp": {
+      "bytes": 165942,
+      "sha256": "19aa740cdfb8998f2a0e6b2e80ee16d3d2fdc5d359ebbf1c86346321a5b5cc3f"
+    },
+    "godot/assets/reef/benthic-color.webp.import": {
+      "bytes": 957,
+      "sha256": "6dd56b5bda2e83771acc1ca852ebdb97e6dd171d2b8ef273340a5a110a8b602b"
+    },
+    "godot/assets/reef/branching-color.webp": {
+      "bytes": 387478,
+      "sha256": "a551b5f0b13a40f32efb78ff3b4a7b3c515143b8bc013ca4beec274e287ef110"
+    },
+    "godot/assets/reef/branching-color.webp.import": {
+      "bytes": 964,
+      "sha256": "a777486e30bd9da833e71a048d77d8e431e56e591a79cbda07c5d6e3a73ed6e0"
+    },
+    "godot/assets/reef/caustics.png": {
+      "bytes": 43338,
+      "sha256": "b41f8730a349e002269715ee7617c3a151e45558405a3f79d2f9756ca79e51ff"
+    },
+    "godot/assets/reef/caustics.png.import": {
+      "bytes": 940,
+      "sha256": "34ed99c958dbd18dfe39ee31d88e72b42d0f9885a21ea432646bf8e859b945d0"
+    },
+    "godot/assets/reef/conch-color.webp": {
+      "bytes": 216864,
+      "sha256": "71b67b23611bdb62c9699c47f912f8d43c6d7ef7b7877add2e8bb3c063749a80"
+    },
+    "godot/assets/reef/conch-color.webp.import": {
+      "bytes": 951,
+      "sha256": "172a28522e2a408abf09effb5ae768306a13fda9ee98a83b0acedf2f432962f8"
+    },
+    "godot/assets/reef/herring-color.jpg": {
+      "bytes": 66740,
+      "sha256": "dd20a39069d407480a60baab5f96f687957b2ff1c77ee0c239132d8f73e5817e"
+    },
+    "godot/assets/reef/herring-color.jpg.import": {
+      "bytes": 955,
+      "sha256": "248115e455815234edd6ca888fe6d06a31a0b99e7b9234ff1997d2c3f7f895b1"
+    },
+    "godot/assets/reef/massive-color.webp": {
+      "bytes": 279042,
+      "sha256": "501f6bf2f559642a5a56d42ff761456cbb2f3e0d851080ff5ab650bc8b44503b"
+    },
+    "godot/assets/reef/massive-color.webp.import": {
+      "bytes": 958,
+      "sha256": "3b450f21d230f57a87d0e3cf7f76531f9aecc1441b5df924db1e09016b6a6c29"
+    },
+    "godot/assets/reef/reef-canyon-ecology.glb": {
+      "bytes": 1078540,
+      "sha256": "9d85e1afb21c46a3b04b04b55b2acb3fd41c228807c6359d1c887d9ce90fffb4"
+    },
+    "godot/assets/reef/reef-canyon-ecology.glb.import": {
+      "bytes": 1184,
+      "sha256": "a94b30707e068a50df8d5c7df39b1412caf21acc9f635820858d856cf8dc9c90"
+    },
+    "godot/assets/reef/reef-canyon-provenance.json": {
+      "bytes": 2545,
+      "sha256": "6e4d2cc4a90a2ab04cc07dbe3e7fba60de9f2bf60d0e21789a33d99c7faad925"
+    },
+    "godot/assets/reef/reef-canyon-specimens.glb": {
+      "bytes": 524824,
+      "sha256": "ceb505ed71a760be81bf3c9598b4076d38c9ffcdd156012a22bd73525d19671a"
+    },
+    "godot/assets/reef/reef-canyon-specimens.glb.import": {
+      "bytes": 1190,
+      "sha256": "a7c5cfa568fa945f199ef06b5ee7bfe4109bea437df4ee442db2583ffd8300ea"
+    },
+    "godot/assets/reef/reef-canyon-terrain.glb": {
+      "bytes": 4328852,
+      "sha256": "023969f8a29968f61b0820f512fb8bd75fc0fdce27bf8badb0c48bf470f5dcfc"
+    },
+    "godot/assets/reef/reef-canyon-terrain.glb.import": {
+      "bytes": 1184,
+      "sha256": "e2cecb603bb462babaa0511bde888723f401d1a320854279decf13180b284938"
+    },
+    "godot/assets/reef/reef-canyon-waters.json": {
+      "bytes": 2824,
+      "sha256": "b6836479ce9fb40a070d6c9caede0194362d0d2061bfe225dad56142299f20de"
+    },
+    "godot/assets/reef/reef-sand-color.webp": {
+      "bytes": 634900,
+      "sha256": "03fa8d311be8a3d5e656ccee46a205c541514c4d62203cc2ec5f894e61d66e4b"
+    },
+    "godot/assets/reef/reef-sand-color.webp.import": {
+      "bytes": 964,
+      "sha256": "b71af88c3544a0840300aba1e019040d6fa4141bc185e52329281f6766365f77"
+    },
+    "godot/assets/reef/reef-stone-color.webp": {
+      "bytes": 818868,
+      "sha256": "8d7d38c4bd70c76bc77e680ef374d9da476f037eeea59b407129f88933633aaa"
+    },
+    "godot/assets/reef/reef-stone-color.webp.import": {
+      "bytes": 967,
+      "sha256": "79e3edf35fca23c055a5d23b0a5057403e879868bf8a44852e5791d3747831be"
+    },
+    "godot/export_presets.cfg": {
+      "bytes": 3598,
+      "sha256": "d893ee1be36a85c1b5c62af0dc88dfda0e0374468b18af90a65514d770cdfa5d"
+    },
+    "godot/project.godot": {
+      "bytes": 1046,
+      "sha256": "09c683156e5d51f787757e4933bd49a5120254c989c9dd3568d70c3211c06ff9"
+    },
+    "godot/scripts/asset_library.gd": {
+      "bytes": 9556,
+      "sha256": "0747887f349b88c6a4aefcb359d128795ca15a9b30a2db4b7907e4455e1c52cb"
+    },
+    "godot/scripts/audio_environment.gd": {
+      "bytes": 9619,
+      "sha256": "c978787f672a92fd5c1a4c750316bdbbd35e551490b48f0819400dfea79a8d54"
+    },
+    "godot/scripts/g06_verify_runner.gd": {
+      "bytes": 33600,
+      "sha256": "530cd5a38873b27b093730affe80969eb7ccec961b8ce93714a1854d5409182e"
+    },
+    "godot/scripts/g07_validation.gd": {
+      "bytes": 14814,
+      "sha256": "5cb472905b8ebd2cfa702a4dc0f5fb8dea08b9b75972b61ab740f592a2ad5353"
+    },
+    "godot/scripts/g07_validation.gd.uid": {
+      "bytes": 20,
+      "sha256": "ee85c0fb67d05a37bf77e74721aa50019d79c98a90c58b778fbc0084a32e4a92"
+    },
+    "godot/scripts/inventory_system.gd": {
+      "bytes": 12681,
+      "sha256": "a0d7be38140f52ef24c0f8621ff3acb1251da8b2541eaff56c53d97076c0659e"
+    },
+    "godot/scripts/life_loop_ui.gd": {
+      "bytes": 22099,
+      "sha256": "a06b73a9504fc76a0f1ab794c6df7c137422f60f1ff211ce9f2f10170feb4fbf"
+    },
+    "godot/scripts/main.gd": {
+      "bytes": 63287,
+      "sha256": "ed885b5cbe6b16ef6e7d9cae2dbb0c231a3cd06b6e1f6b09d6241d1a94d1c000"
+    },
+    "godot/scripts/player_controller.gd": {
+      "bytes": 15090,
+      "sha256": "76f38fd494db867ae3cf0c29dc72ea8262b92d2d4e8cd130802ea07462a63755"
+    },
+    "godot/scripts/reef_water.gd": {
+      "bytes": 7044,
+      "sha256": "7ad3723896aa5f7218cd2f4b17bf1bb9f17c2f8815619f27bf3c0ac6c6cb7532"
+    },
+    "godot/scripts/reef_water.gd.uid": {
+      "bytes": 19,
+      "sha256": "9748478edddf034a7b725229b3081946dc72ed28c9305351fe0f140ec13bf11f"
+    },
+    "godot/scripts/shore_foraging.gd": {
+      "bytes": 17655,
+      "sha256": "8369def1eae3c19d48e330774c50a077b89bf6af094d838af0350cc1bf523ea2"
+    },
+    "godot/scripts/world_loader.gd": {
+      "bytes": 60241,
+      "sha256": "4f144d16932ee5beedeedbac8d931e48ad021bea4738b179ed2b17a74b90b989"
+    },
+    "godot/shaders/coastal_ocean.gdshader": {
+      "bytes": 7692,
+      "sha256": "8f1e4568c3c92fc6f0748080ccf01d4117819970b6efb77c039b8779da634713"
+    },
+    "godot/shaders/coastal_terrain.gdshader": {
+      "bytes": 4901,
+      "sha256": "436e1c93de1c7f980c4376f87840ad82854a07bbedbc5ee97c30bc38ad06f6ba"
+    },
+    "godot/shaders/rain_drops.gdshader": {
+      "bytes": 2681,
+      "sha256": "54d3e47de641b163a8e45830932f47c3b8d6b8c15afb4c981b5d3f7f46845439"
+    },
+    "godot/shaders/reef_substrate.gdshader": {
+      "bytes": 1322,
+      "sha256": "5beafeb3aab7a751c2b0cedf71ca4009bc0fa9ed103e29e8a13a50fc5f86b6b5"
+    },
+    "godot/shaders/reef_substrate.gdshader.uid": {
+      "bytes": 20,
+      "sha256": "cdd0a93ac3a95408175752a699a7e8c92bf52bbcf7fcf7532adf9243e3afefe3"
+    },
+    "handoff/REVIEW.md": {
+      "bytes": 1440,
+      "sha256": "8899f6e50bd39e308f6e7f2d38e65898ad713433a5c00396d7b5f22f316135c0"
+    },
+    "handoff/TE03_RESUME.md": {
+      "bytes": 9015,
+      "sha256": "7e3db0cbb8a1a3856ee176983745eefaae10c893496240a712777afc053d3771"
+    },
+    "handoff/review.json": {
+      "bytes": 3722,
+      "sha256": "d16568100f6da8c4f31a5fdd683387350e6ad63e2981ffc8f6f80ebeb9047fd4"
+    },
+    "handoff/screenshots/te-g07/01-reef-history-to-godot.jpg": {
+      "bytes": 119464,
+      "sha256": "88167867f71a94d8c42c89aee651391740222c44bca99142a2355680c921a72b"
+    },
+    "handoff/screenshots/te-g07/02-water-transition.jpg": {
+      "bytes": 112086,
+      "sha256": "0c4723eeac5ed55b379aef977e66bc6b1132cc9c56af883888bc050b57243433"
+    },
+    "handoff/screenshots/te-g07/03-shallow-deep-and-up.jpg": {
+      "bytes": 212243,
+      "sha256": "3ec78f56fcf5d06448f6208dcc7a8c07e7edbae3b88aada575cae63c0d1d665d"
+    },
+    "handoff/screenshots/te-g07/04-catch-trade-and-placement.jpg": {
+      "bytes": 277497,
+      "sha256": "16b17b6d6e146ac78d4363d824031d6373979703fe81cf6bf6ac47223e8ec78a"
+    },
+    "handoff/screenshots/te-g07/05-weather-cottage-and-store.jpg": {
+      "bytes": 207434,
+      "sha256": "2b25501b4e8cf5afb3f0a6ab93a7c50d7e606dc4ae431c31f9e76b225d9320e4"
+    },
+    "tools/godot/encode_g07_evidence.py": {
+      "bytes": 1965,
+      "sha256": "5cda638e2ac18e1e960ea728dbf3064dac1c743ff415e694492363463aeac570"
+    },
+    "tools/godot/recover_g07_audio.py": {
+      "bytes": 1330,
+      "sha256": "8227f808d804eba706dd5c991d0279a286462cd049cf08b157dc4db4a8aec934"
+    },
+    "tools/godot/recover_g07_reef.mjs": {
+      "bytes": 14142,
+      "sha256": "37bc609493470ce41376086cb2e921ac29913ccc839befc220f7a16b4c4aa483"
+    },
+    "tools/godot/verify_g07_safety.gd": {
+      "bytes": 11020,
+      "sha256": "f214c9b9a52399fb2f7cf6769846a70939aade3c86d0c0c74cfdbc2b685681a5"
+    }
+  }
 }

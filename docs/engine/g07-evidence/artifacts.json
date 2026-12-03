@@ -1,0 +1,105 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "build": "te-g07-reef-recovery-05",
+  "runtimeSource": "ecfc4210890a4a05249b4da90f8d7bbddac46cd7",
+  "baseG06PublicCommit": "746ee9df33cae059abd6acd4bed29f3c4d49d4be",
+  "routePid": 59081,
+  "restartPid": 59109,
+  "platform": "Apple M4, Metal 4.0, Forward+",
+  "thermalObservation": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "packagedFilesLocalOnly": {
+    "macosReleasePck": {
+      "path": "dist/g07-v5/Tidehaven-TE-G07-macOS.app/Contents/Resources/Tidehaven TE-G07.pck",
+      "bytes": 158470732,
+      "sha256": "d76b15ff3b21749aebd5a6e0d8b6f294514f89bb4183fc91959b064c940907da",
+      "runtimeStatus": "DETACHED_RUNTIME_AND_VERIFY",
+      "bundleBytes": 328672455
+    },
+    "macosReleaseExecutable": {
+      "path": "dist/g07-v5/Tidehaven-TE-G07-macOS.app/Contents/MacOS/Tidehaven TE-G07",
+      "bytes": 170132160,
+      "sha256": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd",
+      "runtimeStatus": "DETACHED_RUNTIME_AND_VERIFY"
+    },
+    "macosQaPck": {
+      "path": "dist/g07-v5/Tidehaven-TE-G07-QA.app/Contents/Resources/Tidehaven TE-G07.pck",
+      "bytes": 158470732,
+      "sha256": "d76b15ff3b21749aebd5a6e0d8b6f294514f89bb4183fc91959b064c940907da",
+      "runtimeStatus": "DETACHED_REAL_INPUT_AND_RESTART"
+    },
+    "windowsReleaseExe": {
+      "path": "dist/g07-v5/Tidehaven-TE-G07-Windows.exe",
+      "bytes": 267739224,
+      "sha256": "20f9cbf480884102a4d3995e75017afc644554eed0532d8d6e4da25637754e90",
+      "runtimeStatus": "NOT_RUN"
+    },
+    "continuousCaptureMp4": {
+      "path": "dist/g07-v5/TE-G07-连续水陆闭环.mp4",
+      "bytes": 20535985,
+      "sha256": "6e69e02e724b6a9fc74c5dfda305ef5ccaec681b6580f30cef61a00945acfe38",
+      "runtimeStatus": "NATIVE_QA_AUTOMATED_KEYBOARD_MOUSE"
+    },
+    "originalHistoricalJpeg": {
+      "path": "dist/g07-v5/originals/historical-chrome-shallow.jpg",
+      "bytes": 149871,
+      "sha256": "29382015a09dd645b5b850d165891ef944716119cc82c1b54be59db5c835fec4",
+      "runtimeStatus": "REAL_CHROME_FROZEN_PREVIEW"
+    }
+  },
+  "continuousVideo": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 960,
+        "height": 540,
+        "duration": "59.550000"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "59.651000"
+      }
+    ],
+    "format": {
+      "duration": "59.651000",
+      "size": "20535985"
+    },
+    "captureSourceFrames": 595,
+    "captureElapsedSeconds": 59.651116,
+    "audioActualSeconds": 59.616,
+    "edited": false,
+    "note": "Original Godot sample clocks, H.264 at 20 FPS with repeated frames during GPU readback intervals, in-engine stereo audio."
+  },
+  "publishedEvidence": [
+    {
+      "path": "handoff/screenshots/te-g07/01-reef-history-to-godot.jpg",
+      "bytes": 119464,
+      "sha256": "88167867f71a94d8c42c89aee651391740222c44bca99142a2355680c921a72b"
+    },
+    {
+      "path": "handoff/screenshots/te-g07/02-water-transition.jpg",
+      "bytes": 112086,
+      "sha256": "0c4723eeac5ed55b379aef977e66bc6b1132cc9c56af883888bc050b57243433"
+    },
+    {
+      "path": "handoff/screenshots/te-g07/03-shallow-deep-and-up.jpg",
+      "bytes": 212243,
+      "sha256": "3ec78f56fcf5d06448f6208dcc7a8c07e7edbae3b88aada575cae63c0d1d665d"
+    },
+    {
+      "path": "handoff/screenshots/te-g07/04-catch-trade-and-placement.jpg",
+      "bytes": 277497,
+      "sha256": "16b17b6d6e146ac78d4363d824031d6373979703fe81cf6bf6ac47223e8ec78a"
+    },
+    {
+      "path": "handoff/screenshots/te-g07/05-weather-cottage-and-store.jpg",
+      "bytes": 207434,
+      "sha256": "2b25501b4e8cf5afb3f0a6ab93a7c50d7e606dc4ae431c31f9e76b225d9320e4"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+// Converts the actual archived Three meshes to reusable glTF. The source archive is never modified.
+import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {resolve, join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const [sourcePath, modulesPath, previewPath, outputPath] = process.argv.slice(2);
+if (![sourcePath, modulesPath, previewPath, outputPath].every(Boolean)) {
+  throw Error('Usage: node recover_g07_reef.mjs <unpacked source root> <historical blue-hour app root> <unpacked preview> <G07 godot root>');
+}
+const archive = resolve(sourcePath,'apps/blue-hour/studies/reef-canyon');
+const app = resolve(modulesPath);
+const out = resolve(outputPath,'assets/reef');
+mkdirSync(out,{recursive:true});
+const req = createRequire(join(app,'package.json'));
+const {build} = req('esbuild');
+const Three = await import(pathToFileURL(req.resolve('three')).href);
+const { text } = (await build({
+  stdin:{contents:`
+import * as geo from './landscape.ts';
+import * as ocean from './open-water.ts';
+import * as plants from './ecology.ts';
+import {decodeAuditedGeometry} from './audit-mesh.ts';
+import {auditedModels} from './audited-models.ts';
+import {conchModel} from './wildlife-assets.ts';
+export {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel};`,resolveDir:archive,sourcefile:'g07-export.ts'},
+  nodePaths:[join(app,'node_modules'),join(app,'../../node_modules')],
+  bundle:true,platform:'node',format:'esm',write:false,logLevel:'warning',
+})).outputFiles[0];
+const {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel} =
+  await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'));
+
+const definition = JSON.parse(readFileSync(join(outputPath,'assets/data/worlds/cottage_a87_phase1.json'),'utf8'));
+const rows = readFileSync(join(outputPath,'assets/data/ground-height.bin'));
+const [xmin,xmax,ymin,ymax,nx,ny] = definition.terrain.grid;
+const spacing=(xmax-xmin)/(nx-1);
+const cutColumn=128;
+const seam=xmin+spacing*cutColumn;
+const shore = {x:41,z:10,sourceX:ocean.shallowSite.x,sourceZ:ocean.shallowSite.z,level:definition.terrain.waterlineY};
+const transform = (x,y,z) => [shore.x+shore.sourceZ-z, shore.level+y-9, shore.z+x-shore.sourceX];
+const smooth = (a,b,v) => {let t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);};
+const localX=(x,z)=>z-shore.z+shore.sourceX, localZ=x=>shore.x+shore.sourceZ-x;
+function oldBed(x,z) {
+  const gx=Math.min(nx-1.00001,Math.max(0,(x-xmin)/spacing));
+  const gy=Math.min(ny-1.00001,Math.max(0,(-z-ymin)*(ny-1)/(ymax-ymin)));
+  const i=Math.floor(gx),j=Math.floor(gy),u=gx-i,v=gy-j;
+  const a=rows.readFloatLE(4*(j*nx+i)),b=rows.readFloatLE(4*(j*nx+i+1));
+  const c=rows.readFloatLE(4*((j+1)*nx+i+1)),d=rows.readFloatLE(4*((j+1)*nx+i));
+  return u>=v ? a+u*(b-a)+v*(c-b) : a+u*(c-d)+v*(d-a);
+}
+const bed=(x,z)=>{
+  const f=smooth(seam,seam+14,x);
+  const old=oldBed(x,z);
+  return old + f*(shore.level-9+ocean.bedHeight(localX(x,z),localZ(x))-old);
+};
+const bounds=[seam,-71,187,38];
+
+class Pack {
+  constructor() {
+    this.data=[];this.size=0;this.views=[];this.attrs=[];this.meshes=[];this.nodes=[];
+    this.materials=[];this.images=[];this.textures=[];
+  }
+  view(data,target) {
+    const bytes = Buffer.from(data.buffer ?? data,data.byteOffset ?? 0,data.byteLength ?? data.length);
+    const i=this.views.length;
+    this.views.push({buffer:0,byteOffset:this.size,byteLength:bytes.length,...(target?{target}:{})});
+    const pad=Buffer.alloc((4-bytes.length%4)%4);
+    this.data.push(bytes,pad);this.size+=bytes.length+pad.length;
+    return i;
+  }
+  accessor(array,components,index=false,limits=false) {
+    const row={bufferView:this.view(array,index?34963:34962),componentType:index?5125:5126,
+      count:array.length/components,type:components===1?'SCALAR':'VEC'+components};
+    if(limits) {
+      row.min=Array(components).fill(Infinity); row.max=Array(components).fill(-Infinity);
+      for(let i=0;i<array.length;i++){const c=i%components;row.min[c]=Math.min(row.min[c],array[i]);row.max[c]=Math.max(row.max[c],array[i]);}
+    }
+    return this.attrs.push(row)-1;
+  }
+  material(name, color, path, doubleSided=false) {
+    const pbrMetallicRoughness={baseColorFactor:[...color,1],roughnessFactor:.78,metallicFactor:0};
+    if(path){
+      const image=this.images.push({uri:path})-1;
+      pbrMetallicRoughness.baseColorTexture={index:this.textures.push({source:image,sampler:0})-1};
+    }
+    return this.materials.push({name,pbrMetallicRoughness,doubleSided})-1;
+  }
+  mesh(name,{position,normal,uv,color,index},material) {
+    const attributes={POSITION:this.accessor(position,3,false,true)};
+    if(normal)attributes.NORMAL=this.accessor(normal,3);
+    if(uv)attributes.TEXCOORD_0=this.accessor(uv,2);
+    if(color)attributes.COLOR_0=this.accessor(color,3);
+    const primitive={attributes,material};
+    if(index)primitive.indices=this.accessor(Uint32Array.from(index),1,true);
+    return this.meshes.push({name,primitives:[primitive]})-1;
+  }
+  node(name,mesh,props={}) {this.nodes.push({name,mesh,...props});}
+  write(name) {
+    const json={asset:{version:'2.0',generator:'G07 historical Reef Canyon converter'},scene:0,
+      scenes:[{nodes:this.nodes.map((_,i)=>i)}],nodes:this.nodes,meshes:this.meshes,
+      buffers:[{byteLength:this.size}],bufferViews:this.views,accessors:this.attrs,materials:this.materials};
+    if(this.images.length)Object.assign(json,{images:this.images,textures:this.textures,samplers:[{wrapS:10497,wrapT:10497}]});
+    const raw=Buffer.from(JSON.stringify(json));const padded=Buffer.concat([raw,Buffer.alloc((4-raw.length%4)%4,0x20)]);
+    const head=Buffer.alloc(20);head.write('glTF');head.writeUInt32LE(2,4);head.writeUInt32LE(28+padded.length+this.size,8);
+    head.writeUInt32LE(padded.length,12);head.write('JSON',16);
+    const bin=Buffer.alloc(8);bin.writeUInt32LE(this.size);bin.write('BIN\x00',4);
+    writeFileSync(join(out,name+'.glb'),Buffer.concat([head,padded,bin,...this.data]));
+  }
+}
+const geom = (g, f, rotation = false) => {
+  const attrs = g.attributes, result={position:new Float32Array(attrs.position.array.length)};
+  for(let i=0;i<result.position.length;i+=3)result.position.set(f(...attrs.position.array.subarray(i,i+3)),i);
+  if(attrs.normal){
+    result.normal=Float32Array.from(attrs.normal.array);
+    if(rotation)for(let i=0;i<result.normal.length;i+=3){
+      const x=result.normal[i],z=result.normal[i+2];result.normal[i]=-z;result.normal[i+2]=x;
+    }
+  }
+  if(attrs.uv)result.uv=Float32Array.from(attrs.uv.array,(v,i)=>i%2 ? 1-v : v);
+  if(attrs.color)result.color=Float32Array.from(attrs.color.array);
+  if(g.index)result.index=g.index.array;
+  return result;
+};
+
+const mapNames={sand:'reef-sand-color.webp',rock:'reef-stone-color.webp',conch:'conch-color.webp',
+  cucumber:'benthic-color.webp',scallop:'benthic-color.webp',branching:'branching-color.webp',massive:'massive-color.webp',
+  herring:'herring-color.jpg',caustics:'caustics.png'};
+for(const file of new Set(Object.values(mapNames))) {
+  if(file==='caustics.png')copyFileSync(resolve(sourcePath,'apps/blue-hour/public/assets/textures',file),join(out,file));
+  else copyFileSync(resolve(previewPath,'assets/textures',file),join(out,file));
+}
+
+const land=new Pack(), sand=land.material('ReefSand',[.92,.95,.97],mapNames.sand);
+const rock=land.material('ReefStone',[.83,.89,.93],mapNames.rock);
+const subdivisions=Array.from({length:8},(_,i)=>seam+(bounds[2]-seam)*i/7);
+for(let k=0;k<subdivisions.length-1;k++){
+  const pos=[],norm=[],u=[],ix=[];
+  const [a,b]=subdivisions.slice(k,k+2);
+  const nxBed=Math.ceil((b-a)/.75),nzBed=109;
+  for(let j=0;j<=nzBed;j++)for(let i=0;i<=nxBed;i++){
+    const x=a+(b-a)*i/nxBed,z=bounds[1]+j;
+    const y=bed(x,z),dx=bed(x-.25,z)-bed(x+.25,z),dz=bed(x,z-.25)-bed(x,z+.25);
+    const len=Math.hypot(dx,.5,dz);
+    pos.push(x,y,z);norm.push(dx/len,.5/len,dz/len);u.push(x*.22,z*.22);
+    if(j<nzBed&&i<nxBed){const h=j*(nxBed+1)+i;ix.push(h,h+nxBed+1,h+1,h+1,h+nxBed+1,h+nxBed+2);}
+  }
+  land.node('Bed_'+k,land.mesh('Bed_'+k,{position:Float32Array.from(pos),normal:Float32Array.from(norm),
+    uv:Float32Array.from(u),index:ix},sand));
+}
+const originalReef=geo.terrain();
+for(const [i,m] of originalReef.children.entries()) {
+  const data=geom(m.geometry,transform,true);
+  // Use metres for material coordinates rather than the old triplanar seed field.
+  data.uv=Float32Array.from({length:data.position.length/3*2},(_,j)=>{
+    const k=Math.floor(j/2)*3;return j%2 ? data.position[k+2]*.29+data.position[k+1]*.12 : data.position[k]*.29+data.position[k+1]*.16;
+  });
+  land.node('ReefBank_'+i,land.mesh('ReefBank_'+i,data,rock));
+}
+land.write('reef-canyon-terrain');
+
+const objects=new Pack();
+const specs={
+  conch:[conchModel,[1,1,1],mapNames.conch],cucumber:[auditedModels.cucumber,[1,1,1],mapNames.cucumber],
+  scallop:[auditedModels.scallop,[1,1,1],mapNames.scallop],
+  branching:[auditedModels.branching,[.91,.86,.76],mapNames.branching],
+  massive:[auditedModels.massive,[.76,.80,.70],mapNames.massive],
+  herring:[auditedModels.herring,[.84,.92,.96],mapNames.herring],
+};
+function decode(source) {
+  if ('data' in source) return decodeAuditedGeometry(source);
+  const p=[],n=[],uv=[];
+  for(let i=0;i<source.vertices.length;i+=8){
+    const v=source.vertices.slice(i,i+8).map((value,j)=>value/source.scales[j]);
+    p.push(...v.slice(0,3));n.push(...v.slice(3,6));uv.push(...v.slice(6));
+  }
+  const g=new Three.BufferGeometry();
+  g.setAttribute('position',new Three.Float32BufferAttribute(p,3));
+  g.setAttribute('normal',new Three.Float32BufferAttribute(n,3));
+  g.setAttribute('uv',new Three.Float32BufferAttribute(uv,2));
+  g.setIndex(source.indices);
+  return g;
+}
+const models={};
+for(const [kind,[source,color,image]] of Object.entries(specs)){
+  const g=decode(source); if(kind==='conch')g.rotateZ(Math.PI*.86);
+  if(kind==='scallop')g.rotateX(Math.PI);
+  g.computeBoundingBox();
+  const min=g.boundingBox.min.y;
+  const shift=kind==='herring'?0:min;
+  if(['conch','cucumber','scallop'].includes(kind)){
+    const m=objects.mesh(kind,geom(g,(x,y,z)=>[x,y-shift,z]),objects.material(kind,color,image));
+    objects.node(kind,m);
+  }
+  models[kind]={vertices:g.attributes.position.count,triangles:g.index.count/3,extents:g.boundingBox.getSize(new Three.Vector3()).toArray()};
+}
+objects.write('reef-canyon-specimens');
+const ecology=new Pack(), ecoMesh={};
+for(const [kind,[source,color,image]] of Object.entries(specs)){
+  if(!['branching','massive','herring'].includes(kind))continue;
+  const g=decode(source);
+  ecoMesh[kind]=ecology.mesh(kind,geom(g,(x,y,z)=>[x,y,z]),ecology.material(kind,color,image));
+}
+for(const kind of ['kelp','seagrass']){
+  const g=kind==='kelp'?plants.kelpGeometry(31,4.4,true):plants.meadowGeometry(731,true);
+  ecoMesh[kind]=ecology.mesh(kind,geom(g,(x,y,z)=>[x,y,z]),ecology.material(kind,kind==='kelp'?[.068,.11,.036]:[.083,.17,.052],null,true));
+}
+for(let tx=-1;tx<=1;tx++)for(let tz=-4;tz<=1;tz++){
+  const plantsThisTile=ocean.sectorPlants(tx,tz);
+  for(const [i,t] of plantsThisTile.entries()){
+    if(i%3 || !(t.kind in ecoMesh) || t.z>44 || Math.abs(t.x)>22)continue;
+    const pos=transform(t.x,0,t.z);
+    pos[1]=bed(pos[0],pos[2]);
+    if(pos[1]>shore.level-.6)continue;
+    ecology.node('Plant_'+tx+'_'+tz+'_'+i,ecoMesh[t.kind],{translation:pos,
+      rotation:[0,Math.sin(t.turn*.5),0,Math.cos(t.turn*.5)],
+      scale:[t.scale,Math.min(t.scale,(shore.level-pos[1]-.40)/(t.kind==='kelp'?4.9:1.5)),t.scale]});
+  }
+}
+for(const [i,[dx,dz,scale]] of [[-3.9,1.8,.62],[3.4,.8,.54],[2.7,-4,.67],[-2.6,-4.4,.72]].entries()){
+  const p=transform(ocean.shallowSite.x+dx,0,ocean.shallowSite.z+dz);p[1]=bed(p[0],p[2]);
+  ecology.node('ShallowMeadow_'+i,ecoMesh.seagrass,{translation:p,scale:[scale,scale,scale]});
+}
+for(const {id,site} of geo.coastalColonies(originalReef,new Three.MeshBasicMaterial(),[])){
+  if(site.kind!=='anemone')continue;
+  const kind=(id+site.slot)%3?'massive':'branching';
+  const [x,y,z]=site.point.toArray();
+  const scale=.53*site.size;
+  ecology.node('Coral_'+id+'_'+site.slot,ecoMesh[kind],{translation:transform(x,y,z),scale:[scale,scale,scale]});
+}
+for(let i=0;i<16;i++){
+  const row=Math.floor(i/4),col=i%4;
+  const point=transform(-3+col*.64,4.75+row*.22,40-row*.86);
+  ecology.node('School_'+i,ecoMesh.herring,{translation:point,scale:[.45,.45,.45]});
+}
+ecology.write('reef-canyon-ecology');
+const pick=(id,item,mesh,x,z,scale,yaw)=>{
+  const p=transform(x,0,z);p[1]=bed(p[0],p[2]);
+  return {id,item,mesh,at:p.map(t=>+t.toFixed(4)),scale:scale*(mesh==='conch'?3.9:1),yaw,water_id:'reef_canyon'};
+};
+const data={
+  version:1,id:'reef_canyon',world_id:'cottage',waterline:shore.level,cottageCutColumn:cutColumn,
+  seamX:seam,bounds,swimBounds:[5,-66,179,33],historicalTransform:shore,
+  safeShore:[3.2,0.66,10.4],focus:[42,shore.level-1.4,10],
+  spawns:[
+    pick('reef_canyon_conch_01','reef_conch','conch',1.5,40.5,.85,.6),
+    pick('reef_canyon_cucumber_01','reef_cucumber','cucumber',-.9,38.7,1.04,1.35),
+    pick('reef_canyon_scallop_01','reef_scallop','scallop',2.45,36.7,.92,1.12),
+    pick('reef_canyon_conch_02','reef_conch','conch',3,10,.8,1.0),
+    pick('reef_canyon_cucumber_02','reef_cucumber','cucumber',3.7,4.5,1.05,1.0),
+  ],
+  models, triangles:land.attrs.filter(a=>a.componentType===5125).reduce((n,a)=>n+a.count/3,0)
+};
+writeFileSync(join(out,'reef-canyon-waters.json'),JSON.stringify(data,null,2)+'\n');
+const history=['open-water.ts','landscape.ts','reef-profiles.ts','ecology.ts','audited-models.ts','wildlife-assets.ts','shallow-life.ts'];
+const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+writeFileSync(join(out,'reef-canyon-provenance.json'),JSON.stringify({
+  source:history.map(file=>({file,sha256:sha(join(archive,file))})),
+  artifacts:['reef-canyon-terrain.glb','reef-canyon-ecology.glb','reef-canyon-specimens.glb','reef-canyon-waters.json',
+    ...new Set(Object.values(mapNames))].map(file=>({file,sha256:sha(join(out,file))}))
+},null,2)+'\n');
+console.log(JSON.stringify(data,null,2));

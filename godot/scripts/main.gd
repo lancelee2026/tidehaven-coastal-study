@@ -20,6 +20,8 @@ const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 const BenchmarkRunnerScript = preload("res://scripts/benchmark_runner.gd")
 const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
+const G07RunnerScript = preload("res://scripts/g07_validation.gd")
+const G07_BUILD := "te-g07-reef-recovery-05"
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
 const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
@@ -48,7 +50,9 @@ var active_place_yaw_offset: float = 0.0
 var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
 
+var session_path := SAVE_V2_PATH
 var current_world: String = "cottage"
+var latest_world_mount_ms := 0.0
 var current_world_def: Dictionary = {}
 var selected_type_idx: int = 0
 var selected_lum_id: String = ""
@@ -118,7 +122,9 @@ func _ready() -> void:
 	var start_quality = "medium" # TE-G04 recommended default tier
 	var start_weather = "day"
 	for i in range(args.size()):
-		if args[i] == "--verify": run_mode = "verify"
+		if OS.is_debug_build() and args[i] in ["--g07-input", "--g07-reload", "--g07-water-perf"]:
+			run_mode = args[i].trim_prefix("--").replace("-", "_")
+		elif args[i] == "--verify": run_mode = "verify"
 		elif args[i] == "--benchmark": run_mode = "benchmark"
 		elif args[i] == "--bench1080": run_mode = "bench1080"
 		elif args[i] == "--soak": run_mode = "soak"
@@ -139,13 +145,15 @@ func _ready() -> void:
 		elif args[i] == "--dev-tools": dev_tools_enabled = true
 		elif args[i] == "--qa-bridge": qa_bridge_enabled = true
 
+	if run_mode.begins_with("g07_"):
+		session_path = "user://g07_validation_save.json"
 	qa_bridge_enabled = qa_bridge_enabled or OS.has_feature("qa_bridge")
 	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
 	lighting.set_weather(start_weather)
 	load_time_ms = Time.get_ticks_msec() - t0
 	_last_usec = Time.get_ticks_usec()
-	print("TE_G06_READY mode=%s world=%s quality=%s cat=%s dev=%s qa=%s load_ms=%d gpu=%s" % [
+	print("TE_G07_READY mode=%s world=%s quality=%s cat=%s dev=%s qa=%s load_ms=%d gpu=%s" % [
 		run_mode, current_world, lighting.quality_tier, str(cat_companion != null), str(dev_tools_enabled), str(qa_bridge_enabled), load_time_ms, RenderingServer.get_video_adapter_name()
 	])
 
@@ -159,6 +167,11 @@ func _ready() -> void:
 		bench_runner = G05VerifyRunnerScript.new()
 		add_child(bench_runner)
 		bench_runner.start_run(run_mode, self)
+	elif run_mode.begins_with("g07_"):
+		_setup_life_ui()
+		bench_runner = G07RunnerScript.new()
+		add_child(bench_runner)
+		bench_runner.start_g07(run_mode, self)
 	elif run_mode.begins_with("g06_"):
 		_setup_life_ui()
 		if run_mode != "g06_real_input" and run_mode != "g06_capture_video":
@@ -205,6 +218,9 @@ func mount_cat_for_current_world() -> void:
 	_despawn_cat()
 	if not cat_enabled or worlds.active_cat_anchors.is_empty():
 		return
+	if not ResourceLoader.exists("res://assets/glb/cat_domestic_tabby.glb"):
+		push_warning("The local licensed cat pack is unavailable. Copy the authorized G06 artifact for full regression.")
+		return
 	var cat = CatCompanionScene.instantiate()
 	cat.name = "CatCompanion_" + current_world
 	add_child(cat)
@@ -247,6 +263,7 @@ func _restore_world_state_if_present(world_name: String) -> bool:
 	return cat_ok
 
 func load_world(world_name: String, with_samples: bool = true, layout_variant: String = "default", preserve_current_items: bool = false) -> void:
+	var mount_started := Time.get_ticks_usec()
 	if preserve_current_items and current_world != "":
 		_capture_current_world_state()
 	current_world = world_name
@@ -309,10 +326,18 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	if hud_layer != null:
 		_refresh_hud_lists()
+	latest_world_mount_ms = float(Time.get_ticks_usec()-mount_started)/1000.0
 
 func _process(delta: float) -> void:
 	worlds.update_environment_effects(delta, player.camera.global_position)
-	if audio_env != null:
+	var water_mix: float = 0.0
+	if worlds.reef_water != null:
+		worlds.reef_water.update_view(delta, player.camera, lighting)
+		water_mix = worlds.reef_water.water_blend
+	if player.water_recovery_notice != "" and life_ui != null:
+		life_ui.show_toast(player.water_recovery_notice)
+		player.water_recovery_notice = ""
+	if audio_env != null and (life_ui == null or not life_ui.is_pause_menu_open()):
 		var indoors = worlds.is_player_indoors(player.camera.global_position)
 		audio_env.update_environment(
 			delta,
@@ -321,7 +346,8 @@ func _process(delta: float) -> void:
 			worlds.is_front_door_open(),
 			worlds.sea_window_open,
 			worlds.hearth_enabled,
-			worlds.is_cottage_active
+			worlds.is_cottage_active,
+			water_mix
 		)
 
 	var now_usec = Time.get_ticks_usec()
@@ -362,7 +388,7 @@ func _setup_life_ui() -> void:
 		return
 	life_ui = LifeLoopUIScript.new()
 	add_child(life_ui)
-	var has_s = FileAccess.file_exists(SAVE_V2_PATH) or FileAccess.file_exists(SAVE_V2_PATH + ".bak")
+	var has_s = FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")
 	life_ui.setup(inventory, lighting.quality_tier, audio_env.master_volume, audio_env.muted, has_s)
 	life_ui.place_item_requested.connect(func(iid: String):
 		active_place_item_id = iid
@@ -379,7 +405,7 @@ func _setup_life_ui() -> void:
 	)
 	life_ui.save_game_requested.connect(func():
 		var sr = save_session_state()
-		life_ui.set_has_save(bool(sr.get("saved", false)) or FileAccess.file_exists(SAVE_V2_PATH))
+		life_ui.set_has_save(bool(sr.get("saved", false)) or FileAccess.file_exists(session_path))
 		life_ui.show_toast(str(sr.get("message", "已保存进度" if sr.get("saved", false) else "保存失败")))
 	)
 	life_ui.load_game_requested.connect(func():
@@ -412,6 +438,7 @@ func _setup_life_ui() -> void:
 	)
 	life_ui.panel_visibility_changed.connect(func(any_open: bool):
 		player.ui_input_blocked = any_open
+		audio_env.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)
@@ -441,10 +468,14 @@ func _update_contextual_crosshair_and_preview() -> void:
 			player.preview_mesh.visible = false
 
 	# Contextual prompt priority (real physics occlusion + strict facing cone!)
-	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space) if foraging != null else {}
+	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space, player.water_mode == player.WaterMode.SUBMERGED) if foraging != null else {}
 	if not ftarget.is_empty():
 		var fd = inventory.get_def(str(ftarget["item_id"]))
-		life_ui.set_prompt("[E] 拾取 %s（+%d 贝壳值）" % [str(fd.get("name", "")), int(fd.get("shellValue", 1))])
+		var action := "捕捞" if ftarget.has("water_id") else "拾取"
+		life_ui.set_prompt("[E] %s %s（+%d 贝壳值）" % [action, str(fd.get("name", "")), int(fd.get("shellValue", 1))])
+		return
+	if player.water_mode != player.WaterMode.LAND:
+		life_ui.set_prompt(player.water_notice)
 		return
 	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"], space, ray["origin"]) if foraging != null else {}
 	if not ztarget.is_empty():
@@ -479,6 +510,8 @@ func execute_trade_offer(offer_id: String) -> Dictionary:
 	return res
 
 func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vector3, simulate_spawn_fail: bool = false) -> Dictionary:
+	if player.water_mode != player.WaterMode.LAND:
+		return {"ok": false, "reason": "WATER_PLACEMENT", "message": "请返岸后摆放物品"}
 	if inventory.get_count(item_id) <= 0:
 		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
 		return {"ok": false, "reason": "NOT_OWNED_IN_INVENTORY", "message": "背包中没有该物品"}
@@ -679,7 +712,7 @@ func _atomic_write_verified_json(dst_path: String, json_str: String, simulate_wr
 
 func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dictionary:
 	_capture_current_world_state()
-	var sess_path = custom_path if custom_path != "" else SAVE_V2_PATH
+	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
 	var payload = {
@@ -790,7 +823,7 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 	return {"catRestored": cat_restored, "luminaireCount": luminaires.entries.size()}
 
 func load_session_state(custom_path: String = "") -> Dictionary:
-	var sess_path = custom_path if custom_path != "" else SAVE_V2_PATH
+	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var migrated_v1 = false
 
@@ -1019,7 +1052,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F5:
 				var sr = save_session_state()
 				if life_ui != null:
-					life_ui.set_has_save(bool(sr.get("saved", false)) or FileAccess.file_exists(SAVE_V2_PATH))
+					life_ui.set_has_save(bool(sr.get("saved", false)) or FileAccess.file_exists(session_path))
 					life_ui.show_toast(str(sr.get("message", "")))
 			KEY_F9:
 				var lr = load_session_state()
@@ -1036,13 +1069,15 @@ func _action_contextual_interact() -> void:
 		if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
 		return
 	# 2. Intertidal beach foraging pickup (occlusion + facing cone enforced!)
-	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space) if foraging != null else {}
+	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space, player.water_mode == player.WaterMode.SUBMERGED) if foraging != null else {}
 	if not ftarget.is_empty():
 		var fres = foraging.try_collect_forage_node(str(ftarget["id"]))
 		if bool(fres.get("ok", false)):
 			var msg = "拾取了 %s（当前总贝壳值: %d）" % [str(fres["name"]), int(fres["totalShellValue"])]
 			_set_status(msg)
 			if life_ui != null: life_ui.show_toast(msg)
+		return
+	if player.water_mode != player.WaterMode.LAND:
 		return
 	# 3. Travel signpost or Grocery trade counter (occlusion + distance enforced!)
 	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"], space, ray["origin"]) if foraging != null else {}
