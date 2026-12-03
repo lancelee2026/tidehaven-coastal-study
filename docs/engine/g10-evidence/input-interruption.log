@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+TE_G10_LOADING_VISIBLE_UPTIME_MS=564
+G07 Reef Canyon mounted: 113 bank, bed and ecology nodes
+TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=3777 gpu=Apple M4 (Apple9)
+G07_STEP intro_presented { "pass": true, "pos": [-5.03000020980835, 2.6800000667572, -0.9200000166893], "world": "town", "water": 0, "elapsed_ms": 85.55, "mount_ms": 3500.843 }
+G07_STEP intro_skips_to_controls { "pass": true, "pos": [-5.03000020980835, 2.6800000667572, -0.9200000166893], "world": "town", "water": 0, "elapsed_ms": 323.308, "mount_ms": 3500.843 }
+G07_STEP reef_loaded { "pass": true, "pos": [-5.03000020980835, 2.6800000667572, -0.9200000166893], "world": "town", "water": 0, "elapsed_ms": 323.38, "mount_ms": 3500.843 }
+G07_STEP front_door_used { "pass": true, "pos": [-6.46234273910522, 2.6800000667572, -1.14564287662506], "world": "town", "water": 0, "elapsed_ms": 859.963, "mount_ms": 3500.843 }
+G07_STEP left_default_house { "pass": true, "pos": [-6.60736656188965, 2.42548799514771, 4.00472068786621], "world": "town", "water": 0, "elapsed_ms": 2741.644, "mount_ms": 3500.843 }
+G07_STEP speaks_grocery_keeper { "pass": true, "pos": [1.77759230136871, 3.00022292137146, -20.89670753479], "world": "town", "water": 0, "elapsed_ms": 15626.242, "mount_ms": 3500.843 }
+G07_STEP speaks_cafe_keeper { "pass": true, "pos": [1.75147867202759, 3.25035548210144, -15.100227355957], "world": "town", "water": 0, "elapsed_ms": 25127.281, "mount_ms": 3500.843 }
+G07_STEP speaks_bay_fisher { "pass": true, "pos": [5.18112659454346, 3.02979445457458, -23.7022438049316], "world": "town", "water": 0, "elapsed_ms": 30134.308, "mount_ms": 3500.843 }
+G07_STEP refusal_has_no_penalty { "pass": true, "pos": [5.18112659454346, 3.02979445457458, -23.7022438049316], "world": "town", "water": 0, "elapsed_ms": 30342.757, "mount_ms": 3500.843 }
+G07_STEP free_ending_without_economy { "pass": true, "pos": [-6.50774908065796, 2.68012928962708, -1.00246167182922], "world": "town", "water": 0, "elapsed_ms": 45661.181, "mount_ms": 3500.843 }
+G07_STEP ending_returns_control { "pass": true, "pos": [-6.50774908065796, 2.68012928962708, -1.00246167182922], "world": "town", "water": 0, "elapsed_ms": 45826.098, "mount_ms": 3500.843 }
+G07_STEP reef_loaded { "pass": true, "pos": [-6.50774908065796, 2.68012928962708, -1.00246167182922], "world": "town", "water": 0, "elapsed_ms": 45961.7, "mount_ms": 3500.843 }
+G07_STEP front_door_used { "pass": true, "pos": [-6.50774908065796, 2.68012928962708, -1.00246167182922], "world": "town", "water": 0, "elapsed_ms": 45961.782, "mount_ms": 3500.843 }
+G07_STEP left_default_house { "pass": true, "pos": [-6.6131477355957, 2.41818642616272, 4.10009527206421], "world": "town", "water": 0, "elapsed_ms": 47842.263, "mount_ms": 3500.843 }
+G07_STEP surface_swim { "pass": true, "pos": [13.1868343353271, -0.39584743976593, 9.99950122833252], "world": "town", "water": 1, "elapsed_ms": 55159.406, "mount_ms": 3500.843 }
+G07_STEP capture_reef_canyon_conch_01_0 { "pass": true, "pos": [37.8939933776855, -2.85475587844849, 10.8146152496338], "world": "town", "water": 2, "elapsed_ms": 63458.915, "mount_ms": 3500.843 }
+G07_STEP capture_reef_canyon_cucumber_01_0 { "pass": true, "pos": [39.6995887756348, -3.02495360374451, 8.47405529022217], "world": "town", "water": 2, "elapsed_ms": 64842.219, "mount_ms": 3500.843 }
+G07_STEP return_edge_crossed { "pass": true, "pos": [-0.80914092063904, 2.56570100784302, 3.66819620132446], "world": "town", "water": 0, "elapsed_ms": 85894.379, "mount_ms": 3500.843 }
+G07_STEP speaks_bay_fisher { "pass": true, "pos": [7.22344875335693, 1.84283363819122, -23.8212585449219], "world": "town", "water": 0, "elapsed_ms": 97190.152, "mount_ms": 3500.843 }
+G07_STEP preexisting_forage_satisfies_optional_quest { "pass": true, "pos": [7.22344875335693, 1.84283363819122, -23.8212585449219], "world": "town", "water": 0, "elapsed_ms": 97486.846, "mount_ms": 3500.843 }
+G08 blocked before (5.18, 0.0, -17.7) at (6.307734, 1.457411, -21.0471)

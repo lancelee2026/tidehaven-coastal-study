@@ -18,6 +18,7 @@ const CJK_FONT_PATH := "res://assets/fonts/NotoSansSC-Regular.otf"
 
 var world_loader = null
 var inventory: InventorySystem = null
+var observer: CharacterBody3D
 var forage_nodes: Array = [] # [{id, item_id, node, body, shape, pos}]
 var interact_zones: Array = [] # [{id, kind, label, pos, radius, body}]
 var pickup_sfx: AudioStreamPlayer = null
@@ -185,7 +186,7 @@ func _mount_reef_foraging() -> void:
 		forage_nodes.append({
 			"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
 			"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
-			"pos": pos, "aim_height": 0.12, "one_time": true,
+			"pos": pos, "aim_height": 0.12, "renewal": reef.survey.get("renewal", {}),
 		})
 	refresh_forage_visibility()
 
@@ -357,7 +358,12 @@ func refresh_forage_visibility() -> void:
 		return
 	var now_sec = Time.get_unix_time_from_system()
 	for rec in forage_nodes:
-		var avail = inventory.is_forage_available(str(rec["id"]), now_sec, bool(rec.get("one_time", false)))
+		var avail: bool
+		if rec.has("renewal"):
+			var away: bool = is_instance_valid(observer) and observer.water_mode == observer.WaterMode.LAND and observer.global_position.distance_to(rec.pos) > float(rec.renewal.get("distance", 22.0))
+			avail = inventory.update_renewable(rec.id, float(rec.renewal.get("seconds",55.0)), away)
+		else:
+			avail = inventory.is_forage_available(rec.id, now_sec)
 		if is_instance_valid(rec["node"]):
 			rec["node"].visible = avail
 		if is_instance_valid(rec["shape"]):
@@ -389,7 +395,7 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 	var best_score = 999.0
 	var ad = aim_dir.normalized()
 	for rec in forage_nodes:
-		if not inventory.is_forage_available(str(rec["id"]), now_sec, bool(rec.get("one_time", false))):
+		if not (inventory.renewable_available(rec.id) if rec.has("renewal") else inventory.is_forage_available(rec.id, now_sec)):
 			continue
 		var in_reef: bool = rec.has("water_id")
 		if in_reef != underwater:
@@ -439,7 +445,7 @@ func try_collect_forage_node(node_id: String) -> Dictionary:
 	if rec.is_empty():
 		return {"ok": false, "reason": "NOT_FOUND"}
 	var now_sec = Time.get_unix_time_from_system()
-	var res = inventory.record_forage_pickup(node_id, str(rec["item_id"]), now_sec, bool(rec.get("one_time", false)))
+	var res := inventory.collect_renewable(node_id, rec.item_id, float(rec.renewal.get("seconds",55.0))) if rec.has("renewal") else inventory.record_forage_pickup(node_id, rec.item_id, now_sec)
 	if bool(res.get("ok", false)):
 		rec["node"].visible = false
 		rec["shape"].disabled = true

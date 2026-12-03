@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "introduction": {
+    "id":"arrival_letter", "title":"给自己放个假",
+    "text":"离开城市前，工位上的东西只装了半个纸箱。公司把原来的活并进自动化流程，剩下的人换了岗位。轮到我选的时候，我想起了这把旧钥匙。\n\n窗外有潮声。纸箱可以明天再拆。",
+    "read":"把钥匙收好", "skip":"略过，去看看海"
+  },
+  "locations": ["cottage", "cafe_wharf", "grocery_harbor", "headland.view", "east_wharf.embark", "town_street"],
+  "chapters": [
+    {"id":"give_yourself_a_break","title":"给自己放个假","when":{"any":["arrive:town_street","cat:companion","talk:*"]}},
+    {"id":"meet_the_neighbors","title":"认识这里的人","when":{"all":["talk:cafe_keeper","talk:grocery_keeper","talk:bay_fisher"]}},
+    {"id":"the_first_small_thing","title":"海边的第一件小东西","when":{"any":["arrive:cottage","cat:companion","place:*"]}}
+  ],
+  "ending": {"title":"海边的第一件小东西","text":"这里的事不用一口气做完。门外的脚步声渐远，屋里还留着一盏灯。\n\n明天想去哪里，明天再想。", "close":"继续海边生活"},
+  "trackedEvents":["arrive:cottage","arrive:town_street","talk:cafe_keeper","talk:grocery_keeper","talk:bay_fisher","talk:*","cat:companion","place:*","trade:*","forage:*","choice:*"]
+}

@@ -71,6 +71,11 @@
       "halfWidth": 0.95,
       "points": [
         [
+          -5.95,
+          2.41,
+          4.12
+        ],
+        [
           -4.9,
           2.52,
           4.1
@@ -328,8 +333,8 @@
       "id": "reef_canyon",
       "kind": "water",
       "survey": "res://assets/reef/reef-canyon-waters.json",
-      "policy": "once_per_save",
-      "spawnIdentity": "existing_stable_id"
+      "policy": "simulated_renewal",
+      "spawnIdentity": "existing_stable_id_plus_generation"
     },
     {
       "id": "cottage_intertidal",

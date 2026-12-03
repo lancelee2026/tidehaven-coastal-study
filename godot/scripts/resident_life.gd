@@ -1,11 +1,12 @@
 extends Node3D
 ## Data defines performers, dialogue graphs, and quest rules. Inventory owns all item mutations.
 
+const Story = preload("res://scripts/coastal_story.gd")
 const Actor = preload("res://scripts/resident_actor.gd")
 const SPEC_PATH := "res://assets/data/residents.json"
 const GRAPH_PATH := "res://assets/data/resident_dialogue.json"
 const EFFECTS := ["", "close", "shop", "accept", "claim"]
-const CONDITIONS := ["", "available", "active", "ready", "completed"]
+const CONDITIONS := ["", "available", "active", "ready", "completed", "knows_resident"]
 var host: Node3D
 var specs: Dictionary = {}
 var nodes: Dictionary = {}
@@ -19,9 +20,12 @@ var active_node := ""
 var known_before := false
 var actor_limit := 3
 var available := false
+var story := Story.new()
+var relationship_tags: Array[String] = ["met"]
 
 func setup(scene_host: Node3D) -> void:
 	host = scene_host
+	story.setup()
 	var residents: Variant = _read(SPEC_PATH)
 	var graph: Variant = _read(GRAPH_PATH)
 	if residents is Dictionary and graph is Dictionary and verify_definitions(residents, graph):
@@ -49,9 +53,11 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 	var candidate_specs := _index(residents.get("residents"))
 	var candidate_nodes := _index(graph.get("nodes"))
 	var candidate_quests := _index(graph.get("quests"))
-	if residents.get("version") != 1 or graph.get("version") != 1 or candidate_specs.is_empty() or candidate_nodes.is_empty() or candidate_quests.is_empty():
+	if residents.get("version") != 1 or graph.get("version") not in [1.0,2.0] and graph.get("version") not in [1,2] or candidate_specs.is_empty() or candidate_nodes.is_empty() or candidate_quests.is_empty():
 		return false
 	var world = _read("res://assets/data/worlds/coastal_town_01.json")
+	var reef = _read("res://assets/reef/reef-canyon-waters.json")
+	var forage_ids: Array = reef.spawns.map(func(spawn): return spawn.id)
 	var known_buildings: Array = world["buildings"].map(func(building): return building["instanceId"])
 	for spec in candidate_specs.values():
 		if not candidate_nodes.has(spec.get("dialogue")) or candidate_nodes[spec["dialogue"]].get("speaker") != spec["id"] or not spec.get("route") is Array or spec["route"].size() < 2:
@@ -66,12 +72,28 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 				return false
 			if waypoint.has("door") and (building == "" or not str(waypoint["door"]).begins_with(str(building) + ".door.")):
 				return false
+	var tags: Array[String] = ["met"]
 	for quest in candidate_quests.values():
-		if not candidate_specs.has(quest.get("giver")) or quest.get("optional") != true or not quest.get("evidence") is Array or quest["evidence"].is_empty() or host.inventory.get_def(str(quest.get("reward", ""))).is_empty():
+		if not candidate_specs.has(quest.get("giver")) or quest.get("optional") != true or not quest.get("evidence") is Array or quest.evidence.is_empty():
 			return false
-		for event_id in quest["evidence"]:
-			if not event_id is String or not event_id.begins_with("reef_canyon_"):
+		var item = quest.get("reward", "")
+		if not item is String or (item != "" and host.inventory.get_def(item).is_empty()):
+			return false
+		if graph.get("version") == 1:
+			quest.evidence = quest.evidence.map(func(id): return "forage:" + str(id))
+		for key in quest.evidence:
+			if not Story.event_key_is_valid(key):
 				return false
+			if key.begins_with("forage:"):
+				if key.get_slice(":", 1) not in forage_ids and not story.tracked.has(key):
+					return false
+			elif not story.tracked.has(key):
+				return false
+		var tag = quest.get("relationshipTag", "")
+		if not tag is String or (tag != "" and not tag.is_valid_identifier()):
+			return false
+		if tag != "" and tag not in tags:
+			tags.append(tag)
 	for row in candidate_nodes.values():
 		if not candidate_specs.has(row.get("speaker")) or not row.get("text") is String or not row.get("choices") is Array or row["choices"].is_empty():
 			return false
@@ -83,18 +105,47 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 			var next = choice.get("next", "")
 			var effect = choice.get("effect", "")
 			var condition = choice.get("when", "")
-			if effect not in EFFECTS or condition not in CONDITIONS or (effect == "" and next == ""):
+			if effect not in EFFECTS or condition not in CONDITIONS or (effect in ["", "accept", "claim"] and next == ""):
 				return false
 			if next != "" and (not candidate_nodes.has(next) or candidate_nodes[next].get("speaker") != row["speaker"]):
 				return false
-			if effect in ["accept", "claim"] or condition != "":
+			if condition == "knows_resident" and not candidate_specs.has(choice.get("resident")):
+				return false
+			if effect in ["accept", "claim"] or condition not in ["", "knows_resident"]:
 				var quest_id = choice.get("quest")
 				if not candidate_quests.has(quest_id) or candidate_quests[quest_id].get("giver") != row["speaker"]:
 					return false
+	if not _validate_graph_paths(candidate_specs, candidate_nodes):
+		return false
+	relationship_tags = tags
 	specs = candidate_specs
 	nodes = candidate_nodes
 	quests = candidate_quests
 	return true
+
+func _validate_graph_paths(people: Dictionary, graph: Dictionary) -> bool:
+	var reached := {}
+	var exits := {}
+	var queue: Array = people.values().map(func(spec): return spec.dialogue)
+	while not queue.is_empty():
+		var id: String = queue.pop_back()
+		if reached.has(id):
+			continue
+		reached[id] = true
+		if not graph[id].choices.any(func(choice): return choice.get("when", "") == ""):
+			return false
+		for choice in graph[id].choices:
+			if choice.has("next"):
+				queue.append(choice.next)
+			if choice.get("effect") in ["close", "shop"] and choice.get("when", "") == "":
+				exits[id] = true
+	if reached.size() != graph.size():
+		return false
+	for pass_index in graph.size():
+		for id in graph:
+			if graph[id].choices.any(func(choice): return choice.get("when", "") == "" and exits.has(choice.get("next"))):
+				exits[id] = true
+	return exits.size() == graph.size()
 
 func _vector_is_valid(value: Variant) -> bool:
 	return value is Array and value.size() == 3 and value.all(func(x): return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and absf(float(x)) <= 500.0)
@@ -127,6 +178,9 @@ func mount(town: Node3D) -> void:
 		if not actor.setup(spec, points, host.worlds, host.player, asset):
 			actor.free()
 			continue
+		if spec.has("shelterPoint"):
+			var point: Dictionary = spec.shelterPoint
+			actor.shelter_point = town.local_to_world(point.building, _point(point.local))
 		add_child(actor)
 		if poses.has(id):
 			actor.restore(poses[id])
@@ -147,7 +201,9 @@ func begin_dialogue(id: String) -> void:
 	active_id = id
 	active_node = specs[id]["dialogue"]
 	known_before = relationships.has(id)
-	relationships[id] = "met"
+	if not known_before:
+		relationships[id] = ["met"]
+	story.record("talk", id)
 	actors[id].talking = true
 	_render()
 
@@ -161,12 +217,19 @@ func _phase(id: String) -> String:
 	return progress.get(id, {}).get("phase", "available")
 
 func _ready_for_claim(id: String) -> bool:
-	return _phase(id) == "active" and quests[id]["evidence"].any(func(event_id): return host.inventory.collected_forage.has(event_id))
+	return _phase(id) == "active" and quests[id]["evidence"].any(_has_event)
+
+func _has_event(key: String) -> bool:
+	if story.facts.has(key):
+		return true
+	return key.begins_with("forage:") and host.inventory.collected_forage.has(key.get_slice(":", 1))
 
 func _shown(choice: Dictionary) -> bool:
 	var condition: String = choice.get("when", "")
 	if condition == "":
 		return true
+	if condition == "knows_resident":
+		return relationships.has(choice["resident"])
 	var id: String = choice["quest"]
 	return _ready_for_claim(id) if condition == "ready" else _phase(id) == condition
 
@@ -187,6 +250,7 @@ func _choose(from_node: String, choice: Dictionary) -> void:
 		return
 	var effect: String = choice.get("effect", "")
 	var id: String = choice.get("quest", "")
+	story.record("choice", from_node)
 	match effect:
 		"close":
 			host.life_ui.close_all_panels()
@@ -218,37 +282,53 @@ func commit_reward(id: String, save_path: String = "", failure_options: Dictiona
 	var snapshot: Dictionary = host.inventory.snapshot_state()
 	var item: String = quests[id]["reward"]
 	var token := reward_id(id)
-	if not host.inventory.add_item(item, 1, {"instanceId":token}).ok:
+	if item != "" and not host.inventory.add_item(item, 1, {"instanceId":token}).ok:
 		return {"ok":false,"message":"背包里的这类物品已满。腾出位置后还可以来领。"}
+	var giver: String = quests[id].giver
+	var previous_tags: Array = relationships.get(giver, ["met"]).duplicate()
+	var tag: String = quests[id].get("relationshipTag", "")
+	if tag != "" and tag not in previous_tags:
+		relationships[giver] = previous_tags + [tag]
 	progress[id] = {"phase":"completed", "rewardId":token}
 	var saved: Dictionary = host.save_session_state(save_path, failure_options)
 	if not saved.saved:
 		push_warning("Resident reward transaction rolled back: " + str(saved.get("reason", "")))
 		host.inventory.restore_snapshot(snapshot)
+		relationships[giver] = previous_tags
 		progress[id] = {"phase":"active"}
 		return {"ok":false,"message":"奖励未保存，请重试。"}
-	return {"ok":true,"message":"收下了小杯，进度已保存。"}
+	return {"ok":true,"message":str(quests[id].get("rewardText", "进度已保存。"))}
 
 func reset() -> void:
 	end_dialogue()
 	relationships.clear()
 	progress.clear()
 	poses.clear()
+	story.reset()
 
 func serialize() -> Dictionary:
 	var latest := poses.duplicate(true)
 	for id in actors:
 		latest[id] = actors[id].snapshot()
-	return {"version":1,"relationships":relationships.duplicate(true),"quests":progress.duplicate(true),"poses":latest}
+	return {"version":2,"relationships":relationships.duplicate(true),"quests":progress.duplicate(true),"poses":latest,"story":story.serialize()}
 
 func validate(value: Variant) -> bool:
-	if not value is Dictionary or value.get("version") != 1:
+	if not value is Dictionary or float(value.get("version", 0)) not in [1.0, 2.0]:
 		return false
 	for section in ["relationships", "quests", "poses"]:
 		if not value.get(section) is Dictionary:
 			return false
+	var legacy: bool = int(value.version) == 1
+	if not legacy and not story.validate(value.get("story")):
+		return false
 	for id in value.relationships:
-		if not specs.has(id) or value.relationships[id] != "met":
+		var tags = value.relationships[id]
+		if not specs.has(id):
+			return false
+		if legacy:
+			if tags != "met":
+				return false
+		elif not tags is Array or not "met" in tags or not tags.all(func(tag): return tag in relationship_tags) or tags.size() > relationship_tags.size():
 			return false
 	for id in value.quests:
 		var record = value.quests[id]
@@ -270,6 +350,10 @@ func validate(value: Variant) -> bool:
 func restore(saved: Dictionary) -> void:
 	reset()
 	relationships = saved.get("relationships", {}).duplicate(true)
+	for id in relationships:
+		if relationships[id] is String and relationships[id] == "met":
+			relationships[id] = ["met"]
+	story.restore(saved.get("story", {}))
 	progress = saved.get("quests", {}).duplicate(true)
 	poses = saved.get("poses", {}).duplicate(true)
 	for id in actors:

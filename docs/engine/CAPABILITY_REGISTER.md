@@ -93,3 +93,14 @@
 | 公共空间运行 | 既有建筑实例、门联动、物理避障，待多角色扩展和动态阴影门禁 | PARTIAL |
 
 [预登记](TE-G09-PREREGISTRATION.md) · [接力](../../handoff/TE-G09_RESUME.md) · [资产许可](../../godot/assets/residents/LICENSES.md)
+
+## G10 序章与持续海边生活
+
+| 能力 | 实现 | 状态 |
+|---|---|---|
+| 三幕序章、自由收束 | 数据定义章节与可跳过读信，任意居民次序，零交易也能收束 | PARTIAL |
+| 公共剧情事件与关系 | 成功业务事件、有限聚合、标签关系、G09 v1 只读迁移 | PARTIAL |
+| 最小浅礁再生 | 正常模拟时钟、离水远离、稳定点位和代次、原交易和事务 | PARTIAL |
+| 第一帧加载提示与避雨 | 原生启动 UI 与数据避雨点，性能历史门槛继续保留 | PARTIAL |
+
+[预登记](TE-G10-PREREGISTRATION.md) · [序章](../narrative/TE-G10_PROLOGUE.md) · [接力](../../handoff/TE-G10_RESUME.md)

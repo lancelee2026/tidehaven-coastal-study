@@ -1,0 +1,19 @@
+{
+  "build": "te-g10-coastal-life-01",
+  "checks": {
+    "definitions_loaded": true,
+    "duplicate_economic_grant_rejected": true,
+    "first_generation": true,
+    "full_reward_stack_unchanged": true,
+    "g09_legacy_has_no_intro_replay_or_repeat_reward": true,
+    "invalid_dialogue_link_rejected": true,
+    "invalid_event_rejected": true,
+    "never_regenerates_in_view": true,
+    "regenerates_when_away": true,
+    "reward_write_failure_rolls_back": true,
+    "second_generation_preserves_first_evidence": true,
+    "successful_atomic_reward_and_duplicate_guard": true,
+    "truncated_primary_recovers_reward_from_backup": true
+  },
+  "kind": "isolated transaction fixture"
+}

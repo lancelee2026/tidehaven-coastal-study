@@ -18,6 +18,8 @@ var talking := false
 var state := "activity"
 var arrivals := 0
 var meters := 0.0
+var shelter_point := Vector3.INF
+var sheltering := false
 
 func setup(spec: Dictionary, points: Array[Vector3], loader: Node3D, observer: Node3D, asset: PackedScene) -> bool:
 	specification = spec
@@ -67,6 +69,8 @@ func _physics_process(delta: float) -> void:
 		state = "conversation"
 		_face(delta, player.global_position - global_position)
 		_play(&"Talk")
+	elif _seek_shelter(delta):
+		pass
 	elif recovery > 0.0:
 		recovery -= delta
 		state = "blocked"
@@ -93,6 +97,38 @@ func _physics_process(delta: float) -> void:
 			recovery = 3.0
 			direction *= -1
 			target = clampi(target + direction, 0, route.size() - 1)
+
+func _seek_shelter(delta: float) -> bool:
+	var rain: bool = specification.get("shelterAtStart", false) and world.lighting.current_weather != "day"
+	if not rain:
+		if sheltering:
+			sheltering = false
+			target = 0
+			dwell = 0.0
+		return false
+	if target == route.size()-1:
+		dwell = 0.0
+		direction = -1
+		target = route.size()-2
+		return false
+	if target != 0 or (dwell <= 0.0 and not sheltering):
+		return false
+	sheltering = true
+	state = "shelter"
+	if shelter_point.is_finite():
+		var to_shelter := shelter_point - global_position
+		to_shelter.y = 0.0
+		if to_shelter.length() > 0.25:
+			var step := to_shelter.normalized() * float(specification.speed)
+			if not test_move(global_transform, step * 0.18):
+				velocity.x = step.x
+				velocity.z = step.z
+				_face(delta,step)
+				_play(&"Walk")
+				return true
+	_play(&"Idle")
+	return true
+
 
 func _move_toward_route(delta: float) -> void:
 	state = "travel"
@@ -136,3 +172,4 @@ func restore(saved: Dictionary) -> void:
 	talking = false
 	blocked = 0.0
 	recovery = 0.0
+	sheltering = false

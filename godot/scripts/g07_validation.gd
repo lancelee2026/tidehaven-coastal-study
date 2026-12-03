@@ -27,7 +27,7 @@ func start_g07(request: String, p_host) -> void:
 	var index := opts.find("--g07-evidence")
 	if index >= 0 and index + 1 < opts.size():
 		district = opts[index + 1]
-	capture_video = opts.has("--g07-video") and check_mode in ["g07_input","g08_input"]
+	capture_video = opts.has("--g07-video") and check_mode in ["g07_input","g08_input","g10_route"]
 	DirAccess.make_dir_recursive_absolute(district)
 	call_deferred("_run")
 

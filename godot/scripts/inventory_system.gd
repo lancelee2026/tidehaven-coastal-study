@@ -19,6 +19,8 @@ var forage_respawn_sec: float = 180.0
 var stacks: Dictionary = {}
 var stored_instance_meta: Dictionary = {}
 var collected_forage: Dictionary = {}
+var renewable: Dictionary = {}
+var simulated_seconds := 0.0
 var stats: Dictionary = {
 	"foragedCount": 0,
 	"tradesCompleted": 0,
@@ -40,6 +42,8 @@ func reset_new_game() -> void:
 	stacks.clear()
 	stored_instance_meta.clear()
 	collected_forage.clear()
+	renewable.clear()
+	simulated_seconds = 0.0
 	for k in stats.keys():
 		stats[k] = 0
 
@@ -48,6 +52,7 @@ func snapshot_state() -> Dictionary:
 		"stacks": stacks.duplicate(true),
 		"stored_instance_meta": stored_instance_meta.duplicate(true),
 		"collected_forage": collected_forage.duplicate(true),
+		"renewable": renewable.duplicate(true), "simulated_seconds":simulated_seconds,
 		"stats": stats.duplicate(true),
 	}
 
@@ -55,6 +60,8 @@ func restore_snapshot(snap: Dictionary) -> void:
 	stacks = snap.get("stacks", {}).duplicate(true)
 	stored_instance_meta = snap.get("stored_instance_meta", {}).duplicate(true)
 	collected_forage = snap.get("collected_forage", {}).duplicate(true)
+	renewable = snap.get("renewable", {}).duplicate(true)
+	simulated_seconds = snap.get("simulated_seconds", 0.0)
 	stats = snap.get("stats", {}).duplicate(true)
 
 func get_def(item_id: String) -> Dictionary:
@@ -150,6 +157,33 @@ func is_forage_available(node_id: String, now_sec: float, one_time: bool = false
 	if not collected_forage.has(node_id):
 		return true
 	return not one_time and (now_sec - float(collected_forage[node_id])) >= forage_respawn_sec
+
+func update_renewable(node_id: String, recovery_seconds: float, away: bool) -> bool:
+	if not renewable.has(node_id):
+		if not collected_forage.has(node_id):
+			return true
+		# A G07–G09 capture remains collected until a real simulation cycle has passed.
+		renewable[node_id] = {"generation":1,"nextAt":simulated_seconds + recovery_seconds,"available":false}
+	var record: Dictionary = renewable[node_id]
+	if away and not record.available and simulated_seconds >= float(record.nextAt):
+		record.available = true
+	return record.available
+
+func renewable_available(node_id: String) -> bool:
+	return renewable[node_id].available if renewable.has(node_id) else not collected_forage.has(node_id)
+
+func collect_renewable(node_id: String, item_id: String, recovery_seconds: float) -> Dictionary:
+	if not renewable_available(node_id):
+		return {"ok":false,"reason":"ALREADY_COLLECTED"}
+	var grant := add_item(item_id)
+	if not grant.ok:
+		return grant
+	var generation := int(renewable.get(node_id, {}).get("generation", 0)) + 1
+	renewable[node_id] = {"generation":generation,"nextAt":simulated_seconds + recovery_seconds,"available":false}
+	if not collected_forage.has(node_id):
+		collected_forage[node_id] = Time.get_unix_time_from_system()
+	stats["foragedCount"] = int(stats["foragedCount"]) + 1
+	return {"ok":true,"node_id":node_id,"item_id":item_id,"generation":generation,"name":get_def(item_id).name,"totalShellValue":get_total_shell_value()}
 
 func solve_exact_payment(cost: int) -> Dictionary:
 	# Bounded exact subset-sum DP over owned resource denominations (preferring higher-value items first).
@@ -312,6 +346,23 @@ func validate_serialized_dict(data: Variant) -> Dictionary:
 		var max_s = int(items_def[sk].get("stackMax", 99))
 		if iv > max_s:
 			return {"valid": false, "reason": "EXCEEDS_STACK_MAX:" + sk}
+	var clock = data.get("simulatedSeconds", 0.0)
+	if typeof(clock) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(clock)) or clock < 0:
+		return {"valid":false,"reason":"INVALID_SIMULATION_CLOCK"}
+	var records = data.get("renewable", {})
+	if not records is Dictionary or records.size() > 256:
+		return {"valid":false,"reason":"INVALID_RESOURCE_CYCLES"}
+	var history = data.get("collectedForage", {})
+	if not history is Dictionary:
+		return {"valid":false,"reason":"INVALID_FORAGE_HISTORY"}
+	for id in records:
+		var record = records[id]
+		if not id.is_valid_identifier() or not history.has(id) or not record is Dictionary or not record.get("available") is bool:
+			return {"valid":false,"reason":"INVALID_RESOURCE_RECORD"}
+		var next_at = record.get("nextAt")
+		var generation = record.get("generation")
+		if typeof(next_at) not in [TYPE_FLOAT,TYPE_INT] or typeof(generation) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(float(next_at)) or next_at < 0 or generation < 1 or generation > 1000000000 or generation != floor(float(generation)) or (record.available and next_at > clock):
+			return {"valid":false,"reason":"INVALID_RESOURCE_GENERATION"}
 	return {"valid": true}
 
 func serialize() -> Dictionary:
@@ -319,6 +370,7 @@ func serialize() -> Dictionary:
 		"stacks": stacks.duplicate(true),
 		"storedInstanceMeta": stored_instance_meta.duplicate(true),
 		"collectedForage": collected_forage.duplicate(true),
+		"renewable":renewable.duplicate(true),"simulatedSeconds":simulated_seconds,
 		"stats": stats.duplicate(true),
 	}
 
@@ -338,6 +390,8 @@ func deserialize(data: Dictionary) -> void:
 	var cf = data.get("collectedForage", {})
 	if cf is Dictionary:
 		collected_forage = cf.duplicate(true)
+	renewable = data.get("renewable", {}).duplicate(true)
+	simulated_seconds = float(data.get("simulatedSeconds", 0.0))
 	var sd = data.get("stats", {})
 	if sd is Dictionary:
 		for k in stats.keys():

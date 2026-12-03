@@ -1,0 +1,48 @@
+{
+  "build": "te-g10-coastal-life-01",
+  "sourceCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
+  "localArtifacts": {
+    "macOS_PCK": {
+      "path": "dist/g10-v1/Tidehaven-TE-G10-macOS.app/Contents/Resources/Tidehaven TE-G10.pck",
+      "bytes": 249612628,
+      "sha256": "13e81deaae41414bd4987ab6526fc4a65183e2aa13ee3cb17baea6d33979fb08"
+    },
+    "windows": {
+      "path": "dist/g10-v1/Tidehaven-TE-G10-Windows.exe",
+      "bytes": 358881120,
+      "sha256": "f5297b4dbbce145492d9d5b844f0aaf8ffc40d79d15eb78de575c5d8f5abc66c"
+    },
+    "video": {
+      "path": "dist/g10-v1/TE-G10-海边生活序章.mp4",
+      "bytes": 47590550,
+      "sha256": "ca6414d3ecf32edbd5e40c5a577150aa28955943bb5e092b7c6e56beb8a9580f"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "handoff/screenshots/te-g10/01-free-ending.jpg",
+      "bytes": 243082,
+      "sha256": "72aa7e4aca0d2193f7176aac738055d83d5a6d3ce311614db6adcd11838597d4"
+    },
+    {
+      "path": "handoff/screenshots/te-g10/02-resident-dialogue.jpg",
+      "bytes": 170420,
+      "sha256": "f624fde6934acd33a7756b9631d6fdbb8b9678ad87335d28d6bd06e87af9bcb3"
+    },
+    {
+      "path": "handoff/screenshots/te-g10/03-renewable-catch.jpg",
+      "bytes": 307055,
+      "sha256": "2fa1ba8175eaa180b51f65c5c4da04c0481c014347e491e755b08b94940ec4cb"
+    },
+    {
+      "path": "handoff/screenshots/te-g10/04-rain-and-home.jpg",
+      "bytes": 190327,
+      "sha256": "fe5fbe78acbd7ae52ea00b1a53fd1be123e046ac2278f8900a89dddc9e372dbb"
+    },
+    {
+      "path": "handoff/screenshots/te-g10/05-restarted-progress.jpg",
+      "bytes": 386536,
+      "sha256": "bfa7b7700881cf094a2f93d22a2755ee7a01d88814b83ba8fcbe7019c4984913"
+    }
+  ]
+}

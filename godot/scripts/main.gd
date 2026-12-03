@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g09-resident-foundation-02"
+const G07_BUILD := "te-g10-coastal-life-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -40,6 +40,10 @@ var inventory: InventorySystem
 var foraging: ShoreForaging
 var residents: ResidentLife
 var life_ui: LifeLoopUI
+var story_modal := ""
+var ending_still_seconds := 0.0
+var last_story_location := ""
+var play_story := false
 var cat_companion = null
 var cat_enabled: bool = true
 var cat_mount_in_non_cottage: bool = false
@@ -113,6 +117,7 @@ func _ready() -> void:
 	foraging.setup(worlds, inventory)
 
 	player = PlayerControllerScript.new()
+	foraging.observer = player
 	player.world_loader_ref = worlds
 	add_child(player)
 	player.bind_held_flashlight_contract(luminaires)
@@ -142,6 +147,8 @@ func _ready() -> void:
 		elif args[i] == "--g06-real-input": run_mode = "g06_real_input"
 		elif args[i] == "--g06-capture-video": run_mode = "g06_capture_video"
 		elif args[i] == "--g06-before-after": run_mode = "g06_before_after"
+		elif OS.is_debug_build() and args[i] == "--g10-qa-slot" and i + 1 < args.size() and args[i + 1].begins_with("/tmp/"):
+			session_path = args[i + 1]
 		elif OS.is_debug_build() and args[i] == "--resident-count" and i + 1 < args.size(): resident_limit = clampi(int(args[i + 1]), 0, 3)
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
 		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
@@ -150,6 +157,7 @@ func _ready() -> void:
 		elif args[i] == "--dev-tools": dev_tools_enabled = true
 		elif args[i] == "--qa-bridge": qa_bridge_enabled = true
 
+	play_story = run_mode == "interactive" and not OS.has_feature("web")
 	if start_world == "":
 		start_world = "town" if run_mode == "interactive" or run_mode.begins_with("g08_") else "cottage"
 	if run_mode.begins_with("g08_"):
@@ -208,6 +216,8 @@ func _ready() -> void:
 			_build_hud()
 		_setup_life_ui()
 		_refresh_hud_lists()
+		if play_story and (FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")):
+			residents.story.intro = "legacy"
 		if OS.has_feature("web") and qa_bridge_enabled:
 			_setup_web_bridge()
 
@@ -287,6 +297,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 		_capture_current_world_state()
 	residents.unmount()
 	current_world = world_name
+	last_story_location = ""
 	active_place_item_id = ""
 	_despawn_cat()
 	luminaires.clear_all()
@@ -351,6 +362,10 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	latest_world_mount_ms = float(Time.get_ticks_usec()-mount_started)/1000.0
 
 func _process(delta: float) -> void:
+	if life_ui == null or not life_ui.any_panel_open():
+		inventory.simulated_seconds += delta
+	if play_story and life_ui != null:
+		_tick_story(delta)
 	worlds.update_environment_effects(delta, player.camera.global_position)
 	var water_mix: float = 0.0
 	if worlds.reef_water != null:
@@ -405,6 +420,52 @@ func _process(delta: float) -> void:
 			fps, wall_ms, cpu_ms, int(calls)
 		]
 
+func _tick_story(delta: float) -> void:
+	if worlds.town == null or life_ui.any_panel_open() or residents.story.data.is_empty():
+		return
+	var story = residents.story
+	if story.intro == "pending":
+		var card: Dictionary = story.data.introduction
+		story_modal = "introduction"
+		life_ui.present_dialogue(card.title, card.text, [card.read, card.skip], [_dismiss_intro.bind("read"), _dismiss_intro.bind("skipped")])
+		return
+	if Engine.get_process_frames() % 12 == 0 and player.water_mode == player.WaterMode.LAND:
+		var location: String = worlds.town.building_at(player.global_position)
+		if location == "":
+			location = "town_street"
+			for point in worlds.town.data.semanticPoints:
+				if point.has("at") and str(point.id) in story.data.locations and player.global_position.distance_to(worlds.town.vector(point.at)) < 1.6:
+					location = point.id
+					break
+		if location != last_story_location:
+			last_story_location = location
+			story.record("arrive", location)
+	if story.change_title != "":
+		life_ui.show_toast(story.change_title, 3.5)
+		story.change_title = ""
+	if story.chapter == story.data.chapters.size() and not story.ending_seen:
+		if Vector2(player.velocity.x, player.velocity.z).length() > 0.1:
+			ending_still_seconds = 0.0
+			return
+		ending_still_seconds += delta
+		if ending_still_seconds < 0.65:
+			return
+		var ending: Dictionary = story.data.ending
+		story_modal = "ending"
+		life_ui.present_dialogue(ending.title, ending.text, [ending.close], [life_ui.close_all_panels])
+
+func _dismiss_intro(status: String) -> void:
+	residents.story.intro = status
+	life_ui.close_all_panels()
+
+func _on_story_panel_closed() -> void:
+	if story_modal == "introduction" and residents.story.intro == "pending":
+		residents.story.intro = "skipped"
+	elif story_modal == "ending":
+		residents.story.ending_seen = true
+	story_modal = ""
+
+
 func _setup_life_ui() -> void:
 	if life_ui != null and is_instance_valid(life_ui):
 		return
@@ -437,6 +498,8 @@ func _setup_life_ui() -> void:
 		life_ui.show_toast(str(lr.get("message", "已恢复存档进度" if lr.get("loaded", false) else "读取失败")), 4.0)
 	)
 	life_ui.new_game_requested.connect(func():
+		residents.unmount()
+		residents.reset()
 		inventory.reset_new_game()
 		placed_items_by_world.clear()
 		world_states.clear()
@@ -459,6 +522,7 @@ func _setup_life_ui() -> void:
 			audio_env.toggle_mute()
 	)
 	life_ui.dialogue_closed.connect(residents.end_dialogue)
+	life_ui.dialogue_closed.connect(_on_story_panel_closed)
 	life_ui.panel_visibility_changed.connect(func(any_open: bool):
 		residents.process_mode = Node.PROCESS_MODE_DISABLED if life_ui.is_pause_menu_open() else Node.PROCESS_MODE_INHERIT
 		player.ui_input_blocked = any_open
@@ -533,8 +597,10 @@ func travel_to_world(target_world: String) -> void:
 
 func execute_trade_offer(offer_id: String) -> Dictionary:
 	var res = inventory.try_trade_offer(offer_id)
-	if bool(res.get("ok", false)) and foraging != null:
-		foraging.play_trade_chime()
+	if bool(res.get("ok", false)):
+		residents.story.record("trade", offer_id)
+		if foraging != null:
+			foraging.play_trade_chime()
 	return res
 
 func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vector3, simulate_spawn_fail: bool = false) -> Dictionary:
@@ -572,6 +638,7 @@ func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vect
 	selected_lum_id = rec["id"]
 	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
 	inventory.stats["placementsCompleted"] = int(inventory.stats["placementsCompleted"]) + 1
+	residents.story.record("place", item_id)
 	if inventory.get_count(item_id) <= 0 and active_place_item_id == item_id:
 		active_place_item_id = ""
 	_refresh_hud_lists()
@@ -830,6 +897,10 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		luminaires.apply_serialized_items(placed_items_by_world[current_world])
 	if foraging != null:
 		foraging.refresh_forage_visibility()
+	if life_ui != null and life_ui.is_dialogue_open():
+		life_ui.close_all_panels()
+	last_story_location = ""
+	ending_still_seconds = 0.0
 	residents.restore(d.get("residentLife", {}))
 	if d.has("qualityTier"):
 		lighting.set_quality_tier(str(d["qualityTier"]))
@@ -954,6 +1025,8 @@ func _action_pet_cat() -> void:
 		return
 	var ray = player.get_aim_ray()
 	var res = cat_companion.try_pet(ray["origin"], ray["dir"])
+	if res.get("accepted", false):
+		residents.story.record("cat", "companion")
 	_set_status(str(res.get("message", "")))
 
 func _action_take_screenshot() -> void:
@@ -1115,6 +1188,7 @@ func _action_contextual_interact() -> void:
 	if not ftarget.is_empty():
 		var fres = foraging.try_collect_forage_node(str(ftarget["id"]))
 		if bool(fres.get("ok", false)):
+			residents.story.record("forage", str(ftarget["id"]))
 			var msg = "拾取了 %s（当前总贝壳值: %d）" % [str(fres["name"]), int(fres["totalShellValue"])]
 			_set_status(msg)
 			if life_ui != null: life_ui.show_toast(msg)
@@ -1141,6 +1215,8 @@ func _action_contextual_interact() -> void:
 		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
 		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
 			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
+			if pres.get("accepted", false):
+				residents.story.record("cat", "companion")
 			_set_status(str(pres.get("message", "")))
 			if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
 			return

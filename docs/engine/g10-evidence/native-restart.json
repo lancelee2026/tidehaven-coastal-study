@@ -1,0 +1,109 @@
+{
+  "adapter": "Apple M4 (Apple9)",
+  "audio_rate": 48000.0,
+  "build": "te-g10-coastal-life-01",
+  "draw_calls": {
+    "avg": 1230.0,
+    "max": 1230.0,
+    "n": 1,
+    "p50": 1230.0,
+    "p95": 1230.0,
+    "p99": 1230.0
+  },
+  "elapsed_sec": 0.383671,
+  "fps": 41.7023960632938,
+  "frame_count": 16,
+  "gpu_timer": "NOT_AVAILABLE",
+  "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+  "mode": "g10_restart",
+  "peak_nodes": 1908.0,
+  "peak_static_bytes": 206213360.0,
+  "peak_video_bytes": 2094301184.0,
+  "pid": 76265,
+  "quality": "medium",
+  "raw_frame_ms": [
+    39.328,
+    10.443,
+    43.504,
+    16.501,
+    17.208,
+    18.38,
+    16.487,
+    21.02,
+    26.559,
+    17.389,
+    19.633,
+    16.514,
+    19.647,
+    11.737,
+    17.027,
+    21.277
+  ],
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "steps": {
+    "restored_owned_lamp": {
+      "elapsed_ms": 294.355,
+      "mount_ms": 3506.833,
+      "pass": true,
+      "pos": [
+        3.11899995803833,
+        0.189999997615814,
+        10.201000213623
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restored_prologue_and_refusal_route": {
+      "elapsed_ms": 294.085,
+      "mount_ms": 3506.833,
+      "pass": true,
+      "pos": [
+        3.11899995803833,
+        0.189999997615814,
+        10.201000213623
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restored_second_generation": {
+      "elapsed_ms": 294.294,
+      "mount_ms": 3506.833,
+      "pass": true,
+      "pos": [
+        3.11899995803833,
+        0.189999997615814,
+        10.201000213623
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restored_unique_reward": {
+      "elapsed_ms": 294.24,
+      "mount_ms": 3506.833,
+      "pass": true,
+      "pos": [
+        3.11899995803833,
+        0.189999997615814,
+        10.201000213623
+      ],
+      "water": 0,
+      "world": "town"
+    }
+  },
+  "thermal": "NOT_MEASURED",
+  "video_timestamps_us": [],
+  "vsync": 1,
+  "wall_ms": {
+    "avg": 20.8,
+    "max": 43.5,
+    "n": 16,
+    "p50": 17.38,
+    "p95": 39.32,
+    "p99": 39.32
+  },
+  "weather": "day"
+}

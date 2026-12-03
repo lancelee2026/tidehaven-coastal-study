@@ -1,90 +1,79 @@
 {
-  "task": "TE-G09",
+  "task": "TE-G10",
   "status": "PARTIAL",
-  "overallProjectStatus": "PARTIAL",
   "goals": {
     "G1": "PARTIAL",
     "G2": "PARTIAL",
     "G3": "PARTIAL"
   },
   "w1WebVerdict": "WEB_ROOM_CANDIDATE",
-  "sourceCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa",
-  "runtimeBuild": "te-g09-resident-foundation-02",
+  "build": "te-g10-coastal-life-01",
+  "sourceCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
   "previousBaseline": {
-    "publicCommit": "d5e04a915bbcf6ca546718914ed3a2bd32570a25",
-    "sourceCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
-    "build": "te-g08-coastal-town-04"
+    "publicCommit": "c1779cea356bb6ad0a145c4735102c28982b0828",
+    "sourceCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa"
   },
-  "renderer": "Godot 4.7.2 Forward+ / Metal on Apple M4",
-  "defaultWorld": "town",
-  "macosPlaytest": "dist/g09-v2/Tidehaven-TE-G09-macOS.app",
-  "frozenG08": "../HS09-TE-G08/dist/g08-v4/Tidehaven-TE-G08-macOS.app",
+  "renderer": "Godot 4.7.2 Forward+ Metal on Apple M4",
+  "playtest": "dist/g10-v1/Tidehaven-TE-G10-macOS.app",
+  "frozenPlaytest": "../HS09-TE-G09/dist/g09-v2/Tidehaven-TE-G09-macOS.app",
   "windowsRuntime": "NOT_RUN",
-  "manualAcceptance": "PENDING_OWNER",
-  "recordedInputStepsPassed": 28,
-  "unrecordedInputStepsPassed": 28,
-  "separateProcessChecksPassed": 4,
-  "sceneAndFixtureChecksPassed": 16,
-  "1080pMedium": {
-    "street-1080-day-3": {
-      "status": "PASS",
-      "elapsedSeconds": 74.76,
-      "fps": 59.87,
-      "p95Ms": 19.96,
-      "maxMs": 31.2
-    },
-    "street-1080-night-3": {
-      "status": "PASS",
-      "elapsedSeconds": 74.76,
-      "fps": 59.87,
-      "p95Ms": 19.68,
-      "maxMs": 28.82
-    },
-    "street-1080-night-1": {
-      "status": "PASS",
-      "elapsedSeconds": 74.85,
-      "fps": 59.8,
-      "p95Ms": 19.62,
-      "maxMs": 33.72
-    },
-    "street-1080-night-0": {
-      "status": "PASS",
-      "elapsedSeconds": 74.98,
-      "fps": 59.41,
-      "p95Ms": 20.04,
-      "maxMs": 34.4
-    },
-    "reef-1080-night": {
-      "status": "PASS",
-      "elapsedSeconds": 61.12,
-      "fps": 59.85,
-      "p95Ms": 19.5,
-      "maxMs": 41.44
+  "formalPerformance": "NOT_RUN",
+  "screenshots": [
+    "handoff/screenshots/te-g10/01-free-ending.jpg",
+    "handoff/screenshots/te-g10/02-resident-dialogue.jpg",
+    "handoff/screenshots/te-g10/03-renewable-catch.jpg",
+    "handoff/screenshots/te-g10/04-rain-and-home.jpg",
+    "handoff/screenshots/te-g10/05-restarted-progress.jpg"
+  ],
+  "audit": "docs/engine/TE-G10-AUDIT.md",
+  "evidence": "docs/engine/g10-evidence",
+  "resume": "handoff/TE-G10_RESUME.md",
+  "route": {
+    "pid": 75731,
+    "steps": {
+      "capture_reef_canyon_conch_01_0": true,
+      "capture_reef_canyon_cucumber_01_0": true,
+      "ending_returns_control": true,
+      "free_ending_without_economy": true,
+      "front_door_used": true,
+      "intro_presented": true,
+      "intro_skips_to_controls": true,
+      "left_default_house": true,
+      "preexisting_forage_satisfies_optional_quest": true,
+      "reef_loaded": true,
+      "refusal_has_no_penalty": true,
+      "return_edge_crossed": true,
+      "speaks_bay_fisher": true,
+      "speaks_cafe_keeper": true,
+      "speaks_grocery_keeper": true,
+      "surface_swim": true
     }
   },
-  "screenshots": [
-    "handoff/screenshots/te-g09/01-district-and-fisher.jpg",
-    "handoff/screenshots/te-g09/02-keepers-and-dialogue.jpg",
-    "handoff/screenshots/te-g09/03-resident-public-door.jpg",
-    "handoff/screenshots/te-g09/04-optional-reef-quest.jpg",
-    "handoff/screenshots/te-g09/05-rain-and-restart.jpg"
-  ],
-  "rawEvidence": "docs/engine/g09-evidence/README.md",
-  "artifactHashes": "docs/engine/g09-evidence/artifacts.json",
-  "audit": "docs/engine/TE-G09-AUDIT.md",
-  "resume": "handoff/TE-G09_RESUME.md",
-  "assetRights": "godot/assets/residents/LICENSES.md",
-  "productRoadmap": "docs/PRODUCT_ROADMAP.md",
-  "stress": {
-    "seconds": 614.33,
-    "rounds": 35,
-    "dialogueSessions": 69
+  "continuation": {
+    "pid": 76229,
+    "steps": {
+      "capture_reef_canyon_conch_01_0": true,
+      "continuous_return_via_original_shore": true,
+      "exact_exchange": true,
+      "front_door_used": true,
+      "lamp_owned_and_placed": true,
+      "left_default_house": true,
+      "natural_reappearance_away": true,
+      "rain_shelter_observed": true,
+      "reef_loaded": true,
+      "reward_checkpoint_loaded": true,
+      "saved_natural_progress_on_land": true,
+      "second_real_generation": true,
+      "surface_swim": true
+    }
   },
-  "cottageRainNight": {
-    "fps": 50.68,
-    "p95Ms": 21.66,
-    "thresholdFPS": 45,
-    "thresholdP95Ms": 23.012,
-    "status": "PASS"
+  "restart": {
+    "pid": 76265,
+    "steps": {
+      "restored_owned_lamp": true,
+      "restored_prologue_and_refusal_route": true,
+      "restored_second_generation": true,
+      "restored_unique_reward": true
+    }
   }
 }

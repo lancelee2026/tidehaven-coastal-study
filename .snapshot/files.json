@@ -1,274 +1,190 @@
 {
-  "branch": "te-g09/residents-dialogue-quests",
-  "sourceLocalCommit": "05159359a79d17142b792bcdf51ec0f387141b1c",
-  "sourceRuntimeCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa",
-  "previousPublicCommit": "d5e04a915bbcf6ca546718914ed3a2bd32570a25",
-  "previousLocalCommit": "a40713e",
-  "fileCount": 66,
+  "branch": "te-g10/story-coastal-life",
+  "sourceLocalCommit": "607297fcd5b3999f9d6644257a3d4b8d2fd83141",
+  "sourceRuntimeCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
+  "previousPublicCommit": "c1779cea356bb6ad0a145c4735102c28982b0828",
+  "previousLocalCommit": "0515935",
+  "fileCount": 45,
   "changedFiles": {
-    ".gitignore": {
-      "bytes": 1040,
-      "sha256": "9ea9954166e8d8c3bdb197759b9b3776c54e5de40dd927e7db457f722aa70c77"
+    "AGENTS.md": {
+      "bytes": 6855,
+      "sha256": "ca7f8c89b15699ded3e06c6152fa093435a2d0cfc0333d51ca69407104d7f478"
     },
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 32025,
-      "sha256": "2b6f066e8375d1526d4ae7800dc3862ba0a192b2c7f24b769cce5e0bd86dc322"
+      "bytes": 33247,
+      "sha256": "cb4ea714694e7ffb1fba5245b2f6d6c2988473de959b76d91e7cb14ddd81cf54"
     },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 2717,
-      "sha256": "2b402de7df5b2fb4005685e881427c992b2d3d8c8bb66666149c4918513bf106"
+      "bytes": 2844,
+      "sha256": "34a6046afcaa8ad143b2cc27699891e693cd5c943c81f8da50adf3f4791792da"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 20861,
-      "sha256": "1fa75e8f3ea7ac9eea5c58a9248bd25ae3113868d39255451ddecf9bb31bc934"
+      "bytes": 21540,
+      "sha256": "fe1cbae565613ac874aeea420477be547bb66db17b125d60ad5a664a3ac0a547"
     },
-    "docs/engine/TE-G09-AUDIT.md": {
-      "bytes": 8498,
-      "sha256": "b1423e503f3b63415c8c0a8a599b2e0ce153629e4a2fd6cd1f5a9c6195a1be4f"
+    "docs/engine/TE-G10-AUDIT.md": {
+      "bytes": 3587,
+      "sha256": "9966ac3f5abd96a79cf7139327e5e2bb3f6fcf19a22fb396a2b46d2d9a43c15d"
     },
-    "docs/engine/TE-G09-PREREGISTRATION.md": {
-      "bytes": 1495,
-      "sha256": "1a8d61d1d1f68c152254f38098cd6236b48f7643ba93c352e168ac886a1afc3f"
+    "docs/engine/TE-G10-PREREGISTRATION.md": {
+      "bytes": 1058,
+      "sha256": "f9c6441d6093404b80f619fc096f84f4ac2fba27c6e80bb1c0cee6286a0141e4"
     },
-    "docs/engine/g09-evidence/README.md": {
-      "bytes": 1431,
-      "sha256": "abeb9ca3dceca62a6b27b433c9ba6239015a4f50bde16b303b12acab34215546"
+    "docs/engine/g10-evidence/artifacts.json": {
+      "bytes": 1691,
+      "sha256": "daf35ae686b2925e55131ae67582275c3376744e200d18fb182b1cb1ef507792"
     },
-    "docs/engine/g09-evidence/artifacts.json": {
-      "bytes": 1997,
-      "sha256": "1c9ec90579659e84cce20d6e11431a88c3af6ea5088ae003bdccecbf43ca9423"
+    "docs/engine/g10-evidence/continuation-stderr.log": {
+      "bytes": 480,
+      "sha256": "240e71cd9f9a633b13a98c8dd38cd2d69e146aeb4a7189db0cb457a713c69d13"
     },
-    "docs/engine/g09-evidence/candidate-additional-restart.json": {
-      "bytes": 1114,
-      "sha256": "36ab5d22c8e9ea610a652f61084ec879b7f821c5fba7ebddefc70e9d1b6d879d"
+    "docs/engine/g10-evidence/detached.log": {
+      "bytes": 448,
+      "sha256": "fa65dd12c26ef92dd2d76d048203c3c20c44b80f810e953886f3254365a1a627"
     },
-    "docs/engine/g09-evidence/cottage-cat-off.json": {
-      "bytes": 2124,
-      "sha256": "bb87139f0c94f2012ca59ff4ce8186882a76cd316cec0bc43cbdb9ece25e95f0"
+    "docs/engine/g10-evidence/first-input.json": {
+      "bytes": 62351,
+      "sha256": "5eb4905661d0f2dded8fa85831fd5b530237e371995b4c27cf6de7f6aa3fa3f0"
     },
-    "docs/engine/g09-evidence/cottage-cat-on.json": {
-      "bytes": 2117,
-      "sha256": "b079295e00070ee74069625b0f6218bca1a06b79f87244c048c4d1e99458f3c4"
+    "docs/engine/g10-evidence/input-interruption.log": {
+      "bytes": 4154,
+      "sha256": "ebd9cce14959ff0ff336cbc6044381c4fbe78cc7e4ce8eaa133289c5ff8a8c6b"
     },
-    "docs/engine/g09-evidence/detached-runtime.log": {
-      "bytes": 410,
-      "sha256": "50037c57c75cb14e669f495342ef16094495099acde9018157d04a41c72ed818"
+    "docs/engine/g10-evidence/native-continuation.json": {
+      "bytes": 66338,
+      "sha256": "b30feecbfc0da45952900b0fd5832e9b1e626144d41824518a054feea326d42d"
     },
-    "docs/engine/g09-evidence/g04-verify.json": {
-      "bytes": 4701,
-      "sha256": "0be90f0fd23ab4ea6305105a520f5de55cddef1220ec89c7680222bf9e1c6bb5"
+    "docs/engine/g10-evidence/native-input.json": {
+      "bytes": 98157,
+      "sha256": "50e1b88986c1a53c3fc528827482897df6b60113a4ed644df54477169ddfbb4d"
     },
-    "docs/engine/g09-evidence/g05-verify.json": {
-      "bytes": 3783,
-      "sha256": "a6f430d98cf2afebb2ca8f7eb23409573e235d323691596482f8c5bc1d168791"
+    "docs/engine/g10-evidence/native-restart.json": {
+      "bytes": 2141,
+      "sha256": "60a2be25085768323046a496e9f52c482d9c08401cfa5196e4fb3696cbda88ce"
     },
-    "docs/engine/g09-evidence/g06-verify.json": {
-      "bytes": 1541,
-      "sha256": "162d1b067039d8991464a0364be8800805b94194e511d51083070ab1a5487215"
+    "docs/engine/g10-evidence/ramp-failure.json": {
+      "bytes": 12702,
+      "sha256": "b41911f33b5666f4f4a2a246aa4c14ca4d6622352ba7b51f9af1293c68de159e"
     },
-    "docs/engine/g09-evidence/initial-candidate-restart.json": {
-      "bytes": 1116,
-      "sha256": "18808f515ccfe2f4bef1483931ab159ffb87cc7241575cd11369d9dc00a76969"
+    "docs/engine/g10-evidence/transactions.json": {
+      "bytes": 683,
+      "sha256": "3fc6c84196621cc3e157f2372e725013fe772405827293cb799ce33193c3f5cc"
     },
-    "docs/engine/g09-evidence/initial-candidate-route.json": {
-      "bytes": 79067,
-      "sha256": "54a1f1299198effa1ba9269582e91038037d174feeca32c3fc944aef01299c65"
+    "docs/narrative/TE-G10_PROLOGUE.md": {
+      "bytes": 961,
+      "sha256": "0aa505baf7fda6b845b63b123e4f0c31b05360e97615813b1752c3d39863b123"
     },
-    "docs/engine/g09-evidence/initial-probe.json": {
-      "bytes": 21239,
-      "sha256": "016b8c0880cfc3994a50a9e39422f62c2a6e8fdd6d7627de8f5d41a625d8f3d2"
-    },
-    "docs/engine/g09-evidence/initial-reward-failure.json": {
-      "bytes": 54395,
-      "sha256": "e39f9ca6b370262e67540a50eec610e6ffacfdae657259895d0837bfbf415127"
-    },
-    "docs/engine/g09-evidence/native-recorded.json": {
-      "bytes": 90887,
-      "sha256": "9716195320aa47bac6c4649e43d37b68811dcc10d5d9b5d5ddc02009d27bcb53"
-    },
-    "docs/engine/g09-evidence/native-restart.json": {
-      "bytes": 1115,
-      "sha256": "a82410f6d5be233e1face065b8203bdb14b15571e9cd85da8ac4e99e611861cb"
-    },
-    "docs/engine/g09-evidence/native-unrecorded.json": {
-      "bytes": 79141,
-      "sha256": "b007b3ad64fe1bd56a84b2e4c975db455e08c082e8fb6eb7219d8c25e4722af1"
-    },
-    "docs/engine/g09-evidence/perf-context.jsonl": {
-      "bytes": 11678,
-      "sha256": "402e1499607db3d9f8c8837c51001fc77e342a7e715e41a16fc36bc89aaad7ed"
-    },
-    "docs/engine/g09-evidence/reef-1080-night.json": {
-      "bytes": 46248,
-      "sha256": "06a250951377a25edf58d1ea028bc23fec6191d7aea46795b6da41a1cbdfba61"
-    },
-    "docs/engine/g09-evidence/residents-and-transactions.json": {
-      "bytes": 21170,
-      "sha256": "48bb1f64bedfe958f8ae140bcf7d20ad781d56ff42c899e2b116018aa47ec693"
-    },
-    "docs/engine/g09-evidence/street-1080-day-3.json": {
-      "bytes": 55145,
-      "sha256": "d793fc19cf24d82b3207e1b04f6a10f37490c1d0acab26db658abf93a24c99a4"
-    },
-    "docs/engine/g09-evidence/street-1080-night-0.json": {
-      "bytes": 54912,
-      "sha256": "85d0b5084b0cfcdd8b763dcd380187f713ed1e790bbe2a0feda813dda0fea089"
-    },
-    "docs/engine/g09-evidence/street-1080-night-1.json": {
-      "bytes": 55174,
-      "sha256": "107ebd0080ddf7283c05fddc1da16050c03ad7956ecc16a5640b908c82307fd7"
-    },
-    "docs/engine/g09-evidence/street-1080-night-3.json": {
-      "bytes": 55195,
-      "sha256": "ba8eb3083b67d639b61b8dc3731a6f8bc21404f0a6d21d70e0abd2918bd3ee0e"
-    },
-    "docs/engine/g09-evidence/stress.json": {
-      "bytes": 455348,
-      "sha256": "bc8329053ef68e27b42fdee8962cc7ab13377aa46c13c0e0c1f74ab38860b08e"
-    },
-    "docs/engine/g09-evidence/thermal-after.txt": {
-      "bytes": 146,
-      "sha256": "96de6076213225f787270bff80efd2011e0ad142953c37697dc547f77d302892"
-    },
-    "docs/engine/g09-evidence/unrecorded-return-edge-failure.json": {
-      "bytes": 62768,
-      "sha256": "ed6f6f76b8851fd6b2d163e5ccaf118047fdbd49d53818a3775bfc656b24073f"
-    },
-    "docs/engine/g09-evidence/unrecorded-return-edge.log": {
-      "bytes": 4037,
-      "sha256": "4a72ea17bd4afd5efe28ea6297fa52da975cc599d7b0a2082092acd5ed682b69"
+    "godot/assets/data/coastal_story.json": {
+      "bytes": 1353,
+      "sha256": "8ac889fa218361f6a74fcbab39076421de3f80a44c1c5b0ffadec61aad03b883"
     },
     "godot/assets/data/resident_dialogue.json": {
-      "bytes": 2838,
-      "sha256": "4cf4ef44c932a9428342f42d7fefc37dd43fa05d14eb384e96fcee23eaab94da"
+      "bytes": 4679,
+      "sha256": "01d1e56ea31f788a7ca37e0ed169983a06958893fe0b281414d1c4a7c6c750eb"
     },
     "godot/assets/data/residents.json": {
-      "bytes": 1651,
-      "sha256": "75ad99d8523763c9d778f0a6534bc5be29a81f7349282cc0e143dd5f7f554799"
+      "bytes": 1785,
+      "sha256": "acd5a38a4d374546a342d1e205527c447ff238db39b286f954bf07a5fe32d966"
     },
-    "godot/assets/residents/LICENSE-avatar-studio.txt": {
-      "bytes": 1070,
-      "sha256": "463e1d949eadc76ab09d6b47579a137903a0a109527eb8bbf0c68446d72dc7c7"
+    "godot/assets/data/worlds/coastal_town_01.json": {
+      "bytes": 5680,
+      "sha256": "4c423a5492cdff3bd45d368a453edb0a9dae58f082d927830987e1f06ebbcd76"
     },
-    "godot/assets/residents/LICENSES.md": {
-      "bytes": 1128,
-      "sha256": "204e531d96109efc7f9a4a60fd297281852d40d57d06dbc5b131870427abb588"
-    },
-    "godot/assets/residents/THIRD_PARTY_NOTICES.md": {
-      "bytes": 1323,
-      "sha256": "8f94ab609a0e609933d229a0ecd4a7a45454bc2856f50d3e5173504935beab5d"
-    },
-    "godot/assets/residents/bay_fisher.glb": {
-      "bytes": 4642944,
-      "sha256": "9c352d9e913b7de9d35b283ecb76504f2c0d1a210553f41b12b315a5979d6fbd"
-    },
-    "godot/assets/residents/bay_fisher.glb.import": {
-      "bytes": 1161,
-      "sha256": "6f1b76aade43e4708a4afb1d355d46f540d7ab9cb54abe0db98502748b4fb08b"
-    },
-    "godot/assets/residents/cafe_keeper.glb": {
-      "bytes": 5400224,
-      "sha256": "2682b8bc18dca66cf611447ee3b59d18a781ee2c0e32f8ece7eff059feeb5ee6"
-    },
-    "godot/assets/residents/cafe_keeper.glb.import": {
-      "bytes": 1164,
-      "sha256": "2de011d65343b1cc73d8ded5f9799bd429c3069feb96ad8bc54974e2b8eb3a47"
-    },
-    "godot/assets/residents/grocery_keeper.glb": {
-      "bytes": 3994088,
-      "sha256": "8f391f44223628436cfa62e58cc0f36062efab5e635978d2951c157c28639f1d"
-    },
-    "godot/assets/residents/grocery_keeper.glb.import": {
-      "bytes": 1173,
-      "sha256": "d7fe8c719a0fe79c298abf448e07c08cf3a5ba40798342ea67ff24c9ccc15776"
-    },
-    "godot/assets/residents/sources.json": {
-      "bytes": 1069,
-      "sha256": "a855863acdd090d083a8fe829800bce860a96fbf15605c347d2d5525df6d4fae"
+    "godot/assets/reef/reef-canyon-waters.json": {
+      "bytes": 2882,
+      "sha256": "cf02a9e76e92bc6797959d6dbf5f652b77e6ba97b9d36db4baa3227201d9d446"
     },
     "godot/export_presets.cfg": {
-      "bytes": 3598,
-      "sha256": "1574ed9ab929e6749ce71ac54bc2ad9484056e8d2d0b865e827a0117060d18d0"
+      "bytes": 3602,
+      "sha256": "3dd6eabe91a55e5c1dcca2889206d5f1e8fe42ba65c59b6fd485496a083ba831"
     },
     "godot/project.godot": {
-      "bytes": 1046,
-      "sha256": "a4efe7ae90e67d77dc60351bdc94ee118717da1bcfe111f78b1a4800f7d270aa"
+      "bytes": 1054,
+      "sha256": "d706280ea7a525ca22b17b89cc7d8bd66b004bf58d0394e4004bbbdd54dae351"
     },
-    "godot/scripts/g08_validation.gd": {
-      "bytes": 10390,
-      "sha256": "894384a9930d6a8c920702915a8b8da5e287717950a63dea80b58760273b3678"
+    "godot/scenes/loading_gate.tscn": {
+      "bytes": 288,
+      "sha256": "a2e0303c8b63df62af7c6917af45eedd9d4386a366fde61a8ccceebf6b1ee20a"
     },
-    "godot/scripts/life_loop_ui.gd": {
-      "bytes": 24699,
-      "sha256": "9ea39cda710dfaafa167737831542bdcfe03d1ec1a1074d9a9a85343a9f11f1e"
+    "godot/scripts/coastal_story.gd": {
+      "bytes": 4278,
+      "sha256": "8212951e94027611928a21b8db057a0b2c68379a31346696d18a95ee402fbf9a"
+    },
+    "godot/scripts/coastal_story.gd.uid": {
+      "bytes": 20,
+      "sha256": "f90fd14186d32354e23b402136461290cde4a085214bbaece06947435f7c0e18"
+    },
+    "godot/scripts/g07_validation.gd": {
+      "bytes": 14865,
+      "sha256": "6690e086d09ff11d1103c00f2b1ea113dbb6eb03f67261ecae8cea4c77349197"
+    },
+    "godot/scripts/inventory_system.gd": {
+      "bytes": 15765,
+      "sha256": "720a9aab3b2bf89b31958f7f9069657461be2d09f4a6939ab65eca4373ff7786"
+    },
+    "godot/scripts/loading_gate.gd": {
+      "bytes": 1481,
+      "sha256": "63a8366da944396981c47c4571f7dc71af572aa53b040efe011babc5cc49a14a"
+    },
+    "godot/scripts/loading_gate.gd.uid": {
+      "bytes": 20,
+      "sha256": "1a86f35e2c3e7dd563b010df0def1d6f7da0c5730f9aea7496f9d62b2a6a2abb"
     },
     "godot/scripts/main.gd": {
-      "bytes": 66040,
-      "sha256": "282dbff4f973b1bf74a8e44488789b914bd06b7b958d7657585b36281fe32d04"
+      "bytes": 69087,
+      "sha256": "61a4100f6257410124493b2b5204e75ec0398e2bbc4105b9476f62323abc48ec"
     },
     "godot/scripts/resident_actor.gd": {
-      "bytes": 4644,
-      "sha256": "df374b3ddb313e6c6571d721a2af661eaa7bba362806117748bad6efd1a852cd"
-    },
-    "godot/scripts/resident_actor.gd.uid": {
-      "bytes": 19,
-      "sha256": "e2b8b698e52f43a624c5bff1c99f4068277a1ba01807345e5f1c78c3198e0dea"
+      "bytes": 5602,
+      "sha256": "1fbcde1bb652a5eed0104856d06121b610c5cd6b667b134512d47062f07ce7b9"
     },
     "godot/scripts/resident_life.gd": {
-      "bytes": 10997,
-      "sha256": "48fda2402832e07b134d368f722aa4753a96fac294f7aa13d495804c4729d0b2"
+      "bytes": 14354,
+      "sha256": "45da89c9e6ac042fab14f5145686fae0592e451b414b3d284cecacc9bd70b9b5"
     },
-    "godot/scripts/resident_life.gd.uid": {
-      "bytes": 20,
-      "sha256": "e0f1a1c1272f3e6d93265f041b9d3b1e43fba36d97ad4444af00b17bd686b236"
+    "godot/scripts/shore_foraging.gd": {
+      "bytes": 18743,
+      "sha256": "4d1961144259f7b1b7ee41ff841724f910e4fcd2169dbd668a77843e452419f5"
     },
     "handoff/REVIEW.md": {
-      "bytes": 1188,
-      "sha256": "25bbbb4462bee12c8ecc072e46f447bf93026a798f6b5c588dd184142855f660"
+      "bytes": 1547,
+      "sha256": "452bb9a660d3b13ed049d70802005c133835886f100bc3248777ba6c9d6c6c50"
     },
-    "handoff/TE-G09_RESUME.md": {
-      "bytes": 3841,
-      "sha256": "1ec7c912dcc10330e6d91eaee4843946dc557984ed77aca1ff0e75feadf59f0b"
+    "handoff/TE-G10_RESUME.md": {
+      "bytes": 1480,
+      "sha256": "ae02b48726d9fde85918b567709e04a2d40e1328251c3a67e8c67dfba31bc145"
     },
     "handoff/review.json": {
-      "bytes": 2582,
-      "sha256": "f2d90b4378a2e0e65b17d171cedc248a5a0247252c03165dc857ba1a60df0a8f"
+      "bytes": 2538,
+      "sha256": "760554d7ec18dfe8961099d8f7e5cf5880de3e23d6c2d46861abc6644c9d4ca9"
     },
-    "handoff/screenshots/te-g09/01-district-and-fisher.jpg": {
-      "bytes": 150812,
-      "sha256": "98b2806e01f7a6defecd14f0f67a92997c4708b4c7219a5c2053d9e04ad8685f"
+    "handoff/screenshots/te-g10/01-free-ending.jpg": {
+      "bytes": 243082,
+      "sha256": "72aa7e4aca0d2193f7176aac738055d83d5a6d3ce311614db6adcd11838597d4"
     },
-    "handoff/screenshots/te-g09/02-keepers-and-dialogue.jpg": {
-      "bytes": 122881,
-      "sha256": "c420dee6060c1e5bd24ca218c7e6a20b16d48170a83ed6d4f73ea1ab3f26c861"
+    "handoff/screenshots/te-g10/02-resident-dialogue.jpg": {
+      "bytes": 170420,
+      "sha256": "f624fde6934acd33a7756b9631d6fdbb8b9678ad87335d28d6bd06e87af9bcb3"
     },
-    "handoff/screenshots/te-g09/03-resident-public-door.jpg": {
-      "bytes": 270326,
-      "sha256": "86e6bd03b7ad6099d019fd47d7c1d81c50a6a11247db3e43c8ace58399b48627"
+    "handoff/screenshots/te-g10/03-renewable-catch.jpg": {
+      "bytes": 307055,
+      "sha256": "2fa1ba8175eaa180b51f65c5c4da04c0481c014347e491e755b08b94940ec4cb"
     },
-    "handoff/screenshots/te-g09/04-optional-reef-quest.jpg": {
-      "bytes": 358490,
-      "sha256": "fa41b7dd8bede98c39b8b486167ec564c063cdf56c57cba12a6abee4afe1477b"
+    "handoff/screenshots/te-g10/04-rain-and-home.jpg": {
+      "bytes": 190327,
+      "sha256": "fe5fbe78acbd7ae52ea00b1a53fd1be123e046ac2278f8900a89dddc9e372dbb"
     },
-    "handoff/screenshots/te-g09/05-rain-and-restart.jpg": {
-      "bytes": 139411,
-      "sha256": "05d5c55df9a26b3e29dc6eaf942c5d190fa1873bfa71d34f628e216b69826549"
+    "handoff/screenshots/te-g10/05-restarted-progress.jpg": {
+      "bytes": 386536,
+      "sha256": "bfa7b7700881cf094a2f93d22a2755ee7a01d88814b83ba8fcbe7019c4984913"
     },
-    "tools/godot/prepare_g09_residents.py": {
-      "bytes": 5076,
-      "sha256": "a37be7500bed5ab63b37bafc70e1eededf9fc766978cad09155540162dae7e83"
+    "tools/godot/verify_g10_life.gd": {
+      "bytes": 9241,
+      "sha256": "3590ef98ded9da95b9632d5684ebaa3ab62322df6a738e2b1cfc1be718fd2119"
     },
-    "tools/godot/verify_g07_safety.gd": {
-      "bytes": 10958,
-      "sha256": "5acc10fed1d2549cac9a222b85c7df957d14dc146463401a5935a4f9090ff42e"
-    },
-    "tools/godot/verify_g08_closeout.gd": {
-      "bytes": 2168,
-      "sha256": "d31eb020e1e5ef9f68c1864c331a6910d769b5a03d0dd0dc86c717f496825ef8"
-    },
-    "tools/godot/verify_g09_residents.gd": {
-      "bytes": 10658,
-      "sha256": "121f17fbb93aac492d6db769e9a2f922c416b4d3126e42f863d8cd6147149199"
+    "tools/godot/verify_g10_transactions.gd": {
+      "bytes": 3766,
+      "sha256": "54ce7421027a69fac117ab319f839e865309512be096bcba5b9e61556a874e0b"
     }
   }
 }
