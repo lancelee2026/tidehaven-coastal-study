@@ -55,9 +55,9 @@ void fragment() {
 	if (shape < 0.015 && spark < 0.05) {
 		discard;
 	}
-	vec3 ember = mix(vec3(0.75, 0.10, 0.014), vec3(1.95, 0.48, 0.045), smoothstep(0.08, 0.55, heat));
-	ember = mix(ember, vec3(2.85, 1.42, 0.34), smoothstep(0.55, 0.85, heat));
+	vec3 ember = mix(vec3(0.75, 0.10, 0.014), vec3(1.50, 0.52, 0.12), smoothstep(0.08, 0.55, heat));
+	ember = mix(ember, vec3(2.20, 1.35, 0.57), smoothstep(0.55, 0.85, heat));
 	ember += vec3(3.1, 1.15, 0.22) * spark;
-	ALBEDO = ember * mix(0.68, 1.08, night_boost) * intensity;
+	ALBEDO = ember * mix(0.48, 0.86, night_boost) * intensity;
 	ALPHA = clamp((shape * mix(0.74, 0.94, night_boost) * mix(0.70, 1.0, stream) + spark * 0.85) * intensity, 0.0, 1.0);
 }

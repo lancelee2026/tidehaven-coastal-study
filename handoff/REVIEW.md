@@ -1,15 +1,14 @@
-# TE-G10 海边生活序章
+# TE-G11-A 商品品质收口
 
-**自评 PARTIAL。** 候选 `te-g10-coastal-life-01`，实际运行源码 `2aa545d`。G1/G2/G3 保持 PARTIAL，W1 保持 WEB_ROOM_CANDIDATE。[G09 冻结提交](https://github.com/lancelee2026/tidehaven-coastal-study/commit/c1779cea356bb6ad0a145c4735102c28982b0828)
+**自评 PARTIAL。** 本地源码 `8d81183`，运行标识 `te-g11a-visual-polish-01`。从 G11 工作树运行 `godot --path godot -- --world town`。冻结对照见 [G10 公开交接](https://github.com/lancelee2026/tidehaven-coastal-study/commit/36598e51ae24904feb6dcac0aecd393f8d2eaaa1)。
 
-macOS 本地打开 `HS09-TE-G10/dist/g10-v1/Tidehaven-TE-G10-macOS.app`。新档可略过钥匙独白，自由认识三位居民。实机走通拒绝邀约、零捕捞与兑换返屋收束。之后正常下水、采集、接任务、领奖。定向接力走通原岸坡返屋路线、避雨观察、精确兑换和摆灯。离区后同一浅礁点自然恢复并再次采集，退出重启读回 4/4 项。存档事务检查 13/13。
+台灯改用共享扩散配光，火膛遮挡限制橙光和亮缝，咖啡馆共用扩散吊灯。恢复可见云层、原扫描岸岩与碎石草缘，移开穿进咖啡馆的树冠，保留 T01 实体灯塔及远眺值守屋。操作提示集中在一个位置，长说明进菜单，摆放原因改为中文。
 
-连续录像留本机，覆盖自由序章至正常捕捞、支线领取和首次斜坡卡点。后续过程见原始数据。码头上行、冷启动及美术仍待收口。历史雨夜性能门槛保留，本轮正式性能与 Windows 实机 NOT_RUN。G11 未启动。
+原生键鼠完成小屋、街区、咖啡馆与码头路线。斜坡双向、斜向和返屋通过。原 G10 码头存档读回任务、奖励并将玩家和渔人放回坡面。M4 1080p 平衡档各 32 秒，雨夜带猫 55.56 FPS / P95 19.85 ms，街区晴天 60.04 / 19.14。正式性能矩阵和 Windows NOT_RUN。
 
-- [拒绝支线后返屋收束](screenshots/te-g10/01-free-ending.jpg)
-- [与林岚对话](screenshots/te-g10/02-resident-dialogue.jpg)
-- [浅礁自然恢复后二次捕捞](screenshots/te-g10/03-renewable-catch.jpg)
-- [雨夜回家摆放兑换台灯](screenshots/te-g10/04-rain-and-home.jpg)
-- [新进程读取进度](screenshots/te-g10/05-restarted-progress.jpg)
+仍待人工签收。岸岩完整近观、窗外极亮角度、猫真睡、壁炉火焰与水下美术继续保留。G11-B/C 未启动。
 
-[运行与原始数据](../docs/engine/TE-G10-AUDIT.md) · [序章](../docs/narrative/TE-G10_PROLOGUE.md) · [接力](TE-G10_RESUME.md) · [构建与截图索引](review.json)
+- [小屋晴天](screenshots/te-g11a/01-cottage-day.jpg) · [雨夜兑换台灯](screenshots/te-g11a/02-cottage-rain.jpg)
+- [草缘、道路、橄榄树与云层](screenshots/te-g11a/03-coastal-street.jpg) · [咖啡馆雨夜吊灯](screenshots/te-g11a/04-cafe-night.jpg) · [旧档恢复后的码头斜坡](screenshots/te-g11a/05-wharf.jpg)
+
+[运行与可复现接力](TE-G11_RESUME.md) · [证据索引](review.json) · [原始输入与帧数据](evidence/te-g11a)

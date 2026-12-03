@@ -164,7 +164,10 @@ func snapshot() -> Dictionary:
 	return {"at": [position.x,position.y,position.z], "yaw":rotation.y,"target":target,"direction":direction,"dwell":maxf(dwell, 0.0)}
 
 func restore(saved: Dictionary) -> void:
-	position = Vector3(float(saved.at[0]),float(saved.at[1]),float(saved.at[2]))
+	var feet := Vector3(float(saved.at[0]),float(saved.at[1]),float(saved.at[2]))
+	if world.town != null:
+		feet = world.town.restore_ground_pose(feet)
+	position = feet
 	rotation.y = float(saved.yaw)
 	target = int(saved.target)
 	direction = int(saved.direction)

@@ -1,0 +1,574 @@
+{
+  "G10": {
+    "pid": 77079,
+    "build": "te-g10-coastal-life-01",
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "quality": "medium",
+    "elapsed_sec": 57.989428,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "source": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
+    "steps": {
+      "cafe_entered": {
+        "elapsed_ms": 22175.269,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          1.7519257068634,
+          3.25033926963806,
+          -15.1001844406128
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "front_door_used": {
+        "elapsed_ms": 8924.797,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          -6.53542232513428,
+          2.6800000667572,
+          -1.15728533267975
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 11140.868,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          -6.60921382904053,
+          2.44445204734802,
+          3.83411645889282
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "loaded_g10_placed_lamp_fixture": {
+        "elapsed_ms": 6060.354,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "player_lamp_switch": {
+        "elapsed_ms": 7791.692,
+        "mount_ms": 3372.252,
+        "pass": false,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 8361.348,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "street_on_foot": {
+        "elapsed_ms": 17012.082,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          3.3979799747467,
+          2.86287760734558,
+          -5.2913966178894
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_downhill": {
+        "elapsed_ms": 27921.706,
+        "mount_ms": 3372.252,
+        "pass": true,
+        "pos": [
+          8.04164505004883,
+          1.63762724399567,
+          -23.7971000671387
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_uphill": {
+        "elapsed_ms": 57989.363,
+        "mount_ms": 3372.252,
+        "pass": false,
+        "pos": [
+          6.73642730712891,
+          1.96601593494415,
+          -23.7760124206543
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "contacts": [
+      "G08 blocked before (5.15, 0.0, -23.77) at (6.736427, 1.966016, -23.77601)"
+    ],
+    "stderr": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "firstCheckpoint": {
+    "pid": 77892,
+    "build": "te-g11a-visual-polish-01",
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "quality": "medium",
+    "elapsed_sec": 135.110952,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "source": "2a02751",
+    "steps": {
+      "back_inside_cottage": {
+        "elapsed_ms": 135110.872,
+        "mount_ms": 3992.794,
+        "pass": false,
+        "pos": [
+          6.30904626846313,
+          1.44808423519135,
+          -20.9721240997314
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "cafe_entered": {
+        "elapsed_ms": 81843.644,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          1.75077676773071,
+          3.24995350837708,
+          -15.0997867584229
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "cottage_rain_cat": {
+        "cat": true,
+        "fps": 55.7532845009523,
+        "max_ms": 54.0340003967285,
+        "p95_ms": 19.9209995269775,
+        "seconds": 32.016051,
+        "weather": "night"
+      },
+      "front_door_used": {
+        "elapsed_ms": 37028.92,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -6.48769903182983,
+          2.6800000667572,
+          -1.14963090419769
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 38884.276,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -6.6099910736084,
+          2.42196226119995,
+          4.04983282089233
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "legacy_tower_geometry_removed": {
+        "elapsed_ms": 991.889,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "loaded_g10_placed_lamp_fixture": {
+        "elapsed_ms": 991.485,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "player_lamp_switch": {
+        "elapsed_ms": 3460.183,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 36463.751,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "street_on_foot": {
+        "elapsed_ms": 44828.725,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          3.45467638969421,
+          2.89600658416748,
+          -5.74324703216553
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "town_day": {
+        "cat": true,
+        "fps": 60.030964852917,
+        "max_ms": 21.298999786377,
+        "p95_ms": 19.6860008239746,
+        "seconds": 32.000152,
+        "weather": "day"
+      },
+      "wharf_downhill": {
+        "elapsed_ms": 87594.029,
+        "mount_ms": 3992.794,
+        "pass": true,
+        "pos": [
+          8.02959537506104,
+          2.31756615638733,
+          -23.7972774505615
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_offcenter_roundtrip": {
+        "elapsed_ms": 120093.555,
+        "mount_ms": 3992.794,
+        "pass": false,
+        "pos": [
+          6.3698935508728,
+          2.7821991443634,
+          -24.0905284881592
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_uphill": {
+        "elapsed_ms": 103360.012,
+        "mount_ms": 3992.794,
+        "pass": false,
+        "pos": [
+          6.37207174301147,
+          2.78154015541077,
+          -23.7822113037109
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "contacts": [
+      "G08 blocked before (5.15, 0.0, -23.77) at (6.372072, 2.78154, -23.78221)",
+      "G08 blocked before (5.16, 0.0, -23.84) at (6.369894, 2.782199, -24.09053)",
+      "G08 blocked before (5.18, 0.0, -15.0) at (6.309046, 1.448084, -20.97212)"
+    ],
+    "stderr": [
+      "ERROR: Parameter \"tex\" is null.",
+      "ERROR: Parameter \"tex\" is null.",
+      "ERROR: Parameter \"tex\" is null.",
+      "ERROR: Parameter \"tex\" is null.",
+      "ERROR: Parameter \"tex\" is null.",
+      "ERROR: Parameter \"tex\" is null.",
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "G11A": {
+    "pid": 78160,
+    "build": "te-g11a-visual-polish-01",
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "quality": "medium",
+    "elapsed_sec": 113.730817,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "source": "2de97c8662d003df3ac75c1e32bdd164dff104df",
+    "steps": {
+      "back_inside_cottage": {
+        "elapsed_ms": 113730.674,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -6.50987911224365,
+          2.68025684356689,
+          -1.26337242126465
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "cafe_entered": {
+        "elapsed_ms": 81962.419,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          1.76742780208588,
+          3.25021362304688,
+          -15.101658821106
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "cottage_rain_cat": {
+        "cat": true,
+        "fps": 55.5574859368942,
+        "max_ms": 52.6809997558594,
+        "p95_ms": 19.8549995422363,
+        "seconds": 32.002888,
+        "weather": "night"
+      },
+      "front_door_used": {
+        "elapsed_ms": 36761.356,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -6.63086891174316,
+          2.6800000667572,
+          -1.17259407043457
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 38597.529,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -6.60575199127197,
+          2.42738151550293,
+          3.97765207290649
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "legacy_tower_geometry_removed": {
+        "elapsed_ms": 967.614,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "loaded_g10_placed_lamp_fixture": {
+        "elapsed_ms": 967.487,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "player_lamp_switch": {
+        "elapsed_ms": 3447.404,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 36199.357,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          -5.05600023269653,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "street_on_foot": {
+        "elapsed_ms": 44528.098,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          3.43352270126343,
+          2.88353157043457,
+          -5.57309722900391
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "town_day": {
+        "cat": true,
+        "fps": 60.0376219104209,
+        "max_ms": 21.8950004577637,
+        "p95_ms": 19.136999130249,
+        "seconds": 32.01326,
+        "weather": "day"
+      },
+      "wharf_downhill": {
+        "elapsed_ms": 93410.833,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          15.1880760192871,
+          0.177385732531548,
+          -23.8000049591064
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_offcenter_roundtrip": {
+        "elapsed_ms": 99420.98,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          5.54088973999023,
+          3.0260922908783,
+          -23.9555568695068
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "wharf_uphill": {
+        "elapsed_ms": 97211.095,
+        "mount_ms": 3429.215,
+        "pass": true,
+        "pos": [
+          5.24786949157715,
+          3.02777457237244,
+          -23.7709674835205
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "contacts": [],
+    "stderr": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "G11AWharfRestore": {
+    "pid": 78355,
+    "build": "te-g11a-visual-polish-01",
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "quality": "medium",
+    "elapsed_sec": 1.944915,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "source": "8d8118393027517f9f9dbd9acd8acbe024991529",
+    "steps": {
+      "g10_fisher_on_new_surface": {
+        "elapsed_ms": 931.418,
+        "mount_ms": 3450.735,
+        "pass": true,
+        "pos": [
+          7.22300004959106,
+          2.8016037940979,
+          -23.8209991455078
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "g10_ramp_player_on_new_surface": {
+        "elapsed_ms": 931.353,
+        "mount_ms": 3450.735,
+        "pass": true,
+        "pos": [
+          7.22300004959106,
+          2.8016037940979,
+          -23.8209991455078
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "g10_reward_and_story_loaded": {
+        "elapsed_ms": 931.167,
+        "mount_ms": 3450.735,
+        "pass": true,
+        "pos": [
+          7.22300004959106,
+          2.8016037940979,
+          -23.8209991455078
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "uphill_after_legacy_restore": {
+        "elapsed_ms": 1698.981,
+        "mount_ms": 3450.735,
+        "pass": true,
+        "pos": [
+          5.39413547515869,
+          3.02771592140198,
+          -23.7250213623047
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "contacts": [],
+    "stderr": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  }
+}

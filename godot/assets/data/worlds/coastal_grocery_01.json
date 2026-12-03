@@ -132,32 +132,32 @@
   "fixtures": [
     {
       "id": "pendant-sales-w",
-      "type": "spot",
+      "type": "diffuse-shade",
       "at": [-2.15, 2.68, 0.15],
-      "target": [-2.15, 0.76, -0.15],
-      "intensity": 30,
+      "intensity": 8.9,
+      "range": 5.2,
+      "radius": 0.14,
       "color": "#ffdcb6",
-      "angle": 0.95,
       "shadow": true
     },
     {
       "id": "pendant-sales-e",
-      "type": "spot",
+      "type": "diffuse-shade",
       "at": [-0.35, 2.68, -0.55],
-      "target": [-0.35, 0.76, -0.75],
-      "intensity": 34,
+      "intensity": 9.8,
+      "range": 5.2,
+      "radius": 0.14,
       "color": "#ffdab2",
-      "angle": 0.95,
       "shadow": true
     },
     {
       "id": "pendant-storage",
-      "type": "spot",
+      "type": "diffuse-shade",
       "at": [2.42, 2.64, 0.05],
-      "target": [2.42, 0.76, 0.15],
-      "intensity": 24,
+      "intensity": 7.2,
+      "range": 5.2,
+      "radius": 0.14,
       "color": "#ffe4c4",
-      "angle": 0.92,
       "shadow": true
     }
   ],

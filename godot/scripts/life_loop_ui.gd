@@ -34,9 +34,6 @@ var toast_timer: float = 0.0
 
 var top_bar_panel: PanelContainer
 var top_bar_label: Label
-var guide_panel: PanelContainer
-var guide_label: Label
-var guide_visible: bool = true
 
 var inv_panel: PanelContainer
 var inv_res_label: Label
@@ -56,7 +53,7 @@ var dialogue_text: Label
 var dialogue_choices: VBoxContainer
 var settings_vol_slider: HSlider
 var settings_mute_chk: CheckBox
-var settings_guide_chk: CheckBox
+var help_text: Label
 
 var _has_save: bool = false
 
@@ -109,36 +106,22 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	top_bar_panel = PanelContainer.new()
 	top_bar_panel.add_theme_stylebox_override("panel", soft_pill)
 	top_bar_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	top_bar_panel.offset_left = -430; top_bar_panel.offset_right = -16
+	top_bar_panel.offset_left = -270; top_bar_panel.offset_right = -16
 	top_bar_panel.offset_top = 14; top_bar_panel.offset_bottom = 52
 	top_bar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_bar_label = Label.new()
 	top_bar_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_style_label(top_bar_label, 14, Color(0.95, 0.94, 0.90))
-	top_bar_label.text = "海边小屋 · 晴 | 贝壳值: 0 | [I] 背包 · [Esc] 菜单"
+	top_bar_label.text = "海边小屋 · 晴   [Esc] 菜单"
 	top_bar_panel.add_child(top_bar_label)
 	add_child(top_bar_panel)
-
-	# 3. Gentle Toggleable Onboarding Hint (bottom-left, calm & optional — NOT a chore list!)
-	guide_panel = PanelContainer.new()
-	guide_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.08, 0.11, 0.14, 0.72), Color(0.72, 0.80, 0.78, 0.22), 10, 14, 10))
-	guide_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	guide_panel.offset_left = 18; guide_panel.offset_right = 408
-	guide_panel.offset_top = -124; guide_panel.offset_bottom = -18
-	guide_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	guide_label = Label.new()
-	guide_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(guide_label, 13, Color(0.90, 0.92, 0.90))
-	guide_label.text = "海边生活轻提示（可在 Esc 菜单关闭）\n· 自由走动看海、轻抚猫咪 [E]，或下坡到沙滩拾取贝壳\n· 沿沙滩路牌去海边杂货铺兑换灯具与器物，回家按 [I] 布置\n· 随时按 [R] 感受阴雨夜海，[H] 点燃壁炉，[C] 落座听雨"
-	guide_panel.add_child(guide_label)
-	add_child(guide_panel)
 
 	# 4. Contextual Interaction Prompt (below center crosshair)
 	prompt_panel = PanelContainer.new()
 	prompt_panel.add_theme_stylebox_override("panel", soft_pill)
 	prompt_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt_panel.offset_left = -300; prompt_panel.offset_right = 300
-	prompt_panel.offset_top = -102; prompt_panel.offset_bottom = -58
+	prompt_panel.offset_top = -72; prompt_panel.offset_bottom = -30
 	prompt_panel.visible = false
 	prompt_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompt_label = Label.new()
@@ -152,7 +135,7 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	toast_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.11, 0.22, 0.24, 0.92), Color(0.65, 0.85, 0.82, 0.45), 14, 18, 9))
 	toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	toast_panel.offset_left = -310; toast_panel.offset_right = 310
-	toast_panel.offset_top = 58; toast_panel.offset_bottom = 100
+	toast_panel.offset_top = 24; toast_panel.offset_bottom = 66
 	toast_panel.visible = false
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_label = Label.new()
@@ -301,19 +284,20 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	row_v.add_child(vlbl); row_v.add_child(settings_vol_slider); row_v.add_child(settings_mute_chk)
 	mvb.add_child(row_v)
 
-	settings_guide_chk = CheckBox.new(); settings_guide_chk.text = "在左下角显示海边生活轻提示"
-	settings_guide_chk.button_pressed = guide_visible
-	settings_guide_chk.toggled.connect(func(on: bool):
-		guide_visible = on
-		guide_panel.visible = on
-	)
-	mvb.add_child(settings_guide_chk)
-
-	var keys_lbl = Label.new()
-	keys_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(keys_lbl, 13, Color(0.82, 0.85, 0.84))
-	keys_lbl.text = "操作速览：左键环视 · WASD 行走/游泳 · Ctrl 下潜 · 空格上浮 · Shift 慢跑 · E 拾贝/切场/兑换/轻抚猫/门窗 · I 背包与摆放 · Q 旋转 · Z 收回 · H 壁炉 · C 落座 · R 天气 · F 手电 · F5 保存"
-	mvb.add_child(keys_lbl)
+	var help_button := Button.new()
+	help_button.text = "操作指引"
+	_style_btn(help_button, 14)
+	mvb.add_child(help_button)
+	help_text = Label.new()
+	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_style_label(help_text, 14, Color(0.85, 0.90, 0.89))
+	help_text.text = ("WASD 行走或游泳 · Shift 慢跑 · 鼠标环视\n"
+		+ "Ctrl 下潜 · 空格上浮 · E 互动或拾取 · I 背包\n"
+		+ "G 移动家居 · Q 旋转 · Z 收回 · F5 保存 · F9 读取\n"
+		+ "R 天气 · H 壁炉 · C 落座 · F 手电 · Esc 菜单")
+	help_text.hide()
+	help_button.pressed.connect(func(): help_text.visible = not help_text.visible)
+	mvb.add_child(help_text)
 
 	menu_status_label = Label.new(); menu_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_style_label(menu_status_label, 13, Color(0.75, 0.90, 0.85))
@@ -375,27 +359,12 @@ func set_has_save(has_s: bool) -> void:
 	if menu_continue_btn != null:
 		menu_continue_btn.disabled = not has_s
 
-func update_top_status(world_name: String, weather: String, shell_value: int, cat_state: String = "") -> void:
-	if top_bar_label == null: return
-	var w_zh = {"town": "海边街区", "cottage": "海边小屋", "grocery": "海边杂货铺", "cafe": "海边咖啡馆", "coexist": "海边街区"}.get(world_name, world_name)
-	var wt_zh = {"day": "晴", "overcast": "阴雨", "night": "雨夜"}.get(weather, weather)
-	top_bar_label.text = "%s · %s | 贝壳值: %d | [I] 背包 · [Esc] 菜单" % [w_zh, wt_zh, shell_value]
-	if guide_visible and guide_label != null:
-		if world_name == "grocery":
-			guide_label.text = "海边杂货铺\n· 走向木质兑换柜台按 [E] 用岸边拾物和水下渔获等价兑换灯具或器物\n· 兑换完成后沿门口路牌按 [E] 返回海边小屋布置"
-		elif world_name == "town" and shell_value == 0 and inventory != null and inventory.get_placeable_inventory_items().is_empty():
-			guide_label.text = "沿碎石步道走到咖啡馆、杂货铺和码头。
-· Ctrl 下潜、空格上浮。对准水产按 E，也可在岸边赶海
-· [R] 切换天气 · [F] 手电 · [I] 背包"
-		elif shell_value == 0 and inventory != null and inventory.get_placeable_inventory_items().is_empty():
-			guide_label.text = "海边生活轻提示（Esc 菜单可关闭）\n· 下坡入水，Ctrl 下潜，空格上浮。对准水下采集物按 E；岸边也可拾贝\n· 随时按 [R] 切天气、[H] 点壁炉、[C] 落座"
-		elif inventory != null and not inventory.get_placeable_inventory_items().is_empty():
-			guide_label.text = "已兑换好家居器物\n· 按 [I] 打开背包选定物品，对准桌面或地面按 [E] 摆放、[Q] 旋转\n· 随时按 [Z] 收回背包，[F5] 或 [Esc] 菜单保存进度"
-		elif world_name == "town":
-			guide_label.text = "已取得海岸资源（当前 %d 贝壳值）
-· 沿步道进入海边杂货铺，在柜台按 [E] 兑换" % shell_value
-		else:
-			guide_label.text = "已取得海岸资源（当前 %d 贝壳值）\n· 沿沙滩木牌按 [E] 前往海边杂货铺兑换温润灯具或盆栽" % shell_value
+func update_top_status(world_name: String, weather: String) -> void:
+	if top_bar_label == null:
+		return
+	var place: String = {"town": "海边街区", "cottage": "海边小屋", "grocery": "海边杂货铺", "cafe": "海边咖啡馆", "coexist": "海边街区"}.get(world_name, "海边")
+	var conditions: String = {"day": "晴", "overcast": "阴雨", "night": "雨夜"}.get(weather, "")
+	top_bar_label.text = "%s · %s   [Esc] 菜单" % [place, conditions]
 
 func set_prompt(text: String) -> void:
 	if prompt_panel == null: return
@@ -408,7 +377,7 @@ func set_prompt(text: String) -> void:
 func show_toast(text: String, duration: float = 3.2) -> void:
 	if toast_panel == null or text == "": return
 	toast_label.text = text
-	toast_panel.visible = true
+	toast_panel.visible = not any_panel_open()
 	toast_timer = duration
 	if menu_status_label != null and menu_panel.visible:
 		menu_status_label.text = text
@@ -538,5 +507,10 @@ func refresh_shop_ui() -> void:
 func _process(delta: float) -> void:
 	if toast_timer > 0.0:
 		toast_timer -= delta
-		if toast_timer <= 0.0 and toast_panel != null:
-			toast_panel.visible = false
+	if toast_panel != null:
+		toast_panel.visible = toast_timer > 0.0 and not any_panel_open()
+	if any_panel_open():
+		prompt_panel.hide()
+		crosshair_dot.hide()
+	else:
+		crosshair_dot.show()

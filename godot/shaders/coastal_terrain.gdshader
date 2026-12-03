@@ -6,11 +6,11 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 // rocky hillside limestone/loam on steeper slopes, winding gravel trail, warm beach sand,
 // organic grass-to-sand transition patches, and wet tidal shoreline.
 
-uniform sampler2D base_map : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D grass_tile : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D sand_tile : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D trail_tile : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D sand_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D base_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grass_tile : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand_tile : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trail_tile : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ground_light : filter_linear_mipmap, repeat_disable;
 
 uniform float rain_wetness = 0.0;
@@ -46,7 +46,7 @@ void fragment() {
 	if (v_world.x > reef_seam_x && v_world.y < 0.06 && v_world.z > -71.0 && v_world.z < 38.0) { discard; }
 	vec2 p = vec2(v_world.x, -v_world.z);
 	// Organic macro & micro terrain variation noise (breaks up any flat carpet uniformity!)
-	float macro_n = vnoise(p * 0.24) * 0.65 + vnoise(p * 0.68 + vec2(5.1, -3.4)) * 0.35;
+	float macro_n = vnoise(p * 0.15) * 0.73 + vnoise(p * 0.57 + vec2(5.1, -3.4)) * 0.27;
 	float micro_n = vnoise(p * 2.15 + vec2(-2.3, 8.7));
 
 	// Winding coastal footpath from porch steps toward shore
@@ -66,12 +66,13 @@ void fragment() {
 	vec3 grass_a = texture(grass_tile, turn * 0.73).rgb;
 	vec3 litter = texture(grass_tile, turn * 2.48 + vec2(7.2, -4.6)).rgb;
 	// Mediterranean coastal palette: olive-thyme tufts + sun-cured dry straw + warm soil patches
-	vec3 olive_col = vec3(0.46, 0.53, 0.33);
-	vec3 dry_straw = vec3(0.74, 0.68, 0.47);
+	vec3 olive_col = vec3(0.38, 0.48, 0.27);
+	vec3 dry_straw = vec3(0.62, 0.59, 0.39);
 	vec3 warm_loam = vec3(0.58, 0.50, 0.38);
 	vec3 grass_tint = mix(olive_col, dry_straw, smoothstep(0.28, 0.76, macro_n));
 	grass_tint = mix(grass_tint, warm_loam, smoothstep(0.62, 0.88, micro_n) * 0.42);
-	vec3 grass = mix(grass_a, litter, 0.34) * grass_tint;
+	vec3 grass = mix(grass_a, litter, 0.37) * grass_tint;
+	grass = mix(grass, grass * 0.59 + warm_loam * 0.055, smoothstep(0.54, 0.78, macro_n + (micro_n - 0.5) * 0.18));
 
 	vec3 sand = texture(sand_tile, p * 0.63).rgb * mix(vec3(0.95, 0.89, 0.78), vec3(0.88, 0.82, 0.72), micro_n * 0.45);
 	vec3 gravel = texture(trail_tile, turn * 0.92).rgb * vec3(0.86, 0.82, 0.75);
@@ -102,8 +103,8 @@ void fragment() {
 	ALBEDO = albedo;
 	AO = contact_ao;
 	AO_LIGHT_AFFECT = 0.48;
-	ROUGHNESS = mix(mix(0.93, 0.84, coast), 0.22, wet);
-	SPECULAR = mix(0.32, 0.68, wet);
+	ROUGHNESS = mix(mix(0.93, 0.84, coast), 0.43, wet);
+	SPECULAR = mix(0.30, 0.45, wet);
 	NORMAL_MAP = texture(sand_normal, p * mix(1.05, 0.85, coast)).rgb;
 	NORMAL_MAP_DEPTH = mix(0.36, 0.62, max(coast, slope_rock)) * near;
 }

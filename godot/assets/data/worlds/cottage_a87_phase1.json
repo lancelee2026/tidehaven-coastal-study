@@ -808,8 +808,8 @@
     "id": "cottage_hearth",
     "label": "海边壁炉",
     "lightAt": [
-      -8.62,
-      3.22,
+      -8.84,
+      3.03,
       -5.82
     ],
     "fireCenter": [
@@ -817,9 +817,9 @@
       3.05,
       -5.83
     ],
-    "color": "#ff8d3b",
-    "baseEnergy": 1.55,
-    "range": 7.5,
+    "color": "#ffbb82",
+    "baseEnergy": 0.43,
+    "range": 3.2,
     "startOn": true,
     "tongues": [
       [
@@ -981,7 +981,7 @@
       "color": "#ffe2c1",
       "intensity": 6.4,
       "radius": 0.09,
-      "type": "spot",
+      "type": "open-shade",
       "shadow": true,
       "range": 7.6,
       "target": [
@@ -990,7 +990,7 @@
         -4.64
       ],
       "angle": 1.24,
-      "penumbra": 0.62
+      "penumbra": 1.45
     },
     {
       "id": "cottage_porch",
@@ -1002,7 +1002,7 @@
       "color": "#ffe5c6",
       "intensity": 4.8,
       "radius": 0.09,
-      "type": "spot",
+      "type": "open-shade",
       "shadow": true,
       "range": 5.4,
       "target": [
@@ -1011,7 +1011,7 @@
         1.55
       ],
       "angle": 1.18,
-      "penumbra": 0.65
+      "penumbra": 1.35
     },
     {
       "id": "cottage_bedside",
@@ -1063,15 +1063,15 @@
       "color": "#ffdda9",
       "intensity": 4.6,
       "radius": 0.1,
-      "type": "spot",
+      "type": "open-shade",
       "shadow": true,
       "target": [
         -2.57,
         2.562,
         -1.58
       ],
-      "angle": 0.92,
-      "penumbra": 0.65
+      "angle": 1.05,
+      "penumbra": 1.35
     },
     {
       "id": "cottage_sink-task",

@@ -12,7 +12,7 @@ class_name LuminaireSystem
 const SCHEMA_VERSION := "1.0.0"
 const SPOT_ENERGY_SCALE := 0.30
 const OMNI_ENERGY_SCALE := 0.34
-const SHADE_UP_INDIRECT_ENERGY := 1.45
+const DIFFUSE_SHADE_ENERGY_SCALE := 0.092
 const PRIMARY_INDIRECT_ENERGY := 1.35
 
 # Physics layers:
@@ -169,7 +169,6 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 	var emissive_mats: Array = []
 	var shade_mats: Array = []
 	var primary_light: Light3D = null
-	var up_light: SpotLight3D = null
 
 	if is_luminaire:
 		var hints: Array = lspec.get("emissiveMeshHints", [])
@@ -185,13 +184,13 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 		var beam: Dictionary = lspec["beam"]
 		var lt: String = str(lspec["lightType"])
 
-		if lt == "candle-omni":
+		if lt != "flashlight-beam":
 			var pt = OmniLight3D.new()
 			pt.name = uid + "_omni"
 			pt.position = anchor
 			pt.light_color = light_col
 			pt.omni_range = float(beam["distance"])
-			pt.omni_attenuation = 2.0
+			pt.omni_attenuation = 2.0 if lt == "candle-omni" else 1.65
 			pt.light_size = float(lspec["physicalRadiusM"])
 			pt.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
 			pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
@@ -218,23 +217,6 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 			spot.look_at(root.to_global(anchor + dir_v), up_vec)
 			primary_light = spot
 
-			var up_ratio = float(beam.get("upwardFillRatio", 0.0))
-			if up_ratio > 0.01:
-				var us = SpotLight3D.new()
-				us.name = uid + "_shade_up"
-				var up_off = 0.14 if lt == "shaded-floor" else 0.10
-				us.position = anchor + Vector3(0.0, up_off, 0.0)
-				us.light_color = shade_col
-				us.spot_range = float(beam["distance"]) * 0.85
-				us.spot_angle = rad_to_deg(1.38)
-				us.spot_angle_attenuation = 0.90
-				us.spot_attenuation = 2.0
-				us.light_indirect_energy = SHADE_UP_INDIRECT_ENERGY
-				us.shadow_enabled = false
-				root.add_child(us)
-				us.look_at(root.to_global(us.position + Vector3.UP), Vector3.FORWARD)
-				up_light = us
-
 	var rec = {
 		"id": uid,
 		"assetId": asset_id,
@@ -246,7 +228,6 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 		"root": root,
 		"colliderBody": col_body,
 		"primaryLight": primary_light,
-		"upLight": up_light,
 		"emissiveMats": emissive_mats,
 		"shadeMats": shade_mats,
 		"enabled": enabled if is_luminaire else false,
@@ -276,6 +257,10 @@ func _bind_luminaire_meshes(node: Node, hints: Array, shade_hint: String, light_
 						var dup: StandardMaterial3D = m.duplicate()
 						dup.emission_enabled = true
 						dup.emission = light_col if is_emit else shade_col
+						if is_shade:
+							dup.roughness = maxf(dup.roughness, 0.76)
+							dup.backlight_enabled = true
+							dup.backlight = shade_col * 0.12
 						mi.set_surface_override_material(s, dup)
 						if is_emit: emissive_mats.append(dup)
 						else: shade_mats.append(dup)
@@ -288,26 +273,20 @@ func _apply_state(rec: Dictionary) -> void:
 	var eff = max(0.0, float(rec["intensityScale"])) if bool(rec["enabled"]) else 0.0
 	var spec: Dictionary = rec["spec"]
 	var base_i = float(spec["intensity"]) * eff
-	var up_ratio = float(spec["beam"].get("upwardFillRatio", 0.0))
 	var p_light: Light3D = rec["primaryLight"]
-	var u_light = rec["upLight"]
-
+	var energy_scale := SPOT_ENERGY_SCALE
 	if p_light is OmniLight3D:
-		p_light.light_energy = base_i * OMNI_ENERGY_SCALE
-		p_light.visible = eff > 0.001
-	else:
-		var primary_share = (1.0 - up_ratio * 0.36) if u_light != null else 1.0
-		p_light.light_energy = base_i * primary_share * SPOT_ENERGY_SCALE
-		p_light.visible = eff > 0.001
-		if u_light != null:
-			u_light.light_energy = base_i * up_ratio * 0.58 * SPOT_ENERGY_SCALE
-			u_light.visible = eff > 0.001
+		# One bulb at the model's emitter anchor. A diffuse shade redistributes
+		# the outgoing beam and its cloth radiance only describes the visible shade.
+		energy_scale = OMNI_ENERGY_SCALE if spec["lightType"] == "candle-omni" else DIFFUSE_SHADE_ENERGY_SCALE
+	p_light.light_energy = base_i * energy_scale
+	p_light.visible = eff > 0.001
 
-	var bulb_e = min(1.8, 0.95 * eff) if eff > 0.001 else 0.0
+	var bulb_e = min(1.25, 0.63 * eff) if eff > 0.001 else 0.0
 	for m in rec["emissiveMats"]:
 		m.emission_energy_multiplier = bulb_e
 	var shade_gain = float(spec.get("shade", {}).get("shadeEmissiveGain", 0.0))
-	var shade_e = shade_gain * min(1.4, eff) * 1.15 if eff > 0.001 else 0.0
+	var shade_e = shade_gain * min(1.4, eff) if eff > 0.001 else 0.0
 	for m in rec["shadeMats"]:
 		m.emission_energy_multiplier = shade_e
 

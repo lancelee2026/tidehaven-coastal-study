@@ -53,23 +53,24 @@ void sky() {
 
 	// Layered drifting coastal clouds above horizon
 	if (dir.y > 0.015 && cloud_coverage > 0.01) {
-		vec2 dome_uv = dir.xz / (dir.y + 0.16);
-		vec2 drift = vec2(TIME * 0.0085, TIME * 0.0042);
-		float n_main = fbm(dome_uv * 0.62 + drift);
-		float n_detail = fbm(dome_uv * 1.45 - drift * 1.4 + vec2(4.7, 9.1));
-		float shape = mix(n_main, n_detail, 0.32);
+		vec2 dome_uv = dir.xz / (dir.y + 0.21);
+		vec2 drift = vec2(TIME * 0.006, TIME * 0.0028);
+		vec2 bank_uv = dome_uv * vec2(0.68, 0.96) + drift + vec2(3.1, 7.6);
+		float n_main = fbm(bank_uv);
+		float n_detail = fbm(dome_uv * 1.72 - drift * 0.45 + vec2(6.3, 1.4));
+		float shape = mix(n_main, n_detail, 0.27);
 
-		float thresh = mix(0.72, 0.28, clamp(cloud_coverage, 0.0, 1.0));
-		float cloud_mask = smoothstep(thresh, thresh + 0.22, shape);
+		float thresh = mix(0.62, 0.29, clamp(cloud_coverage, 0.0, 1.0));
+		float cloud_mask = smoothstep(thresh, thresh + 0.16, shape);
 		// Fade gracefully near horizon to avoid hard cutoff band
-		float horizon_fade = smoothstep(0.008, 0.11, dir.y);
+		float horizon_fade = smoothstep(0.008, 0.085, dir.y);
 		cloud_mask *= horizon_fade * cloud_density;
 
 		// Soft directional silver-lining & cloud-base shading toward sun
 		vec3 sdir = normalize(sun_direction);
 		float sun_align = clamp(dot(dir, sdir) * 0.5 + 0.5, 0.0, 1.0);
-		float lit_sample = fbm((dome_uv + sdir.xz * 0.06) * 0.62 + drift);
-		float self_shade = clamp((shape - lit_sample) * 2.6 + 0.55, 0.0, 1.0);
+		float lit_sample = fbm(bank_uv + sdir.xz * 0.19);
+		float self_shade = clamp((n_main - lit_sample) * 3.0 + 0.49, 0.0, 1.0);
 		vec3 c_col = mix(cloud_shadow_color, cloud_lit_color, clamp(self_shade * 0.72 + pow(sun_align, 3.0) * 0.45, 0.0, 1.0));
 		// Blend distant clouds slightly into horizon haze
 		c_col = mix(c_col, horizon_haze_color, horiz * 0.45);

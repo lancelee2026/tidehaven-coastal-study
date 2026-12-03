@@ -130,6 +130,7 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 		var nm = mi.name.to_lower()
 		var is_glass = false
 		var is_foliage = false
+		var is_diffuse_shade = false
 		if mi.mesh:
 			for s in range(mi.mesh.get_surface_count()):
 				var mat = mi.get_active_material(s)
@@ -139,11 +140,22 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 				if "glazing" in nm or ("glass" in mname and not ("opal" in mname or "bulb" in mname or "lens" in mname or "jar" in mname or "bottle" in mname)):
 					is_glass = true
 					mi.set_surface_override_material(s, glass_override_mat)
+				elif mat is StandardMaterial3D and ("opal globe" in nm or "opal glass" in mname):
+					is_diffuse_shade = true
+					mi.set_meta("diffuse_fixture_shade", true)
+					var shade: StandardMaterial3D = mat.duplicate()
+					shade.roughness = maxf(shade.roughness, 0.50)
+					shade.backlight_enabled = true
+					shade.backlight = Color(0.10, 0.075, 0.055)
+					shade.emission = Color.html("#ffe4c9")
+					mi.set_surface_override_material(s, shade)
 				elif "foliage" in nm or "leaf" in mname or "grass" in nm or "olive" in nm:
 					is_foliage = true
 					if mat is StandardMaterial3D:
 						var fm: StandardMaterial3D = mat.duplicate()
 						fm.cull_mode = BaseMaterial3D.CULL_DISABLED
+						fm.emission_enabled = false
+						fm.metallic_specular = 0.28
 						if fm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA or fm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS:
 							fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 							fm.alpha_scissor_threshold = 0.50
@@ -153,7 +165,7 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 					um.uv1_scale = Vector3(float(uv_repeat[0]), float(uv_repeat[1]), 1.0)
 					mi.set_surface_override_material(s, um)
 
-		if is_glass:
+		if is_glass or is_diffuse_shade:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		else:
@@ -190,7 +202,7 @@ func _configure_cottage_subtree(node: Node, fixture_emissive_out: Array) -> void
 						mi.set_surface_override_material(s, em)
 						fixture_emissive_out.append({
 							"mat": em,
-							"nightEnergy": 0.65 if "linen" in mname else 1.25,
+							"nightEnergy": 0.20 if "linen" in mname else (0.35 if "glass lamp" == mname else 0.82),
 						})
 				elif "curtain" in nm or "curtains_open" in mname:
 					is_curtain = true

@@ -124,6 +124,8 @@ func mount_town() -> Dictionary:
 	town.name = "CoastalTown"
 	add_child(town)
 	town.setup(cottage, lighting)
+	town.mount_verge(cottage["node"], sample_bed_height)
+	_apply_town_scenery_cut(cottage["node"], layout.get("legacySceneryCut", {}))
 	town.ocean = cottage_ocean_material
 	for building in layout["buildings"].slice(1):
 		var template_id: String = building["templateId"]
@@ -140,6 +142,40 @@ func mount_town() -> Dictionary:
 			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
 	_configure_town_rain_shelter()
 	return cottage
+
+func _apply_town_scenery_cut(cottage: Node3D, spec: Dictionary) -> void:
+	if spec.is_empty():
+		return
+	var bounds := AABB(TownScript.vector(spec["min"]), TownScript.vector(spec["max"]) - TownScript.vector(spec["min"]))
+	var removed := 0
+	# The legacy panorama groups a keeper's house and a second tower by
+	# material. Strip only tower triangles from the assembled town.
+	for node: MeshInstance3D in cottage.find_children(spec["group"] + "*", "MeshInstance3D", true, false):
+		var relative := cottage.global_transform.affine_inverse() * node.global_transform
+		var kept := ArrayMesh.new()
+		for surface in node.mesh.get_surface_count():
+			var arrays := node.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var source_indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			if source_indices.is_empty():
+				source_indices = PackedInt32Array(range(vertices.size()))
+			var indices := PackedInt32Array()
+			for i in range(0, source_indices.size(), 3):
+				var center := (vertices[source_indices[i]] + vertices[source_indices[i+1]] + vertices[source_indices[i+2]]) / 3.0
+				if not bounds.has_point(relative * center):
+					for j in range(3):
+						indices.append(source_indices[i+j])
+				else:
+					removed += 1
+			if not indices.is_empty():
+				arrays[Mesh.ARRAY_INDEX] = indices
+				kept.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+				kept.surface_set_material(kept.get_surface_count()-1, node.get_active_material(surface))
+		if kept.get_surface_count() == 0:
+			node.queue_free()
+		else:
+			node.mesh = kept
+	cottage.set_meta("legacy_scenery_triangles_removed", removed)
 
 func _configure_town_rain_shelter() -> void:
 	var bounds := PackedVector4Array()
@@ -251,50 +287,7 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	if def.has("hearth"):
 		_build_cottage_hearth(bld_root, def["hearth"])
 
-	# 10. Mount standardized A8.5 fixed fixtures through shared LightingEnvironment
-	for fx in def.get("fixtures", []):
-		var at = fx["at"]
-		var pos = Vector3(float(at[0]), float(at[1]), float(at[2]))
-		var col = Color.html(str(fx["color"]))
-		var ftype = str(fx.get("type", "omni"))
-		if ftype == "spot" and fx.has("target"):
-			var spot = SpotLight3D.new()
-			spot.name = str(fx["id"])
-			spot.position = pos
-			spot.light_color = col
-			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_SPOT_ENERGY_SCALE
-			spot.light_energy = base_e
-			spot.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			spot.spot_range = float(fx.get("range", 7.8))
-			spot.spot_angle = rad_to_deg(float(fx.get("angle", 0.92)))
-			spot.spot_angle_attenuation = float(fx.get("penumbra", 0.65))
-			spot.spot_attenuation = 1.85
-			spot.light_size = float(fx.get("radius", 0.08))
-			spot.shadow_enabled = bool(fx.get("shadow", false))
-			spot.shadow_bias = 0.025
-			spot.shadow_normal_bias = 0.95
-			bld_root.add_child(spot)
-			var tgt = fx["target"]
-			var tgt_v = bld_root.to_global(Vector3(float(tgt[0]), float(tgt[1]), float(tgt[2])))
-			var up_v = Vector3.FORWARD if abs((tgt_v - spot.global_position).normalized().y) > 0.95 else Vector3.UP
-			spot.look_at(tgt_v, up_v)
-			lighting.register_fixed_light(spot, base_e, world_id)
-		else:
-			var pt = OmniLight3D.new()
-			pt.name = str(fx["id"])
-			pt.position = pos
-			pt.light_color = col
-			var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_OMNI_ENERGY_SCALE
-			pt.light_energy = base_e
-			pt.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-			pt.omni_range = float(fx.get("range", 7.2))
-			pt.omni_attenuation = 1.85
-			pt.light_size = max(0.12, float(fx.get("radius", 0.12)))
-			pt.shadow_enabled = bool(fx.get("shadow", false))
-			pt.shadow_bias = 0.032
-			pt.shadow_normal_bias = 1.05
-			bld_root.add_child(pt)
-			lighting.register_fixed_light(pt, base_e, world_id)
+	_mount_fixed_fixtures(bld_root, def.get("fixtures", []), world_id)
 
 	# 11. Per-room Box-Projected ReflectionProbes (unified public probe contract) + optional VoxelGI
 	var probes: Array = []
@@ -643,6 +636,12 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		for c in n.get_children():
 			stack.append(c)
 
+	var scans_path := "res://assets/town/g11a-coast-scans.glb"
+	var coast_scans: Node3D = library.load_monolithic_world_glb(scans_path, []) if ResourceLoader.exists(scans_path) else null
+	if coast_scans != null:
+		for scan in coast_scans.find_children("*", "MeshInstance3D", true, false):
+			protos["G11_" + str(scan.name).to_lower()] = scan
+
 	var out_container = Node3D.new()
 	out_container.name = "OutdoorsA8_MultiMesh"
 	bld_root.add_child(out_container)
@@ -659,7 +658,8 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		if mats.is_empty():
 			continue
 		var target_name = str(node_map.get(cat, ""))
-		var proto: MeshInstance3D = protos.get(target_name, null)
+		var updated_scan: MeshInstance3D = protos.get("G11_" + ("boulder" if cat == "weathered" else str(cat))) if cat in ["weathered", "ledge"] else null
+		var proto: MeshInstance3D = updated_scan if updated_scan != null else protos.get(target_name, null)
 		if proto == null:
 			# Try prefix match if GLB exporter normalized spaces/dots
 			for pname in protos.keys():
@@ -669,8 +669,10 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		if proto == null or proto.mesh == null:
 			continue
 
-		var mesh_copy: Mesh = proto.mesh.duplicate(true)
-		_sanitize_outdoor_mesh_materials(mesh_copy, cat)
+		var mesh_copy: Mesh = proto.mesh
+		if updated_scan == null:
+			mesh_copy = proto.mesh.duplicate(true)
+			_sanitize_outdoor_mesh_materials(mesh_copy, cat)
 
 		var mm = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -715,6 +717,8 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		categories_mounted += 1
 
 	proto_root.free()
+	if coast_scans != null:
+		coast_scans.free()
 	outdoors_summary = {
 		"categories": categories_mounted,
 		"totalInstances": total_instances,
@@ -739,16 +743,19 @@ func _sanitize_outdoor_mesh_materials(mesh: Mesh, cat: String) -> void:
 			dup.emission_enabled = false
 			dup.emission_energy_multiplier = 0.0
 			dup.vertex_color_use_as_albedo = false
+			dup.metallic_specular = 0.28
 			if dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA or dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
 				dup.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-				dup.alpha_scissor_threshold = 0.42
+				dup.alpha_scissor_threshold = 0.46
+				dup.backlight_enabled = true
+				dup.backlight = Color(0.075, 0.085, 0.035)
 				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
 			# Keep Mediterranean olive/grass tones grounded (zero neon lime cast!)
 			if cat.begins_with("grass"):
 				dup.albedo_color = Color(0.76, 0.78, 0.62, 1.0)
 				dup.roughness = 0.88
-			elif cat in ["olive", "low-shrub", "ivy"]:
-				dup.albedo_color = Color(0.84, 0.86, 0.78, 1.0)
+			elif cat in ["olive", "low-shrub", "ivy"] and ("leaf" in mname or "leaves" in mname or cat == "ivy"):
+				dup.albedo_color = Color(0.76, 0.83, 0.72, 1.0)
 				dup.roughness = 0.82
 			elif cat in ["weathered", "ledge", "steps"] or "a8 reuse" in mname:
 				# Replace A8 reuse placeholder white material with real weathered coastal stone/granite PBR!
@@ -902,10 +909,12 @@ func _build_cottage_hearth(bld_root: Node3D, hcfg: Dictionary) -> void:
 	hearth_light.position = Vector3(float(la[0]), float(la[1]), float(la[2]))
 	hearth_light.light_color = Color.html(str(hcfg.get("color", "#ff8d3b")))
 	hearth_light.omni_range = float(hcfg.get("range", 7.5))
-	hearth_light.omni_attenuation = 1.85
-	hearth_light.light_indirect_energy = 1.55
-	hearth_light.light_size = 0.16
-	hearth_light.shadow_enabled = false
+	hearth_light.omni_attenuation = 2.1
+	hearth_light.light_indirect_energy = 0.55
+	hearth_light.light_size = 0.10
+	hearth_light.shadow_enabled = true
+	hearth_light.shadow_bias = 0.012
+	hearth_light.shadow_normal_bias = 0.45
 	bld_root.add_child(hearth_light)
 
 	set_hearth_enabled(hearth_enabled)
@@ -1094,6 +1103,46 @@ func _apply_door_state(d: Dictionary) -> void:
 	if door_nav_links.has(did) and is_instance_valid(door_nav_links[did]):
 		door_nav_links[did].enabled = bool(d["isOpen"])
 
+func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String) -> void:
+	var world_scale := parent.global_basis.x.length()
+	for fx: Dictionary in fixtures:
+		var profile := str(fx.get("type", "omni"))
+		var anchor := _array_vec3(fx["at"])
+		var distance := float(fx.get("range", 7.2)) * world_scale
+		var emitter: Light3D
+		var scale := LightingEnvScript.FIXED_OMNI_ENERGY_SCALE
+		if profile in ["spot", "open-shade"] and fx.has("target"):
+			var beam := SpotLight3D.new()
+			beam.spot_range = distance
+			beam.spot_angle = rad_to_deg(float(fx.get("angle", 0.92)))
+			beam.spot_angle_attenuation = float(fx.get("penumbra", 0.65))
+			beam.spot_attenuation = 2.0
+			scale = LightingEnvScript.FIXED_SPOT_ENERGY_SCALE
+			emitter = beam
+		else:
+			var bulb := OmniLight3D.new()
+			bulb.omni_range = distance
+			bulb.omni_attenuation = 1.85
+			emitter = bulb
+		emitter.name = str(fx["id"])
+		emitter.position = anchor
+		emitter.light_color = Color.html(str(fx["color"]))
+		emitter.light_size = float(fx.get("radius", 0.12)) * world_scale
+		emitter.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
+		emitter.shadow_enabled = bool(fx.get("shadow", false))
+		emitter.shadow_bias = 0.025
+		emitter.shadow_normal_bias = 0.95
+		parent.add_child(emitter)
+		if emitter is SpotLight3D:
+			var target := _array_vec3(fx["target"])
+			var up := Vector3.FORWARD if absf((target - anchor).normalized().y) > 0.95 else Vector3.UP
+			emitter.look_at(parent.to_global(target), parent.global_basis * up)
+		var energy := float(fx["intensity"]) * scale * world_scale * world_scale
+		lighting.register_fixed_light(emitter, energy, building_id)
+
+func _array_vec3(data: Array) -> Vector3:
+	return Vector3(float(data[0]), float(data[1]), float(data[2]))
+
 func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String, instance_id: String = "") -> Dictionary:
 	var instances: Array = def["instances"].duplicate(true)
 	var colliders: Array = def.get("colliders", []).duplicate(true)
@@ -1136,6 +1185,12 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 			copy.name = str(inst["id"])
 		bld_root.add_child(copy)
 		instance_count += 1
+		var fixture_shades: Array = []
+		for globe in copy.find_children("*", "MeshInstance3D", true, false):
+			if globe.has_meta("diffuse_fixture_shade"):
+				fixture_shades.append({"mat": globe.get_active_material(0), "nightEnergy": 0.38})
+		if not fixture_shades.is_empty():
+			lighting.register_fixture_emissives(fixture_shades)
 
 		if aid == "coastal_entry_bay":
 			_register_door_hinges(copy, instance_id)
@@ -1178,27 +1233,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 	floor_body.add_child(floor_cs)
 	bld_root.add_child(floor_body)
 
-	for fx in def.get("fixtures", []):
-		var spot = SpotLight3D.new()
-		spot.name = world_id + "_" + str(fx["id"])
-		var at = fx["at"]
-		var tgt = fx["target"]
-		spot.position = Vector3(float(at[0]), float(at[1]), float(at[2]))
-		spot.light_color = Color.html(fx["color"])
-		var base_e = float(fx["intensity"]) * LightingEnvScript.FIXED_SPOT_ENERGY_SCALE * scale_s * scale_s
-		spot.light_energy = base_e
-		spot.light_indirect_energy = LightingEnvScript.FIXED_SPOT_INDIRECT_ENERGY
-		spot.spot_range = 8.5 * scale_s
-		spot.spot_angle = rad_to_deg(float(fx["angle"]))
-		spot.spot_angle_attenuation = float(fx.get("penumbra", 0.56))
-		spot.spot_attenuation = 2.0
-		spot.shadow_enabled = bool(fx.get("shadow", true))
-		spot.shadow_bias = 0.03
-		spot.shadow_normal_bias = 1.2
-		spot.light_size = 0.06 * scale_s
-		bld_root.add_child(spot)
-		spot.look_at(bld_root.to_global(Vector3(float(tgt[0]), float(tgt[1]), float(tgt[2]))), Vector3.UP)
-		lighting.register_fixed_light(spot, base_e, instance_id if instance_id != "" else world_id)
+	_mount_fixed_fixtures(bld_root, def.get("fixtures", []), instance_id if instance_id != "" else world_id)
 
 	var region = def["region"]
 	var rmin = Vector3(float(region["min"][0]), max(0.0, float(region["min"][1])), float(region["min"][2]))

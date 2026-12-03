@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g10-coastal-life-01"
+const G07_BUILD := "te-g11a-visual-polish-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -403,8 +403,7 @@ func _process(delta: float) -> void:
 			if life_ui != null: life_ui.show_toast(player.shoreline_notice_text, 2.0)
 
 	if life_ui != null and Engine.get_process_frames() % 15 == 0:
-		var cat_st = cat_companion.state if (cat_companion != null and is_instance_valid(cat_companion)) else ""
-		life_ui.update_top_status(current_world, lighting.current_weather, inventory.get_total_shell_value() if inventory != null else 0, cat_st)
+		life_ui.update_top_status(current_world, lighting.current_weather)
 
 	if dev_tools_enabled and hud_perf != null and not hud_hidden and Engine.get_process_frames() % 10 == 0:
 		var rid = get_viewport().get_viewport_rid()
@@ -531,6 +530,19 @@ func _setup_life_ui() -> void:
 			player.set_mouse_capture(false)
 	)
 
+func _placement_surface_label(surface: String) -> String:
+	return {"floor": "地面", "tabletop": "桌面", "counter": "台面", "desk": "书桌",
+		"bench": "长椅", "shelf": "搁板", "porch": "门廊", "terrain": "户外地面"}.get(surface, "这里")
+
+func _placement_reason_label(reason: String) -> String:
+	match reason.get_slice(":", 0):
+		"NO_SURFACE_HIT_OUT_OF_RANGE": return "请靠近并对准支撑面"
+		"SURFACE_TOO_STEEP_OR_WALL": return "这里太陡"
+		"DISALLOWED_SURFACE": return "这个物品需要别的支撑面"
+		"OVERLAP_OR_CLIPPING": return "附近有物品挡住了"
+		"UNSUPPORTED_OVERHANG": return "请往支撑面中央移"
+		_: return "请另选一个位置"
+
 func _update_contextual_crosshair_and_preview() -> void:
 	var ray = player.get_aim_ray()
 	var space = get_world_3d().direct_space_state
@@ -542,9 +554,9 @@ func _update_contextual_crosshair_and_preview() -> void:
 			player.update_preview(vr)
 			var nm = str(def.get("name", active_place_item_id))
 			if bool(vr.get("valid", false)):
-				life_ui.set_prompt("[E] 摆放「%s」(%s) · [Q] 旋转 · [Esc] 取消" % [nm, str(vr.get("surfaceType", ""))])
+				life_ui.set_prompt("[E] 摆放「%s」(%s) · [Q] 旋转 · [Esc] 取消" % [nm, _placement_surface_label(str(vr.get("surfaceType", "")))])
 			else:
-				life_ui.set_prompt("不可摆放「%s」(%s) · [Esc] 取消" % [nm, str(vr.get("reason", ""))])
+				life_ui.set_prompt("不可摆放「%s」(%s) · [Esc] 取消" % [nm, _placement_reason_label(str(vr.get("reason", "")))])
 			return
 	elif dev_tools_enabled:
 		var ptypes = luminaires.get_placeable_types()
@@ -573,11 +585,6 @@ func _update_contextual_crosshair_and_preview() -> void:
 	if not ztarget.is_empty():
 		life_ui.set_prompt("[E] " + str(ztarget["label"]))
 		return
-	if cat_companion != null and is_instance_valid(cat_companion):
-		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
-		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
-			life_ui.set_prompt("[E] 轻抚海边狸花猫")
-			return
 	var itarget = luminaires.find_item_at_ray(space, ray["origin"], ray["dir"])
 	if not itarget.is_empty():
 		var lbl = luminaires.get_label(str(itarget["assetId"]))
@@ -587,6 +594,11 @@ func _update_contextual_crosshair_and_preview() -> void:
 		else:
 			life_ui.set_prompt("「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
 		return
+	if cat_companion != null and is_instance_valid(cat_companion):
+		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
+			life_ui.set_prompt("[E] 轻抚海边狸花猫")
+			return
 	life_ui.set_prompt("")
 
 func travel_to_world(target_world: String) -> void:
@@ -919,7 +931,14 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		audio_env.apply_state_dict(d["audio"])
 	if d.has("player") and d["player"] is Dictionary:
 		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world in ["cottage", "town"] else Vector3(0.0, 0.0, 4.0)
-		player.apply_pose_dict(d["player"], safe_fb)
+		var kept_pose: Dictionary = d["player"]
+		if worlds.town != null:
+			var original: Vector3 = WorldLoaderScript.TownScript.vector(kept_pose.get("pos", [safe_fb.x, safe_fb.y, safe_fb.z]))
+			var supported: Vector3 = worlds.town.restore_ground_pose(original)
+			if not original.is_equal_approx(supported):
+				kept_pose = kept_pose.duplicate()
+				kept_pose["pos"] = [supported.x, supported.y, supported.z]
+		player.apply_pose_dict(kept_pose, safe_fb)
 	var cat_restored = false
 	var cat_data: Dictionary = {}
 	if current_world == "cottage" and world_states.has("cottage") and world_states["cottage"].has("cat"):
@@ -1210,17 +1229,7 @@ func _action_contextual_interact() -> void:
 		elif kind == "open_shop" and life_ui != null:
 			life_ui.open_shop()
 		return
-	# 4. Close unobstructed cat petting
-	if cat_companion != null and is_instance_valid(cat_companion):
-		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
-		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
-			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
-			if pres.get("accepted", false):
-				residents.story.record("cat", "companion")
-			_set_status(str(pres.get("message", "")))
-			if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
-			return
-	# 5. Toggle placed luminaire under crosshair
+	# 4. Toggle placed luminaire under crosshair
 	var itarget = luminaires.find_item_at_ray(space, ray["origin"], ray["dir"])
 	if not itarget.is_empty() and bool(itarget.get("isLuminaire", false)):
 		selected_lum_id = str(itarget["id"])
@@ -1230,6 +1239,16 @@ func _action_contextual_interact() -> void:
 		_set_status(msg)
 		if life_ui != null: life_ui.show_toast(msg, 1.5)
 		return
+	# 5. Close unobstructed cat petting
+	if cat_companion != null and is_instance_valid(cat_companion):
+		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
+			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
+			if pres.get("accepted", false):
+				residents.story.record("cat", "companion")
+			_set_status(str(pres.get("message", "")))
+			if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
+			return
 	# 6. Nearest door or sea window
 	var dmsg = worlds.toggle_nearest_door_or_window(player.global_position)
 	_set_status(dmsg)

@@ -8,7 +8,7 @@ var data: Dictionary
 var records: Dictionary[String, Dictionary] = {}
 var sector_resource: PackedScene
 var stone: StandardMaterial3D
-var track: StandardMaterial3D
+var track: ShaderMaterial
 var transit_materials: Dictionary = {}
 var light_system: Node
 var ocean: ShaderMaterial
@@ -31,12 +31,48 @@ func setup(cottage: Dictionary, lighting: Node) -> void:
 	data = definition()
 	records["cottage"] = cottage
 	stone = _surface("res://assets/town/coast_land_rocks_01.jpg", "res://assets/town/coast_land_rocks_01-n.jpg", 0.91)
-	track = _surface("res://assets/town/rocky_trail.jpg", "res://assets/town/rocky_trail-n.jpg", 0.96)
+	track = ShaderMaterial.new()
+	track.shader = preload("res://shaders/coastal_track.gdshader")
+	track.set_shader_parameter("gravel_map", preload("res://assets/town/rocky_trail.jpg"))
+	track.set_shader_parameter("gravel_normal", preload("res://assets/town/rocky_trail-n.jpg"))
+	track.set_shader_parameter("verge_map", preload("res://assets/textures/grass.jpg"))
+	light_system.register_terrain_material(track)
 	ResourceLoader.load_threaded_request(data["coastPack"], "PackedScene")
 	for road in data["roads"]:
 		_build_road(road)
 	for base in data["foundations"]:
 		_build_foundation(base)
+
+func mount_verge(cottage: Node3D, ground_height: Callable) -> void:
+	var prototype := cottage.find_child("A8_MM_grass-mat", true, false) as MultiMeshInstance3D
+	if prototype == null:
+		return
+	var placement := RandomNumberGenerator.new()
+	placement.seed = 91265
+	var transforms: Array[Transform3D] = []
+	for patch in data.get("vergePatches", []):
+		var center := vector(patch["center"])
+		for i in int(patch["count"]):
+			var offset := Vector2.from_angle(placement.randf_range(0.0, TAU)) * sqrt(placement.randf())
+			var x := center.x + offset.x * float(patch["spread"][0])
+			var z := center.z + offset.y * float(patch["spread"][1])
+			var height := float(ground_height.call(x,z))
+			if height > 0.50:
+				var scale := placement.randf_range(0.70, 1.65)
+				var basis := Basis(Vector3.UP, placement.randf_range(0.0, TAU)).scaled(Vector3.ONE * scale)
+				transforms.append(Transform3D(basis, Vector3(x, height-0.018, z)))
+	var grass := MultiMesh.new()
+	grass.transform_format = MultiMesh.TRANSFORM_3D
+	grass.mesh = prototype.multimesh.mesh
+	grass.instance_count = transforms.size()
+	for index in transforms.size():
+		grass.set_instance_transform(index, transforms[index])
+	var verge := MultiMeshInstance3D.new()
+	verge.name = "CoastalVergeGrass"
+	verge.multimesh = grass
+	verge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	verge.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(verge)
 
 func update_transit(camera_pos: Vector3) -> void:
 	var sector: Dictionary = data["transitSector"]
@@ -125,6 +161,31 @@ func _apply_transit_materials(asset: Node3D) -> void:
 				transit_materials[id] = mat
 			mesh_node.set_surface_override_material(index,transit_materials[id])
 	light_system.set_fixtures_enabled(light_system.fixtures_enabled)
+
+func restore_ground_pose(feet: Vector3) -> Vector3:
+	# The remodeled road occupies space above some older dry land poses.
+	# Recover only grounded saves underneath a flagged walking surface.
+	if feet.y <= float(data.get("waterline", 0.034)):
+		return feet
+	var horizontal := Vector2(feet.x, feet.z)
+	for road in data["roads"]:
+		if not road.get("raiseRestoredGroundPose", false):
+			continue
+		var points: Array = road["points"]
+		for i in range(1, points.size()):
+			var first := vector(points[i-1])
+			var last := vector(points[i])
+			var start := Vector2(first.x, first.z)
+			var along := Vector2(last.x, last.z) - start
+			var fraction := (horizontal - start).dot(along) / along.length_squared()
+			if fraction < 0.0 or fraction > 1.0:
+				continue
+			if horizontal.distance_to(start + along * fraction) > float(road["halfWidth"]):
+				continue
+			var height := lerpf(first.y, last.y, fraction)
+			if height > feet.y + 0.025 and height - feet.y < 1.35:
+				feet.y = height + 0.035
+	return feet
 
 func local_to_world(instance_id: String, point: Vector3) -> Vector3:
 	return records[instance_id]["node"].to_global(point)
@@ -216,9 +277,9 @@ func _box_collision(parent: Node3D, at: Vector3, dims: Vector3, surface: String)
 	parent.add_child(body)
 
 func _build_road(road: Dictionary) -> void:
-	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true)
+	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true, null, float(road.get("retainingDepth", 1.4)))
 
-func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null) -> void:
+func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null, retaining_depth := 1.4) -> void:
 	if parent == null:
 		parent = self
 	var top := SurfaceTool.new()
@@ -241,11 +302,12 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 		var uv := [Vector2(0,length),Vector2(0,end_length),Vector2(1,end_length),Vector2(1,length)]
 		_strip_quad(top, [a[0],b[0],b[1],a[1]], uv)
 		if render_surface:
-			var drop := Vector3.DOWN * (1.4 if id != "wharf_ramp" else 2.9)
+			var drop := Vector3.DOWN * retaining_depth
 			_strip_quad(skirt, [a[0],a[0]+drop,b[0]+drop,b[0]], uv)
 			_strip_quad(skirt, [b[1],b[1]+drop,a[1]+drop,a[1]], uv)
 		length = end_length
 	top.generate_normals()
+	top.generate_tangents()
 	var mesh := top.commit()
 	if render_surface:
 		var view := MeshInstance3D.new()
@@ -254,6 +316,7 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 		view.name = id
 		add_child(view)
 		skirt.generate_normals()
+		skirt.generate_tangents()
 		var masonry := MeshInstance3D.new()
 		masonry.mesh = skirt.commit()
 		masonry.material_override = stone

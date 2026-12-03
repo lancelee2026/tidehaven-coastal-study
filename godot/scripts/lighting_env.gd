@@ -21,7 +21,7 @@ var sky_mats: Dictionary = {}
 
 # Bound environment shader materials (cleared on world reload)
 var ocean_mat: Material = null
-var terrain_mat: ShaderMaterial = null
+var terrain_mats: Array[ShaderMaterial] = []
 var rain_window_mats: Array = []
 var rain_drops_mat: ShaderMaterial = null
 var rain_drops_node: Node3D = null
@@ -94,7 +94,7 @@ func setup() -> void:
 	var sdir0 = env_presets["sunDirection"]
 	var sun_v0 = Vector3(float(sdir0[0]), float(sdir0[1]), float(sdir0[2])).normalized()
 	var cloud_cfg = {
-		"day":      {"cov": 0.50, "dens": 0.86, "lit": Color(1.12, 1.04, 0.95), "shd": Color(0.50, 0.62, 0.78), "haze": Color(0.75, 0.83, 0.89), "hstr": 0.30, "e": 1.0},
+		"day":      {"cov": 0.53, "dens": 0.91, "lit": Color(1.28, 1.23, 1.16), "shd": Color(0.52, 0.61, 0.73), "haze": Color(0.75, 0.83, 0.89), "hstr": 0.30, "e": 1.0},
 		"overcast": {"cov": 0.84, "dens": 0.88, "lit": Color(0.68, 0.72, 0.76), "shd": Color(0.36, 0.41, 0.47), "haze": Color(0.58, 0.64, 0.69), "hstr": 0.48, "e": 1.0},
 		"night":    {"cov": 0.68, "dens": 0.76, "lit": Color(0.11, 0.15, 0.22), "shd": Color(0.03, 0.05, 0.09), "haze": Color(0.05, 0.08, 0.13), "hstr": 0.36, "e": 1.0},
 	}
@@ -159,7 +159,7 @@ func register_ocean_material(mat: Material) -> void:
 	ocean_mat = mat
 
 func register_terrain_material(mat: ShaderMaterial) -> void:
-	terrain_mat = mat
+	terrain_mats.append(mat)
 
 func register_rain_window_material(mat: ShaderMaterial) -> void:
 	if not rain_window_mats.has(mat):
@@ -180,7 +180,7 @@ func clear_scene_bindings() -> void:
 	lightmap_gi_node = null
 	lightmap_data_by_weather.clear()
 	ocean_mat = null
-	terrain_mat = null
+	terrain_mats.clear()
 	rain_window_mats.clear()
 	rain_drops_mat = null
 	rain_drops_node = null
@@ -323,14 +323,16 @@ func set_weather(mode_id: String) -> void:
 	var sun_mag = (float(sn[0]) + float(sn[1]) + float(sn[2])) / 3.0
 
 	env_res.sky = sky_mats[mode_id]
+	cam_attrs.auto_exposure_max_sensitivity = 270.0 if mode_id == "day" else 325.0
 	if mode_id == "day":
-		env_res.background_energy_multiplier = 0.94
+		env_res.background_energy_multiplier = 0.83
 		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 		env_res.ambient_light_sky_contribution = 0.88
 		env_res.ambient_light_energy = 1.24
 		env_res.sdfgi_read_sky_light = true
 		env_res.sdfgi_energy = 1.65
 		env_res.fog_density = 0.0018
+		env_res.fog_sky_affect = 0.12
 		env_res.fog_light_color = Color(0.64, 0.75, 0.82)
 		env_res.fog_light_energy = 0.75
 		sun_light.light_energy = max(0.05, sun_mag * SUN_ENERGY_SCALE)
@@ -345,6 +347,7 @@ func set_weather(mode_id: String) -> void:
 		env_res.sdfgi_read_sky_light = true
 		env_res.sdfgi_energy = 1.05
 		env_res.fog_density = 0.0052
+		env_res.fog_sky_affect = 0.42
 		env_res.fog_light_color = Color(0.46, 0.53, 0.58)
 		env_res.fog_light_energy = 0.48
 		sun_light.light_energy = 0.42
@@ -361,6 +364,7 @@ func set_weather(mode_id: String) -> void:
 		env_res.sdfgi_read_sky_light = false
 		env_res.sdfgi_energy = 1.15
 		env_res.fog_density = 0.0085
+		env_res.fog_sky_affect = 0.58
 		env_res.fog_light_color = Color(0.035, 0.062, 0.105)
 		env_res.fog_light_energy = 0.05
 		sun_light.light_energy = 0.095
@@ -423,9 +427,10 @@ func set_weather(mode_id: String) -> void:
 				std.albedo_color = Color(0.015, 0.045, 0.08, 1.0)
 
 	# Couple coastal terrain wetness
-	if terrain_mat != null and is_instance_valid(terrain_mat):
-		var wet = 0.0 if mode_id == "day" else (0.42 if mode_id == "overcast" else 0.90)
-		terrain_mat.set_shader_parameter("rain_wetness", wet)
+	var ground_wetness := 0.0 if mode_id == "day" else (0.42 if mode_id == "overcast" else 0.90)
+	for material in terrain_mats:
+		if is_instance_valid(material):
+			material.set_shader_parameter("rain_wetness", ground_wetness)
 
 	# Couple rain windows (ZERO streaks in day; subtle mist/drips in overcast; full storm beads+trails at night)
 	var rw_rain = 0.0 if mode_id == "day" else (0.38 if mode_id == "overcast" else 1.0)

@@ -94,7 +94,7 @@
       "heldOffsetLocal": null,
       "luminaire": {
         "lightType": "shaded-table",
-        "color": "#ffd19e",
+        "color": "#ffe0be",
         "intensity": 9.0,
         "physicalRadiusM": 0.13,
         "localEmitterAnchor": [
@@ -117,7 +117,7 @@
           "class": "translucent-drum",
           "translucencyTint": "#ffdfb2",
           "shadeMeshHint": "table_lamp_linen_shade",
-          "shadeEmissiveGain": 0.36
+          "shadeEmissiveGain": 0.16
         },
         "emissiveMeshHints": [
           "table_lamp_bulb"
@@ -151,7 +151,7 @@
       "heldOffsetLocal": null,
       "luminaire": {
         "lightType": "shaded-floor",
-        "color": "#ffd5a4",
+        "color": "#ffe0bf",
         "intensity": 13.5,
         "physicalRadiusM": 0.18,
         "localEmitterAnchor": [
@@ -174,7 +174,7 @@
           "class": "translucent-drum",
           "translucencyTint": "#ffe3ba",
           "shadeMeshHint": "floor_lamp_linen_shade",
-          "shadeEmissiveGain": 0.34
+          "shadeEmissiveGain": 0.17
         },
         "emissiveMeshHints": [
           "floor_lamp_bulb"

@@ -1,79 +1,77 @@
 {
-  "task": "TE-G10",
+  "task": "TE-G11-A",
   "status": "PARTIAL",
-  "goals": {
+  "build": "te-g11a-visual-polish-01",
+  "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529",
+  "previousBaseline": {
+    "publicCommit": "36598e51ae24904feb6dcac0aecd393f8d2eaaa1",
+    "runtimeCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
+    "build": "te-g10-coastal-life-01"
+  },
+  "playtest": {
+    "project": "godot/project.godot",
+    "command": "godot --path godot -- --world town",
+    "renderer": "Godot 4.7.2 Forward+ Metal"
+  },
+  "gates": {
     "G1": "PARTIAL",
     "G2": "PARTIAL",
-    "G3": "PARTIAL"
+    "G3": "PARTIAL",
+    "W1": "WEB_ROOM_CANDIDATE",
+    "G11-B": "NOT_STARTED",
+    "G11-C": "NOT_STARTED",
+    "formalPerformanceMatrix": "NOT_RUN",
+    "Windows": "NOT_RUN"
   },
-  "w1WebVerdict": "WEB_ROOM_CANDIDATE",
-  "build": "te-g10-coastal-life-01",
-  "sourceCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
-  "previousBaseline": {
-    "publicCommit": "c1779cea356bb6ad0a145c4735102c28982b0828",
-    "sourceCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa"
+  "representativePerformance": {
+    "status": "PASS",
+    "profile": "M4 1920x1080 Medium Forward+ Metal, cat enabled, no recording",
+    "measuredSourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df",
+    "gate": {
+      "fps_min": 45,
+      "p95_ms_max": 23.012
+    },
+    "samples": {
+      "cottage_rain_cat": {
+        "cat": true,
+        "fps": 55.5574859368942,
+        "max_ms": 52.6809997558594,
+        "p95_ms": 19.8549995422363,
+        "seconds": 32.002888,
+        "weather": "night"
+      },
+      "town_day": {
+        "cat": true,
+        "fps": 60.0376219104209,
+        "max_ms": 21.8950004577637,
+        "p95_ms": 19.136999130249,
+        "seconds": 32.01326,
+        "weather": "day"
+      }
+    }
   },
-  "renderer": "Godot 4.7.2 Forward+ Metal on Apple M4",
-  "playtest": "dist/g10-v1/Tidehaven-TE-G10-macOS.app",
-  "frozenPlaytest": "../HS09-TE-G09/dist/g09-v2/Tidehaven-TE-G09-macOS.app",
-  "windowsRuntime": "NOT_RUN",
-  "formalPerformance": "NOT_RUN",
   "screenshots": [
-    "handoff/screenshots/te-g10/01-free-ending.jpg",
-    "handoff/screenshots/te-g10/02-resident-dialogue.jpg",
-    "handoff/screenshots/te-g10/03-renewable-catch.jpg",
-    "handoff/screenshots/te-g10/04-rain-and-home.jpg",
-    "handoff/screenshots/te-g10/05-restarted-progress.jpg"
+    {
+      "path": "handoff/screenshots/te-g11a/01-cottage-day.jpg",
+      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+    },
+    {
+      "path": "handoff/screenshots/te-g11a/02-cottage-rain.jpg",
+      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+    },
+    {
+      "path": "handoff/screenshots/te-g11a/03-coastal-street.jpg",
+      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+    },
+    {
+      "path": "handoff/screenshots/te-g11a/04-cafe-night.jpg",
+      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+    },
+    {
+      "path": "handoff/screenshots/te-g11a/05-wharf.jpg",
+      "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529"
+    }
   ],
-  "audit": "docs/engine/TE-G10-AUDIT.md",
-  "evidence": "docs/engine/g10-evidence",
-  "resume": "handoff/TE-G10_RESUME.md",
-  "route": {
-    "pid": 75731,
-    "steps": {
-      "capture_reef_canyon_conch_01_0": true,
-      "capture_reef_canyon_cucumber_01_0": true,
-      "ending_returns_control": true,
-      "free_ending_without_economy": true,
-      "front_door_used": true,
-      "intro_presented": true,
-      "intro_skips_to_controls": true,
-      "left_default_house": true,
-      "preexisting_forage_satisfies_optional_quest": true,
-      "reef_loaded": true,
-      "refusal_has_no_penalty": true,
-      "return_edge_crossed": true,
-      "speaks_bay_fisher": true,
-      "speaks_cafe_keeper": true,
-      "speaks_grocery_keeper": true,
-      "surface_swim": true
-    }
-  },
-  "continuation": {
-    "pid": 76229,
-    "steps": {
-      "capture_reef_canyon_conch_01_0": true,
-      "continuous_return_via_original_shore": true,
-      "exact_exchange": true,
-      "front_door_used": true,
-      "lamp_owned_and_placed": true,
-      "left_default_house": true,
-      "natural_reappearance_away": true,
-      "rain_shelter_observed": true,
-      "reef_loaded": true,
-      "reward_checkpoint_loaded": true,
-      "saved_natural_progress_on_land": true,
-      "second_real_generation": true,
-      "surface_swim": true
-    }
-  },
-  "restart": {
-    "pid": 76265,
-    "steps": {
-      "restored_owned_lamp": true,
-      "restored_prologue_and_refusal_route": true,
-      "restored_second_generation": true,
-      "restored_unique_reward": true
-    }
-  }
+  "evidence": "handoff/evidence/te-g11a",
+  "resume": "handoff/TE-G11_RESUME.md"
 }

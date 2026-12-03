@@ -703,38 +703,30 @@
   "fixtures": [
     {
       "id": "pendant-0",
-      "type": "spot",
+      "type": "diffuse-shade",
       "at": [
         -2.1,
         2.67,
         -0.68
       ],
-      "target": [
-        -1.98,
-        0.76,
-        -0.68
-      ],
-      "intensity": 32,
-      "color": "#ffdab2",
-      "angle": 0.95,
+      "intensity": 9.2,
+      "range": 5.2,
+      "radius": 0.14,
+      "color": "#ffe4c9",
       "shadow": true
     },
     {
       "id": "pendant-1",
-      "type": "spot",
+      "type": "diffuse-shade",
       "at": [
         1.1,
         2.72,
         -0.68
       ],
-      "target": [
-        1.2200000000000002,
-        0.76,
-        -0.68
-      ],
-      "intensity": 32,
-      "color": "#ffdab2",
-      "angle": 0.95,
+      "intensity": 9.2,
+      "range": 5.2,
+      "radius": 0.14,
+      "color": "#ffe4c9",
       "shadow": true
     }
   ],
