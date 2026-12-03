@@ -5,6 +5,9 @@ extends Node3D
 const ROOT := "res://assets/reef/"
 const SURVEY := ROOT + "reef-canyon-waters.json"
 const BED_SHADER = preload("res://shaders/reef_substrate.gdshader")
+const FOLIAGE_SHADER = preload("res://shaders/reef_foliage.gdshader")
+const FOCUS_ATLAS_PATH := ROOT + "wave-focus.webp"
+const TISSUE_PATH := ROOT + "living-tissue-atlas.jpg"
 
 static var collision_meshes: Dictionary = {}
 static var _packs: Array[PackedScene] = []
@@ -14,6 +17,8 @@ var terrain: Node3D
 var ecology: Node3D
 var specimens: Node3D
 var materials: Array[ShaderMaterial] = []
+var shadow_casters: Array[MeshInstance3D] = []
+var _casting_shadows := false
 var fish: Array[MeshInstance3D] = []
 var fish_origins: Array[Vector3] = []
 var water_blend: float = 0.0
@@ -45,7 +50,7 @@ func setup() -> bool:
 	var legacy := OS.is_debug_build() and OS.get_cmdline_user_args().has("--reef-legacy-materials")
 	var sand_relief := load(ROOT + "reef-sand-relief.webp") as Texture2D
 	var stone_relief := load(ROOT + "reef-stone-relief.webp") as Texture2D
-	var caustic := load(ROOT + "caustics.png") as Texture2D
+	var focus_atlas := load(FOCUS_ATLAS_PATH) as Texture2D
 	for child in terrain.get_children():
 		var mesh_node := child as MeshInstance3D
 		if mesh_node == null or mesh_node.mesh == null:
@@ -60,7 +65,7 @@ func setup() -> bool:
 			mat.set_shader_parameter("stone", is_stone)
 			mat.set_shader_parameter("material_tint", Vector3(base.albedo_color.r,base.albedo_color.g,base.albedo_color.b))
 			mat.set_shader_parameter("recovered_optics", not legacy)
-			mat.set_shader_parameter("caustics", caustic)
+			mat.set_shader_parameter("focus_atlas", focus_atlas)
 			mat.set_shader_parameter("waterline", waterline())
 			materials.append(mat)
 			material_by_name[base.resource_name] = mat
@@ -78,7 +83,10 @@ func setup() -> bool:
 		body.add_child(shape)
 		mesh_node.add_child(body)
 		mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if key.begins_with("ReefBank_"):
+			shadow_casters.append(mesh_node)
 
+	var foliage_materials: Dictionary = {}
 	for child in ecology.get_children():
 		var mesh_node := child as MeshInstance3D
 		if mesh_node == null:
@@ -87,6 +95,22 @@ func setup() -> bool:
 		mesh_node.visibility_range_end_margin = 6.0
 		mesh_node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var surface := mesh_node.mesh.surface_get_material(0) as StandardMaterial3D
+		var profile := str(surface.resource_name) if surface != null else ""
+		if profile in ["kelp", "seagrass"]:
+			if not foliage_materials.has(profile):
+				var leaf := ShaderMaterial.new()
+				leaf.shader = FOLIAGE_SHADER
+				leaf.set_shader_parameter("focus_atlas", focus_atlas)
+				leaf.set_shader_parameter("tissue", load(TISSUE_PATH))
+				leaf.set_shader_parameter("waterline", waterline())
+				leaf.set_shader_parameter("blade_height", mesh_node.get_aabb().size.y)
+				leaf.set_shader_parameter("broad_frond", profile == "kelp")
+				foliage_materials[profile] = leaf
+				materials.append(leaf)
+			mesh_node.material_override = foliage_materials[profile]
+			mesh_node.extra_cull_margin = 0.30
+			mesh_node.visibility_range_end = 36.0 if profile == "kelp" else 25.0
 		if mesh_node.name.begins_with("School_"):
 			fish.append(mesh_node)
 			fish_origins.append(mesh_node.position)
@@ -145,6 +169,11 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 	var depth: float = waterline() - camera.global_position.y
 	var desired := smoothstep(0.02, 0.37, depth) if active else 0.0
 	water_blend = lerpf(water_blend, desired, 1.0 - exp(-delta * 9.0))
+	var daylight_shadows := terrain.visible and water_blend > 0.4 and weather != "night"
+	if _casting_shadows != daylight_shadows:
+		_casting_shadows = daylight_shadows
+		for bank in shadow_casters:
+			bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if daylight_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if water_blend < 0.005:
 		if camera.environment == underwater_env:
 			camera.environment = null
@@ -153,16 +182,21 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 		if underwater_env == null or _fog_weather != weather:
 			underwater_env = lighting.env_res.duplicate() as Environment
 			underwater_env.fog_enabled = true
+			if weather == "night":
+				underwater_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+				underwater_env.ambient_light_color = Color(0.10, 0.20, 0.25)
+				underwater_env.ambient_light_sky_contribution = 0.0
+				underwater_env.ambient_light_energy = 0.28
 			_fog_weather = weather
 		if camera.environment != underwater_env:
 			camera.environment = underwater_env
 		var clear := weather == "day"
 		var night := weather == "night"
-		var scatter := Color(0.065, 0.31, 0.38) if clear else (Color(0.012, 0.041, 0.065) if night else Color(0.064, 0.19, 0.24))
+		var scatter := Color(0.037, 0.22, 0.28) if clear else (Color(0.020, 0.062, 0.082) if night else Color(0.051, 0.16, 0.21))
 		underwater_env.fog_light_color = lighting.env_res.fog_light_color.lerp(scatter, water_blend)
-		underwater_env.fog_light_energy = lerpf(lighting.env_res.fog_light_energy, 0.82, water_blend)
+		underwater_env.fog_light_energy = lerpf(lighting.env_res.fog_light_energy, 0.47 if night else 0.71, water_blend)
 		underwater_env.fog_density = lerpf(lighting.env_res.fog_density,
-			(0.075 if clear else 0.112) + clampf(depth, 0.0, 23.0) * 0.0018, water_blend)
+			(0.047 if clear else (0.075 if night else 0.064)) + clampf(depth, 0.0, 23.0) * 0.0016, water_blend)
 		underwater_env.fog_sky_affect = 1.0
 	if _weather != weather:
 		_weather = weather

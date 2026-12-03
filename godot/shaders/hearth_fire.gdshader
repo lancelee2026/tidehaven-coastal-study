@@ -41,7 +41,7 @@ void fragment() {
 	float t = TIME * (1.0 + 0.083 * v_seed);
 	float v = v_uv.y;
 	float turn = (noise2d(vec2(v_seed + t * 2.5, v * 3.1 - t * 1.8)) - 0.5) * 0.48 * v;
-	float h = 0.62 + 0.18 * sin(t * 4.0 + v_seed * 5.1) + 0.13 * sin(t * 7.3 + v_seed);
+	float h = 0.58 + 0.21 * sin(t * 2.8 + v_seed * 5.1) + 0.10 * sin(t * 7.3 + v_seed);
 	float wiggle = sin(v * 10.0 - t * 5.6 + v_seed) * 0.11 * v;
 	float w = (0.43 - 0.34 * pow(max(v, 0.001), 0.85)) * (1.0 + 0.22 * sin(v * 16.0 - t * 9.0 + v_seed));
 	float shape = 1.0 - smoothstep(0.62, 1.0, abs(v_uv.x - 0.5 + turn + wiggle) / max(w, 0.035));
@@ -55,9 +55,10 @@ void fragment() {
 	if (shape < 0.015 && spark < 0.05) {
 		discard;
 	}
-	vec3 ember = mix(vec3(0.75, 0.10, 0.014), vec3(1.50, 0.52, 0.12), smoothstep(0.08, 0.55, heat));
+	vec3 ember = mix(vec3(0.42, 0.062, 0.014), vec3(1.45, 0.46, 0.102), smoothstep(0.08, 0.55, heat));
 	ember = mix(ember, vec3(2.20, 1.35, 0.57), smoothstep(0.55, 0.85, heat));
-	ember += vec3(3.1, 1.15, 0.22) * spark;
+	float coal = (1.0 - smoothstep(0.09, 0.31, v)) * smoothstep(0.34, 0.78, stream) * shape;
+	ember += vec3(0.67, 0.12, 0.023) * coal + vec3(2.2, 0.69, 0.115) * spark;
 	ALBEDO = ember * mix(0.48, 0.86, night_boost) * intensity;
 	ALPHA = clamp((shape * mix(0.74, 0.94, night_boost) * mix(0.70, 1.0, stream) + spark * 0.85) * intensity, 0.0, 1.0);
 }

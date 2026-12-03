@@ -192,10 +192,11 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 			add_child(reef_ambience)
 			reef_ambience.play()
 	if reef_ambience != null:
-		var reef_gain_db := lerpf(-80.0, -19.0, smoothstep(0.0, 1.0, water_mix))
-		reef_ambience.volume_db = lerpf(reef_ambience.volume_db, reef_gain_db, clampf(delta * 7.0, 0.0, 1.0))
+		var reef_gain := smoothstep(0.03, 0.92, water_mix) * db_to_linear(-16.0)
+		var amplitude := lerpf(db_to_linear(reef_ambience.volume_db), reef_gain, 1.0 - exp(-delta * 4.1))
+		reef_ambience.volume_db = linear_to_db(maxf(amplitude, 0.0001))
 
-	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 490.0, water_mix)
+	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 460.0, water_mix)
 	var target_out_db = lerpf(lerpf(-11.5, 0.0, openness), -23.0, water_mix)
 	var k = clamp(delta * 5.0, 0.0, 1.0)
 	current_cutoff_hz = lerpf(current_cutoff_hz, target_cutoff, k)
@@ -219,12 +220,12 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 	elif weather == "night":
 		ocean_db = -4.2
 		wind_db = -10.5
-		rain_ext_db = -7.5
-		rain_glass_db = -9.5 if is_indoors else -19.0
+		rain_ext_db = -9.0
+		rain_glass_db = -11.0 if is_indoors else -22.0
 
 	var hearth_db = -80.0
 	if active_cottage and hearth_on:
-		hearth_db = -7.2 if is_indoors else -18.5
+		hearth_db = -8.5 if is_indoors else -22.0
 
 	ocean_player.volume_db = lerpf(ocean_player.volume_db, ocean_db, k)
 	wind_player.volume_db = lerpf(wind_player.volume_db, wind_db, k)

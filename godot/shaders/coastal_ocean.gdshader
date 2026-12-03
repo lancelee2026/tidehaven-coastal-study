@@ -148,7 +148,10 @@ void fragment() {
 	color += sun_color * sunlight * 0.58 * lobe * band_fade * max(0.0, dot(nrm, sdir));
 
 	// Organic noise-broken shorebreak & swash lace foam (A7 + A8 shore refinement)
-	float phase = depth * 31.0 + TIME * 2.63 + (bands.b - 0.5) * 3.1 + p.y * 0.27;
+	// Broader swell opens and closes patches of breaking water across the graded shore.
+	float front = (bands.b - 0.5) * 2.9 + (lace.b - 0.5) * 0.64;
+	float phase = depth * 29.0 + TIME * 2.41 + front + p.y * 0.23;
+	float breaking_swell = smoothstep(0.25, 0.77, bands.a * 0.66 + riffle.b * 0.34 + max(v_world.y - waterline_y, 0.0));
 	float break_line = smoothstep(0.67, 0.98, cos(phase)) * smoothstep(0.012, 0.085, depth) * (1.0 - smoothstep(0.17, 0.43, depth));
 	float wash = (1.0 - smoothstep(0.055, 0.36, depth)) * smoothstep(0.020, 0.13, depth);
 	float broken = smoothstep(0.32, 0.76, 0.57 * riffle.b + 0.43 * lace.a + 0.26 * (bands.a - 0.5));
@@ -157,7 +160,7 @@ void fragment() {
 	float wind_crest = smoothstep(0.058, 0.12, v_world.y - waterline_y) * smoothstep(0.57, 0.79, riffle.b) * detail;
 	storm_foam += wind_crest * (0.12 + 0.30 * storm) * smoothstep(0.4, 2.0, depth);
 
-	float daylight_break = break_line * broken * (0.72 + 0.10 * bands.a);
+	float daylight_break = break_line * broken * (0.18 + 0.73 * breaking_swell);
 	float wash_patches = smoothstep(0.34, 0.67, bands.a + 0.18 * lace.a);
 	float daylight_wash = wash * tendrils * broken * wash_patches * 0.16;
 	float daylight_crests = wind_crest * 0.045 * smoothstep(0.42, 1.8, depth);
@@ -170,8 +173,12 @@ void fragment() {
 	color = mix(color, fog_color, clamp(haze, 0.0, 0.92));
 
 	float below = smoothstep(0.04, 0.48, waterline_y - cam_w.y);
-	float sky_aperture = smoothstep(0.64, 0.83, abs(dot(nrm, view_dir)));
-	vec3 under_color = mix(vec3(0.026, 0.17, 0.22), eval_sky_radiance(vec3(view_dir.x, abs(view_dir.y), view_dir.z), 3.5), sky_aperture);
+	// Snell's window. Outside the window the underside returns a moving blue reflection.
+	float opening = max(0.0, dot(nrm, -view_dir));
+	float sky_aperture = smoothstep(0.62, 0.73, opening);
+	vec3 aperture_ray = normalize(vec3(-view_dir.x, abs(view_dir.y), -view_dir.z));
+	vec3 internal_reflection = mix(vec3(0.014, 0.076, 0.095), vec3(0.049, 0.25, 0.28), bands.b * 0.65 + 0.20);
+	vec3 under_color = mix(internal_reflection, eval_sky_radiance(aperture_ray, 4.2), sky_aperture * 0.80);
 	color = mix(color, under_color * mix(0.85, 0.29, storm), below * step(5.0, cam_w.x));
 	float shore_alpha = smoothstep(0.004, 0.14, depth);
 	float reef_transparency = mix(1.0, 0.77, smoothstep(reef_seam_x, reef_seam_x + 12.0, v_world.x));

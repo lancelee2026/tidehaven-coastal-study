@@ -47,7 +47,15 @@ vec4 rain_layer(vec2 uv, float t, float scale) {
 
 	vec2 d = gv - vec2(x_drop, y_drop);
 	d.y *= 1.95;
-	float r = length(d);
+	// A pinned satellite is absorbed by the passing bead. The larger head
+	// retains its mass for the rest of the slide and leaves a damp trail.
+	float satellite_y = mix(-0.33, 0.25, hash12(id + 2.9));
+	float merge_distance = y_drop - satellite_y;
+	float visiting = smoothstep(-0.11, 0.02, merge_distance);
+	float merged = (1.0 - visiting) * (1.0 - smoothstep(0.035, 0.27, -merge_distance));
+	float r = length(d) / (1.0 + merged * 0.36);
+	vec2 stuck = gv - vec2(x_drop, satellite_y);
+	float pinned = (1.0 - smoothstep(0.026, 0.049, length(stuck * vec2(1.0, 2.0)))) * visiting;
 	float drop_body = smoothstep(0.085, 0.025, r);
 	// Crisp refractive crescent rim at the bottom-edge of a real water droplet
 	float drop_rim = smoothstep(0.090, 0.055, r) * smoothstep(0.015, 0.055, r) * clamp(-d.y * 12.0 + 0.6, 0.15, 1.0);
@@ -64,7 +72,7 @@ vec4 rain_layer(vec2 uv, float t, float scale) {
 	float sat = above * trail_fade * smoothstep(0.20, 0.06, length(sat_uv)) * smoothstep(0.045, 0.008, trail_x);
 
 	vec2 nrm = d * drop_body * 14.0 + vec2(gv.x - x_drop, 0.0) * trail * 4.5;
-	float glint = clamp(drop_rim * 1.15 + drop_body * 0.35 + sat * 0.55, 0.0, 1.0);
+	float glint = clamp(drop_rim * 0.96 + drop_body * 0.31 + sat * 0.43 + pinned * 0.23, 0.0, 1.0);
 	float clear_lane = clamp(trail * 0.95 + drop_body, 0.0, 1.0);
 	return vec4(nrm, glint, clear_lane);
 }
@@ -130,7 +138,7 @@ void fragment() {
 	// Dark crystal-clear glass with fine warm-silver raindrop rim glints (NO milky paint dots!)
 	vec3 col = mix(glass_tint * 0.72, vec3(0.92, 0.95, 1.0), glint_mask * 0.65 + cond * 0.18);
 	ALBEDO = col;
-	EMISSION = interior_glow * interior_glow_strength * (0.012 * fresnel + 0.24 * glint_mask + 0.05 * streak_sheen);
+	EMISSION = interior_glow * interior_glow_strength * (0.012 * fresnel + 0.15 * glint_mask + 0.035 * streak_sheen);
 	ROUGHNESS = mix(0.14, 0.38, cond * (1.0 - glint_mask));
 	METALLIC = 0.0;
 	SPECULAR = 0.08;

@@ -18,6 +18,7 @@ var glass_override_mat: StandardMaterial3D
 # The cottage shell and outdoor kit mount together. Retain two imported packs
 # across shop visits while releasing their instance trees and physics.
 const MONOLITHIC_PACK_LIMIT := 2
+const DIFFUSER_LAYER := 1 << 8
 var _monolithic_packs: Dictionary[String, PackedScene] = {}
 
 func initialize() -> void:
@@ -59,17 +60,44 @@ func initialize() -> void:
 			import_errors.append(msg)
 			push_error(msg)
 
+	# Optional authored replacement of an outdated template. Keep its public ID,
+	# nominal meter bounds and original scene placement.
+	var replacement_scenes: Dictionary = {}
+	for aid in catalog:
+		var row: Dictionary = catalog[aid]
+		if not row.has("replacementMesh"):
+			continue
+		var replacement: Dictionary = row["replacementMesh"]
+		var scene_path: String = replacement["scene"]
+		if not replacement_scenes.has(scene_path):
+			var pack := _load_glb_scene(scene_path)
+			if pack != null:
+				replacement_scenes[scene_path] = pack
+				_pack_roots.append(pack)
+		if not replacement_scenes.has(scene_path):
+			continue
+		var donor := replacement_scenes[scene_path].find_child(replacement["node"], true, false) as MeshInstance3D
+		if donor == null or donor.mesh == null:
+			push_error("Replacement mesh unavailable: " + aid)
+			continue
+		var replacement_root := Node3D.new()
+		var visual := MeshInstance3D.new()
+		visual.mesh = donor.mesh
+		var extents: Array = replacement["dimensions"]
+		var full_size := donor.mesh.get_aabb().size
+		visual.scale = Vector3(extents[0], extents[1], extents[2]) / full_size
+		replacement_root.add_child(visual)
+		_pack_roots.append(replacement_root)
+		templates[aid] = replacement_root
+
 func _build_shared_materials() -> void:
 	glass_override_mat = StandardMaterial3D.new()
 	glass_override_mat.resource_name = "TE_G02_Clear_Architectural_Glass"
 	glass_override_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass_override_mat.albedo_color = Color(0.95, 0.99, 0.99, 0.09)
-	glass_override_mat.roughness = 0.025
-	glass_override_mat.metallic = 0.04
-	glass_override_mat.metallic_specular = 0.95
-	glass_override_mat.clearcoat_enabled = true
-	glass_override_mat.clearcoat = 0.85
-	glass_override_mat.clearcoat_roughness = 0.03
+	glass_override_mat.roughness = 0.13
+	glass_override_mat.metallic = 0.0
+	glass_override_mat.metallic_specular = 0.48
 	glass_override_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 func _load_glb_scene(res_path: String) -> Node3D:
@@ -143,11 +171,12 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 				elif mat is StandardMaterial3D and ("opal globe" in nm or "opal glass" in mname):
 					is_diffuse_shade = true
 					mi.set_meta("diffuse_fixture_shade", true)
+					mi.layers = DIFFUSER_LAYER
 					var shade: StandardMaterial3D = mat.duplicate()
 					shade.roughness = maxf(shade.roughness, 0.50)
 					shade.backlight_enabled = true
 					shade.backlight = Color(0.10, 0.075, 0.055)
-					shade.emission = Color.html("#ffe4c9")
+					shade.emission = Color.html("#ffe9d5")
 					mi.set_surface_override_material(s, shade)
 				elif "foliage" in nm or "leaf" in mname or "grass" in nm or "olive" in nm:
 					is_foliage = true

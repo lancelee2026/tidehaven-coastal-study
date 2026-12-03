@@ -1,0 +1,398 @@
+{
+  "native": {
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "quality": "medium",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "pid": 79290,
+    "build": "te-g11b-living-world-01",
+    "elapsed_sec": 113.138021,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "steps": {
+      "cafe_inherited_activity_playing": {
+        "elapsed_ms": 113137.86,
+        "mount_ms": 3793.849,
+        "pass": false,
+        "pos": [
+          1.41341960430145,
+          3.25022029876709,
+          -15.1000776290894
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "dove_to_shallow_reef": {
+        "elapsed_ms": 34793.976,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          38.4020614624023,
+          -1.92042708396912,
+          10.4407806396484
+        ],
+        "water": 2,
+        "world": "town"
+      },
+      "entered_cafe": {
+        "elapsed_ms": 108161.13,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          1.41341960430145,
+          3.25022029876709,
+          -15.1000776290894
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "front_door_used": {
+        "elapsed_ms": 4960.294,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          -6.60557699203491,
+          2.6800000667572,
+          -1.1682071685791
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "in_world_conch_capture": {
+        "elapsed_ms": 65892.987,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          37.9742317199707,
+          -2.93291902542114,
+          10.8571395874023
+        ],
+        "water": 2,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 6792.226,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          -6.59894180297852,
+          2.44280099868774,
+          3.83727264404297
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "rain_night_below_water": {
+        "elapsed_ms": 72609.004,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          53.2028274536133,
+          -5.75320434570312,
+          10.279504776001
+        ],
+        "water": 2,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 4363.982,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          -5.03000020980835,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "returned_to_shore": {
+        "elapsed_ms": 92844.424,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          3.50691866874695,
+          0.112546093761921,
+          10.1955823898315
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "shallow_reef_sample": {
+        "fps": 60.0540733274899,
+        "max_ms": 19.3740005493164,
+        "p95_ms": 18.2679996490479,
+        "seconds": 30.006291
+      },
+      "surface_swim": {
+        "elapsed_ms": 27075.939,
+        "mount_ms": 3793.849,
+        "pass": true,
+        "pos": [
+          13.2910556793213,
+          -0.395670592784882,
+          10.0000104904175
+        ],
+        "water": 1,
+        "world": "town"
+      }
+    },
+    "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "near-night": {
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "quality": "medium",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "pid": 79546,
+    "build": "te-g11b-living-world-01",
+    "elapsed_sec": 21.66716,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "steps": {
+      "front_door_used": {
+        "elapsed_ms": 1929.028,
+        "mount_ms": 3596.481,
+        "pass": true,
+        "pos": [
+          -6.46234273910522,
+          2.6800000667572,
+          -1.14564299583435
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 3761.052,
+        "mount_ms": 3596.481,
+        "pass": true,
+        "pos": [
+          -6.59918975830078,
+          2.43745303153992,
+          3.86018133163452
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "night_near_with_light": {
+        "elapsed_ms": 21574.776,
+        "mount_ms": 3596.481,
+        "pass": true,
+        "pos": [
+          38.060905456543,
+          -2.39349937438965,
+          10.5049285888672
+        ],
+        "water": 2,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 1358.187,
+        "mount_ms": 3596.481,
+        "pass": true,
+        "pos": [
+          -5.03000020980835,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "surface_swim": {
+        "elapsed_ms": 11108.941,
+        "mount_ms": 3596.481,
+        "pass": true,
+        "pos": [
+          13.008339881897,
+          -0.396256893873215,
+          9.99735069274902
+        ],
+        "water": 1,
+        "world": "town"
+      }
+    },
+    "sourceCommit": "f85f798a73d8c74551527c1db1ff1766d0387378",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "cafe-night": {
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "quality": "medium",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "pid": 79582,
+    "build": "te-g11b-living-world-01",
+    "elapsed_sec": 32.575736,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "steps": {
+      "cafe_activity": {
+        "clip": "Idle",
+        "has_think": true,
+        "state": "shelter"
+      },
+      "cafe_inherited_activity_playing": {
+        "elapsed_ms": 32575.536,
+        "mount_ms": 3539.48,
+        "pass": false,
+        "pos": [
+          1.90348196029663,
+          3.25031518936157,
+          -15.0997734069824
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "entered_cafe": {
+        "elapsed_ms": 14616.145,
+        "mount_ms": 3539.48,
+        "pass": true,
+        "pos": [
+          1.90348196029663,
+          3.25031518936157,
+          -15.0997734069824
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "front_door_used": {
+        "elapsed_ms": 1904.174,
+        "mount_ms": 3539.48,
+        "pass": true,
+        "pos": [
+          -6.51008749008179,
+          2.6800000667572,
+          -1.15316438674927
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 3737.309,
+        "mount_ms": 3539.48,
+        "pass": true,
+        "pos": [
+          -6.59909296035767,
+          2.43827056884766,
+          3.85300445556641
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 1321.366,
+        "mount_ms": 3539.48,
+        "pass": true,
+        "pos": [
+          -5.03000020980835,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "sourceCommit": "f85f798a73d8c74551527c1db1ff1766d0387378",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "actor-final": {
+    "renderer": "forward_plus",
+    "adapter": "Apple M4 (Apple9)",
+    "quality": "medium",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "pid": 79676,
+    "build": "te-g11b-living-world-01",
+    "elapsed_sec": 16.254794,
+    "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+    "steps": {
+      "cafe_activity": {
+        "clip": "Think",
+        "has_think": true,
+        "state": "shelter"
+      },
+      "cafe_inherited_activity_playing": {
+        "elapsed_ms": 15950.245,
+        "mount_ms": 3640.13,
+        "pass": true,
+        "pos": [
+          1.4261486530304,
+          3.25030374526978,
+          -15.1042718887329
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "entered_cafe": {
+        "elapsed_ms": 14651.572,
+        "mount_ms": 3640.13,
+        "pass": true,
+        "pos": [
+          1.4261486530304,
+          3.25030374526978,
+          -15.1042718887329
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "front_door_used": {
+        "elapsed_ms": 1934.376,
+        "mount_ms": 3640.13,
+        "pass": true,
+        "pos": [
+          -6.51008749008179,
+          2.6800000667572,
+          -1.15316438674927
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "left_default_house": {
+        "elapsed_ms": 3767.894,
+        "mount_ms": 3640.13,
+        "pass": true,
+        "pos": [
+          -6.59909296035767,
+          2.43827056884766,
+          3.85300445556641
+        ],
+        "water": 0,
+        "world": "town"
+      },
+      "reef_loaded": {
+        "elapsed_ms": 1352.855,
+        "mount_ms": 3640.13,
+        "pass": true,
+        "pos": [
+          -5.03000020980835,
+          2.6800000667572,
+          -0.920000016689301
+        ],
+        "water": 0,
+        "world": "town"
+      }
+    },
+    "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 19 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  }
+}

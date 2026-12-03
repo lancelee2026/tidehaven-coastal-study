@@ -123,7 +123,7 @@ func mount_town() -> Dictionary:
 	town = TownScript.new()
 	town.name = "CoastalTown"
 	add_child(town)
-	town.setup(cottage, lighting)
+	town.setup(cottage, lighting, sample_bed_height)
 	town.mount_verge(cottage["node"], sample_bed_height)
 	_apply_town_scenery_cut(cottage["node"], layout.get("legacySceneryCut", {}))
 	town.ocean = cottage_ocean_material
@@ -135,6 +135,7 @@ func mount_town() -> Dictionary:
 			for item in def["instances"]:
 				if item["asset"] == relocation["asset"] and TownScript.vector(item["at"]).is_equal_approx(TownScript.vector(relocation["from"])):
 					item["at"] = relocation["to"]
+					item["terrainSeating"] = relocation.get("terrainSeating", {})
 		var record := _mount_modular_world(template_id, def, TownScript.vector(building["at"]),
 			float(building["yaw"]), 1.0, true, "default", instance_id)
 		town.records[instance_id] = record
@@ -1132,6 +1133,11 @@ func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String)
 		emitter.shadow_enabled = bool(fx.get("shadow", false))
 		emitter.shadow_bias = 0.025
 		emitter.shadow_normal_bias = 0.95
+		if profile == "diffuse-shade":
+			emitter.light_cull_mask &= ~AssetLibrary.DIFFUSER_LAYER
+			# The emitter represents a broad diffuser, so avoid a sharp point-source
+			# specular lobe while leaving the visible globe in room reflections.
+			emitter.light_specular = 0.18
 		parent.add_child(emitter)
 		if emitter is SpotLight3D:
 			var target := _array_vec3(fx["target"])
@@ -1142,6 +1148,22 @@ func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String)
 
 func _array_vec3(data: Array) -> Vector3:
 	return Vector3(float(data[0]), float(data[1]), float(data[2]))
+
+func _set_asset_lod(near: Node3D, profile: Dictionary, static_gi: bool, uv_repeat) -> void:
+	if profile.is_empty() or not library.has_asset(str(profile.get("asset", ""))):
+		return
+	var distance := float(profile["distance"])
+	var far: Node3D = library.instantiate(profile["asset"], static_gi, uv_repeat)
+	far.name = "DistanceLod"
+	for geometry: GeometryInstance3D in near.find_children("*", "GeometryInstance3D", true, false):
+		geometry.visibility_range_end = distance + 1.2
+		geometry.visibility_range_end_margin = 1.2
+		geometry.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	for geometry: GeometryInstance3D in far.find_children("*", "GeometryInstance3D", true, false):
+		geometry.visibility_range_begin = distance - 1.2
+		geometry.visibility_range_begin_margin = 1.2
+		geometry.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	near.add_child(far)
 
 func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String, instance_id: String = "") -> Dictionary:
 	var instances: Array = def["instances"].duplicate(true)
@@ -1184,11 +1206,17 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		if inst.has("id"):
 			copy.name = str(inst["id"])
 		bld_root.add_child(copy)
+		var seating: Dictionary = inst.get("terrainSeating", {})
+		if not seating.is_empty() and not height_samples.is_empty():
+			var feet: Vector3 = copy.global_position
+			feet.y = sample_bed_height(feet.x, feet.z) - float(seating.get("embedM", 0.04))
+			copy.global_position = feet
+		_set_asset_lod(copy, inst.get("lod", {}), is_static, inst.get("uvRepeat", null))
 		instance_count += 1
 		var fixture_shades: Array = []
 		for globe in copy.find_children("*", "MeshInstance3D", true, false):
 			if globe.has_meta("diffuse_fixture_shade"):
-				fixture_shades.append({"mat": globe.get_active_material(0), "nightEnergy": 0.38})
+				fixture_shades.append({"mat": globe.get_active_material(0), "nightEnergy": 0.28})
 		if not fixture_shades.is_empty():
 			lighting.register_fixture_emissives(fixture_shades)
 

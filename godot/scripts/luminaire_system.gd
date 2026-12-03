@@ -193,6 +193,9 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 			pt.omni_attenuation = 2.0 if lt == "candle-omni" else 1.65
 			pt.light_size = float(lspec["physicalRadiusM"])
 			pt.light_indirect_energy = PRIMARY_INDIRECT_ENERGY
+			if lt.begins_with("shaded-"):
+				pt.light_cull_mask &= ~AssetLibrary.DIFFUSER_LAYER
+				pt.light_specular = 0.18
 			pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
 			pt.shadow_bias = 0.035
 			pt.shadow_normal_bias = 1.1
@@ -249,6 +252,8 @@ func _bind_luminaire_meshes(node: Node, hints: Array, shade_hint: String, light_
 		var is_emit = (base_name in hints)
 		var is_shade = (shade_hint != "" and base_name == shade_hint)
 		if is_emit or is_shade:
+			if is_shade:
+				mi.layers = AssetLibrary.DIFFUSER_LAYER
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if mi.mesh:
 				for s in range(mi.mesh.get_surface_count()):
@@ -260,7 +265,7 @@ func _bind_luminaire_meshes(node: Node, hints: Array, shade_hint: String, light_
 						if is_shade:
 							dup.roughness = maxf(dup.roughness, 0.76)
 							dup.backlight_enabled = true
-							dup.backlight = shade_col * 0.12
+							dup.backlight = shade_col * 0.08
 						mi.set_surface_override_material(s, dup)
 						if is_emit: emissive_mats.append(dup)
 						else: shade_mats.append(dup)

@@ -20,6 +20,7 @@ var arrivals := 0
 var meters := 0.0
 var shelter_point := Vector3.INF
 var sheltering := false
+var activity_seconds := 0.0
 
 func setup(spec: Dictionary, points: Array[Vector3], loader: Node3D, observer: Node3D, asset: PackedScene) -> bool:
 	specification = spec
@@ -80,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		state = "activity"
 		var end := int(target != 0)
 		rotation.y = lerp_angle(rotation.y, float(specification["lookYaw"][end]), minf(delta * 7.0, 1.0))
-		_play(StringName(specification["clips"][end]))
+		_play_activity(end, delta)
 		if dwell <= 0.0:
 			target += direction
 	else:
@@ -126,9 +127,18 @@ func _seek_shelter(delta: float) -> bool:
 				_face(delta,step)
 				_play(&"Walk")
 				return true
-	_play(&"Idle")
+	_play_activity(0, delta)
 	return true
 
+
+func _play_activity(stop: int, delta: float) -> void:
+	var clip := StringName(specification["clips"][stop])
+	var interval := float(specification.get("activityIntervalSeconds", 0.0))
+	if interval > 0.0 and clip != &"Idle" and animation.has_animation(clip):
+		activity_seconds += delta
+		if fposmod(activity_seconds, interval) > animation.get_animation(clip).length:
+			clip = &"Idle"
+	_play(clip if animation.has_animation(clip) else &"Idle")
 
 func _move_toward_route(delta: float) -> void:
 	state = "travel"

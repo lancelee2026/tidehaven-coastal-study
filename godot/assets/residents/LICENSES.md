@@ -5,3 +5,5 @@ The cafe keeper, grocery keeper and bay fisher use the Microsoft Rocketbox Avata
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · [Pinned Blender conversion](https://github.com/memoriesrohit/avatar-studio/tree/2fd9ec82fbe1613d40ae38aadcca3f410725f740/tools/rocketbox) · [Source and output hashes](sources.json) · [Copyright and MIT license](THIRD_PARTY_NOTICES.md) · [Conversion project license](LICENSE-avatar-studio.txt)
 
 `python3 tools/godot/prepare_g09_residents.py SOURCE_DIR godot/assets/residents` recreates all runtime GLBs from the three licensed upstream files. The glTF originals remain at their pinned upstream URLs and are not duplicated in this repository.
+
+G11-B restores the existing `Think` motion from the same pinned, verified cafe keeper source. The station's activity cadence is data-driven and resumes locomotion and conversation through the previous actor. The supplied source does not include seated work or a complete workstation motion. The preparation command above remains the same.

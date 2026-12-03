@@ -1,7 +1,7 @@
 {
   "version": 1,
   "residents": [
-    {"id":"cafe_keeper","name":"林岚","role":"咖啡馆经营者","asset":"cafe_keeper","speed":1.10,"stopsSeconds":[34,24],"lookYaw":[1.57,1.57],"activities":["照看咖啡馆柜台","在门廊歇脚"],"clips":["Idle","Idle"],"dialogue":"cafe_greeting","shelterAtStart":true,"route":[
+    {"id":"cafe_keeper","name":"林岚","role":"咖啡馆经营者","asset":"cafe_keeper","speed":1.10,"stopsSeconds":[34,24],"lookYaw":[1.57,1.57],"activities":["在柜台旁核对营业记录","在门廊歇脚"],"clips":["Think","Idle"],"activityIntervalSeconds":16,"dialogue":"cafe_greeting","shelterAtStart":true,"route":[
       {"building":"cafe_wharf","local":[1.4,0,0.8]},
       {"building":"cafe_wharf","local":[2.4,0,1.28]},
       {"building":"cafe_wharf","local":[2.4,0,2.40],"door":"cafe_wharf.door.2.40.2.40"},

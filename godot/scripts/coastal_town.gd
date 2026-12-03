@@ -9,6 +9,8 @@ var records: Dictionary[String, Dictionary] = {}
 var sector_resource: PackedScene
 var stone: StandardMaterial3D
 var track: ShaderMaterial
+var verge_track: ShaderMaterial
+var sample_terrain: Callable
 var transit_materials: Dictionary = {}
 var light_system: Node
 var ocean: ShaderMaterial
@@ -26,8 +28,9 @@ static func vector(v: Array) -> Vector3:
 static func frame(spec: Dictionary) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, float(spec.get("yaw", 0.0))), vector(spec["at"]))
 
-func setup(cottage: Dictionary, lighting: Node) -> void:
+func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable()) -> void:
 	light_system = lighting
+	sample_terrain = terrain_height
 	data = definition()
 	records["cottage"] = cottage
 	stone = _surface("res://assets/town/coast_land_rocks_01.jpg", "res://assets/town/coast_land_rocks_01-n.jpg", 0.91)
@@ -37,6 +40,9 @@ func setup(cottage: Dictionary, lighting: Node) -> void:
 	track.set_shader_parameter("gravel_normal", preload("res://assets/town/rocky_trail-n.jpg"))
 	track.set_shader_parameter("verge_map", preload("res://assets/textures/grass.jpg"))
 	light_system.register_terrain_material(track)
+	verge_track = track.duplicate()
+	verge_track.set_shader_parameter("shoulder", true)
+	light_system.register_terrain_material(verge_track)
 	ResourceLoader.load_threaded_request(data["coastPack"], "PackedScene")
 	for road in data["roads"]:
 		_build_road(road)
@@ -277,9 +283,9 @@ func _box_collision(parent: Node3D, at: Vector3, dims: Vector3, surface: String)
 	parent.add_child(body)
 
 func _build_road(road: Dictionary) -> void:
-	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true, null, float(road.get("retainingDepth", 1.4)))
+	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true, null, float(road.get("retainingDepth", 1.4)), bool(road.get("terrainShoulders", false)))
 
-func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null, retaining_depth := 1.4) -> void:
+func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null, retaining_depth := 1.4, earth_shoulders := false) -> void:
 	if parent == null:
 		parent = self
 	var top := SurfaceTool.new()
@@ -301,7 +307,7 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 		var end_length := length + vector(points[i]).distance_to(vector(points[i-1]))
 		var uv := [Vector2(0,length),Vector2(0,end_length),Vector2(1,end_length),Vector2(1,length)]
 		_strip_quad(top, [a[0],b[0],b[1],a[1]], uv)
-		if render_surface:
+		if render_surface and not earth_shoulders:
 			var drop := Vector3.DOWN * retaining_depth
 			_strip_quad(skirt, [a[0],a[0]+drop,b[0]+drop,b[0]], uv)
 			_strip_quad(skirt, [b[1],b[1]+drop,a[1]+drop,a[1]], uv)
@@ -315,12 +321,15 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 		view.material_override = track
 		view.name = id
 		add_child(view)
-		skirt.generate_normals()
-		skirt.generate_tangents()
-		var masonry := MeshInstance3D.new()
-		masonry.mesh = skirt.commit()
-		masonry.material_override = stone
-		view.add_child(masonry)
+		if earth_shoulders and sample_terrain.is_valid():
+			_build_shoulders(view, cross_sections)
+		elif not earth_shoulders:
+			skirt.generate_normals()
+			skirt.generate_tangents()
+			var masonry := MeshInstance3D.new()
+			masonry.mesh = skirt.commit()
+			masonry.material_override = stone
+			view.add_child(masonry)
 
 	var body := StaticBody3D.new()
 	body.name = id + "_collision"
@@ -341,6 +350,53 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 		navmesh.add_polygon(PackedInt32Array([i,i+1,i+2]))
 	nav.navigation_mesh = navmesh
 	parent.add_child(nav)
+
+func _build_shoulders(parent: Node3D, sections: Array) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side in range(2):
+		for i in range(1, sections.size()):
+			var first: Vector3 = sections[i-1][side]
+			var last: Vector3 = sections[i][side]
+			var side_start: Vector3 = (first - sections[i-1][1-side]).normalized()
+			var side_end: Vector3 = (last - sections[i][1-side]).normalized()
+			var steps := maxi(1, ceili(first.distance_to(last) / 0.72))
+			for tick in steps:
+				var blend_a := float(tick) / steps
+				var blend_b := float(tick+1) / steps
+				var inner_a := first.lerp(last, blend_a)
+				var inner_b := first.lerp(last, blend_b)
+				var outer_a := _shoulder_foot(inner_a, side_start.lerp(side_end, blend_a).normalized())
+				var outer_b := _shoulder_foot(inner_b, side_start.lerp(side_end, blend_b).normalized())
+				var uv := [Vector2(1,0),Vector2(1,1),Vector2(0,1),Vector2(0,0)]
+				if side == 0:
+					_strip_quad(surface, [outer_a,outer_b,inner_b,inner_a], uv)
+				else:
+					_strip_quad(surface, [inner_a,inner_b,outer_b,outer_a], [uv[3],uv[2],uv[1],uv[0]])
+	surface.generate_normals()
+	surface.generate_tangents()
+	var mesh := surface.commit()
+	var shoulder := MeshInstance3D.new()
+	shoulder.name = "GradedVerge"
+	shoulder.mesh = mesh
+	shoulder.material_override = verge_track
+	shoulder.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	parent.add_child(shoulder)
+	var support := StaticBody3D.new()
+	support.collision_layer = 3
+	support.collision_mask = 0
+	support.set_meta("surface_type", "terrain")
+	var shape := CollisionShape3D.new()
+	shape.shape = mesh.create_trimesh_shape()
+	support.add_child(shape)
+	shoulder.add_child(support)
+
+func _shoulder_foot(inner: Vector3, outward: Vector3) -> Vector3:
+	var bed := float(sample_terrain.call(inner.x, inner.z))
+	var extent := clampf(maxf(0.0, inner.y - bed) * 1.23, 0.35, 1.40)
+	var toe := inner + outward * extent
+	toe.y = float(sample_terrain.call(toe.x, toe.z)) - 0.028
+	return toe
 
 func _strip_quad(surface: SurfaceTool, corners: Array, uv: Array) -> void:
 	for i in [0,1,2,0,2,3]:

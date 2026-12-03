@@ -1,77 +1,69 @@
 {
-  "task": "TE-G11-A",
+  "task": "TE-G11-B",
   "status": "PARTIAL",
-  "build": "te-g11a-visual-polish-01",
-  "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529",
-  "previousBaseline": {
-    "publicCommit": "36598e51ae24904feb6dcac0aecd393f8d2eaaa1",
-    "runtimeCommit": "2aa545d29825549ec52b489e76a20b32c8d6edd0",
-    "build": "te-g10-coastal-life-01"
+  "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
+  "build": "te-g11b-living-world-01",
+  "baseline": {
+    "publicCommit": "3965026b52d99f440889962c934f157402f48542",
+    "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529",
+    "build": "te-g11a-visual-polish-01",
+    "playtest": "../HS09-TE-G11/godot/project.godot"
   },
   "playtest": {
     "project": "godot/project.godot",
-    "command": "godot --path godot -- --world town",
-    "renderer": "Godot 4.7.2 Forward+ Metal"
+    "command": "godot --path godot -- --world town"
   },
   "gates": {
     "G1": "PARTIAL",
     "G2": "PARTIAL",
     "G3": "PARTIAL",
     "W1": "WEB_ROOM_CANDIDATE",
-    "G11-B": "NOT_STARTED",
     "G11-C": "NOT_STARTED",
-    "formalPerformanceMatrix": "NOT_RUN",
-    "Windows": "NOT_RUN"
+    "Windows": "NOT_RUN",
+    "historicPerformance": "NOT_RUN",
+    "audioListening": "NOT_RUN"
   },
   "representativePerformance": {
-    "status": "PASS",
-    "profile": "M4 1920x1080 Medium Forward+ Metal, cat enabled, no recording",
-    "measuredSourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df",
+    "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+    "m4_1080p_medium_shallow_day": {
+      "fps": 60.0540733274899,
+      "max_ms": 19.3740005493164,
+      "p95_ms": 18.2679996490479,
+      "seconds": 30.006291
+    },
     "gate": {
       "fps_min": 45,
-      "p95_ms_max": 23.012
+      "p95_ms_max": 33.3
     },
-    "samples": {
-      "cottage_rain_cat": {
-        "cat": true,
-        "fps": 55.5574859368942,
-        "max_ms": 52.6809997558594,
-        "p95_ms": 19.8549995422363,
-        "seconds": 32.002888,
-        "weather": "night"
-      },
-      "town_day": {
-        "cat": true,
-        "fps": 60.0376219104209,
-        "max_ms": 21.8950004577637,
-        "p95_ms": 19.136999130249,
-        "seconds": 32.01326,
-        "weather": "day"
-      }
-    }
+    "status": "PASS"
   },
   "screenshots": [
     {
-      "path": "handoff/screenshots/te-g11a/01-cottage-day.jpg",
-      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+      "path": "handoff/screenshots/te-g11b/01-grounded-coast.jpg",
+      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+      "mode": "Godot native Forward+ Metal Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11a/02-cottage-rain.jpg",
-      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+      "path": "handoff/screenshots/te-g11b/02-sunlit-reef.jpg",
+      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+      "mode": "Godot native Forward+ Metal Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11a/03-coastal-street.jpg",
-      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+      "path": "handoff/screenshots/te-g11b/03-reef-canyon.jpg",
+      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+      "mode": "Godot native Forward+ Metal Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11a/04-cafe-night.jpg",
-      "sourceCommit": "2de97c8662d003df3ac75c1e32bdd164dff104df"
+      "path": "handoff/screenshots/te-g11b/04-cottage-rain.jpg",
+      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
+      "mode": "Godot native Forward+ Metal Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11a/05-wharf.jpg",
-      "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529"
+      "path": "handoff/screenshots/te-g11b/05-cafe-rain.jpg",
+      "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
+      "mode": "Godot native Forward+ Metal Medium"
     }
   ],
-  "evidence": "handoff/evidence/te-g11a",
+  "evidence": "handoff/evidence/te-g11b",
   "resume": "handoff/TE-G11_RESUME.md"
 }

@@ -49,12 +49,14 @@
             -7.4,
             -0.40,
             0.75
-          ]
+          ],
+          "terrainSeating": {"embedM": 0.11}
         },
         {
           "asset": "shared_cove_olive_near",
           "from": [-7.5, -0.09, -0.65],
-          "to": [-8.85, -0.55, -2.8]
+          "to": [-8.85, -0.55, -2.8],
+          "terrainSeating": {"embedM": 0.10}
         },
         {
           "asset": "shared_coastal_rock",
@@ -67,7 +69,8 @@
             -4.35,
             -0.11,
             1.6
-          ]
+          ],
+          "terrainSeating": {"embedM": 0.14}
         }
       ]
     },
@@ -86,6 +89,7 @@
   "roads": [
     {
       "id": "coast_walk",
+      "terrainShoulders": true,
       "halfWidth": 0.95,
       "points": [
         [

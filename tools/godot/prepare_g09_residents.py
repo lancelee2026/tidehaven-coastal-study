@@ -8,10 +8,11 @@ import struct
 AVATARS = {'mei_casual': 'cafe_keeper', 'luca_smart': 'grocery_keeper', 'ethan_casual': 'bay_fisher'}
 OUTFIT = {'Body', 'Hair', 'Outfit_original', 'Skin_original', 'Shoes'}
 CLIPS = {'Idle', 'Walk', 'Talk', 'Wave', 'Drink'}
+CLIP_BUNDLES = {'cafe_keeper': {'Think'}}
 REVISION = '2fd9ec82fbe1613d40ae38aadcca3f410725f740'
 
 
-def bake(source: bytes) -> bytes:
+def bake(source: bytes, extra_clips=()) -> bytes:
     magic, version, _, json_size, json_type = struct.unpack_from('<4sIIII', source)
     assert (magic, version, json_type) == (b'glTF', 2, 0x4e4f534a)
     model = json.loads(source[20:20 + json_size])
@@ -73,7 +74,7 @@ def bake(source: bytes) -> bytes:
             node.pop('skin', None)
     for skin in model['skins']:
         skin['inverseBindMatrices'] = include('accessors', skin['inverseBindMatrices'])
-    model['animations'] = [clip for clip in model['animations'] if clip['name'] in CLIPS]
+    model['animations'] = [clip for clip in model['animations'] if clip['name'] in CLIPS.union(extra_clips)]
     for clip in model['animations']:
         channels = [c for c in clip['channels'] if c['target']['path'] != 'weights']
         samplers = []
@@ -101,7 +102,7 @@ def main():
     manifest = {}
     for name, key in AVATARS.items():
         source = (args.source_dir / (name + '.glb')).read_bytes()
-        result = bake(source)
+        result = bake(source, CLIP_BUNDLES.get(key, ()))
         (args.output_dir / (key + '.glb')).write_bytes(result)
         manifest[key] = {'source': f'https://github.com/memoriesrohit/avatar-studio/blob/{REVISION}/models/{name}.glb',
                          'sourceSHA256': hashlib.sha256(source).hexdigest(),

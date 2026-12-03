@@ -1,14 +1,14 @@
-# TE-G11-A 商品品质收口
+# TE-G11-B 水下与海边生活品质
 
-**自评 PARTIAL。** 本地源码 `8d81183`，运行标识 `te-g11a-visual-polish-01`。从 G11 工作树运行 `godot --path godot -- --world town`。冻结对照见 [G10 公开交接](https://github.com/lancelee2026/tidehaven-coastal-study/commit/36598e51ae24904feb6dcac0aecd393f8d2eaaa1)。
+**自评 PARTIAL。** 实际源码 `db2e893`，构建 `te-g11b-living-world-01`。本地 `godot --path godot -- --world town`。[G11-A 冻结对照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/3965026b52d99f440889962c934f157402f48542)
 
-台灯改用共享扩散配光，火膛遮挡限制橙光和亮缝，咖啡馆共用扩散吊灯。恢复可见云层、原扫描岸岩与碎石草缘，移开穿进咖啡馆的树冠，保留 T01 实体灯塔及远眺值守屋。操作提示集中在一个位置，长说明进菜单，摆放原因改为中文。
+恢复 Reef Canyon 的 48 帧焦散、海草叶面和受流摆动，拉开晴天浅礁与峡谷深度。两处刺参按物种调至约 21/24 cm。更换街道裂岩，树根按地形落地，碎石道增加有碰撞的侧坡。有限调整玻璃反射、灯罩、火焰、雨珠和环境混音。
 
-原生键鼠完成小屋、街区、咖啡馆与码头路线。斜坡双向、斜向和返屋通过。原 G10 码头存档读回任务、奖励并将玩家和渔人放回坡面。M4 1080p 平衡档各 32 秒，雨夜带猫 55.56 FPS / P95 19.85 ms，街区晴天 60.04 / 19.14。正式性能矩阵和 Windows NOT_RUN。
+原生键鼠走通小屋、下潜、捕捞冠螺、返岸和进咖啡馆。雨夜手电能照出近处海草与海床，实机确认林岚在室内避雨时播放原骨架短动作。M4 1080p 平衡档晴天浅礁 30 秒 **60.05 FPS / P95 18.27 ms**，达原水域样本门槛。历史性能矩阵、Windows 和人工听感 `NOT_RUN`。
 
-仍待人工签收。岸岩完整近观、窗外极亮角度、猫真睡、壁炉火焰与水下美术继续保留。G11-B/C 未启动。
+雨夜远景仍暗，玻璃残留亮核，屋顶亮缝、真实炭床、完整雨珠吞并、居民坐姿和猫真睡仍开放。猫候选及许可见接力。G11-C 未启动。
 
-- [小屋晴天](screenshots/te-g11a/01-cottage-day.jpg) · [雨夜兑换台灯](screenshots/te-g11a/02-cottage-rain.jpg)
-- [草缘、道路、橄榄树与云层](screenshots/te-g11a/03-coastal-street.jpg) · [咖啡馆雨夜吊灯](screenshots/te-g11a/04-cafe-night.jpg) · [旧档恢复后的码头斜坡](screenshots/te-g11a/05-wharf.jpg)
+- [近岸礁石与道路](screenshots/te-g11b/01-grounded-coast.jpg) · [晴天浅礁](screenshots/te-g11b/02-sunlit-reef.jpg) · [水下峡谷](screenshots/te-g11b/03-reef-canyon.jpg)
+- [小屋雨夜](screenshots/te-g11b/04-cottage-rain.jpg) · [咖啡馆雨夜](screenshots/te-g11b/05-cafe-rain.jpg)
 
-[运行与可复现接力](TE-G11_RESUME.md) · [证据索引](review.json) · [原始输入与帧数据](evidence/te-g11a)
+[接力及资产候选](TE-G11_RESUME.md) · [源码与证据索引](review.json) · [原始数据](evidence/te-g11b)

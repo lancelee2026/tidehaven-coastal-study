@@ -211,14 +211,19 @@
   },
   "shared_coastal_rock": {
     "pack": "props",
-    "purpose": "A8 budgeted coastal scan with matching source PBR maps",
+    "purpose": "G11 restored geological scan using the historic footprint and original PBR maps",
     "file": "/assets/te01/props.glb",
     "size": [
       2.858,
       0.939,
       2.661
     ],
-    "revision": "TE01.1",
+    "revision": "G11-B",
+    "replacementMesh": {
+      "scene": "res://assets/town/g11a-coast-scans.glb",
+      "node": "Boulder",
+      "dimensions": [2.858, 0.939, 2.661]
+    },
     "units": "m",
     "up": "+Y",
     "origin": "floor-centre",
