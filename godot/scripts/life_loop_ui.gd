@@ -324,16 +324,23 @@ func set_has_save(has_s: bool) -> void:
 
 func update_top_status(world_name: String, weather: String, shell_value: int, cat_state: String = "") -> void:
 	if top_bar_label == null: return
-	var w_zh = {"cottage": "海边小屋", "grocery": "海边杂货铺", "cafe": "海边咖啡馆", "coexist": "海边街区"}.get(world_name, world_name)
+	var w_zh = {"town": "海边街区", "cottage": "海边小屋", "grocery": "海边杂货铺", "cafe": "海边咖啡馆", "coexist": "海边街区"}.get(world_name, world_name)
 	var wt_zh = {"day": "晴", "overcast": "阴雨", "night": "雨夜"}.get(weather, weather)
 	top_bar_label.text = "%s · %s | 贝壳值: %d | [I] 背包 · [Esc] 菜单" % [w_zh, wt_zh, shell_value]
 	if guide_visible and guide_label != null:
 		if world_name == "grocery":
 			guide_label.text = "海边杂货铺\n· 走向木质兑换柜台按 [E] 用岸边拾物和水下渔获等价兑换灯具或器物\n· 兑换完成后沿门口路牌按 [E] 返回海边小屋布置"
+		elif world_name == "town" and shell_value == 0 and inventory != null and inventory.get_placeable_inventory_items().is_empty():
+			guide_label.text = "沿碎石步道走到咖啡馆、杂货铺和码头。
+· Ctrl 下潜、空格上浮。对准水产按 E，也可在岸边赶海
+· [R] 切换天气 · [F] 手电 · [I] 背包"
 		elif shell_value == 0 and inventory != null and inventory.get_placeable_inventory_items().is_empty():
 			guide_label.text = "海边生活轻提示（Esc 菜单可关闭）\n· 下坡入水，Ctrl 下潜，空格上浮。对准水下采集物按 E；岸边也可拾贝\n· 随时按 [R] 切天气、[H] 点壁炉、[C] 落座"
 		elif inventory != null and not inventory.get_placeable_inventory_items().is_empty():
 			guide_label.text = "已兑换好家居器物\n· 按 [I] 打开背包选定物品，对准桌面或地面按 [E] 摆放、[Q] 旋转\n· 随时按 [Z] 收回背包，[F5] 或 [Esc] 菜单保存进度"
+		elif world_name == "town":
+			guide_label.text = "已取得海岸资源（当前 %d 贝壳值）
+· 沿步道进入海边杂货铺，在柜台按 [E] 兑换" % shell_value
 		else:
 			guide_label.text = "已取得海岸资源（当前 %d 贝壳值）\n· 沿沙滩木牌按 [E] 前往海边杂货铺兑换温润灯具或盆栽" % shell_value
 

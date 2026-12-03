@@ -1,0 +1,79 @@
+{
+  "build": "te-g08-coastal-town-04",
+  "input": "Godot key/mouse to reef; player physics paused only for the two comparison exposures.",
+  "mode": "interactive",
+  "steps": {
+    "front_door_used": {
+      "elapsed_ms": 3858.482,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        -6.46234273910522,
+        2.6800000667572,
+        -1.14564299583435
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "left_default_house": {
+      "elapsed_ms": 5692.24,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        -6.59918975830078,
+        2.43745303153992,
+        3.86018133163452
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "rain_night_light": {
+      "elapsed_ms": 22288.134,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        39.2862739562988,
+        -2.23880839347839,
+        10.1907739639282
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "reef_loaded": {
+      "elapsed_ms": 3312.198,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        -5.03000020980835,
+        2.6800000667572,
+        -0.920000016689301
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "same_reef_camera": {
+      "elapsed_ms": 21347.429,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        39.1505317687988,
+        -2.1818368434906,
+        10.2297496795654
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "surface_swim": {
+      "elapsed_ms": 13041.455,
+      "mount_ms": 2604.605,
+      "pass": true,
+      "pos": [
+        13.0640058517456,
+        -0.396111845970154,
+        9.9983606338501
+      ],
+      "water": 1,
+      "world": "town"
+    }
+  }
+}

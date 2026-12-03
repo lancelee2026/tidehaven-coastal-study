@@ -1,0 +1,119 @@
+{
+  "build": "te-g08-coastal-town-04",
+  "checks": {
+    "cafe_entry": true,
+    "cafe_exit": true,
+    "frozen_g07_legacy_read_only": true,
+    "harbor_releases": true,
+    "instance_local_save_reload": true,
+    "other_building_door_unaffected": true,
+    "real_closed_door_blocked": true,
+    "real_reopened_door_entered": true,
+    "same_asset_different_building_scopes": true,
+    "street_walk": true,
+    "unknown_instance_rejected": true
+  },
+  "harbor_cycles": [
+    {
+      "cycle": 1,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 10.244,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 90.409
+    },
+    {
+      "cycle": 2,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 8.971,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 104.094
+    },
+    {
+      "cycle": 3,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 9.985,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 113.218
+    },
+    {
+      "cycle": 4,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 10.472,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 118.497
+    },
+    {
+      "cycle": 5,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 12.301,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 121.467
+    },
+    {
+      "cycle": 6,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 10.972,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 97.843
+    },
+    {
+      "cycle": 7,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 11.377,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 98.822
+    },
+    {
+      "cycle": 8,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 9.424,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 101.413
+    },
+    {
+      "cycle": 9,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 10.838,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 98.382
+    },
+    {
+      "cycle": 10,
+      "nodes_off": 1845.0,
+      "nodes_on": 1887.0,
+      "objects_on": 6111.0,
+      "peak_mount_ms": 11.222,
+      "reactivated": true,
+      "released": true,
+      "wall_ms": 101.705
+    }
+  ],
+  "input": "Godot key/mouse for street and doors; isolated APIs for synthetic two-building save and stream distances"
+}

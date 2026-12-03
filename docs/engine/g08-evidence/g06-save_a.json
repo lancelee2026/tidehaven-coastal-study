@@ -1,0 +1,19 @@
+{
+  "coldLoadTimeMs": 2243,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "g06_save_step",
+  "productionDevToolsDisabled": true,
+  "productionQaBridgeDisabled": true,
+  "qualityTier": "medium",
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "saved": true,
+  "shellValueAtSave": 4,
+  "step": "save_a",
+  "worldAtSave": "grocery"
+}

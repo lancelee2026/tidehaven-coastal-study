@@ -1,0 +1,285 @@
+extends Node3D
+## Data-backed starter district. G07 terrain and water remain the primary world.
+
+const LAYOUT := "res://assets/data/worlds/coastal_town_01.json"
+const CJK := preload("res://assets/fonts/NotoSansSC-Regular.otf")
+
+var data: Dictionary
+var records: Dictionary[String, Dictionary] = {}
+var sector_resource: PackedScene
+var stone: StandardMaterial3D
+var track: StandardMaterial3D
+var transit_materials: Dictionary = {}
+var light_system: Node
+var ocean: ShaderMaterial
+var port_group: Node3D
+var port_mounts := 0
+var port_releases := 0
+var port_mount_ms := 0.0
+
+static func definition() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
+
+static func vector(v: Array) -> Vector3:
+	return Vector3(float(v[0]), float(v[1]), float(v[2]))
+
+static func frame(spec: Dictionary) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, float(spec.get("yaw", 0.0))), vector(spec["at"]))
+
+func setup(cottage: Dictionary, lighting: Node) -> void:
+	light_system = lighting
+	data = definition()
+	records["cottage"] = cottage
+	stone = _surface("res://assets/town/coast_land_rocks_01.jpg", "res://assets/town/coast_land_rocks_01-n.jpg", 0.91)
+	track = _surface("res://assets/town/rocky_trail.jpg", "res://assets/town/rocky_trail-n.jpg", 0.96)
+	ResourceLoader.load_threaded_request(data["coastPack"], "PackedScene")
+	for road in data["roads"]:
+		_build_road(road)
+	for base in data["foundations"]:
+		_build_foundation(base)
+
+func update_transit(camera_pos: Vector3) -> void:
+	var sector: Dictionary = data["transitSector"]
+	var relative := camera_pos - vector(sector["center"])
+	var distance := Vector2(relative.x,relative.z).length()
+	if port_group != null:
+		if distance >= float(sector["releaseRadius"]):
+			for transit in data["transit"]:
+				records.erase(transit["instanceId"])
+			remove_child(port_group)
+			port_group.queue_free()
+			port_group = null
+			port_releases += 1
+			if ocean != null:
+				ocean.set_shader_parameter("dry_hull", Vector4.ZERO)
+		return
+	if distance >= float(sector["activationRadius"]):
+		return
+	if sector_resource == null:
+		var path: String = data["coastPack"]
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_LOADED:
+			return
+		sector_resource = ResourceLoader.load_threaded_get(path) as PackedScene
+		if sector_resource == null:
+			return
+	_mount_transit()
+
+func _mount_transit() -> void:
+	var started := Time.get_ticks_usec()
+	port_group = Node3D.new()
+	port_group.name = "HarborSector"
+	add_child(port_group)
+	var pack: Node3D = sector_resource.instantiate()
+	for transit in data["transit"]:
+		var source := pack.find_child(transit["mesh"], true, false) as Node3D
+		if source == null:
+			push_error("Missing T01 transit mesh: " + str(transit["mesh"]))
+			continue
+		var asset := source.duplicate() as Node3D
+		asset.name = transit["instanceId"]
+		asset.transform = frame(transit)
+		port_group.add_child(asset)
+		_apply_transit_materials(asset)
+		records[transit["instanceId"]] = {"node": asset, "role": transit["role"]}
+		if transit.has("supportRadius"):
+			_tower_base(asset, float(transit["supportRadius"]))
+		elif transit.has("walkingDeck"):
+			var deck: Array = transit["walkingDeck"]
+			if ocean != null:
+				var anchor: Vector3 = asset.global_position
+				ocean.set_shader_parameter("dry_hull", Vector4(anchor.x,anchor.z,float(transit["yaw"]),1.0))
+			_box_collision(asset, Vector3(deck[0], deck[1], deck[2]), Vector3(deck[3], deck[4], deck[5]), "floor")
+			for lateral in [-0.82,0.82]:
+				_box_collision(asset, Vector3(lateral,0.30,0),Vector3(0.16,0.58,3.45),"wall")
+		elif transit.has("navigation"):
+			_walkable_strip(transit["instanceId"] + "_nav", transit["navigation"], 0.89, false, port_group)
+	pack.free()
+	port_mounts += 1
+	port_mount_ms = float(Time.get_ticks_usec()-started)/1000.0
+
+func _apply_transit_materials(asset: Node3D) -> void:
+	for mesh_node in asset.find_children("*","MeshInstance3D",true,false):
+		for index in mesh_node.mesh.get_surface_count():
+			var base := mesh_node.mesh.surface_get_material(index) as StandardMaterial3D
+			if base == null:
+				continue
+			var id := base.resource_name
+			if not transit_materials.has(id):
+				var mat := base.duplicate() as StandardMaterial3D
+				var path := "res://assets/town/"
+				if id in ["limestone","redLime","darkLime"]:
+					mat.albedo_texture = load(path+"plaster-c.webp")
+					mat.normal_texture = load(path+"plaster-n.webp")
+					mat.normal_enabled = true
+					mat.normal_scale = 0.25
+				elif id.begins_with("decking") or id in ["oak","sage","trim","piles","faded"]:
+					mat.albedo_texture = load(path+"floor-c.webp")
+					mat.normal_texture = load(path+"floor-n.webp")
+					mat.normal_enabled = true
+					mat.normal_scale = 0.25
+					mat.uv1_scale = Vector3(0.75,0.75,1)
+				elif id=="stone":
+					mat.albedo_texture = load(path+"fieldstone.webp")
+				elif id=="bulb":
+					light_system.register_fixture_emissives([{"mat":mat,"nightEnergy":1.6}])
+				transit_materials[id] = mat
+			mesh_node.set_surface_override_material(index,transit_materials[id])
+	light_system.set_fixtures_enabled(light_system.fixtures_enabled)
+
+func local_to_world(instance_id: String, point: Vector3) -> Vector3:
+	return records[instance_id]["node"].to_global(point)
+
+func world_to_local(instance_id: String, point: Vector3) -> Vector3:
+	return records[instance_id]["node"].to_local(point)
+
+func building_at(point: Vector3) -> String:
+	for item in data["buildings"]:
+		var instance_id: String = item["instanceId"]
+		if not records.has(instance_id):
+			continue
+		var local := world_to_local(instance_id, point)
+		var bounds: Dictionary = records[instance_id]["def"]["region"]
+		var minimum := vector(bounds["min"])
+		var maximum := vector(bounds["max"])
+		if local.x >= minimum.x and local.x <= maximum.x and local.z >= minimum.z and local.z <= maximum.z and local.y >= minimum.y - 0.12 and local.y <= maximum.y:
+			return instance_id
+	return ""
+
+func add_building_sign(instance_id: String, label: String, local: Vector3) -> void:
+	var sign := Label3D.new()
+	sign.name = "EntranceSign"
+	sign.text = label
+	sign.font = CJK
+	sign.font_size = 64
+	sign.pixel_size = 0.004
+	sign.outline_size = 5
+	sign.position = local
+	records[instance_id]["node"].add_child(sign)
+
+func _surface(color: String, normal: String, roughness: float) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load(color)
+	mat.normal_enabled = true
+	mat.normal_texture = load(normal)
+	mat.roughness = roughness
+	return mat
+
+func _build_foundation(spec: Dictionary) -> void:
+	var at := vector(spec["at"])
+	var size: Array = spec["size"]
+	var height := at.y - float(spec["baseY"])
+	var dims := Vector3(size[0], height, size[1])
+	var center := at - Vector3.UP * height * 0.5
+	var box := BoxMesh.new()
+	box.size = dims
+	var view := MeshInstance3D.new()
+	view.mesh = box
+	view.name = spec["id"]
+	view.material_override = stone
+	view.position = center
+	add_child(view)
+	_box_collision(view, Vector3.ZERO, dims, "floor")
+
+func _tower_base(parent: Node3D, radius: float) -> void:
+	var base := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius + 0.25
+	mesh.height = 1.2
+	base.mesh = mesh
+	base.material_override = stone
+	base.position.y = -0.60
+	parent.add_child(base)
+	var body := StaticBody3D.new()
+	var collider := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = 11.0
+	collider.shape = shape
+	collider.position.y = 4.5
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.add_child(collider)
+	parent.add_child(body)
+
+func _box_collision(parent: Node3D, at: Vector3, dims: Vector3, surface: String) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 3 if surface == "floor" else 1
+	body.collision_mask = 0
+	body.set_meta("surface_type", surface)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = dims
+	shape.shape = box
+	body.position = at
+	body.add_child(shape)
+	parent.add_child(body)
+
+func _build_road(road: Dictionary) -> void:
+	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true)
+
+func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null) -> void:
+	if parent == null:
+		parent = self
+	var top := SurfaceTool.new()
+	top.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cross_sections: Array = []
+	for i in points.size():
+		var at := vector(points[i])
+		var before := vector(points[maxi(0,i-1)])
+		var after := vector(points[mini(points.size()-1,i+1)])
+		var direction := after - before
+		var side := Vector3(-direction.z,0,direction.x).normalized() * half_width
+		cross_sections.append([at-side,at+side])
+	var length := 0.0
+	var skirt := SurfaceTool.new()
+	skirt.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(1, points.size()):
+		var a: Array = cross_sections[i-1]
+		var b: Array = cross_sections[i]
+		var end_length := length + vector(points[i]).distance_to(vector(points[i-1]))
+		var uv := [Vector2(0,length),Vector2(0,end_length),Vector2(1,end_length),Vector2(1,length)]
+		_strip_quad(top, [a[0],b[0],b[1],a[1]], uv)
+		if render_surface:
+			var drop := Vector3.DOWN * (1.4 if id != "wharf_ramp" else 2.9)
+			_strip_quad(skirt, [a[0],a[0]+drop,b[0]+drop,b[0]], uv)
+			_strip_quad(skirt, [b[1],b[1]+drop,a[1]+drop,a[1]], uv)
+		length = end_length
+	top.generate_normals()
+	var mesh := top.commit()
+	if render_surface:
+		var view := MeshInstance3D.new()
+		view.mesh = mesh
+		view.material_override = track
+		view.name = id
+		add_child(view)
+		skirt.generate_normals()
+		var masonry := MeshInstance3D.new()
+		masonry.mesh = skirt.commit()
+		masonry.material_override = stone
+		view.add_child(masonry)
+
+	var body := StaticBody3D.new()
+	body.name = id + "_collision"
+	body.collision_layer = 3
+	body.collision_mask = 0
+	body.set_meta("surface_type", "floor")
+	var shape := CollisionShape3D.new()
+	shape.shape = mesh.create_trimesh_shape()
+	body.add_child(shape)
+	parent.add_child(body)
+
+	var nav := NavigationRegion3D.new()
+	nav.name = id + "_navigation"
+	var triangles := mesh.get_faces()
+	var navmesh := NavigationMesh.new()
+	navmesh.set_vertices(triangles)
+	for i in range(0, triangles.size(), 3):
+		navmesh.add_polygon(PackedInt32Array([i,i+1,i+2]))
+	nav.navigation_mesh = navmesh
+	parent.add_child(nav)
+
+func _strip_quad(surface: SurfaceTool, corners: Array, uv: Array) -> void:
+	for i in [0,1,2,0,2,3]:
+		surface.set_uv(uv[i])
+		surface.add_vertex(corners[i])

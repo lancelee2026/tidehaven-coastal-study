@@ -1,0 +1,136 @@
+{
+  "adapter": "Apple M4 (Apple9)",
+  "audio_rate": 48000.0,
+  "build": "te-g08-coastal-town-04",
+  "draw_calls": {
+    "avg": 1384.0,
+    "max": 1570.0,
+    "n": 2,
+    "p50": 1198.0,
+    "p95": 1198.0,
+    "p99": 1198.0
+  },
+  "elapsed_sec": 0.621471,
+  "fps": 49.8816517584891,
+  "frame_count": 31,
+  "gpu_timer": "NOT_AVAILABLE",
+  "input": "Godot Input.parse_input_event keyboard/mouse; no player pose setters in route",
+  "mode": "g08_reload",
+  "peak_nodes": 1875.0,
+  "peak_static_bytes": 199096928.0,
+  "peak_video_bytes": 1957019648.0,
+  "pid": 64041,
+  "quality": "medium",
+  "raw_frame_ms": [
+    42.13,
+    7.493,
+    13.704,
+    33.679,
+    9.007,
+    9.0,
+    19.075,
+    15.617,
+    17.663,
+    15.764,
+    23.25,
+    29.677,
+    14.137,
+    17.837,
+    16.959,
+    16.555,
+    17.216,
+    15.817,
+    22.842,
+    32.157,
+    11.031,
+    16.418,
+    18.139,
+    17.127,
+    16.027,
+    15.467,
+    22.605,
+    28.325,
+    16.565,
+    15.699,
+    19.546
+  ],
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "steps": {
+    "restart_catches_not_refunded": {
+      "elapsed_ms": 551.113,
+      "mount_ms": 2406.576,
+      "pass": true,
+      "pos": [
+        -5.03399991989136,
+        2.68099999427795,
+        -0.907999992370605
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restart_lamp_switch_preserved": {
+      "elapsed_ms": 551.178,
+      "mount_ms": 2406.576,
+      "pass": true,
+      "pos": [
+        -5.03399991989136,
+        2.68099999427795,
+        -0.907999992370605
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restart_room_state": {
+      "elapsed_ms": 551.243,
+      "mount_ms": 2406.576,
+      "pass": true,
+      "pos": [
+        -5.03399991989136,
+        2.68099999427795,
+        -0.907999992370605
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "restart_unique_lamp": {
+      "elapsed_ms": 550.977,
+      "mount_ms": 2406.576,
+      "pass": true,
+      "pos": [
+        -5.03399991989136,
+        2.68099999427795,
+        -0.907999992370605
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "town_and_building_local_pose": {
+      "elapsed_ms": 621.415,
+      "mount_ms": 2406.576,
+      "pass": true,
+      "pos": [
+        -5.03399991989136,
+        2.68099999427795,
+        -0.907999992370605
+      ],
+      "water": 0,
+      "world": "town"
+    }
+  },
+  "thermal": "NOT_MEASURED",
+  "video_timestamps_us": [],
+  "vsync": 1,
+  "wall_ms": {
+    "avg": 18.92,
+    "max": 42.14,
+    "n": 31,
+    "p50": 16.96,
+    "p95": 32.16,
+    "p99": 33.68
+  },
+  "weather": "day"
+}

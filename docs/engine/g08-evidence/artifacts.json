@@ -1,0 +1,192 @@
+{
+  "build": "te-g08-coastal-town-04",
+  "runtimeSourceCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
+  "releaseAndQAPckMatch": true,
+  "localOnly": {
+    "macOSReleasePck": {
+      "path": "dist/g08-v4/Tidehaven-TE-G08-macOS.app/Contents/Resources/Tidehaven TE-G08.pck",
+      "bytes": 181914536,
+      "sha256": "0e3e83dc3e390d042b2fb8706a0c9aff63889ae1e18824b827fef7e68b47484d",
+      "runtimeStatus": "DETACHED_RUNTIME_AND_VERIFY"
+    },
+    "macOSReleaseExec": {
+      "path": "dist/g08-v4/Tidehaven-TE-G08-macOS.app/Contents/MacOS/Tidehaven TE-G08",
+      "bytes": 170132160,
+      "sha256": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd"
+    },
+    "macOSQaPck": {
+      "path": "dist/g08-v4/Tidehaven-TE-G08-QA.app/Contents/Resources/Tidehaven TE-G08.pck",
+      "bytes": 181914536,
+      "sha256": "0e3e83dc3e390d042b2fb8706a0c9aff63889ae1e18824b827fef7e68b47484d",
+      "runtimeStatus": "DETACHED_REAL_INPUT_AND_PROCESS_RESTART"
+    },
+    "WindowsReleaseExe": {
+      "path": "dist/g08-v4/Tidehaven-TE-G08-Windows.exe",
+      "bytes": 291183032,
+      "sha256": "0bf53034ee6ab8546f8a8096eefe9dbef5bd8a27e41e66fc53908742c3b78515",
+      "runtimeStatus": "NOT_RUN"
+    },
+    "nativeContinuousMP4": {
+      "path": "dist/g08-v4/TE-G08-连续街区水陆闭环.mp4",
+      "bytes": 38959584,
+      "sha256": "994c75972fbecad1efeb2a6de3c78d5119e909be38f31a2e9eedd6c3f1ad9228",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "20/1"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "96.375000"
+      },
+      "sourceJPEGFrames": 937,
+      "recordingRuntimePID": 63896,
+      "input": "Native Godot timed key/mouse, rendered JPEG timestamps and captured game audio. No edits or cuts."
+    }
+  },
+  "publicJpegComposites": [
+    {
+      "path": "handoff/screenshots/te-g08/01-continuous-coastal-street.jpg",
+      "bytes": 232099,
+      "sha256": "a0a5cbb3d46f49572b4e0b2ef8ac19755ab7097bc51d9490d9ba33bc06607910"
+    },
+    {
+      "path": "handoff/screenshots/te-g08/02-buildings-and-counter.jpg",
+      "bytes": 123497,
+      "sha256": "d8856f5e0962a5a35eacb5dfa61b9b0bd90707fb71a36b4ed82607fba32f0a6a"
+    },
+    {
+      "path": "handoff/screenshots/te-g08/03-t01-wharf-and-dinghy.jpg",
+      "bytes": 114559,
+      "sha256": "8e4431ab46005883f5b7c741d44ae7c76e7e138ac1a11c44f536005aa05b3537"
+    },
+    {
+      "path": "handoff/screenshots/te-g08/04-reef-material-comparison.jpg",
+      "bytes": 207205,
+      "sha256": "f9932c29f7d0bd1a2db757a1c93a74203b1a821d88434641fb374e1f8a5e3d40"
+    },
+    {
+      "path": "handoff/screenshots/te-g08/05-rain-street-and-home-save.jpg",
+      "bytes": 130760,
+      "sha256": "2b0fe6a5524df395a07044751062be86bb5f317dc24e718295f6655e584cb426"
+    }
+  ],
+  "localOriginalsDirectory": "dist/g08-v4/originals",
+  "localOriginals": [
+    {
+      "path": "dist/g08-v4/originals/01-town-street.jpg",
+      "bytes": 343269,
+      "sha256": "441bef5597e05fc33bba61e69235743f9d30d8c2dd64c25b63a9065f41596def"
+    },
+    {
+      "path": "dist/g08-v4/originals/02-cafe.jpg",
+      "bytes": 191026,
+      "sha256": "7b0e8b8557077520f3d919c3cf30302c7cf844d927379cae3a349235c308ee97"
+    },
+    {
+      "path": "dist/g08-v4/originals/02-grocery.jpg",
+      "bytes": 177992,
+      "sha256": "43318f65eb3c49642c4a1d9511ae90cb3358f824e952ce54f4a2a2bac90a0823"
+    },
+    {
+      "path": "dist/g08-v4/originals/03-dinghy.jpg",
+      "bytes": 215406,
+      "sha256": "1171d0602ab4ce7479a43b841262a5760bc688a8ecab2bee82d6e3758a75a26c"
+    },
+    {
+      "path": "dist/g08-v4/originals/03-dock.jpg",
+      "bytes": 316254,
+      "sha256": "44faa066fcf04d0423beab738442e05cd236037b5c04bf48880050e82891513a"
+    },
+    {
+      "path": "dist/g08-v4/originals/03-lighthouse.jpg",
+      "bytes": 91673,
+      "sha256": "f77503d4b48207cb0286e926a0973a1157a2939d308dd2e7ca36868c0c12e8a1"
+    },
+    {
+      "path": "dist/g08-v4/originals/04-reef.jpg",
+      "bytes": 273353,
+      "sha256": "ce652a29d3d07b8a80756859aee0445bbb57a636802e29621ff2331fe526aee6"
+    },
+    {
+      "path": "dist/g08-v4/originals/05-home-saved.jpg",
+      "bytes": 240053,
+      "sha256": "b25c49eef15f360377e1abac9f23355fcb90d70c6639de89ceaa6d971e67c45a"
+    },
+    {
+      "path": "dist/g08-v4/originals/05-night-street.jpg",
+      "bytes": 183863,
+      "sha256": "0fcccc8382a2f2abdf443a47b407529509957f7de1de9f0dbf991448f6178bf3"
+    },
+    {
+      "path": "dist/g08-v4/originals/cafe-street-front.jpg",
+      "bytes": 86314,
+      "sha256": "6af26c96fd6b893d528882515cc004956b5a364399836bb010372854ff1bac4e"
+    },
+    {
+      "path": "dist/g08-v4/originals/capture-reef_canyon_conch_01.jpg",
+      "bytes": 323858,
+      "sha256": "2e228785d9f5e159c554d3a67e755fc9901ba1df2a84a8433f696ab6ffa736e6"
+    },
+    {
+      "path": "dist/g08-v4/originals/capture-reef_canyon_cucumber_01.jpg",
+      "bytes": 291003,
+      "sha256": "ea9a858e21b35b488c6b4688a97095872efa43eac682264b79e6e86dbbf6782a"
+    },
+    {
+      "path": "dist/g08-v4/originals/original-reef-chrome.jpg",
+      "bytes": 149871,
+      "sha256": "29382015a09dd645b5b850d165891ef944716119cc82c1b54be59db5c835fec4"
+    },
+    {
+      "path": "dist/g08-v4/originals/reef-g07-material.jpg",
+      "bytes": 288644,
+      "sha256": "5ac0069228e618fba53aafe1fec984ef2224cc2c07b6c6bb7a2cb55516540148"
+    },
+    {
+      "path": "dist/g08-v4/originals/reef-rain-night-lamp.jpg",
+      "bytes": 100619,
+      "sha256": "78d49396ec0eeac8a08d6220e7e662b251c087f7e1d56275ee17ce53c4d1c266"
+    },
+    {
+      "path": "dist/g08-v4/originals/reef-rain-night.jpg",
+      "bytes": 75674,
+      "sha256": "2573c160558fa64c14b16303cb9a3048abfd8db474130f6bca6e7bf96fccc9cb"
+    },
+    {
+      "path": "dist/g08-v4/originals/reef-recovered.jpg",
+      "bytes": 295670,
+      "sha256": "51de16d60cf8ec07f0e6d043061c2b27d83af06b562e31d1692009588604bab6"
+    },
+    {
+      "path": "dist/g08-v4/originals/restart.jpg",
+      "bytes": 257724,
+      "sha256": "3fa5db9a83a7ab0cf8ca3e037a8abc42677d0055b9759d703902c7b8856c0434"
+    },
+    {
+      "path": "dist/g08-v4/originals/street-from-cottage.jpg",
+      "bytes": 111472,
+      "sha256": "5a5a52ebb9b5c1baddb079a236187b13dcb97a3d7116fd1a7c54bb61ca9ef182"
+    },
+    {
+      "path": "dist/g08-v4/originals/street-return.jpg",
+      "bytes": 94618,
+      "sha256": "3ba8e4fbfe2781e4023c044d86a52de0f671fd80d62c4932bbd859361dab805b"
+    },
+    {
+      "path": "dist/g08-v4/originals/wharf-entrance.jpg",
+      "bytes": 73917,
+      "sha256": "85d381921512075e21d8bdbc7626805303a7cde15af959bd2aaed5a5bfa79f71"
+    }
+  ]
+}

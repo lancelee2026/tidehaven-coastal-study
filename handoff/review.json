@@ -1,5 +1,5 @@
 {
-  "task": "TE-G07",
+  "task": "TE-G08",
   "status": "PARTIAL",
   "overallProjectStatus": "PARTIAL",
   "goals": {
@@ -8,87 +8,80 @@
     "G3": "PARTIAL"
   },
   "w1WebVerdict": "WEB_ROOM_CANDIDATE",
-  "runtimeBuild": "te-g07-reef-recovery-05",
-  "sourceCommit": "ecfc4210890a4a05249b4da90f8d7bbddac46cd7",
+  "runtimeBuild": "te-g08-coastal-town-04",
+  "sourceCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
   "previousBaseline": {
-    "publicCommit": "746ee9df33cae059abd6acd4bed29f3c4d49d4be",
-    "sourceCommit": "25855357eb4a30bd0f518afcfe2848cb4b8bbda1"
+    "publicCommit": "5b4948c5e5b61c2c24b0382c9d86ec4951183f90",
+    "sourceCommit": "ecfc4210890a4a05249b4da90f8d7bbddac46cd7",
+    "build": "te-g07-reef-recovery-05"
   },
   "renderer": "Godot 4.7.2 Forward+ / Metal 4.0 on Apple M4",
   "playtest": {
-    "releaseApp": "dist/g07-v5/Tidehaven-TE-G07-macOS.app",
-    "frozenG06": "../HS09-TE-G06/dist/Tidehaven-TE-G06-macOS.app"
+    "macOS": "dist/g08-v4/Tidehaven-TE-G08-macOS.app",
+    "defaultWorld": "town",
+    "singleBuildingFallback": "-- --world cottage",
+    "frozenG07": "../HS09-TE-G07/dist/g07-v5/Tidehaven-TE-G07-macOS.app"
   },
-  "standaloneArtifactsLocalOnly": {
-    "macosReleasePck": {
-      "path": "dist/g07-v5/Tidehaven-TE-G07-macOS.app/Contents/Resources/Tidehaven TE-G07.pck",
-      "bytes": 158470732,
-      "sha256": "d76b15ff3b21749aebd5a6e0d8b6f294514f89bb4183fc91959b064c940907da",
-      "runtimeStatus": "DETACHED_RUNTIME_AND_VERIFY",
-      "bundleBytes": 328672455
+  "route": {
+    "nativeInstrumentedInputs": true,
+    "unrecordedPassedSteps": 24,
+    "recordedPassedSteps": 24,
+    "separateProcessRestorePassedSteps": 5
+  },
+  "performance": {
+    "street1080MediumDay": {
+      "status": "PASS",
+      "fps": 59.2,
+      "p95Ms": 20.64,
+      "maxMs": 36.72,
+      "elapsedSeconds": 74.86
     },
-    "macosReleaseExecutable": {
-      "path": "dist/g07-v5/Tidehaven-TE-G07-macOS.app/Contents/MacOS/Tidehaven TE-G07",
-      "bytes": 170132160,
-      "sha256": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd",
-      "runtimeStatus": "DETACHED_RUNTIME_AND_VERIFY"
+    "street1080MediumNight": {
+      "status": "PASS",
+      "fps": 55.93,
+      "p95Ms": 23.72,
+      "maxMs": 78.38,
+      "elapsedSeconds": 74.72
     },
-    "macosQaPck": {
-      "path": "dist/g07-v5/Tidehaven-TE-G07-QA.app/Contents/Resources/Tidehaven TE-G07.pck",
-      "bytes": 158470732,
-      "sha256": "d76b15ff3b21749aebd5a6e0d8b6f294514f89bb4183fc91959b064c940907da",
-      "runtimeStatus": "DETACHED_REAL_INPUT_AND_RESTART"
+    "reef1080MediumNight": {
+      "status": "PASS",
+      "fps": 59.47,
+      "p95Ms": 20.04,
+      "maxMs": 182.04,
+      "elapsedSeconds": 60.91
     },
-    "windowsReleaseExe": {
-      "path": "dist/g07-v5/Tidehaven-TE-G07-Windows.exe",
-      "bytes": 267739224,
-      "sha256": "20f9cbf480884102a4d3995e75017afc644554eed0532d8d6e4da25637754e90",
-      "runtimeStatus": "NOT_RUN"
-    },
-    "continuousCaptureMp4": {
-      "path": "dist/g07-v5/TE-G07-连续水陆闭环.mp4",
-      "bytes": 20535985,
-      "sha256": "6e69e02e724b6a9fc74c5dfda305ef5ccaec681b6580f30cef61a00945acfe38",
-      "runtimeStatus": "NATIVE_QA_AUTOMATED_KEYBOARD_MOUSE"
-    },
-    "originalHistoricalJpeg": {
-      "path": "dist/g07-v5/originals/historical-chrome-shallow.jpg",
-      "bytes": 149871,
-      "sha256": "29382015a09dd645b5b850d165891ef944716119cc82c1b54be59db5c835fec4",
-      "runtimeStatus": "REAL_CHROME_FROZEN_PREVIEW"
+    "frozenCottage1080MediumNight": {
+      "status": "FAIL",
+      "requiredMinFPS": 45,
+      "requiredMaxP95Ms": 23.012,
+      "repeatG06FPS": 53.72,
+      "repeatG06P95Ms": 21.6,
+      "repeatG08FPS": 43.52,
+      "repeatG08P95Ms": 24.76
     }
   },
+  "manualArtAcceptance": "PENDING_OWNER",
+  "windowsRuntime": "NOT_RUN",
   "screenshots": [
-    "handoff/screenshots/te-g07/01-reef-history-to-godot.jpg",
-    "handoff/screenshots/te-g07/02-water-transition.jpg",
-    "handoff/screenshots/te-g07/03-shallow-deep-and-up.jpg",
-    "handoff/screenshots/te-g07/04-catch-trade-and-placement.jpg",
-    "handoff/screenshots/te-g07/05-weather-cottage-and-store.jpg"
+    "handoff/screenshots/te-g08/01-continuous-coastal-street.jpg",
+    "handoff/screenshots/te-g08/02-buildings-and-counter.jpg",
+    "handoff/screenshots/te-g08/03-t01-wharf-and-dinghy.jpg",
+    "handoff/screenshots/te-g08/04-reef-material-comparison.jpg",
+    "handoff/screenshots/te-g08/05-rain-street-and-home-save.jpg"
   ],
-  "originalsDirLocalOnly": "dist/g07-v5/originals",
-  "auditDoc": "docs/engine/TE-G07-AUDIT.md",
-  "historicalInheritance": "docs/engine/TE-G07-HISTORICAL-INHERITANCE.md",
+  "localArtifactHashes": "docs/engine/g08-evidence/artifacts.json",
+  "rawEvidence": "docs/engine/g08-evidence/README.md",
+  "auditDoc": "docs/engine/TE-G08-AUDIT.md",
+  "historicalInheritance": "docs/engine/TE-G08-HISTORICAL-INHERITANCE.md",
+  "resume": "handoff/TE-G08_RESUME.md",
   "productRoadmap": "docs/PRODUCT_ROADMAP.md",
-  "rawEvidence": "docs/engine/g07-evidence/README.md",
-  "safetyCheckStatus": {
-    "bad_water_returns_shore": true,
-    "capture_back_rejected": true,
-    "capture_clear": true,
-    "capture_distance_rejected": true,
-    "capture_out_of_water_rejected": true,
-    "capture_wall_rejected": true,
-    "full_stack_no_loss": true,
-    "g06_save_read_without_rewrite": true,
-    "input_departure": true,
-    "invalid_input_no_state": true,
-    "lateral_boundary_returned_to_land": true,
-    "lateral_current_on_shallow_side": true,
-    "no_duplicate_or_ttl": true,
-    "pause_underwater_audio": true,
-    "pause_underwater_input": true,
-    "rain_stops_at_waterline": true,
-    "underwater_quality_handler_roundtrip": true,
-    "valid_water_restore": true,
-    "water_loops": true
+  "verification": {
+    "streetSoakSeconds": 621.92,
+    "streetSoakRounds": 38,
+    "harborLifecycleFixtureRounds": 10,
+    "nativeWaterSafetyChecksPassed": 18,
+    "defaultDetachedMacOSProductionStart": "PASS",
+    "fixedCameraReefCapture": "PASS",
+    "mouseGraphicsMenuOnMacOS": "OPEN"
   }
 }

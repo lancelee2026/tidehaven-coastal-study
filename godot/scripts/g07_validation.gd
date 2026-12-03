@@ -27,7 +27,7 @@ func start_g07(request: String, p_host) -> void:
 	var index := opts.find("--g07-evidence")
 	if index >= 0 and index + 1 < opts.size():
 		district = opts[index + 1]
-	capture_video = opts.has("--g07-video") and check_mode == "g07_input"
+	capture_video = opts.has("--g07-video") and check_mode in ["g07_input","g08_input"]
 	DirAccess.make_dir_recursive_absolute(district)
 	call_deferred("_run")
 
@@ -304,7 +304,7 @@ func _reload() -> void:
 			var old_pos := Vector3(float(cat_pos[0]), float(cat_pos[1]), float(cat_pos[2]))
 			cat_position_matches = host.cat_companion.global_position.distance_to(old_pos) < 0.35
 		if lamps.size() == 1:
-			for old_lamp in saved.get("placedByWorld", {}).get("cottage", []):
+			for old_lamp in saved.get("placedByWorld", {}).get(str(saved.get("world", "cottage")), []):
 				if old_lamp.get("instanceId") == lamps[0].get("id"):
 					lamp_switch_matches = old_lamp.get("enabled") == lamps[0].get("enabled")
 					break

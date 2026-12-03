@@ -20,8 +20,9 @@ const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 const BenchmarkRunnerScript = preload("res://scripts/benchmark_runner.gd")
 const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
+const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g07-reef-recovery-05"
+const G07_BUILD := "te-g08-coastal-town-04"
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
 const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
@@ -118,11 +119,11 @@ func _ready() -> void:
 
 	var args = OS.get_cmdline_user_args()
 	var run_mode = "interactive"
-	var start_world = "cottage"
+	var start_world := ""
 	var start_quality = "medium" # TE-G04 recommended default tier
 	var start_weather = "day"
 	for i in range(args.size()):
-		if OS.is_debug_build() and args[i] in ["--g07-input", "--g07-reload", "--g07-water-perf"]:
+		if OS.is_debug_build() and args[i] in ["--g07-input", "--g07-reload", "--g07-water-perf", "--g08-input", "--g08-reload", "--g08-street-perf", "--g08-reef-compare", "--g08-stress"]:
 			run_mode = args[i].trim_prefix("--").replace("-", "_")
 		elif args[i] == "--verify": run_mode = "verify"
 		elif args[i] == "--benchmark": run_mode = "benchmark"
@@ -145,15 +146,20 @@ func _ready() -> void:
 		elif args[i] == "--dev-tools": dev_tools_enabled = true
 		elif args[i] == "--qa-bridge": qa_bridge_enabled = true
 
-	if run_mode.begins_with("g07_"):
+	if start_world == "":
+		start_world = "town" if run_mode == "interactive" or run_mode.begins_with("g08_") else "cottage"
+	if run_mode.begins_with("g08_"):
+		session_path = "user://g08_validation_save.json"
+	elif run_mode.begins_with("g07_"):
 		session_path = "user://g07_validation_save.json"
 	qa_bridge_enabled = qa_bridge_enabled or OS.has_feature("qa_bridge")
+	worlds.reef_enabled = not (OS.is_debug_build() and args.has("--g08-no-reef"))
 	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
 	lighting.set_weather(start_weather)
 	load_time_ms = Time.get_ticks_msec() - t0
 	_last_usec = Time.get_ticks_usec()
-	print("TE_G07_READY mode=%s world=%s quality=%s cat=%s dev=%s qa=%s load_ms=%d gpu=%s" % [
+	print("TE_G08_READY mode=%s world=%s quality=%s cat=%s dev=%s qa=%s load_ms=%d gpu=%s" % [
 		run_mode, current_world, lighting.quality_tier, str(cat_companion != null), str(dev_tools_enabled), str(qa_bridge_enabled), load_time_ms, RenderingServer.get_video_adapter_name()
 	])
 
@@ -167,6 +173,11 @@ func _ready() -> void:
 		bench_runner = G05VerifyRunnerScript.new()
 		add_child(bench_runner)
 		bench_runner.start_run(run_mode, self)
+	elif run_mode.begins_with("g08_"):
+		_setup_life_ui()
+		bench_runner = G08RunnerScript.new()
+		add_child(bench_runner)
+		bench_runner.start_g07(run_mode, self)
 	elif run_mode.begins_with("g07_"):
 		_setup_life_ui()
 		bench_runner = G07RunnerScript.new()
@@ -211,7 +222,7 @@ func set_cat_enabled(enabled: bool) -> void:
 	cat_enabled = enabled
 	if not enabled:
 		_despawn_cat()
-	elif cat_companion == null and (current_world == "cottage" or cat_mount_in_non_cottage):
+	elif cat_companion == null and (current_world in ["cottage", "town"] or cat_mount_in_non_cottage):
 		mount_cat_for_current_world()
 
 func mount_cat_for_current_world() -> void:
@@ -224,7 +235,7 @@ func mount_cat_for_current_world() -> void:
 	var cat = CatCompanionScene.instantiate()
 	cat.name = "CatCompanion_" + current_world
 	add_child(cat)
-	cat.configure(current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player)
+	cat.configure("cottage" if current_world == "town" else current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player)
 	cat_companion = cat
 
 func _capture_current_world_state() -> void:
@@ -274,8 +285,8 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	worlds.clear_all()
 	current_world_def = {}
 
-	if world_name == "cottage":
-		var rec = worlds.mount_world("cottage_a87_phase1", Vector3.ZERO, 0.0, 1.0, false, "default")
+	if world_name in ["cottage", "town"]:
+		var rec: Dictionary = worlds.mount_town() if world_name == "town" else worlds.mount_world("cottage_a87_phase1")
 		current_world_def = rec["def"]
 		var sp = current_world_def["spawnPose"]
 		var eye = sp["eye"]; var look = sp["look"]
@@ -302,6 +313,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 		worlds.add_ocean_plane(-0.28, -110.0)
 		player.place_at_look(Vector3(0.0, 1.56, 5.2), Vector3(0.0, 1.35, 0.0), 1.56)
 
+	luminaires.town_layout = worlds.town
 	if placed_items_by_world.has(world_name):
 		luminaires.apply_serialized_items(placed_items_by_world[world_name])
 	elif with_samples:
@@ -314,10 +326,10 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	lighting.set_weather(lighting.current_weather)
 
 	if foraging != null:
-		foraging.mount_for_world(world_name)
+		foraging.mount_for_world(world_name, worlds.town)
 
 	# Spawn reusable domestic cat companion in Cottage (or when cross-building verification is explicitly enabled)
-	if cat_enabled and (world_name == "cottage" or cat_mount_in_non_cottage):
+	if cat_enabled and (world_name in ["cottage", "town"] or cat_mount_in_non_cottage):
 		mount_cat_for_current_world()
 
 	# Restore persisted cross-scene room state (cat, doors, hearth, seaWindow, fixtures) when returning!
@@ -419,7 +431,7 @@ func _setup_life_ui() -> void:
 		placed_items_by_world.clear()
 		world_states.clear()
 		active_place_item_id = ""
-		load_world("cottage", true, "default", false)
+		load_world("town" if current_world == "town" else "cottage", true, "default", false)
 		lighting.set_weather("day")
 		life_ui.close_all_panels()
 		life_ui.show_toast("已开始新的海边小屋生活体验")
@@ -580,7 +592,7 @@ func reclaim_placed_item(uid: String) -> Dictionary:
 
 const SAVE_V2_PATH := "user://tidehaven_save_v2.json"
 const SUPPORTED_SCHEMAS := ["2.0.0", "2.1.0"]
-const VALID_WORLDS := ["cottage", "grocery", "cafe", "lab", "coexist"]
+const VALID_WORLDS := ["cottage", "grocery", "cafe", "lab", "coexist", "town"]
 const VALID_WEATHERS := ["day", "overcast", "night"]
 
 func _is_valid_vec3_arr(v: Variant) -> bool:
@@ -637,6 +649,13 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 				if seen_ids.has(iid):
 					return {"valid": false, "reason": "DUPLICATE_INSTANCE_ID:" + iid}
 				seen_ids[iid] = true
+				var building_id: String = str(item.get("buildingInstanceId", ""))
+				if building_id != "":
+					var buildings: Array = WorldLoaderScript.TownScript.definition()["buildings"]
+					if str(wn) != "town" or not buildings.any(func(rec): return str(rec["instanceId"]) == building_id):
+						return {"valid": false, "reason": "INVALID_BUILDING_SCOPE:" + building_id}
+					if not _is_valid_vec3_arr(item.get("localAt")) or typeof(item.get("localYaw")) not in [TYPE_FLOAT, TYPE_INT]:
+						return {"valid": false, "reason": "INVALID_BUILDING_LOCAL_POSE:" + iid}
 				var pos_v = item.get("at", item.get("pos", null))
 				if not _is_valid_vec3_arr(pos_v):
 					return {"valid": false, "reason": "INVALID_PLACED_ITEM_POS:" + iid}
@@ -807,7 +826,7 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 	if d.has("audio") and d["audio"] is Dictionary:
 		audio_env.apply_state_dict(d["audio"])
 	if d.has("player") and d["player"] is Dictionary:
-		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world == "cottage" else Vector3(0.0, 0.0, 4.0)
+		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world in ["cottage", "town"] else Vector3(0.0, 0.0, 4.0)
 		player.apply_pose_dict(d["player"], safe_fb)
 	var cat_restored = false
 	var cat_data: Dictionary = {}

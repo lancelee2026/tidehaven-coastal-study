@@ -28,6 +28,7 @@ var contract: Dictionary = {}
 var library
 var lighting
 var storage_scope: String = "cottage"
+var town_layout: Node3D
 
 var entries: Array = [] # Array[Dictionary]
 var by_id: Dictionary = {}
@@ -378,7 +379,7 @@ func serialize() -> Dictionary:
 	var items_out: Array = []
 	for rec in entries:
 		var p: Vector3 = rec["root"].position
-		items_out.append({
+		var item := {
 			"instanceId": rec["id"],
 			"assetId": rec["assetId"],
 			"catalogItemId": str(rec.get("catalogItemId", "")),
@@ -389,7 +390,15 @@ func serialize() -> Dictionary:
 			"yaw": snapped(rec["root"].rotation.y, 0.0001),
 			"enabled": bool(rec["enabled"]),
 			"intensityScale": snapped(float(rec["intensityScale"]), 0.001),
-		})
+		}
+		if is_instance_valid(town_layout):
+			var building: String = town_layout.building_at(p)
+			if building != "":
+				var local: Vector3 = town_layout.world_to_local(building, p)
+				item["buildingInstanceId"] = building
+				item["localAt"] = [snappedf(local.x, 0.0001), snappedf(local.y, 0.0001), snappedf(local.z, 0.0001)]
+				item["localYaw"] = snappedf(float(item["yaw"]) - town_layout.records[building]["node"].rotation.y, 0.0001)
+		items_out.append(item)
 	return {
 		"schemaVersion": SCHEMA_VERSION,
 		"worldScope": storage_scope,
@@ -399,11 +408,18 @@ func serialize() -> Dictionary:
 func apply_serialized_items(items_list: Array) -> void:
 	clear_all()
 	for rec in items_list:
-		var a = rec["at"]
+		var a: Array = rec["at"]
+		var at := Vector3(float(a[0]), float(a[1]), float(a[2]))
+		var yaw := float(rec["yaw"])
+		var building := str(rec.get("buildingInstanceId",""))
+		if is_instance_valid(town_layout) and town_layout.records.has(building) and rec.has("localAt"):
+			var local: Array = rec["localAt"]
+			at = town_layout.local_to_world(building, Vector3(float(local[0]),float(local[1]),float(local[2])))
+			yaw = float(rec["localYaw"]) + town_layout.records[building]["node"].rotation.y
 		spawn(
 			str(rec["assetId"]),
-			Vector3(float(a[0]), float(a[1]), float(a[2])),
-			float(rec["yaw"]),
+			at,
+			yaw,
 			bool(rec.get("enabled", true)),
 			float(rec.get("intensityScale", 1.0)),
 			str(rec["instanceId"]),

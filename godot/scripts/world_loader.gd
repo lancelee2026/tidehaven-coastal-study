@@ -27,6 +27,10 @@ var wind_time: float = 0.0
 # Cottage E1/E2/E3 live state
 var reef_water = null
 var is_cottage_active: bool = false
+var town: Node3D
+var cottage_ocean_material: ShaderMaterial
+var reef_enabled := true
+const TownScript = preload("res://scripts/coastal_town.gd")
 var height_samples: PackedFloat32Array = PackedFloat32Array()
 var height_grid: Array = [] # [xmin, xmax, ymin, ymax, nx, ny]
 var safe_wade_min_bed_y: float = -0.18
@@ -55,6 +59,8 @@ func setup(p_library, p_lighting) -> void:
 	lighting = p_lighting
 
 func clear_all() -> void:
+	town = null
+	cottage_ocean_material = null
 	reef_water = null
 	lighting.clear_scene_bindings()
 	interactive_doors.clear()
@@ -110,6 +116,61 @@ func mount_world(world_id: String, offset: Vector3 = Vector3.ZERO, yaw: float = 
 		return _mount_monolithic_world(world_id, def, offset, yaw, scale_s)
 	return _mount_modular_world(world_id, def, offset, yaw, scale_s, skip_terrain, layout_variant)
 
+func mount_town() -> Dictionary:
+	var layout := TownScript.definition()
+	var home: Dictionary = layout["buildings"][0]
+	var cottage := mount_world(home["templateId"])
+	town = TownScript.new()
+	town.name = "CoastalTown"
+	add_child(town)
+	town.setup(cottage, lighting)
+	town.ocean = cottage_ocean_material
+	for building in layout["buildings"].slice(1):
+		var template_id: String = building["templateId"]
+		var instance_id: String = building["instanceId"]
+		var def := load_world_def(template_id)
+		for relocation in building.get("siteRelocations", []):
+			for item in def["instances"]:
+				if item["asset"] == relocation["asset"] and TownScript.vector(item["at"]).is_equal_approx(TownScript.vector(relocation["from"])):
+					item["at"] = relocation["to"]
+		var record := _mount_modular_world(template_id, def, TownScript.vector(building["at"]),
+			float(building["yaw"]), 1.0, true, "default", instance_id)
+		town.records[instance_id] = record
+		town.add_building_sign(instance_id, "海边咖啡馆" if building["role"] == "cafe" else "海边杂货铺",
+			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
+	_configure_town_rain_shelter()
+	return cottage
+
+func _configure_town_rain_shelter() -> void:
+	var bounds := PackedVector4Array()
+	var axes := PackedVector4Array()
+	for building in mounted_buildings:
+		if building["node"].name == "cottage_a87_phase1":
+			continue
+		var root: Node3D = building["node"]
+		var volume: Dictionary = building["def"]["region"]
+		var minimum := TownScript.vector(volume["min"])
+		var maximum := TownScript.vector(volume["max"])
+		var roof := (maximum - minimum) * 0.5
+		var anchor := root.to_global((maximum + minimum) * 0.5)
+		bounds.append(Vector4(anchor.x, anchor.z, roof.x + 0.08, roof.z + 0.08))
+		axes.append(Vector4(cos(root.rotation.y), sin(root.rotation.y), root.global_position.y + maximum.y, root.global_position.y))
+		if volume.has("canopy"):
+			var canopy: Array = volume["canopy"]
+			var north := Vector2(canopy[0][0],canopy[0][1])
+			var south := Vector2(canopy[1][0],canopy[1][1])
+			var middle := (north+south)*0.5
+			var extent := (south-north)*0.5
+			var center := root.to_global(Vector3(middle.x,0,middle.y))
+			bounds.append(Vector4(center.x,center.z,extent.x,extent.y))
+			axes.append(Vector4(cos(root.rotation.y),sin(root.rotation.y),center.y+float(canopy[2]),center.y))
+	var count := mini(bounds.size(),4)
+	bounds.resize(4)
+	axes.resize(4)
+	rain_drops_mat.set_shader_parameter("district_roof_bounds",bounds)
+	rain_drops_mat.set_shader_parameter("district_roof_axes",axes)
+	rain_drops_mat.set_shader_parameter("district_roof_count",count)
+
 func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float) -> Dictionary:
 	var bld_root = Node3D.new()
 	bld_root.name = world_id
@@ -131,13 +192,14 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	bld_root.add_child(glb_root)
 	lighting.register_fixture_emissives(fixture_emissives)
 
-	var reef_candidate = ReefWaterScript.new()
-	bld_root.add_child(reef_candidate)
-	if reef_candidate.setup():
-		reef_water = reef_candidate
-	else:
-		reef_candidate.queue_free()
-		push_warning("Reef Canyon assets unavailable. The existing shore stays in safe-wading mode.")
+	if reef_enabled:
+		var reef_candidate = ReefWaterScript.new()
+		bld_root.add_child(reef_candidate)
+		if reef_candidate.setup():
+			reef_water = reef_candidate
+		else:
+			reef_candidate.queue_free()
+			push_warning("Reef Canyon assets unavailable. The existing shore stays in safe-wading mode.")
 
 	# 1. Build HeightMapShape3D sloped terrain + interior/porch floor slab + steps ramp
 	_build_cottage_terrain_and_floor_colliders(bld_root, def)
@@ -387,6 +449,8 @@ func is_deep_water_pos(pos: Vector3) -> bool:
 	return bed_y < safe_wade_min_bed_y
 
 func is_player_indoors(pos: Vector3) -> bool:
+	if town != null:
+		return town.building_at(pos) != ""
 	if is_cottage_active:
 		return pos.x >= -12.95 and pos.x <= 0.10 and pos.z >= -7.45 and pos.z <= 0.08 and pos.y >= 2.2 and pos.y <= 6.2
 	for b in mounted_buildings:
@@ -482,6 +546,7 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	sea_mi.extra_cull_margin = 16.0
 	bld_root.add_child(sea_mi)
+	cottage_ocean_material = sm
 	lighting.register_ocean_material(sm)
 
 func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
@@ -863,6 +928,8 @@ func toggle_hearth() -> bool:
 	return hearth_enabled
 
 func update_environment_effects(dt: float, camera_pos: Vector3) -> void:
+	if town != null:
+		town.update_transit(camera_pos)
 	update_wind(dt)
 	# Follow camera smoothly for GPU 3D rain volume
 	if rain_drops_mat != null and is_instance_valid(rain_drops_mat):
@@ -1027,7 +1094,7 @@ func _apply_door_state(d: Dictionary) -> void:
 	if door_nav_links.has(did) and is_instance_valid(door_nav_links[did]):
 		door_nav_links[did].enabled = bool(d["isOpen"])
 
-func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String) -> Dictionary:
+func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, yaw: float, scale_s: float, skip_terrain: bool, layout_variant: String, instance_id: String = "") -> Dictionary:
 	var instances: Array = def["instances"].duplicate(true)
 	var colliders: Array = def.get("colliders", []).duplicate(true)
 	if layout_variant != "default":
@@ -1043,7 +1110,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 			colliders.append(col)
 
 	var bld_root = Node3D.new()
-	bld_root.name = world_id + "_" + layout_variant
+	bld_root.name = instance_id if instance_id != "" else world_id + "_" + layout_variant
 	bld_root.position = offset
 	bld_root.rotation.y = yaw
 	bld_root.scale = Vector3.ONE * scale_s
@@ -1071,7 +1138,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		instance_count += 1
 
 		if aid == "coastal_entry_bay":
-			_register_door_hinges(copy)
+			_register_door_hinges(copy, instance_id)
 		if "olive" in aid or "aspidistra" in aid or "grass" in aid:
 			_collect_foliage(copy, float(at[0]) * 1.45 + float(at[2]) * 0.29)
 
@@ -1105,9 +1172,9 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 	floor_body.set_meta("surface_type", "floor")
 	var floor_cs = CollisionShape3D.new()
 	var floor_box = BoxShape3D.new()
-	floor_box.size = Vector3(36.0, 0.2, 30.0)
+	floor_box.size = Vector3(7.2, 0.2, 4.8) if instance_id != "" else Vector3(36.0, 0.2, 30.0)
 	floor_cs.shape = floor_box
-	floor_cs.position = Vector3(0.0, -0.1, 3.0)
+	floor_cs.position = Vector3(0.0, -0.1, 0.0 if instance_id != "" else 3.0)
 	floor_body.add_child(floor_cs)
 	bld_root.add_child(floor_body)
 
@@ -1131,7 +1198,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		spot.light_size = 0.06 * scale_s
 		bld_root.add_child(spot)
 		spot.look_at(bld_root.to_global(Vector3(float(tgt[0]), float(tgt[1]), float(tgt[2]))), Vector3.UP)
-		lighting.register_fixed_light(spot, base_e, world_id)
+		lighting.register_fixed_light(spot, base_e, instance_id if instance_id != "" else world_id)
 
 	var region = def["region"]
 	var rmin = Vector3(float(region["min"][0]), max(0.0, float(region["min"][1])), float(region["min"][2]))
@@ -1163,7 +1230,9 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		"voxelGI": vgi,
 	}
 	mounted_buildings.append(rec)
-	if mounted_buildings.size() == 1:
+	if instance_id != "":
+		_build_town_building_navigation(bld_root, def, instance_id)
+	elif mounted_buildings.size() == 1:
 		_build_modular_navigation(bld_root, world_id, def)
 	return rec
 
@@ -1222,7 +1291,7 @@ func add_ocean_plane(y_level: float = -0.28, z_center: float = -110.0) -> MeshIn
 	lighting.register_ocean_material(wm)
 	return plane
 
-func _register_door_hinges(entry_bay: Node3D) -> void:
+func _register_door_hinges(entry_bay: Node3D, instance_id: String = "") -> void:
 	for c in entry_bay.get_children():
 		if "door hinge" in c.name.to_lower() or "door_hinge" in c.name.to_lower():
 			var open_y = c.rotation.y
@@ -1239,7 +1308,8 @@ func _register_door_hinges(entry_bay: Node3D) -> void:
 			sb.add_child(cs)
 			c.add_child(sb)
 			interactive_doors.append({
-				"id": "entry_door_" + str(interactive_doors.size()),
+				"id": ("entry_door_" + str(interactive_doors.size())) if instance_id == "" else
+					("%s.door.%.2f.%.2f" % [instance_id,entry_bay.position.x,entry_bay.position.z]),
 				"label": "入口门",
 				"kind": "hinged",
 				"pivot": c,
@@ -1485,6 +1555,13 @@ func _build_cottage_navigation(bld_root: Node3D, def: Dictionary) -> void:
 	active_cat_hazards = [
 		{"center": Vector3(-8.81, fy, -5.83), "radius": 0.72, "label": "hearth_firebox"},
 	]
+
+func _build_town_building_navigation(root: Node3D, def: Dictionary, instance_id: String) -> void:
+	var portal_x: float = def["region"]["portal"][0]
+	root.add_child(_make_nav_region_from_rects("Nav_Indoor", [[-3.25,3.25,-2.07,2.15,0.0]]))
+	root.add_child(_make_nav_region_from_rects("Nav_Patio", [[-3.25,3.25,2.68,4.18,0.0]]))
+	var door_id := "%s.door.%.2f.2.40" % [instance_id,portal_x]
+	_add_door_nav_link(root, "NavLink_EntryDoor", door_id, Vector3(portal_x,0,2.03), Vector3(portal_x,0,2.83))
 
 func _build_modular_navigation(bld_root: Node3D, world_id: String, _def: Dictionary) -> void:
 	# Generic navigation builder for Cafe / Grocery cross-building companion reuse (ZERO cat code changes!)

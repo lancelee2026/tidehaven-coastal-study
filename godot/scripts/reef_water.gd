@@ -42,6 +42,9 @@ func setup() -> bool:
 	add_child(terrain)
 	add_child(ecology)
 	var material_by_name: Dictionary = {}
+	var legacy := OS.is_debug_build() and OS.get_cmdline_user_args().has("--reef-legacy-materials")
+	var sand_relief := load(ROOT + "reef-sand-relief.webp") as Texture2D
+	var stone_relief := load(ROOT + "reef-stone-relief.webp") as Texture2D
 	var caustic := load(ROOT + "caustics.png") as Texture2D
 	for child in terrain.get_children():
 		var mesh_node := child as MeshInstance3D
@@ -52,6 +55,11 @@ func setup() -> bool:
 			var mat := ShaderMaterial.new()
 			mat.shader = BED_SHADER
 			mat.set_shader_parameter("substrate", base.albedo_texture)
+			var is_stone := base.resource_name == "ReefStone"
+			mat.set_shader_parameter("relief", stone_relief if is_stone else sand_relief)
+			mat.set_shader_parameter("stone", is_stone)
+			mat.set_shader_parameter("material_tint", Vector3(base.albedo_color.r,base.albedo_color.g,base.albedo_color.b))
+			mat.set_shader_parameter("recovered_optics", not legacy)
 			mat.set_shader_parameter("caustics", caustic)
 			mat.set_shader_parameter("waterline", waterline())
 			materials.append(mat)

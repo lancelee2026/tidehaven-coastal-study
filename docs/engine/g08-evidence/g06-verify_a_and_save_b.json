@@ -1,0 +1,23 @@
+{
+  "catDeltaM": 0.0,
+  "coldLoadTimeMs": 2246,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "loadedAOk": true,
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "g06_save_step",
+  "productionDevToolsDisabled": true,
+  "productionQaBridgeDisabled": true,
+  "qualityTier": "medium",
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ],
+  "returnedCottageDoorOpen": true,
+  "returnedCottageHearthOn": true,
+  "returnedCottageRestoredCat": true,
+  "savedBOk": true,
+  "shellValueB": 6,
+  "step": "verify_a_and_save_b"
+}

@@ -1,0 +1,43 @@
+{
+  "revision": "95d766ba8e51bf6cc111c126832e98349aebce28",
+  "coordinates": "Y up, original metre scale. Quay rebased at [8,9,54].",
+  "assets": [
+    {
+      "path": "t01/coast-art.js",
+      "sha256": "28c3f673e89d9b0e77ed4b231b066a3868550654f9fa6bb549aea733cd53c0a4"
+    },
+    {
+      "path": "t01/geo.js",
+      "sha256": "50c8d699abfba83c85ecc58270d42d47e8990f46035b4165dec96a0500bdf6d0"
+    },
+    {
+      "path": "t01/world-driver.js",
+      "sha256": "b8ead44e1f46e231cb3ae3887783a7b96bb866b78354f478bd2a49f19719bef9"
+    },
+    {
+      "path": "t01/art/sources.json",
+      "sha256": "7a64de99f03aae81172e933ec654fd2d64776e9b4d8e751557c1fbef38eda4ae"
+    },
+    {
+      "path": "qa/t01/02-lighthouse.jpg",
+      "sha256": "a1ac26558ab2d3b5e4a857ecd4cb4452c33795de6ba14372404e9e279074d798"
+    },
+    {
+      "path": "qa/t01/03-pier.jpg",
+      "sha256": "61bb7d81a8a9cb50bfdcdd56cc7ea5ad6d7b3d79328cd7704ca5ebd9dee1a36b"
+    },
+    {
+      "path": "qa/t01/04-boat.jpg",
+      "sha256": "53077e0c2e49ce46ad8af12f14109c3542ac933b131e74f6cae17cde4b32b1d5"
+    },
+    {
+      "path": "qa/t01/07-cargo.jpg",
+      "sha256": "c52dcf5e739992f374d56e0df83eba8d6520d797700a3d9b612b39391279a543"
+    },
+    {
+      "path": "qa/t01/route.json",
+      "sha256": "33e5accadd32de4b642eb52466980d58bf393e992df53494737fbdc8ad13e4a5"
+    }
+  ],
+  "runtimeSha256": "d0031309b22f4daa6e72ca43353f70d4b34b78b64576e92699d6e8fdb838902b"
+}

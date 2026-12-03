@@ -9,6 +9,7 @@ uniform sampler2D heights : filter_nearest, repeat_disable;
 uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
 uniform vec4 survey = vec4(-24.0, -24.0, 14.0, 26.0);
 uniform float reef_seam_x = 10000.0;
+uniform vec4 dry_hull = vec4(0.0);
 uniform float waterline_y = 0.034;
 
 uniform float swell = 1.0;
@@ -90,6 +91,15 @@ void vertex() {
 
 void fragment() {
 	vec2 p = v_world.xz;
+	if (dry_hull.w > 0.5) {
+		vec2 delta = p - dry_hull.xy;
+		float c = cos(dry_hull.z);
+		float s = sin(dry_hull.z);
+		vec2 local = vec2(dot(delta,vec2(c,-s)),dot(delta,vec2(s,c)));
+		float span = abs(local.y)/2.37;
+		float rib = (0.16 + 0.79 * pow(max(0.0,1.0-span*span),0.68))*0.68;
+		if (span < 0.97 && abs(local.x) < rib) { discard; }
+	}
 	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec3 ray = v_world - cam_w;
 	float dist = length(ray);

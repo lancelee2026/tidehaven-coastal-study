@@ -12,3 +12,5 @@ The Godot meshes are conversions of the owner's historical Reef Canyon sources a
 | Water ambience | timsc, [Under water sounds while scuba diving](https://freesound.org/people/timsc/sounds/274491/), CC0. Historic underwater background only, decoded from the archived companded recording. See [audio manifest](../audio/g07_reef_audio_license.json). |
 
 The original archives, full editable third-party sources, restricted G06 cat model, internal video, and native packages are kept locally. Public source recovery uses the project conversion script and retained upstream source records.
+
+G08 restores the archived preview's packed sand and stone relief, with linear height in red and roughness in green. Both come from the CC0 Rock Face 03 and Sand 03 production chain above. The archived and converted input method is in `tools/godot/recover_g08_transit_maps.py`.

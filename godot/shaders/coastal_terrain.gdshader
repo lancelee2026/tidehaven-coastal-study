@@ -43,7 +43,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (v_world.x > reef_seam_x) { discard; }
+	if (v_world.x > reef_seam_x && v_world.y < 0.06 && v_world.z > -71.0 && v_world.z < 38.0) { discard; }
 	vec2 p = vec2(v_world.x, -v_world.z);
 	// Organic macro & micro terrain variation noise (breaks up any flat carpet uniformity!)
 	float macro_n = vnoise(p * 0.24) * 0.65 + vnoise(p * 0.68 + vec2(5.1, -3.4)) * 0.35;

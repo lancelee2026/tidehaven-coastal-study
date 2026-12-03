@@ -11,9 +11,12 @@ uniform vec3 volume_center = vec3(-5.0, 4.0, -2.0);
 uniform vec3 rain_color = vec3(0.68, 0.76, 0.84);
 
 uniform float min_precipitation_y = -10000.0;
+uniform int district_roof_count = 0;
+uniform vec4 district_roof_bounds[4];
+uniform vec4 district_roof_axes[4];
 
 varying float v_alpha;
-varying float v_world_y;
+varying vec3 v_world_pos;
 
 bool is_sheltered(vec3 wp) {
 	// Main cottage gable roof + eaves: x in [-13.45, 0.58], z in [-7.95, 0.58]
@@ -23,6 +26,19 @@ bool is_sheltered(vec3 wp) {
 	// Front porch overhang & pergola zone: x in [-8.38, -3.72], z in [0.0, 3.28]
 	if (wp.x >= -8.38 && wp.x <= -3.72 && wp.z >= -0.05 && wp.z <= 3.28 && wp.y < 5.30) {
 		return true;
+	}
+	return false;
+}
+
+bool is_district_sheltered(vec3 point) {
+	for (int i = 0; i < district_roof_count; i++) {
+		vec4 bounds = district_roof_bounds[i];
+		vec4 axes = district_roof_axes[i];
+		vec2 d = point.xz - bounds.xy;
+		vec2 local = vec2(dot(d, vec2(axes.x,-axes.y)),dot(d,vec2(axes.y,axes.x)));
+		if (point.y <= axes.z && point.y >= axes.w && all(lessThanEqual(abs(local), bounds.zw))) {
+			return true;
+		}
 	}
 	return false;
 }
@@ -56,7 +72,7 @@ void vertex() {
 	float shelter = is_sheltered(drop_center) ? 0.0 : 1.0;
 
 	v_alpha = rain_intensity * near_fade * far_fade * shelter * (0.28 + 0.24 * seed.x);
-	v_world_y = wp.y;
+	v_world_pos = wp;
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(wp, 1.0);
 }
 
@@ -64,7 +80,7 @@ void fragment() {
 	float v_taper = sin(clamp(UV.y, 0.0, 1.0) * 3.14159265);
 	float u_taper = 1.0 - abs(UV.x * 2.0 - 1.0);
 	float a = v_alpha * v_taper * u_taper;
-	if (a < 0.01 || v_world_y < min_precipitation_y) {
+	if (a < 0.01 || v_world_pos.y < min_precipitation_y || is_district_sheltered(v_world_pos)) {
 		discard;
 	}
 	ALBEDO = rain_color;

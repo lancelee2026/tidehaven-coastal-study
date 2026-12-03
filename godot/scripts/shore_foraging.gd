@@ -66,12 +66,21 @@ func clear_all() -> void:
 	forage_nodes.clear()
 	interact_zones.clear()
 
-func mount_for_world(world_name: String) -> void:
+func mount_for_world(world_name: String, town: Node3D = null) -> void:
 	clear_all()
 	if world_name == "cottage":
 		_mount_cottage_intertidal_foraging()
 		_mount_reef_foraging()
 		_mount_cottage_to_grocery_signpost()
+	elif town != null:
+		_mount_cottage_intertidal_foraging()
+		_mount_reef_foraging()
+		for building in town.data["buildings"]:
+			if building["role"] == "grocery":
+				var id: String = building["instanceId"]
+				var parent: Node3D = town.records[id]["node"]
+				_mount_grocery_trade_counter_and_return(parent, id)
+				_mount_grocery_shop_displays(parent)
 	elif world_name == "grocery":
 		_mount_grocery_trade_counter_and_return()
 		_mount_grocery_shop_displays()
@@ -221,11 +230,12 @@ func _build_collectible_mesh(item_id: String, nid: String) -> Node3D:
 		root.add_child(g)
 	return root
 
-func _mount_grocery_shop_displays() -> void:
+func _mount_grocery_shop_displays(parent: Node3D = null) -> void:
+	if parent == null: parent = self
 	# Upgrade Coastal Grocery from sparse lab room into a cozy believable seaside shop (G06-05c)
 	var display_root = Node3D.new()
 	display_root.name = "GroceryShopDisplays"
-	add_child(display_root)
+	parent.add_child(display_root)
 	var specs = [
 		{"name": "grocery_display_shelf", "pos": Vector3(-2.35, 0.0, -1.85), "yaw": 0.0},
 		{"name": "grocery_display_shelf", "pos": Vector3(1.95, 0.0, -1.85),  "yaw": 0.0},
@@ -255,13 +265,17 @@ func _mount_cottage_to_grocery_signpost() -> void:
 	add_child(sign_root)
 	_register_zone("travel_to_grocery", "travel_grocery", "前往海边杂货铺（场景切换）", pos + Vector3(0.0, 0.95, 0.0), 2.5, sign_root)
 
-func _mount_grocery_trade_counter_and_return() -> void:
+func _mount_grocery_trade_counter_and_return(parent: Node3D = null, instance_id: String = "") -> void:
+	if parent == null: parent = self
 	# Place interaction point cleanly at counter front-top plaque (unobstructed from shop floor, still occluded by exterior walls!)
 	var counter_pos = Vector3(-0.35, 1.25, -0.42)
 	var badge = _build_counter_plaque("海边杂货铺兑换柜台\n[按 E 打开兑换]", Color(0.20, 0.44, 0.40))
 	badge.position = Vector3(-0.35, 1.23, -0.75)
-	add_child(badge)
-	_register_zone("grocery_trade_counter", "open_shop", "打开杂货铺兑换柜台", counter_pos, 2.9, badge)
+	parent.add_child(badge)
+	var key := "grocery_trade_counter" if instance_id == "" else instance_id + ".counter"
+	_register_zone(key, "open_shop", "打开杂货铺兑换柜台", parent.to_global(counter_pos), 2.9, badge)
+	if instance_id != "":
+		return
 
 	var ret_pos = Vector3(1.85, 0.0, 4.45)
 	var ret_sign = _build_signpost("返回海边小屋\n[按 E 切换场景]", Color(0.44, 0.32, 0.21))

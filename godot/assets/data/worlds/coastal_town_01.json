@@ -1,0 +1,350 @@
+{
+  "id": "town",
+  "version": 1,
+  "waterline": 0.034,
+  "buildings": [
+    {
+      "instanceId": "cottage",
+      "templateId": "cottage_a87_phase1",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "role": "residence"
+    },
+    {
+      "instanceId": "cafe_wharf",
+      "templateId": "coastal_cafe_01",
+      "at": [
+        0.4,
+        3.25,
+        -12.7
+      ],
+      "yaw": 1.570796327,
+      "role": "cafe",
+      "siteRelocations": [
+        {
+          "asset": "shared_cove_olive_near",
+          "from": [
+            -5.32,
+            -0.085,
+            3.65
+          ],
+          "to": [
+            -5.32,
+            -0.085,
+            1.15
+          ]
+        },
+        {
+          "asset": "shared_coastal_rock",
+          "from": [
+            -4.35,
+            -0.11,
+            4.18
+          ],
+          "to": [
+            -4.35,
+            -0.11,
+            1.6
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "grocery_harbor",
+      "templateId": "coastal_grocery_01",
+      "at": [
+        0.4,
+        3.0,
+        -23.3
+      ],
+      "yaw": 1.570796327,
+      "role": "grocery"
+    }
+  ],
+  "roads": [
+    {
+      "id": "coast_walk",
+      "halfWidth": 0.95,
+      "points": [
+        [
+          -4.9,
+          2.52,
+          4.1
+        ],
+        [
+          -0.5,
+          2.57,
+          3.6
+        ],
+        [
+          1.9,
+          2.54,
+          1.6
+        ],
+        [
+          3.05,
+          2.65,
+          -2.5
+        ],
+        [
+          3.55,
+          2.95,
+          -6.5
+        ],
+        [
+          4.85,
+          3.25,
+          -8.35
+        ],
+        [
+          5.18,
+          3.25,
+          -10.3
+        ],
+        [
+          5.18,
+          3.25,
+          -16.5
+        ],
+        [
+          5.18,
+          3.01,
+          -19.35
+        ],
+        [
+          5.18,
+          3.03,
+          -26.8
+        ],
+        [
+          4.9,
+          3.32,
+          -29.3
+        ],
+        [
+          4.8,
+          3.65,
+          -31.1
+        ]
+      ]
+    },
+    {
+      "id": "wharf_ramp",
+      "halfWidth": 1.05,
+      "points": [
+        [
+          5.18,
+          3.03,
+          -23.8
+        ],
+        [
+          6.0,
+          2.55,
+          -23.8
+        ],
+        [
+          7.1,
+          1.55,
+          -23.8
+        ],
+        [
+          8.04,
+          0.73,
+          -23.8
+        ]
+      ]
+    }
+  ],
+  "foundations": [
+    {
+      "id": "cafe_terrace",
+      "at": [
+        1.7,
+        3.24,
+        -12.7
+      ],
+      "size": [
+        6.1,
+        7.6
+      ],
+      "baseY": 1.3
+    },
+    {
+      "id": "grocery_terrace",
+      "at": [
+        1.7,
+        2.99,
+        -23.3
+      ],
+      "size": [
+        6.1,
+        7.6
+      ],
+      "baseY": 0.9
+    }
+  ],
+  "coastPack": "res://assets/town/t01-coastal-transit.glb",
+  "transit": [
+    {
+      "instanceId": "headland_beacon",
+      "mesh": "Lighthouse",
+      "at": [
+        4.7,
+        3.64,
+        -33.7
+      ],
+      "yaw": 0,
+      "role": "lighthouse",
+      "supportRadius": 2.18
+    },
+    {
+      "instanceId": "east_wharf",
+      "mesh": "Quay",
+      "at": [
+        8,
+        -1,
+        -23.8
+      ],
+      "yaw": -2.622446539,
+      "role": "port",
+      "navigation": [
+        [
+          8.02,
+          0.73,
+          -23.8
+        ],
+        [
+          16.05,
+          0.11,
+          -23.8
+        ]
+      ]
+    },
+    {
+      "instanceId": "east_wharf_dinghy",
+      "mesh": "Dinghy",
+      "at": [
+        17.26,
+        -0.012,
+        -23.8
+      ],
+      "yaw": 1.570796327,
+      "role": "moored_open_boat",
+      "walkingDeck": [
+        0,
+        0.055,
+        0.24,
+        0.92,
+        0.13,
+        3.0
+      ]
+    }
+  ],
+  "semanticPoints": [
+    {
+      "id": "cafe_wharf.entry",
+      "role": "door",
+      "building": "cafe_wharf",
+      "local": [
+        2.4,
+        0,
+        2.4
+      ]
+    },
+    {
+      "id": "cafe_wharf.rest",
+      "role": "seat",
+      "building": "cafe_wharf",
+      "local": [
+        -1.9,
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "grocery_harbor.entry",
+      "role": "door",
+      "building": "grocery_harbor",
+      "local": [
+        -2.4,
+        0,
+        2.4
+      ]
+    },
+    {
+      "id": "grocery_harbor.counter",
+      "role": "trade_counter",
+      "building": "grocery_harbor",
+      "local": [
+        -0.35,
+        1.25,
+        -0.42
+      ]
+    },
+    {
+      "id": "headland.view",
+      "role": "daily_activity",
+      "at": [
+        4.8,
+        3.65,
+        -31.1
+      ]
+    },
+    {
+      "id": "cottage.entry",
+      "role": "residence_entry",
+      "building": "cottage",
+      "local": [
+        -6.51,
+        2.68,
+        0
+      ]
+    },
+    {
+      "id": "street.future_residence",
+      "role": "residence_reserve",
+      "at": [
+        -7.2,
+        4.1,
+        -18
+      ]
+    },
+    {
+      "id": "east_wharf.embark",
+      "role": "boat_boarding",
+      "at": [
+        15.8,
+        0.13,
+        -23.8
+      ]
+    }
+  ],
+  "resourceAreas": [
+    {
+      "id": "reef_canyon",
+      "kind": "water",
+      "survey": "res://assets/reef/reef-canyon-waters.json",
+      "policy": "once_per_save",
+      "spawnIdentity": "existing_stable_id"
+    },
+    {
+      "id": "cottage_intertidal",
+      "kind": "shore",
+      "policy": "existing_g07",
+      "spawnIdentity": "existing_stable_id"
+    }
+  ],
+  "transitSector": {
+    "center": [
+      10,
+      0,
+      -26
+    ],
+    "activationRadius": 64,
+    "releaseRadius": 82
+  }
+}
