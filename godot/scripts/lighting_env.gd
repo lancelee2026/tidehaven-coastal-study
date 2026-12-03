@@ -44,12 +44,13 @@ var fixtures_enabled: bool = true
 var _probe_refresh_frames: int = 0
 var _base_sun_dir: Vector3 = Vector3(0.49, 0.59, 0.63).normalized()
 
-# Documented single global intensity mapping contract (recalibrated TE-G03 — zero per-room hacks!)
-const FIXED_SPOT_ENERGY_SCALE := 0.17
-const FIXED_OMNI_ENERGY_SCALE := 0.16
+# Documented single global intensity mapping contract (TE-G06 calibrated: tames floor highlight blowout & wall-base leak while preserving bedroom day >= 0.34!)
+const FIXED_SPOT_ENERGY_SCALE := 0.165
+const FIXED_OMNI_ENERGY_SCALE := 0.155
 const FIXED_SPOT_INDIRECT_ENERGY := 1.65
-const SUN_ENERGY_SCALE := 0.68
-const SUN_INDIRECT_ENERGY := 1.45
+const SUN_ENERGY_SCALE := 0.58
+const SUN_INDIRECT_ENERGY := 1.62
+const COASTAL_SKY_SHADER := preload("res://shaders/coastal_sky.gdshader")
 
 func setup() -> void:
 	is_compatibility_renderer = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
@@ -65,31 +66,38 @@ func setup() -> void:
 	env_res.background_mode = Environment.BG_SKY
 	env_res.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env_res.tonemap_exposure = 1.0
-	env_res.tonemap_white = 7.5
+	env_res.tonemap_white = 8.5
 
-	# Calibrated SDFGI: strong physical sky/sun indirect bounce so shaded rooms (e.g. north-west bedroom)
-	# read naturally in daylight without per-room hidden fills!
+	# Calibrated SDFGI: strong physical sky/sun indirect bounce with tightened bias to eliminate wall-base bright leak lines!
 	env_res.sdfgi_enabled = true
 	env_res.sdfgi_use_occlusion = true
-	env_res.sdfgi_bounce_feedback = 0.68
+	env_res.sdfgi_bounce_feedback = 0.66
 	env_res.sdfgi_cascades = 4
 	env_res.sdfgi_min_cell_size = 0.14
 	env_res.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
-	env_res.sdfgi_energy = 1.50
-	env_res.sdfgi_normal_bias = 1.35
-	env_res.sdfgi_probe_bias = 1.25
+	env_res.sdfgi_energy = 1.48
+	env_res.sdfgi_normal_bias = 1.15
+	env_res.sdfgi_probe_bias = 1.05
 
 	env_res.ssil_enabled = true
 	env_res.ssil_radius = 3.4
 	env_res.ssil_intensity = 0.90
 
-	# Gentle contact SSAO without crushing indoor plaster/wood corners
+	# Clean contact SSAO at cabinet/wall bases without crushing corners
 	env_res.ssao_enabled = true
-	env_res.ssao_radius = 0.60
-	env_res.ssao_intensity = 0.45
+	env_res.ssao_radius = 0.55
+	env_res.ssao_intensity = 0.52
 
 	env_res.fog_enabled = true
 	env_res.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+
+	var sdir0 = env_presets["sunDirection"]
+	var sun_v0 = Vector3(float(sdir0[0]), float(sdir0[1]), float(sdir0[2])).normalized()
+	var cloud_cfg = {
+		"day":      {"cov": 0.50, "dens": 0.86, "lit": Color(1.12, 1.04, 0.95), "shd": Color(0.50, 0.62, 0.78), "haze": Color(0.75, 0.83, 0.89), "hstr": 0.30, "e": 1.0},
+		"overcast": {"cov": 0.84, "dens": 0.88, "lit": Color(0.68, 0.72, 0.76), "shd": Color(0.36, 0.41, 0.47), "haze": Color(0.58, 0.64, 0.69), "hstr": 0.48, "e": 1.0},
+		"night":    {"cov": 0.68, "dens": 0.76, "lit": Color(0.11, 0.15, 0.22), "shd": Color(0.03, 0.05, 0.09), "haze": Color(0.05, 0.08, 0.13), "hstr": 0.36, "e": 1.0},
+	}
 
 	for mode_id in ["day", "overcast", "night"]:
 		var res_exr = "res://assets/sky/physical-" + mode_id + ".exr"
@@ -104,8 +112,18 @@ func setup() -> void:
 			var err = img.load_exr_from_buffer(bytes)
 			assert(err == OK, "Failed to load EXR buffer: " + res_exr)
 			tex = ImageTexture.create_from_image(img)
-		var sky_mat = PanoramaSkyMaterial.new()
-		sky_mat.panorama = tex
+		var sky_mat = ShaderMaterial.new()
+		sky_mat.shader = COASTAL_SKY_SHADER
+		sky_mat.set_shader_parameter("base_panorama", tex)
+		sky_mat.set_shader_parameter("sun_direction", sun_v0)
+		var cc: Dictionary = cloud_cfg[mode_id]
+		sky_mat.set_shader_parameter("cloud_coverage", float(cc["cov"]))
+		sky_mat.set_shader_parameter("cloud_density", float(cc["dens"]))
+		sky_mat.set_shader_parameter("cloud_lit_color", cc["lit"])
+		sky_mat.set_shader_parameter("cloud_shadow_color", cc["shd"])
+		sky_mat.set_shader_parameter("horizon_haze_color", cc["haze"])
+		sky_mat.set_shader_parameter("horizon_haze_strength", float(cc["hstr"]))
+		sky_mat.set_shader_parameter("sky_energy", float(cc["e"]))
 		var sky = Sky.new()
 		sky.sky_material = sky_mat
 		sky_mats[mode_id] = sky
@@ -114,10 +132,10 @@ func setup() -> void:
 
 	cam_attrs = CameraAttributesPractical.new()
 	cam_attrs.auto_exposure_enabled = not is_compatibility_renderer
-	cam_attrs.auto_exposure_scale = 0.34
+	cam_attrs.auto_exposure_scale = 0.31
 	cam_attrs.auto_exposure_speed = 3.2
-	cam_attrs.auto_exposure_min_sensitivity = 115.0
-	cam_attrs.auto_exposure_max_sensitivity = 360.0
+	cam_attrs.auto_exposure_min_sensitivity = 110.0
+	cam_attrs.auto_exposure_max_sensitivity = 325.0
 	world_env.camera_attributes = cam_attrs
 	add_child(world_env)
 
@@ -129,8 +147,9 @@ func setup() -> void:
 	sun_light.shadow_enabled = true
 	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun_light.directional_shadow_max_distance = 62.0
-	sun_light.shadow_bias = 0.025
-	sun_light.shadow_normal_bias = 0.65
+	sun_light.shadow_bias = 0.012
+	sun_light.shadow_normal_bias = 0.85
+	sun_light.shadow_blur = 1.35
 	sun_light.light_angular_distance = 0.65
 	sun_light.light_indirect_energy = SUN_INDIRECT_ENERGY
 	add_child(sun_light)

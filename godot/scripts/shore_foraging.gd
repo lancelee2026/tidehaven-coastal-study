@@ -1,25 +1,41 @@
 extends Node3D
 class_name ShoreForaging
 
-# TE-G05 Intertidal Beach Foraging & Explicit Coastal Scene Transition Signposts.
-# - Places 12 recognizable coastal collectibles (scallop shells, spiral conchs, aqua sea-glass)
-#   strictly on legal dry/intertidal sand zones (NEVER in deep water; explicitly coastal foraging, NOT snorkeling!).
-# - Places explicit, honest scene-transition signposts between Seaside Cottage & Coastal Grocery Shop
-#   plus the Grocery trade counter interaction zone (NEVER falsely claiming a seamless full town!).
+# TE-G06 Intertidal Beach Foraging, Detailed Coastal Props, Grocery Display & Occlusion-Checked Zones.
+# - G06-03: Enforces real 3D physics ray visibility check + facing cone on ALL pickups, signposts, and trade counter!
+#   Refuses picking/trading through walls, rocks, furniture, or behind the player's back.
+# - G06-05c: Loads detailed recognizable Blender GLB models (scallop shell, spiral conch, frosted sea-glass)
+#   and believable Seaside Grocery shop displays (shelves, crates, stoneware, jars, baskets) — zero floating glowing markers!
+# - Uses legal SIL OFL NotoSansSC font on all 3D Label3D signposts so zero Chinese glyphs drop.
 
-const LAYER_INTERACT := 16 # Dedicated interactable layer (foraging pickups, shop counter, travel signposts)
+const LAYER_WALLS := 1
+const LAYER_FLOOR := 2
+const LAYER_ITEMS := 4
+const LAYER_INTERACT := 16
+const OCCLUDE_MASK := LAYER_WALLS | LAYER_FLOOR | LAYER_ITEMS
+const FORAGE_GLB_PATH := "res://assets/glb/coastal_forage_props.glb"
+const CJK_FONT_PATH := "res://assets/fonts/NotoSansSC-Regular.otf"
 
 var world_loader = null
 var inventory: InventorySystem = null
-var forage_nodes: Array = [] # [{id, item_id, node, body, pos, collected_visual}]
+var forage_nodes: Array = [] # [{id, item_id, node, body, shape, pos}]
 var interact_zones: Array = [] # [{id, kind, label, pos, radius, body}]
 var pickup_sfx: AudioStreamPlayer = null
 var trade_sfx: AudioStreamPlayer = null
-var _pulse_time: float = 0.0
+var _forage_pack: Node = null
+var _cjk_font: Font = null
 
 func setup(p_world_loader, p_inventory: InventorySystem) -> void:
 	world_loader = p_world_loader
 	inventory = p_inventory
+	if ResourceLoader.exists(CJK_FONT_PATH):
+		var f = ResourceLoader.load(CJK_FONT_PATH)
+		if f is Font:
+			_cjk_font = f
+	if ResourceLoader.exists(FORAGE_GLB_PATH):
+		var ps = ResourceLoader.load(FORAGE_GLB_PATH)
+		if ps is PackedScene:
+			_forage_pack = ps.instantiate()
 	pickup_sfx = AudioStreamPlayer.new()
 	pickup_sfx.name = "ForagePickupSFX"
 	pickup_sfx.volume_db = -6.0
@@ -30,6 +46,11 @@ func setup(p_world_loader, p_inventory: InventorySystem) -> void:
 	add_child(trade_sfx)
 	_load_sfx_safe(pickup_sfx, "res://assets/audio/forage_pickup.wav")
 	_load_sfx_safe(trade_sfx, "res://assets/audio/trade_chime.wav")
+
+func _exit_tree() -> void:
+	if _forage_pack != null and is_instance_valid(_forage_pack):
+		_forage_pack.free()
+		_forage_pack = null
 
 func _load_sfx_safe(player_node: AudioStreamPlayer, res_path: String) -> void:
 	if ResourceLoader.exists(res_path):
@@ -52,10 +73,21 @@ func mount_for_world(world_name: String) -> void:
 		_mount_cottage_to_grocery_signpost()
 	elif world_name == "grocery":
 		_mount_grocery_trade_counter_and_return()
+		_mount_grocery_shop_displays()
+
+func _clone_pack_prop(node_name: String) -> Node3D:
+	if _forage_pack == null:
+		return null
+	var found = _forage_pack.find_child(node_name, true, false)
+	if found == null:
+		return null
+	var dup = found.duplicate()
+	if dup is Node3D:
+		dup.position = Vector3.ZERO
+		return dup
+	return null
 
 func _mount_cottage_intertidal_foraging() -> void:
-	# 12 verified legal walkable beach/intertidal coordinates along the cottage cove sand & footpath.
-	# Sampled via world_loader.sample_bed_height(x, z) and strictly verified above waterline (> 0.16m)!
 	var spots = [
 		{"id": "cove_scallop_01", "item_id": "shell_scallop", "x": -4.60, "z": 8.40},
 		{"id": "cove_conch_01",   "item_id": "shell_conch",   "x": -2.10, "z": 9.80},
@@ -74,14 +106,20 @@ func _mount_cottage_intertidal_foraging() -> void:
 	for sp in spots:
 		var x = float(sp["x"]); var z = float(sp["z"])
 		var y = world_loader.sample_bed_height(x, z) if world_loader != null else 0.65
-		# Clamp away from deep water strictly
 		if world_loader != null and world_loader.is_deep_water_pos(Vector3(x, y, z)):
 			z -= 2.2
 			y = world_loader.sample_bed_height(x, z)
-		var pos = Vector3(x, max(0.18, y) + 0.025, z)
+		# Rest naturally ON the sand surface (no floating!)
+		var pos = Vector3(x, max(0.18, y) + 0.004, z)
 		var root = _build_collectible_mesh(str(sp["item_id"]), str(sp["id"]))
 		root.position = pos
 		root.rotation.y = fmod(abs(x * 1.7 + z * 2.3), TAU)
+		# Gentle terrain slope alignment so shells sit flush in coastal sand
+		if world_loader != null:
+			var hx = world_loader.sample_bed_height(x + 0.15, z) - world_loader.sample_bed_height(x - 0.15, z)
+			var hz = world_loader.sample_bed_height(x, z + 0.15) - world_loader.sample_bed_height(x, z - 0.15)
+			root.rotation.z = clamp(-atan2(hx, 0.30) * 0.6, -0.35, 0.35)
+			root.rotation.x = clamp(atan2(hz, 0.30) * 0.6, -0.35, 0.35)
 		add_child(root)
 
 		var body = StaticBody3D.new()
@@ -93,9 +131,9 @@ func _mount_cottage_intertidal_foraging() -> void:
 		body.set_meta("item_id", str(sp["item_id"]))
 		var cs = CollisionShape3D.new()
 		var sph = SphereShape3D.new()
-		sph.radius = 0.28
+		sph.radius = 0.24
 		cs.shape = sph
-		cs.position = Vector3(0.0, 0.08, 0.0)
+		cs.position = Vector3(0.0, 0.05, 0.0)
 		body.add_child(cs)
 		root.add_child(body)
 
@@ -114,95 +152,101 @@ func _mount_cottage_intertidal_foraging() -> void:
 func _build_collectible_mesh(item_id: String, nid: String) -> Node3D:
 	var root = Node3D.new()
 	root.name = "Forage_" + nid
+	var prop_map = {
+		"shell_scallop": "forage_scallop_shell",
+		"shell_conch": "forage_spiral_conch",
+		"sea_glass_aqua": "forage_sea_glass_pebble",
+	}
+	var cloned = _clone_pack_prop(str(prop_map.get(item_id, "")))
+	if cloned != null:
+		root.add_child(cloned)
+		return root
+
+	# Fallback PBR geometry (zero neon emission!)
 	var mat = StandardMaterial3D.new()
 	if item_id == "shell_scallop":
-		# Warm pearlescent fluted coastal scallop shell (2 angled fan valves)
-		mat.albedo_color = Color(0.95, 0.86, 0.76)
-		mat.roughness = 0.32
-		mat.metallic = 0.06
-		mat.emission_enabled = true
-		mat.emission = Color(0.95, 0.85, 0.70)
-		mat.emission_energy_multiplier = 0.08
+		mat.albedo_color = Color(0.92, 0.84, 0.74); mat.roughness = 0.34; mat.metallic = 0.04
 		for i in range(5):
 			var rib = MeshInstance3D.new()
-			var pm = PrismMesh.new()
-			pm.size = Vector3(0.055, 0.13, 0.028)
-			rib.mesh = pm
-			rib.material_override = mat
-			rib.rotation_degrees = Vector3(72.0, -32.0 + float(i) * 16.0, 0.0)
-			rib.position = Vector3((float(i) - 2.0) * 0.014, 0.032, 0.0)
+			var pm = PrismMesh.new(); pm.size = Vector3(0.05, 0.12, 0.024)
+			rib.mesh = pm; rib.material_override = mat
+			rib.rotation_degrees = Vector3(78.0, -30.0 + float(i) * 15.0, 0.0)
+			rib.position = Vector3((float(i) - 2.0) * 0.013, 0.022, 0.0)
 			root.add_child(rib)
 	elif item_id == "shell_conch":
-		# Spiraled coastal conch shell (tapered stacked whorls + cream lip)
-		mat.albedo_color = Color(0.88, 0.68, 0.56)
-		mat.roughness = 0.36
-		mat.emission_enabled = true
-		mat.emission = Color(0.92, 0.72, 0.56)
-		mat.emission_energy_multiplier = 0.08
+		mat.albedo_color = Color(0.84, 0.64, 0.52); mat.roughness = 0.38
 		var body_m = MeshInstance3D.new()
-		var cm = CylinderMesh.new()
-		cm.top_radius = 0.012; cm.bottom_radius = 0.062; cm.height = 0.17; cm.radial_segments = 14
-		body_m.mesh = cm
-		body_m.material_override = mat
-		body_m.rotation_degrees = Vector3(0.0, 0.0, 76.0)
-		body_m.position = Vector3(0.0, 0.052, 0.0)
+		var cm = CylinderMesh.new(); cm.top_radius = 0.01; cm.bottom_radius = 0.058; cm.height = 0.16; cm.radial_segments = 16
+		body_m.mesh = cm; body_m.material_override = mat
+		body_m.rotation_degrees = Vector3(0.0, 0.0, 80.0); body_m.position = Vector3(0.0, 0.042, 0.0)
 		root.add_child(body_m)
-		var whorl = MeshInstance3D.new()
-		var sm = SphereMesh.new()
-		sm.radius = 0.058; sm.height = 0.105
-		whorl.mesh = sm
-		whorl.material_override = mat
-		whorl.position = Vector3(-0.042, 0.048, 0.0)
-		root.add_child(whorl)
 	else:
-		# Sea-glass aqua pebble (frosted translucent aquamarine coastal glass!)
-		mat.albedo_color = Color(0.32, 0.84, 0.82, 0.90)
-		mat.roughness = 0.28
+		mat.albedo_color = Color(0.30, 0.78, 0.76, 0.86); mat.roughness = 0.24
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.emission_enabled = true
-		mat.emission = Color(0.24, 0.78, 0.80)
-		mat.emission_energy_multiplier = 0.16
 		var g = MeshInstance3D.new()
-		var sm = SphereMesh.new()
-		sm.radius = 0.068; sm.height = 0.052
-		g.mesh = sm
-		g.material_override = mat
-		g.scale = Vector3(1.18, 0.58, 0.92)
-		g.position = Vector3(0.0, 0.026, 0.0)
+		var sm = SphereMesh.new(); sm.radius = 0.058; sm.height = 0.042
+		g.mesh = sm; g.material_override = mat; g.scale = Vector3(1.18, 0.54, 0.90); g.position = Vector3(0.0, 0.018, 0.0)
 		root.add_child(g)
 	return root
+
+func _mount_grocery_shop_displays() -> void:
+	# Upgrade Coastal Grocery from sparse lab room into a cozy believable seaside shop (G06-05c)
+	var display_root = Node3D.new()
+	display_root.name = "GroceryShopDisplays"
+	add_child(display_root)
+	var specs = [
+		{"name": "grocery_display_shelf", "pos": Vector3(-2.35, 0.0, -1.85), "yaw": 0.0},
+		{"name": "grocery_display_shelf", "pos": Vector3(1.95, 0.0, -1.85),  "yaw": 0.0},
+		{"name": "grocery_wooden_crate",  "pos": Vector3(-3.05, 0.0, 0.15),  "yaw": 0.18},
+		{"name": "grocery_wooden_crate",  "pos": Vector3(-3.05, 0.0, -0.55), "yaw": -0.14},
+		{"name": "grocery_woven_basket",  "pos": Vector3(1.75, 0.0, 0.75),   "yaw": 0.35},
+		{"name": "grocery_jar_trio",      "pos": Vector3(-0.96, 0.94, -0.78),"yaw": 0.12},
+		{"name": "grocery_jar_trio",      "pos": Vector3(-0.74, 0.94, -0.82),"yaw": -0.40},
+		{"name": "forage_scallop_shell",  "pos": Vector3(-0.62, 0.94, -0.62),"yaw": 0.45},
+		{"name": "forage_spiral_conch",   "pos": Vector3(-0.46, 0.94, -0.58),"yaw": 1.20},
+		{"name": "forage_sea_glass_pebble","pos": Vector3(-0.28, 0.94, -0.60),"yaw": 0.80},
+	]
+	for sp in specs:
+		var prop = _clone_pack_prop(str(sp["name"]))
+		if prop != null:
+			prop.position = sp["pos"]
+			prop.rotation.y = float(sp["yaw"])
+			display_root.add_child(prop)
 
 func _mount_cottage_to_grocery_signpost() -> void:
 	var sx = -2.25; var sz = 6.90
 	var sy = world_loader.sample_bed_height(sx, sz) if world_loader != null else 1.48
 	var pos = Vector3(sx, sy, sz)
-	var sign_root = _build_signpost("前往海边杂货铺\n[按 E 切换场景]", Color(0.18, 0.44, 0.48))
+	var sign_root = _build_signpost("前往海边杂货铺\n[按 E 切换场景]", Color(0.18, 0.42, 0.46))
 	sign_root.position = pos
-	sign_root.rotation.y = PI - 0.35 # Face player approaching down coastal trail from cottage!
+	sign_root.rotation.y = PI - 0.35
 	add_child(sign_root)
 	_register_zone("travel_to_grocery", "travel_grocery", "前往海边杂货铺（场景切换）", pos + Vector3(0.0, 0.95, 0.0), 2.5, sign_root)
 
 func _mount_grocery_trade_counter_and_return() -> void:
-	# Trade counter interaction zone at the Grocery shop's main counter
-	var counter_pos = Vector3(-0.35, 1.05, -0.75)
-	var badge = _build_counter_plaque("海边杂货铺兑换柜台\n[按 E 打开兑换]", Color(0.22, 0.48, 0.44))
-	badge.position = counter_pos + Vector3(0.0, 0.18, 0.0)
+	# Place interaction point cleanly at counter front-top plaque (unobstructed from shop floor, still occluded by exterior walls!)
+	var counter_pos = Vector3(-0.35, 1.25, -0.42)
+	var badge = _build_counter_plaque("海边杂货铺兑换柜台\n[按 E 打开兑换]", Color(0.20, 0.44, 0.40))
+	badge.position = Vector3(-0.35, 1.23, -0.75)
 	add_child(badge)
-	_register_zone("grocery_trade_counter", "open_shop", "打开杂货铺兑换柜台", counter_pos, 3.0, badge)
+	_register_zone("grocery_trade_counter", "open_shop", "打开杂货铺兑换柜台", counter_pos, 2.9, badge)
 
-	# Return-to-Cottage signpost outside Grocery entrance
 	var ret_pos = Vector3(1.85, 0.0, 4.45)
-	var ret_sign = _build_signpost("返回海边小屋\n[按 E 切换场景]", Color(0.46, 0.34, 0.22))
+	var ret_sign = _build_signpost("返回海边小屋\n[按 E 切换场景]", Color(0.44, 0.32, 0.21))
 	ret_sign.position = ret_pos
 	ret_sign.rotation.y = -0.45
 	add_child(ret_sign)
 	_register_zone("travel_to_cottage", "travel_cottage", "返回海边小屋（场景切换）", ret_pos + Vector3(0.0, 0.95, 0.0), 2.8, ret_sign)
 
+func _apply_cjk_font(lbl: Label3D) -> void:
+	if _cjk_font != null:
+		lbl.font = _cjk_font
+
 func _build_signpost(text: String, board_col: Color) -> Node3D:
 	var root = Node3D.new()
 	var post_mat = StandardMaterial3D.new()
 	post_mat.albedo_color = Color(0.36, 0.27, 0.19)
-	post_mat.roughness = 0.85
+	post_mat.roughness = 0.86
 	var post = MeshInstance3D.new()
 	var pc = CylinderMesh.new(); pc.top_radius = 0.045; pc.bottom_radius = 0.055; pc.height = 1.45
 	post.mesh = pc; post.material_override = post_mat; post.position = Vector3(0.0, 0.72, 0.0)
@@ -210,37 +254,39 @@ func _build_signpost(text: String, board_col: Color) -> Node3D:
 
 	var board_mat = StandardMaterial3D.new()
 	board_mat.albedo_color = board_col
-	board_mat.roughness = 0.72
+	board_mat.roughness = 0.74
 	var board = MeshInstance3D.new()
-	var bm = BoxMesh.new(); bm.size = Vector3(0.86, 0.34, 0.05)
+	var bm = BoxMesh.new(); bm.size = Vector3(0.92, 0.36, 0.05)
 	board.mesh = bm; board.material_override = board_mat; board.position = Vector3(0.0, 1.24, 0.03)
 	root.add_child(board)
 
 	var lbl = Label3D.new()
 	lbl.text = text
-	lbl.font_size = 36
-	lbl.pixel_size = 0.0022
+	lbl.font_size = 34
+	lbl.pixel_size = 0.0021
 	lbl.modulate = Color(0.98, 0.96, 0.90)
-	lbl.outline_size = 6
+	lbl.outline_size = 5
 	lbl.position = Vector3(0.0, 1.24, 0.062)
+	_apply_cjk_font(lbl)
 	root.add_child(lbl)
 	return root
 
 func _build_counter_plaque(text: String, col: Color) -> Node3D:
 	var root = Node3D.new()
 	var mat = StandardMaterial3D.new()
-	mat.albedo_color = col; mat.roughness = 0.65
+	mat.albedo_color = col; mat.roughness = 0.68
 	var b = MeshInstance3D.new()
-	var bm = BoxMesh.new(); bm.size = Vector3(0.56, 0.24, 0.035)
+	var bm = BoxMesh.new(); bm.size = Vector3(0.62, 0.24, 0.035)
 	b.mesh = bm; b.material_override = mat; b.position = Vector3(0.0, 0.12, 0.0)
 	root.add_child(b)
 	var lbl = Label3D.new()
 	lbl.text = text
-	lbl.font_size = 32
-	lbl.pixel_size = 0.0018
+	lbl.font_size = 30
+	lbl.pixel_size = 0.0017
 	lbl.modulate = Color(0.99, 0.96, 0.88)
-	lbl.outline_size = 5
+	lbl.outline_size = 4
 	lbl.position = Vector3(0.0, 0.12, 0.025)
+	_apply_cjk_font(lbl)
 	root.add_child(lbl)
 	return root
 
@@ -271,12 +317,27 @@ func refresh_forage_visibility() -> void:
 		if is_instance_valid(rec["shape"]):
 			rec["shape"].disabled = not avail
 
-func _process(delta: float) -> void:
-	_pulse_time += delta
+func _process(_delta: float) -> void:
 	if Engine.get_process_frames() % 60 == 0:
 		refresh_forage_visibility()
 
-func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float = 2.6) -> Dictionary:
+func _has_clear_line_of_sight(space_state: PhysicsDirectSpaceState3D, from_eye: Vector3, to_pt: Vector3, tolerance_m: float = 0.22) -> bool:
+	if space_state == null:
+		return true
+	var dist = from_eye.distance_to(to_pt)
+	if dist <= 0.15:
+		return true
+	var q = PhysicsRayQueryParameters3D.create(from_eye, to_pt, OCCLUDE_MASK)
+	q.collide_with_areas = false
+	var hit = space_state.intersect_ray(q)
+	if hit.is_empty():
+		return true
+	var hit_dist = from_eye.distance_to(hit["position"])
+	# Allow hitting the sand ground right beneath the shell within tolerance_m, block walls/furniture/rocks in between!
+	return hit_dist >= (dist - tolerance_m)
+
+func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float = 2.6, space_state: PhysicsDirectSpaceState3D = null) -> Dictionary:
+	# G06-03: Strict facing cone (>= 0.65 even when close — NEVER behind back!) + real 3D physics ray occlusion check!
 	var now_sec = Time.get_unix_time_from_system()
 	var best: Dictionary = {}
 	var best_score = 999.0
@@ -284,12 +345,16 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 	for rec in forage_nodes:
 		if not inventory.is_forage_available(str(rec["id"]), now_sec):
 			continue
-		var d = player_eye.distance_to(rec["pos"])
+		var target_pt: Vector3 = rec["pos"] + Vector3(0.0, 0.05, 0.0)
+		var d = player_eye.distance_to(target_pt)
 		if d > max_dist:
 			continue
-		var to_n = (rec["pos"] - player_eye).normalized()
+		var to_n = (target_pt - player_eye).normalized()
 		var dot_v = ad.dot(to_n)
-		if dot_v < 0.65 and d > 1.35:
+		# Strict forward visibility requirement (no behind-back pickup at any distance!)
+		if dot_v < 0.65:
+			continue
+		if not _has_clear_line_of_sight(space_state, player_eye, target_pt, 0.24):
 			continue
 		var score = d - dot_v * 0.6
 		if score < best_score:
@@ -297,18 +362,24 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 			best = rec
 	return best
 
-func find_zone_target(player_pos: Vector3, aim_dir: Vector3) -> Dictionary:
+func find_zone_target(player_pos: Vector3, aim_dir: Vector3, space_state: PhysicsDirectSpaceState3D = null, player_eye: Vector3 = Vector3.ZERO) -> Dictionary:
+	# G06-03: Strict facing cone + distance + real 3D physics ray occlusion (rejects trading/traveling through walls or behind back!)
 	var best: Dictionary = {}
 	var best_d = 999.0
 	var ad = aim_dir.normalized()
+	var eye = player_eye if player_eye != Vector3.ZERO else (player_pos + Vector3(0.0, 1.48, 0.0))
 	for z in interact_zones:
-		var d = player_pos.distance_to(z["pos"])
+		var zpos: Vector3 = z["pos"]
+		var d = player_pos.distance_to(zpos)
 		if d <= float(z["radius"]):
-			var to_z = (z["pos"] - (player_pos + Vector3(0, 1.2, 0))).normalized()
-			if ad.dot(to_z) > 0.25 or d < 1.85:
-				if d < best_d:
-					best_d = d
-					best = z
+			var to_z = (zpos - eye).normalized()
+			if ad.dot(to_z) < 0.35:
+				continue
+			if not _has_clear_line_of_sight(space_state, eye, zpos, 0.45):
+				continue
+			if d < best_d:
+				best_d = d
+				best = z
 	return best
 
 func try_collect_forage_node(node_id: String) -> Dictionary:

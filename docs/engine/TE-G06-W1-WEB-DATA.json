@@ -1,0 +1,180 @@
+{
+  "phase": "TE-G06-W1",
+  "browser": "Chrome/158.0.8127.89",
+  "engine": "Godot 4.7.2-stable (official)",
+  "renderer": "gl_compatibility (WebGL2 single-threaded)",
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "port": 4216,
+  "bakeMeta": {
+    "day": {
+      "bytes": 65666,
+      "elapsedMs": 43394,
+      "ok": true,
+      "path": "res://lightmaps/w1_day.lmbake"
+    },
+    "night": {
+      "bytes": 65670,
+      "elapsedMs": 19750,
+      "ok": true,
+      "path": "res://lightmaps/w1_night.lmbake"
+    }
+  },
+  "prodIsolation": {
+    "ready": true,
+    "qaEnabledFlag": false,
+    "qaCmdExposed": false,
+    "pass": true
+  },
+  "coldLoadLocal": {
+    "totalWallMs": 4890,
+    "httpTransferMs": 3598,
+    "wasmAndSceneInitMs": 1292,
+    "godotReadyMs": 3,
+    "transferredBytes": 78520613,
+    "transferredMiB": 74.88
+  },
+  "coldLoad20Mbps": {
+    "throughputUnit": "20 Mbps = 2,500,000 bytes/sec (CDP Network.emulateNetworkConditions), 30ms latency",
+    "totalWallSec": 33.31,
+    "httpTransferSec": 32.04,
+    "transferredMiB": 74.88,
+    "within45sRef": true
+  },
+  "warmAndIndexedDB": {
+    "warmReloadSec": 1.82,
+    "saved": true,
+    "loadedAfterPageReload": true,
+    "restoredData": {
+      "lampOn": true,
+      "lampSpotIdx": 2,
+      "weather": "night"
+    },
+    "pass": true
+  },
+  "roomInfo": {
+    "cmd": "info",
+    "condition": "C_LIGHTMAP_GI",
+    "hasLmDay": true,
+    "hasLmNight": true,
+    "lampAssetId": "shared_coastal_table_lamp",
+    "lampOn": true,
+    "lampSpot": "side_desk",
+    "loadMs": 1,
+    "ok": true,
+    "renderer": "gl_compatibility",
+    "weather": "night"
+  },
+  "dynamicLampCheck": {
+    "cmd": "move_lamp",
+    "lampAssetId": "shared_coastal_table_lamp",
+    "lampOn": true,
+    "lampPos": [
+      -5.30000019073486,
+      3.54999995231628,
+      -4.44999980926514
+    ],
+    "lampSpot": "sea_window_sill",
+    "ok": true
+  },
+  "focusRecoveryPass": true,
+  "perf60sRealInputDay": {
+    "inputType": "real_cdp_keyboard_mouse",
+    "elapsedSec": 60.04,
+    "frames": 3603,
+    "avgFps": 60.01,
+    "camPos": [
+      -3.35,
+      4.18,
+      -0.65
+    ],
+    "camYaw": 0.6,
+    "cmd": "stop_rec",
+    "drawCalls": {
+      "avg": 2220.04,
+      "max": 2760,
+      "n": 3603,
+      "p50": 2157,
+      "p95": 2667,
+      "p99": 2706
+    },
+    "ok": true,
+    "vramMB": 152.3,
+    "wallMs": {
+      "avg": 16.66,
+      "max": 20.7,
+      "n": 3603,
+      "p50": 16.7,
+      "p95": 18.3,
+      "p99": 18.6
+    }
+  },
+  "perf60sScriptedDay": {
+    "inputType": "scripted_tour",
+    "elapsedSec": 60.03,
+    "frames": 3602,
+    "avgFps": 60,
+    "camPos": [
+      -4.65,
+      4.15,
+      -0.71
+    ],
+    "camYaw": -0.21,
+    "cmd": "stop_rec",
+    "drawCalls": {
+      "avg": 1765.1,
+      "max": 2169,
+      "n": 3602,
+      "p50": 2073,
+      "p95": 2152,
+      "p99": 2165
+    },
+    "ok": true,
+    "vramMB": 152.3,
+    "wallMs": {
+      "avg": 16.74,
+      "max": 252.8,
+      "n": 3602,
+      "p50": 16.7,
+      "p95": 18.3,
+      "p99": 18.6
+    }
+  },
+  "perf30sScriptedNight": {
+    "inputType": "scripted_tour",
+    "weatherSwitchRoundtripMs": 3592,
+    "elapsedSec": 30.03,
+    "frames": 1802,
+    "avgFps": 60.01,
+    "camPos": [
+      -4.68,
+      4.15,
+      -0.7
+    ],
+    "camYaw": 0.38,
+    "cmd": "stop_rec",
+    "drawCalls": {
+      "avg": 1205.28,
+      "max": 1460,
+      "n": 1802,
+      "p50": 1201,
+      "p95": 1431,
+      "p99": 1454
+    },
+    "ok": true,
+    "vramMB": 152.3,
+    "wallMs": {
+      "avg": 16.76,
+      "max": 194.5,
+      "n": 1802,
+      "p50": 16.7,
+      "p95": 18.3,
+      "p99": 18.6
+    }
+  },
+  "jsHeapMB": 131,
+  "consoleErrors": []
+}

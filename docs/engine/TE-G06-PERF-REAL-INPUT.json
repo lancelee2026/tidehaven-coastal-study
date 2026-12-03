@@ -1,0 +1,52 @@
+{
+  "coldLoadTimeMs": 1738,
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Metal GPU timer = NOT_AVAILABLE.",
+  "mode": "g06_real_input",
+  "productionDevToolsDisabled": true,
+  "productionQaBridgeDisabled": true,
+  "qualityTier": "medium",
+  "realInputPerf60s": {
+    "avgFps": 58.12,
+    "drawCalls": {
+      "avg": 856.96,
+      "max": 2403.0,
+      "n": 3497,
+      "p50": 793.0,
+      "p95": 1969.0,
+      "p99": 2243.0
+    },
+    "elapsedSec": 60.18,
+    "frames": 3497,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "inputType": "real_keyboard_mouse_input_events",
+    "vramMB": 1675.7,
+    "wallMs": {
+      "avg": 17.26,
+      "max": 1621.54,
+      "n": 3497,
+      "p50": 16.7,
+      "p95": 19.66,
+      "p99": 24.34
+    }
+  },
+  "realInputSteps": {
+    "allCoreRealInputPass": true,
+    "ownedAfterTrade": 1,
+    "realKeyEForagedCount": 4,
+    "realKeyEOpenedShopUI": true,
+    "realKeyEPlacedOwnedItem": true,
+    "realKeyEReturnedToCottage": true,
+    "realKeyEShellValue": 6,
+    "realKeyETraveledToGrocery": true,
+    "realKeyF5SaveExists": true,
+    "realKeyIOpenedInventory": true,
+    "realShopUITradesCompleted": 2
+  },
+  "renderer": "forward_plus",
+  "resolution": [
+    1280,
+    720
+  ]
+}

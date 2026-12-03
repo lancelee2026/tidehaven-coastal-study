@@ -1,25 +1,22 @@
 {
-  "schemaVersion": "1.0.0",
-  "license": "CC0-1.0",
-  "generator": "tools/godot/generate_cat_audio.py",
+  "schemaVersion": "2.0.0",
+  "note": "Upgraded in TE-G06 from procedural synthesis to verified natural real-cat Public Domain / CC0 recordings from Wikimedia Commons.",
   "files": {
     "cat_purr.wav": {
-      "bytes": 264644,
-      "sha256": "90b9a90777a5918e4a312232d462e0de0b53bf4a04b187712327b05e064b9c31",
-      "sampleRateHz": 22050,
-      "channels": 1,
-      "license": "CC0-1.0",
-      "origin": "Original deterministic procedural audio synthesized by tools/godot/generate_cat_audio.py (NOT an external field recording)",
-      "description": "6.0 s seamless warm 26 Hz feline purr loop"
+      "bytes": 478554,
+      "sha256": "b68e3623aaa271e90b5649907fa8314145d49210b9fce0dae13d8e59076c6059",
+      "license": "Public Domain (CC0-equivalent)",
+      "origin": "Natural real-cat recording — Wikimedia Commons File:Purring_cat_bertie.ogg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg",
+      "processing": "Trimmed 5.5s, 45Hz-6kHz clean filter, -19 LUFS loudness normalization, smooth 0.25s loop fades"
     },
     "cat_chirp.wav": {
-      "bytes": 27386,
-      "sha256": "3b17a05bc820644e8e982030f769cdbe8a02e1045a07bb0a87cc386a3facf1ed",
-      "sampleRateHz": 22050,
-      "channels": 1,
+      "bytes": 119148,
+      "sha256": "88d07fe1b1e70a787276d6089502593ae3f7ec512823478924a243d873484070",
       "license": "CC0-1.0",
-      "origin": "Original deterministic procedural audio synthesized by tools/godot/generate_cat_audio.py (NOT an external field recording)",
-      "description": "0.62 s soft affectionate feline greeting trill"
+      "origin": "Natural real-cat recording — Wikimedia Commons File:Meow_of_a_Siamese_cat_-_freemaster2.wav (freemaster2)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav",
+      "processing": "Trimmed 1.35s, 120Hz-8.5kHz clean filter, -17 LUFS normalization, smooth edge fades"
     }
   }
 }

@@ -99,19 +99,20 @@ void fragment() {
 	float trail_clear = 0.0;
 
 	if (rain > 0.01) {
-		vec4 l1 = rain_layer(pane_uv, TIME * 0.78, 7.2);
-		vec4 l2 = rain_layer(pane_uv + vec2(1.37, 0.61), TIME * 0.62, 11.4);
-		trail_clear = clamp(max(l1.w, l2.w * 0.85), 0.0, 1.0);
+		vec4 l0 = rain_layer(pane_uv + vec2(0.42, 0.19), TIME * 0.92, 4.6); // Slower heavy gravity rivulets
+		vec4 l1 = rain_layer(pane_uv, TIME * 0.78, 7.4);
+		vec4 l2 = rain_layer(pane_uv + vec2(1.37, 0.61), TIME * 0.62, 11.8);
+		trail_clear = clamp(max(l0.w * 0.95, max(l1.w, l2.w * 0.85)), 0.0, 1.0);
 
 		vec2 sn1;
 		vec2 sn2;
 		float s1 = static_droplets(pane_uv, 32.0, sn1);
 		float s2 = static_droplets(pane_uv + vec2(3.1, 1.7), 56.0, sn2);
-		float static_keep = 1.0 - trail_clear * 0.90;
+		float static_keep = 1.0 - trail_clear * 0.92;
 		float stat_g = clamp((s1 * 0.72 + s2 * 0.48) * static_keep, 0.0, 1.0);
 
-		glint_mask = clamp((l1.z + l2.z * 0.75 + stat_g) * rain, 0.0, 1.0);
-		rain_nrm = (l1.xy + l2.xy * 0.72 + (sn1 + sn2 * 0.55) * static_keep) * rain;
+		glint_mask = clamp((l0.z * 0.95 + l1.z + l2.z * 0.75 + stat_g) * rain, 0.0, 1.0);
+		rain_nrm = (l0.xy * 0.88 + l1.xy + l2.xy * 0.72 + (sn1 + sn2 * 0.55) * static_keep) * rain;
 	}
 
 	vec3 n_pert = normalize(vec3(rain_nrm.x * 0.35, rain_nrm.y * 0.35, 1.0));

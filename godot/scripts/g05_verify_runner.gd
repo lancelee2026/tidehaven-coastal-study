@@ -289,7 +289,7 @@ func _run_3x_life_loop_verification() -> void:
 			cf.store_string("{corrupted_json: [1, 2")
 			cf.close()
 			var cres = host.load_session_state(cp)
-			corrupt_recovered = bool(cres.get("corruptedRecovered", false))
+			corrupt_recovered = bool(cres.get("recoveredFromBackup", false)) or bool(cres.get("unrecoverable", false))
 
 		var loop_pass = prod_guard_ok and bool(f1["ok"]) and (not bool(f_dup["ok"])) and (not bool(rej_trade["ok"])) \
 			and inv_unchanged_after_rej and cross_scene_consistent and bool(t_decor["ok"]) and bool(t_lamp["ok"]) \

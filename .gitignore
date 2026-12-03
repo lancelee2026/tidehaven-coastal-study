@@ -22,3 +22,11 @@ godot/assets/textures/*.import
 .cache/
 godot/assets/glb/cat_domestic_tabby.glb
 godot/assets/glb/cat_domestic_tabby.glb.import
+**/cat_domestic_tabby.glb
+**/cat_domestic_tabby.glb.import
+
+# TE-G06 W1 isolated Web LightmapGI caches, large baked intermediates & font imports
+experiments/w1-web-lightmap/.godot/
+experiments/w1-web-lightmap/assets/
+experiments/w1-web-lightmap/lightmaps/
+godot/assets/fonts/*.import

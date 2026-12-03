@@ -1,0 +1,164 @@
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
+
+// TE-G03 Coastal Ocean Shader (inheriting A7 water-a7.js 5-wave oceanShape,
+// ground-height.bin bathymetry, dual-layer wind-waves ripples, Beer-Lambert shallow-to-deep
+// absorption, Fresnel sky reflection, and noise-broken organic shoreline foam).
+
+uniform sampler2D heights : filter_nearest, repeat_disable;
+uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
+uniform vec4 survey = vec4(-24.0, -24.0, 14.0, 26.0);
+uniform float waterline_y = 0.034;
+
+uniform float swell = 1.0;
+uniform float storm = 0.0;
+uniform float sunlight = 1.0;
+uniform float sea_roughness = 0.08;
+uniform float fog_extinction = 0.0042;
+uniform vec2 wind = vec2(-0.55, 0.25);
+uniform vec3 sun_direction = vec3(0.49, 0.59, 0.63);
+uniform vec3 sky_zenith = vec3(0.18, 0.37, 0.62);
+uniform vec3 sky_horizon = vec3(0.62, 0.74, 0.80);
+uniform vec3 sun_color = vec3(1.0, 0.90, 0.76);
+uniform vec3 fog_color = vec3(0.56, 0.69, 0.76);
+
+varying vec3 v_world;
+varying vec2 v_slope;
+
+vec3 ocean_shape(vec2 p, float t) {
+	vec2 along = normalize(wind + vec2(0.0001, 0.0));
+	vec2 across = vec2(-along.y, along.x);
+	vec2 dirs[5];
+	dirs[0] = vec2(-0.970, 0.243);
+	dirs[1] = vec2(-0.854, -0.520);
+	dirs[2] = vec2(-0.574, 0.819);
+	dirs[3] = normalize(along + 0.41 * across);
+	dirs[4] = normalize(along - 0.63 * across);
+	float k[5] = float[5](0.366, 0.588, 0.924, 1.47, 2.66);
+	float a[5] = float[5](0.105, 0.059, 0.041, 0.020, 0.010);
+	vec3 shape = vec3(0.0);
+	float wlen = length(wind);
+	for (int i = 0; i < 5; i++) {
+		float gust = i > 2 ? (0.69 + 2.0 * wlen) : 1.0;
+		float phase = k[i] * dot(dirs[i], p) - t * sqrt(9.81 * k[i]) * gust + float(i) * 1.87;
+		shape.x += a[i] * sin(phase);
+		shape.yz += a[i] * k[i] * cos(phase) * dirs[i];
+	}
+	return shape * swell;
+}
+
+float bed_height(vec2 world_xz) {
+	vec2 point = vec2(world_xz.x, -world_xz.y);
+	vec2 span = survey.zw - survey.xy;
+	vec2 edge = min(point - survey.xy, survey.zw - point);
+	float inside = min(edge.x, edge.y);
+	if (inside < 0.0) {
+		return -5.0;
+	}
+	ivec2 sz = textureSize(heights, 0);
+	vec2 g = clamp((point - survey.xy) / span * vec2(sz - ivec2(1)), vec2(0.0), vec2(sz - ivec2(1)) - vec2(0.001));
+	ivec2 i = ivec2(g);
+	vec2 f = fract(g);
+	float a = texelFetch(heights, i, 0).r;
+	float b = texelFetch(heights, i + ivec2(1, 0), 0).r;
+	float c = texelFetch(heights, i + ivec2(1, 1), 0).r;
+	float d = texelFetch(heights, i + ivec2(0, 1), 0).r;
+	float h = a + (f.x >= f.y ? f.x * (b - a) + f.y * (c - b) : f.x * (c - d) + f.y * (d - a));
+	return mix(-5.0, h, smoothstep(0.0, 4.0, inside));
+}
+
+vec3 eval_sky_radiance(vec3 dir, float blur_amt) {
+	float up = clamp(dir.y, 0.0, 1.0);
+	float h_curve = pow(1.0 - up, mix(2.6, 1.4, clamp(blur_amt * 0.12, 0.0, 1.0)));
+	vec3 col = mix(sky_zenith, sky_horizon, h_curve);
+	float sun_dot = max(dot(dir, normalize(sun_direction)), 0.0);
+	col += sun_color * sunlight * pow(sun_dot, mix(24.0, 5.0, clamp(blur_amt * 0.14, 0.0, 1.0))) * 0.42;
+	return col;
+}
+
+void vertex() {
+	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 shape = ocean_shape(wp.xz, TIME);
+	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float fade = 1.0 - smoothstep(65.0, 130.0, length(wp.xz - cam_w.xz));
+	wp.y += shape.x * fade;
+	v_slope = shape.yz * fade;
+	v_world = wp;
+	VERTEX = (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 p = v_world.xz;
+	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	vec3 ray = v_world - cam_w;
+	float dist = length(ray);
+	vec3 view_dir = -normalize(ray);
+
+	float depth = v_world.y - bed_height(p);
+	if (depth < 0.002) {
+		discard;
+	}
+
+	float detail = 1.0 - smoothstep(14.0, 78.0, dist);
+	vec2 uv_r = p * 0.37 - TIME * wind * 0.41;
+	vec2 uv_l = mat2(vec2(0.79, 0.61), vec2(-0.61, 0.79)) * p * 0.68 + TIME * wind * 0.137 + vec2(0.18, 0.21);
+	vec2 uv_b = mat2(vec2(0.92, -0.392), vec2(0.392, 0.92)) * p * 0.068 - TIME * wind * 0.078;
+	vec4 riffle = texture(ripples, uv_r);
+	vec4 lace = texture(ripples, uv_l);
+	vec4 bands = texture(ripples, uv_b);
+
+	float band_fade = 1.0 - smoothstep(45.0, 155.0, dist);
+	vec2 ripple_slope = ((riffle.rg - 0.5) * 0.25 + (lace.rg - 0.5) * 0.125) * detail;
+	vec2 broad_slope = (bands.rg - 0.5) * 0.25 * band_fade;
+	float footing = min(1.0, 0.46 + depth * 2.9);
+	vec2 slope = v_slope + (ripple_slope + broad_slope) * (1.0 + 0.64 * storm) * footing;
+	vec3 nrm = normalize(vec3(-slope.x, 1.0, -slope.y));
+
+	float NoV = max(dot(nrm, view_dir), 0.0);
+	float fresnel = 0.0204 + 0.9796 * pow(1.0 - NoV, 5.0);
+	vec3 refl = reflect(-view_dir, nrm);
+	float crest_shadow = mix(0.67, 1.0, smoothstep(-0.18, 0.045, refl.y));
+	refl.y = abs(refl.y);
+	float rough = sea_roughness + 0.19 * (1.0 - detail);
+	vec3 reflection = eval_sky_radiance(refl, 1.0 + rough * 8.0) * crest_shadow;
+
+	// Beer-Lambert shallow turquoise to deep coastal teal absorption
+	float optical_path = max(depth, 0.0) / max(0.38, NoV);
+	vec3 shallow_col = mix(vec3(0.085, 0.245, 0.205), vec3(0.006, 0.016, 0.024), storm);
+	vec3 deep_col = mix(vec3(0.014, 0.095, 0.132), vec3(0.002, 0.007, 0.013), storm);
+	vec3 body = mix(deep_col, shallow_col, exp(-vec3(0.90, 0.59, 0.43) * optical_path));
+	body *= mix(0.90, 1.07, bands.b);
+	vec3 color = mix(body, reflection, clamp(fresnel * 1.05, 0.0, 0.95));
+
+	// Bounded sun/moon glint lobe
+	vec3 sdir = normalize(sun_direction);
+	vec3 half_v = normalize(view_dir + sdir);
+	float lobe = pow(max(dot(nrm, half_v), 0.0), mix(132.0, 38.0, rough));
+	color += sun_color * sunlight * 0.58 * lobe * band_fade * max(0.0, dot(nrm, sdir));
+
+	// Organic noise-broken shorebreak & swash lace foam (A7 + A8 shore refinement)
+	float phase = depth * 31.0 + TIME * 2.63 + (bands.b - 0.5) * 3.1 + p.y * 0.27;
+	float break_line = smoothstep(0.67, 0.98, cos(phase)) * smoothstep(0.012, 0.085, depth) * (1.0 - smoothstep(0.17, 0.43, depth));
+	float wash = (1.0 - smoothstep(0.055, 0.36, depth)) * smoothstep(0.020, 0.13, depth);
+	float broken = smoothstep(0.32, 0.76, 0.57 * riffle.b + 0.43 * lace.a + 0.26 * (bands.a - 0.5));
+	float tendrils = 1.0 - smoothstep(0.025, 0.19, abs(riffle.a + 0.62 * lace.b - 0.79));
+	float storm_foam = detail * (break_line * broken * 0.76 + wash * tendrils * broken * 0.38);
+	float wind_crest = smoothstep(0.058, 0.12, v_world.y - waterline_y) * smoothstep(0.57, 0.79, riffle.b) * detail;
+	storm_foam += wind_crest * (0.12 + 0.30 * storm) * smoothstep(0.4, 2.0, depth);
+
+	float daylight_break = break_line * broken * (0.72 + 0.10 * bands.a);
+	float wash_patches = smoothstep(0.34, 0.67, bands.a + 0.18 * lace.a);
+	float daylight_wash = wash * tendrils * broken * wash_patches * 0.16;
+	float daylight_crests = wind_crest * 0.045 * smoothstep(0.42, 1.8, depth);
+	float foam = mix(detail * (daylight_break + daylight_wash) + daylight_crests, storm_foam, storm);
+
+	vec3 foam_col = mix(vec3(0.76, 0.81, 0.80), vec3(0.14, 0.18, 0.21), storm);
+	color = mix(color, foam_col, min(0.82, foam));
+
+	float haze = 1.0 - exp(-fog_extinction * dist);
+	color = mix(color, fog_color, clamp(haze, 0.0, 0.92));
+
+	float shore_alpha = smoothstep(0.004, 0.14, depth);
+	ALPHA = clamp(max(shore_alpha, foam * 0.90), 0.0, 0.97);
+	ALBEDO = color;
+}

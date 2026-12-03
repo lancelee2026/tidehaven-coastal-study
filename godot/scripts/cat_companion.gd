@@ -226,10 +226,19 @@ func _sanitize_cat_materials(node: Node) -> void:
 				dup.emission_energy_multiplier = 0.0
 				dup.vertex_color_use_as_albedo = false
 				if "eye" in node.name.to_lower() or "eye" in dup.resource_name.to_lower():
-					dup.roughness = 0.10
+					dup.roughness = 0.08
+					dup.clearcoat_enabled = true
+					dup.clearcoat = 0.90
+					dup.clearcoat_roughness = 0.06
+					dup.metallic_specular = 0.65
 				else:
-					dup.roughness = 0.86
+					dup.roughness = 0.80
 					dup.metallic = 0.0
+					# Soft physical fur sheen (rim lighting only; zero emission!) so backlit hearth silhouette stays readable
+					dup.rim_enabled = true
+					dup.rim = 0.30
+					dup.rim_tint = 0.55
+					dup.albedo_color = Color(1.06, 1.04, 1.01)
 				node.set_surface_override_material(si, dup)
 	for c in node.get_children():
 		_sanitize_cat_materials(c)
@@ -305,11 +314,13 @@ func _enter_state(new_state: String, duration_override: float = -1.0) -> void:
 		"rest":
 			var r = beh.get("restDurationRangeSec", [14.0, 32.0])
 			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			_play_anim("rest", 1.0)
+			# TE-G06 G06-04: Use verified natural grounded "sit" clip at calm slowed tempo as temporary resting posture
+			# (eliminates awkward crouched-pounce pose; true curled-sleep remains honestly OPEN in QUALITY_BACKLOG!)
+			_play_anim("sit", 0.55, 0.35)
 		"sleep":
 			var r = beh.get("sleepDurationRangeSec", [24.0, 55.0])
 			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			_play_anim("sleep", 1.0)
+			_play_anim("sit", 0.35, 0.40)
 		"pet_reaction":
 			state_duration = duration_override if duration_override > 0.0 else 2.4
 			_play_anim("pet_reaction", 1.0, 0.18)

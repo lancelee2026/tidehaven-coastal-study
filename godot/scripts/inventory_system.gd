@@ -1,14 +1,13 @@
 extends Node
 class_name InventorySystem
 
-# TE-G05 Public Data-Driven Inventory, Resource Ownership & Grocery Trade System.
+# TE-G06 Public Data-Driven Inventory, Exact-Equivalence Trade & Ownership System.
 # - 100% driven by res://assets/data/items_catalog.json.
-# - Enforces real ownership:
-#     * Cannot trade without sufficient gathered shell value (atomic deduct + grant).
-#     * Placement deducts from inventory ONLY AFTER strict physics placement succeeds!
-#     * Reclaiming a placed player-owned item returns the exact item_id & preserves instance attributes.
-#     * Production mode disables infinite debug spawn (dev_tools_enabled defaults to false).
-# - Serializes cleanly into unified atomic v2 save transactions (with automatic G04 v1 backup/migration).
+# - G06-01 Strict Exact-Equivalence Rule:
+#     * Solves exact bounded subset-sum over owned resource denominations (value 1 & value 2).
+#     * NEVER silently over-deducts (e.g. 3x value-2 conchs for price 5 is strictly REJECTED with zero deduction!).
+#     * Snapshot-backed atomic commit with real rollback on any failure (no assert-based error handling).
+# - Supports rollback for failed world placement and failed item reclaim.
 
 const CATALOG_PATH := "res://assets/data/items_catalog.json"
 
@@ -17,13 +16,9 @@ var items_def: Dictionary = {}
 var grocery_offers: Array = []
 var forage_respawn_sec: float = 180.0
 
-# Player inventory state: item_id -> int count (strictly >= 0)
 var stacks: Dictionary = {}
-# Preserved instance metadata queue per item_id (e.g. reclaimed lamp enabled/intensityScale!)
 var stored_instance_meta: Dictionary = {}
-# Collected intertidal forage nodes: node_id -> unix_time_sec (for gentle respawn & anti-duplicate!)
 var collected_forage: Dictionary = {}
-# Audit counters
 var stats: Dictionary = {
 	"foragedCount": 0,
 	"tradesCompleted": 0,
@@ -47,6 +42,20 @@ func reset_new_game() -> void:
 	collected_forage.clear()
 	for k in stats.keys():
 		stats[k] = 0
+
+func snapshot_state() -> Dictionary:
+	return {
+		"stacks": stacks.duplicate(true),
+		"stored_instance_meta": stored_instance_meta.duplicate(true),
+		"collected_forage": collected_forage.duplicate(true),
+		"stats": stats.duplicate(true),
+	}
+
+func restore_snapshot(snap: Dictionary) -> void:
+	stacks = snap.get("stacks", {}).duplicate(true)
+	stored_instance_meta = snap.get("stored_instance_meta", {}).duplicate(true)
+	collected_forage = snap.get("collected_forage", {}).duplicate(true)
+	stats = snap.get("stats", {}).duplicate(true)
 
 func get_def(item_id: String) -> Dictionary:
 	return items_def.get(item_id, {})
@@ -141,7 +150,79 @@ func is_forage_available(node_id: String, now_sec: float) -> bool:
 		return true
 	return (now_sec - float(collected_forage[node_id])) >= forage_respawn_sec
 
-func try_trade_offer(offer_id: String) -> Dictionary:
+func solve_exact_payment(cost: int) -> Dictionary:
+	# Bounded exact subset-sum DP over owned resource denominations (preferring higher-value items first).
+	# Guarantees exact sum == cost; NEVER over-charges!
+	if cost <= 0:
+		return {"ok": false, "reason": "INVALID_COST"}
+	var avail = get_total_shell_value()
+	if avail < cost:
+		return {
+			"ok": false,
+			"reason": "INSUFFICIENT_RESOURCES",
+			"have": avail,
+			"need": cost,
+			"message": "海滩拾获不足：需要 %d 贝壳值，当前仅有 %d" % [cost, avail],
+		}
+
+	# Deterministic order: highest shellValue first (shell_conch=2, then shell_scallop=1, sea_glass_aqua=1)
+	var res_ids: Array = []
+	for iid in items_def.keys():
+		if str(items_def[iid].get("type", "")) == "resource" and get_count(str(iid)) > 0:
+			res_ids.append(str(iid))
+	res_ids.sort_custom(func(a, b):
+		var va = int(items_def[a].get("shellValue", 1))
+		var vb = int(items_def[b].get("shellValue", 1))
+		if va != vb: return va > vb
+		return a < b
+	)
+
+	# dp[v] = Dictionary(rid -> count) for exact sum v
+	var dp: Dictionary = {0: {}}
+	for rid in res_ids:
+		var val = int(items_def[rid].get("shellValue", 1))
+		var have = get_count(rid)
+		if val <= 0 or have <= 0:
+			continue
+		var next_dp: Dictionary = dp.duplicate(true)
+		var existing_sums = dp.keys()
+		existing_sums.sort()
+		for s in existing_sums:
+			var base_plan: Dictionary = dp[s]
+			for k in range(1, have + 1):
+				var ns = int(s) + k * val
+				if ns > cost:
+					break
+				if not next_dp.has(ns):
+					var p = base_plan.duplicate(true)
+					p[rid] = int(p.get(rid, 0)) + k
+					next_dp[ns] = p
+		dp = next_dp
+		if dp.has(cost):
+			break
+
+	if not dp.has(cost):
+		return {
+			"ok": false,
+			"reason": "EXACT_CHANGE_UNAVAILABLE",
+			"have": avail,
+			"need": cost,
+			"message": "无法精确凑齐 %d 贝壳值（当前仅有高面额海螺，需至少 1 枚价值 1 的扇贝或海玻璃，未扣减任何物品）" % cost,
+		}
+
+	# Double-verify exact sum invariant
+	var plan: Dictionary = dp[cost]
+	var check_sum = 0
+	for rid in plan.keys():
+		var take = int(plan[rid])
+		if take <= 0 or take > get_count(str(rid)):
+			return {"ok": false, "reason": "PLAN_VALIDATION_FAILED", "message": "扣减方案校验失败"}
+		check_sum += take * int(items_def[str(rid)].get("shellValue", 1))
+	if check_sum != cost:
+		return {"ok": false, "reason": "EXACT_SUM_MISMATCH", "message": "等价校验失败，未扣减"}
+	return {"ok": true, "plan": plan, "exactValue": check_sum}
+
+func try_trade_offer(offer_id: String, simulate_grant_fail: bool = false) -> Dictionary:
 	var offer: Dictionary = {}
 	for o in grocery_offers:
 		if str(o.get("offer_id", "")) == offer_id:
@@ -153,73 +234,84 @@ func try_trade_offer(offer_id: String) -> Dictionary:
 	var cost = int(offer.get("cost_shell_value", 1))
 	var reward_id = str(offer.get("reward_item_id", ""))
 	var reward_qty = int(offer.get("reward_qty", 1))
-	if cost <= 0 or not items_def.has(reward_id):
+	if cost <= 0 or reward_qty <= 0 or not items_def.has(reward_id):
 		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
 		return {"ok": false, "reason": "INVALID_OFFER_DEF", "message": "兑换配置无效"}
 
-	var avail = get_total_shell_value()
-	if avail < cost:
-		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
-		return {
-			"ok": false,
-			"reason": "INSUFFICIENT_RESOURCES",
-			"have": avail,
-			"need": cost,
-			"message": "海滩拾获不足：需要 %d 贝壳值，当前仅有 %d" % [cost, avail],
-		}
-
-	# Atomic resource deduction: spend higher-value (2) conchs first via exact integer division, then 1-value shells
-	# so exact change is always made without ever over-charging (e.g., cost 3 = 1 conch(2) + 1 scallop(1))!
-	var plan: Dictionary = {}
-	var rem = cost
-	var res_order = ["shell_conch", "shell_scallop", "sea_glass_aqua"]
-	for rid in res_order:
-		if rem <= 0: break
-		var val = int(items_def[rid].get("shellValue", 1))
-		var have = get_count(rid)
-		if have <= 0: continue
-		var take = min(have, int(rem / val))
-		if take > 0:
-			plan[rid] = take
-			rem -= take * val
-	# Fallback only if rem == 1 and zero 1-value items remain (spends 1 conch cleanly)
-	if rem > 0:
-		for rid in ["shell_scallop", "sea_glass_aqua", "shell_conch"]:
-			if rem <= 0: break
-			var val = int(items_def[rid].get("shellValue", 1))
-			var already = int(plan.get(rid, 0))
-			var left = get_count(rid) - already
-			while left > 0 and rem > 0:
-				plan[rid] = int(plan.get(rid, 0)) + 1
-				left -= 1
-				rem -= val
-	if rem > 0:
-		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
-		return {"ok": false, "reason": "INSUFFICIENT_RESOURCES", "message": "资源扣减校验失败"}
-
-	# Verify stack room before mutating!
+	# Verify stack room BEFORE solving/mutating
 	var max_s = int(items_def[reward_id].get("stackMax", 10))
 	if get_count(reward_id) + reward_qty > max_s:
 		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
-		return {"ok": false, "reason": "INVENTORY_FULL", "message": "背包该物品已达上限"}
+		return {"ok": false, "reason": "INVENTORY_FULL", "message": "背包「%s」已达上限（%d），未扣减资源" % [str(items_def[reward_id].get("name", reward_id)), max_s]}
 
-	# Commit atomic transaction
+	var sol = solve_exact_payment(cost)
+	if not bool(sol.get("ok", false)):
+		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
+		return sol
+
+	var plan: Dictionary = sol["plan"]
+	var before_val = get_total_shell_value()
+	var snap = snapshot_state()
+
+	# Transactional commit with full rollback on ANY failure (no assert crash!)
 	for rid in plan.keys():
 		var rres = remove_item(str(rid), int(plan[rid]))
-		assert(bool(rres["ok"]), "Atomic trade deduct invariant failed")
-	var gres = add_item(reward_id, reward_qty)
-	assert(bool(gres["ok"]), "Atomic trade grant invariant failed")
-	stats["tradesCompleted"] = int(stats["tradesCompleted"]) + 1
+		if not bool(rres.get("ok", false)):
+			restore_snapshot(snap)
+			stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
+			return {"ok": false, "reason": "DEDUCT_ROLLED_BACK", "message": "扣减失败，已回滚，无损失"}
 
+	var after_val = get_total_shell_value()
+	if (before_val - after_val) != cost:
+		restore_snapshot(snap)
+		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
+		return {"ok": false, "reason": "VALUE_DELTA_ROLLED_BACK", "message": "价值差校验异常，已回滚"}
+
+	if simulate_grant_fail:
+		restore_snapshot(snap)
+		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
+		return {"ok": false, "reason": "GRANT_ROLLED_BACK", "message": "发奖失败，已原子回滚资源"}
+
+	var gres = add_item(reward_id, reward_qty)
+	if not bool(gres.get("ok", false)):
+		restore_snapshot(snap)
+		stats["tradesRejected"] = int(stats["tradesRejected"]) + 1
+		return {"ok": false, "reason": "GRANT_FAILED_ROLLED_BACK", "message": "背包空间不足，已回滚资源"}
+
+	stats["tradesCompleted"] = int(stats["tradesCompleted"]) + 1
 	return {
 		"ok": true,
 		"offer_id": offer_id,
 		"reward_item_id": reward_id,
 		"reward_name": str(items_def[reward_id].get("name", reward_id)),
 		"spent": plan,
-		"remainingShellValue": get_total_shell_value(),
-		"message": "兑换成功！获得「%s」，已放入背包（按 I 选件摆放）" % str(items_def[reward_id].get("name", reward_id)),
+		"exactCost": cost,
+		"valueDelta": before_val - after_val,
+		"remainingShellValue": after_val,
+		"message": "兑换成功（消耗 %d 贝壳值）！获得「%s」，已放入背包（按 I 摆放）" % [cost, str(items_def[reward_id].get("name", reward_id))],
 	}
+
+func validate_serialized_dict(data: Variant) -> Dictionary:
+	if not (data is Dictionary):
+		return {"valid": false, "reason": "INVENTORY_NOT_DICT"}
+	var st = data.get("stacks", {})
+	if not (st is Dictionary):
+		return {"valid": false, "reason": "STACKS_NOT_DICT"}
+	for k in st.keys():
+		var sk = str(k)
+		if not items_def.has(sk):
+			return {"valid": false, "reason": "UNKNOWN_ITEM_ID:" + sk}
+		var raw_v = st[k]
+		if typeof(raw_v) != TYPE_INT and typeof(raw_v) != TYPE_FLOAT:
+			return {"valid": false, "reason": "INVALID_ITEM_COUNT_TYPE:" + sk}
+		var fv = float(raw_v)
+		if is_nan(fv) or is_inf(fv) or fv < 0.0 or floor(fv) != fv:
+			return {"valid": false, "reason": "INVALID_ITEM_COUNT:" + sk}
+		var iv = int(fv)
+		var max_s = int(items_def[sk].get("stackMax", 99))
+		if iv > max_s:
+			return {"valid": false, "reason": "EXCEEDS_STACK_MAX:" + sk}
+	return {"valid": true}
 
 func serialize() -> Dictionary:
 	return {

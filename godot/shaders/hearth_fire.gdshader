@@ -47,12 +47,17 @@ void fragment() {
 	float shape = 1.0 - smoothstep(0.62, 1.0, abs(v_uv.x - 0.5 + turn + wiggle) / max(w, 0.035));
 	shape *= smoothstep(0.008, 0.135, v) * (1.0 - smoothstep(h - 0.18, h + 0.02, v));
 	float stream = noise2d(vec2(v_uv.x * 6.0 + v_seed, v * 9.0 - t * 3.0));
-	float heat = (0.63 - 0.50 * v) * shape + stream * 0.23;
-	if (shape < 0.015) {
+	float fine_lick = noise2d(vec2(v_uv.x * 13.0 - v_seed, v * 15.0 - t * 5.2));
+	float heat = (0.68 - 0.52 * v) * shape + stream * 0.24 + fine_lick * 0.12;
+	// Subtle rising ember sparks above flame body
+	float spark_cell = noise2d(vec2(v_uv.x * 22.0 + v_seed * 3.1, v * 18.0 - t * 6.5));
+	float spark = smoothstep(0.89, 0.96, spark_cell) * smoothstep(0.18, 0.55, v) * (1.0 - smoothstep(0.65, 0.96, v)) * (1.0 - abs(v_uv.x - 0.5) * 1.9);
+	if (shape < 0.015 && spark < 0.05) {
 		discard;
 	}
-	vec3 ember = mix(vec3(0.68, 0.08, 0.012), vec3(1.85, 0.44, 0.040), smoothstep(0.07, 0.57, heat));
-	ember = mix(ember, vec3(2.60, 1.28, 0.28), smoothstep(0.57, 0.86, heat));
-	ALBEDO = ember * mix(0.65, 1.05, night_boost) * intensity;
-	ALPHA = clamp(shape * mix(0.72, 0.92, night_boost) * mix(0.69, 1.0, stream) * intensity, 0.0, 1.0);
+	vec3 ember = mix(vec3(0.75, 0.10, 0.014), vec3(1.95, 0.48, 0.045), smoothstep(0.08, 0.55, heat));
+	ember = mix(ember, vec3(2.85, 1.42, 0.34), smoothstep(0.55, 0.85, heat));
+	ember += vec3(3.1, 1.15, 0.22) * spark;
+	ALBEDO = ember * mix(0.68, 1.08, night_boost) * intensity;
+	ALPHA = clamp((shape * mix(0.74, 0.94, night_boost) * mix(0.70, 1.0, stream) + spark * 0.85) * intensity, 0.0, 1.0);
 }

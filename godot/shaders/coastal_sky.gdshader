@@ -1,0 +1,80 @@
+shader_type sky;
+
+// TE-G06 Layered Coastal Sky Shader (blends physical EXR sky radiance with organic sunlit/overcast/night clouds
+// and sea-sky horizon atmospheric cohesion, preserving calibrated SDFGI sky bounce!).
+
+uniform sampler2D base_panorama : filter_linear, source_color, hint_default_black;
+uniform vec3 sun_direction = vec3(0.49, 0.59, 0.63);
+uniform float cloud_coverage = 0.42; // 0.38 day, 0.82 overcast, 0.68 night
+uniform float cloud_density = 0.72;
+uniform vec3 cloud_lit_color = vec3(1.05, 0.99, 0.92);
+uniform vec3 cloud_shadow_color = vec3(0.56, 0.65, 0.76);
+uniform vec3 horizon_haze_color = vec3(0.76, 0.83, 0.88);
+uniform float horizon_haze_strength = 0.34;
+uniform float sky_energy = 1.0;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float noise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(vec2 p) {
+	float v = 0.0;
+	float a = 0.52;
+	mat2 rot = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80));
+	for (int i = 0; i < 4; i++) {
+		v += a * noise2(p);
+		p = rot * p * 2.06 + vec2(13.4, -7.2);
+		a *= 0.48;
+	}
+	return v;
+}
+
+void sky() {
+	vec3 dir = normalize(EYEDIR);
+	vec3 base_col = texture(base_panorama, SKY_COORDS).rgb;
+
+	// Soft horizon atmospheric mist for sea-sky cohesion
+	float up = clamp(dir.y, 0.0, 1.0);
+	float horiz = pow(1.0 - up, 5.0);
+	vec3 col = mix(base_col, horizon_haze_color, horiz * horizon_haze_strength);
+
+	// Layered drifting coastal clouds above horizon
+	if (dir.y > 0.015 && cloud_coverage > 0.01) {
+		vec2 dome_uv = dir.xz / (dir.y + 0.16);
+		vec2 drift = vec2(TIME * 0.0085, TIME * 0.0042);
+		float n_main = fbm(dome_uv * 0.62 + drift);
+		float n_detail = fbm(dome_uv * 1.45 - drift * 1.4 + vec2(4.7, 9.1));
+		float shape = mix(n_main, n_detail, 0.32);
+
+		float thresh = mix(0.72, 0.28, clamp(cloud_coverage, 0.0, 1.0));
+		float cloud_mask = smoothstep(thresh, thresh + 0.22, shape);
+		// Fade gracefully near horizon to avoid hard cutoff band
+		float horizon_fade = smoothstep(0.008, 0.11, dir.y);
+		cloud_mask *= horizon_fade * cloud_density;
+
+		// Soft directional silver-lining & cloud-base shading toward sun
+		vec3 sdir = normalize(sun_direction);
+		float sun_align = clamp(dot(dir, sdir) * 0.5 + 0.5, 0.0, 1.0);
+		float lit_sample = fbm((dome_uv + sdir.xz * 0.06) * 0.62 + drift);
+		float self_shade = clamp((shape - lit_sample) * 2.6 + 0.55, 0.0, 1.0);
+		vec3 c_col = mix(cloud_shadow_color, cloud_lit_color, clamp(self_shade * 0.72 + pow(sun_align, 3.0) * 0.45, 0.0, 1.0));
+		// Blend distant clouds slightly into horizon haze
+		c_col = mix(c_col, horizon_haze_color, horiz * 0.45);
+		col = mix(col, c_col, clamp(cloud_mask, 0.0, 0.92));
+	}
+
+	COLOR = col * sky_energy;
+}

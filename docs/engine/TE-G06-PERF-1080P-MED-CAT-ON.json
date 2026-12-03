@@ -1,0 +1,97 @@
+{
+  "catEnabled": true,
+  "coldLoadTimeMs": 1760,
+  "cottage_day_matched": {
+    "avgFps": 57.94,
+    "catEnabled": true,
+    "cpuRenderMs": {
+      "avg": 1.22,
+      "max": 2.58,
+      "n": 3477,
+      "p50": 1.16,
+      "p95": 1.82,
+      "p99": 2.0
+    },
+    "drawCalls": {
+      "avg": 1279.32,
+      "max": 1847.0,
+      "n": 3477,
+      "p50": 1477.0,
+      "p95": 1813.0,
+      "p99": 1832.0
+    },
+    "elapsedSec": 60.02,
+    "frames": 3477,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 862,
+      "nodes": 727,
+      "objects": 4196,
+      "vramBytes": 1773633536,
+      "vramMB": 1691.5
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 16.66,
+      "max": 24.74,
+      "n": 3477,
+      "p50": 16.66,
+      "p95": 19.38,
+      "p99": 20.8
+    },
+    "weather": "day"
+  },
+  "cottage_rain_night_hearth_matched": {
+    "avgFps": 53.46,
+    "catEnabled": true,
+    "cpuRenderMs": {
+      "avg": 1.64,
+      "max": 3.12,
+      "n": 3208,
+      "p50": 1.66,
+      "p95": 2.12,
+      "p99": 2.4
+    },
+    "drawCalls": {
+      "avg": 1937.44,
+      "max": 2688.0,
+      "n": 3208,
+      "p50": 2195.0,
+      "p95": 2593.0,
+      "p99": 2648.0
+    },
+    "elapsedSec": 60.02,
+    "frames": 3208,
+    "gpuRenderMs": "NOT_AVAILABLE",
+    "mem": {
+      "drawCalls": 1553,
+      "nodes": 727,
+      "objects": 4196,
+      "vramBytes": 1815101440,
+      "vramMB": 1731.0
+    },
+    "motionType": "scripted_matched_tour",
+    "qualityTier": "medium",
+    "wallMs": {
+      "avg": 18.6,
+      "max": 26.74,
+      "n": 3208,
+      "p50": 18.4,
+      "p95": 20.92,
+      "p99": 23.58
+    },
+    "weather": "night"
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "bench1080",
+  "qualityTier": "medium",
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "selfContainedResOnly": true
+}

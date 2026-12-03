@@ -1,0 +1,200 @@
+{
+  "catAssetCheck": {
+    "animations": [
+      "idle",
+      "pet_reaction",
+      "rest",
+      "sit",
+      "sleep",
+      "stand_up",
+      "turn_left",
+      "turn_right",
+      "walk"
+    ],
+    "backNightLuma": 0.2933,
+    "floorY": 2.68,
+    "frontDayLuma": 0.384,
+    "mem": {
+      "drawCalls": 1688,
+      "nodes": 727,
+      "objects": 4194,
+      "vramBytes": 1819639808,
+      "vramMB": 1735.3
+    },
+    "onFloor": true
+  },
+  "catEnabled": true,
+  "catInteractions": {
+    "cases": [
+      {
+        "case": "01_too_far_rejected",
+        "pass": true,
+        "res": {
+          "accepted": false,
+          "distM": 3.76,
+          "message": "离猫咪太远了，走近一些再轻抚",
+          "reason": "TOO_FAR"
+        }
+      },
+      {
+        "case": "02_looking_away_rejected",
+        "pass": true,
+        "res": {
+          "accepted": false,
+          "lookDot": -0.56,
+          "message": "需要面向猫咪再抚摸",
+          "reason": "NOT_LOOKING"
+        }
+      },
+      {
+        "case": "03_valid_pet_idle",
+        "pass": true,
+        "res": {
+          "accepted": true,
+          "distM": 1.34,
+          "message": "轻抚了海边狸花猫，它弓起背翘起尾巴呼噜着蹭了蹭",
+          "reason": "OK"
+        }
+      },
+      {
+        "case": "04_pet_cooldown_rejected",
+        "pass": true,
+        "res": {
+          "accepted": false,
+          "message": "猫咪刚享受完抚摸，正惬意地呼噜着",
+          "reason": "COOLDOWN"
+        }
+      },
+      {
+        "case": "05_chirp_cooldown_no_spam",
+        "chirps": 2,
+        "pass": true
+      },
+      {
+        "case": "06_deep_sleep_can_ignore",
+        "pass": true
+      },
+      {
+        "case": "07_valid_pet_while_sitting",
+        "pass": true
+      },
+      {
+        "case": "08_hearth_firebox_hazard_blocked",
+        "pass": true
+      },
+      {
+        "case": "09_deep_water_hazard_blocked",
+        "pass": true
+      },
+      {
+        "case": "10_weather_preserves_cat",
+        "pass": true
+      },
+      {
+        "case": "11_session_save_reload_cat_exact",
+        "pass": true
+      },
+      {
+        "case": "12_corrupted_water_pos_safe_recovery",
+        "pass": true
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  "catNavigationAndDoors": {
+    "catOnFloorAfterCrossing": true,
+    "closedBedroomDoorBlocked": true,
+    "closedBedroomDoorReachable": false,
+    "closedFrontDoorBlocksPorch": true,
+    "openBedroomDoorCrossed": true,
+    "openBedroomDoorWalkFinalX": -9.5,
+    "reopenedBedroomDoorReachable": true,
+    "reopenedFrontDoorRestoresPorch": true
+  },
+  "coexistBuildings": 3,
+  "coldLoadTimeMs": 3493,
+  "cottageLightingC0Check": {
+    "bedroomDayAutoLampsOff": 0.3684,
+    "livingDayAutoLampsOff": 0.4121
+  },
+  "crossBuildingCatReuse": {
+    "cafeCatLuma": 0.4363,
+    "canReachWindowSpot": true,
+    "catOnFloor": true,
+    "catSpawned": true,
+    "world": "cafe"
+  },
+  "engine": "Godot 4.7.2-stable (official)",
+  "g03AudioRegression": {
+    "all5CoastalStreams": true,
+    "catChirpLoaded": true,
+    "catPurrLoaded": true,
+    "hearthOffSilent": true
+  },
+  "g03DoorRegression": {
+    "allDoorShapesAlwaysEnabled": true,
+    "openFrontLeafBlocked": true,
+    "openFrontLeafFinalX": -6.68
+  },
+  "gpuAdapter": "Apple M4 (Apple9)",
+  "hearthCheck": {
+    "fireboxDelta": 0.1787,
+    "hearthOffFireboxLuma": 0.2332,
+    "hearthOnFireboxLuma": 0.4119,
+    "zeroResidualLight": true
+  },
+  "measurementNote": "Monotonic Time.get_ticks_usec() wall-clock. Godot 4.7 Metal GPU timer returns 0.0 (reported as NOT_AVAILABLE). Luminance reads are post-tonemap display sRGB.",
+  "mode": "verify",
+  "petShowcaseResult": {
+    "accepted": true,
+    "distM": 1.02,
+    "message": "轻抚了海边狸花猫，它弓起背翘起尾巴呼噜着蹭了蹭",
+    "reason": "OK"
+  },
+  "placementContract": {
+    "heldFlashlightContractParity": {
+      "match": true
+    },
+    "passed": 9,
+    "rejectFloorLampOnTable": {
+      "rejected": true
+    },
+    "rejectOverlap": {
+      "rejected": true
+    },
+    "rejectSkyMidair": {
+      "rejected": true
+    },
+    "rejectTooFar": {
+      "rejected": true
+    },
+    "rejectVerticalWall": {
+      "rejected": true
+    },
+    "total": 9,
+    "validCounter": {
+      "valid": true
+    },
+    "validFloorLamp": {
+      "valid": true
+    },
+    "validTabletop": {
+      "valid": true
+    }
+  },
+  "qualityTier": "medium",
+  "reload10x3Stress": {
+    "firstObjects": 4238,
+    "firstVramMB": 1237.7,
+    "lastObjects": 2902,
+    "lastVramMB": 1238.1,
+    "mountsTotal": 30
+  },
+  "renderer": "Forward+ (Metal)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "selfContainedResOnly": true
+}

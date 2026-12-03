@@ -1175,7 +1175,7 @@ func _surface_type_for_asset(aid: String) -> String:
 		"coastal_oak_floor": return "floor"
 		"coastal_stone_paving": return "porch"
 		"coastal_gravel_terrain": return "terrain"
-		"coastal_lime_wall", "coastal_window_bay", "coastal_entry_bay": return "wall"
+		"coastal_lime_wall", "coastal_window_bay": return "wall" # coastal_entry_bay uses exact WallColliders jambs + swinging DoorLeafCollider so open doorway is walkable!
 		_: return ""
 
 func bake_all_voxel_gi() -> float:
