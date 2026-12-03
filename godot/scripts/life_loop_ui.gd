@@ -16,6 +16,7 @@ signal load_game_requested()
 signal new_game_requested()
 signal quit_game_requested()
 signal quality_changed(tier: String)
+signal dialogue_closed()
 signal volume_changed(vol: float, muted: bool)
 signal panel_visibility_changed(any_open: bool)
 
@@ -48,7 +49,11 @@ var shop_offers_box: VBoxContainer
 var menu_panel: PanelContainer
 var menu_status_label: Label
 var menu_continue_btn: Button
-var settings_quality_opt: OptionButton
+var quality_buttons: Dictionary[String, Button] = {}
+var dialogue_panel: PanelContainer
+var dialogue_name: Label
+var dialogue_text: Label
+var dialogue_choices: VBoxContainer
 var settings_vol_slider: HSlider
 var settings_mute_chk: CheckBox
 var settings_guide_chk: CheckBox
@@ -251,7 +256,7 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	mvb.add_child(msub)
 	mvb.add_child(HSeparator.new())
 
-	var btn_resume = Button.new(); btn_resume.text = "回到海边小屋 [Esc]"; _style_btn(btn_resume, 15)
+	var btn_resume = Button.new(); btn_resume.text = "继续海边生活 [Esc]"; _style_btn(btn_resume, 15)
 	btn_resume.pressed.connect(close_all_panels)
 	mvb.add_child(btn_resume)
 
@@ -271,18 +276,20 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	# Settings: Quality, Volume, Mute, Onboarding Guide Toggle
 	var row_q = HBoxContainer.new(); row_q.add_theme_constant_override("separation", 10)
 	var qlbl = Label.new(); qlbl.text = "画面档位："; _style_label(qlbl, 14)
-	settings_quality_opt = OptionButton.new()
-	settings_quality_opt.add_item("高画质 (High)", 0)
-	settings_quality_opt.add_item("推荐平衡 (Medium)", 1)
-	settings_quality_opt.add_item("省电流畅 (Low)", 2)
-	var q_map = {"high": 0, "medium": 1, "low": 2}
-	settings_quality_opt.selected = int(q_map.get(initial_quality, 1))
-	settings_quality_opt.item_selected.connect(func(idx: int):
-		var tiers = ["high", "medium", "low"]
-		quality_changed.emit(tiers[clampi(idx, 0, 2)])
-	)
-	row_q.add_child(qlbl); row_q.add_child(settings_quality_opt)
+	var quality_group := ButtonGroup.new()
+	row_q.add_child(qlbl)
+	var tier_labels := {"low":"省电", "medium":"平衡", "high":"高画质"}
+	for tier: String in tier_labels:
+		var button := Button.new()
+		button.text = tier_labels[tier]
+		button.toggle_mode = true
+		button.button_group = quality_group
+		_style_btn(button, 14)
+		button.pressed.connect(func(): quality_changed.emit(tier))
+		quality_buttons[tier] = button
+		row_q.add_child(button)
 	mvb.add_child(row_q)
+	set_quality_display(initial_quality)
 
 	var row_v = HBoxContainer.new(); row_v.add_theme_constant_override("separation", 10)
 	var vlbl = Label.new(); vlbl.text = "环境音量："; _style_label(vlbl, 14)
@@ -316,6 +323,52 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	btn_quit.pressed.connect(func(): quit_game_requested.emit())
 	mvb.add_child(btn_quit)
 	add_child(menu_panel)
+
+func set_quality_display(tier: String) -> void:
+	if quality_buttons.has(tier):
+		quality_buttons[tier].set_pressed_no_signal(true)
+
+func is_dialogue_open() -> bool:
+	return dialogue_panel != null and dialogue_panel.visible
+
+func present_dialogue(speaker: String, line: String, labels: Array[String], callbacks: Array[Callable]) -> void:
+	if dialogue_panel == null:
+		dialogue_panel = PanelContainer.new()
+		dialogue_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.07,0.11,0.14,0.96), Color(0.54,0.65,0.66,0.65),12,22,15))
+		add_child(dialogue_panel)
+		dialogue_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		dialogue_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		dialogue_panel.offset_left = -300
+		dialogue_panel.offset_right = 300
+		dialogue_panel.offset_bottom = -44
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 8)
+		dialogue_panel.add_child(content)
+		dialogue_name = Label.new()
+		_style_label(dialogue_name, 19, Color(0.98,0.89,0.70))
+		content.add_child(dialogue_name)
+		dialogue_text = Label.new()
+		_style_label(dialogue_text, 17)
+		dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(dialogue_text)
+		dialogue_choices = VBoxContainer.new()
+		content.add_child(dialogue_choices)
+	dialogue_name.text = speaker
+	dialogue_text.text = line
+	for existing in dialogue_choices.get_children():
+		dialogue_choices.remove_child(existing)
+		existing.queue_free()
+	for index in labels.size():
+		var option := Button.new()
+		option.text = labels[index]
+		option.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_style_btn(option, 15)
+		option.pressed.connect(callbacks[index])
+		dialogue_choices.add_child(option)
+	dialogue_panel.show()
+	if dialogue_choices.get_child_count() > 0:
+		dialogue_choices.get_child(0).grab_focus()
+	panel_visibility_changed.emit(true)
 
 func set_has_save(has_s: bool) -> void:
 	_has_save = has_s
@@ -364,9 +417,12 @@ func is_pause_menu_open() -> bool:
 	return menu_panel != null and menu_panel.visible
 
 func any_panel_open() -> bool:
-	return (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible)
+	return (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible) or is_dialogue_open()
 
 func close_all_panels() -> void:
+	if is_dialogue_open():
+		dialogue_panel.hide()
+		dialogue_closed.emit()
 	if inv_panel: inv_panel.visible = false
 	if shop_panel: shop_panel.visible = false
 	if menu_panel: menu_panel.visible = false

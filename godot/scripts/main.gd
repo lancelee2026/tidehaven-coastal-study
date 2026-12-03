@@ -22,7 +22,8 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g08-coastal-town-04"
+const G07_BUILD := "te-g09-resident-foundation-02"
+const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
 const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
@@ -37,6 +38,7 @@ var audio_env
 var player
 var inventory: InventorySystem
 var foraging: ShoreForaging
+var residents: ResidentLife
 var life_ui: LifeLoopUI
 var cat_companion = null
 var cat_enabled: bool = true
@@ -122,6 +124,7 @@ func _ready() -> void:
 	var start_world := ""
 	var start_quality = "medium" # TE-G04 recommended default tier
 	var start_weather = "day"
+	var resident_limit := 3
 	for i in range(args.size()):
 		if OS.is_debug_build() and args[i] in ["--g07-input", "--g07-reload", "--g07-water-perf", "--g08-input", "--g08-reload", "--g08-street-perf", "--g08-reef-compare", "--g08-stress"]:
 			run_mode = args[i].trim_prefix("--").replace("-", "_")
@@ -139,6 +142,7 @@ func _ready() -> void:
 		elif args[i] == "--g06-real-input": run_mode = "g06_real_input"
 		elif args[i] == "--g06-capture-video": run_mode = "g06_capture_video"
 		elif args[i] == "--g06-before-after": run_mode = "g06_before_after"
+		elif OS.is_debug_build() and args[i] == "--resident-count" and i + 1 < args.size(): resident_limit = clampi(int(args[i + 1]), 0, 3)
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
 		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
 		elif args[i] == "--weather" and i + 1 < args.size(): start_weather = args[i + 1]
@@ -154,6 +158,10 @@ func _ready() -> void:
 		session_path = "user://g07_validation_save.json"
 	qa_bridge_enabled = qa_bridge_enabled or OS.has_feature("qa_bridge")
 	worlds.reef_enabled = not (OS.is_debug_build() and args.has("--g08-no-reef"))
+	residents = ResidentLife.new()
+	add_child(residents)
+	residents.setup(self)
+	residents.actor_limit = 0 if OS.has_feature("web") else resident_limit
 	lighting.set_quality_tier(start_quality)
 	load_world(start_world, true)
 	lighting.set_weather(start_weather)
@@ -277,6 +285,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	var mount_started := Time.get_ticks_usec()
 	if preserve_current_items and current_world != "":
 		_capture_current_world_state()
+	residents.unmount()
 	current_world = world_name
 	active_place_item_id = ""
 	_despawn_cat()
@@ -327,6 +336,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	if foraging != null:
 		foraging.mount_for_world(world_name, worlds.town)
+	residents.mount(worlds.town)
 
 	# Spawn reusable domestic cat companion in Cottage (or when cross-building verification is explicitly enabled)
 	if cat_enabled and (world_name in ["cottage", "town"] or cat_mount_in_non_cottage):
@@ -448,7 +458,9 @@ func _setup_life_ui() -> void:
 		if audio_env.muted != muted:
 			audio_env.toggle_mute()
 	)
+	life_ui.dialogue_closed.connect(residents.end_dialogue)
 	life_ui.panel_visibility_changed.connect(func(any_open: bool):
+		residents.process_mode = Node.PROCESS_MODE_DISABLED if life_ui.is_pause_menu_open() else Node.PROCESS_MODE_INHERIT
 		player.ui_input_blocked = any_open
 		audio_env.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
@@ -488,6 +500,10 @@ func _update_contextual_crosshair_and_preview() -> void:
 		return
 	if player.water_mode != player.WaterMode.LAND:
 		life_ui.set_prompt(player.water_notice)
+		return
+	var resident := residents.find_resident(ray["origin"], ray["dir"], space) if not residents.actors.is_empty() else ""
+	if resident != "":
+		life_ui.set_prompt("[E] 与%s交谈" % residents.specs[resident]["name"])
 		return
 	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"], space, ray["origin"]) if foraging != null else {}
 	if not ztarget.is_empty():
@@ -628,6 +644,8 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 		var iv = inventory.validate_serialized_dict(d["inventory"])
 		if not bool(iv.get("valid", false)):
 			return iv
+	if d.has("residentLife") and not residents.validate(d["residentLife"]):
+		return {"valid": false, "reason": "INVALID_RESIDENT_LIFE"}
 	if d.has("placedByWorld"):
 		var pbw = d["placedByWorld"]
 		if not (pbw is Dictionary):
@@ -748,6 +766,7 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"audio": audio_env.get_state_dict(),
 		"cat": cat_payload,
 		"inventory": inventory.serialize(),
+		"residentLife": residents.serialize(),
 		"placedByWorld": placed_items_by_world.duplicate(true),
 		"worldStates": world_states.duplicate(true),
 		"luminaireCount": luminaires.entries.size(),
@@ -811,8 +830,10 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		luminaires.apply_serialized_items(placed_items_by_world[current_world])
 	if foraging != null:
 		foraging.refresh_forage_visibility()
+	residents.restore(d.get("residentLife", {}))
 	if d.has("qualityTier"):
 		lighting.set_quality_tier(str(d["qualityTier"]))
+		if life_ui != null: life_ui.set_quality_display(lighting.quality_tier)
 	if d.has("weather"):
 		lighting.set_weather(str(d["weather"]))
 	if d.has("fixturesEnabled"):
@@ -955,6 +976,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_I or event.keycode == KEY_TAB:
+			if life_ui != null and life_ui.is_dialogue_open():
+				return
 			if life_ui != null: life_ui.toggle_inventory()
 			return
 		if event.keycode == KEY_ESCAPE:
@@ -1097,6 +1120,10 @@ func _action_contextual_interact() -> void:
 			if life_ui != null: life_ui.show_toast(msg)
 		return
 	if player.water_mode != player.WaterMode.LAND:
+		return
+	var resident := residents.find_resident(ray["origin"], ray["dir"], space) if not residents.actors.is_empty() else ""
+	if resident != "":
+		residents.begin_dialogue(resident)
 		return
 	# 3. Travel signpost or Grocery trade counter (occlusion + distance enforced!)
 	var ztarget = foraging.find_zone_target(player.global_position, ray["dir"], space, ray["origin"]) if foraging != null else {}

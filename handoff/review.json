@@ -1,5 +1,5 @@
 {
-  "task": "TE-G08",
+  "task": "TE-G09",
   "status": "PARTIAL",
   "overallProjectStatus": "PARTIAL",
   "goals": {
@@ -8,80 +8,83 @@
     "G3": "PARTIAL"
   },
   "w1WebVerdict": "WEB_ROOM_CANDIDATE",
-  "runtimeBuild": "te-g08-coastal-town-04",
-  "sourceCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
+  "sourceCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa",
+  "runtimeBuild": "te-g09-resident-foundation-02",
   "previousBaseline": {
-    "publicCommit": "5b4948c5e5b61c2c24b0382c9d86ec4951183f90",
-    "sourceCommit": "ecfc4210890a4a05249b4da90f8d7bbddac46cd7",
-    "build": "te-g07-reef-recovery-05"
+    "publicCommit": "d5e04a915bbcf6ca546718914ed3a2bd32570a25",
+    "sourceCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
+    "build": "te-g08-coastal-town-04"
   },
-  "renderer": "Godot 4.7.2 Forward+ / Metal 4.0 on Apple M4",
-  "playtest": {
-    "macOS": "dist/g08-v4/Tidehaven-TE-G08-macOS.app",
-    "defaultWorld": "town",
-    "singleBuildingFallback": "-- --world cottage",
-    "frozenG07": "../HS09-TE-G07/dist/g07-v5/Tidehaven-TE-G07-macOS.app"
-  },
-  "route": {
-    "nativeInstrumentedInputs": true,
-    "unrecordedPassedSteps": 24,
-    "recordedPassedSteps": 24,
-    "separateProcessRestorePassedSteps": 5
-  },
-  "performance": {
-    "street1080MediumDay": {
+  "renderer": "Godot 4.7.2 Forward+ / Metal on Apple M4",
+  "defaultWorld": "town",
+  "macosPlaytest": "dist/g09-v2/Tidehaven-TE-G09-macOS.app",
+  "frozenG08": "../HS09-TE-G08/dist/g08-v4/Tidehaven-TE-G08-macOS.app",
+  "windowsRuntime": "NOT_RUN",
+  "manualAcceptance": "PENDING_OWNER",
+  "recordedInputStepsPassed": 28,
+  "unrecordedInputStepsPassed": 28,
+  "separateProcessChecksPassed": 4,
+  "sceneAndFixtureChecksPassed": 16,
+  "1080pMedium": {
+    "street-1080-day-3": {
       "status": "PASS",
-      "fps": 59.2,
-      "p95Ms": 20.64,
-      "maxMs": 36.72,
-      "elapsedSeconds": 74.86
+      "elapsedSeconds": 74.76,
+      "fps": 59.87,
+      "p95Ms": 19.96,
+      "maxMs": 31.2
     },
-    "street1080MediumNight": {
+    "street-1080-night-3": {
       "status": "PASS",
-      "fps": 55.93,
-      "p95Ms": 23.72,
-      "maxMs": 78.38,
-      "elapsedSeconds": 74.72
+      "elapsedSeconds": 74.76,
+      "fps": 59.87,
+      "p95Ms": 19.68,
+      "maxMs": 28.82
     },
-    "reef1080MediumNight": {
+    "street-1080-night-1": {
       "status": "PASS",
-      "fps": 59.47,
+      "elapsedSeconds": 74.85,
+      "fps": 59.8,
+      "p95Ms": 19.62,
+      "maxMs": 33.72
+    },
+    "street-1080-night-0": {
+      "status": "PASS",
+      "elapsedSeconds": 74.98,
+      "fps": 59.41,
       "p95Ms": 20.04,
-      "maxMs": 182.04,
-      "elapsedSeconds": 60.91
+      "maxMs": 34.4
     },
-    "frozenCottage1080MediumNight": {
-      "status": "FAIL",
-      "requiredMinFPS": 45,
-      "requiredMaxP95Ms": 23.012,
-      "repeatG06FPS": 53.72,
-      "repeatG06P95Ms": 21.6,
-      "repeatG08FPS": 43.52,
-      "repeatG08P95Ms": 24.76
+    "reef-1080-night": {
+      "status": "PASS",
+      "elapsedSeconds": 61.12,
+      "fps": 59.85,
+      "p95Ms": 19.5,
+      "maxMs": 41.44
     }
   },
-  "manualArtAcceptance": "PENDING_OWNER",
-  "windowsRuntime": "NOT_RUN",
   "screenshots": [
-    "handoff/screenshots/te-g08/01-continuous-coastal-street.jpg",
-    "handoff/screenshots/te-g08/02-buildings-and-counter.jpg",
-    "handoff/screenshots/te-g08/03-t01-wharf-and-dinghy.jpg",
-    "handoff/screenshots/te-g08/04-reef-material-comparison.jpg",
-    "handoff/screenshots/te-g08/05-rain-street-and-home-save.jpg"
+    "handoff/screenshots/te-g09/01-district-and-fisher.jpg",
+    "handoff/screenshots/te-g09/02-keepers-and-dialogue.jpg",
+    "handoff/screenshots/te-g09/03-resident-public-door.jpg",
+    "handoff/screenshots/te-g09/04-optional-reef-quest.jpg",
+    "handoff/screenshots/te-g09/05-rain-and-restart.jpg"
   ],
-  "localArtifactHashes": "docs/engine/g08-evidence/artifacts.json",
-  "rawEvidence": "docs/engine/g08-evidence/README.md",
-  "auditDoc": "docs/engine/TE-G08-AUDIT.md",
-  "historicalInheritance": "docs/engine/TE-G08-HISTORICAL-INHERITANCE.md",
-  "resume": "handoff/TE-G08_RESUME.md",
+  "rawEvidence": "docs/engine/g09-evidence/README.md",
+  "artifactHashes": "docs/engine/g09-evidence/artifacts.json",
+  "audit": "docs/engine/TE-G09-AUDIT.md",
+  "resume": "handoff/TE-G09_RESUME.md",
+  "assetRights": "godot/assets/residents/LICENSES.md",
   "productRoadmap": "docs/PRODUCT_ROADMAP.md",
-  "verification": {
-    "streetSoakSeconds": 621.92,
-    "streetSoakRounds": 38,
-    "harborLifecycleFixtureRounds": 10,
-    "nativeWaterSafetyChecksPassed": 18,
-    "defaultDetachedMacOSProductionStart": "PASS",
-    "fixedCameraReefCapture": "PASS",
-    "mouseGraphicsMenuOnMacOS": "OPEN"
+  "stress": {
+    "seconds": 614.33,
+    "rounds": 35,
+    "dialogueSessions": 69
+  },
+  "cottageRainNight": {
+    "fps": 50.68,
+    "p95Ms": 21.66,
+    "thresholdFPS": 45,
+    "thresholdP95Ms": 23.012,
+    "status": "PASS"
   }
 }

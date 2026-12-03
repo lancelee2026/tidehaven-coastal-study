@@ -30,3 +30,7 @@ experiments/w1-web-lightmap/.godot/
 experiments/w1-web-lightmap/assets/
 experiments/w1-web-lightmap/lightmaps/
 godot/assets/fonts/*.import
+
+# Godot regenerates these images from the redistributable resident GLBs.
+godot/assets/residents/*.webp
+godot/assets/residents/*.webp.import

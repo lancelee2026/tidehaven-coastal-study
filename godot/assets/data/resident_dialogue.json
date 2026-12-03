@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "quests": [
+    {"id":"first_reef_visit","giver":"bay_fisher","optional":true,"evidence":["reef_canyon_conch_01","reef_canyon_cucumber_01"],"reward":"decor_stoneware_cup"}
+  ],
+  "nodes": [
+    {"id":"cafe_greeting","speaker":"cafe_keeper","text":"早啊。门廊要是没风，就坐一会儿。那儿能看见小艇进港。","familiarText":"又见面啦。窗边的位置还空着，想坐就坐。","choices":[{"label":"这条街通到哪儿？","next":"cafe_street"},{"label":"先去走走","effect":"close"}]},
+    {"id":"cafe_street","speaker":"cafe_keeper","text":"沿这条碎石路往北，过了杂货铺就是灯塔。想下到水边，从木桥那一侧绕更好走。","choices":[{"label":"知道了","effect":"close"}]},
+    {"id":"grocery_greeting","speaker":"grocery_keeper","text":"带了海边拾到的东西吗？价目都在柜台。凑得刚好才换，多一个也不扣。","familiarText":"柜台今天照旧。你想换些家里用得上的东西吗？","choices":[{"label":"看看兑换清单","effect":"shop"},{"label":"今天先不换","effect":"close"}]},
+    {"id":"fisher_greeting","speaker":"bay_fisher","text":"我常在这儿看潮水。等海面平静了，从靠岸的坡下去，就能看见湾里的浅礁。","familiarText":"又到海边来啦。今天想看浪，还是想聊聊浅礁？","choices":[{"label":"聊聊浅礁","next":"fisher_offer","when":"available","quest":"first_reef_visit"},{"label":"我想说说浅礁的收获","next":"fisher_return","when":"active","quest":"first_reef_visit"},{"label":"聊聊上次的浅礁","next":"fisher_done","when":"completed","quest":"first_reef_visit"},{"label":"今天只想看海","effect":"close"}]},
+    {"id":"fisher_offer","speaker":"bay_fisher","text":"哪天你本来就想下水，可以留意浅礁的冠螺或刺参。见过都算，带回来的东西还能留给自己。","choices":[{"label":"下次遇见了就告诉你","effect":"accept","quest":"first_reef_visit","next":"fisher_return"},{"label":"不了，想随便走走","effect":"close"}]},
+    {"id":"fisher_return","speaker":"bay_fisher","text":"如果在浅礁带回过冠螺或刺参，就讲讲你是在哪儿看见的。它们归你，拿去兑换也行。","choices":[{"label":"告诉陈汐我的收获","effect":"claim","quest":"first_reef_visit","when":"ready","next":"fisher_reward"},{"label":"我先去别处看看","effect":"close"}]},
+    {"id":"fisher_reward","speaker":"bay_fisher","text":"原来你是在那片礁边看见的。给你一个我以前在码头喝茶时用的小杯，带回家吧。","choices":[{"label":"回头见","effect":"close"}]},
+    {"id":"fisher_done","speaker":"bay_fisher","text":"上回说的那片礁我还记得。你忙你的，累了就上来看看海。","choices":[{"label":"回头见","effect":"close"}]}
+  ]
+}

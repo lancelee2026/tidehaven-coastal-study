@@ -1,426 +1,274 @@
 {
-  "branch": "te-g08/coastal-town-production",
-  "sourceLocalCommit": "a40713e3c61f65a6cefd05e7408584d67ed5438e",
-  "sourceRuntimeCommit": "70f7462ba37fcd8d885686ba0d4a4f0aa600f709",
-  "previousPublicCommit": "5b4948c5e5b61c2c24b0382c9d86ec4951183f90",
-  "previousLocalCommit": "523866aad103cf6a074e8c7d817767e35b90844d",
-  "fileCount": 104,
+  "branch": "te-g09/residents-dialogue-quests",
+  "sourceLocalCommit": "05159359a79d17142b792bcdf51ec0f387141b1c",
+  "sourceRuntimeCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa",
+  "previousPublicCommit": "d5e04a915bbcf6ca546718914ed3a2bd32570a25",
+  "previousLocalCommit": "a40713e",
+  "fileCount": 66,
   "changedFiles": {
-    "AGENTS.md": {
-      "bytes": 5736,
-      "sha256": "dcc277fb0ecdee16f41b44af2e4f6d37b488962e65e947abd25825860aaf8eb1"
+    ".gitignore": {
+      "bytes": 1040,
+      "sha256": "9ea9954166e8d8c3bdb197759b9b3776c54e5de40dd927e7db457f722aa70c77"
     },
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 30086,
-      "sha256": "f063972714d4f618f131811dba48b256a26fa5f5f74d92fce342fba47a3df889"
+      "bytes": 32025,
+      "sha256": "2b6f066e8375d1526d4ae7800dc3862ba0a192b2c7f24b769cce5e0bd86dc322"
     },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 2404,
-      "sha256": "754d5a962db8f56468d47f0b82cf0379dac5edbf38b7cb75a89c6092fe31867b"
+      "bytes": 2717,
+      "sha256": "2b402de7df5b2fb4005685e881427c992b2d3d8c8bb66666149c4918513bf106"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 20232,
-      "sha256": "2320c9e7626583ea1194e24e94dbe667273daa83a9eda54efe7d89e7168c92d0"
+      "bytes": 20861,
+      "sha256": "1fa75e8f3ea7ac9eea5c58a9248bd25ae3113868d39255451ddecf9bb31bc934"
     },
-    "docs/engine/TE-G08-AUDIT.md": {
-      "bytes": 10536,
-      "sha256": "176206b996626eb13fe533f6d635288eefc53ddf3d11cff554889e8b9c9725ad"
+    "docs/engine/TE-G09-AUDIT.md": {
+      "bytes": 8498,
+      "sha256": "b1423e503f3b63415c8c0a8a599b2e0ce153629e4a2fd6cd1f5a9c6195a1be4f"
     },
-    "docs/engine/TE-G08-HISTORICAL-INHERITANCE.md": {
-      "bytes": 2240,
-      "sha256": "ca4ef38e8839665191545b12e64b38a458b433fd1f4f11b682fdcc7d504effff"
+    "docs/engine/TE-G09-PREREGISTRATION.md": {
+      "bytes": 1495,
+      "sha256": "1a8d61d1d1f68c152254f38098cd6236b48f7643ba93c352e168ac886a1afc3f"
     },
-    "docs/engine/TE-G08-PREREGISTRATION.md": {
-      "bytes": 1793,
-      "sha256": "ce3443ace3113d0f5cf493f4c8f59ffb51ee3a7e01d322d2256f7419cc40ecd6"
+    "docs/engine/g09-evidence/README.md": {
+      "bytes": 1431,
+      "sha256": "abeb9ca3dceca62a6b27b433c9ba6239015a4f50bde16b303b12acab34215546"
     },
-    "docs/engine/g08-evidence/README.md": {
-      "bytes": 2738,
-      "sha256": "c975a12da93b338ca31b8fd28edb5a2323100f0ebffd029e18834c2d6be21990"
+    "docs/engine/g09-evidence/artifacts.json": {
+      "bytes": 1997,
+      "sha256": "1c9ec90579659e84cce20d6e11431a88c3af6ea5088ae003bdccecbf43ca9423"
     },
-    "docs/engine/g08-evidence/artifacts.json": {
-      "bytes": 6828,
-      "sha256": "da3b0c2db73ce3d57c34a9a1b2a46031b19d66b15480eb8682e49249305caf01"
+    "docs/engine/g09-evidence/candidate-additional-restart.json": {
+      "bytes": 1114,
+      "sha256": "36ab5d22c8e9ea610a652f61084ec879b7f821c5fba7ebddefc70e9d1b6d879d"
     },
-    "docs/engine/g08-evidence/cottage-g06.json": {
-      "bytes": 2122,
-      "sha256": "400e4fcf613757c72a616faedbfb4d60f0cb9a39a7a6696b7b330ca1fd86eb06"
+    "docs/engine/g09-evidence/cottage-cat-off.json": {
+      "bytes": 2124,
+      "sha256": "bb87139f0c94f2012ca59ff4ce8186882a76cd316cec0bc43cbdb9ece25e95f0"
     },
-    "docs/engine/g08-evidence/cottage-g07.json": {
-      "bytes": 2080,
-      "sha256": "b9f4e289b3053b57ae3459a7c4ab5b0b475edf9ff715a04ce0a2e606d79b1a2f"
-    },
-    "docs/engine/g08-evidence/cottage-g08-no-reef.json": {
-      "bytes": 2119,
-      "sha256": "eea15b28e0e1a5a880fbc750a365a2679565b8ba21fdbf65ba83d0d08c76eb3a"
-    },
-    "docs/engine/g08-evidence/cottage-g08-with-reef.json": {
-      "bytes": 2120,
-      "sha256": "dc25befc3bd9f6713152eab5e6447a96ac6a651db5e1bd5d7883eb0f8c44973e"
-    },
-    "docs/engine/g08-evidence/detached-smoke.json": {
-      "bytes": 903,
-      "sha256": "30a09ce530e7ef3bd23a3d85d59577b0766d77cc6ed551538cf1be84cba5dbb8"
-    },
-    "docs/engine/g08-evidence/g04-verify.json": {
-      "bytes": 4702,
-      "sha256": "8f7be01a4a034a1cb6ea32302ad8b177f9b50c2b823f99292f13d6471c580720"
-    },
-    "docs/engine/g08-evidence/g05-verify.json": {
-      "bytes": 3785,
-      "sha256": "f87596365f68ae9bfd4c4045643b523de8bc5973b68516b84867a83fecb69f69"
-    },
-    "docs/engine/g08-evidence/g06-save_a.json": {
-      "bytes": 503,
-      "sha256": "22035030c055d88f7911ce358c75a481625d64fe1e00039fe50e3fd7e550e03b"
-    },
-    "docs/engine/g08-evidence/g06-verify.json": {
-      "bytes": 1541,
-      "sha256": "d75a14fc174b2cd1c1f52c390bc7179437316d6b39cadb315ba3346adb634188"
-    },
-    "docs/engine/g08-evidence/g06-verify_a_and_save_b.json": {
-      "bytes": 635,
-      "sha256": "3acec82aff14a9f84bf5e5fa0e1f357cca050a07b88474d2c61630114d2dbd7d"
-    },
-    "docs/engine/g08-evidence/g06-verify_backup_recovery.json": {
-      "bytes": 880,
-      "sha256": "12ce9807a78e05d0ef385edffc7bd5cefcea452fc7198c677b6d37e0633d0796"
-    },
-    "docs/engine/g08-evidence/invariants.json": {
-      "bytes": 2778,
-      "sha256": "152976c9291fd0b410155b840aafd3093157ad283c0f59bc52023d07b9bd14c1"
-    },
-    "docs/engine/g08-evidence/menu-native.json": {
-      "bytes": 191,
-      "sha256": "9bf337dd9064b7e100d28f91efef645407bfc8c95572fe98cde31bbaa8b52f50"
-    },
-    "docs/engine/g08-evidence/native-recorded.json": {
-      "bytes": 82278,
-      "sha256": "6bffa7282b48df601b6ba4eac353c814098076b0321138a0647da8d653ef842d"
-    },
-    "docs/engine/g08-evidence/native-restart.json": {
-      "bytes": 2588,
-      "sha256": "79ad68c7f0202581a36135865a4c1ad9461b6544ab18bc46ed89d2ce326687b7"
-    },
-    "docs/engine/g08-evidence/native-unrecorded.json": {
-      "bytes": 73095,
-      "sha256": "5453517ae5fa3158b75dc13a8f8b7081faa698ba1e21f595227443541b375d55"
-    },
-    "docs/engine/g08-evidence/package-interactive.log": {
-      "bytes": 410,
-      "sha256": "d54f59fcbafec92f8f7359a4065427bc4be76a221deec35315846c9ac8113eca"
-    },
-    "docs/engine/g08-evidence/perf-host-context.jsonl": {
-      "bytes": 10168,
-      "sha256": "31d3c726bfbb73c2d750e68d932fc75f499433453c5171355272d37a3d94c93d"
-    },
-    "docs/engine/g08-evidence/reef-1080-night.json": {
-      "bytes": 45720,
-      "sha256": "e0baeb8f1644d1a0aff498fccc689351332ef4698cdb6fa7a4c56901597f131a"
-    },
-    "docs/engine/g08-evidence/reef-fixed-camera.json": {
-      "bytes": 1693,
-      "sha256": "261da53e86f60e6a9ed45ed34440537d6eedba6c187893edb662154fe276d40c"
-    },
-    "docs/engine/g08-evidence/reef-materials.json": {
-      "bytes": 15955,
-      "sha256": "de951c38ee86ad8eff8e0fa6bfa1abab5a73ef326d8337bdf4aceb6ca45e4fa0"
-    },
-    "docs/engine/g08-evidence/reverse-cottage-g06.host.txt": {
-      "bytes": 263,
-      "sha256": "484ecb69970a9ad665bf1cf6e260fa9c2963d5388c8d7dfe9ff41acee5fed34a"
-    },
-    "docs/engine/g08-evidence/reverse-cottage-g06.json": {
+    "docs/engine/g09-evidence/cottage-cat-on.json": {
       "bytes": 2117,
-      "sha256": "44836381271f1971bae36194274b63e7f6c936764a16b65bc3a64cafa6362792"
+      "sha256": "b079295e00070ee74069625b0f6218bca1a06b79f87244c048c4d1e99458f3c4"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g07.host.txt": {
-      "bytes": 263,
-      "sha256": "23593bb4722935e59ee27a02a97d9662bdf010ca8ce2fc7b284c57e2007559d7"
+    "docs/engine/g09-evidence/detached-runtime.log": {
+      "bytes": 410,
+      "sha256": "50037c57c75cb14e669f495342ef16094495099acde9018157d04a41c72ed818"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g07.json": {
-      "bytes": 2120,
-      "sha256": "1af8d44fe7572ab66f14ad68856089ae64d80eeb63559a59abc7987176a0348c"
+    "docs/engine/g09-evidence/g04-verify.json": {
+      "bytes": 4701,
+      "sha256": "0be90f0fd23ab4ea6305105a520f5de55cddef1220ec89c7680222bf9e1c6bb5"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g08-no-reef.host.txt": {
-      "bytes": 262,
-      "sha256": "2aa0440bd45231177c1fd3228da4d4785c74f12c5d8547414d1c4a0a708fbbc3"
+    "docs/engine/g09-evidence/g05-verify.json": {
+      "bytes": 3783,
+      "sha256": "a6f430d98cf2afebb2ca8f7eb23409573e235d323691596482f8c5bc1d168791"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g08-no-reef.json": {
-      "bytes": 2116,
-      "sha256": "316863f5b2549d9287f51e641721edbd99d6c9e75bc4541e1a334733e4f377f4"
+    "docs/engine/g09-evidence/g06-verify.json": {
+      "bytes": 1541,
+      "sha256": "162d1b067039d8991464a0364be8800805b94194e511d51083070ab1a5487215"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g08-with-reef.host.txt": {
-      "bytes": 262,
-      "sha256": "48d69e6364424d94aeaf64164cdc4933d1e7a2c759c6fcf32c286c3b9ef41128"
+    "docs/engine/g09-evidence/initial-candidate-restart.json": {
+      "bytes": 1116,
+      "sha256": "18808f515ccfe2f4bef1483931ab159ffb87cc7241575cd11369d9dc00a76969"
     },
-    "docs/engine/g08-evidence/reverse-cottage-g08-with-reef.json": {
-      "bytes": 2116,
-      "sha256": "74d51fcac27824519b69dbe828a5dec0f82d699657fa3e0a91622d5b418555a7"
+    "docs/engine/g09-evidence/initial-candidate-route.json": {
+      "bytes": 79067,
+      "sha256": "54a1f1299198effa1ba9269582e91038037d174feeca32c3fc944aef01299c65"
     },
-    "docs/engine/g08-evidence/street-1080-day.json": {
-      "bytes": 54616,
-      "sha256": "97d90244ec3954d48960e417ca2a6aedda4dbe73a8f7c96ca84fd91780826833"
+    "docs/engine/g09-evidence/initial-probe.json": {
+      "bytes": 21239,
+      "sha256": "016b8c0880cfc3994a50a9e39422f62c2a6e8fdd6d7627de8f5d41a625d8f3d2"
     },
-    "docs/engine/g08-evidence/street-1080-night.json": {
-      "bytes": 51596,
-      "sha256": "64bc9fa211f209e9236e17187a6ced7b3e398d87b4404117d6143786d2f6e415"
+    "docs/engine/g09-evidence/initial-reward-failure.json": {
+      "bytes": 54395,
+      "sha256": "e39f9ca6b370262e67540a50eec610e6ffacfdae657259895d0837bfbf415127"
     },
-    "docs/engine/g08-evidence/street-720-night.json": {
-      "bytes": 55012,
-      "sha256": "5d6b454d7828437149f94aa2a1df75fef8588b2be7728c769a2139ae2a41a4bd"
+    "docs/engine/g09-evidence/native-recorded.json": {
+      "bytes": 90887,
+      "sha256": "9716195320aa47bac6c4649e43d37b68811dcc10d5d9b5d5ddc02009d27bcb53"
     },
-    "docs/engine/g08-evidence/stress.json": {
-      "bytes": 459672,
-      "sha256": "7ac206d3aab6a81190c945b2533b68009dced58a8ce86f6b91c65267dd749a34"
+    "docs/engine/g09-evidence/native-restart.json": {
+      "bytes": 1115,
+      "sha256": "a82410f6d5be233e1face065b8203bdb14b15571e9cd85da8ac4e99e611861cb"
     },
-    "docs/engine/g08-evidence/thermal-after.txt": {
+    "docs/engine/g09-evidence/native-unrecorded.json": {
+      "bytes": 79141,
+      "sha256": "b007b3ad64fe1bd56a84b2e4c975db455e08c082e8fb6eb7219d8c25e4722af1"
+    },
+    "docs/engine/g09-evidence/perf-context.jsonl": {
+      "bytes": 11678,
+      "sha256": "402e1499607db3d9f8c8837c51001fc77e342a7e715e41a16fc36bc89aaad7ed"
+    },
+    "docs/engine/g09-evidence/reef-1080-night.json": {
+      "bytes": 46248,
+      "sha256": "06a250951377a25edf58d1ea028bc23fec6191d7aea46795b6da41a1cbdfba61"
+    },
+    "docs/engine/g09-evidence/residents-and-transactions.json": {
+      "bytes": 21170,
+      "sha256": "48bb1f64bedfe958f8ae140bcf7d20ad781d56ff42c899e2b116018aa47ec693"
+    },
+    "docs/engine/g09-evidence/street-1080-day-3.json": {
+      "bytes": 55145,
+      "sha256": "d793fc19cf24d82b3207e1b04f6a10f37490c1d0acab26db658abf93a24c99a4"
+    },
+    "docs/engine/g09-evidence/street-1080-night-0.json": {
+      "bytes": 54912,
+      "sha256": "85d0b5084b0cfcdd8b763dcd380187f713ed1e790bbe2a0feda813dda0fea089"
+    },
+    "docs/engine/g09-evidence/street-1080-night-1.json": {
+      "bytes": 55174,
+      "sha256": "107ebd0080ddf7283c05fddc1da16050c03ad7956ecc16a5640b908c82307fd7"
+    },
+    "docs/engine/g09-evidence/street-1080-night-3.json": {
+      "bytes": 55195,
+      "sha256": "ba8eb3083b67d639b61b8dc3731a6f8bc21404f0a6d21d70e0abd2918bd3ee0e"
+    },
+    "docs/engine/g09-evidence/stress.json": {
+      "bytes": 455348,
+      "sha256": "bc8329053ef68e27b42fdee8962cc7ab13377aa46c13c0e0c1f74ab38860b08e"
+    },
+    "docs/engine/g09-evidence/thermal-after.txt": {
       "bytes": 146,
       "sha256": "96de6076213225f787270bff80efd2011e0ad142953c37697dc547f77d302892"
     },
-    "docs/engine/g08-evidence/thermal-before.txt": {
-      "bytes": 146,
-      "sha256": "96de6076213225f787270bff80efd2011e0ad142953c37697dc547f77d302892"
+    "docs/engine/g09-evidence/unrecorded-return-edge-failure.json": {
+      "bytes": 62768,
+      "sha256": "ed6f6f76b8851fd6b2d163e5ccaf118047fdbd49d53818a3775bfc656b24073f"
     },
-    "docs/engine/g08-evidence/thermal-reverse-after.txt": {
-      "bytes": 146,
-      "sha256": "96de6076213225f787270bff80efd2011e0ad142953c37697dc547f77d302892"
+    "docs/engine/g09-evidence/unrecorded-return-edge.log": {
+      "bytes": 4037,
+      "sha256": "4a72ea17bd4afd5efe28ea6297fa52da975cc599d7b0a2082092acd5ed682b69"
     },
-    "docs/engine/g08-evidence/water-safety.json": {
-      "bytes": 7908,
-      "sha256": "8cf061ae5cb0a83c51c8fdf69f12769b2ec1374f94782b661f5c315c7632ccd8"
+    "godot/assets/data/resident_dialogue.json": {
+      "bytes": 2838,
+      "sha256": "4cf4ef44c932a9428342f42d7fefc37dd43fa05d14eb384e96fcee23eaab94da"
     },
-    "godot/assets/data/worlds/coastal_town_01.json": {
-      "bytes": 5591,
-      "sha256": "83866e893e606e620228e9b584043be62fc1d37d09e0e7d6a4fbc7427a8dd990"
+    "godot/assets/data/residents.json": {
+      "bytes": 1651,
+      "sha256": "75ad99d8523763c9d778f0a6534bc5be29a81f7349282cc0e143dd5f7f554799"
     },
-    "godot/assets/reef/LICENSES.md": {
-      "bytes": 3140,
-      "sha256": "2971a6e2165f7ee40699183f995cf474ddd76b21e0087b06503aa0cd166df83f"
+    "godot/assets/residents/LICENSE-avatar-studio.txt": {
+      "bytes": 1070,
+      "sha256": "463e1d949eadc76ab09d6b47579a137903a0a109527eb8bbf0c68446d72dc7c7"
     },
-    "godot/assets/reef/reef-sand-relief.webp": {
-      "bytes": 420772,
-      "sha256": "23f90d998a1955f6be7e45f399cea0bc4952c5eb888d5d4f0362ce1cc0764166"
+    "godot/assets/residents/LICENSES.md": {
+      "bytes": 1128,
+      "sha256": "204e531d96109efc7f9a4a60fd297281852d40d57d06dbc5b131870427abb588"
     },
-    "godot/assets/reef/reef-sand-relief.webp.import": {
-      "bytes": 967,
-      "sha256": "f565280fbf5609cc8fce8097aa42378ce4e96742bd3db2baf8063907d22bb126"
+    "godot/assets/residents/THIRD_PARTY_NOTICES.md": {
+      "bytes": 1323,
+      "sha256": "8f94ab609a0e609933d229a0ecd4a7a45454bc2856f50d3e5173504935beab5d"
     },
-    "godot/assets/reef/reef-stone-relief.webp": {
-      "bytes": 748056,
-      "sha256": "da2fae2f61a76ad22044bfac5f4f627836f4d6919a0a5bc5869aacf61d9db96f"
+    "godot/assets/residents/bay_fisher.glb": {
+      "bytes": 4642944,
+      "sha256": "9c352d9e913b7de9d35b283ecb76504f2c0d1a210553f41b12b315a5979d6fbd"
     },
-    "godot/assets/reef/reef-stone-relief.webp.import": {
-      "bytes": 970,
-      "sha256": "7f5487018cf331087404cef2f74d56d0b89117aa91d67aa6c292cfa3d32973ab"
+    "godot/assets/residents/bay_fisher.glb.import": {
+      "bytes": 1161,
+      "sha256": "6f1b76aade43e4708a4afb1d355d46f540d7ab9cb54abe0db98502748b4fb08b"
     },
-    "godot/assets/town/LICENSES.md": {
-      "bytes": 1100,
-      "sha256": "d6631a0435ba695fa93f75a2895a1ede2efc3c8900aa4882fa3144b39c97acec"
+    "godot/assets/residents/cafe_keeper.glb": {
+      "bytes": 5400224,
+      "sha256": "2682b8bc18dca66cf611447ee3b59d18a781ee2c0e32f8ece7eff059feeb5ee6"
     },
-    "godot/assets/town/coast_land_rocks_01-n.jpg": {
-      "bytes": 1258018,
-      "sha256": "09a222280ae75fc1899f1403cc067d27df34d898fc9144633f281051e02165bf"
+    "godot/assets/residents/cafe_keeper.glb.import": {
+      "bytes": 1164,
+      "sha256": "2de011d65343b1cc73d8ded5f9799bd429c3069feb96ad8bc54974e2b8eb3a47"
     },
-    "godot/assets/town/coast_land_rocks_01-n.jpg.import": {
-      "bytes": 979,
-      "sha256": "a9c6cb7242f41dfce3786b1dac308c978c53993006be6007daf75c744f28d61c"
+    "godot/assets/residents/grocery_keeper.glb": {
+      "bytes": 3994088,
+      "sha256": "8f391f44223628436cfa62e58cc0f36062efab5e635978d2951c157c28639f1d"
     },
-    "godot/assets/town/coast_land_rocks_01.jpg": {
-      "bytes": 3567190,
-      "sha256": "78eb0b928b50affa50d34176aa38790bc75a6b075e34d9e34a6a9431d91da602"
+    "godot/assets/residents/grocery_keeper.glb.import": {
+      "bytes": 1173,
+      "sha256": "d7fe8c719a0fe79c298abf448e07c08cf3a5ba40798342ea67ff24c9ccc15776"
     },
-    "godot/assets/town/coast_land_rocks_01.jpg.import": {
-      "bytes": 973,
-      "sha256": "083a56594c1937172aaca06b4abefa614e1962d253c7d3eca3b0bb4c26257997"
-    },
-    "godot/assets/town/fieldstone.webp": {
-      "bytes": 915604,
-      "sha256": "bd86ff99d433d40822c391806d4bd08ba11ffb17f1eccc6519337dc8916cd993"
-    },
-    "godot/assets/town/fieldstone.webp.import": {
-      "bytes": 949,
-      "sha256": "6a6b9fe982f4ca5854751ad267983fd3d679d3d0c4e4347bf3d8c02f866f8760"
-    },
-    "godot/assets/town/floor-c.webp": {
-      "bytes": 295790,
-      "sha256": "cf3a236268f9cc2fa90f2e4c677d41639e4b9e20ccefbcacf81f49e04be41b82"
-    },
-    "godot/assets/town/floor-c.webp.import": {
-      "bytes": 940,
-      "sha256": "c3c075bc8cf0314651e8b63f83df76989b5e6732f1c3bbea0d58da987ae80168"
-    },
-    "godot/assets/town/floor-n.webp": {
-      "bytes": 38162,
-      "sha256": "d3aff560e96e8af076a00a5ee4fea604f3ef8288ef46cb8790966d3d6fff1c16"
-    },
-    "godot/assets/town/floor-n.webp.import": {
-      "bytes": 940,
-      "sha256": "52d805e4cc9974a359abfb8ef18e48d4de704bad63dbc89db15bba27ffc8400c"
-    },
-    "godot/assets/town/material-sources.json": {
-      "bytes": 1179,
-      "sha256": "2ec5c85099b6e60f70e2936d42af5fd64fb7ac2a44967a51ea819c65c2ad9711"
-    },
-    "godot/assets/town/plaster-c.webp": {
-      "bytes": 54438,
-      "sha256": "a14072c7bb5b1f27e647214ac5b1e3d8325eaf34b9b4fc4147245b55513a2f23"
-    },
-    "godot/assets/town/plaster-c.webp.import": {
-      "bytes": 946,
-      "sha256": "d2a60ab2825e5d38a031b8f54f2d67e3039042252111868b296521f78291c820"
-    },
-    "godot/assets/town/plaster-n.webp": {
-      "bytes": 242622,
-      "sha256": "9901ce039cfb818aaa5dcd69c6eebbfd0311ee03414c9c6d3af3f0c9f73bc282"
-    },
-    "godot/assets/town/plaster-n.webp.import": {
-      "bytes": 946,
-      "sha256": "f37ffc8b5ce4a640db592743b517875b58b7a9b6a989c20be30e8c8ad837ef5d"
-    },
-    "godot/assets/town/rocky_trail-n.jpg": {
-      "bytes": 1398291,
-      "sha256": "087b8912c8cf40a528965c4282a5b3e4be011da5790273ffcdb5bd2697bde7dd"
-    },
-    "godot/assets/town/rocky_trail-n.jpg.import": {
-      "bytes": 954,
-      "sha256": "173b9c6fb331fbbcddbecbfe7698a289d0dc006fa9a7d260d3baab987b1c646d"
-    },
-    "godot/assets/town/rocky_trail.jpg": {
-      "bytes": 4208713,
-      "sha256": "5434c6377a0b74be356c6f1f0a13842a38111a3dcec9934bf74f7c6f6396c54b"
-    },
-    "godot/assets/town/rocky_trail.jpg.import": {
-      "bytes": 948,
-      "sha256": "4821d9338218b787365548c059d6a9ef5df343b4ba0b12b95e5b966461182696"
-    },
-    "godot/assets/town/t01-coastal-transit.glb": {
-      "bytes": 4213664,
-      "sha256": "d0031309b22f4daa6e72ca43353f70d4b34b78b64576e92699d6e8fdb838902b"
-    },
-    "godot/assets/town/t01-coastal-transit.glb.import": {
-      "bytes": 1184,
-      "sha256": "b504caf977bb8234d8d259aae92a02a246e34fb3106daf5a7de68394225f8114"
-    },
-    "godot/assets/town/t01-coastal-transit.source.json": {
-      "bytes": 1427,
-      "sha256": "6370cd4ce18fb3c526b4d533d011422f53da0746608ef188472cd49102cd4e06"
+    "godot/assets/residents/sources.json": {
+      "bytes": 1069,
+      "sha256": "a855863acdd090d083a8fe829800bce860a96fbf15605c347d2d5525df6d4fae"
     },
     "godot/export_presets.cfg": {
       "bytes": 3598,
-      "sha256": "1e7a61d0ed4df0c5eabf190a53d700399be69164b10a2a9ad515edd4412dc6b1"
+      "sha256": "1574ed9ab929e6749ce71ac54bc2ad9484056e8d2d0b865e827a0117060d18d0"
     },
     "godot/project.godot": {
       "bytes": 1046,
-      "sha256": "2d6c4adad67a4810681fabbb6d0db3ac0725e3d4e177be0bb39ec56f19572d63"
-    },
-    "godot/scripts/coastal_town.gd": {
-      "bytes": 10430,
-      "sha256": "620110a60c69152234206bcf1ce8f71a384b2b1a284025a4574b364fcfcf0bbf"
-    },
-    "godot/scripts/coastal_town.gd.uid": {
-      "bytes": 20,
-      "sha256": "10e4985d569d26ea6096f873e03033f4eb954599008adc6ebcfb853becb64bef"
-    },
-    "godot/scripts/g07_validation.gd": {
-      "bytes": 14853,
-      "sha256": "29dad6467c3d5afa9d6f1f0d4016e37a82293b80087fd3bd7aea940315508a63"
+      "sha256": "a4efe7ae90e67d77dc60351bdc94ee118717da1bcfe111f78b1a4800f7d270aa"
     },
     "godot/scripts/g08_validation.gd": {
-      "bytes": 9871,
-      "sha256": "450efdf26a4dc07bbeff39b7c8e477802857f6c860531198da4115eb3fa9ade5"
-    },
-    "godot/scripts/g08_validation.gd.uid": {
-      "bytes": 20,
-      "sha256": "ab54ed6d7cdaaa466e6d771de813c225cfa798c09160349d50aee0ec2f93cebc"
+      "bytes": 10390,
+      "sha256": "894384a9930d6a8c920702915a8b8da5e287717950a63dea80b58760273b3678"
     },
     "godot/scripts/life_loop_ui.gd": {
-      "bytes": 22627,
-      "sha256": "9a4c9a86edd8639399b379cb30dc77c3e292d0f73ac2cf50462894816d06b89d"
-    },
-    "godot/scripts/luminaire_system.gd": {
-      "bytes": 20132,
-      "sha256": "f3cebf62edece9fced222d73d2e1c56c057e58311bf0ca421927c168eedc1fd0"
+      "bytes": 24699,
+      "sha256": "9ea39cda710dfaafa167737831542bdcfe03d1ec1a1074d9a9a85343a9f11f1e"
     },
     "godot/scripts/main.gd": {
-      "bytes": 64643,
-      "sha256": "39f2e9ea5e285c0f405aae1b4348e755fe8f44322e2069abc34c20fd2186414a"
+      "bytes": 66040,
+      "sha256": "282dbff4f973b1bf74a8e44488789b914bd06b7b958d7657585b36281fe32d04"
     },
-    "godot/scripts/reef_water.gd": {
-      "bytes": 7639,
-      "sha256": "cddc435eae25c2d7882f0a1c65ed41ddbcf06b0b660b4ea5ca10dc61870e9374"
+    "godot/scripts/resident_actor.gd": {
+      "bytes": 4644,
+      "sha256": "df374b3ddb313e6c6571d721a2af661eaa7bba362806117748bad6efd1a852cd"
     },
-    "godot/scripts/shore_foraging.gd": {
-      "bytes": 18297,
-      "sha256": "e6a60486687f633461257cf55d928b0c06d30a13bddf6098ab2358d320f94f4f"
+    "godot/scripts/resident_actor.gd.uid": {
+      "bytes": 19,
+      "sha256": "e2b8b698e52f43a624c5bff1c99f4068277a1ba01807345e5f1c78c3198e0dea"
     },
-    "godot/scripts/world_loader.gd": {
-      "bytes": 64106,
-      "sha256": "100255030f0b0571ef52b61a467884a8583db9c18c9482f309f003f3fabef8f2"
+    "godot/scripts/resident_life.gd": {
+      "bytes": 10997,
+      "sha256": "48fda2402832e07b134d368f722aa4753a96fac294f7aa13d495804c4729d0b2"
     },
-    "godot/shaders/coastal_ocean.gdshader": {
-      "bytes": 8067,
-      "sha256": "74d79d6a3a66cdd4fac2fff95d528d20407f397f0118c533628b3f1ec039dc28"
-    },
-    "godot/shaders/coastal_terrain.gdshader": {
-      "bytes": 4962,
-      "sha256": "4a57d650c2cdd20bfc5c138accdb9ec298a4f1a99477ca1dda7185bf2f236754"
-    },
-    "godot/shaders/rain_drops.gdshader": {
-      "bytes": 3248,
-      "sha256": "114c1a0f6ae0af5255110200ca42f34eb8c230841a58115cdc2773ded2536776"
-    },
-    "godot/shaders/reef_substrate.gdshader": {
-      "bytes": 2269,
-      "sha256": "b55f898fa92e65c286ea2b6873e8ce21d7b3d0d912ca8ee2ac53e106c0c074da"
+    "godot/scripts/resident_life.gd.uid": {
+      "bytes": 20,
+      "sha256": "e0f1a1c1272f3e6d93265f041b9d3b1e43fba36d97ad4444af00b17bd686b236"
     },
     "handoff/REVIEW.md": {
-      "bytes": 1347,
-      "sha256": "a1b735908dde87a921e3eda5044006c025624b5a57725bd9845104fe925056ad"
+      "bytes": 1188,
+      "sha256": "25bbbb4462bee12c8ecc072e46f447bf93026a798f6b5c588dd184142855f660"
     },
-    "handoff/TE-G08_RESUME.md": {
-      "bytes": 5657,
-      "sha256": "cb170d660d7b3e188a363ad22c9879ab589ecfdb1f953a5d31160d692f4a04b2"
+    "handoff/TE-G09_RESUME.md": {
+      "bytes": 3841,
+      "sha256": "1ec7c912dcc10330e6d91eaee4843946dc557984ed77aca1ff0e75feadf59f0b"
     },
     "handoff/review.json": {
-      "bytes": 2741,
-      "sha256": "e84749529ed02f8984958f0a0537605e484d42e6f4c76fbe992da727bae2097d"
+      "bytes": 2582,
+      "sha256": "f2d90b4378a2e0e65b17d171cedc248a5a0247252c03165dc857ba1a60df0a8f"
     },
-    "handoff/screenshots/te-g08/01-continuous-coastal-street.jpg": {
-      "bytes": 232099,
-      "sha256": "a0a5cbb3d46f49572b4e0b2ef8ac19755ab7097bc51d9490d9ba33bc06607910"
+    "handoff/screenshots/te-g09/01-district-and-fisher.jpg": {
+      "bytes": 150812,
+      "sha256": "98b2806e01f7a6defecd14f0f67a92997c4708b4c7219a5c2053d9e04ad8685f"
     },
-    "handoff/screenshots/te-g08/02-buildings-and-counter.jpg": {
-      "bytes": 123497,
-      "sha256": "d8856f5e0962a5a35eacb5dfa61b9b0bd90707fb71a36b4ed82607fba32f0a6a"
+    "handoff/screenshots/te-g09/02-keepers-and-dialogue.jpg": {
+      "bytes": 122881,
+      "sha256": "c420dee6060c1e5bd24ca218c7e6a20b16d48170a83ed6d4f73ea1ab3f26c861"
     },
-    "handoff/screenshots/te-g08/03-t01-wharf-and-dinghy.jpg": {
-      "bytes": 114559,
-      "sha256": "8e4431ab46005883f5b7c741d44ae7c76e7e138ac1a11c44f536005aa05b3537"
+    "handoff/screenshots/te-g09/03-resident-public-door.jpg": {
+      "bytes": 270326,
+      "sha256": "86e6bd03b7ad6099d019fd47d7c1d81c50a6a11247db3e43c8ace58399b48627"
     },
-    "handoff/screenshots/te-g08/04-reef-material-comparison.jpg": {
-      "bytes": 207205,
-      "sha256": "f9932c29f7d0bd1a2db757a1c93a74203b1a821d88434641fb374e1f8a5e3d40"
+    "handoff/screenshots/te-g09/04-optional-reef-quest.jpg": {
+      "bytes": 358490,
+      "sha256": "fa41b7dd8bede98c39b8b486167ec564c063cdf56c57cba12a6abee4afe1477b"
     },
-    "handoff/screenshots/te-g08/05-rain-street-and-home-save.jpg": {
-      "bytes": 130760,
-      "sha256": "2b0fe6a5524df395a07044751062be86bb5f317dc24e718295f6655e584cb426"
+    "handoff/screenshots/te-g09/05-rain-and-restart.jpg": {
+      "bytes": 139411,
+      "sha256": "05d5c55df9a26b3e29dc6eaf942c5d190fa1873bfa71d34f628e216b69826549"
     },
-    "tools/godot/recover_g08_coast.mjs": {
-      "bytes": 3733,
-      "sha256": "28b006307a1a1293f06ba3f96ecd1b47f6c8d0b14b7186ba309d9fd7482e5205"
+    "tools/godot/prepare_g09_residents.py": {
+      "bytes": 5076,
+      "sha256": "a37be7500bed5ab63b37bafc70e1eededf9fc766978cad09155540162dae7e83"
     },
-    "tools/godot/recover_g08_transit_maps.py": {
-      "bytes": 1635,
-      "sha256": "24645ca23b92f36a47cb5e6893a7e85f1ea739677fa71b11bda1684b317d3cc4"
+    "tools/godot/verify_g07_safety.gd": {
+      "bytes": 10958,
+      "sha256": "5acc10fed1d2549cac9a222b85c7df957d14dc146463401a5935a4f9090ff42e"
     },
     "tools/godot/verify_g08_closeout.gd": {
-      "bytes": 3068,
-      "sha256": "bf14d568c412122442d26814df8c2a96866b90d401b0895be306b2ad4693de0b"
+      "bytes": 2168,
+      "sha256": "d31eb020e1e5ef9f68c1864c331a6910d769b5a03d0dd0dc86c717f496825ef8"
     },
-    "tools/godot/verify_g08_invariants.gd": {
-      "bytes": 5442,
-      "sha256": "ab7f51149548e03ed2e485bd3eb82b11de5fee33592c110be140271e2351bb1d"
+    "tools/godot/verify_g09_residents.gd": {
+      "bytes": 10658,
+      "sha256": "121f17fbb93aac492d6db769e9a2f922c416b4d3126e42f863d8cd6147149199"
     }
   }
 }

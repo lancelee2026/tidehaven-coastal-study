@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+G07 Reef Canyon mounted: 113 bank, bed and ecology nodes
+TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=3303 gpu=Apple M4 (Apple9)
+G07_STEP district_loaded { "pass": true, "pos": [-5.03000020980835, 2.6800000667572, -0.9200000166893], "world": "town", "water": 0, "elapsed_ms": 0.014, "mount_ms": 3103.665 }
+G07_STEP reef_loaded { "pass": true, "pos": [-5.03000020980835, 2.6800000667572, -0.9200000166893], "world": "town", "water": 0, "elapsed_ms": 0.197, "mount_ms": 3103.665 }
+G07_STEP front_door_used { "pass": true, "pos": [-6.46234273910522, 2.6800000667572, -1.14564299583435], "world": "town", "water": 0, "elapsed_ms": 551.266, "mount_ms": 3103.665 }
+G07_STEP left_default_house { "pass": true, "pos": [-6.59918975830078, 2.43745303153992, 3.86018133163452], "world": "town", "water": 0, "elapsed_ms": 2382.96, "mount_ms": 3103.665 }
+G07_STEP walked_along_street { "pass": true, "pos": [3.45679664611816, 2.89684247970581, -5.7545690536499], "world": "town", "water": 0, "elapsed_ms": 8434.51, "mount_ms": 3103.665 }
+G07_STEP cafe_entered { "pass": true, "pos": [1.75011324882507, 3.25019025802612, -15.0998659133911], "world": "town", "water": 0, "elapsed_ms": 13385.227, "mount_ms": 3103.665 }
+G07_STEP cafe_left { "pass": true, "pos": [5.22710561752319, 3.25026726722717, -15.1000032424927], "world": "town", "water": 0, "elapsed_ms": 14832.343, "mount_ms": 3103.665 }
+G07_STEP headed_to_lighthouse { "pass": true, "pos": [4.80017566680908, 3.73557376861572, -30.9856643676758], "world": "town", "water": 0, "elapsed_ms": 20516.809, "mount_ms": 3103.665 }
+G07_STEP first_fisher_dialogue { "pass": true, "pos": [4.59881496429443, 3.02112245559692, -23.0839862823486], "world": "town", "water": 0, "elapsed_ms": 23832.331, "mount_ms": 3103.665 }
+G07_STEP optional_refusal { "pass": true, "pos": [4.59881496429443, 3.02112245559692, -23.0839862823486], "world": "town", "water": 0, "elapsed_ms": 24082.234, "mount_ms": 3103.665 }
+G07_STEP accept_optional_quest { "pass": true, "pos": [4.59881496429443, 3.02112245559692, -23.0839862823486], "world": "town", "water": 0, "elapsed_ms": 24631.846, "mount_ms": 3103.665 }
+G07_STEP dock_reached { "pass": true, "pos": [8.07428646087646, 1.62949168682098, -23.7998561859131], "world": "town", "water": 0, "elapsed_ms": 26348.639, "mount_ms": 3103.665 }
+G07_STEP dock_traversed { "pass": true, "pos": [14.8540067672729, 0.20324146747589, -23.7999973297119], "world": "town", "water": 0, "elapsed_ms": 28730.92, "mount_ms": 3103.665 }
+G07_STEP walked_onto_open_boat { "pass": true, "pos": [16.8856792449951, 0.10835868120193, -23.7999973297119], "world": "town", "water": 0, "elapsed_ms": 29648.721, "mount_ms": 3103.665 }
+G07_STEP entered_water_from_harbor { "pass": true, "pos": [19.9426116943359, -0.34619772434235, -23.7999973297119], "world": "town", "water": 1, "elapsed_ms": 30799.082, "mount_ms": 3103.665 }
+G07_STEP dived { "pass": true, "pos": [38.0393295288086, -1.58266842365265, 10.7030849456787], "world": "town", "water": 2, "elapsed_ms": 42481.782, "mount_ms": 3103.665 }
+G07_STEP once_reef_canyon_conch_01 { "pass": true, "pos": [37.8335418701172, -2.78281402587891, 10.9598093032837], "world": "town", "water": 2, "elapsed_ms": 43330.666, "mount_ms": 3103.665 }
+G07_STEP once_reef_canyon_cucumber_01 { "pass": true, "pos": [39.5844535827637, -3.02006483078003, 8.6270866394043], "world": "town", "water": 2, "elapsed_ms": 44782.023, "mount_ms": 3103.665 }
+G07_STEP catch_value { "pass": true, "pos": [39.5844535827637, -3.02006483078003, 8.6270866394043], "world": "town", "water": 2, "elapsed_ms": 44782.231, "mount_ms": 3103.665 }
+G07_STEP returned_ashore { "pass": true, "pos": [3.12255716323853, 0.1894598454237, 10.20046043396], "world": "town", "water": 0, "elapsed_ms": 59600.266, "mount_ms": 3103.665 }
+G08 blocked before (-0.6, 0.0, 3.65) at (-5.065834, 2.449987, 4.137407)

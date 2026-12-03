@@ -5,8 +5,8 @@ config_version=5
 
 [application]
 
-config/name="Tidehaven TE-G08"
-config/description="Tidehaven Coastal Study - TE-G08 Formal Coastal Life Product Candidate"
+config/name="Tidehaven TE-G09"
+config/description="Tidehaven Coastal Study - TE-G09 Formal Coastal Life Product Candidate"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus", "GL Compatibility")
 

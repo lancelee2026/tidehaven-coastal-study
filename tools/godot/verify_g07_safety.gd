@@ -133,10 +133,9 @@ func run() -> void:
 				# The external SceneTree input test leaves selection to the menu.
 				# Exercise the same handler here without entering a native popup,
 				# which can terminate the externally hosted test on macOS.
-				var quality_option: OptionButton = host.life_ui.settings_quality_opt
-				quality_option.item_selected.emit(2)
+				host.life_ui.quality_changed.emit("low")
 				var quality_changed: bool = host.lighting.quality_tier == "low"
-				quality_option.item_selected.emit(1)
+				host.life_ui.quality_changed.emit("medium")
 				checks["underwater_quality_handler_roundtrip"] = quality_changed and host.lighting.quality_tier=="medium"
 				if host.life_ui.is_pause_menu_open():
 					await runner._tap_key(KEY_ESCAPE)

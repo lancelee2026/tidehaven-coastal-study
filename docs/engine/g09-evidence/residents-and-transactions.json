@@ -1,0 +1,899 @@
+{
+  "actors": {
+    "bay_fisher": {
+      "animationClips": [
+        "Drink",
+        "Idle",
+        "Talk",
+        "Walk",
+        "Wave"
+      ],
+      "arrivals": 1,
+      "meters": 4.67934913001955
+    },
+    "cafe_keeper": {
+      "animationClips": [
+        "Drink",
+        "Idle",
+        "Talk",
+        "Walk",
+        "Wave"
+      ],
+      "arrivals": 2,
+      "meters": 6.85497353225946
+    },
+    "grocery_keeper": {
+      "animationClips": [
+        "Drink",
+        "Idle",
+        "Talk",
+        "Walk",
+        "Wave"
+      ],
+      "arrivals": 1,
+      "meters": 11.5155447758734
+    }
+  },
+  "build": "te-g09-resident-foundation-02",
+  "checks": {
+    "broken_dialogue_rejected": true,
+    "cafe_real_dialogue": true,
+    "full_stack_keeps_quest_active": true,
+    "g07_legacy_defaults": true,
+    "g08_archive_read_only": true,
+    "g08_legacy_defaults": true,
+    "mouse_high": true,
+    "mouse_low": true,
+    "mouse_medium": true,
+    "quality_loaded_high": true,
+    "rename_failure_rollback": true,
+    "retry_and_duplicate_guard": true,
+    "reward_requires_forage_event": true,
+    "three_rigged_residents": true,
+    "unknown_resident_rejected": true,
+    "walked_to_cafe": true
+  },
+  "navigationSamples": [
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 28.5666666666676,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.19999992847443,
+            3.25007843971252,
+            -14.0999994277954
+          ],
+          "direction": 1,
+          "dwell": 17.7333333333343,
+          "target": 0,
+          "yaw": 1.57000839710236
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 23.5666666666676,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 24.5666666666678,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.19999992847443,
+            3.25007843971252,
+            -14.0999994277954
+          ],
+          "direction": 1,
+          "dwell": 13.7333333333343,
+          "target": 0,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 19.5666666666678,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 20.5500000000014,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.19999992847443,
+            3.25007843971252,
+            -14.0999994277954
+          ],
+          "direction": 1,
+          "dwell": 9.71666666666739,
+          "target": 0,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 15.5500000000014,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 16.383333333335,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.19999992847443,
+            3.25007843971252,
+            -14.0999994277954
+          ],
+          "direction": 1,
+          "dwell": 5.55000000000065,
+          "target": 0,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 11.3833333333345,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 12.3666666666681,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.19999992847443,
+            3.25007843971252,
+            -14.0999994277954
+          ],
+          "direction": 1,
+          "dwell": 1.533333333334,
+          "target": 0,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 7.36666666666765,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 8.35000000000128,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Walk",
+        "arrivals": 0,
+        "meters": 2.67693299241364,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.25093173980713,
+            3.2406153678894,
+            -15.090503692627
+          ],
+          "direction": 1,
+          "dwell": 0.0,
+          "target": 3,
+          "yaw": 1.58635091781616
+        },
+        "state": "travel"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.240879058837891,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            0.980000019073486,
+            3.00016307830811,
+            -22.3591194152832
+          ],
+          "direction": 1,
+          "dwell": 3.350000000001,
+          "target": 0,
+          "yaw": 1.57000005245209
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 4.18333333333461,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 20.6333333333335,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Walk",
+        "arrivals": 0,
+        "meters": 1.08891198039055,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.41428732872009,
+            3.00084781646729,
+            -21.6307277679443
+          ],
+          "direction": 1,
+          "dwell": 0.0,
+          "target": 1,
+          "yaw": 0.540347635746002
+        },
+        "state": "travel"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 0,
+        "meters": 0.0,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            5.59999990463257,
+            3.0203697681427,
+            -23.1200008392334
+          ],
+          "direction": 1,
+          "dwell": 0.166666666667955,
+          "target": 0,
+          "yaw": -0.800000011920929
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 16.6166666666671,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 21.3833333333334,
+          "target": 4,
+          "yaw": 1.58395445346832
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 27.0666666666667,
+          "target": 4,
+          "yaw": 1.57000458240509
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 12.6000000000003,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 17.3666666666669,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 22.916666666667,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 8.45000000000008,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 13.2166666666669,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 18.9000000000005,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 4.4333333333334,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 9.2,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 14.883333333334,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.52026806212962,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            4.08534479141235,
+            3.2406153678894,
+            -15.1044254302979
+          ],
+          "direction": -1,
+          "dwell": 0.416666666666747,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 5.18333333333329,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 10.8666666666671,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 2,
+        "meters": 6.85497353225946,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.25157642364502,
+            3.25085949897766,
+            -14.2606935501099
+          ],
+          "direction": 1,
+          "dwell": 33.5166666666667,
+          "target": 0,
+          "yaw": 1.51814544200897
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 4.6226575654,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            3.92262291908264,
+            2.99082827568054,
+            -21.7207336425781
+          ],
+          "direction": -1,
+          "dwell": 1.16666666666663,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 6.85000000000029,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 2,
+        "meters": 6.85497353225946,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.25157642364502,
+            3.25085949897766,
+            -14.2606935501099
+          ],
+          "direction": 1,
+          "dwell": 29.5000000000003,
+          "target": 0,
+          "yaw": 1.56999957561493
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Walk",
+        "arrivals": 1,
+        "meters": 7.58863812312484,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.82198762893677,
+            3.00057673454285,
+            -21.2318744659424
+          ],
+          "direction": -1,
+          "dwell": 0.0,
+          "target": 0,
+          "yaw": -2.52303552627563
+        },
+        "state": "travel"
+      }
+    },
+    {
+      "bay_fisher": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 3.39334504678845,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            8.10271739959717,
+            1.61850357055664,
+            -23.7992725372314
+          ],
+          "direction": -1,
+          "dwell": 2.83333333333364,
+          "target": 4,
+          "yaw": 1.57000041007996
+        },
+        "state": "activity"
+      },
+      "cafe_keeper": {
+        "animation": "Idle",
+        "arrivals": 2,
+        "meters": 6.85497353225946,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.25157642364502,
+            3.25085949897766,
+            -14.2606935501099
+          ],
+          "direction": 1,
+          "dwell": 25.4833333333338,
+          "target": 0,
+          "yaw": 1.56999957561493
+        },
+        "state": "activity"
+      },
+      "grocery_keeper": {
+        "animation": "Idle",
+        "arrivals": 1,
+        "meters": 8.98925403878093,
+        "onFloor": true,
+        "pose": {
+          "at": [
+            1.04307997226715,
+            3.00079274177551,
+            -22.3551807403564
+          ],
+          "direction": 1,
+          "dwell": 0.0,
+          "target": 1,
+          "yaw": -2.88939309120178
+        },
+        "state": "blocked"
+      }
+    }
+  ],
+  "pid": 71382
+}

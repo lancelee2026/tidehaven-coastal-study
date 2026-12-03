@@ -57,6 +57,19 @@ func _visit(role: String, go_inside: bool = true) -> bool:
 		await _walk(inside,.32,6.0)
 	return town.building_at(host.player.global_position) == id
 
+func _town_before_dive() -> bool:
+	return true
+
+func _town_after_reef() -> bool:
+	return true
+
+func _inventory_placement_button(item_id: String) -> Button:
+	var item_name: String = host.inventory.get_def(item_id).get("name", item_id)
+	for row in host.life_ui.inv_items_box.get_children():
+		if row is HBoxContainer and row.get_child(0) is Label and row.get_child(0).text.begins_with(item_name + " ×"):
+			return _button(row,"选择摆放")
+	return null
+
 func _town_life() -> void:
 	var town = host.worlds.town
 	if not _mark("district_loaded",town != null and town.records.has("east_wharf_dinghy")):
@@ -76,7 +89,7 @@ func _town_life() -> void:
 		return
 	await _aim_player_via_mouse_motion(Vector3(4.7,9.1,-33.7),6)
 	await _shot("03-lighthouse")
-	if not await _follow([Vector3(5.18,0,-27),Vector3(5.18,0,-23.8)]) or not _mark("dock_reached",await _follow(RAMP)):
+	if not await _follow([Vector3(5.18,0,-27),Vector3(5.18,0,-23.8)]) or not await _town_before_dive() or not _mark("dock_reached",await _follow(RAMP)):
 		await _shot("ramp-failure")
 		return
 	if not _mark("dock_traversed",await _walk(Vector3(15.2,0,-23.8),.42,10.0)):
@@ -119,7 +132,7 @@ func _town_life() -> void:
 	await _follow([Vector3(12,0,10.1), Vector3(3.2,0,10.2)])
 	if not _mark("returned_ashore",host.player.water_mode == host.player.WaterMode.LAND):
 		return
-	if not await _follow([Vector3(-4.0,0,6.5),Vector3(-6.61,0,4.08),STREET[0],STREET[1],STREET[2]]) or not _mark("grocery_entered",await _visit("grocery")):
+	if not await _follow([Vector3(-4.0,0,6.5),Vector3(-6.61,0,4.08),STREET[0],STREET[1],STREET[2]]) or not await _town_after_reef() or not _mark("grocery_entered",await _visit("grocery")):
 		return
 	var trade_aim: Vector3 = host.foraging.interact_zones[0]["pos"]
 	await _walk(town.local_to_world("grocery_harbor",Vector3(-1.1,0,.50)),.30,5.0)
@@ -148,7 +161,7 @@ func _town_life() -> void:
 	await _walk(Vector3(-5.10,0,-0.92),.42,5)
 	await _tap_key(KEY_I)
 	await _wait_frames(10)
-	await _click(_button(host.life_ui.inv_items_box,"选择摆放"))
+	await _click(_inventory_placement_button("lamp_table_ceramic"))
 	await _aim_player_via_mouse_motion(Vector3(-4.35,2.68,-1.45),8)
 	await _tap_key(KEY_E)
 	var lamps := _owned_lamps()

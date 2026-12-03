@@ -1,0 +1,54 @@
+{
+  "build": "te-g09-resident-foundation-02",
+  "runtimeSourceCommit": "ef7b03a5ee78f4750c9738235a4ab6f8ddd0fffa",
+  "localArtifacts": {
+    "releasePck": {
+      "path": "dist/g09-v2/Tidehaven-TE-G09-macOS.app/Contents/Resources/Tidehaven TE-G09.pck",
+      "sha256": "3ab39f143def72faadfeb1d313487fcf8c5cffccd464fa97e4a851392a4b7ef4",
+      "bytes": 249593892
+    },
+    "releaseBinary": {
+      "path": "dist/g09-v2/Tidehaven-TE-G09-macOS.app/Contents/MacOS/Tidehaven TE-G09",
+      "sha256": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd",
+      "bytes": 170132160
+    },
+    "windowsRelease": {
+      "path": "dist/g09-v2/Tidehaven-TE-G09-Windows.exe",
+      "sha256": "172a1f656cfa69e31014ccb53ff228f090975c9a8cc03d36db8b6f414c17d0a3",
+      "bytes": 358862384
+    },
+    "video": {
+      "path": "dist/g09-v2/TE-G09-连续居民水陆任务.mp4",
+      "sha256": "96aad13148d661156684049c6a51434f5b0c95890163691e34faa22d412b7adb",
+      "bytes": 42808400
+    }
+  },
+  "publicJPEGs": [
+    {
+      "path": "handoff/screenshots/te-g09/01-district-and-fisher.jpg",
+      "sha256": "98b2806e01f7a6defecd14f0f67a92997c4708b4c7219a5c2053d9e04ad8685f",
+      "bytes": 150812
+    },
+    {
+      "path": "handoff/screenshots/te-g09/02-keepers-and-dialogue.jpg",
+      "sha256": "c420dee6060c1e5bd24ca218c7e6a20b16d48170a83ed6d4f73ea1ab3f26c861",
+      "bytes": 122881
+    },
+    {
+      "path": "handoff/screenshots/te-g09/03-resident-public-door.jpg",
+      "sha256": "86e6bd03b7ad6099d019fd47d7c1d81c50a6a11247db3e43c8ace58399b48627",
+      "bytes": 270326
+    },
+    {
+      "path": "handoff/screenshots/te-g09/04-optional-reef-quest.jpg",
+      "sha256": "fa41b7dd8bede98c39b8b486167ec564c063cdf56c57cba12a6abee4afe1477b",
+      "bytes": 358490
+    },
+    {
+      "path": "handoff/screenshots/te-g09/05-rain-and-restart.jpg",
+      "sha256": "05d5c55df9a26b3e29dc6eaf942c5d190fa1873bfa71d34f628e216b69826549",
+      "bytes": 139411
+    }
+  ],
+  "windowsRuntime": "NOT_RUN"
+}

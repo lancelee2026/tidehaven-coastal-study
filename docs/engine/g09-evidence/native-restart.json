@@ -1,0 +1,54 @@
+{
+  "build": "te-g09-resident-foundation-02",
+  "checks": {
+    "duplicate_claim_rejected": {
+      "elapsed_ms": 1862.446,
+      "mount_ms": 3523.795,
+      "pass": true,
+      "pos": [
+        -5.45800018310547,
+        2.6800000667572,
+        -1.04299998283386
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "fisher_relationship_restored": {
+      "elapsed_ms": 1862.365,
+      "mount_ms": 3523.795,
+      "pass": true,
+      "pos": [
+        -5.45800018310547,
+        2.6800000667572,
+        -1.04299998283386
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "quest_reward_unique": {
+      "elapsed_ms": 1862.244,
+      "mount_ms": 3523.795,
+      "pass": true,
+      "pos": [
+        -5.45800018310547,
+        2.6800000667572,
+        -1.04299998283386
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "same_single_lamp": {
+      "elapsed_ms": 1862.409,
+      "mount_ms": 3523.795,
+      "pass": true,
+      "pos": [
+        -5.45800018310547,
+        2.6800000667572,
+        -1.04299998283386
+      ],
+      "water": 0,
+      "world": "town"
+    }
+  },
+  "pid": 72717
+}

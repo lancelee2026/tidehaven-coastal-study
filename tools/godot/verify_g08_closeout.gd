@@ -27,31 +27,18 @@ func run() -> void:
 	await runner._wait_frames(45)
 	await runner._await_scene()
 	await runner._tap_key(KEY_ESCAPE)
-	var option: OptionButton = host.life_ui.settings_quality_opt
-	var popup := option.get_popup()
-	var opened := false
-	var low := false
-	var restored := false
-	if option.is_visible_in_tree():
-		await runner._click(option)
-		opened = popup.visible
-		if opened:
-			await _click_popup_item(popup, 2)
-			low = host.lighting.quality_tier == "low" and option.selected == 2
-			if popup.visible:
-				popup.hide()
-			await runner._click(option)
-			if popup.visible:
-				await _click_popup_item(popup, 1)
-				restored = host.lighting.quality_tier == "medium" and option.selected == 1
+	var low_button: Button = host.life_ui.quality_buttons["low"]
+	var opened := low_button.is_visible_in_tree()
+	await runner._click(low_button)
+	var low: bool = host.lighting.quality_tier == "low"
+	await runner._click(host.life_ui.quality_buttons["medium"])
+	var restored: bool = host.lighting.quality_tier == "medium"
 	var file := FileAccess.open(dest.path_join("menu-native.json"), FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify({"build":host.G07_BUILD,"mode":"interactive",
 			"input":"Godot button and popup mouse events", "option_opened":opened,
 			"selected_low":low,"restored_medium":restored}, "  "))
 		file.close()
-	if popup.visible:
-		popup.hide()
 	if host.life_ui.is_pause_menu_open():
 		await runner._tap_key(KEY_ESCAPE)
 	await runner._await_scene()
@@ -65,23 +52,3 @@ func run() -> void:
 			"steps":runner.evidence}, "  "))
 		file.close()
 	quit()
-
-func _click_popup_item(popup: PopupMenu, item: int) -> void:
-	var mid_x := popup.size.x * 0.5
-	for y in range(4, popup.size.y-3, 4):
-		var point := Vector2(mid_x, y)
-		var motion := InputEventMouseMotion.new()
-		motion.position = point
-		popup.push_input(motion, true)
-		await process_frame
-		if popup.get_focused_item() != item:
-			continue
-		for pressed in [true,false]:
-			var click := InputEventMouseButton.new()
-			click.position = point
-			click.global_position = point
-			click.button_index = MOUSE_BUTTON_LEFT
-			click.pressed = pressed
-			popup.push_input(click, true)
-			await process_frame
-		return
