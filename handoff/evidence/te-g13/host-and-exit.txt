@@ -1,0 +1,10 @@
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=35717219)	100%; charged; 0:00 remaining present: true
+21:15  1 user, load averages: 2.85 2.26 2.26
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

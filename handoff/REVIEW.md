@@ -1,5 +1,16 @@
-# TE-G12-SPACE-B · BLOCKED
+# TE-G13 · PARTIAL，独立 QA 完成
 
-整体 PARTIAL。原生雨夜 5 秒同位对照中，A 48.69 FPS，A+B 48.61 FPS，恢复 A 49.63 FPS。61 个 UV2 网格全部匹配。保留 SDFGI 时未见净收益。全视图关闭后门外邻区变暗，恢复时出现 69 ms 单帧。B 停在实验阶段，未进入独立 QA。默认沿用 C.0.1，A 的正式咖啡馆门禁仍 FAIL。
+M4、Godot 4.7.2 Forward+ Metal，源码 `5451efb`。G12-A + FSR 2 0.77，3D 内部 1478×831，输出 1920×1080。原生历史咖啡馆门禁仍 FAIL，0.67 性能 NOT_RUN。
 
-[接力与复现](TE-G12_SPACE_RESUME.md) · [原始数据](evidence/te-g12b) · [A](screenshots/te-g12b/A.jpg) · [混合光](screenshots/te-g12b/B.jpg) · [居民](screenshots/te-g12b/face.jpg) · [邻区 GI 开](screenshots/te-g12b/neighbor_on.jpg) · [邻区 GI 关](screenshots/te-g12b/neighbor_off.jpg)
+| 0.77 正式样本 | FPS | P95 ms | 实绘帧 | 门禁 |
+|---|---:|---:|---:|---|
+| 咖啡馆雨夜 1 | 52.94 | 20.910 | 1589 | PASS |
+| 咖啡馆雨夜 2 | 54.17 | 20.110 | 1626 | PASS |
+| 小屋带猫雨夜 1 | 55.46 | 19.503 | 1664 | PASS |
+| 小屋带猫雨夜 2 | 55.22 | 19.731 | 1657 | PASS |
+| 小屋带猫与自购灯雨夜 | 50.87 | 21.157 | 1527 | PASS |
+| 晴天全浸浅礁 | 60.00 | 18.217 | 1801 | PASS |
+
+性能门禁 6/6 PASS，菜单、恢复原生和隔离档兼容 PASS。动态视觉 PARTIAL。键鼠进出咖啡馆、回头看窗、潜入浅礁和雨夜手电均实跑。连帧中雨窗、居民边缘、椅腿、海草和焦散可辨，未见明显长拖影。
+
+[接力与复现](TE-G13_RESUME.md) · [原始帧时间](evidence/te-g13) · [实机 JPEG](screenshots/te-g13)

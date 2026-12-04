@@ -33,6 +33,15 @@ var is_compatibility_renderer: bool = false
 var web_lightmap_enabled: bool = false
 var lightmap_gi_node: LightmapGI = null
 var lightmap_data_by_weather: Dictionary = {}
+const UPSAMPLING_QUALITY := 0.77
+const UPSAMPLING_FALLBACK := 0.67
+
+var upsampling_enabled := false
+var upsampling_scale := UPSAMPLING_QUALITY
+var _fsr2_active := false
+var _previous_scaling_mode: Viewport.Scaling3DMode
+var _previous_taa := false
+
 var quality_tier: String = "medium" # TE-G04/G05 recommended default: 1080p Medium / 720p High
 var lock_exposure: bool = false
 var sdfgi_flush_on_weather: bool = false # C0 ablated: toggling SDFGI off/on caused 50ms spikes; keep false unless night-residual requires flush!
@@ -218,14 +227,41 @@ func set_quality_tier(tier: String) -> void:
 	quality_tier = tier
 	_apply_quality_and_gi()
 
+func supports_upsampling() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus" and RenderingServer.get_rendering_device() != null
+
+
+func set_upsampling_enabled(enabled: bool) -> void:
+	upsampling_enabled = enabled and supports_upsampling()
+	_apply_render_resolution()
+
+
+func _apply_render_resolution() -> void:
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var use_fsr2 := upsampling_enabled and quality_tier == "medium"
+	# Reconfigure Godot's render buffers only on an actual mode transition.
+	if use_fsr2 and not _fsr2_active:
+		_previous_scaling_mode = vp.scaling_3d_mode
+		_previous_taa = vp.use_taa
+		vp.use_taa = false
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	elif _fsr2_active and not use_fsr2:
+		vp.scaling_3d_mode = _previous_scaling_mode
+		vp.use_taa = _previous_taa
+	_fsr2_active = use_fsr2
+
+	var low_scale := quality_tier == "low" if is_compatibility_renderer else quality_tier not in ["medium", "high"]
+	vp.scaling_3d_scale = upsampling_scale if use_fsr2 else (0.75 if low_scale else 1.0)
+	vp.msaa_3d = Viewport.MSAA_2X if quality_tier == "high" else Viewport.MSAA_DISABLED
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if use_fsr2 or quality_tier == "high" else Viewport.SCREEN_SPACE_AA_FXAA
+
+
 func _apply_quality_and_gi() -> void:
-	var vp = get_viewport()
+	_apply_render_resolution()
 	if is_compatibility_renderer:
 		# WebGL2 / Compatibility explicit capability fallback: NO SDFGI, NO SSIL, NO SSAO, NO auto-exposure!
-		if vp:
-			vp.scaling_3d_scale = 1.0 if quality_tier != "low" else 0.75
-			vp.msaa_3d = Viewport.MSAA_2X if quality_tier == "high" else Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality_tier != "high" else Viewport.SCREEN_SPACE_AA_DISABLED
 		env_res.sdfgi_enabled = false
 		env_res.ssil_enabled = false
 		env_res.ssao_enabled = false
@@ -242,29 +278,16 @@ func _apply_quality_and_gi() -> void:
 		return
 
 	if quality_tier == "high":
-		if vp:
-			vp.scaling_3d_scale = 1.0
-			vp.msaa_3d = Viewport.MSAA_2X
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 4
 		env_res.ssil_enabled = (gi_mode == "sdfgi")
 		env_res.ssao_enabled = true
 	elif quality_tier == "medium":
-		# Tuned for smooth 55-60+ fps at 1080p on Apple M4 while keeping full native 1080p sharpness + SDFGI + FXAA!
-		if vp:
-			vp.scaling_3d_scale = 1.0
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 3
 		env_res.ssil_enabled = false
 		env_res.ssao_enabled = true
 	else: # "low": native render scale 0.75 + FXAA + SDFGI 2 cascades
-		if vp:
-			vp.scaling_3d_scale = 0.75
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 		env_res.sdfgi_enabled = (gi_mode == "sdfgi")
 		env_res.sdfgi_cascades = 2
 		env_res.ssil_enabled = false

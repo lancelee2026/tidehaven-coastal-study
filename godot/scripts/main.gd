@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g12-space-a"
+const G07_BUILD := "te-g13-product-quality-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -130,6 +130,7 @@ func _ready() -> void:
 	var start_world := ""
 	var start_quality = "medium" # TE-G04 recommended default tier
 	var start_weather = "day"
+	var start_upsampling := "native"
 	var resident_limit := 3
 	for i in range(args.size()):
 		if OS.is_debug_build() and args[i] in ["--g07-input", "--g07-reload", "--g07-water-perf", "--g08-input", "--g08-reload", "--g08-street-perf", "--g08-reef-compare", "--g08-stress"]:
@@ -152,6 +153,7 @@ func _ready() -> void:
 			session_path = args[i + 1]
 		elif OS.is_debug_build() and args[i] == "--resident-count" and i + 1 < args.size(): resident_limit = clampi(int(args[i + 1]), 0, 3)
 		elif args[i] == "--world" and i + 1 < args.size(): start_world = args[i + 1]
+		elif args[i] == "--upsampling": start_upsampling = args[i + 1] if i + 1 < args.size() else ""
 		elif args[i] == "--quality" and i + 1 < args.size(): start_quality = args[i + 1]
 		elif args[i] == "--weather" and i + 1 < args.size(): start_weather = args[i + 1]
 		elif args[i] == "--cat" and i + 1 < args.size(): cat_enabled = (args[i + 1].to_lower() != "off")
@@ -172,6 +174,18 @@ func _ready() -> void:
 	residents.setup(self)
 	residents.actor_limit = 0 if OS.has_feature("web") else resident_limit
 	lighting.set_quality_tier(start_quality)
+	match start_upsampling:
+		"fsr2-77", "fsr2-67":
+			if lighting.supports_upsampling():
+				if start_upsampling == "fsr2-67":
+					lighting.upsampling_scale = lighting.UPSAMPLING_FALLBACK
+				lighting.set_upsampling_enabled(true)
+			else:
+				push_warning("FSR2 requires Forward+ with an active rendering device. Keeping the existing render scale.")
+		"native":
+			pass
+		_:
+			push_warning("Use --upsampling native, fsr2-77 or fsr2-67. Keeping the existing render scale.")
 	load_world(start_world, true)
 	lighting.set_weather(start_weather)
 	load_time_ms = Time.get_ticks_msec() - t0
@@ -487,6 +501,9 @@ func _setup_life_ui() -> void:
 	add_child(life_ui)
 	var has_s = FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")
 	life_ui.setup(inventory, lighting.quality_tier, audio_env.master_volume, audio_env.muted, has_s)
+	if lighting.supports_upsampling():
+		life_ui.enable_upsampling_setting(lighting.upsampling_enabled, lighting.upsampling_scale)
+		life_ui.upsampling_changed.connect(lighting.set_upsampling_enabled)
 	life_ui.place_item_requested.connect(func(iid: String):
 		active_place_item_id = iid
 		active_place_yaw_offset = 0.0
@@ -526,6 +543,7 @@ func _setup_life_ui() -> void:
 	life_ui.quit_game_requested.connect(request_game_exit)
 	life_ui.quality_changed.connect(func(tier: String):
 		lighting.set_quality_tier(tier)
+		life_ui.set_quality_display(lighting.quality_tier)
 		life_ui.show_toast("画质档位已切换为 " + tier)
 	)
 	life_ui.volume_changed.connect(func(vol: float, muted: bool):
@@ -1160,6 +1178,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				var tiers = ["high", "medium", "low"]
 				var nt = tiers[(tiers.find(lighting.quality_tier) + 1) % tiers.size()]
 				lighting.set_quality_tier(nt)
+				if life_ui != null: life_ui.set_quality_display(lighting.quality_tier)
 				if life_ui != null: life_ui.show_toast("画质档位：" + nt)
 			KEY_O:
 				if not dev_tools_enabled: return

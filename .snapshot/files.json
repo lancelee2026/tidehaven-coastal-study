@@ -1,83 +1,93 @@
 {
-  "branch": "te-g12/hybrid-indirect",
-  "sourceLocalCommit": "9f4766fea249a689eab0890e1e20e5eccd4a6a60",
-  "sourceRuntimeCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
-  "experimentCommit": "1d3441a05af75a5d095302128ae89efb2dce7f57",
-  "previousPublicCommit": "1991e1a49e76569a9c4790541937bf5289d132b6",
-  "previousLocalCommit": "0f7aa5b723ea429c46cdd56b1b39cbea1a1046dc",
-  "fileCount": 18,
+  "branch": "te-g13/product-quality",
+  "sourceLocalCommit": "7a6b18fdd73cad3852de7561924f9824318e4c5c",
+  "sourceRuntimeCommit": "5451efb61d7fb176185c3bd1e253cd4ca6f74d6d",
+  "previousPublicCommit": "bb3420ce95ba792982d60a772075475b6ca042e2",
+  "fileCount": 21,
   "changedFiles": {
-    ".gitignore": {
-      "bytes": 1060,
-      "sha256": "960c53ee87dcc09dcb2a3f78ce8b0438f970dfef131963b3fbb33af57831c0ee"
-    },
-    "AGENTS.md": {
-      "bytes": 8270,
-      "sha256": "b3274e126ab743dd66811674b9f36b2e7c50e3c5e0d198f859fe62d3b62570ba"
-    },
-    "art/QUALITY_BACKLOG.md": {
-      "bytes": 38850,
-      "sha256": "1d00ef5df3007ba9117e922e13de277abbf000ff29916fd48dd7bdb34e5b1ee2"
-    },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 4513,
-      "sha256": "fc33ef0bcbd09c4c3802fae3d45c049f090809111449a0776a661c5df510c33a"
+      "bytes": 4680,
+      "sha256": "c63fce945e90e1a4463df4b824cb0f592a1928acd45f626600b83be67d25c3df"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 25208,
-      "sha256": "2e737cfe36096c4d54458adbef6dc6b117852e29d16ca6e3cbe7300327c2038d"
+      "bytes": 25451,
+      "sha256": "89fa0759308b1a8a79e31f0288cdc2542ce798b3cfdd71f4d59f20ba0cf8c278"
+    },
+    "godot/scripts/life_loop_ui.gd": {
+      "bytes": 22700,
+      "sha256": "db69fa35612ef06885b311e5408b473de2c7df4b4a062b99eff1b4e857c17991"
+    },
+    "godot/scripts/lighting_env.gd": {
+      "bytes": 21849,
+      "sha256": "6f7adcbc54b9b7dc998fe31153655600d3159f746361c50f69782be5f2cb8166"
+    },
+    "godot/scripts/main.gd": {
+      "bytes": 71323,
+      "sha256": "624da0fa3708a54da1983e321817498ab09f0181f1ff2bbd9389049a817bbd36"
     },
     "handoff/REVIEW.md": {
-      "bytes": 682,
-      "sha256": "da67f5b87047fde14bfebabad8f46d62e932c5b3964883a68c13595f3ec713d7"
+      "bytes": 1015,
+      "sha256": "3e4719724ddf09130bf7c364b8867f0932da71771b4dc13a4728699cff260d4b"
     },
-    "handoff/TE-G11_RESUME.md": {
-      "bytes": 22578,
-      "sha256": "b1dc9af6ac88cae17eb38f5f2d22fd78cf8bb5a3a5cd1e59f0551b21e8b4a766"
+    "handoff/TE-G13_RESUME.md": {
+      "bytes": 7751,
+      "sha256": "2e14a015ceecc6654ac1372b448a3fd8295c511862d10eba37f29798b3fe0b56"
     },
-    "handoff/TE-G12_SPACE_RESUME.md": {
-      "bytes": 14461,
-      "sha256": "2cbf54d1d47ca199c38c5bfb07880f86424700fb5523567e7a0d81b8aea922d9"
+    "handoff/evidence/te-g13-dev/cli-fsr2-67.json": {
+      "bytes": 67386,
+      "sha256": "7d6faeda3656b4a97bbd20c09b6674b027d48ad13070686931033318b46abc57"
     },
-    "handoff/evidence/te-g12b/bake.txt": {
-      "bytes": 840,
-      "sha256": "7ecce2887935dfe912c0538d4ec5cd11820dd2868276a808862b92e82d12a5b5"
+    "handoff/evidence/te-g13-dev/native-to-fsr2-77.json": {
+      "bytes": 67353,
+      "sha256": "a51d68add48928e2e078a7d1aaaf4132a3f9b0e911f6a10f24b205045c71e273"
     },
-    "handoff/evidence/te-g12b/native.json": {
-      "bytes": 23854,
-      "sha256": "77713d423366283c323a9f7fe98767d5a3de0ec19354d7e18bd59ee0f8fae8d1"
+    "handoff/evidence/te-g13/cafe-aba.json": {
+      "bytes": 77120,
+      "sha256": "6d86c86a6feb27b230e63297708c0ec9d63e452987f04199950ee9957e9cb997"
+    },
+    "handoff/evidence/te-g13/formal-and-input.json": {
+      "bytes": 361149,
+      "sha256": "01af17c54df814f3bf37153947e7132686c33eae6293e242be0efad8e89de4af"
+    },
+    "handoff/evidence/te-g13/host-and-exit.txt": {
+      "bytes": 538,
+      "sha256": "dcefa19b73edeebf4d85406623c21b3d2ba12eaf9430c9ef417ac0fac61a832b"
+    },
+    "handoff/evidence/te-g13/visual-route.json": {
+      "bytes": 11997,
+      "sha256": "dda4d2824cf5c7cc2776b897834bce3aac747f7171463118e5f486b527f6cbad"
     },
     "handoff/review.json": {
-      "bytes": 1661,
-      "sha256": "3a44b66cd566bf03fb9496a60f1b56eaf632a07e1cbbbd495467f58f3e90ca29"
+      "bytes": 1344,
+      "sha256": "d140c5accb563f16f18c32d0099f2f615c5417b814e629f5bac866490b09f00c"
     },
-    "handoff/screenshots/te-g12b/A.jpg": {
-      "bytes": 356004,
-      "sha256": "6d534f824aaac7336203ca47a729d1c44779dd0620f236d45cbf54f79789d130"
+    "handoff/screenshots/te-g13/01-cafe-native.jpg": {
+      "bytes": 355366,
+      "sha256": "0b30af772cc3d2b772a98459de189b37a107826abe1d3c084dcb03b986b42ecb"
     },
-    "handoff/screenshots/te-g12b/B.jpg": {
-      "bytes": 351325,
-      "sha256": "d817783d1f46d054b94229caf843e6428a394109ecaf9c83bc86d18e2d374b65"
+    "handoff/screenshots/te-g13/02-cafe-fsr2.jpg": {
+      "bytes": 383350,
+      "sha256": "cda15a5c0aac989fa6eee3627057b265af753e6720700d8d0b38bd0251d321d7"
     },
-    "handoff/screenshots/te-g12b/face.jpg": {
-      "bytes": 388399,
-      "sha256": "09db64b7613744521be9d047100de19004df35559d8d77ebd972690e1339b565"
+    "handoff/screenshots/te-g13/03-rain-window-motion.jpg": {
+      "bytes": 499131,
+      "sha256": "3b6742f502a9d5f078c5bf55d7e611800dfbd88f07359ae5b590b74ed3f913ba"
     },
-    "handoff/screenshots/te-g12b/neighbor_off.jpg": {
-      "bytes": 144715,
-      "sha256": "fa1bfa4cf4f541d75bc7c319f716a8b65597e76bd1b39588f773596750929f58"
+    "handoff/screenshots/te-g13/04-owned-lamp.jpg": {
+      "bytes": 544561,
+      "sha256": "e7cd75523cb7701ed1765efdfd06300fbdfa0214416b29e2427999b3db67399c"
     },
-    "handoff/screenshots/te-g12b/neighbor_on.jpg": {
-      "bytes": 167104,
-      "sha256": "f1d0bcfc705e7688fbf58e3beb1938a9b69840ba3b0fe0169fa1b85377cb75e4"
+    "handoff/screenshots/te-g13/05-reef.jpg": {
+      "bytes": 462359,
+      "sha256": "d7c6260ee367441b56bd877797e1209e254a90e43ebd199586ab654a3b968758"
     },
-    "tools/godot/g12b_editor.gd": {
-      "bytes": 623,
-      "sha256": "ca1bf8bab1fb3ff7ee0808affa58d5ece2a76437afc9085830bd2a4e27d89ada"
+    "tools/godot/verify_g13_acceptance.gd": {
+      "bytes": 4974,
+      "sha256": "d09401b93e7d98e8301d2f4a063c9d5b529fab530524ad23315460abc70dfefc"
     },
-    "tools/godot/verify_g12b_indirect.gd": {
-      "bytes": 6450,
-      "sha256": "479f21253534186d3c4ff25cce27a4648128c839c185f92e91d6648c7212215c"
+    "tools/godot/verify_g13_quality.gd": {
+      "bytes": 5108,
+      "sha256": "22bf3994465f2cbf841c4c22471897285c668c081e15efef19df28deaa77b3cd"
     }
   }
 }

@@ -1,52 +1,48 @@
 {
-  "task": "TE-G12-SPACE",
+  "task": "TE-G13",
   "status": "PARTIAL",
-  "sourceCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
-  "build": "te-g12-space-a",
-  "baseline": {
-    "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-    "publicCommit": "434106d17e3c0e0a0e3128043b43a11a7622d348"
-  },
-  "playtest": {
-    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night",
-    "project": "godot/project.godot",
-    "candidateArgument": "--g12-space"
-  },
-  "candidateB": "BLOCKED",
-  "screenshots": [
-    "handoff/screenshots/te-g12b/A.jpg",
-    "handoff/screenshots/te-g12b/B.jpg",
-    "handoff/screenshots/te-g12b/face.jpg",
-    "handoff/screenshots/te-g12b/neighbor_off.jpg",
-    "handoff/screenshots/te-g12b/neighbor_on.jpg"
+  "sourceCommit": "5451efb61d7fb176185c3bd1e253cd4ca6f74d6d",
+  "qaHarnessCommit": "ea72fd747bb7efebf40441b12e263d32b1e908ab",
+  "previousPublicCommit": "bb3420ce95ba792982d60a772075475b6ca042e2",
+  "build": "te-g13-product-quality-01",
+  "nativeRender": [
+    1920,
+    1080
   ],
-  "baselineScreenshotDirectory": "handoff/screenshots/te-g11c01",
-  "resume": "handoff/TE-G12_SPACE_RESUME.md",
-  "candidateA": "FAIL",
-  "qaHarnessCommit": "af3788b",
-  "experimentCommit": "1d3441a05af75a5d095302128ae89efb2dce7f57",
-  "candidateAGates": {
-    "nativeStartupAndSwitch": "PASS",
-    "cottage1080p": "PASS",
-    "cafe1080p": "FAIL",
-    "shallowReef": "PASS",
-    "keymouseRoute": "PASS",
-    "ownedLampLit": "PASS",
-    "freshProcess": "PASS",
-    "resourceLifecycle": "PARTIAL",
-    "visual": "PARTIAL",
-    "cleanProcessExit": "FAIL",
-    "upsampling": "NOT_RUN",
-    "audioListening": "NOT_RUN",
-    "lifecycleRoute": "PASS",
-    "catNearShadowVisual": "NOT_RUN",
-    "litLampPerformance": "NOT_RUN"
-  },
+  "output": [
+    1920,
+    1080
+  ],
+  "fsr2InternalRender": [
+    1478,
+    831
+  ],
+  "historicalNativeCafe": "FAIL",
+  "fsr2_67Performance": "NOT_RUN",
+  "selectedPerformance": "PASS",
   "gates": {
-    "binding": "PASS",
-    "netBenefit": "FAIL",
-    "neighborContinuityWithGlobalOff": "FAIL",
-    "formalQA": "NOT_RUN",
-    "exit": "FAIL"
-  }
+    "cafe_1": "PASS",
+    "cafe_2": "PASS",
+    "cottage_1": "PASS",
+    "cottage_2": "PASS",
+    "cottage_owned_lamp": "PASS",
+    "shallow": "PASS"
+  },
+  "visual": "PARTIAL",
+  "catMovingShadow": "NOT_RUN",
+  "menuNativeRestore": "PASS",
+  "saveCompatibility": "PASS",
+  "longLifecycle": "NOT_RUN",
+  "historicalExit": "FAIL",
+  "playtest": {
+    "project": "godot/project.godot",
+    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night --g12-space --upsampling fsr2-77"
+  },
+  "screenshots": [
+    "handoff/screenshots/te-g13/01-cafe-native.jpg",
+    "handoff/screenshots/te-g13/02-cafe-fsr2.jpg",
+    "handoff/screenshots/te-g13/03-rain-window-motion.jpg",
+    "handoff/screenshots/te-g13/04-owned-lamp.jpg",
+    "handoff/screenshots/te-g13/05-reef.jpg"
+  ]
 }

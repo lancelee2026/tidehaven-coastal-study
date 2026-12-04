@@ -16,6 +16,7 @@ signal load_game_requested()
 signal new_game_requested()
 signal quit_game_requested()
 signal quality_changed(tier: String)
+signal upsampling_changed(enabled: bool)
 signal dialogue_closed()
 signal volume_changed(vol: float, muted: bool)
 signal panel_visibility_changed(any_open: bool)
@@ -47,6 +48,7 @@ var menu_panel: PanelContainer
 var menu_status_label: Label
 var menu_continue_btn: Button
 var quality_buttons: Dictionary[String, Button] = {}
+var upsampling_setting: CheckButton
 var dialogue_panel: PanelContainer
 var dialogue_name: Label
 var dialogue_text: Label
@@ -272,6 +274,11 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 		quality_buttons[tier] = button
 		row_q.add_child(button)
 	mvb.add_child(row_q)
+	upsampling_setting = CheckButton.new()
+	upsampling_setting.hide()
+	_style_btn(upsampling_setting, 14)
+	upsampling_setting.toggled.connect(func(enabled: bool): upsampling_changed.emit(enabled))
+	mvb.add_child(upsampling_setting)
 	set_quality_display(initial_quality)
 
 	var row_v = HBoxContainer.new(); row_v.add_theme_constant_override("separation", 10)
@@ -308,7 +315,14 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	mvb.add_child(btn_quit)
 	add_child(menu_panel)
 
+func enable_upsampling_setting(enabled: bool, scale: float) -> void:
+	upsampling_setting.text = "FSR 2 上采样（实验 · 3D %d%%）" % roundi(scale * 100.0)
+	upsampling_setting.tooltip_text = "仅在平衡档生效，应用于本次运行。界面保持完整分辨率。"
+	upsampling_setting.set_pressed_no_signal(enabled)
+	upsampling_setting.show()
+
 func set_quality_display(tier: String) -> void:
+	upsampling_setting.disabled = tier != "medium"
 	if quality_buttons.has(tier):
 		quality_buttons[tier].set_pressed_no_signal(true)
 
