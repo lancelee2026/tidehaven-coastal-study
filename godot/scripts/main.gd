@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g11b1-immersion-02"
+const G07_BUILD := "te-g11c0-stability-02"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -79,6 +79,7 @@ var _web_tour_active: bool = false
 var _web_tour_t: float = 0.0
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	var t0 = Time.get_ticks_msec()
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
@@ -220,6 +221,20 @@ func _ready() -> void:
 			residents.story.intro = "legacy"
 		if OS.has_feature("web") and qa_bridge_enabled:
 			_setup_web_bridge()
+
+var _exit_requested := false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		request_game_exit()
+
+func request_game_exit() -> void:
+	if _exit_requested:
+		return
+	_exit_requested = true
+	if is_instance_valid(audio_env):
+		await audio_env.stop_for_exit()
+	get_tree().quit()
 
 func _exit_tree() -> void:
 	_despawn_cat()
@@ -508,9 +523,7 @@ func _setup_life_ui() -> void:
 		life_ui.close_all_panels()
 		life_ui.show_toast("已开始新的海边小屋生活体验")
 	)
-	life_ui.quit_game_requested.connect(func():
-		get_tree().quit(0)
-	)
+	life_ui.quit_game_requested.connect(request_game_exit)
 	life_ui.quality_changed.connect(func(tier: String):
 		lighting.set_quality_tier(tier)
 		life_ui.show_toast("画质档位已切换为 " + tier)

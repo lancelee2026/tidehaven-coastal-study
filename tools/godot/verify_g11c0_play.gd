@@ -1,0 +1,146 @@
+extends SceneTree
+## Normal input through the shipped controls. One isolated slot spans two native processes.
+
+class Route extends "res://scripts/g08_validation.gd":
+	const RETURN_PATH := [Vector3(-4.0,0,6.5), Vector3(-6.61,0,4.08)]
+	const DIVE_POINT := Vector3(37.9,0,10.45)
+
+	func _run() -> void:
+		route_clock = Time.get_ticks_usec()
+		await _wait_frames(28)
+		if host.life_ui.is_dialogue_open():
+			await _click(_button(host.life_ui.dialogue_choices,"略过"))
+		await _await_scene()
+		evidence["ready_uptime_ms"] = Time.get_ticks_msec()
+		if OS.get_cmdline_user_args().has("--c0-reload"):
+			await _tap_key(KEY_F9)
+			await _wait_frames(65)
+			_mark("saved_owned_lamp_reopened",_owned_lamps().size() == 1)
+			_mark("saved_catch_and_exact_spend",host.inventory.get_total_shell_value() == 0
+				and host.inventory.collected_forage.has("reef_canyon_conch_01")
+				and host.inventory.collected_forage.has("reef_canyon_cucumber_01"))
+			_mark("saved_home",host.worlds.town.building_at(host.player.global_position) == "cottage")
+		else:
+			await _journey(OS.get_cmdline_user_args().has("--c0-transaction"))
+		var file := FileAccess.open(district.path_join(check_mode + ".json"),FileAccess.WRITE)
+		file.store_string(JSON.stringify({"build":host.G07_BUILD,"pid":OS.get_process_id(),
+			"input":"Godot Input.parse_input_event; no player pose setters", "evidence":evidence}, "  "))
+		file.close()
+		await _tap_key(KEY_ESCAPE)
+		await _wait_frames(6)
+		var quit_button := _button(host.life_ui,"退出游戏")
+		if quit_button != null: await _click(quit_button)
+		if is_instance_valid(host): host.request_game_exit()
+
+	func _cycle_metrics() -> Dictionary:
+		return {"nodes":Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+			"objects":Performance.get_monitor(Performance.OBJECT_COUNT),
+			"resources":Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
+			"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
+			"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
+			"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),
+			"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),
+			"water":int(host.player.water_mode),"weather":host.lighting.current_weather,
+			"audio_players":host.audio_env.get_child_count()}
+
+	func _journey(transaction_only: bool) -> void:
+		if not await _depart() or not await _enter_water() or not await _walk(DIVE_POINT,.42,18):
+			return
+		if not transaction_only:
+			evidence["settled_water_cycles"] = []
+			for cycle in 3:
+				await _hold_key_sec(KEY_CTRL,.65)
+				_mark("cycle_%d_dive" % cycle,host.player.water_mode == host.player.WaterMode.SUBMERGED)
+				for weather_key in 3:
+					await _tap_key(KEY_R)
+					await _wait_frames(12)
+				await _hold_key_sec(KEY_SPACE,1.3)
+				await _wait_frames(115)
+				_mark("cycle_%d_surface" % cycle,host.player.water_mode == host.player.WaterMode.SURFACE_SWIM)
+				evidence["settled_water_cycles"].append(_cycle_metrics())
+
+		await _hold_key_sec(KEY_CTRL,.68)
+		for wanted in ["reef_canyon_conch_01","reef_canyon_cucumber_01"]:
+			for entry in host.foraging.forage_nodes:
+				if entry.id != wanted: continue
+				var at: Vector3 = entry.pos
+				await _move_in_column(at + Vector3(-.58,.56,.18),12.0,.85)
+				await _aim_player_via_mouse_motion(at + Vector3(0,.12,0),8)
+				await _tap_key(KEY_E)
+				var value: int = host.inventory.get_total_shell_value()
+				await _tap_key(KEY_E)
+				_mark("caught_once_" + wanted,host.inventory.collected_forage.has(wanted)
+					and host.inventory.get_total_shell_value() == value)
+				break
+		if not _mark("catch_value_5",host.inventory.get_total_shell_value() == 5): return
+		if not transaction_only:
+			await _walk(Vector3(51.15,0,10.1),.44,12)
+			await _move_in_column(Vector3(53.7,-5.9,10.35),8,1.4)
+			await _aim_player_via_mouse_motion(Vector3(70,-9.5,10.4),9)
+			await _shot("canyon")
+			await _tap_key(KEY_R)
+			await _tap_key(KEY_R)
+			await _hold_key_sec(KEY_SPACE,5.4)
+		else:
+			await _hold_key_sec(KEY_SPACE,3.7)
+		if not await _follow([Vector3(34,0,10.1),Vector3(12,0,10.1),Vector3(3.2,0,10.2)]) or not _mark("return_to_shore",host.player.water_mode == host.player.WaterMode.LAND):
+			return
+		if not await _follow(RETURN_PATH) or not await _follow(STREET):
+			return
+		var town = host.worlds.town
+		if not transaction_only:
+			if not _mark("walked_into_cafe",await _visit("cafe")): return
+			await _walk(town.local_to_world("cafe_wharf",Vector3(1.9,0,.88)),.24,4.5)
+			var keeper = host.residents.actors.get("cafe_keeper")
+			if keeper != null:
+				await _aim_player_via_mouse_motion(keeper.global_position + Vector3.UP * 1.46,9)
+				await _tap_key(KEY_E)
+				if _mark("cafe_dialogue",host.life_ui.is_dialogue_open()): await _tap_key(KEY_ESCAPE)
+			var door_x := float(_entry("cafe")["local"][0])
+			await _walk(town.local_to_world("cafe_wharf",Vector3(door_x,0,1.26)),.26,5)
+			if not _mark("left_cafe",await _visit("cafe",false)): return
+			await _walk(Vector3(5.18,0,-15.1),.4,7)
+		if not _mark("walked_into_grocery",await _visit("grocery")): return
+		await _walk(town.local_to_world("grocery_harbor",Vector3(-1.1,0,.5)),.30,5)
+		await _aim_player_via_mouse_motion(host.foraging.interact_zones[0].pos,7)
+		await _tap_key(KEY_E)
+		await _wait_frames(12)
+		if not _mark("grocery_counter",host.life_ui.shop_panel.visible): return
+		await _click(_button(host.life_ui.shop_offers_box,"兑换 (5值)"))
+		if not _mark("exact_exchange",host.inventory.get_count("lamp_table_ceramic")==1
+			and host.inventory.get_total_shell_value()==0): return
+		await _tap_key(KEY_ESCAPE)
+		if not await _follow([town.local_to_world("grocery_harbor",Vector3(-2.4,0,1.25))]) or not await _visit("grocery",false):
+			return
+		if not await _follow([Vector3(5.18,0,-20.9),Vector3(5.18,0,-9.0),STREET[2],STREET[1],STREET[0],
+			Vector3(-6.59,0,4.03),Vector3(-6.51,0,1.26),Vector3(-6.51,0,-1.22)]):
+			return
+		_mark("returned_home",town.building_at(host.player.global_position)=="cottage")
+		await _walk(Vector3(-5.10,0,-.92),.42,5)
+		await _tap_key(KEY_I)
+		await _wait_frames(10)
+		await _click(_inventory_placement_button("lamp_table_ceramic"))
+		await _aim_player_via_mouse_motion(Vector3(-4.35,2.68,-1.45),8)
+		await _tap_key(KEY_E)
+		if _mark("placed_owned_lamp",_owned_lamps().size()==1 and host.inventory.get_count("lamp_table_ceramic")==0):
+			var lamp_node: Node3D = _owned_lamps()[0].root
+			var lamp_was_on := bool(_owned_lamps()[0].enabled)
+			await _aim_player_via_mouse_motion(lamp_node.global_position + Vector3.UP * .20,8)
+			await _tap_key(KEY_E)
+			_mark("owned_lamp_switched",bool(_owned_lamps()[0].enabled) != lamp_was_on)
+			await _wait_frames(12)
+		await _tap_key(KEY_F5)
+		_mark("saved",FileAccess.file_exists(host.session_path))
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	change_scene_to_file("res://scenes/loading_gate.tscn")
+	while not is_instance_valid(current_scene) or current_scene.name != "Main":
+		await process_frame
+	var runner := Route.new()
+	current_scene.add_child(runner)
+	var reload := OS.get_cmdline_user_args().has("--c0-reload")
+	var name := "transaction" if OS.get_cmdline_user_args().has("--c0-transaction") else "journey"
+	runner.start_g07("restart" if reload else name,current_scene)

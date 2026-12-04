@@ -25,6 +25,7 @@ var current_cutoff_hz: float = 18000.0
 var current_outdoor_db: float = 0.0
 var loaded_streams: Dictionary = {}
 var last_state: Dictionary = {}
+var _stopping := false
 
 func setup() -> void:
 	_ensure_buses()
@@ -171,7 +172,20 @@ func set_paused(paused: bool) -> void:
 		if stream_player != null:
 			stream_player.stream_paused = paused
 
+func stop_for_exit() -> void:
+	_stopping = true
+	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience]:
+		if is_instance_valid(stream_player):
+			stream_player.stop()
+			stream_player.stream = null
+	# The audio thread finishes the fade on a mix before the main thread
+	# can reclaim a stopped playback. Keep both alive for a bounded drain.
+	if not DisplayServer.get_name() == "headless":
+		await get_tree().create_timer(clampf(AudioServer.get_output_latency() * 2.0 + 0.05, 0.10, 0.32)).timeout
+
 func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool, water_mix: float = 0.0) -> void:
+	if _stopping:
+		return
 	# Indoor vs outdoor acoustic occlusion + door/window openness
 	var openness = 1.0
 	if is_indoors:

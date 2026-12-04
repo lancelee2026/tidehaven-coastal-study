@@ -1,126 +1,110 @@
 {
-  "branch": "te-g11/b1-immersion",
-  "sourceLocalCommit": "8fa09f5aedefb5fb893f496a7bd8cf329539b700",
-  "sourceRuntimeCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
-  "previousPublicCommit": "26909f4a015504a5e60abb8c5028b10eb50cbcf8",
-  "previousLocalCommit": "bdac1bb68f72b366e7dd39a9bea4c23e9bfaa723",
-  "fileCount": 29,
+  "branch": "te-g11/c0-stability",
+  "sourceLocalCommit": "b8ce710500557995f86870f1f1fa366b62e7d4d7",
+  "sourceRuntimeCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
+  "previousPublicCommit": "ab812c0533b4814a064a562d9f64467fa9c71b9e",
+  "previousLocalCommit": "8fa09f5aedefb5fb893f496a7bd8cf329539b700",
+  "fileCount": 25,
   "changedFiles": {
+    "AGENTS.md": {
+      "bytes": 7877,
+      "sha256": "ae0e842b128c9f78160f2479a20d76e56c6ace00c5b1337467206ff2215c9b10"
+    },
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 36836,
-      "sha256": "bc1e75dcc6819b2b0cf9730a32078b105c0fe9bf1f4c2205c516c34f46cbd657"
+      "bytes": 37971,
+      "sha256": "418bcfae04db3eb0eb343aa7c89892a08d6e941780b58d0d768db695d22d3a5e"
+    },
+    "docs/PRODUCT_ROADMAP.md": {
+      "bytes": 4218,
+      "sha256": "576c83e0df3be42f0ac736df4048212e3167852d48a1d4de805e1c5d3bfc7648"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 23734,
-      "sha256": "94b6aee809a6cdd25f5edc329142e0d40b254e11b4ca7c78b46cffb35f16bbb8"
+      "bytes": 24186,
+      "sha256": "a909f1b4498eb04d63cb41302640dfb19df260c80472f1e6b7ec3522514d8545"
     },
-    "godot/assets/data/worlds/coastal_cafe_01.json": {
-      "bytes": 13043,
-      "sha256": "b80453b2391c27ec6d9a5548226c30e78f375c6f2c88db16f92ff64773cc0b52"
-    },
-    "godot/assets/data/worlds/coastal_grocery_01.json": {
-      "bytes": 9108,
-      "sha256": "57c1cba6b133bf15befffc56d41cacd4f656e31cdfbc649b44d402b7f1a997b0"
-    },
-    "godot/assets/town/LICENSES.md": {
-      "bytes": 2493,
-      "sha256": "376812e7c33354504c639e37be586568d9e3df0884a64d5a8ed5d33b7b8dbede"
-    },
-    "godot/scenes/assets/coastal_roof_boarding.tscn": {
-      "bytes": 691,
-      "sha256": "12b39c390f1ab881fdb4a217137a1f64b8c5045ba1760506a0d401e5ea7e0941"
-    },
-    "godot/scripts/asset_library.gd": {
-      "bytes": 12581,
-      "sha256": "523cdb06a0986bde5de6f5699a1ab0ca8b66ac9ab9d64309d83ba11a395a3578"
+    "godot/scripts/audio_environment.gd": {
+      "bytes": 10286,
+      "sha256": "fa4b04f5677713fb1e2ede45e14e870509d42536befcf04b6af3803b9e72457c"
     },
     "godot/scripts/main.gd": {
-      "bytes": 70055,
-      "sha256": "f01d8e080a08436b7a245d94b22774e6e54861a7994eb919197d7480353a24e1"
-    },
-    "godot/scripts/reef_water.gd": {
-      "bytes": 10054,
-      "sha256": "05bfc4a7e87b63b2341f785ec57e4200a8d75ea539b545f87a62e91569399190"
-    },
-    "godot/scripts/resident_actor.gd": {
-      "bytes": 6380,
-      "sha256": "0177510a2bc6a3889e9d01d19318c71ccef5b1c065ad91be117dc4b56cca516e"
-    },
-    "godot/scripts/world_loader.gd": {
-      "bytes": 67740,
-      "sha256": "627f31954f17124df4caf274f8310e8ac5a559aeb001534cbb1771c813dc58ec"
-    },
-    "godot/shaders/coastal_track.gdshader": {
-      "bytes": 1528,
-      "sha256": "231fc3e989cfb15881139cb38552336b19d4b822e31008e3836cf516efdaf511"
-    },
-    "godot/shaders/rain_drops.gdshader": {
-      "bytes": 3651,
-      "sha256": "a7ce88502852b38b5637ebbdcda966aba81f190f1b661415299ae878ad94f311"
-    },
-    "godot/shaders/rain_window.gdshader": {
-      "bytes": 5899,
-      "sha256": "3252ddad476574cf61f5f95baf2837510146be44be051ffd29e5be9cba5d87e0"
-    },
-    "godot/shaders/reef_foliage.gdshader": {
-      "bytes": 1769,
-      "sha256": "828d5b62f9ba000dae7e11becaccc13f56b252b5c231246f47ac79c979e82994"
-    },
-    "godot/shaders/reef_optics.gdshaderinc": {
-      "bytes": 2317,
-      "sha256": "c0165765fecd7c5947c009240652b2c3cd39065958e5b84c69df8ab410874b86"
-    },
-    "godot/shaders/reef_substrate.gdshader": {
-      "bytes": 2254,
-      "sha256": "dfeeeb8694e14266e7cc9852828c1617b2d53be7e176ac5ecd6ad6fceaea0e62"
+      "bytes": 70390,
+      "sha256": "e2e847789673015ad675a652f0a647290a8bc8c672b0287e189df04b82df2e67"
     },
     "handoff/REVIEW.md": {
-      "bytes": 1446,
-      "sha256": "74a4336f9538e4711bc9c9c2b780eafd4f702d49f78d5a0ac2ab0894f8e37044"
+      "bytes": 1349,
+      "sha256": "95119d8a568222f4a4f0baf229ae742e4afe4c68c95c18cb334163e1cc90c605"
     },
     "handoff/TE-G11_RESUME.md": {
-      "bytes": 11294,
-      "sha256": "f082796566124fd2d01108ff376e8df17c627bf0d6648865a3827b6a45a746df"
+      "bytes": 16839,
+      "sha256": "1e642ed4b42228e79eca48ecd204ca340022b2492f9d8fe537dcbfa49eba53cd"
     },
-    "handoff/evidence/te-g11b1/continuous-input.json": {
-      "bytes": 183330,
-      "sha256": "a738932d4b3edcf3778330fe67d01c29967bb7233fe060e478feeba5402f3ced"
+    "handoff/evidence/te-g11c0/ablation.json": {
+      "bytes": 39635,
+      "sha256": "cde45101358192446dc1ae292e32d3e8b33e424b77c882aec196595c9ddd0407"
     },
-    "handoff/evidence/te-g11b1/exit-diagnostics.json": {
-      "bytes": 1323,
-      "sha256": "0e6ace48276ad4141e8d1014cb3e711cd157768059af187b5ab94dc47033c0ce"
+    "handoff/evidence/te-g11c0/b1-baseline.json": {
+      "bytes": 70260,
+      "sha256": "6d0a3aa0f7618d103a81d004b6e729b1f9ddbb0dee9b9c463375cffe6b212cb0"
     },
-    "handoff/evidence/te-g11b1/final-samples.json": {
-      "bytes": 150198,
-      "sha256": "7f76ae26f455b7971365d3e56ead77f1f83a58f6205b89225a08c98c192b8787"
+    "handoff/evidence/te-g11c0/exit-and-startup.json": {
+      "bytes": 5698,
+      "sha256": "77d6177d0201c0e0607387ac27ae1d798d4cff1178a867d73786fc99a72a13bc"
+    },
+    "handoff/evidence/te-g11c0/final-performance.json": {
+      "bytes": 69202,
+      "sha256": "ae04c01f751a8c59f0afc82f2fafcacee4f465d44ab9e07b25b8f3bc6fef48ac"
+    },
+    "handoff/evidence/te-g11c0/journey.json": {
+      "bytes": 3456,
+      "sha256": "94470d1cf8fb3e9154fd09fefc3a5669cf5d9f19eba1b52be7bb7b9135a43e2c"
+    },
+    "handoff/evidence/te-g11c0/rejected-caster-scope.json": {
+      "bytes": 86681,
+      "sha256": "2fd608218fc6f105af551710226e7cf15e86d7a0e5cbe644a55386e656aabe23"
+    },
+    "handoff/evidence/te-g11c0/restart.json": {
+      "bytes": 698,
+      "sha256": "c5f57517c47cf9840547506130f6cc1a708b7010b5a7462734611e2cdc99e4ee"
+    },
+    "handoff/evidence/te-g11c0/submerged-reef.json": {
+      "bytes": 18642,
+      "sha256": "6e6eb066de2ba2f4cc53bd68fe85ff47f98ebb7a52cbcf64138a57be6379e5c9"
+    },
+    "handoff/evidence/te-g11c0/transaction.json": {
+      "bytes": 2633,
+      "sha256": "aeaba430a44ecf730e802a3b5756563f693225d00f32e6cf98146a1f44f972a2"
     },
     "handoff/review.json": {
-      "bytes": 2814,
-      "sha256": "258221f573e3104ff1e3551626c19c0b94717d0a114725fc812436e2e0534794"
+      "bytes": 3584,
+      "sha256": "7ab34eadc0ee63b282e3c2174a61910f447146b8c1a2e5b597f82fb7548f5646"
     },
-    "handoff/screenshots/te-g11b1/01-grounded-coast.jpg": {
-      "bytes": 660561,
-      "sha256": "11bd17b17e7c65fd8f84e6bdb81622aef6219bfc8141896a9b83999f2de3636d"
+    "handoff/screenshots/te-g11c0/01-b1-cafe-same-view.jpg": {
+      "bytes": 356051,
+      "sha256": "a64050d6278e453bdc56b46d30ab26b5b5ea882d4b339a5009d3820871382e98"
     },
-    "handoff/screenshots/te-g11b1/02-sunlit-reef.jpg": {
-      "bytes": 566103,
-      "sha256": "21ae81fa8745c22cd8e9d59da0cffa6f5f896a83d90021c4af84b0c35419b7b1"
+    "handoff/screenshots/te-g11c0/02-c0-cafe-same-view.jpg": {
+      "bytes": 355025,
+      "sha256": "6f631435d2c630a0bafe593598a6046defb74afca3230f22a3158d8817ce25c6"
     },
-    "handoff/screenshots/te-g11b1/03-canyon.jpg": {
-      "bytes": 344987,
-      "sha256": "9afea4fdf1c5f523077d956ce141c12c2f872a614b5c43b142c451e4ae530d2f"
+    "handoff/screenshots/te-g11c0/03-c0-cafe-face-and-windows.jpg": {
+      "bytes": 391230,
+      "sha256": "25602afbcb09d9910daa272061913e62ada6ba60d2896e1f948109e5042fdb64"
     },
-    "handoff/screenshots/te-g11b1/04-cottage-rain.jpg": {
-      "bytes": 412272,
-      "sha256": "02749bd1d07afc2fc691d411bca5c5b8995db86efd9d8fc537b77b2fa4c5af34"
+    "handoff/screenshots/te-g11c0/04-c0-cottage-rain.jpg": {
+      "bytes": 311282,
+      "sha256": "cb277772b7017329d0b726a262b400461f1f63ae92a75be895fa650c0b988778"
     },
-    "handoff/screenshots/te-g11b1/05-cafe-rain-resident.jpg": {
-      "bytes": 384172,
-      "sha256": "92356d44f68be30e8fb3c76377e788c16590d74ba6a608ae9cfe4ec0359bafba"
+    "handoff/screenshots/te-g11c0/05-c0-shallow-reef.jpg": {
+      "bytes": 426695,
+      "sha256": "6c18ece7677ec5348dceb13260fc7c7df96f2e1751ed865cd68ac50e321072e4"
     },
-    "tools/godot/verify_g11b1_immersion.gd": {
-      "bytes": 5808,
-      "sha256": "864fb2ef3098fee85a27e4617aa80ff6754400dbdae56ea778c694886fd506fe"
+    "tools/godot/verify_g11c0_performance.gd": {
+      "bytes": 7424,
+      "sha256": "a93b671bc41ce8e7dc4b9b00d057d7f625e4b4836bf0f479d2d4ec9c177eb192"
+    },
+    "tools/godot/verify_g11c0_play.gd": {
+      "bytes": 7245,
+      "sha256": "04fcc3a65188983885e6a0133d6dd8ecff23d96d1da9ed148e4c9337889e33a8"
     }
   }
 }
