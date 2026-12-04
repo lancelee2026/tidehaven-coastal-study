@@ -145,4 +145,4 @@ G07-PERF-NIGHT 继续 OPEN。G09 同会话带猫 50.68 FPS / P95 21.66 ms 单次
 
 ## TE-G12-SPACE
 
-两室原生雨夜门槛沿用 C.0.1 的 FAIL 基线，G12 实测 NOT_RUN。候选 A 需核对开口、动态近影、开销及五分钟资源趋势。原生退出 7 RID / 11 ObjectDB 仍 FAIL。[接力记录](../handoff/TE-G12_SPACE_RESUME.md)
+候选 A 的空间遮挡与静态投影合批可复现降低提交。原生小屋和浅礁通过，咖啡馆失败。默认沿用 C.0.1 渲染路径。5 分钟跨区复测完成，进程退出仍有 7 Texture RID 与 11 个对象告警。混合间接光交 Astra 定向开发。[独立 QA](../handoff/TE-G12_SPACE_RESUME.md)

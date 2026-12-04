@@ -1,0 +1,44 @@
+{
+  "build": "te-g12-space-a",
+  "evidence": {
+    "ready_uptime_ms": 6565,
+    "saved_catch_and_exact_spend": {
+      "elapsed_ms": 2165.136,
+      "mount_ms": 3744.271,
+      "pass": true,
+      "pos": [
+        -5.06599998474121,
+        2.6800000667572,
+        -0.916999995708466
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "saved_home": {
+      "elapsed_ms": 2165.213,
+      "mount_ms": 3744.271,
+      "pass": true,
+      "pos": [
+        -5.06599998474121,
+        2.6800000667572,
+        -0.916999995708466
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "saved_owned_lamp_reopened": {
+      "elapsed_ms": 2164.941,
+      "mount_ms": 3744.271,
+      "pass": true,
+      "pos": [
+        -5.06599998474121,
+        2.6800000667572,
+        -0.916999995708466
+      ],
+      "water": 0,
+      "world": "town"
+    }
+  },
+  "input": "Godot Input.parse_input_event; no player pose setters",
+  "pid": 89260
+}

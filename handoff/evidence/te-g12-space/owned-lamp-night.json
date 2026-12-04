@@ -1,0 +1,20 @@
+{
+  "build": "te-g12-space-a",
+  "evidence": {
+    "owned_lamp_lit": {
+      "elapsed_ms": 2871.444,
+      "mount_ms": 3673.683,
+      "pass": true,
+      "pos": [
+        -5.06599998474121,
+        2.6800000667572,
+        -0.916999995708466
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "ready_uptime_ms": 6423
+  },
+  "input": "Godot Input.parse_input_event; no player pose setters",
+  "pid": 89560
+}

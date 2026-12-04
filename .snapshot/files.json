@@ -1,66 +1,98 @@
 {
   "branch": "te-g12/space-budget",
-  "sourceLocalCommit": "8fdf9db8506698ac0532ffcf546000b4dd0f4c11",
+  "sourceLocalCommit": "0f7aa5b723ea429c46cdd56b1b39cbea1a1046dc",
   "sourceRuntimeCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
-  "previousPublicCommit": "434106d17e3c0e0a0e3128043b43a11a7622d348",
-  "previousLocalCommit": "90c59ace8863d561ebcc1129d7d3acc8fc5f8656",
-  "fileCount": 14,
+  "previousPublicCommit": "63b3fc4baae07b3d5bb6ea9e69a1936bde7f2de8",
+  "previousLocalCommit": "8fdf9db8506698ac0532ffcf546000b4dd0f4c11",
+  "fileCount": 22,
   "changedFiles": {
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 38744,
-      "sha256": "4f68b53d07c10a4f152fe9d400aeb19a6ea75e6dc701e3b992f9986ea2a5bf47"
+      "bytes": 38824,
+      "sha256": "84737a02f39f77cd067498408ea19ec70bf95215fd14fac6f43016baf8947c65"
     },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 4451,
-      "sha256": "26ae0fff4bde3ed027e4ed60e53e8a6153de599e8ee539ce37795b16c64fe024"
+      "bytes": 4505,
+      "sha256": "f83ca41acd64985ccb06a34cec10138efe17a882316eb1fcc0c83a7410d62cc6"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 25074,
-      "sha256": "282eda983dc07524e76c1b48cfe73e5d5cb4dd5fb0c44081c0e962c32b08f68c"
-    },
-    "godot/assets/data/worlds/cottage_a87_phase1.json": {
-      "bytes": 19521,
-      "sha256": "a3c8caaa28af0e8a42b35ccd051b86e99b1f081bae2de3ddaa85401f3b2037ed"
-    },
-    "godot/scripts/main.gd": {
-      "bytes": 70383,
-      "sha256": "4f32c80e86fde3ea2d447604b027a495244bcd0a8801270bed123bde4933dbdc"
-    },
-    "godot/scripts/space_render_budget.gd": {
-      "bytes": 6272,
-      "sha256": "02dc37c702dbfd314abbfb65756ecef99a557e41cafc8a5dfffea90f01069e72"
-    },
-    "godot/scripts/world_loader.gd": {
-      "bytes": 69553,
-      "sha256": "1bbb115a3e336c7740b8771c4948019e62ca46627b762a6253be5e7c47760d4a"
+      "bytes": 25182,
+      "sha256": "f3d9f40639517b85ecaec2a765cfff574024e53b4a497c4cf67a12deb173ee99"
     },
     "handoff/REVIEW.md": {
-      "bytes": 684,
-      "sha256": "de9f1af78a6bc1fdfd0d245886f223b82c41be043d6dba764514bf92759e3b90"
+      "bytes": 903,
+      "sha256": "7420c218afda887ada1b38713d5cfc1d85979504a0bfeb6ad8ceec2ab935bb0f"
     },
     "handoff/TE-G11_RESUME.md": {
-      "bytes": 22362,
-      "sha256": "0db5879a29bfeef9adefe6b6bc9e25b1f9f4f0b2cf822913e126c3f868087e1e"
+      "bytes": 22552,
+      "sha256": "58f7d7a52952b0bd18dc4297676d547bb1805edb87b85275ef63f79a5dbfc4a9"
     },
     "handoff/TE-G12_SPACE_RESUME.md": {
-      "bytes": 6470,
-      "sha256": "ad10c2ed60e4509a17a260f64ae4f0e0477ccfd0b18988504d6e2022dabaaabc"
+      "bytes": 10879,
+      "sha256": "69dbd6dfaea7a4f4e90ef9b817eae65e48cc5aeddc3433f4639a082fea3b632b"
     },
-    "handoff/evidence/te-g12-space/dev-smoke.json": {
-      "bytes": 1256,
-      "sha256": "29c1fe19a734b0261e44988e6da3406dde6969bfce7681bd1bde0582537fe1dc"
+    "handoff/evidence/te-g12-space/fresh-process-initial.json": {
+      "bytes": 940,
+      "sha256": "d55b258bd28fac1df0db6e325845903f03500877205d785a2e21c3ccc0c34dda"
     },
-    "handoff/evidence/te-g12-space/exit.txt": {
-      "bytes": 893,
-      "sha256": "d280cd11c6907b3f456ae778c0de3d224d3e9ebd85ddfd3efe6eed374e12ed25"
+    "handoff/evidence/te-g12-space/fresh-process.json": {
+      "bytes": 1195,
+      "sha256": "7a92082d7fddb6dd7a034559b90da02c0e3cda2b2edfb082b646732ce93b4648"
+    },
+    "handoff/evidence/te-g12-space/keymouse-lifecycle.json": {
+      "bytes": 9543,
+      "sha256": "d54bcbeaa7316fe59a88fe315f62482f7d3f1d4fec6516d5009ca88365bfee4e"
+    },
+    "handoff/evidence/te-g12-space/native-aba.json": {
+      "bytes": 142168,
+      "sha256": "53b28e1e4da4a1ff46a0d0a9b7278618f16e33c79924f6ccd329b6b5709921c1"
+    },
+    "handoff/evidence/te-g12-space/native-formal.json": {
+      "bytes": 135693,
+      "sha256": "5a9d865364ddd864e9a7d26da2d075ddfc967253954189e860c602af6f1035d6"
+    },
+    "handoff/evidence/te-g12-space/owned-lamp-night.json": {
+      "bytes": 416,
+      "sha256": "ea2240575cd7ac05b0929314a0aaf786104fcedacd4bb2aa5f172a70e494005c"
+    },
+    "handoff/evidence/te-g12-space/qa-exits-and-host.txt": {
+      "bytes": 1167,
+      "sha256": "9b37e296429184f77edc51e8caf5283cdc3fe75a539f20adcf8adeec171f3e91"
+    },
+    "handoff/evidence/te-g12-space/settled-lifecycle.json": {
+      "bytes": 6950,
+      "sha256": "63e2be2aaa843c21837ad78455ace4c44dd637fc7ef55eb8dd2337e3710a8383"
     },
     "handoff/review.json": {
-      "bytes": 908,
-      "sha256": "6781ba5e47106aeb77bfabd54d30225a4ac7c4a1df2cc59a0c80a5bd4d58bd1e"
+      "bytes": 1470,
+      "sha256": "28944c8ff8797428e4d139caf36f66282d76952773fc9f7a1faf8b27feef9dcf"
     },
-    "tools/godot/verify_g12_space.gd": {
-      "bytes": 4684,
-      "sha256": "57710e681b22ea1117fdc444378374d92127603a33314d9f1c313e87540a6335"
+    "handoff/screenshots/te-g12-space/01-cottage.jpg": {
+      "bytes": 308905,
+      "sha256": "84fef4471bb2a9468335c04684bd7d454f9e0db0c6dd310d4a1011bce51f6832"
+    },
+    "handoff/screenshots/te-g12-space/02-cafe.jpg": {
+      "bytes": 355184,
+      "sha256": "fdb071ad83c09c8c8addb82e6b1122f94d4d6490efd9819bacfbedd473470b1b"
+    },
+    "handoff/screenshots/te-g12-space/03-threshold.jpg": {
+      "bytes": 307119,
+      "sha256": "90125752d23205c061ca20bfee9dff20087e82a86530bb4609241a1b1c718edf"
+    },
+    "handoff/screenshots/te-g12-space/04-owned-lamp.jpg": {
+      "bytes": 613457,
+      "sha256": "684ef5e1b2f0870ff7c36473a91a43825ff437326da709c62e4bc05e140d660d"
+    },
+    "handoff/screenshots/te-g12-space/05-reef.jpg": {
+      "bytes": 420033,
+      "sha256": "f129a900fdefe36506b3c4454011d2c0e5b29db6d7dd5a9ceab7eaa325232064"
+    },
+    "tools/godot/verify_g11c01_shadows.gd": {
+      "bytes": 11194,
+      "sha256": "fe1c7b8c515e1686b507b6e1ca7ac0849d328b60109abb6adcd5c785f0cf26cb"
+    },
+    "tools/godot/verify_g11c0_play.gd": {
+      "bytes": 13577,
+      "sha256": "f48d538df50b3ef13a6851e1a62b60fd0faec9fe2e8bf49de8515742476556bf"
     }
   }
 }

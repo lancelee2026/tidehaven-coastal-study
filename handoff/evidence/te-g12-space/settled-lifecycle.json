@@ -1,0 +1,286 @@
+{
+  "build": "te-g12-space-a",
+  "evidence": {
+    "front_door_used": {
+      "elapsed_ms": 2700.762,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        -6.49696922302246,
+        2.6800000667572,
+        -1.15113973617554
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "left_default_house": {
+      "elapsed_ms": 4533.377,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        -6.59912729263306,
+        2.43799734115601,
+        3.85520386695862
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_5_minutes": {
+      "elapsed_ms": 325048.202,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        3.79851078987122,
+        3.24055695533752,
+        -15.1000394821167
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_0": {
+      "elapsed_ms": 53283.725,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.7716349363327,
+        3.25005507469177,
+        -15.1017665863037
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_1": {
+      "elapsed_ms": 91849.719,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.76947820186615,
+        3.2507107257843,
+        -15.1016330718994
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_2": {
+      "elapsed_ms": 130332.884,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.75400328636169,
+        3.25001740455627,
+        -15.1006593704224
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_3": {
+      "elapsed_ms": 168832.736,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.75244998931885,
+        3.24999141693115,
+        -15.1005897521973
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_4": {
+      "elapsed_ms": 207649.765,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.6676253080368,
+        3.25024795532227,
+        -15.1000947952271
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_5": {
+      "elapsed_ms": 246549.023,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.75189328193665,
+        3.25031971931458,
+        -15.1002731323242
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_6": {
+      "elapsed_ms": 284917.705,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.70336806774139,
+        3.24996185302734,
+        -15.1000461578369
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_door_7": {
+      "elapsed_ms": 323515.83,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        1.62344074249268,
+        3.25094771385193,
+        -15.1005973815918
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "lifecycle_samples": [
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.355891793966293,
+        "elapsed_ms": 38665,
+        "nodes": 1971.0,
+        "objects": 6361.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 217948840.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.257117450237274,
+        "elapsed_ms": 77232,
+        "nodes": 1971.0,
+        "objects": 6361.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218061640.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.28992235660553,
+        "elapsed_ms": 115716,
+        "nodes": 1971.0,
+        "objects": 6361.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218065216.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.288474708795547,
+        "elapsed_ms": 154214,
+        "nodes": 1971.0,
+        "objects": 6361.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218191152.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.203524604439735,
+        "elapsed_ms": 193031,
+        "nodes": 1971.0,
+        "objects": 6362.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218346160.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.287860512733459,
+        "elapsed_ms": 231931,
+        "nodes": 1971.0,
+        "objects": 6363.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218357952.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.190930485725403,
+        "elapsed_ms": 270297,
+        "nodes": 1971.0,
+        "objects": 6363.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218356376.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      },
+      {
+        "active_proxy_spaces": 3,
+        "audio_players": 5,
+        "buffer_bytes": 144867632.0,
+        "distance_from_reference_m": 0.159348249435425,
+        "elapsed_ms": 308897,
+        "nodes": 1971.0,
+        "objects": 6363.0,
+        "port_mounted": true,
+        "resources": 1894.0,
+        "static_bytes": 218704748.0,
+        "video_bytes": 2233761792.0,
+        "water": 0,
+        "weather": "day"
+      }
+    ],
+    "ready_uptime_ms": 5270,
+    "reef_loaded": {
+      "elapsed_ms": 2151.536,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        -5.06599998474121,
+        2.6800000667572,
+        -0.916999995708466
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "surface_swim": {
+      "elapsed_ms": 303666.505,
+      "mount_ms": 3156.287,
+      "pass": true,
+      "pos": [
+        13.4091558456421,
+        -0.395524501800537,
+        9.99921703338623
+      ],
+      "water": 1,
+      "world": "town"
+    }
+  },
+  "input": "Godot Input.parse_input_event; no player pose setters",
+  "pid": 89333
+}

@@ -1,6 +1,6 @@
 {
   "task": "TE-G12-SPACE",
-  "status": "READY_FOR_QA",
+  "status": "PARTIAL",
   "sourceCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
   "build": "te-g12-space-a",
   "baseline": {
@@ -8,21 +8,37 @@
     "publicCommit": "434106d17e3c0e0a0e3128043b43a11a7622d348"
   },
   "playtest": {
-    "command": "godot --path godot --resolution 1920x1080 -- --world town --weather night --quality medium --g12-space",
-    "project": "godot/project.godot"
+    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night",
+    "project": "godot/project.godot",
+    "candidateArgument": "--g12-space"
   },
   "gates": {
     "nativeStartupAndSwitch": "PASS",
+    "cottage1080p": "PASS",
+    "cafe1080p": "FAIL",
+    "shallowReef": "PASS",
+    "keymouseRoute": "PASS",
+    "ownedLampLit": "PASS",
+    "freshProcess": "PASS",
+    "resourceLifecycle": "PARTIAL",
+    "visual": "PARTIAL",
     "cleanProcessExit": "FAIL",
-    "cottage1080p": "NOT_RUN",
-    "cafe1080p": "NOT_RUN",
-    "shallowReef": "NOT_RUN",
-    "visual": "NOT_RUN",
-    "routeAndFreshProcess": "NOT_RUN",
-    "resourceGrowth": "NOT_RUN"
+    "upsampling": "NOT_RUN",
+    "audioListening": "NOT_RUN",
+    "lifecycleRoute": "PASS",
+    "catNearShadowVisual": "NOT_RUN",
+    "litLampPerformance": "NOT_RUN"
   },
   "candidateB": "NOT_RUN",
-  "screenshots": [],
+  "screenshots": [
+    "handoff/screenshots/te-g12-space/01-cottage.jpg",
+    "handoff/screenshots/te-g12-space/02-cafe.jpg",
+    "handoff/screenshots/te-g12-space/03-threshold.jpg",
+    "handoff/screenshots/te-g12-space/04-owned-lamp.jpg",
+    "handoff/screenshots/te-g12-space/05-reef.jpg"
+  ],
   "baselineScreenshotDirectory": "handoff/screenshots/te-g11c01",
-  "resume": "handoff/TE-G12_SPACE_RESUME.md"
+  "resume": "handoff/TE-G12_SPACE_RESUME.md",
+  "candidateA": "FAIL",
+  "qaHarnessCommit": "af3788b"
 }

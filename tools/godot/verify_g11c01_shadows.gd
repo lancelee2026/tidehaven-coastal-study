@@ -94,7 +94,7 @@ func _run() -> void:
 		"build":game.G07_BUILD,"resolution":str(root.size),"scale":root.scaling_3d_scale,
 		"vsync":DisplayServer.window_get_vsync_mode(),"quality":game.lighting.quality_tier,
 		"cat":is_instance_valid(game.cat_companion),"actors":game.residents.actors.keys(),
-		"weather":game.lighting.current_weather,"fixtures":_fixture_report()}
+		"weather":game.lighting.current_weather,"gi_mode":game.lighting.gi_mode,"sdfgi":game.lighting.env_res.sdfgi_enabled,"fixtures":_fixture_report()}
 	var mode := opts[opts.find("--c01-mode") + 1]
 	await _scene_samples("cafe", mode)
 	await _scene_samples("cottage", mode)
@@ -189,6 +189,13 @@ func _scene_samples(label: String, mode: String) -> void:
 		await _sample(label + "_restored_budget",12.0)
 	elif mode == "final":
 		await _sample(label + "_2",30.0)
+		if OS.get_cmdline_user_args().has("--g12-gi-diagnostic"):
+			var env: Environment = game.lighting.env_res
+			if env.sdfgi_enabled:
+				env.sdfgi_enabled = false
+				await _sample(label + "_sdfgi_off",8.0)
+				env.sdfgi_enabled = true
+				await _settle(7.0)
 	await _snapshot(label)
 	if cafe and mode != "base":
 		_pose(Vector3(1.69,4.88,-15.28), Vector3(-0.12,4.99,-13.70))
