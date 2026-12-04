@@ -1,0 +1,12 @@
+{
+  "asset": "rain_on_glass.wav",
+  "title": "Rain against the Window",
+  "author": "Cori Samuel (cori), PDSounds record 600",
+  "license": "Released into the public domain by the author (PD-author)",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg",
+  "originalSha1": "9d37ead83781913c95c026559a9ea3490c765d72",
+  "outputSha256": "f20561a26d614e66cbfa634cf7640dab438a05a699374be3dae7cd0bf19937ca",
+  "processing": "Cropped at 9s for 29s, band limited 170–4400 Hz, mono PCM16 at 22050 Hz, one-second equal-power overlap; 28s loop.",
+  "reproduce": "python3 tools/godot/prepare_g141_window_rain.py original.ogg godot/assets/audio/rain_on_glass.wav"
+}

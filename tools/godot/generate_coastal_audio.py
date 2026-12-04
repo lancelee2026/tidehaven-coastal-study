@@ -5,6 +5,7 @@ Zero external copyrighted audio dependencies; deterministic seeded synthesis usi
 NumPy + wave module (16-bit signed PCM, 22050 Hz mono, seamless overlap-add crossfaded
 loops, peak-normalized to <= -3 dBFS to prevent clipping).
 """
+import argparse
 import math
 import os
 import wave
@@ -52,6 +53,9 @@ def fft_bandpass(rng_arr, sr, f_lo, f_hi, slope=1.0):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy-glass", action="store_true", help="Replace the current window recording with the historical synthesized loop.")
+    args = parser.parse_args()
     rng = np.random.default_rng(20261202)
     dur = 12.8  # 12.0s seamless loop after 0.8s crossfade
     n = int(SR * dur)
@@ -86,7 +90,8 @@ def main():
         dt = np.arange(320) / SR
         tap = np.sin(2.0 * math.pi * freq * dt) * np.exp(-dt * 110.0) * amp
         taps[pos:pos + 320] += tap
-    save_seamless_wav("rain_on_glass.wav", glass_bed + taps * 0.35)
+    if args.legacy_glass:
+        save_seamless_wav("rain_on_glass.wav", glass_bed + taps * 0.35)
 
     # 5. Hearth fireplace crackle: warm low draft rumble + organic wood pops
     rumble = fft_bandpass(rng.standard_normal(n), SR, 45.0, 280.0, slope=1.8) * 1.1

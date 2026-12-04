@@ -67,9 +67,8 @@ func _load_wav_loop(res_path: String) -> AudioStreamWAV:
 			var dup: AudioStreamWAV = res.duplicate()
 			dup.loop_mode = AudioStreamWAV.LOOP_FORWARD
 			dup.loop_begin = 0
-			var bytes_per_sample = 2 if dup.format == AudioStreamWAV.FORMAT_16_BITS else 1
-			var ch = 2 if dup.stereo else 1
-			dup.loop_end = int(dup.data.size() / max(1, bytes_per_sample * ch))
+			# The import uses QOA. Loop markers count decoded PCM frames.
+			dup.loop_end = roundi(dup.get_length() * dup.mix_rate)
 			return dup
 	var bytes = FileAccess.get_file_as_bytes(res_path)
 	if bytes.size() < 44:
@@ -196,7 +195,9 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 			openness += 0.42
 		openness = clamp(openness, 0.0, 0.85)
 
-	if water_mix > 0.02 and reef_ambience == null:
+	var reef_gain := smoothstep(0.03, 0.92, water_mix) * db_to_linear(-16.0)
+	const REEF_SILENCE := 0.0001
+	if reef_gain > REEF_SILENCE and reef_ambience == null:
 		var stream := _load_wav_loop("res://assets/audio/reef_water_recording.wav")
 		if stream != null:
 			reef_ambience = AudioStreamPlayer.new()
@@ -204,11 +205,14 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 			reef_ambience.volume_db = -80.0
 			reef_ambience.stream = stream
 			add_child(reef_ambience)
-			reef_ambience.play()
 	if reef_ambience != null:
-		var reef_gain := smoothstep(0.03, 0.92, water_mix) * db_to_linear(-16.0)
-		var amplitude := lerpf(db_to_linear(reef_ambience.volume_db), reef_gain, 1.0 - exp(-delta * 4.1))
-		reef_ambience.volume_db = linear_to_db(maxf(amplitude, 0.0001))
+		if reef_gain > REEF_SILENCE and not reef_ambience.playing:
+			reef_ambience.play()
+		if reef_ambience.playing:
+			var amplitude := lerpf(db_to_linear(reef_ambience.volume_db), reef_gain, 1.0 - exp(-delta * 4.1))
+			reef_ambience.volume_db = linear_to_db(maxf(amplitude, REEF_SILENCE))
+			if reef_gain <= REEF_SILENCE and amplitude <= REEF_SILENCE:
+				reef_ambience.stop()
 
 	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 460.0, water_mix)
 	var target_out_db = lerpf(lerpf(-11.5, 0.0, openness), -23.0, water_mix)

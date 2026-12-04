@@ -557,6 +557,8 @@ func _setup_life_ui() -> void:
 		residents.process_mode = Node.PROCESS_MODE_DISABLED if life_ui.is_pause_menu_open() else Node.PROCESS_MODE_INHERIT
 		player.ui_input_blocked = any_open
 		audio_env.set_paused(life_ui.is_pause_menu_open())
+		if is_instance_valid(cat_companion):
+			cat_companion.set_audio_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)

@@ -1,26 +1,27 @@
 {
-  "task": "TE-G14-CAT-LIFE",
-  "status": "PARTIAL",
-  "sourceCommit": "44e52cba9ff31d566f9c1ea47fb371db1cccf2e3",
-  "qaHarnessCommit": "2c1636e",
-  "baseline": "29937aa76d800c4b89b89cf338ed199fe986ed4e",
+  "task": "TE-G14.1-CAT-MOTION-AUDIO",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "b6cf52092e7a29006708811a7eb52c043ed0fa55",
+  "diagnosticCommit": "2c060a2",
+  "baseline": "447698ae9f4e1930e436135c89fde72f1e8c67df",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night --g12-space --upsampling fsr2-77"
   },
   "gates": {
+    "naturalWalk": "PARTIAL",
     "sleep": "BLOCKED",
-    "companion": "PASS",
-    "closedDoor": "PASS",
-    "newProcessSave": "PASS",
-    "performance": "PASS",
-    "movingCatVisual": "PARTIAL",
+    "audioMix": "READY_FOR_OWNER_REVIEW",
     "manualAudio": "NOT_RUN",
-    "historicalExit": "FAIL"
+    "independentInputRoute": "NOT_RUN",
+    "newProcessSave": "NOT_RUN",
+    "performance": "NOT_RUN"
   },
+  "resume": "handoff/TE-G14_1_RESUME.md",
+  "evidence": "handoff/evidence/te-g14-1-dev",
   "screenshots": [
-    "handoff/screenshots/te-g14/01-seated.jpg",
-    "handoff/screenshots/te-g14/02-rainy-walk.jpg",
-    "handoff/screenshots/te-g14/03-sunny-walk.jpg"
+    "handoff/screenshots/te-g14-1-dev/01-side-walk.jpg",
+    "handoff/screenshots/te-g14-1-dev/02-rear-walk.jpg",
+    "handoff/screenshots/te-g14-1-dev/03-rainy-pet.jpg"
   ]
 }

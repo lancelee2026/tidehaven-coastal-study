@@ -150,3 +150,13 @@ G07-PERF-NIGHT 继续 OPEN。G09 同会话带猫 50.68 FPS / P95 21.66 ms 单次
 ## TE-G14 猫咪陪伴
 
 TE-G04-CAT 保持开放。自主陪伴及本轮隔离档跨进程恢复通过独立 QA，局部侧卧试做因支撑与动作观感未签收仅保留诊断，真实睡眠 BLOCKED。[开发接力](../handoff/TE-G14_RESUME.md)
+
+## TE-G14.1 猫咪动作与音频
+
+| ID | 优先级 | 问题 | 状态 | 下一验收 |
+|---|---|---|---|---|
+| CAT-GAIT-01 | P0 | 直走滑步、后腿机械感、起步与急转支撑 | PARTIAL | 独立近景确认直走。旧起停转向仍有超目标漂移，完整模型与动作候选待负责人决定。 |
+| AUD-ROOM-01 | P0 | 室内疑似管道滴水 | READY_FOR_OWNER_REVIEW | 旧合成窗雨及 QOA 循环缺陷已处理，核对晴、阴雨、雨夜、门窗、壁炉、返屋的实际听感。 |
+| CAT-AUDIO-01 | P0 | 近景缺少鲜明呼噜与猫叫 | READY_FOR_OWNER_REVIEW | E 抚摸与接近到达已录主输出，人工听感 NOT_RUN。 |
+
+原 TE-G04-CAT、G14 真睡 BLOCKED 和 G13 猫毛动态 PARTIAL 继续开放。见 [G14.1 接力](../handoff/TE-G14_1_RESUME.md)。

@@ -6,7 +6,7 @@ class_name CatCompanion
 # - Uses Godot native NavigationAgent3D + AnimationPlayer + CharacterBody3D + AudioStreamPlayer3D.
 # - 7 autonomous states: idle / roam / approach / sit / rest / sleep / pet_reaction (+ stand_up transition).
 # - Independent living rhythm (dwell timers, cooldowns, optional companion rest when player sits/fireside).
-# - Zero foot slip (walk anim speed synced to real ground velocity / stride), zero wall/closed-door/fire/water intrusion.
+# - Drive locomotion phase with measured ground speed. Character collisions and navigation stay authoritative.
 
 const ARCHETYPE_DEFAULT_PATH := "res://assets/data/cat_archetype.json"
 
@@ -34,7 +34,7 @@ var state_duration: float = 5.0
 var pending_next_state: String = ""
 var _pending_duration := -1.0
 var _lying_available := false
-var _purr_remaining := 0.0
+var _audio_paused := false
 const LYING_SIZE := Vector3(.30, .14, .62)
 @onready var _body_shape: CollisionShape3D = $CollisionShape3D
 @onready var _standing_shape: Shape3D = _body_shape.shape
@@ -173,60 +173,38 @@ func _load_visual_and_audio() -> void:
 		if an != "" and anim_player.has_animation(an):
 			anim_player.get_animation(an).loop_mode = Animation.LOOP_NONE
 
-	# Load CC0 cat audio loops
+	# Play the natural recording once per accepted interaction; its ends are faded in the source.
 	var aud: Dictionary = archetype.get("audio", {})
-	var s_purr = _load_wav(str(aud.get("purrResPath", "")), true)
-	var s_chirp = _load_wav(str(aud.get("chirpResPath", "")), false)
-	purr_audio.stream = s_purr
-	purr_audio.bus = "AmbienceIndoor" if AudioServer.get_bus_index("AmbienceIndoor") >= 0 else "Master"
-	purr_audio.unit_size = 1.6
+	var cat_bus := &"CatVoice"
+	if AudioServer.get_bus_index(cat_bus) < 0:
+		AudioServer.add_bus()
+		var bus := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(bus, cat_bus)
+		AudioServer.set_bus_send(bus, &"Master")
+	purr_audio.stream = _load_voice(str(aud.get("purrResPath", "")))
+	purr_audio.bus = cat_bus
+	purr_audio.unit_size = 2.2
 	purr_audio.max_distance = float(aud.get("purrMaxDistM", 4.8))
-	purr_audio.volume_db = -80.0
-	if s_purr:
-		purr_audio.play()
-
-	chirp_audio.stream = s_chirp
-	chirp_audio.bus = purr_audio.bus
+	chirp_audio.stream = _load_voice(str(aud.get("chirpResPath", "")))
+	chirp_audio.bus = cat_bus
 	chirp_audio.unit_size = 2.6
 	chirp_audio.max_distance = float(aud.get("chirpMaxDistM", 9.0))
-	chirp_audio.volume_db = -10.0
+	chirp_audio.volume_db = -5.0
 
-func _load_wav(res_path: String, loop: bool) -> AudioStreamWAV:
-	if res_path == "":
+func _load_voice(res_path: String) -> AudioStreamWAV:
+	if res_path.is_empty():
 		return null
 	if ResourceLoader.exists(res_path):
-		var res = ResourceLoader.load(res_path)
-		if res is AudioStreamWAV:
-			var dup: AudioStreamWAV = res.duplicate()
-			dup.loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
-			if loop:
-				dup.loop_begin = 0
-				dup.loop_end = int(dup.data.size() / 2)
-			return dup
-	if not FileAccess.file_exists(res_path):
-		return null
-	var bytes = FileAccess.get_file_as_bytes(res_path)
-	if bytes.size() < 44:
-		return null
-	var sr = bytes.decode_u32(24)
-	var ch = bytes.decode_u16(22)
-	var off = 12; var data_off = 44; var data_sz = bytes.size() - 44
-	while off + 8 <= bytes.size():
-		var tag = bytes.slice(off, off + 4).get_string_from_ascii()
-		var sz = bytes.decode_u32(off + 4)
-		if tag == "data":
-			data_off = off + 8; data_sz = min(sz, bytes.size() - data_off); break
-		off += 8 + sz
-	var wav = AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = sr
-	wav.stereo = (ch == 2)
-	wav.data = bytes.slice(data_off, data_off + data_sz)
-	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
-	if loop:
-		wav.loop_begin = 0
-		wav.loop_end = int(data_sz / max(1, 2 * ch))
-	return wav
+		return ResourceLoader.load(res_path) as AudioStreamWAV
+	if FileAccess.file_exists(res_path):
+		return AudioStreamWAV.load_from_file(res_path)
+	return null
+
+func set_audio_paused(paused: bool) -> void:
+	_audio_paused = paused
+	purr_audio.stream_paused = paused
+	chirp_audio.stream_paused = paused
+
 
 func _sanitize_cat_materials(node: Node) -> void:
 	if node is MeshInstance3D and node.mesh != null:
@@ -355,7 +333,6 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 			_play_anim("pet_reaction", 1.0, 0.18)
 		"roam", "approach":
 			state_duration = 28.0
-			_play_anim("walk", 1.0, 0.22)
 
 
 func _set_lying_collider(lying: bool) -> void:
@@ -512,7 +489,9 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 	# Accepted gentle petting reaction!
 	stats["petAccepted"] += 1
 	pet_cooldown = float(beh.get("petCooldownSec", 3.2))
-	_purr_remaining = 2.8
+	if not _audio_paused and purr_audio.stream != null and not purr_audio.playing:
+		purr_audio.volume_db = -9.0 if _is_lying() else -4.0
+		purr_audio.play()
 	if _is_lying():
 		return {"accepted": true, "reason": "OK_SLEEP_PURR" if state == "sleep" else "OK_REST_PURR",
 			"distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜，继续躺着"}
@@ -521,12 +500,10 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 		_pet_target_yaw = atan2(-flat_to_p.x, -flat_to_p.y)
 		_pet_turning = true
 	_enter_state("pet_reaction", 2.4)
-	if rng.randf() < 0.25:
-		_play_chirp_if_ready()
 	return {"accepted": true, "reason": "OK", "distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜着，蹭了蹭你的手"}
 
 func _play_chirp_if_ready() -> void:
-	if chirp_cooldown <= 0.0 and chirp_audio != null and chirp_audio.stream != null:
+	if not _audio_paused and chirp_cooldown <= 0.0 and not purr_audio.playing and chirp_audio.stream != null:
 		chirp_audio.pitch_scale = rng.randf_range(0.94, 1.07)
 		chirp_audio.play()
 		chirp_cooldown = float(archetype.get("behavior", {}).get("chirpCooldownSec", 18.0))
@@ -539,13 +516,6 @@ func _physics_process(delta: float) -> void:
 	pet_cooldown = max(0.0, pet_cooldown - delta)
 	chirp_cooldown = max(0.0, chirp_cooldown - delta)
 	state_timer += delta
-
-	_purr_remaining = maxf(0.0, _purr_remaining - delta)
-	if purr_audio != null and purr_audio.stream != null:
-		var target_purr_db := -80.0
-		if _purr_remaining > 0.0:
-			target_purr_db = -16.0 if _is_lying() else -10.0
-		purr_audio.volume_db = lerpf(purr_audio.volume_db, target_purr_db, clamp(delta * 4.0, 0.0, 1.0))
 
 	# Distance LOD throttling for non-moving AI decisions
 	var dist_to_player = 3.0
@@ -614,7 +584,7 @@ func _tick_locomotion(delta: float) -> void:
 	var loc_cfg: Dictionary = archetype.get("locomotion", {})
 	var walk_spd = float(loc_cfg.get("approachSpeedMps", 0.44) if state == "approach" else loc_cfg.get("walkSpeedMps", 0.36))
 	var turn_spd = float(loc_cfg.get("turnSpeedRadPerSec", 2.4))
-	var stride = float(loc_cfg.get("walkStrideM", 0.34))
+	var cycle_speed := float(loc_cfg.get("walkCycleSpeedMps", 0.223))
 
 	# Verify path is still reachable (if a door just closed, abort & replan immediately!)
 	if nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable():
@@ -632,6 +602,8 @@ func _tick_locomotion(delta: float) -> void:
 		roam_cooldown = float(archetype.get("behavior", {}).get("roamCooldownSec", 6.0))
 		var post_roll = rng.randf()
 		if state == "approach":
+			if is_instance_valid(player_ref) and global_position.distance_to(player_ref.global_position) < 2.5 and rng.randf() < 0.55:
+				_play_chirp_if_ready()
 			_enter_state("rest" if post_roll < 0.65 else "sit")
 		elif post_roll < 0.35:
 			_enter_state("sit")
@@ -649,10 +621,11 @@ func _tick_locomotion(delta: float) -> void:
 	if dist < 0.02:
 		velocity.x = 0.0; velocity.z = 0.0
 		_apply_gravity_and_slide(delta)
+		_play_anim("idle")
 		return
 
 	var dir = diff / dist
-	# Smooth yaw turn toward movement direction (use turn_left/turn_right anim when sharp turning!)
+	# Turn before advancing on a sharply changed heading.
 	var target_yaw = atan2(-dir.x, -dir.z)
 	var yaw_diff = wrapf(target_yaw - rotation.y, -PI, PI)
 	rotation.y += clamp(yaw_diff, -turn_spd * delta, turn_spd * delta)
@@ -662,26 +635,15 @@ func _tick_locomotion(delta: float) -> void:
 	if player_ref != null and is_instance_valid(player_ref):
 		var to_p = Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z)
 		if to_p.length() < 0.58 and to_p.normalized().dot(Vector2(dir.x, dir.z)) > 0.3:
-			# Sidestep softly around player or pause briefly
-			var tangent = Vector3(-dir.z, 0.0, dir.x)
-			dir = (dir * 0.35 + tangent * 0.65).normalized()
 			speed_mult = 0.65
 
-	if abs(yaw_diff) > 0.85:
-		# Pivoting sharply in place -> play natural turning step clip (zero foot-skid spin!)
-		velocity.x = dir.x * walk_spd * 0.25
-		velocity.z = dir.z * walk_spd * 0.25
-		_play_anim("turn_left" if yaw_diff > 0.0 else "turn_right", 1.0, 0.18)
-	else:
-		var fwd = -transform.basis.z
-		fwd.y = 0.0
-		fwd = fwd.normalized()
-		var v_spd = walk_spd * speed_mult * max(0.35, cos(yaw_diff))
-		velocity.x = fwd.x * v_spd
-		velocity.z = fwd.z * v_spd
-		_play_anim("walk", clamp(v_spd / max(0.1, stride), 0.55, 1.45), 0.20)
+	var pivoting := absf(yaw_diff) > 0.85
+	var forward := -transform.basis.z
+	var v_spd: float = 0.0 if pivoting else walk_spd * speed_mult * cos(yaw_diff)
+	velocity.x = forward.x * v_spd
+	velocity.z = forward.z * v_spd
 
-	var prev = global_position
+	var prev := global_position
 	_apply_gravity_and_slide(delta)
 	# Hazard safety clamp (never step into hearth fire or deep water)
 	if _is_hazard_pos(global_position):
@@ -691,7 +653,16 @@ func _tick_locomotion(delta: float) -> void:
 		_enter_state("idle", 3.0)
 		return
 
-	var moved = Vector2(global_position.x - prev.x, global_position.z - prev.z).length()
+	var displacement := global_position - prev
+	var forward_speed := displacement.dot(forward) / delta
+	if pivoting:
+		_play_anim("turn_left" if yaw_diff > 0.0 else "turn_right", 1.0, 0.15)
+	elif forward_speed > 0.025:
+		_play_anim("walk", clampf(forward_speed / cycle_speed, 0.0, 2.25), 0.16)
+	else:
+		_play_anim("idle", 1.0, 0.14)
+
+	var moved := Vector2(displacement.x, displacement.z).length()
 	stats["distanceWalkedM"] = snapped(float(stats["distanceWalkedM"]) + moved, 0.001)
 
 	# Stuck recovery guard (never jitter indefinitely against a corner or closing door!)
@@ -770,7 +741,8 @@ func deserialize(d: Dictionary) -> bool:
 	var st = str(d.get("state", "idle"))
 	stats["petAccepted"] = maxi(0, int(d.get("petAcceptedCount", 0)))
 	_pet_turning = false
-	_purr_remaining = 0.0
+	purr_audio.stop()
+	chirp_audio.stop()
 	velocity = Vector3.ZERO
 	if st not in ["idle", "sit", "rest", "sleep"] or (st in ["rest", "sleep"] and not d.get("sideLying", false)):
 		st = "sit"
