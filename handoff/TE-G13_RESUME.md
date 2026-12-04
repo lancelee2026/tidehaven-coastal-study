@@ -68,4 +68,4 @@ godot --path godot --resolution 1920x1080 --script "$PWD/tools/godot/verify_g13_
 
 正式复现用上面的命令，将脚本切换为 `tools/godot/verify_g13_acceptance.gd`，删去 `--g13-compare`，追加 `--upsampling fsr2-77 --g07-evidence "$g13_out"`。单独复测动态时追加 `--g13-visual-only`。将有已亮自购灯的雨夜 QA 档复制为临时槽 `"$g13_out/slot.json"`。没有符合条件的档时自购灯和其后的带档动线不出结果。
 
-实机图对应同一源码。01 为原生，02–05 为 0.77，03 与 05 来自键鼠复测进程，04 来自正式采样进程。动态观察的临时连帧留在运行目录。[实机图](screenshots/te-g13)
+实机图对应同一源码。01 为原生，02–05 为 0.77，03 与 05 来自键鼠复测进程，04 来自正式采样进程。动态观察的临时连帧留在运行目录。[实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g13)

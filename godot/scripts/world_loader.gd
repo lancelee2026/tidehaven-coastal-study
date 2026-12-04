@@ -586,6 +586,8 @@ func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
 		var node = stack.pop_back()
 		if node is MeshInstance3D and node.mesh != null:
 			var nm_low = node.name.to_lower()
+			if reef_water != null and "far meadow" in nm_low:
+				reef_water.join_apron(node)
 			var scount = node.mesh.get_surface_count()
 			for si in range(scount):
 				var smat = node.get_active_material(si)

@@ -123,6 +123,64 @@ const geom = (g, f, rotation = false) => {
   return result;
 };
 
+// G16 is additive: never rewrite the surveyed G07 meshes or the save IDs.
+if(process.argv.includes('--coast')){
+  const path='coast/';
+  mkdirSync(join(out,path),{recursive:true});
+  const width=(187-seam)/7;
+  const height=(x,z)=>{
+    const h=bed(x,z), deep=shore.level-9+ocean.bedHeight(localX(x,z),localZ(x));
+    return h+(deep-h)*smooth(39,60,z);
+  };
+  const chunks=[];
+  for(let j=0;j<4;j++) for(let i=-1;i<8;i++){
+    const a=seam+i*width,b=seam+(i+1)*width,z0=38+32*j;
+    const pack=new Pack(), id='s'+(i+1)+'_'+j;
+    const chunk={id,rect:[a,z0,width,32],plants:[]};
+    const pos=[],norm=[],uv=[],ix=[];
+    for(let v=0;v<=32;v++)for(let u=0;u<=32;u++){
+      const x=a+(b-a)*u/32,z=z0+v;
+      const dx=height(x-.25,z)-height(x+.25,z),dz=height(x,z-.25)-height(x,z+.25);
+      const length=Math.hypot(dx,.5,dz);
+      pos.push(x,height(x,z),z);norm.push(dx/length,.5/length,dz/length);uv.push(x*.22,z*.22);
+      const n=33*v+u;
+      if(u<32&&v<32)ix.push(n,n+33,n+1,n+1,n+33,n+34);
+    }
+    pack.node('Bed-col',pack.mesh('Bed',{position:Float32Array.from(pos),normal:Float32Array.from(norm),
+      uv:Float32Array.from(uv),index:ix},pack.material('ReefSand',[1,1,1])));
+    const inside=(x,z)=>x>=a&&x<b&&z>=z0&&z<z0+32;
+    for(let tx=0;tx<=5;tx++)for(let tz=-5;tz<=2;tz++){
+      const site=ocean.oasisForTile(tx,tz);
+      if(site){
+        const [x,,z]=transform(site.x,0,site.z);
+        if(inside(x,z)&&x>41&&x<178&&z>49&&z<145){
+          const oasis=geo.makeOasisReef(tx,tz,new Three.MeshStandardMaterial());
+          const data=geom(oasis.mesh.geometry,transform,true);
+          data.uv=Float32Array.from({length:data.position.length/3*2},(_,k)=>{
+            const n=Math.floor(k/2)*3;
+            return data.position[n+(k%2?2:0)]*.29+data.position[n+1]*(k%2?.12:.16);
+          });
+          const name='Bank_'+tx+'_'+tz;
+          pack.node(name+'-col',pack.mesh(name,data,pack.material('ReefStone',[1,1,1])));
+          console.log(id,name,x,z);
+          oasis.release();
+        }
+      }
+      for(const t of ocean.sectorPlants(tx,tz)){
+        const [x,,z]=transform(t.x,0,t.z);
+        if(!inside(x,z)||x<37||!['kelp','seagrass'].includes(t.kind))continue;
+        chunk.plants.push([t.kind,x,height(x,z)-.13,z,t.turn,t.scale]);
+      }
+    }
+    pack.write(path+id);
+    chunks.push(chunk);
+  }
+  writeFileSync(join(out,'coast.json'),JSON.stringify({version:1,swim:[35,25,165,126],chunks},
+    (_,v)=>typeof v==='number'?Number(v.toFixed(6)):v));
+  copyFileSync(join(previewPath,'assets/textures/conch-normal.jpg'),join(out,'conch-normal.jpg'));
+  process.exit();
+}
+
 const mapNames={sand:'reef-sand-color.webp',rock:'reef-stone-color.webp',conch:'conch-color.webp',
   cucumber:'benthic-color.webp',scallop:'benthic-color.webp',branching:'branching-color.webp',massive:'massive-color.webp',
   herring:'herring-color.jpg',caustics:'caustics.png'};

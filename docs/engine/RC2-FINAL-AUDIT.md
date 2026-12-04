@@ -91,8 +91,8 @@
 
 | 对比维度 | Cycles 参考（离线真值） | Plan A：Three.js WebGL2（TE-RC2-FINAL F1） | Plan B：Godot 4.7.2 Forward+ Metal（实机最小对照） |
 |---|---|---|---|
-| **晴天室内自然采光与反弹** | 真实 5 跳反弹（需眼适应） | 依赖离线 6 向探针 + 眼适应；椽木顶棚探针偏亮、木地板暖色上反较弱 | **全实时 SDFGI + SSIL + 原生眼适应（0 烘焙）**：日照木地板真实橙暖反弹照亮灰泥墙、柜底与屋顶，接触 AO 自然（见 [day-comparison](../../handoff/screenshots/rc2-final/rc2-final-day-comparison.jpg)） |
-| **动态灯具移动/旋转间接光** | 真实多跳（不可实时） | 单 VPL 缓存射线采样（6 项夜间 ROI 误差 `4%–30%`），零离线重烘 | **原生实时多跳 SDFGI + SSIL（0 烘焙）**：移动/旋转 4 盏灯即时更新墙面、桌面与地板多跳反射，软影顺滑无同心纹（见 [godot-dynamic-move](../../handoff/screenshots/rc2-final/rc2-final-planb-godot-dynamic-move.jpg)） |
+| **晴天室内自然采光与反弹** | 真实 5 跳反弹（需眼适应） | 依赖离线 6 向探针 + 眼适应；椽木顶棚探针偏亮、木地板暖色上反较弱 | **全实时 SDFGI + SSIL + 原生眼适应（0 烘焙）**：日照木地板真实橙暖反弹照亮灰泥墙、柜底与屋顶，接触 AO 自然（见 [day-comparison](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/rc2-final/rc2-final-day-comparison.jpg)） |
+| **动态灯具移动/旋转间接光** | 真实多跳（不可实时） | 单 VPL 缓存射线采样（6 项夜间 ROI 误差 `4%–30%`），零离线重烘 | **原生实时多跳 SDFGI + SSIL（0 烘焙）**：移动/旋转 4 盏灯即时更新墙面、桌面与地板多跳反射，软影顺滑无同心纹（见 [godot-dynamic-move](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/rc2-final/rc2-final-planb-godot-dynamic-move.jpg)） |
 | **彩色墙反弹与家具遮挡** | 黑墙 `-95.3%` / 红墙 `10.5×` / **家具遮挡 `-92.2%`** | 黑墙 `-83.3%` / 红墙 `15.98×` / **4 轴家具遮挡不稳定** | 黑墙 `-54.8%` / 红墙 `1.96×` / **家具遮挡 `-90.7%`**（开箱即与 Cycles `-92.2%` 几乎一致） |
 | **晴↔阴↔夜切换最大帧间隔** | — | **`16.8 ms`**（冷/暖均为 0 重编译） | **`16.66 ms`**（6 轮连续切换零掉帧） |
 | **单栋 Cafe 6 灯 M4 性能** | — | **`60.00 fps`**（rAF P95 `16.8 ms`，GPU P95 `11.3–13.1 ms`） | **`60.00 fps`**（P50/P95/P99/Max 全程 **`16.66 ms`**，`60` calls） |

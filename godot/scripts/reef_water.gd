@@ -13,6 +13,7 @@ const MarineLife := preload("res://scripts/reef_life.gd")
 static var collision_meshes: Dictionary = {}
 static var _packs: Array[PackedScene] = []
 
+var coast = preload("res://scripts/coast_sectors.gd").new()
 var survey: Dictionary = {}
 var terrain: Node3D
 var ecology: Node3D
@@ -27,6 +28,7 @@ var _weather := ""
 var _fog_weather := ""
 
 func setup() -> bool:
+	add_child(coast)
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SURVEY))
 	if not parsed is Dictionary or parsed.get("version") != 1:
 		return false
@@ -119,6 +121,8 @@ func setup() -> bool:
 			mesh_node.visibility_range_end = 36.0 if profile == "kelp" else 25.0
 		if mesh_node.name.begins_with("School_"):
 			mesh_node.hide()
+	coast.setup(material_by_name, ecology)
+	_restore_conch()
 	marine_life = MarineLife.new()
 	ecology.add_child(marine_life)
 	marine_life.setup(self)
@@ -142,12 +146,19 @@ func vector(a: Array) -> Vector3:
 
 func contains(pos: Vector3) -> bool:
 	var b: Array = survey["swimBounds"]
+	if coast.bounds.has_point(Vector2(pos.x,pos.z)):
+		return true
 	return pos.x >= float(b[0]) and pos.x <= float(b[2]) and pos.z >= float(b[1]) and pos.z <= float(b[3])
 
 func recovery_current(pos: Vector3) -> Vector3:
 	var b: Array = survey["swimBounds"]
 	var nearest := Vector3(clampf(pos.x, float(b[0]) + 2.0, float(b[2]) - 2.0), pos.y,
 		clampf(pos.z, float(b[1]) + 2.0, float(b[3]) - 2.0))
+	var inset: Rect2 = coast.bounds.grow(-2.0)
+	var alternate := Vector2(pos.x,pos.z).clamp(inset.position,inset.end)
+	var extension := Vector3(alternate.x,pos.y,alternate.y)
+	if extension.distance_squared_to(pos) < nearest.distance_squared_to(pos):
+		nearest = extension
 	return ((nearest - pos) * 2.0).limit_length(4.4)
 
 func sample_bottom(pos: Vector3, space: PhysicsDirectSpaceState3D) -> float:
@@ -156,6 +167,46 @@ func sample_bottom(pos: Vector3, space: PhysicsDirectSpaceState3D) -> float:
 	q.hit_back_faces = true
 	var hit := space.intersect_ray(q)
 	return -44.0 if hit.is_empty() else float(hit["position"].y)
+
+# G07 inverted V, whereas the archived color and tangent normal both use flipY=false.
+func _restore_conch() -> void:
+	var scan := specimens.find_child("conch",true,false) as MeshInstance3D
+	var mat := scan.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+	mat.normal_enabled = true
+	mat.normal_texture = preload("res://assets/reef/conch-normal.jpg")
+	mat.normal_scale = 0.65
+	mat.roughness = 0.72
+	var arrays := scan.mesh.surface_get_arrays(0)
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	for i in uv.size():
+		uv[i].y = 1.0 - uv[i].y
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_TANGENT] = null
+	var tool := SurfaceTool.new()
+	tool.create_from_arrays(arrays)
+	tool.generate_tangents()
+	scan.mesh = tool.commit()
+	scan.material_override = mat
+
+# The old far-field apron ends at X=70, just below the surface. Sink its
+# submerged extension under the surveyed bed instead of leaving a floating lip.
+func join_apron(node: MeshInstance3D) -> void:
+	var result := ArrayMesh.new()
+	var frame := global_transform.affine_inverse() * node.global_transform
+	var inv := frame.affine_inverse()
+	for si in node.mesh.get_surface_count():
+		var arrays := node.mesh.surface_get_arrays(si)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in vertices.size():
+			var v := frame * vertices[i]
+			var slope := smoothstep(float(survey.seamX)-3.0,34.0,v.x)
+			if v.y < waterline() and slope>0.0:
+				v.y = lerpf(v.y,-36.0,slope)
+				vertices[i] = inv*v
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		result.surface_set_material(si,node.get_active_material(si))
+	node.mesh = result
 
 func spawn_mesh(spec: Dictionary) -> Node3D:
 	var found := specimens.find_child(str(spec["mesh"]), true, false) as MeshInstance3D
@@ -172,6 +223,8 @@ func spawn_mesh(spec: Dictionary) -> Node3D:
 	return node
 
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
+	coast.follow(camera.global_position)
+	coast.visible = contains(camera.global_position)
 	var weather: String = lighting.current_weather
 	var active: bool = contains(camera.global_position)
 	terrain.visible = active and (camera.global_position.x > float(survey["seamX"]) - 5.0 or camera.global_position.y < waterline() - 0.15)

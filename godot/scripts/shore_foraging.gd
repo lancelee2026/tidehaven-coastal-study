@@ -21,6 +21,8 @@ var inventory: InventorySystem = null
 var observer: CharacterBody3D
 var forage_nodes: Array = [] # [{id, item_id, node, body, shape, pos}]
 var interact_zones: Array = [] # [{id, kind, label, pos, radius, body}]
+var shore_sound: AudioStream
+var water_sound: AudioStreamWAV
 var pickup_sfx: AudioStreamPlayer = null
 var trade_sfx: AudioStreamPlayer = null
 var _forage_pack: Node = null
@@ -46,7 +48,27 @@ func setup(p_world_loader, p_inventory: InventorySystem) -> void:
 	trade_sfx.volume_db = -5.0
 	add_child(trade_sfx)
 	_load_sfx_safe(pickup_sfx, "res://assets/audio/forage_pickup.wav")
+	shore_sound = pickup_sfx.stream
+	water_sound = _dive_ping()
 	_load_sfx_safe(trade_sfx, "res://assets/audio/trade_chime.wav")
+
+# Blue Hour src/audio.ts non-whale ping. Reused here only after a successful catch.
+func _dive_ping() -> AudioStreamWAV:
+	var data := PackedByteArray()
+	var rate := 24000
+	data.resize(2 * int(rate * 0.35))
+	var phase := 0.0
+	for i in int(rate * 0.35):
+		var t := float(i)/rate
+		var hz := 660.0 * pow(2.0/3.0,minf(1.0,t/0.18))
+		var envelope := minf(1.0,t/0.03) * pow(1.0/600.0,clampf((t-0.03)/0.27,0.0,1.0))
+		data.encode_s16(i*2,int(sin(phase)*envelope*5200.0))
+		phase += TAU*hz/rate
+	var sound := AudioStreamWAV.new()
+	sound.mix_rate = rate
+	sound.format = AudioStreamWAV.FORMAT_16_BITS
+	sound.data = data
+	return sound
 
 func _exit_tree() -> void:
 	if _forage_pack != null and is_instance_valid(_forage_pack):
@@ -450,8 +472,10 @@ func try_collect_forage_node(node_id: String) -> Dictionary:
 	if bool(res.get("ok", false)):
 		rec["node"].visible = false
 		rec["shape"].disabled = true
-		if pickup_sfx != null and pickup_sfx.stream != null:
-			pickup_sfx.play()
+		if pickup_sfx != null:
+			pickup_sfx.stream = water_sound if rec.has("water_id") else shore_sound
+			if pickup_sfx.stream != null:
+				pickup_sfx.play()
 	return res
 
 func play_trade_chime() -> void:

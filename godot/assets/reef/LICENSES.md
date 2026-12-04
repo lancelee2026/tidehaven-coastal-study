@@ -24,3 +24,17 @@ The two `Apostichopus japonicus` instances use the same licensed scan and stable
 - `pacific-herring.glb` retains the licensed **Clupea pallasii** mesh and texture above. Derived from `School_0` in the G07 ecology pack, input SHA-256 `9d85e1afb21c46a3b04b04b55b2acb3fd41c228807c6359d1c887d9ce90fffb4`. Added two tail blend shapes based on archived `sea-life.ts`, with threshold taper and normal deltas, and adjusted standard-material roughness and metallic response. No emission. Runtime length nominally 0.26 m. Output SHA-256 `1797e5150a4d558d2a8a1d01508ec10e55a39e313fa12324d3b6bc809dba8ad6`. CC0 geometry/texture, the conversion and motion code are project originals.
 - `reef_canyon_scallop_sand_pocket_01` uses the same CC BY 4.0 Tyler Jackson scan above. The historical `shore-models.ts` paired-valve approach was adapted using the G07 runtime scan orientation and 0.30 scale (~0.14 m wide). The lower valve is a shallower mirror of the ribbed scan, the upper valve swings around its narrow hinge. Retain the above source, attribution, license and modifications when redistributing.
 - Rebuild herring with `python3 tools/godot/build_g15_herring.py godot/assets/reef/reef-canyon-ecology.glb godot/assets/reef/pacific-herring.glb`. The existing `herring-color.jpg` must be beside it. The original G07 packs are preserved. Configure populations in `reef-life.json`, and persistent shell sites in `reef-canyon-waters.json`.
+
+G16 uses the same owned survey and Poly Haven CC0 rock profiles, unchanged original
+`open-water.ts` bedHeight, sectorPlants and `landscape.ts` makeOasisReef.
+Re-run the G07 converter with the same four arguments plus `--coast` to write
+only coast.json, coast/*.glb and conch-normal.jpg. Keep adjacent Godot import
+settings (no automatic LOD or compression for streamed border meshes).
+The Smithsonian CC0 crown conch normal is identical to preview member
+`assets/textures/conch-normal.jpg`, SHA256
+`79f978305bda911ce811807385201da4b8d6d650c27b348948c737c46f90acfb`.
+The historical engine uses opaque color + normal strength 0.65, roughness
+0.72, flipY=false. Runtime restores original V, regenerates tangents and retains
+G07 size/placement. No additional roughness or opacity texture in this material.
+The water pickup tone adapts the project's Blue Hour 72c124f src/audio.ts
+photo ping. No dedicated sound call found in Reef Canyon snorkel.ts capture.

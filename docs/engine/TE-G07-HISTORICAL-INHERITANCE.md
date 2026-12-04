@@ -11,6 +11,6 @@
 | 灯塔、栈桥、小船、船舱 | `95d766b:t01/coast-art.js`、`world-driver.js`、`qa/t01/02-lighthouse.jpg` 至船舱返回图、T01 完整路线录像 | 旧 Web 实例和交互存在。尚无可直接导入、独立许可及碰撞齐备的 Godot 套件，另做转换属 G08 | DEFERRED |
 | 遮挡、海面、焦散、水下音频 | `engine.ts`、`surface-view.ts`、`reef-weather.ts`、`dive-sound.ts`、`SCUBA_AUDIO.json` | Godot 原生雾与连续音频，原水纹/录音只复用有授权的部分 | PARTIAL |
 
-代表水下实跑：[原 Chrome 与 Godot 对比](../../handoff/screenshots/te-g07/01-reef-history-to-godot.jpg)、[迁移验证和证据](TE-G07-AUDIT.md)。资产归属、逐项文件哈希、保留缺陷及后续归属列于 [机器矩阵](TE-G07-HISTORICAL-INHERITANCE.json)。原水下光学观感、部分生态、沉船、老捕捞日志与水肺装备仍保留在原工作树。
+代表水下实跑：[原 Chrome 与 Godot 对比](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g07/01-reef-history-to-godot.jpg)、[迁移验证和证据](TE-G07-AUDIT.md)。资产归属、逐项文件哈希、保留缺陷及后续归属列于 [机器矩阵](TE-G07-HISTORICAL-INHERITANCE.json)。原水下光学观感、部分生态、沉船、老捕捞日志与水肺装备仍保留在原工作树。
 
 原始归档 SHA-256：源码 `054fa58f539950438b3f665f26d3190b356f75f788a64641538b0c1678a54648`，试玩 `e872510c35848f92294bc5483f37dcc3fd2e52505ecef1c08764fc5c60cb7270`。两者分别核对 266、35 条，拒绝绝对路径、越界路径、符号链接和特殊项后解包至隔离临时目录。

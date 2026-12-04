@@ -35,7 +35,7 @@ g14_out=$(mktemp -d /tmp/tidehaven-g14.XXXXXX)
 
 ## 开发取舍与睡眠阻断
 
-预览实机确认 32 骨动作实际播放，侧卧呼吸期间不跟随玩家转向。E 被猫忽略一次，随后诊断调用确认可接受分支仍保持姿势。F5/F9 恢复卧姿、朝向及已接受抚摸计数 1，起身按 1.55 秒动画完成。晴天近看，起卧中段的四爪支撑不自然，仍可见悬浮感，侧卧爪子也偏僵。真实睡眠为 BLOCKED，预览从默认入口撤出。当前派生文件 SHA-256 `76cf3824f715f53eea000691cd9e3e04aa797506f48478d87c26ef32e01e66c5`。动作实测取自最终资产版本，调试入口隔离提交随后落地。[预览原始记录](evidence/te-g14-dev/preview-day.json) · [躺下中段](screenshots/te-g14-dev/preview-descent.jpg) · [侧卧预览](screenshots/te-g14-dev/preview-side.jpg)
+预览实机确认 32 骨动作实际播放，侧卧呼吸期间不跟随玩家转向。E 被猫忽略一次，随后诊断调用确认可接受分支仍保持姿势。F5/F9 恢复卧姿、朝向及已接受抚摸计数 1，起身按 1.55 秒动画完成。晴天近看，起卧中段的四爪支撑不自然，仍可见悬浮感，侧卧爪子也偏僵。真实睡眠为 BLOCKED，预览从默认入口撤出。当前派生文件 SHA-256 `76cf3824f715f53eea000691cd9e3e04aa797506f48478d87c26ef32e01e66c5`。动作实测取自最终资产版本，调试入口隔离提交随后落地。[预览原始记录](evidence/te-g14-dev/preview-day.json) · [躺下中段](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g14-dev/preview-descent.jpg) · [侧卧预览](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g14-dev/preview-side.jpg)
 
 已复核历史两项候选。公开页面均需选择许可档，价格本次无法确认。两项如选择 Fab Standard，允许随项目商业分发，独立原始资产受限制，购买前仍须核对具体商品档。
 
@@ -62,6 +62,6 @@ g14_out=$(mktemp -d /tmp/tidehaven-g14.XXXXXX)
 - **真实睡眠 BLOCKED**。显式预览从站姿起，经 1.65 秒躺下、至少一轮呼吸、E 打扰和 1.55 秒起身后回到站姿。E 接受一次，身体朝向不变且未叫。动态画面见可观察的微小胸背运动，但起卧段支撑丢失、侧卧爪子僵硬。静坐仍是正式入口的安静休息姿势，真睡继续交骨架开发或资产决策。
 - **人工听感 NOT_RUN**。真实退出仍 7 Texture RID / 11 ObjectDB，历史 FAIL 保留。交易、浅礁、咖啡馆和生命周期沿用原证据。无新增流派或画质默认调整。
 
-[原始性能、轮次与进程记录](evidence/te-g14) · [短动态预览](evidence/te-g14/sleep-preview.mp4) · [实机截图](screenshots/te-g14)
+[原始性能、轮次与进程记录](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14) · [短动态预览](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14/sleep-preview.mp4) · [实机截图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g14)
 
 独立复现使用上述临时路径和原生参数，脚本替换为 `tools/godot/verify_g14_acceptance.gd`，并增加 `--g07-evidence "$g14_out"`。临时槽应先复制有已购自购灯且雨夜亮灯的个人 QA 档。完成首次路线后保留槽，分别在新进程追加 `--g14-restart`、`--g14-motion` 或 `--g14-sleep-preview --weather day`。睡眠预览需要本地合法派生 GLB，不属于正式启动路径。

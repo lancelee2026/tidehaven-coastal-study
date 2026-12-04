@@ -34,7 +34,7 @@
 | 门禁 ID | 结论 | 实测数据与证据路径 |
 |---|---|---|
 | `W0-01` | **PASS** | 真实 Godot `4.7.2-stable` 单线程 WebGL2 导出 `dist/web-te-g05/`，本地 gzip HTTP `127.0.0.1:4215`，真实 `Chrome 158.0.8127.89` 加载渲染（零桌面图冒充），见 [TE-G05-W0-WEB-DATA.json](./TE-G05-W0-WEB-DATA.json)。 |
-| `W0-02` | **PARTIAL** | A（原生 Forward+）vs B（Web 无烘焙 Compatibility）同机位双曝光实拍完成，见 [03-w0-native-vs-chrome-webgl2.jpg](../../handoff/screenshots/te-g05/03-w0-native-vs-chrome-webgl2.jpg)；C（离线 `LightmapGI`）因 Godot 4.7.2 无 GDScript `bake()` API 且缺静态网格 UV2，超出 W0 预算如实标 `PARTIAL/NOT_BAKED`。 |
+| `W0-02` | **PARTIAL** | A（原生 Forward+）vs B（Web 无烘焙 Compatibility）同机位双曝光实拍完成，见 [03-w0-native-vs-chrome-webgl2.jpg](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g05/03-w0-native-vs-chrome-webgl2.jpg)；C（离线 `LightmapGI`）因 Godot 4.7.2 无 GDScript `bake()` API 且缺静态网格 UV2，超出 W0 预算如实标 `PARTIAL/NOT_BAKED`。 |
 | `W0-03` | **PARTIAL** | 5 自定义 Shader、玻璃、海洋、雨窗、壁炉、32 骨猫、物理行走、WebAudio 解锁均在 Chrome 通过；自动化脚本 `move_table_lamp` 因旧灯具 ID 命名不匹配返回 `ok: false`（已在 W0 报告如实记录）。 |
 | `W0-04` | **FAIL (超参考阈值)** | 包体：`.pck = 118.86 MiB`（磁盘）/ `116.80 MiB`（gzip），总计 `156.87 MiB` 磁盘 / `126.55 MiB` gzip（> 80 MiB）；20 Mbps 限速冷启 `59.97 s`（> 45 s），热重载 `9.62 s`；720p Med 60 s `38.78 fps` 但 `p95=57.6 ms`（> 40 ms，尖峰 `1,525.5 ms`）；1080p Med `33.43 fps`；IndexedDB 刷新恢复 **PASS**；Safari/Windows/移动 `NOT_RUN`。 |
 | `W0-05` | **PASS (风险透明)** | 对 `index.pck` 做 564 条目完整目录审计：含 `0` 个 `.glb/.gltf/.blend` 文件，猫为编译态 `.scn`（`681.8 KiB`）+ `.ctex`（`987 KiB`），但 GDPC v4 未加密在 Web 端易被提取；如实标明 BlenderKit Royalty-Free 合规边界，绝不宣称“打包即必然合规”。 |
@@ -55,7 +55,7 @@
 
 | 门禁 ID | 结论 | 实测证据与诚实边界 |
 |---|---|---|
-| `G05-06` | **PASS (P0 修复) / 审美待签收** | `tools/godot/fetch_and_build_cat_asset.py` 移除 `sleep` 躯干 `roll_Y = +14°` 扭曲并自动校平四爪接地（`min_z ≈ 0.000`）；低视角 5 机位实拍见 [02-g05-cat-fixed-poses-low-angle.jpg](../../handoff/screenshots/te-g05/02-g05-cat-fixed-poses-low-angle.jpg) 与 [04-g05-cottage-night-lighting-and-eng13.jpg](../../handoff/screenshots/te-g05/04-g05-cottage-night-lighting-and-eng13.jpg)。诚实保留：`sleep`/`rest` 腹部轻度弓起与壁炉夜拍逆光偏暗，`TE-G04-CAT` 保持 `READY_FOR_OWNER_REVIEW`。 |
+| `G05-06` | **PASS (P0 修复) / 审美待签收** | `tools/godot/fetch_and_build_cat_asset.py` 移除 `sleep` 躯干 `roll_Y = +14°` 扭曲并自动校平四爪接地（`min_z ≈ 0.000`）；低视角 5 机位实拍见 [02-g05-cat-fixed-poses-low-angle.jpg](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g05/02-g05-cat-fixed-poses-low-angle.jpg) 与 [04-g05-cottage-night-lighting-and-eng13.jpg](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g05/04-g05-cottage-night-lighting-and-eng13.jpg)。诚实保留：`sleep`/`rest` 腹部轻度弓起与壁炉夜拍逆光偏暗，`TE-G04-CAT` 保持 `READY_FOR_OWNER_REVIEW`。 |
 | `G05-07` | **PASS** | `cat_companion.gd:try_pet()` 新增 3D 物理射线遮挡检测，隔墙触发严格返回 `OCCLUDED`（`blocker="CottageWallColliders"`, `pettingWallOccludedRejected=true`），正面无遮挡放行（`pettingClearAccepted=true`）；新增平滑 Yaw 转向（`smoothTurnEngaged=true`）；诚实标注音频为原创 `CC0-1.0` 程序合成、第一人称抚摸手部 IK 暂缓。 |
 | `G05-08` | **PASS** | `cottage_a87_phase1.json` 全部座椅添加通用 `semanticTags`（`allSeatsHaveSemanticTags=true`），`cat_companion.gd` 彻底移除 `window_bench`/`living_sofa` 硬编码；咖啡馆跨建筑回归通过（`cafeCrossBuildingReuse=true`, `catOnFloor=true`, `cafeCatLuma=0.4457`）；地面摆放物写入 `LAYER_WALLS\|LAYER_ITEMS` 物理碰撞体并与猫咪行进兼容（3/3 `floorColliderBlocksCat=true`；诚实注明静态 `NavigationRegion3D` 网格不随单件小道具实时重建，依赖物理滑动与脱困机制）。 |
 | `G05-09` | **PASS** | 保留猫咪在太阳、餐厅吊灯、阅读灯、门廊灯、壁炉及全部玩家自购灯下的真实阴影；有限 `ENG-13` 阴影预算将 `1080p Med` 雨夜平均 Draw Calls 由 `2,561.26` 降至 `1,940.44`（**-24.2%**）；玩家自购灯具天气切换保持原开关态（3/3 `weatherPreservedOwnedLamp=true`）；6 次连续天气切换长尾如实记录（`switchCallMs 0.02–0.54 ms`，切换后 `p95 27.10–37.68 ms`，单帧峰值 `27.74–67.60 ms`）。 |
@@ -102,4 +102,4 @@
 
 - 独立报告：[TE-G05-W0-WEB-FEASIBILITY.md](./TE-G05-W0-WEB-FEASIBILITY.md) · [TE-G05-PREREGISTRATION.md](./TE-G05-PREREGISTRATION.md)
 - 原始 JSON：[TE-G05-W0-WEB-DATA.json](./TE-G05-W0-WEB-DATA.json) · [TE-G05-STANDALONE-SMOKE.json](./TE-G05-STANDALONE-SMOKE.json) · [TE-G05-VERIFY.json](./TE-G05-VERIFY.json) · [TE-G05-G04-REGRESSION.json](./TE-G05-G04-REGRESSION.json) · [TE-G05-PERF-1080P-MED-CAT-ON.json](./TE-G05-PERF-1080P-MED-CAT-ON.json) · [TE-G05-PERF-720P-HIGH-CAT-ON.json](./TE-G05-PERF-720P-HIGH-CAT-ON.json) · [TE-G05-VIDEO-META.json](./TE-G05-VIDEO-META.json)
-- 视觉与动态证据：[5 张精选审阅图集](../../handoff/screenshots/te-g05/INDEX.md) · [28 秒实机生活闭环与猫咪视频（8.2 MB）](../../handoff/videos/te-g05-life-loop-and-cat.mp4)
+- 视觉与动态证据：[5 张精选审阅图集](../../handoff/screenshots/te-g05/INDEX.md) · [28 秒实机生活闭环与猫咪视频（8.2 MB）](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/videos/te-g05-life-loop-and-cat.mp4)

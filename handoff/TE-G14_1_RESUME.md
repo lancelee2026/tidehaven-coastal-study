@@ -26,7 +26,7 @@ g141_capture=$(mktemp -d /tmp/tidehaven-g141.XXXXXX)
 
 设备 M4、Godot 4.7.2 Forward+ Metal、Medium、G12-A、FSR2 原生后台缓冲报告 1478×831 至 1920×1080。受控挡块属于测试布置，正式门缝保留 G14 历史 PASS，待独立 QA 复查。采集的 master 音频与频带值只证明录到信号和混音差异。人工实听 **NOT_RUN**。窗雨许可与可复制工序见 [资产记录](../godot/assets/audio/g141_window_rain_license.json)。
 
-[原始轨迹与声源记录](evidence/te-g14-1-dev) · [窗雨同机位先旧后新](evidence/te-g14-1-dev/window-before-after.mp3) · [晴天抚摸、雨夜抚摸、接近叫声](evidence/te-g14-1-dev/cat-day-night-approach.mp3) · [实机图](screenshots/te-g14-1-dev)
+[原始轨迹与声源记录](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-dev) · [窗雨同机位先旧后新](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-dev/window-before-after.mp3) · [晴天抚摸、雨夜抚摸、接近叫声](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-dev/cat-day-night-approach.mp3) · [实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g14-1-dev)
 
 原始 PCM 分轨目录 `/tmp/g141dev/{baseline,candidate,pet-candidate}/`。显著分轨和主混音为实际 AudioEffectCapture 输出，Outdoor 分轨在共用低通前，Master 已汇聚场景声。发布仅保留短混音和压缩数值。首轮日夜 E 的素材路径只用于保留遮挡失败，实际交互证据在 `pet-and-voice.json`。
 
@@ -59,6 +59,6 @@ python3 tools/godot/summarize_g141_motion.py handoff/evidence/te-g14-1-dev/g141-
 - **雨夜性能 PASS**。M4 Forward+ Metal，Godot 4.7.2，Medium，G12-A + FSR2 0.77，内部 1478×831、输出 1920×1080。亮自购灯可见且开启投影。30.003 秒 **49.16 FPS / P95 21.98 ms**，P50 20.127 ms、P99 22.847 ms、最大 55.326 ms，实绘与原始序列均为 1475 帧。目标 45 FPS / P95 ≤23.012 ms。样本与预热段记录到自主行走、转身、坐下、起身。
 - **导航及存档 PASS**。从旧隔离档正常走出、返屋并关门，前门导航链接关闭，猫无法规划到门廊。斜切家具被挡住，仍能在合理座位坐下并完成 E 抚摸。F5 后退出，独立进程 F9 恢复同一位置、朝向、姿势、锚点和抚摸次数；自购台灯仍亮且投影。完整历史玩法、退出资源告警、跨平台沿用既有记录。
 
-[侧面动态](evidence/te-g14-1-qa/side-turn-walk-stop.mp4) · [后斜视动态](evidence/te-g14-1-qa/rear-turn-walk-stop.mp4) · [室内混音](evidence/te-g14-1-qa/room-mix-and-stems.mp3) · [声音近远及互动](evidence/te-g14-1-qa/cat-voice-mix-and-distance.mp3) · [原始数据](evidence/te-g14-1-qa) · [实机 JPEG](screenshots/te-g14-1-qa)
+[侧面动态](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-qa/side-turn-walk-stop.mp4) · [后斜视动态](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-qa/rear-turn-walk-stop.mp4) · [室内混音](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-qa/room-mix-and-stems.mp3) · [声音近远及互动](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-qa/cat-voice-mix-and-distance.mp3) · [原始数据](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/evidence/te-g14-1-qa) · [实机 JPEG](https://github.com/lancelee2026/tidehaven-coastal-study/tree/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g14-1-qa)
 
 室内样段顺序为晴、阴、雨夜各自 Master，再接雨夜窗雨和晴天壁炉分轨。猫声样段为晴天抚摸、雨夜抚摸、接近到达的 Master，最后接近远猫叫分轨。原始 PCM 在本机 `/tmp/g141qa/mix/`。独立性能入口复用上述参数，将工具换成 `qa_g141_acceptance.gd`，添加 `--g07-evidence "$g141_capture"`，并使用已购台灯的隔离槽。新进程恢复追加 `--g14-restart`。动态及音频入口使用 `qa_g141_motion_mix.gd` 和干净临时槽。
