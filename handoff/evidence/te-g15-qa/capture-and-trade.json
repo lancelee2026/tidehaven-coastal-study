@@ -1,0 +1,153 @@
+{
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "input_route": {
+    "bivalve": {
+      "base_clearance_m": 0.00000977516174316406,
+      "before_collection_present": true,
+      "closed_angle_rad": -0.250513285398483,
+      "distance": 1.36369776725769,
+      "open_angle_rad": -0.213713675737381
+    },
+    "counter_opened": {
+      "elapsed_ms": 43514.476,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        0.958261370658875,
+        3.00032567977905,
+        -22.1116275787354
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "dived": {
+      "elapsed_ms": 881.309,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        36.0,
+        -2.03217005729675,
+        10.1000003814697
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "duplicate_rejected": {
+      "elapsed_ms": 11630.186,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        36.424243927002,
+        -2.99502301216125,
+        9.83833980560303
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "exact_exchange": {
+      "elapsed_ms": 43613.878,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        0.958261370658875,
+        3.00032567977905,
+        -22.1116275787354
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "grocery_entered": {
+      "elapsed_ms": 42530.852,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        1.75634717941284,
+        3.00032567977905,
+        -20.9010143280029
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "mixed_catch_value": {
+      "elapsed_ms": 12497.554,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        37.7394180297852,
+        -2.97483396530151,
+        10.7971172332764
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "new_stable_resource_collected": {
+      "elapsed_ms": 11513.549,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        36.4239959716797,
+        -2.99502396583557,
+        9.83833408355713
+      ],
+      "water": 2,
+      "world": "town"
+    },
+    "renewable_record": {
+      "available": false,
+      "generation": 1,
+      "nextAt": 66.5246396666668
+    },
+    "resurfaced": {
+      "elapsed_ms": 15162.684,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        37.7817344665527,
+        -0.395293772220612,
+        10.8279800415039
+      ],
+      "water": 1,
+      "world": "town"
+    },
+    "returned_to_land": {
+      "elapsed_ms": 25464.983,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        3.06779384613037,
+        0.202122420072556,
+        10.1981935501099
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "saved": {
+      "elapsed_ms": 43914.352,
+      "mount_ms": 3660.811,
+      "pass": true,
+      "pos": [
+        0.958261370658875,
+        3.00032567977905,
+        -22.1116275787354
+      ],
+      "water": 0,
+      "world": "town"
+    },
+    "saved_resource": {
+      "available": false,
+      "generation": 1,
+      "nextAt": 66.5246396666668
+    }
+  },
+  "pid": 4915
+}

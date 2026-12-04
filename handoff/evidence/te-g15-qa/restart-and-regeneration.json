@@ -1,0 +1,27 @@
+{
+  "after_departure_timer": {
+    "available": true,
+    "generation": 1.0,
+    "nextAt": 66.5246396666668
+  },
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "pid": 5564,
+  "restart": {
+    "building": "grocery_harbor",
+    "history_match": true,
+    "position": "(0.958, 3.0, -22.112)",
+    "resource_match": true,
+    "reward": 1,
+    "stacks_match": false
+  }
+}

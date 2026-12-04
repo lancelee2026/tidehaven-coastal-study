@@ -1,9 +1,9 @@
 {
   "task": "TE-G15-REEF-LIFE",
-  "status": "READY_FOR_QA",
+  "status": "PARTIAL",
   "sourceCommit": "a22997636ae14989aa2d0aa0dd94df801fcca314",
   "diagnosticCommit": "6a0e1d1",
-  "baseline": "82b7968588a7968a6a05567f80396397c99e6225",
+  "baseline": "d9530713766849cabd523f869a72f32dde4061d7",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather day --g12-space --upsampling fsr2-77"
@@ -14,14 +14,22 @@
     "catMotion": "PARTIAL",
     "catSleep": "BLOCKED",
     "manualAudio": "NOT_RUN",
-    "reefPerf": "NOT_RUN",
-    "cottagePerf": "NOT_RUN",
-    "independentQA": "NOT_RUN"
+    "reefPerf": "PASS",
+    "cottagePerf": "PASS",
+    "actualExchange": "PASS",
+    "newProcessRestore": "PASS",
+    "renewal": "PASS",
+    "ecologyVisual": "PARTIAL",
+    "independentContinuousRoute": "PARTIAL",
+    "catRainMixCapture": "PASS"
   },
   "screenshots": [
-    "handoff/screenshots/te-g15-dev/01-herring-shoal.jpg",
-    "handoff/screenshots/te-g15-dev/02-sand-pocket-scallop.jpg",
-    "handoff/screenshots/te-g15-dev/03-return-to-shore.jpg",
-    "handoff/screenshots/te-g15-dev/04-seated-cat.jpg"
-  ]
+    "handoff/screenshots/te-g15-qa/01-shoal.jpg",
+    "handoff/screenshots/te-g15-qa/02-cottage-cat.jpg",
+    "handoff/screenshots/te-g15-qa/03-living-scallop.jpg",
+    "handoff/screenshots/te-g15-qa/04-trade.jpg",
+    "handoff/screenshots/te-g15-qa/05-ashore.jpg"
+  ],
+  "qaHarnessCommit": "0dbec0c",
+  "evidence": "handoff/evidence/te-g15-qa"
 }

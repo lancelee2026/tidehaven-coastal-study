@@ -1,0 +1,28 @@
+{
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "pid": 5752,
+  "restart": {
+    "building": "grocery_harbor",
+    "history_match": true,
+    "position": "(0.958, 3.0, -22.112)",
+    "resource_match": true,
+    "restored_stacks": {
+      "decor_coastal_plant": 1
+    },
+    "reward": 1,
+    "saved_stacks": {
+      "decor_coastal_plant": 1
+    },
+    "stacks_match": true
+  }
+}

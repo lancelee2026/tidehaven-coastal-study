@@ -1,121 +1,117 @@
 {
   "branch": "te-g15/reef-life",
-  "sourceLocalCommit": "b7f8770e4cd1a72ea22f7c52e3e1c01c9ebe0029",
+  "sourceLocalCommit": "145850fee12261c5e63b9c9f74596847f2663e98",
   "sourceRuntimeCommit": "a22997636ae14989aa2d0aa0dd94df801fcca314",
-  "previousPublicCommit": "82b7968588a7968a6a05567f80396397c99e6225",
-  "fileCount": 28,
+  "previousPublicCommit": "d9530713766849cabd523f869a72f32dde4061d7",
+  "fileCount": 27,
   "changedFiles": {
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 40648,
-      "sha256": "32276b1b5e6edf060c174a45c45e609f43590e78b20ba4302a2fed68a9965e0b"
+      "bytes": 40873,
+      "sha256": "143bc87dc2e2aae9d11bf9d4621f629a86f8835341d7ddac55bc4253b252cc3f"
     },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 5249,
-      "sha256": "cd59ee96f9a085e89b694ef32073a44dbc3d12f50d2a176577e036e969155c5b"
+      "bytes": 5301,
+      "sha256": "11ff1906f06d3a59c1d867eaa39520bef0143dd11386502aa2ba991f4251b797"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 26485,
-      "sha256": "a675fea68432f3a8bb7fab4d14e23d176e83891f6f586823e4821f4886fc41e3"
-    },
-    "godot/assets/reef/LICENSES.md": {
-      "bytes": 5495,
-      "sha256": "5e3ad4b52da61c786540e71b7604caae12ed7dbf841dada5acf8fd40757b0621"
-    },
-    "godot/assets/reef/pacific-herring.glb": {
-      "bytes": 75496,
-      "sha256": "1797e5150a4d558d2a8a1d01508ec10e55a39e313fa12324d3b6bc809dba8ad6"
-    },
-    "godot/assets/reef/pacific-herring.glb.import": {
-      "bytes": 1172,
-      "sha256": "6a3ed8c523fb3232b0fdc0a3dd9da05c96d806df3de3681b74b2acc4ae955ac4"
-    },
-    "godot/assets/reef/reef-canyon-waters.json": {
-      "bytes": 3165,
-      "sha256": "8987def4229bb0193d76ac1dd927dbf302c454e4c371ec3e74be73b4a63f2b3b"
-    },
-    "godot/assets/reef/reef-life.json": {
-      "bytes": 788,
-      "sha256": "f953a2d663e7bcdc5b27b59cc6175545bf1f2aafdb36e66d2ce41b61f059acf7"
-    },
-    "godot/scripts/cat_companion.gd": {
-      "bytes": 30027,
-      "sha256": "e3bb45e12f6d355ade27d2863963b86d6894ce4c3ae6885cd84184eb9d65fe32"
-    },
-    "godot/scripts/reef_life.gd": {
-      "bytes": 6988,
-      "sha256": "2f8c695471df947f94103ef09ca5b47da006727755ce4f4b8946e71df504c59e"
-    },
-    "godot/scripts/reef_life.gd.uid": {
-      "bytes": 20,
-      "sha256": "5c99e083f69cbf181f4034e698bfa3c50f629a5a2dbc99178d0c20c2b620fc9f"
-    },
-    "godot/scripts/reef_water.gd": {
-      "bytes": 9793,
-      "sha256": "c5f22f75e49dded0860f5fd910398b26c4964ecd1f307d24c53cba8c2d5ffc2c"
-    },
-    "godot/scripts/shore_foraging.gd": {
-      "bytes": 18811,
-      "sha256": "8964d7cc9671f1d027eac918dfa6fe6f70e593a037794e8d345a4a115c502987"
+      "bytes": 26693,
+      "sha256": "aa3e69ac5556b052679bb191a4e730d8ad91b5f7f51d5412dcb27b2b6ac393cf"
     },
     "handoff/REVIEW.md": {
-      "bytes": 705,
-      "sha256": "3568c730bf22622a17fd4f847540be7258b227010de438fc18c92a1a1955b14a"
+      "bytes": 736,
+      "sha256": "e3160163437f1738c2d20714f95b3a7507bed1d3ddfd0d96f0e8a914b051b66a"
     },
     "handoff/TE-G15_RESUME.md": {
-      "bytes": 5478,
-      "sha256": "d90d1524ec2ccd4a35dbef11b187da52896376b4229d58fcdebd5db93ccf06b1"
+      "bytes": 9619,
+      "sha256": "40d71780ed90e4b6338640cf2e0da9a3340a2608bfdc43dbc14beb2ef18aece2"
     },
-    "handoff/evidence/te-g15-dev/cat-native.json.gz": {
-      "bytes": 79781,
-      "sha256": "44103aa49562d627e8bae9695526512381e58328fd7e95be39143b1fbdb0bd88"
+    "handoff/evidence/te-g15-qa/capture-and-trade.json": {
+      "bytes": 3279,
+      "sha256": "ef287c0b385754dedb654ee2a4b66b732850eb5abaf701ad025fd22e55575496"
     },
-    "handoff/evidence/te-g15-dev/cat-rainy-audio.json": {
-      "bytes": 10929,
-      "sha256": "9251352d0f0693650517a84493b404347f0a509b30e30b74d94b6dbc80910a76"
+    "handoff/evidence/te-g15-qa/cat-rear.mp4": {
+      "bytes": 264123,
+      "sha256": "5c3881e8a8c9ee5ba94d28ccaa6702fde52ef722647baa8feebbf95e74c20d0c"
     },
-    "handoff/evidence/te-g15-dev/cat-rainy-meow.mp3": {
-      "bytes": 29277,
-      "sha256": "100a0f6f79ddc6ddd68c429d1ee088e0768e90a285e3383a86f3b3992a21b8bb"
+    "handoff/evidence/te-g15-qa/cat-route-rain.mp3": {
+      "bytes": 164013,
+      "sha256": "bb8b5b2d5df234adb09e11b0d53017da32d9f3d9dc61dacdd803779341c8c4fc"
     },
-    "handoff/evidence/te-g15-dev/inventory.json": {
-      "bytes": 1089,
-      "sha256": "e70b9838be41b42f72ba16a20ce22766d5475e6a187627dcf481efb9a731951b"
+    "handoff/evidence/te-g15-qa/cat-side.mp4": {
+      "bytes": 282928,
+      "sha256": "9a4c2e10e4b38010460d324e27e983fa68b8c8949d2ebd8e2db204fa1a263f67"
     },
-    "handoff/evidence/te-g15-dev/reef-native.json": {
-      "bytes": 12659,
-      "sha256": "15cfc53c1f50375da06dab471efed1fcba2453965cf673c949fd29bf2f8b468f"
+    "handoff/evidence/te-g15-qa/cat-turns-and-voice.json.gz": {
+      "bytes": 79366,
+      "sha256": "e16d0abe567c18fc721b233363252cdb1cb46fcc5099a0c82431d3757ca8e8b0"
+    },
+    "handoff/evidence/te-g15-qa/continuous-route-and-reef-performance.json": {
+      "bytes": 83281,
+      "sha256": "ab965773da16a45eac9e01d980fbab6a9f1ce46a786875f3a18787b5c27388d7"
+    },
+    "handoff/evidence/te-g15-qa/cottage-performance.json": {
+      "bytes": 48167,
+      "sha256": "6ff27f21b775d8e2fee24bc0ea0fa9a2bf13c9bfdfe043e47a071277fea3580f"
+    },
+    "handoff/evidence/te-g15-qa/fish-school.mp4": {
+      "bytes": 1032306,
+      "sha256": "daec95650f528df1f5ee3343409f47e00c008ecb130caecfdf58e29c5acd42f2"
+    },
+    "handoff/evidence/te-g15-qa/rainy-meow-and-purr.mp3": {
+      "bytes": 148557,
+      "sha256": "2372e5f95dd959f525f37374af338cfbcf1d182b65899fdce34c3aaf962be1dc"
+    },
+    "handoff/evidence/te-g15-qa/restart-and-regeneration.json": {
+      "bytes": 580,
+      "sha256": "c71d4d30cab2d3bd5af6737a690096e951b6ad319a1c73c9e233af8028215ed1"
+    },
+    "handoff/evidence/te-g15-qa/restart-stack-check.json": {
+      "bytes": 591,
+      "sha256": "a90788a75155fbe86997c598c36ad6bf957e7a7b1183468f2f61956b5e6c31b8"
+    },
+    "handoff/evidence/te-g15-qa/shallow-performance.json": {
+      "bytes": 57569,
+      "sha256": "36e208a6251aaa8e387c5b2908edf8a7359f500f3ebd7ec4afbad558097fbff5"
+    },
+    "handoff/evidence/te-g15-qa/targeting-control-run.json": {
+      "bytes": 3110,
+      "sha256": "ea8623d2badba6c0e1b77ce66809c3df0b5e4f93437d97ed70bda69b01ca6d11"
     },
     "handoff/review.json": {
-      "bytes": 931,
-      "sha256": "d693f81878cd95fb0631d74edf1307e1785f0d2f5571c1c7f3c940ed5fe1a359"
+      "bytes": 1185,
+      "sha256": "fcf461d487dc15e8b982344853d6f13ac4fa6e00b36148f1167a3f5ccd14b6bb"
     },
-    "handoff/screenshots/te-g15-dev/01-herring-shoal.jpg": {
-      "bytes": 544253,
-      "sha256": "085cde02e903ec5e78cce411709d575c5ba33a19311440e949c61806eae6387d"
+    "handoff/screenshots/te-g15-qa/01-shoal.jpg": {
+      "bytes": 541831,
+      "sha256": "4b4e6989e86fdcffa8f44b914fc32617b8b4a6766cd819725fe75049057f61fa"
     },
-    "handoff/screenshots/te-g15-dev/02-sand-pocket-scallop.jpg": {
-      "bytes": 697804,
-      "sha256": "08e31f1c1f9f139a61a6c446c1b46cd48fa15ea48d47211b4024eb466317d10a"
+    "handoff/screenshots/te-g15-qa/02-cottage-cat.jpg": {
+      "bytes": 499874,
+      "sha256": "96eaa2db689c51bf488a9637b81731bb8b8396c80d2f65b44822fe484b4cfb9c"
     },
-    "handoff/screenshots/te-g15-dev/03-return-to-shore.jpg": {
-      "bytes": 789572,
-      "sha256": "de9a0b961237c05cd6da48235b51a859898120e4c4db481be4b86a49caa64fba"
+    "handoff/screenshots/te-g15-qa/03-living-scallop.jpg": {
+      "bytes": 672769,
+      "sha256": "c96e4b69abaa21c54171012205b76655404d458621782880b3c25c42ac9e86f1"
     },
-    "handoff/screenshots/te-g15-dev/04-seated-cat.jpg": {
-      "bytes": 292609,
-      "sha256": "f8ab575a5085f940a9739d86ad74a4c154af5f6e5bb446ff787140b39ae12e09"
+    "handoff/screenshots/te-g15-qa/04-trade.jpg": {
+      "bytes": 267222,
+      "sha256": "e55838cf5ad58a71682919582e187c21acb540163473472ee76a422cb30c819a"
     },
-    "tools/godot/build_g15_herring.py": {
-      "bytes": 4574,
-      "sha256": "7e73c51fbccd7f7e2d9d5cbb66043c650c43e759762a116c6af2635fb099a94e"
+    "handoff/screenshots/te-g15-qa/05-ashore.jpg": {
+      "bytes": 791155,
+      "sha256": "35fec376289ff6802cbfb6fdc701b5dadb37b05788e14bb78b4c9e206cfa2f4f"
     },
-    "tools/godot/verify_g15_cat.gd": {
-      "bytes": 2043,
-      "sha256": "b4a2a44b2057db71126119ecab98f26276057a24ca8e9570636e7c1dcc22e024"
+    "tools/godot/qa_g15_cat_motion.gd": {
+      "bytes": 2029,
+      "sha256": "c96cec9cde2b391602484da35d75b2380ffa28d26d9a8a80b14695018e49fd88"
     },
-    "tools/godot/verify_g15_reef.gd": {
-      "bytes": 3025,
-      "sha256": "cf55555b9c4b9571aa76df60a718917de33bbfe27160b00a4f8a9b1f035d6817"
+    "tools/godot/qa_g15_cottage.gd": {
+      "bytes": 662,
+      "sha256": "23a47a57654a514b1beb0aaa74206a025e5df120f862b755934c0bf73657e450"
+    },
+    "tools/godot/qa_g15_reef.gd": {
+      "bytes": 10618,
+      "sha256": "2a62879767da0dcf87f6bc80f8d1dc8fb70459d2f947995f6762cb409b48a3e5"
     }
   }
 }
