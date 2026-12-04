@@ -1,0 +1,51 @@
+{
+  "areas": {
+    "cafe_wharf": {
+      "merged_instances": 55,
+      "occluder_triangles": 568,
+      "original_surfaces": 55,
+      "shadow_batches": 7,
+      "shadow_triangles": 24748
+    },
+    "cottage": {
+      "merged_instances": 26,
+      "occluder_triangles": 728,
+      "original_surfaces": 26,
+      "shadow_batches": 7,
+      "shadow_triangles": 10828
+    },
+    "grocery_harbor": {
+      "merged_instances": 60,
+      "occluder_triangles": 608,
+      "original_surfaces": 60,
+      "shadow_batches": 7,
+      "shadow_triangles": 24288
+    }
+  },
+  "smoke": {
+    "build": "te-g12-space-a",
+    "cat": true,
+    "device": "Apple M4 (Apple9)",
+    "doors": {
+      "cafe_wharf.door.2.40.2.40": true,
+      "cottage_bedroom_door": true,
+      "cottage_front_door": true,
+      "grocery_harbor.door.-2.40.2.40": true,
+      "grocery_harbor.door.1.20.-1.20": true
+    },
+    "drawn_frames": 21,
+    "engine": "4.7.2-stable (official)",
+    "mouse_yaw_delta": -0.0527999997138977,
+    "moved_m": 1.06333673000336,
+    "quality": "medium",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "scale": 1.0,
+    "size": "(1920, 1080)",
+    "vsync": 1,
+    "weather": "night"
+  },
+  "smoke_ok": true,
+  "toggle_false": true,
+  "toggle_true": true
+}

@@ -1,118 +1,66 @@
 {
-  "branch": "te-g11/c01-shadow-budget",
-  "sourceLocalCommit": "90c59ace8863d561ebcc1129d7d3acc8fc5f8656",
-  "sourceRuntimeCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-  "previousPublicCommit": "fde11a786176445730fbad640013b491d1c424e6",
-  "previousLocalCommit": "b8ce710500557995f86870f1f1fa366b62e7d4d7",
-  "fileCount": 27,
+  "branch": "te-g12/space-budget",
+  "sourceLocalCommit": "8fdf9db8506698ac0532ffcf546000b4dd0f4c11",
+  "sourceRuntimeCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
+  "previousPublicCommit": "434106d17e3c0e0a0e3128043b43a11a7622d348",
+  "previousLocalCommit": "90c59ace8863d561ebcc1129d7d3acc8fc5f8656",
+  "fileCount": 14,
   "changedFiles": {
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 38481,
-      "sha256": "3de0011d70d339dee15c9b47d7ee3d12076fa6d6efb7352fc285a16253a0e17a"
+      "bytes": 38744,
+      "sha256": "4f68b53d07c10a4f152fe9d400aeb19a6ea75e6dc701e3b992f9986ea2a5bf47"
     },
     "docs/PRODUCT_ROADMAP.md": {
-      "bytes": 4283,
-      "sha256": "b1b6f895c669c7a7ca371b175c0925039ac22dc06d3b404cfd3ea7cbeca3a24a"
+      "bytes": 4451,
+      "sha256": "26ae0fff4bde3ed027e4ed60e53e8a6153de599e8ee539ce37795b16c64fe024"
     },
     "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 24836,
-      "sha256": "88e3912ebc789f0ba3f1be09fab82f2e39f5f210ae894de6866bfb308c0ccdd1"
+      "bytes": 25074,
+      "sha256": "282eda983dc07524e76c1b48cfe73e5d5cb4dd5fb0c44081c0e962c32b08f68c"
     },
-    "godot/assets/data/environment-presets.json": {
-      "bytes": 1124,
-      "sha256": "9e308fce9f15edd6eb891ce42429116ee63957a36ab86c50534ed780416a63cb"
-    },
-    "godot/assets/data/worlds/coastal_cafe_01.json": {
-      "bytes": 13151,
-      "sha256": "6c2a6c3483952a6d7645a540d87783eab0d036c4ddd37baaaee34120adde7935"
-    },
-    "godot/assets/data/worlds/coastal_grocery_01.json": {
-      "bytes": 9270,
-      "sha256": "333c98f594b2db95835dd3117a12144340d6a85c961cc97b543e6ec73efcbc4a"
-    },
-    "godot/scripts/lighting_env.gd": {
-      "bytes": 21113,
-      "sha256": "5b34b146dbb1c19622bf2a72d2185055ffae46caffa04244e5bbaeb42ead4151"
+    "godot/assets/data/worlds/cottage_a87_phase1.json": {
+      "bytes": 19521,
+      "sha256": "a3c8caaa28af0e8a42b35ccd051b86e99b1f081bae2de3ddaa85401f3b2037ed"
     },
     "godot/scripts/main.gd": {
-      "bytes": 70394,
-      "sha256": "e7bbd4934184cd02594ba2b1a47199c7f9c337f156e55c948be720d2c02f3162"
+      "bytes": 70383,
+      "sha256": "4f32c80e86fde3ea2d447604b027a495244bcd0a8801270bed123bde4933dbdc"
+    },
+    "godot/scripts/space_render_budget.gd": {
+      "bytes": 6272,
+      "sha256": "02dc37c702dbfd314abbfb65756ecef99a557e41cafc8a5dfffea90f01069e72"
     },
     "godot/scripts/world_loader.gd": {
-      "bytes": 67935,
-      "sha256": "a0b9cea0bd43bd22576c2a9680c581c2bc1e5e73de6f499ce7782cd617b431d9"
+      "bytes": 69553,
+      "sha256": "1bbb115a3e336c7740b8771c4948019e62ca46627b762a6253be5e7c47760d4a"
     },
     "handoff/REVIEW.md": {
-      "bytes": 1301,
-      "sha256": "f7731a0dffa71c73ee840d0ba65d4d72b47a708b6d70dbea41a940368231f1c5"
+      "bytes": 684,
+      "sha256": "de9f1af78a6bc1fdfd0d245886f223b82c41be043d6dba764514bf92759e3b90"
     },
     "handoff/TE-G11_RESUME.md": {
-      "bytes": 22220,
-      "sha256": "f204bbb491062e3b456912711d076f34bb31a17025db7924395aa7c09a1fd238"
+      "bytes": 22362,
+      "sha256": "0db5879a29bfeef9adefe6b6bc9e25b1f9f4f0b2cf822913e126c3f868087e1e"
     },
-    "handoff/evidence/te-g11c01/baseline-ablation.json": {
-      "bytes": 75918,
-      "sha256": "703565b820df8eb6f3840fdc7287ad96eed821adaa4fa76bd53ebe3b663c9f47"
+    "handoff/TE-G12_SPACE_RESUME.md": {
+      "bytes": 6470,
+      "sha256": "ad10c2ed60e4509a17a260f64ae4f0e0477ccfd0b18988504d6e2022dabaaabc"
     },
-    "handoff/evidence/te-g11c01/candidate-a-rejected.json": {
-      "bytes": 23000,
-      "sha256": "ffba90ae913fd1dd5d0882f184c6e2fc640b35591a27d107357ae7610715746b"
+    "handoff/evidence/te-g12-space/dev-smoke.json": {
+      "bytes": 1256,
+      "sha256": "29c1fe19a734b0261e44988e6da3406dde6969bfce7681bd1bde0582537fe1dc"
     },
-    "handoff/evidence/te-g11c01/candidate-b-aba.json": {
-      "bytes": 55001,
-      "sha256": "24bef3bf8bb3538a2115ca6326541d0e211b8c1a56a4d825be36e347c60721c7"
-    },
-    "handoff/evidence/te-g11c01/cat-shadow-frame.json": {
-      "bytes": 288,
-      "sha256": "f26e68ea8bac374a99c0821e01b998fb5cf327d935050e137684fe9d33fee3be"
-    },
-    "handoff/evidence/te-g11c01/exit-and-host.json": {
-      "bytes": 2847,
-      "sha256": "bb474eda617773a45d5a9be94d721ed972666d066642476368be5a95bb3228c8"
-    },
-    "handoff/evidence/te-g11c01/final-performance.json": {
-      "bytes": 114618,
-      "sha256": "6449641cf2f72d4bdfa590b2cace69e866f5f69cb0810122dd97c494e9a64908"
-    },
-    "handoff/evidence/te-g11c01/fresh-process-restart.json": {
-      "bytes": 705,
-      "sha256": "c92d117004268138c77611458cc552be5b0dd9234a4ded7d84c5bd3ee704d201"
-    },
-    "handoff/evidence/te-g11c01/keymouse-journey.json": {
-      "bytes": 3468,
-      "sha256": "fff00fd469b04f91c4a6d41ad984e14f1e41f7aaa788f497374aca0f8f3c7592"
+    "handoff/evidence/te-g12-space/exit.txt": {
+      "bytes": 893,
+      "sha256": "d280cd11c6907b3f456ae778c0de3d224d3e9ebd85ddfd3efe6eed374e12ed25"
     },
     "handoff/review.json": {
-      "bytes": 3884,
-      "sha256": "eb70889ff6808f9eff1fd29f1ecb05b78bda7c08d17f6fae8507509672c77c61"
+      "bytes": 908,
+      "sha256": "6781ba5e47106aeb77bfabd54d30225a4ac7c4a1df2cc59a0c80a5bd4d58bd1e"
     },
-    "handoff/screenshots/te-g11c01/01-c0-cafe-same-position.jpg": {
-      "bytes": 356058,
-      "sha256": "c0d36c058fb719278ea19fef1b7aebf910bc1525cae1d847adde3c5cca3b044c"
-    },
-    "handoff/screenshots/te-g11c01/02-c01-cafe-same-position.jpg": {
-      "bytes": 354981,
-      "sha256": "2c1c7e7ebe4127667747e32c87a1d8fb7d33e01111d5415d432d7014a0e29298"
-    },
-    "handoff/screenshots/te-g11c01/03-c01-cottage-rain.jpg": {
-      "bytes": 319576,
-      "sha256": "7633f455a5f037c88f2bd336c150a390d0042df51649b2149260d6f3549c6384"
-    },
-    "handoff/screenshots/te-g11c01/04-c01-resident-and-rain-window.jpg": {
-      "bytes": 391530,
-      "sha256": "ca5203b74674f21f78376d9cb58e378f99d6c63473f3ea888ceb99aefe59161f"
-    },
-    "handoff/screenshots/te-g11c01/05-c01-shallow-reef.jpg": {
-      "bytes": 408230,
-      "sha256": "d4f45a09f172684fcc00de3e2e71102b061040d1cc7206b4a12888dd41c4404c"
-    },
-    "tools/godot/verify_g11c01_shadows.gd": {
-      "bytes": 10859,
-      "sha256": "8fbbb0705195ccda9e8373fd3c586fa87114350b00a0c03fe8e09f1909a9e796"
-    },
-    "tools/godot/verify_g11c0_play.gd": {
-      "bytes": 9281,
-      "sha256": "5bf1b44fa7b771863504f0dd4e7b0c10d752c68a28c856266a53bf1e9adad76e"
+    "tools/godot/verify_g12_space.gd": {
+      "bytes": 4684,
+      "sha256": "57710e681b22ea1117fdc444378374d92127603a33314d9f1c313e87540a6335"
     }
   }
 }

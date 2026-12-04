@@ -30,6 +30,8 @@ var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
 var reef_enabled := true
+const SpaceBudget := preload("res://scripts/space_render_budget.gd")
+var space_budget: SpaceBudget
 const TownScript = preload("res://scripts/coastal_town.gd")
 var height_samples: PackedFloat32Array = PackedFloat32Array()
 var height_grid: Array = [] # [xmin, xmax, ymin, ymax, nx, ny]
@@ -59,6 +61,7 @@ func setup(p_library, p_lighting) -> void:
 	lighting = p_lighting
 
 func clear_all() -> void:
+	space_budget = null
 	town = null
 	cottage_ocean_material = null
 	reef_water = null
@@ -116,6 +119,9 @@ func mount_world(world_id: String, offset: Vector3 = Vector3.ZERO, yaw: float = 
 		return _mount_monolithic_world(world_id, def, offset, yaw, scale_s)
 	return _mount_modular_world(world_id, def, offset, yaw, scale_s, skip_terrain, layout_variant)
 
+func _space_requested() -> bool:
+	return "--g12-space" in OS.get_cmdline_user_args() and RenderingServer.get_current_rendering_method() == "forward_plus"
+
 func mount_town() -> Dictionary:
 	var layout := TownScript.definition()
 	var home: Dictionary = layout["buildings"][0]
@@ -142,6 +148,13 @@ func mount_town() -> Dictionary:
 		town.add_building_sign(instance_id, "海边咖啡馆" if building["role"] == "cafe" else "海边杂货铺",
 			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
 	_configure_town_rain_shelter()
+	if _space_requested():
+		space_budget = SpaceBudget.new()
+		town.add_child(space_budget)
+		for instance_id in town.records:
+			var rec: Dictionary = town.records[instance_id]
+			space_budget.install_space(instance_id, rec.node, rec.def.region, rec.static_shell)
+		space_budget.set_active(true)
 	return cottage
 
 func _apply_town_scenery_cut(cottage: Node3D, spec: Dictionary) -> void:
@@ -317,8 +330,12 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	bld_root.add_child(vgi)
 	lighting.register_voxel_gi(vgi)
 
+	var static_shell: Array = []
+	for prefix: String in def.get("fixedShellPrefixes", []) if _space_requested() else []:
+		static_shell.append_array(glb_root.find_children(prefix + "*", "MeshInstance3D", true, false))
 	var rec = {
 		"id": world_id,
+		"static_shell": static_shell,
 		"layout": "default",
 		"node": bld_root,
 		"def": def,
@@ -1193,6 +1210,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 	bld_root.scale = Vector3.ONE * scale_s
 	add_child(bld_root)
 
+	var static_shell: Array = []
 	var instance_count = 0
 	for inst in instances:
 		var purpose: String = str(inst.get("purpose", "prop"))
@@ -1218,6 +1236,22 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 			feet.y = sample_bed_height(feet.x, feet.z) - float(seating.get("embedM", 0.04))
 			copy.global_position = feet
 		_set_asset_lod(copy, inst.get("lod", {}), is_static, inst.get("uvRepeat", null))
+		if aid == "coastal_entry_bay":
+			_register_door_hinges(copy, instance_id)
+		if instance_id != "" and purpose == "architecture" and _space_requested() and inst.get("lod", {}).is_empty() and copy.find_children("*", "AnimationPlayer", true, false).is_empty():
+			var shell_meshes := copy.find_children("*", "MeshInstance3D", true, false) as Array
+			if copy is MeshInstance3D:
+				shell_meshes.append(copy)
+			# Hinged leaves and any future animated kit stay on their native path.
+			for mesh: MeshInstance3D in shell_meshes:
+				var dynamic_leaf := false
+				for door: Dictionary in interactive_doors:
+					var pivot := door.get("pivot") as Node3D
+					if pivot != null and (pivot == mesh or pivot.is_ancestor_of(mesh)):
+						dynamic_leaf = true
+						break
+				if not dynamic_leaf:
+					static_shell.append(mesh)
 		instance_count += 1
 		var fixture_shades: Array = []
 		for globe in copy.find_children("*", "MeshInstance3D", true, false):
@@ -1226,8 +1260,6 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		if not fixture_shades.is_empty():
 			lighting.register_fixture_emissives(fixture_shades)
 
-		if aid == "coastal_entry_bay":
-			_register_door_hinges(copy, instance_id)
 		if "olive" in aid or "aspidistra" in aid or "grass" in aid:
 			_collect_foliage(copy, float(at[0]) * 1.45 + float(at[2]) * 0.29)
 
@@ -1291,6 +1323,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 
 	var rec = {
 		"id": world_id,
+		"static_shell": static_shell,
 		"layout": layout_variant,
 		"node": bld_root,
 		"def": def,

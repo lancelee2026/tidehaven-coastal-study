@@ -4,6 +4,7 @@
   "kind": "monolithic_glb",
   "glbResPath": "res://assets/glb/cottage_a87_phase1.glb",
   "outdoorsDataResPath": "res://assets/data/cottage_outdoors_a8.json",
+  "fixedShellPrefixes": ["Structure |", "Joinery |"],
   "floorY": 2.68,
   "eyeHeight": 1.64,
   "region": {

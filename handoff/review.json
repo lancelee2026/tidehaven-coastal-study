@@ -1,132 +1,28 @@
 {
-  "task": "TE-G11-C.0.1",
-  "status": "PARTIAL",
-  "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-  "build": "te-g11c01-shadow-budget-b",
+  "task": "TE-G12-SPACE",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "8d55c940a96ccd3905b72d450e41dbc12c84e398",
+  "build": "te-g12-space-a",
   "baseline": {
-    "publicCommit": "fde11a786176445730fbad640013b491d1c424e6",
-    "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-    "localBranch": "te-g11/c0-stability"
+    "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+    "publicCommit": "434106d17e3c0e0a0e3128043b43a11a7622d348"
   },
   "playtest": {
-    "command": "godot --path godot -- --world town",
+    "command": "godot --path godot --resolution 1920x1080 -- --world town --weather night --quality medium --g12-space",
     "project": "godot/project.godot"
   },
   "gates": {
-    "G1": "PARTIAL",
-    "G2": "PARTIAL",
-    "G3": "PARTIAL",
-    "G11-C.1": "NOT_STARTED",
+    "nativeStartupAndSwitch": "PASS",
     "cleanProcessExit": "FAIL",
-    "route": "PASS",
-    "cafeInteraction": "PASS",
-    "newProcessSave": "PASS",
-    "nightNearFieldTorch": "PASS",
-    "ownedLampShadowContract": "PASS",
-    "ownerVisual": "NOT_RUN",
-    "audioListening": "NOT_RUN",
-    "windows": "NOT_RUN",
-    "longResourceGrowth": "NOT_RUN"
+    "cottage1080p": "NOT_RUN",
+    "cafe1080p": "NOT_RUN",
+    "shallowReef": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "routeAndFreshProcess": "NOT_RUN",
+    "resourceGrowth": "NOT_RUN"
   },
-  "thresholds": {
-    "fpsMin": 45,
-    "indoorP95MaxMs": 23.012,
-    "shallowP95MaxMs": 33.3
-  },
-  "performance": {
-    "cafe_1": {
-      "seconds": 30.013,
-      "fps": 41.882,
-      "p50": 23.863,
-      "p95": 25.919,
-      "p99": 27.137,
-      "max": 30.34,
-      "framesDrawn": 1257,
-      "shadowMedian": 2409,
-      "visibleMedian": 517,
-      "status": "FAIL"
-    },
-    "cafe_2": {
-      "seconds": 30.006,
-      "fps": 43.392,
-      "p50": 22.743,
-      "p95": 25.465,
-      "p99": 27.493,
-      "max": 68.295,
-      "framesDrawn": 1302,
-      "shadowMedian": 2407,
-      "visibleMedian": 517,
-      "status": "FAIL"
-    },
-    "cottage_1": {
-      "seconds": 30.013,
-      "fps": 44.48,
-      "p50": 22.402,
-      "p95": 25.026,
-      "p99": 26.523,
-      "max": 32.068,
-      "framesDrawn": 1335,
-      "shadowMedian": 2502.0,
-      "visibleMedian": 413.0,
-      "status": "FAIL"
-    },
-    "cottage_2": {
-      "seconds": 30.005,
-      "fps": 42.727,
-      "p50": 23.247,
-      "p95": 26.074,
-      "p99": 27.362,
-      "max": 30.625,
-      "framesDrawn": 1282,
-      "shadowMedian": 2502.0,
-      "visibleMedian": 413.0,
-      "status": "FAIL"
-    },
-    "shallow": {
-      "seconds": 30.001,
-      "fps": 59.999,
-      "p50": 16.691,
-      "p95": 19.09,
-      "p99": 20.235,
-      "max": 22.263,
-      "framesDrawn": 1800,
-      "shadowMedian": 20.0,
-      "visibleMedian": 32.0,
-      "status": "PASS"
-    }
-  },
-  "screenshots": [
-    {
-      "path": "handoff/screenshots/te-g11c01/01-c0-cafe-same-position.jpg",
-      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-      "sha256": "c0d36c058fb719278ea19fef1b7aebf910bc1525cae1d847adde3c5cca3b044c",
-      "mode": "native Forward+ Metal 1920x1080 Medium"
-    },
-    {
-      "path": "handoff/screenshots/te-g11c01/02-c01-cafe-same-position.jpg",
-      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-      "sha256": "2c1c7e7ebe4127667747e32c87a1d8fb7d33e01111d5415d432d7014a0e29298",
-      "mode": "native Forward+ Metal 1920x1080 Medium"
-    },
-    {
-      "path": "handoff/screenshots/te-g11c01/03-c01-cottage-rain.jpg",
-      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-      "sha256": "7633f455a5f037c88f2bd336c150a390d0042df51649b2149260d6f3549c6384",
-      "mode": "native Forward+ Metal 1920x1080 Medium"
-    },
-    {
-      "path": "handoff/screenshots/te-g11c01/04-c01-resident-and-rain-window.jpg",
-      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-      "sha256": "ca5203b74674f21f78376d9cb58e378f99d6c63473f3ea888ceb99aefe59161f",
-      "mode": "native Forward+ Metal 1920x1080 Medium"
-    },
-    {
-      "path": "handoff/screenshots/te-g11c01/05-c01-shallow-reef.jpg",
-      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
-      "sha256": "d4f45a09f172684fcc00de3e2e71102b061040d1cc7206b4a12888dd41c4404c",
-      "mode": "native Forward+ Metal 1920x1080 Medium"
-    }
-  ],
-  "evidence": "handoff/evidence/te-g11c01",
-  "resume": "handoff/TE-G11_RESUME.md"
+  "candidateB": "NOT_RUN",
+  "screenshots": [],
+  "baselineScreenshotDirectory": "handoff/screenshots/te-g11c01",
+  "resume": "handoff/TE-G12_SPACE_RESUME.md"
 }
