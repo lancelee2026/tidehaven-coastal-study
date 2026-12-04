@@ -160,3 +160,11 @@ TE-G04-CAT 保持开放。自主陪伴及本轮隔离档跨进程恢复通过独
 | CAT-AUDIO-01 | P0 | 近景缺少鲜明呼噜与猫叫 | READY_FOR_OWNER_REVIEW | 晴天与雨夜按 E 各录到一次完整呼噜，接近叫声及约 15.3 dB 远近衰减已验证。人工听感 NOT_RUN。 |
 
 原 TE-G04-CAT、G14 真睡 BLOCKED 和 G13 猫毛动态 PARTIAL 继续开放。见 [G14.1 接力](../handoff/TE-G14_1_RESUME.md)。
+
+## TE-G15 浅礁生态一期
+
+- `CAT-GAIT-01` PARTIAL。改用可通行的步行弧线，坐姿轻抚保持朝向。后腿品质和阻挡重选待复核，真实睡眠 BLOCKED。
+- `CAT-AUDIO-01` READY_FOR_OWNER_REVIEW。雨天叫声小幅增益。自然触发回归与人工试听 NOT_RUN。`AUD-ROOM-01` 继续开放。
+- `WORLD-REEF`、`PLAY-CATCH` PARTIAL。鱼群、扇贝闭壳和第六处公开捕捞已在开发原生入口实跑，近景植物、水边薄边、雨夜能见度、完整渔获日志及更多物种仍开放，两段正式性能 NOT_RUN。
+
+[接力](../handoff/TE-G15_RESUME.md)

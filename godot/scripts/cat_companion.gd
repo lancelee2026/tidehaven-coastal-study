@@ -52,8 +52,6 @@ var companion_check_timer: float = 0.0
 var stuck_timer: float = 0.0
 var _last_progress_pos: Vector3 = Vector3.ZERO
 var _decision_accum: float = 0.0
-var _pet_target_yaw: float = 0.0
-var _pet_turning: bool = false
 
 var rng := RandomNumberGenerator.new()
 
@@ -307,7 +305,6 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 			_pending_duration = duration_override
 			return
 		if next in ["rest", "sleep"] and not _is_lying():
-			_pet_turning = false
 			_start_posture_transition("lie_down", "lie_down", next, duration_override)
 			return
 		if _is_lying() and next not in ["rest", "sleep"]:
@@ -495,15 +492,17 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 	if _is_lying():
 		return {"accepted": true, "reason": "OK_SLEEP_PURR" if state == "sleep" else "OK_REST_PURR",
 			"distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜，继续躺着"}
-	var flat_to_p = Vector2(player_eye.x - global_position.x, player_eye.z - global_position.z)
-	if flat_to_p.length() > 0.05:
-		_pet_target_yaw = atan2(-flat_to_p.x, -flat_to_p.y)
-		_pet_turning = true
-	_enter_state("pet_reaction", 2.4)
+	# A seated cat can accept contact without changing its support or heading.
+	if state == "sit":
+		state_duration = maxf(state_duration, state_timer + 2.4)
+	else:
+		_enter_state("pet_reaction", 2.4)
 	return {"accepted": true, "reason": "OK", "distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜着，蹭了蹭你的手"}
 
 func _play_chirp_if_ready() -> void:
 	if not _audio_paused and chirp_cooldown <= 0.0 and not purr_audio.playing and chirp_audio.stream != null:
+		var wet: bool = world_loader_ref != null and world_loader_ref.lighting.current_weather in ["overcast", "night"]
+		chirp_audio.volume_db = -2.0 if wet else -5.0
 		chirp_audio.pitch_scale = rng.randf_range(0.94, 1.07)
 		chirp_audio.play()
 		chirp_cooldown = float(archetype.get("behavior", {}).get("chirpCooldownSec", 18.0))
@@ -546,13 +545,6 @@ func _physics_process(delta: float) -> void:
 
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
-	if _pet_turning and not _is_lying():
-		var yd = wrapf(_pet_target_yaw - rotation.y, -PI, PI)
-		if abs(yd) < 0.04:
-			rotation.y = _pet_target_yaw
-			_pet_turning = false
-		else:
-			rotation.y += clamp(yd, -3.2 * delta, 3.2 * delta)
 	_apply_gravity_and_slide(delta)
 
 	_decision_accum += delta
@@ -625,23 +617,36 @@ func _tick_locomotion(delta: float) -> void:
 		return
 
 	var dir = diff / dist
-	# Turn before advancing on a sharply changed heading.
-	var target_yaw = atan2(-dir.x, -dir.z)
-	var yaw_diff = wrapf(target_yaw - rotation.y, -PI, PI)
-	rotation.y += clamp(yaw_diff, -turn_spd * delta, turn_spd * delta)
+	var target_yaw := atan2(-dir.x, -dir.z)
+	var yaw_diff := wrapf(target_yaw - rotation.y, -PI, PI)
 
 	# Gentle player personal-space slowdown/avoidance so cat never clips through player's feet
-	var speed_mult = 1.0
+	var speed_mult := 1.0
 	if player_ref != null and is_instance_valid(player_ref):
 		var to_p = Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z)
 		if to_p.length() < 0.58 and to_p.normalized().dot(Vector2(dir.x, dir.z)) > 0.3:
 			speed_mult = 0.65
 
-	var pivoting := absf(yaw_diff) > 0.85
-	var forward := -transform.basis.z
-	var v_spd: float = 0.0 if pivoting else walk_spd * speed_mult * cos(yaw_diff)
-	velocity.x = forward.x * v_spd
-	velocity.z = forward.z * v_spd
+	# Follow a short arc using the inherited walk stroke. If the nav surface
+	# or a solid object blocks the arc, keep all four feet down and replan.
+	var step_speed := float(walk_spd) * speed_mult * lerpf(1.0, 0.76, smoothstep(0.20, 1.70, absf(yaw_diff)))
+	var step_angle := clampf(yaw_diff, -turn_spd * delta, turn_spd * delta)
+	var forward := -Basis(Vector3.UP, rotation.y + step_angle * 0.5).z
+	var step := forward * step_speed * delta
+	var blocked := false
+	if absf(yaw_diff) > 0.45:
+		var lead := global_position + forward * 0.13
+		var ground := NavigationServer3D.map_get_closest_point(nav_agent.get_navigation_map(), lead)
+		blocked = Vector2(lead.x - ground.x, lead.z - ground.z).length() > 0.11 or absf(ground.y - lead.y) > 0.24
+		blocked = blocked or _is_hazard_pos(lead) or test_move(global_transform, forward * 0.06)
+	if is_instance_valid(player_ref):
+		var range_to_player: Vector3 = player_ref.global_position - global_position
+		range_to_player.y = 0.0
+		blocked = blocked or (range_to_player.length() < 0.37 and forward.dot(range_to_player.normalized()) > 0.35)
+	if blocked:
+		step = Vector3.ZERO
+	velocity.x = step.x / delta
+	velocity.z = step.z / delta
 
 	var prev := global_position
 	_apply_gravity_and_slide(delta)
@@ -655,9 +660,8 @@ func _tick_locomotion(delta: float) -> void:
 
 	var displacement := global_position - prev
 	var forward_speed := displacement.dot(forward) / delta
-	if pivoting:
-		_play_anim("turn_left" if yaw_diff > 0.0 else "turn_right", 1.0, 0.15)
-	elif forward_speed > 0.025:
+	if forward_speed > 0.025:
+		rotation.y += step_angle * clampf(forward_speed / step_speed, 0.0, 1.0)
 		_play_anim("walk", clampf(forward_speed / cycle_speed, 0.0, 2.25), 0.16)
 	else:
 		_play_anim("idle", 1.0, 0.14)
@@ -740,7 +744,6 @@ func deserialize(d: Dictionary) -> bool:
 	last_anchor_id = str(d.get("lastAnchorId", last_anchor_id))
 	var st = str(d.get("state", "idle"))
 	stats["petAccepted"] = maxi(0, int(d.get("petAcceptedCount", 0)))
-	_pet_turning = false
 	purr_audio.stop()
 	chirp_audio.stop()
 	velocity = Vector3.ZERO

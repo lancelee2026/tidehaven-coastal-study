@@ -8,6 +8,7 @@ const BED_SHADER = preload("res://shaders/reef_substrate.gdshader")
 const FOLIAGE_SHADER = preload("res://shaders/reef_foliage.gdshader")
 const FOCUS_ATLAS_PATH := ROOT + "wave-focus.webp"
 const TISSUE_PATH := ROOT + "living-tissue-atlas.jpg"
+const MarineLife := preload("res://scripts/reef_life.gd")
 
 static var collision_meshes: Dictionary = {}
 static var _packs: Array[PackedScene] = []
@@ -19,13 +20,11 @@ var specimens: Node3D
 var materials: Array[ShaderMaterial] = []
 var shadow_casters: Array[MeshInstance3D] = []
 var _casting_shadows := false
-var fish: Array[MeshInstance3D] = []
-var fish_origins: Array[Vector3] = []
+var marine_life: Node3D
 var water_blend: float = 0.0
 var underwater_env: Environment
 var _weather := ""
 var _fog_weather := ""
-var _time := 0.0
 
 func setup() -> bool:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SURVEY))
@@ -119,8 +118,10 @@ func setup() -> bool:
 			mesh_node.extra_cull_margin = 0.30
 			mesh_node.visibility_range_end = 36.0 if profile == "kelp" else 25.0
 		if mesh_node.name.begins_with("School_"):
-			fish.append(mesh_node)
-			fish_origins.append(mesh_node.position)
+			mesh_node.hide()
+	marine_life = MarineLife.new()
+	ecology.add_child(marine_life)
+	marine_life.setup(self)
 	terrain.hide()
 	ecology.hide()
 	print("G07 Reef Canyon mounted: %s bank, bed and ecology nodes" % (terrain.get_child_count() + ecology.get_child_count()))
@@ -166,6 +167,8 @@ func spawn_mesh(spec: Dictionary) -> Node3D:
 	scan.rotation.y = float(spec["yaw"])
 	scan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.add_child(scan)
+	if spec.has("species"):
+		marine_life.rig_bivalve(node, scan, spec.species)
 	return node
 
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
@@ -217,9 +220,3 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 		for mat in materials:
 			mat.set_shader_parameter("solar_weight", solar)
 			mat.set_shader_parameter("sun_direction", toward_sun)
-	if active and camera.global_position.distance_squared_to(Vector3(40, 0, 10)) < 48.0 * 48.0:
-		_time += delta
-		for i in range(fish.size()):
-			var phase := _time * 0.52 + i * 0.092
-			fish[i].position = fish_origins[i] + Vector3(sin(phase) * 2.8, sin(phase * 1.6) * 0.22, cos(phase) * 1.7)
-			fish[i].rotation.y = atan2(sin(phase) * 1.7, cos(phase) * 2.8) + PI * 0.5

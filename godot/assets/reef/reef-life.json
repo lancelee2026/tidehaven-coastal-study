@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "species": {
+    "clupea_pallasii": {
+      "model": "res://assets/reef/pacific-herring.glb",
+      "length_m": 0.26,
+      "min_depth_m": 0.55,
+      "max_depth_m": 3.8,
+      "speed_mps": 0.62,
+      "perception_m": 2.2,
+      "update_distance_m": 17.0,
+      "decision_interval_s": 0.22,
+      "catchable": false,
+      "habitat": "sand lane beside eelgrass"
+    },
+    "reef_scallop": {
+      "behavior": "bivalve",
+      "length_m": 0.14,
+      "perception_m": 1.35,
+      "update_distance_m": 7.5,
+      "habitat": "shallow sand pocket",
+      "catchable": true
+    }
+  },
+  "schools": [
+    {
+      "id": "reef_inner_sand_lane",
+      "species": "clupea_pallasii",
+      "center_xz": [40.3, 9.25],
+      "radius_xz": [2.35, 1.42],
+      "count": 12
+    }
+  ]
+}

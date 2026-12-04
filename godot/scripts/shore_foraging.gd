@@ -177,16 +177,17 @@ func _mount_reef_foraging() -> void:
 		body.collision_layer = LAYER_INTERACT
 		body.collision_mask = 0
 		var cs := CollisionShape3D.new()
+		var aim_height := float(spec.get("aim_height", 0.12))
 		var hit := SphereShape3D.new()
 		hit.radius = 0.24
 		cs.shape = hit
-		cs.position.y = 0.12
+		cs.position.y = aim_height
 		body.add_child(cs)
 		root.add_child(body)
 		forage_nodes.append({
 			"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
 			"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
-			"pos": pos, "aim_height": 0.12, "renewal": reef.survey.get("renewal", {}),
+			"pos": pos, "aim_height": aim_height, "renewal": reef.survey.get("renewal", {}),
 		})
 	refresh_forage_visibility()
 

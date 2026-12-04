@@ -1,31 +1,27 @@
 {
-  "task": "TE-G14.1-CAT-MOTION-AUDIO",
-  "status": "PARTIAL",
-  "sourceCommit": "b6cf52092e7a29006708811a7eb52c043ed0fa55",
-  "diagnosticCommit": "2c060a2",
-  "baseline": "9ba7680f134253bcb1328fcc050e0e0e4280f0ef",
+  "task": "TE-G15-REEF-LIFE",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "a22997636ae14989aa2d0aa0dd94df801fcca314",
+  "diagnosticCommit": "6a0e1d1",
+  "baseline": "82b7968588a7968a6a05567f80396397c99e6225",
   "playtest": {
     "project": "godot/project.godot",
-    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night --g12-space --upsampling fsr2-77"
+    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather day --g12-space --upsampling fsr2-77"
   },
   "gates": {
-    "naturalWalk": "PARTIAL",
-    "sleep": "BLOCKED",
-    "audioMix": "READY_FOR_OWNER_REVIEW",
+    "nativeReefSlice": "PASS",
+    "inventoryContract": "PASS",
+    "catMotion": "PARTIAL",
+    "catSleep": "BLOCKED",
     "manualAudio": "NOT_RUN",
-    "independentInputRoute": "PASS",
-    "newProcessSave": "PASS",
-    "performance": "PASS",
-    "closedDoorNavigation": "PASS",
-    "independentCapture": "PASS"
+    "reefPerf": "NOT_RUN",
+    "cottagePerf": "NOT_RUN",
+    "independentQA": "NOT_RUN"
   },
-  "resume": "handoff/TE-G14_1_RESUME.md",
-  "evidence": "handoff/evidence/te-g14-1-qa",
   "screenshots": [
-    "handoff/screenshots/te-g14-1-qa/01-lit-rainy-cottage.jpg",
-    "handoff/screenshots/te-g14-1-qa/02-seated-companion.jpg",
-    "handoff/screenshots/te-g14-1-qa/03-side-walk.jpg",
-    "handoff/screenshots/te-g14-1-qa/04-night-petting.jpg"
-  ],
-  "qaHarnessCommit": "e4f8743"
+    "handoff/screenshots/te-g15-dev/01-herring-shoal.jpg",
+    "handoff/screenshots/te-g15-dev/02-sand-pocket-scallop.jpg",
+    "handoff/screenshots/te-g15-dev/03-return-to-shore.jpg",
+    "handoff/screenshots/te-g15-dev/04-seated-cat.jpg"
+  ]
 }

@@ -36,6 +36,17 @@
   ],
   "spawns": [
     {
+      "id": "reef_canyon_scallop_sand_pocket_01",
+      "item": "reef_scallop",
+      "species": "reef_scallop",
+      "mesh": "scallop",
+      "at": [37.6, -3.006, 9.7],
+      "scale": 0.30,
+      "yaw": 0.65,
+      "water_id": "reef_canyon",
+      "aim_height": 0.055
+    },
+    {
       "id": "reef_canyon_conch_01",
       "item": "reef_conch",
       "mesh": "conch",

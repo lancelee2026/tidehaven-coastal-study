@@ -1,0 +1,40 @@
+{
+  "balance_restored": true,
+  "duplicate": {
+    "ok": false,
+    "reason": "ALREADY_COLLECTED"
+  },
+  "failed_trade": {
+    "message": "发奖失败，已原子回滚资源",
+    "ok": false,
+    "reason": "GRANT_ROLLED_BACK"
+  },
+  "mode": "headless contract check using inventory from the real key-driven save; supplemental shell seeded",
+  "recovered_after_departure": true,
+  "recovered_while_near": false,
+  "schema": {
+    "valid": true
+  },
+  "second_generation": {
+    "generation": 2,
+    "item_id": "reef_scallop",
+    "name": "活扇贝",
+    "node_id": "reef_canyon_scallop_sand_pocket_01",
+    "ok": true,
+    "totalShellValue": 1
+  },
+  "trade": {
+    "exactCost": 2,
+    "message": "兑换成功（消耗 2 贝壳值）！获得「手工海盐釉陶杯碟」，已放入背包（按 I 摆放）",
+    "offer_id": "offer_stoneware_cup",
+    "ok": true,
+    "remainingShellValue": 0,
+    "reward_item_id": "decor_stoneware_cup",
+    "reward_name": "手工海盐釉陶杯碟",
+    "spent": {
+      "reef_scallop": 1,
+      "shell_scallop": 1
+    },
+    "valueDelta": 2
+  }
+}
