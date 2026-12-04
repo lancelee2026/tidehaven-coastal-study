@@ -22,6 +22,8 @@ class Route extends "res://scripts/g08_validation.gd":
 			_mark("saved_home",host.worlds.town.building_at(host.player.global_position) == "cottage")
 		else:
 			await _journey(OS.get_cmdline_user_args().has("--c0-transaction"))
+			if OS.get_cmdline_user_args().has("--c01-cafe-after-save") and evidence.get("saved",{}).get("pass",false):
+				await _cafe_door_followup()
 		var file := FileAccess.open(district.path_join(check_mode + ".json"),FileAccess.WRITE)
 		file.store_string(JSON.stringify({"build":host.G07_BUILD,"pid":OS.get_process_id(),
 			"input":"Godot Input.parse_input_event; no player pose setters", "evidence":evidence}, "  "))
@@ -31,6 +33,39 @@ class Route extends "res://scripts/g08_validation.gd":
 		var quit_button := _button(host.life_ui,"退出游戏")
 		if quit_button != null: await _click(quit_button)
 		if is_instance_valid(host): host.request_game_exit()
+
+	func _cafe_door_followup() -> void:
+		await _tap_key(KEY_R)
+		await _tap_key(KEY_R)
+		if not await _follow([Vector3(-6.48,0,-1.17),Vector3(-6.51,0,1.28),Vector3(-6.55,0,3.86)]):
+			return
+		await _aim_player_via_mouse_motion(Vector3(5,3,-9),9)
+		await _shot("outdoor-rain")
+		if not await _follow(STREET) or not _mark("followup_cafe_entry",await _visit("cafe")):
+			return
+		var town = host.worlds.town
+		var keeper = host.residents.actors.get("cafe_keeper")
+		if keeper != null:
+			await _walk(town.local_to_world("cafe_wharf",Vector3(1.90,0,.89)),.24,4.5)
+			await _aim_player_via_mouse_motion(keeper.global_position+Vector3.UP*1.46,8)
+			await _tap_key(KEY_E)
+			if _mark("followup_cafe_dialogue",host.life_ui.is_dialogue_open()):
+				await _tap_key(KEY_ESCAPE)
+		var x := float(_entry("cafe")["local"][0])
+		var threshold: Vector3 = town.local_to_world("cafe_wharf",Vector3(x,0,1.33))
+		await _walk(threshold,.20,5)
+		var doors: Dictionary = host.worlds.get_doors_state_dict()
+		for key in doors:
+			if not str(key).begins_with("cafe_wharf.door."): continue
+			await _aim_player_via_mouse_motion(town.local_to_world("cafe_wharf",Vector3(x,1.3,2.4)),7)
+			await _tap_key(KEY_E)
+			var changed := bool(host.worlds.get_doors_state_dict().get(key)) != bool(doors[key])
+			if changed:
+				await _wait_frames(12)
+				await _tap_key(KEY_E)
+			_mark("followup_cafe_door_toggled",changed and bool(host.worlds.get_doors_state_dict().get(key)) == bool(doors[key]))
+			break
+		_mark("followup_cafe_exit",await _visit("cafe",false))
 
 	func _cycle_metrics() -> Dictionary:
 		return {"nodes":Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
@@ -106,6 +141,8 @@ class Route extends "res://scripts/g08_validation.gd":
 		await _tap_key(KEY_E)
 		await _wait_frames(12)
 		if not _mark("grocery_counter",host.life_ui.shop_panel.visible): return
+		if OS.get_cmdline_user_args().has("--c01-cafe-after-save"):
+			await _shot("grocery-counter")
 		await _click(_button(host.life_ui.shop_offers_box,"兑换 (5值)"))
 		if not _mark("exact_exchange",host.inventory.get_count("lamp_table_ceramic")==1
 			and host.inventory.get_total_shell_value()==0): return
@@ -128,6 +165,10 @@ class Route extends "res://scripts/g08_validation.gd":
 			await _aim_player_via_mouse_motion(lamp_node.global_position + Vector3.UP * .20,8)
 			await _tap_key(KEY_E)
 			_mark("owned_lamp_switched",bool(_owned_lamps()[0].enabled) != lamp_was_on)
+			if OS.get_cmdline_user_args().has("--c01-cafe-after-save"):
+				var owned_light: Light3D = _owned_lamps()[0].primaryLight
+				_mark("owned_lamp_native_shadow",is_instance_valid(owned_light)
+					and owned_light.shadow_enabled and not owned_light.distance_fade_enabled)
 			await _wait_frames(12)
 		await _tap_key(KEY_F5)
 		_mark("saved",FileAccess.file_exists(host.session_path))

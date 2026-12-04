@@ -1129,6 +1129,7 @@ func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String)
 			bulb.omni_attenuation = 1.85
 			emitter = bulb
 		emitter.name = str(fx["id"])
+		emitter.set_meta("fixture_id",str(fx["id"]))
 		emitter.position = anchor
 		emitter.light_color = Color.html(str(fx["color"]))
 		emitter.light_size = float(fx.get("radius", 0.12)) * world_scale
@@ -1136,6 +1137,8 @@ func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String)
 		emitter.shadow_enabled = bool(fx.get("shadow", false))
 		emitter.shadow_bias = 0.025
 		emitter.shadow_normal_bias = 0.95
+		if emitter.shadow_enabled and fx.has("remoteShadow"):
+			lighting.configure_fixed_shadow_fade(emitter, distance, fx["remoteShadow"], world_scale)
 		if profile == "diffuse-shade":
 			emitter.light_cull_mask &= ~AssetLibrary.DIFFUSER_LAYER
 			# The emitter represents a broad diffuser, so avoid a sharp point-source

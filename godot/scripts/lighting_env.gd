@@ -189,6 +189,17 @@ func clear_scene_bindings() -> void:
 func register_fixed_light(light: Light3D, base_energy: float, building_id: String) -> void:
 	fixed_lights.append({"light": light, "baseEnergy": base_energy, "buildingId": building_id})
 
+func configure_fixed_shadow_fade(light: Light3D, range_m: float, budget: Dictionary, world_scale: float) -> void:
+	if is_compatibility_renderer:
+		return
+	# Keep the full shadow inside the working light volume and near the
+	# opening. Beyond that, the native renderer fades its opacity before
+	# releasing the shadow pass. Direct light fades much farther away.
+	light.distance_fade_enabled = true
+	light.distance_fade_shadow = range_m + float(budget["marginM"]) * world_scale
+	light.distance_fade_length = float(budget["fadeM"]) * world_scale
+	light.distance_fade_begin = maxf(64.0, light.distance_fade_shadow + light.distance_fade_length)
+
 func register_fixture_emissives(entries: Array) -> void:
 	for e in entries:
 		fixture_emissive_mats.append(e)
@@ -321,6 +332,7 @@ func set_weather(mode_id: String) -> void:
 	var m: Dictionary = env_presets["modes"][mode_id]
 	var sn = m.get("sunNormal", [0.0, 0.0, 0.0])
 	var sun_mag = (float(sn[0]) + float(sn[1]) + float(sn[2])) / 3.0
+	sun_light.directional_shadow_max_distance = float(m.get("directionalShadowDistanceM", 62.0))
 
 	env_res.sky = sky_mats[mode_id]
 	cam_attrs.auto_exposure_max_sensitivity = 270.0 if mode_id == "day" else 325.0

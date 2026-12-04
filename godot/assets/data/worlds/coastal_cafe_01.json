@@ -706,6 +706,7 @@
     {
       "id": "pendant-0",
       "type": "diffuse-shade",
+      "remoteShadow": {"marginM": 1.8, "fadeM": 2.5},
       "at": [
         -2.1,
         2.67,
@@ -720,6 +721,7 @@
     {
       "id": "pendant-1",
       "type": "diffuse-shade",
+      "remoteShadow": {"marginM": 1.8, "fadeM": 2.5},
       "at": [
         1.1,
         2.72,

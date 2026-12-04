@@ -31,6 +31,7 @@
       "fixture": 0.46
     },
     "night": {
+      "directionalShadowDistanceM": 34.0,
       "model": "uniform-moonless",
       "skyHorizontal": [0.0032, 0.0040, 0.0055],
       "sunNormal": [0, 0, 0],

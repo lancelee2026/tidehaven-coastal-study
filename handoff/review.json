@@ -1,116 +1,132 @@
 {
-  "task": "TE-G11-C.0",
+  "task": "TE-G11-C.0.1",
   "status": "PARTIAL",
-  "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-  "build": "te-g11c0-stability-02",
+  "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+  "build": "te-g11c01-shadow-budget-b",
   "baseline": {
-    "publicCommit": "ab812c0533b4814a064a562d9f64467fa9c71b9e",
-    "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
-    "localBranch": "te-g11/b1-immersion"
+    "publicCommit": "fde11a786176445730fbad640013b491d1c424e6",
+    "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
+    "localBranch": "te-g11/c0-stability"
   },
   "playtest": {
-    "project": "godot/project.godot",
-    "command": "godot --path godot -- --world town"
+    "command": "godot --path godot -- --world town",
+    "project": "godot/project.godot"
   },
   "gates": {
     "G1": "PARTIAL",
     "G2": "PARTIAL",
     "G3": "PARTIAL",
     "G11-C.1": "NOT_STARTED",
-    "windows": "NOT_RUN",
-    "audioListening": "NOT_RUN",
-    "ownerArt": "NOT_RUN",
     "cleanProcessExit": "FAIL",
-    "keyMouseSegments": "PASS",
-    "singleUninterruptedRoute": "PARTIAL",
+    "route": "PASS",
+    "cafeInteraction": "PASS",
+    "newProcessSave": "PASS",
     "nightNearFieldTorch": "PASS",
-    "coldShaderCache": "NOT_RUN",
-    "savedRestart": "PASS"
+    "ownedLampShadowContract": "PASS",
+    "ownerVisual": "NOT_RUN",
+    "audioListening": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "longResourceGrowth": "NOT_RUN"
   },
-  "originalIndoorFpsGate": 45,
-  "cafeP95ConvergenceGoalMs": 23.012,
+  "thresholds": {
+    "fpsMin": 45,
+    "indoorP95MaxMs": 23.012,
+    "shallowP95MaxMs": 33.3
+  },
   "performance": {
     "cafe_1": {
-      "fps": 44.952,
-      "p95": 23.931,
-      "p99": 24.626,
-      "max": 25.931,
-      "seconds": 30.01,
-      "fpsMin": 45,
-      "p95Max": 23.012,
-      "status": "FAIL",
-      "renderedFrames": 1349,
-      "medianShadowDrawCalls": 2362.0
+      "seconds": 30.013,
+      "fps": 41.882,
+      "p50": 23.863,
+      "p95": 25.919,
+      "p99": 27.137,
+      "max": 30.34,
+      "framesDrawn": 1257,
+      "shadowMedian": 2409,
+      "visibleMedian": 517,
+      "status": "FAIL"
     },
     "cafe_2": {
-      "fps": 41.329,
-      "p95": 29.132,
-      "p99": 31.151,
-      "max": 42.97,
-      "seconds": 30.003,
-      "fpsMin": 45,
-      "p95Max": 23.012,
-      "status": "FAIL",
-      "renderedFrames": 1240,
-      "medianShadowDrawCalls": 2358
+      "seconds": 30.006,
+      "fps": 43.392,
+      "p50": 22.743,
+      "p95": 25.465,
+      "p99": 27.493,
+      "max": 68.295,
+      "framesDrawn": 1302,
+      "shadowMedian": 2407,
+      "visibleMedian": 517,
+      "status": "FAIL"
     },
-    "cottage": {
-      "fps": 35.917,
-      "p95": 31.869,
-      "p99": 33.558,
-      "max": 34.648,
-      "seconds": 20.019,
-      "fpsMin": 45,
-      "p95Max": 23.012,
-      "status": "FAIL",
-      "renderedFrames": 719,
-      "medianShadowDrawCalls": 4401
+    "cottage_1": {
+      "seconds": 30.013,
+      "fps": 44.48,
+      "p50": 22.402,
+      "p95": 25.026,
+      "p99": 26.523,
+      "max": 32.068,
+      "framesDrawn": 1335,
+      "shadowMedian": 2502.0,
+      "visibleMedian": 413.0,
+      "status": "FAIL"
+    },
+    "cottage_2": {
+      "seconds": 30.005,
+      "fps": 42.727,
+      "p50": 23.247,
+      "p95": 26.074,
+      "p99": 27.362,
+      "max": 30.625,
+      "framesDrawn": 1282,
+      "shadowMedian": 2502.0,
+      "visibleMedian": 413.0,
+      "status": "FAIL"
     },
     "shallow": {
-      "fps": 60.0,
-      "p95": 19.401,
-      "p99": 19.738,
-      "max": 19.921,
-      "seconds": 20.0,
-      "fpsMin": 45,
-      "p95Max": 33.3,
-      "status": "PASS",
-      "renderedFrames": 1200,
-      "medianShadowDrawCalls": 20.0
+      "seconds": 30.001,
+      "fps": 59.999,
+      "p50": 16.691,
+      "p95": 19.09,
+      "p99": 20.235,
+      "max": 22.263,
+      "framesDrawn": 1800,
+      "shadowMedian": 20.0,
+      "visibleMedian": 32.0,
+      "status": "PASS"
     }
   },
   "screenshots": [
     {
-      "path": "handoff/screenshots/te-g11c0/01-b1-cafe-same-view.jpg",
-      "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
-      "sha256": "a64050d6278e453bdc56b46d30ab26b5b5ea882d4b339a5009d3820871382e98",
-      "mode": "Godot native Forward+ Metal 1920x1080 Medium"
+      "path": "handoff/screenshots/te-g11c01/01-c0-cafe-same-position.jpg",
+      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
+      "sha256": "c0d36c058fb719278ea19fef1b7aebf910bc1525cae1d847adde3c5cca3b044c",
+      "mode": "native Forward+ Metal 1920x1080 Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11c0/02-c0-cafe-same-view.jpg",
-      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-      "sha256": "6f631435d2c630a0bafe593598a6046defb74afca3230f22a3158d8817ce25c6",
-      "mode": "Godot native Forward+ Metal 1920x1080 Medium"
+      "path": "handoff/screenshots/te-g11c01/02-c01-cafe-same-position.jpg",
+      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+      "sha256": "2c1c7e7ebe4127667747e32c87a1d8fb7d33e01111d5415d432d7014a0e29298",
+      "mode": "native Forward+ Metal 1920x1080 Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11c0/03-c0-cafe-face-and-windows.jpg",
-      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-      "sha256": "25602afbcb09d9910daa272061913e62ada6ba60d2896e1f948109e5042fdb64",
-      "mode": "Godot native Forward+ Metal 1920x1080 Medium"
+      "path": "handoff/screenshots/te-g11c01/03-c01-cottage-rain.jpg",
+      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+      "sha256": "7633f455a5f037c88f2bd336c150a390d0042df51649b2149260d6f3549c6384",
+      "mode": "native Forward+ Metal 1920x1080 Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11c0/04-c0-cottage-rain.jpg",
-      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-      "sha256": "cb277772b7017329d0b726a262b400461f1f63ae92a75be895fa650c0b988778",
-      "mode": "Godot native Forward+ Metal 1920x1080 Medium"
+      "path": "handoff/screenshots/te-g11c01/04-c01-resident-and-rain-window.jpg",
+      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+      "sha256": "ca5203b74674f21f78376d9cb58e378f99d6c63473f3ea888ceb99aefe59161f",
+      "mode": "native Forward+ Metal 1920x1080 Medium"
     },
     {
-      "path": "handoff/screenshots/te-g11c0/05-c0-shallow-reef.jpg",
-      "sourceCommit": "8789f2b801ca2afd7084db527be27b677f0e861a",
-      "sha256": "6c18ece7677ec5348dceb13260fc7c7df96f2e1751ed865cd68ac50e321072e4",
-      "mode": "Godot native Forward+ Metal 1920x1080 Medium"
+      "path": "handoff/screenshots/te-g11c01/05-c01-shallow-reef.jpg",
+      "sourceCommit": "e7e9f2cc3a11ed0a0baf8b8c5b2720985dc78927",
+      "sha256": "d4f45a09f172684fcc00de3e2e71102b061040d1cc7206b4a12888dd41c4404c",
+      "mode": "native Forward+ Metal 1920x1080 Medium"
     }
   ],
-  "evidence": "handoff/evidence/te-g11c0",
+  "evidence": "handoff/evidence/te-g11c01",
   "resume": "handoff/TE-G11_RESUME.md"
 }

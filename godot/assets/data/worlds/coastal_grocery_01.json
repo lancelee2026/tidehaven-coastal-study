@@ -135,6 +135,7 @@
     {
       "id": "pendant-sales-w",
       "type": "diffuse-shade",
+      "remoteShadow": {"marginM": 1.8, "fadeM": 2.5},
       "at": [-2.15, 2.68, 0.15],
       "intensity": 8.9,
       "range": 5.2,
@@ -145,6 +146,7 @@
     {
       "id": "pendant-sales-e",
       "type": "diffuse-shade",
+      "remoteShadow": {"marginM": 1.8, "fadeM": 2.5},
       "at": [-0.35, 2.68, -0.55],
       "intensity": 9.8,
       "range": 5.2,
@@ -155,6 +157,7 @@
     {
       "id": "pendant-storage",
       "type": "diffuse-shade",
+      "remoteShadow": {"marginM": 1.8, "fadeM": 2.5},
       "at": [2.42, 2.64, 0.05],
       "intensity": 7.2,
       "range": 5.2,
