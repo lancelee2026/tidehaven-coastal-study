@@ -1,3 +1,41 @@
+# TE-G12-SPACE-B · BLOCKED，整体 PARTIAL
+
+A 生产源码 `8d55c940a96ccd3905b72d450e41dbc12c84e398`。Sol 交接 `0f7aa5b`、最终工具 `af3788b`，生产目录与 A 一致。本轮实验提交 `1d3441a05af75a5d095302128ae89efb2dce7f57`，分支 `te-g12/hybrid-indirect`。B 只在独立脚本内绑定。默认启动 `godot --path godot -- --world town`，加 `--g12-space` 单跑 A。整版回退 `git switch te-g12/space-budget`。
+
+Godot 4.7.2 的 [Forward+ 受光选择](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp#L996) 区分网格贴图、探针与实时 GI。[级联更新](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp#L4026) 按视图环境运行，关闭释放、恢复重建。相机覆盖环境同样作用于门窗内外。局部贴图不会暂停级联。
+
+M4 Metal、原生 1920×1080 Medium、VSync 1、雨夜，各 5 秒。实绘与原始序列长度相符。此组 A 本身较 Sol 正式样本快，不覆盖历史门禁。
+
+| 咖啡馆 | FPS | P95 ms | 实绘 |
+|---|---:|---:|---:|
+| A | 48.69 | 22.032 | 244 |
+| A + LightmapGI，SDFGI 开 | 48.61 | 22.016 | 244 |
+| A 全视图 SDFGI 关，仅诊断 | 56.96 | 19.117 | 285 |
+| 恢复 A | 49.63 | 21.920 | 249 |
+
+61/61 路径匹配，单贴图。两盏真实固定灯 BAKE_DYNAMIC，仅烘间接光，保留实时直射、阴影、反射及 A 的代理。自动探针参与动态受光。烘焙输入只有不透明静态建筑及固定灯，排除活动门、代理、玩家灯、角色与天空。咖啡馆木顶仍可辨，面部变暖。门外对照中两帧均绑定 B，移除 SDFGI 后相邻店铺入口与铺地变暗。恢复 SDFGI 后 45 帧峰值 69.001 ms。没有足够依据启用生产切换。
+
+烘焙 3.96 秒，W1 编辑器工具总计 5.574 秒。EXR 863055、lmbake 115603 字节，本地生成目录约 3.5 MiB。A+B 样本末渲染显存比 A 高约 6.91 MiB，包含替换网格。编辑器退出有节点路径告警，原生对照无脚本错误，退出仍为 7 RID / 11 ObjectDB。早期准备脚本的自动节点名与质量字段错误已修正。实验按装配下标规范重复节点名，装配变更须重建。UV2 副本网格未保留自动 LOD。固定灯关闭后的残余反弹、动态物体间接遮挡及三天气过渡未解决。晴天、阴雨无烘焙，正式 QA、生命周期、上采样均 NOT_RUN。
+
+## 实验复现
+
+在原工作树运行，使用本地授权资产。已有烘焙时仅执行变量初始化与最后一行。编辑器可能重写工程配置，运行前核对差异。生成网格和贴图仅本地缓存，公开提交包含方法和证据。
+
+```zsh
+cd '/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G11-B'
+bin=/Applications/Godot.app/Contents/MacOS/Godot
+out=$(mktemp -d /tmp/g12b.XXXXXX)
+args=(--path godot --resolution 1920x1080 --script "$PWD/tools/godot/verify_g12b_indirect.gd" -- --world town --quality medium --weather night --g12-space --g12b-dir "$out" --g10-qa-slot "$out/slot.json")
+mkdir -p godot/g12b_local
+cp experiments/w1-web-lightmap/addons/w1_baker/baker.gd godot/g12b_local/w1_baker.gd
+cp tools/godot/g12b_editor.gd godot/g12b_local/editor.gd
+"$bin" "${args[@]}" --g12b-prepare
+"$bin" --editor --path godot res://g12b_local/room.tscn -- --g12b-bake
+"$bin" "${args[@]}"
+```
+
+两候选预算已用完。建议保留 A 的可选入口，默认原生规格与独立上采样档由负责人另行决策。以下为 A 的历史记录。
+
 # TE-G12-SPACE · PARTIAL，独立 QA 已完成
 
 Astra 开发基线与 Sol 独立 QA 均已记录。候选 A 实际运行源码 `8d55c940a96ccd3905b72d450e41dbc12c84e398`，构建 `te-g12-space-a`，本地分支 `te-g12/space-budget`。复用原工作树、导入缓存和本地授权猫。G11-C.0.1 基线运行源码 `e7e9f2c`、键鼠验证 `d141cdf`、本地交接 `90c59ac`、公开 [434106d](https://github.com/lancelee2026/tidehaven-coastal-study/commit/434106d17e3c0e0a0e3128043b43a11a7622d348)。两个历史运行提交的差异只涉及测试脚本。历史路线证据仍可查阅，本候选的独立跨区回归见下文。

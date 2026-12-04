@@ -1,0 +1,12 @@
+Done baking lightmaps in 00:00:00.00.
+Done baking lightmaps in 00:00:03.96.
+G12B_BAKE {"bytes":115603,"elapsedMs":5574,"ok":true,"path":"res://g12b_local/night.lmbake"}
+2026-12-04 20:23:17.742 Godot[93735:4641032] error messaging the mach port for IMKCFRunLoopWakeUpReliable
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+bb23da0d36ea67d4c572aa3b335a1ed8a0fed9a89715baa2f71f49e601cf29f7  godot/g12b_local/night.exr
+299b2f3aaa553ed05e7d2ddc61ec898c0e5ddfd0851c012fe4d719548b647ccd  godot/g12b_local/night.lmbake

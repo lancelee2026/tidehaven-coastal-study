@@ -12,7 +12,20 @@
     "project": "godot/project.godot",
     "candidateArgument": "--g12-space"
   },
-  "gates": {
+  "candidateB": "BLOCKED",
+  "screenshots": [
+    "handoff/screenshots/te-g12b/A.jpg",
+    "handoff/screenshots/te-g12b/B.jpg",
+    "handoff/screenshots/te-g12b/face.jpg",
+    "handoff/screenshots/te-g12b/neighbor_off.jpg",
+    "handoff/screenshots/te-g12b/neighbor_on.jpg"
+  ],
+  "baselineScreenshotDirectory": "handoff/screenshots/te-g11c01",
+  "resume": "handoff/TE-G12_SPACE_RESUME.md",
+  "candidateA": "FAIL",
+  "qaHarnessCommit": "af3788b",
+  "experimentCommit": "1d3441a05af75a5d095302128ae89efb2dce7f57",
+  "candidateAGates": {
     "nativeStartupAndSwitch": "PASS",
     "cottage1080p": "PASS",
     "cafe1080p": "FAIL",
@@ -29,16 +42,11 @@
     "catNearShadowVisual": "NOT_RUN",
     "litLampPerformance": "NOT_RUN"
   },
-  "candidateB": "NOT_RUN",
-  "screenshots": [
-    "handoff/screenshots/te-g12-space/01-cottage.jpg",
-    "handoff/screenshots/te-g12-space/02-cafe.jpg",
-    "handoff/screenshots/te-g12-space/03-threshold.jpg",
-    "handoff/screenshots/te-g12-space/04-owned-lamp.jpg",
-    "handoff/screenshots/te-g12-space/05-reef.jpg"
-  ],
-  "baselineScreenshotDirectory": "handoff/screenshots/te-g11c01",
-  "resume": "handoff/TE-G12_SPACE_RESUME.md",
-  "candidateA": "FAIL",
-  "qaHarnessCommit": "af3788b"
+  "gates": {
+    "binding": "PASS",
+    "netBenefit": "FAIL",
+    "neighborContinuityWithGlobalOff": "FAIL",
+    "formalQA": "NOT_RUN",
+    "exit": "FAIL"
+  }
 }

@@ -1,15 +1,5 @@
-# TE-G12-SPACE · PARTIAL
+# TE-G12-SPACE-B · BLOCKED
 
-M4 原生 1080p 平衡档，候选 A 运行源码 `8d55c94`。FPS / P95 ms。
+整体 PARTIAL。原生雨夜 5 秒同位对照中，A 48.69 FPS，A+B 48.61 FPS，恢复 A 49.63 FPS。61 个 UV2 网格全部匹配。保留 SDFGI 时未见净收益。全视图关闭后门外邻区变暗，恢复时出现 69 ms 单帧。B 停在实验阶段，未进入独立 QA。默认沿用 C.0.1，A 的正式咖啡馆门禁仍 FAIL。
 
-| 场景 | 正式样本 | 门禁 |
-|---|---|---|
-| 小屋带猫雨夜 | 50.91 / 21.430；50.19 / 21.650 | PASS |
-| 咖啡馆雨夜 | 43.73 / 24.719；43.79 / 24.940 | FAIL |
-| 晴天全浸浅礁 | 60.00 / 18.421 | PASS |
-
-候选 A 保留实验开关，默认走原路径。咖啡馆关闭实时 SDFGI 的诊断达到 50.93 FPS / 21.632 ms。混合间接光交 Astra 定向验证，B 为 NOT_RUN。
-
-键鼠捕捞、兑换、摆灯、咖啡馆门与对话、独立进程恢复亮灯均通过。跨区 8 轮约 309 秒，资源数及显存稳定，静态内存净增约 0.72 MiB，增长判定 PARTIAL。退出 7 RID / 11 ObjectDB 仍 FAIL。最终画质待外审。
-
-[接力与启动命令](TE-G12_SPACE_RESUME.md) · [原始数据](evidence/te-g12-space) · [实机 JPEG](screenshots/te-g12-space)
+[接力与复现](TE-G12_SPACE_RESUME.md) · [原始数据](evidence/te-g12b) · [A](screenshots/te-g12b/A.jpg) · [混合光](screenshots/te-g12b/B.jpg) · [居民](screenshots/te-g12b/face.jpg) · [邻区 GI 开](screenshots/te-g12b/neighbor_on.jpg) · [邻区 GI 关](screenshots/te-g12b/neighbor_off.jpg)
