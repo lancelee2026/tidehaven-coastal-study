@@ -1,0 +1,50 @@
+{
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "pid": 1678,
+  "restored_cat": {
+    "archetypeId": "domestic_tabby_cat",
+    "catId": "tidehaven_cat_01",
+    "lastAnchorId": "living_rug_center",
+    "petAcceptedCount": 1,
+    "pos": [
+      -4.911,
+      2.68,
+      -2.238
+    ],
+    "sideLying": false,
+    "state": "sit",
+    "worldScope": "cottage",
+    "yaw": 1.148
+  },
+  "restored_lamp": {
+    "on": true,
+    "owned": true,
+    "shadows": true,
+    "visible": true
+  },
+  "saved_cat": {
+    "archetypeId": "domestic_tabby_cat",
+    "catId": "tidehaven_cat_01",
+    "lastAnchorId": "living_rug_center",
+    "petAcceptedCount": 1.0,
+    "pos": [
+      -4.911,
+      2.68,
+      -2.238
+    ],
+    "sideLying": false,
+    "state": "sit",
+    "worldScope": "cottage",
+    "yaw": 1.148
+  }
+}

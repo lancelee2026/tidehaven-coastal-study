@@ -1,9 +1,9 @@
 {
   "task": "TE-G14.1-CAT-MOTION-AUDIO",
-  "status": "READY_FOR_QA",
+  "status": "PARTIAL",
   "sourceCommit": "b6cf52092e7a29006708811a7eb52c043ed0fa55",
   "diagnosticCommit": "2c060a2",
-  "baseline": "447698ae9f4e1930e436135c89fde72f1e8c67df",
+  "baseline": "9ba7680f134253bcb1328fcc050e0e0e4280f0ef",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night --g12-space --upsampling fsr2-77"
@@ -13,15 +13,19 @@
     "sleep": "BLOCKED",
     "audioMix": "READY_FOR_OWNER_REVIEW",
     "manualAudio": "NOT_RUN",
-    "independentInputRoute": "NOT_RUN",
-    "newProcessSave": "NOT_RUN",
-    "performance": "NOT_RUN"
+    "independentInputRoute": "PASS",
+    "newProcessSave": "PASS",
+    "performance": "PASS",
+    "closedDoorNavigation": "PASS",
+    "independentCapture": "PASS"
   },
   "resume": "handoff/TE-G14_1_RESUME.md",
-  "evidence": "handoff/evidence/te-g14-1-dev",
+  "evidence": "handoff/evidence/te-g14-1-qa",
   "screenshots": [
-    "handoff/screenshots/te-g14-1-dev/01-side-walk.jpg",
-    "handoff/screenshots/te-g14-1-dev/02-rear-walk.jpg",
-    "handoff/screenshots/te-g14-1-dev/03-rainy-pet.jpg"
-  ]
+    "handoff/screenshots/te-g14-1-qa/01-lit-rainy-cottage.jpg",
+    "handoff/screenshots/te-g14-1-qa/02-seated-companion.jpg",
+    "handoff/screenshots/te-g14-1-qa/03-side-walk.jpg",
+    "handoff/screenshots/te-g14-1-qa/04-night-petting.jpg"
+  ],
+  "qaHarnessCommit": "e4f8743"
 }

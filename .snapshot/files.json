@@ -1,117 +1,85 @@
 {
   "branch": "te-g14/cat-motion-audio",
-  "sourceLocalCommit": "e4e79f9741829de705e1b9837bc160a55172ca84",
+  "sourceLocalCommit": "ee2e80a79ebcfd544ecf680b95b1e450c7c24738",
   "sourceRuntimeCommit": "b6cf52092e7a29006708811a7eb52c043ed0fa55",
-  "previousPublicCommit": "447698ae9f4e1930e436135c89fde72f1e8c67df",
-  "fileCount": 27,
+  "previousPublicCommit": "9ba7680f134253bcb1328fcc050e0e0e4280f0ef",
+  "fileCount": 19,
   "changedFiles": {
     "art/QUALITY_BACKLOG.md": {
-      "bytes": 39894,
-      "sha256": "2ae935e0341d850b108efa9e4a3c9d2008af36bcaf218ea32d28cc27dc2626d3"
-    },
-    "docs/engine/CAPABILITY_REGISTER.md": {
-      "bytes": 26098,
-      "sha256": "8686f43a85f6546356c4ac85f25cbb1e8d29c6e35525af4c107854402a8d5d76"
-    },
-    "godot/assets/audio/g141_window_rain_license.json": {
-      "bytes": 789,
-      "sha256": "6ba9b22ae671ffa35e34c426a3d66c19a28d846b70e6821d8c31148054794ef6"
-    },
-    "godot/assets/audio/rain_on_glass.wav": {
-      "bytes": 1234844,
-      "sha256": "f20561a26d614e66cbfa634cf7640dab438a05a699374be3dae7cd0bf19937ca"
-    },
-    "godot/assets/data/cat_archetype.json": {
-      "bytes": 1573,
-      "sha256": "05028fe7d2392a0fbf8db5f7984eb6051dd00b8eac7d393320dd545d7c680671"
-    },
-    "godot/scripts/audio_environment.gd": {
-      "bytes": 10443,
-      "sha256": "e77b62cb110d9f389d5d4a18546c0c8dc86c84c83c2f8fc8dd228809fa77c311"
-    },
-    "godot/scripts/cat_companion.gd": {
-      "bytes": 29428,
-      "sha256": "72937b9e1ce42d89be91b6e894f2cc16e02a5505e7e9ee0ca6e36bf8f34685f2"
-    },
-    "godot/scripts/main.gd": {
-      "bytes": 71355,
-      "sha256": "6fb9ac6565bcb778c05c73da9174b4896c7620f3799fdfc3142ab9d6cf7a553d"
+      "bytes": 40045,
+      "sha256": "fcc86275157de97e58468ca1120040739b2594c383fdfe39d170327c9bc6dfb4"
     },
     "handoff/REVIEW.md": {
-      "bytes": 786,
-      "sha256": "6f814eef74c53b79dcce9f41ac913b61fa424aad661dc8b1a8a8abb25b26f24a"
+      "bytes": 741,
+      "sha256": "74facfa6f8fdf2397411701d111d56f0ea1a22ddb626df6abd869fb6a8aa0c55"
     },
     "handoff/TE-G14_1_RESUME.md": {
-      "bytes": 7856,
-      "sha256": "37bdede37c0411a0f41b70e8491791093d03500a9c4250a95db463f3404592b0"
+      "bytes": 11662,
+      "sha256": "a2500e8e405113cafe9802ad5ba99b223590cbca763772218f523e482c5b986a"
     },
-    "handoff/evidence/te-g14-1-dev/cat-day-night-approach.mp3": {
-      "bytes": 233229,
-      "sha256": "6961518d1e3d4f64e7546911f5bbb7ef637c1d797015a82c4cc21ecab8167a4d"
+    "handoff/evidence/te-g14-1-qa/cat-voice-mix-and-distance.mp3": {
+      "bytes": 289677,
+      "sha256": "518d5fb6ab4b710322389e24e640ac6c9cd95a667a211d0d3086014b26506f43"
     },
-    "handoff/evidence/te-g14-1-dev/g14-baseline.json.gz": {
-      "bytes": 179051,
-      "sha256": "ce864b01b5e6d064dc4b4a968cf23cf7fa81360397e6094bca4aa04ad41601dc"
+    "handoff/evidence/te-g14-1-qa/native-motion-and-audio.json.gz": {
+      "bytes": 304140,
+      "sha256": "bba7cfac04b1a939c06522ee4e397ba0db9470cbc098eba38bf0d32dd9c5d80d"
     },
-    "handoff/evidence/te-g14-1-dev/g14-skinned-soles.json.gz": {
-      "bytes": 117048,
-      "sha256": "9b95653e8536b540e2f9957dd514468455cb9f1081b7bb9a4554122c35902a51"
+    "handoff/evidence/te-g14-1-qa/performance-and-route.json": {
+      "bytes": 52405,
+      "sha256": "12f93cf01d2ffd4e22e2c0ca6167ccf5e802872bce0d16d0922a73d3eb820135"
     },
-    "handoff/evidence/te-g14-1-dev/g141-motion-mix.json.gz": {
-      "bytes": 233270,
-      "sha256": "1db2b0a064b3c1b6d493b110f712568536d0e19b7242f424e6bb0e3ed282466e"
+    "handoff/evidence/te-g14-1-qa/rear-turn-walk-stop.mp4": {
+      "bytes": 358033,
+      "sha256": "67c13ccbf764bd0976c8654110edfd27fd4dcf07ba3744b3d522b764a610aae4"
     },
-    "handoff/evidence/te-g14-1-dev/pet-and-voice.json": {
-      "bytes": 27181,
-      "sha256": "cf016364d5a452584a6155eef09c51f27c8074245131c1d359838db4311b4d41"
+    "handoff/evidence/te-g14-1-qa/restart.json": {
+      "bytes": 1009,
+      "sha256": "4df5f7b6ec5c2267a72d9e12d3a5066d7b2954d88ea66c028f5c04c42ddf5532"
     },
-    "handoff/evidence/te-g14-1-dev/stable-after.json": {
-      "bytes": 1944,
-      "sha256": "ee6e694103d09b80d680e91fa4f64e4255a98a9ee4e59a30985c22b179969353"
+    "handoff/evidence/te-g14-1-qa/room-mix-and-stems.mp3": {
+      "bytes": 223149,
+      "sha256": "fb2e63852f8569a668e41880a3bae92cc400da22db90719868b5c69a7e444002"
     },
-    "handoff/evidence/te-g14-1-dev/stable-before.json": {
-      "bytes": 1561,
-      "sha256": "4151693b8be6e001d982fdd39b0d878bf4a02489fcdc124424554ccd8cca8a5d"
+    "handoff/evidence/te-g14-1-qa/side-clear-camera.json.gz": {
+      "bytes": 123553,
+      "sha256": "e8c7579dc9ba75cb6c548fd7bb533d1abf71e4cef9e347c06aaee35c3d9e5fc0"
     },
-    "handoff/evidence/te-g14-1-dev/window-before-after.mp3": {
-      "bytes": 90429,
-      "sha256": "f955493b3db0cb78fc9a06500ae624412ef54061a8defd3c26974513ebfe8218"
+    "handoff/evidence/te-g14-1-qa/side-turn-walk-stop.mp4": {
+      "bytes": 623350,
+      "sha256": "1d9de5e4f30bcc8ce46573f256c91f51b352c7a00e0651abc20e6491572810ed"
     },
     "handoff/review.json": {
-      "bytes": 952,
-      "sha256": "dac4c58359e1c32634dc947974289896eeb4df997fac8f020c680f9820344598"
+      "bytes": 1111,
+      "sha256": "5cd05b963bcbecfa07f1e29145ba6b4321def31b36d935bb44ed66ae4f0e08c9"
     },
-    "handoff/screenshots/te-g14-1-dev/01-side-walk.jpg": {
-      "bytes": 404459,
-      "sha256": "450f6b7330f177deba9671a932f73860edffb8ce276fbcce234e16f28909a5c1"
+    "handoff/screenshots/te-g14-1-qa/01-lit-rainy-cottage.jpg": {
+      "bytes": 401924,
+      "sha256": "07660a5925859044f9eaf0b25209591b3d41b6928fbc8100d9cb62367c4ff549"
     },
-    "handoff/screenshots/te-g14-1-dev/02-rear-walk.jpg": {
-      "bytes": 402093,
-      "sha256": "a0c59dbbb3e342e0ad0c821e6fe8791892fe3015b2c77eed54ae108548c6e5ee"
+    "handoff/screenshots/te-g14-1-qa/02-seated-companion.jpg": {
+      "bytes": 586885,
+      "sha256": "3103b7c8e74e826ff88394201f2dbaf2aa496f83022c400f13760265f0c269c0"
     },
-    "handoff/screenshots/te-g14-1-dev/03-rainy-pet.jpg": {
-      "bytes": 293266,
-      "sha256": "c3508c82424dc0e81f4f53029649f269d1c5ca437ef0581ed1d16eb2c27b8b47"
+    "handoff/screenshots/te-g14-1-qa/03-side-walk.jpg": {
+      "bytes": 81693,
+      "sha256": "83b793d211810de81b3946468b2cf3ef24da92b095c781f31f98530c81fdd2e7"
     },
-    "tools/godot/generate_coastal_audio.py": {
-      "bytes": 4810,
-      "sha256": "df14f7d3fd1c2eb279d9f9ae6bdb3b16652011801702e922f23635f14571b841"
+    "handoff/screenshots/te-g14-1-qa/04-night-petting.jpg": {
+      "bytes": 292514,
+      "sha256": "3d37a410e7bda9287a4767b931a847ca63a0dccb40cb8a938f7993a2b89cb104"
     },
-    "tools/godot/measure_g141_cat_soles.py": {
-      "bytes": 1972,
-      "sha256": "db17b5076618d4b26e29c5d206f72b933c553fda338a09d8815ee252ed84200f"
+    "tools/godot/encode_g141_evidence.py": {
+      "bytes": 1643,
+      "sha256": "6cfb1c1bb5d8896f7fdd9c6e85f908aaee5cc1cf127af38d2a9595311bb7e43b"
     },
-    "tools/godot/prepare_g141_window_rain.py": {
-      "bytes": 1303,
-      "sha256": "0925a8d3efc7e117d0233607415d669adb1596f455bb78a3b804049e6b903e1a"
+    "tools/godot/qa_g141_acceptance.gd": {
+      "bytes": 965,
+      "sha256": "19bc029e15faa994f842605f83402075316ee1e34bfa1de3db53cc9d86eb2fd8"
     },
-    "tools/godot/summarize_g141_motion.py": {
-      "bytes": 2562,
-      "sha256": "a929c34a1cb407d94d4013cebff91cadf4b59950fcdea07d2984ae42167e5ce8"
-    },
-    "tools/godot/verify_g141_cat.gd": {
-      "bytes": 9918,
-      "sha256": "4e590cde79fb28ba67359399f0044714c34fa3bf60767b0dca2e9bd6ffdd856b"
+    "tools/godot/qa_g141_motion_mix.gd": {
+      "bytes": 2084,
+      "sha256": "abede354988af0bbcba2962df41128817b7415a22c15969064cc03ed2ce1a5b3"
     }
   }
 }
