@@ -41,6 +41,9 @@ func setup(spec: Dictionary, points: Array[Vector3], loader: Node3D, observer: N
 	floor_max_angle = deg_to_rad(49.0)
 	visual = asset.instantiate() as Node3D
 	add_child(visual)
+	for geometry: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+		# Skinned meshes move through the shared field and cannot be baked as geometry.
+		geometry.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	var players := visual.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
 		animation = players.front() as AnimationPlayer

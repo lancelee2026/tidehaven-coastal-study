@@ -1,0 +1,36 @@
+{
+  "renderer": "Godot 4.7.2 Forward+ Metal on Apple M4",
+  "baseline_source": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
+  "baseline_cafe_probe_diagnostic": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+    "WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+  ],
+  "control_empty_120_frames": [],
+  "control_town_500_frames": {
+    "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ],
+    "verbose_object_types": {
+      "RefCounted": 10,
+      "AudioStreamWAV": 5,
+      "AudioStreamPlaybackWAV": 5
+    }
+  },
+  "continuous_route": {
+    "sourceCommit": "2ff8048d1d404e5f5d5aa67184a7b962c46e05ef",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "final_route": {
+    "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+      "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ]
+  },
+  "runtime_resource_growth": "NOT_RUN"
+}

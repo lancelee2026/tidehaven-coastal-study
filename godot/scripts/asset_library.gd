@@ -14,6 +14,7 @@ var _pack_roots: Array = []
 var templates: Dictionary = {} # assetId -> Node3D
 var import_errors: Array = []
 var glass_override_mat: StandardMaterial3D
+var modular_glazing: ShaderMaterial
 
 # The cottage shell and outdoor kit mount together. Retain two imported packs
 # across shop visits while releasing their instance trees and physics.
@@ -54,6 +55,9 @@ func initialize() -> void:
 				import_errors.append("Duplicate assetId across packs: " + aid)
 			templates[aid] = child
 
+	if templates.has("coastal_roof_bay"):
+		_mount_roof_boarding(templates["coastal_roof_bay"])
+
 	for aid in catalog.keys():
 		if not templates.has(aid):
 			var msg = "Catalog assetId missing from Godot GLB packs: " + str(aid)
@@ -90,6 +94,19 @@ func initialize() -> void:
 		_pack_roots.append(replacement_root)
 		templates[aid] = replacement_root
 
+func _mount_roof_boarding(roof: Node3D) -> void:
+	# Share the existing GLB's timber textures, including on a fresh import.
+	var boarding := preload("res://scenes/assets/coastal_roof_boarding.tscn").instantiate()
+	var deck: BoxMesh = boarding.get_node("NorthDeck").mesh
+	var finish: StandardMaterial3D = deck.material
+	for beam: MeshInstance3D in roof.find_children("*", "MeshInstance3D", true, false):
+		var timber := beam.get_active_material(0) as StandardMaterial3D
+		if timber != null and timber.resource_name == "Dark roof oak":
+			finish.albedo_texture = timber.albedo_texture
+			finish.normal_texture = timber.normal_texture
+			break
+	roof.add_child(boarding)
+
 func _build_shared_materials() -> void:
 	glass_override_mat = StandardMaterial3D.new()
 	glass_override_mat.resource_name = "TE_G02_Clear_Architectural_Glass"
@@ -99,6 +116,9 @@ func _build_shared_materials() -> void:
 	glass_override_mat.metallic = 0.0
 	glass_override_mat.metallic_specular = 0.48
 	glass_override_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	modular_glazing = ShaderMaterial.new()
+	modular_glazing.shader = preload("res://shaders/rain_window.gdshader")
+	modular_glazing.render_priority = -2
 
 func _load_glb_scene(res_path: String) -> Node3D:
 	# 1. Native Godot imported PackedScene (always used in exported .pck & post-import runs!)
@@ -156,6 +176,10 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node
 		var nm = mi.name.to_lower()
+		if "spun steel shell" in nm.replace("_", " "):
+			# The opaque reflector bounds the beam but should not receive the
+			# co-located virtual emitter a few millimetres from its inner face.
+			mi.layers = DIFFUSER_LAYER
 		var is_glass = false
 		var is_foliage = false
 		var is_diffuse_shade = false
@@ -167,13 +191,15 @@ func _configure_subtree(node: Node, is_static_gi: bool, uv_repeat) -> void:
 				var mname = mat.resource_name.to_lower()
 				if "glazing" in nm or ("glass" in mname and not ("opal" in mname or "bulb" in mname or "lens" in mname or "jar" in mname or "bottle" in mname)):
 					is_glass = true
-					mi.set_surface_override_material(s, glass_override_mat)
+					mi.set_surface_override_material(s, modular_glazing)
 				elif mat is StandardMaterial3D and ("opal globe" in nm or "opal glass" in mname):
 					is_diffuse_shade = true
 					mi.set_meta("diffuse_fixture_shade", true)
 					mi.layers = DIFFUSER_LAYER
 					var shade: StandardMaterial3D = mat.duplicate()
-					shade.roughness = maxf(shade.roughness, 0.50)
+					shade.roughness = maxf(shade.roughness, 0.65)
+					shade.albedo_color = Color(0.62, 0.56, 0.47)
+					shade.metallic_specular = 0.20
 					shade.backlight_enabled = true
 					shade.backlight = Color(0.10, 0.075, 0.055)
 					shade.emission = Color.html("#ffe9d5")
@@ -267,3 +293,4 @@ func dispose() -> void:
 			r.free()
 	_pack_roots.clear()
 	glass_override_mat = null
+	modular_glazing = null

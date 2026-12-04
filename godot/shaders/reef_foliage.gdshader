@@ -8,13 +8,17 @@ uniform float blade_height = 0.65;
 varying vec3 world_point;
 varying vec3 world_normal;
 varying float growth;
+varying float tuft;
 
 void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	float height = clamp(VERTEX.y / blade_height, 0.0, 1.0);
-	float phase = TIME * 0.87 + dot(origin.xz, vec2(0.22, 0.29));
+	tuft = fract(sin(dot(origin.xz, vec2(13.17, 37.31))) * 43758.54);
+	float surge = sin(TIME * 0.76 + dot(origin.xz, vec2(0.16, 0.10)));
+	float phase = TIME * 0.93 + tuft * 6.283;
 	vec2 sway = vec2(sin(phase + height * 1.8), cos(phase * 0.86 + height * 2.4));
-	VERTEX.xz += sway * height * height * (broad_frond ? 0.16 : 0.064);
+	VERTEX.xz += (vec2(surge, surge * 0.4) * 0.68 + sway * 0.32)
+		* height * height * (broad_frond ? 0.18 : 0.09);
 	world_point = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	growth = height;
@@ -28,8 +32,9 @@ void fragment() {
 		vec3 leaf = texture(tissue, mix(vec2(0.024), vec2(0.963), UV)).rgb;
 		pigment = mix(pigment * vec3(1.20, 0.93, 0.72), leaf * vec3(0.66, 0.83, 0.49), 0.49);
 	}
+	pigment *= mix(vec3(0.80, 0.91, 1.02), vec3(1.21, 1.08, 0.77), tuft);
 	vec3 color = pigment * reef_water_transmission(world_point)
-		* (0.70 + rib * 0.28 + veins * 0.08 + reef_sunlight(world_point, normalize(world_normal)) * 0.43);
+		* (mix(0.59, 0.95, growth) + rib * 0.28 + veins * 0.08 + reef_sunlight(world_point, normalize(world_normal)) * 0.43);
 	ALBEDO = color;
 	BACKLIGHT = color * mix(0.02, 0.24, growth);
 	ROUGHNESS = mix(0.84, 0.64, growth);

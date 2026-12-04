@@ -190,8 +190,11 @@ func _configure_town_rain_shelter() -> void:
 		var maximum := TownScript.vector(volume["max"])
 		var roof := (maximum - minimum) * 0.5
 		var anchor := root.to_global((maximum + minimum) * 0.5)
-		bounds.append(Vector4(anchor.x, anchor.z, roof.x + 0.08, roof.z + 0.08))
-		axes.append(Vector4(cos(root.rotation.y), sin(root.rotation.y), root.global_position.y + maximum.y, root.global_position.y))
+		var roof_top := float(volume.get("rainRoofHeight", maximum.y))
+		var eaves := float(volume.get("rainRoofEaves", 0.08))
+		bounds.append(Vector4(anchor.x, anchor.z, roof.x + eaves, roof.z + eaves))
+		axes.append(Vector4(cos(root.rotation.y), sin(root.rotation.y),
+			root.to_global(Vector3.UP * roof_top).y, root.global_position.y))
 		if volume.has("canopy"):
 			var canopy: Array = volume["canopy"]
 			var north := Vector2(canopy[0][0],canopy[0][1])
@@ -1137,7 +1140,7 @@ func _mount_fixed_fixtures(parent: Node3D, fixtures: Array, building_id: String)
 			emitter.light_cull_mask &= ~AssetLibrary.DIFFUSER_LAYER
 			# The emitter represents a broad diffuser, so avoid a sharp point-source
 			# specular lobe while leaving the visible globe in room reflections.
-			emitter.light_specular = 0.18
+			emitter.light_specular = 0.045
 		parent.add_child(emitter)
 		if emitter is SpotLight3D:
 			var target := _array_vec3(fx["target"])
@@ -1216,7 +1219,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 		var fixture_shades: Array = []
 		for globe in copy.find_children("*", "MeshInstance3D", true, false):
 			if globe.has_meta("diffuse_fixture_shade"):
-				fixture_shades.append({"mat": globe.get_active_material(0), "nightEnergy": 0.28})
+				fixture_shades.append({"mat": globe.get_active_material(0), "nightEnergy": 0.36})
 		if not fixture_shades.is_empty():
 			lighting.register_fixture_emissives(fixture_shades)
 
@@ -1263,6 +1266,7 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 
 	_mount_fixed_fixtures(bld_root, def.get("fixtures", []), instance_id if instance_id != "" else world_id)
 
+	lighting.register_rain_window_material(library.modular_glazing)
 	var region = def["region"]
 	var rmin = Vector3(float(region["min"][0]), max(0.0, float(region["min"][1])), float(region["min"][2]))
 	var rmax = Vector3(float(region["max"][0]), float(region["max"][1]) + 0.65, float(region["max"][2]))
@@ -1300,17 +1304,16 @@ func _mount_modular_world(world_id: String, def: Dictionary, offset: Vector3, ya
 	return rec
 
 func _create_room_reflection_probe(pname: String, pos: Vector3, sz: Vector3, windowless: bool) -> ReflectionProbe:
-	# Unified Public ReflectionProbe Contract (TE-G04 G03-DIFF-02):
-	# - Windowed sunlit rooms (Cottage, Cafe, Grocery): interior=false + AMBIENT_ENVIRONMENT so sky/SDFGI
-	#   daylight enters naturally while box-projected local specular reflections stay accurate.
-	# - Strictly windowless enclosed rooms: interior=true to isolate sky ambient.
+	# Box-projected radiance supplies local specular only. The coarsest
+	# reflection mip is not a substitute for SDFGI/voxel diffuse irradiance:
+	# blending it over those terms can black out a shadow-facing surface.
 	var probe = ReflectionProbe.new()
 	probe.name = pname
 	probe.position = pos
 	probe.size = sz
 	probe.box_projection = true
 	probe.interior = windowless
-	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED if windowless else ReflectionProbe.AMBIENT_ENVIRONMENT
+	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
 	probe.enable_shadows = true
 	probe.intensity = 0.88
 	probe.max_distance = 18.0

@@ -109,6 +109,13 @@ func setup() -> bool:
 				foliage_materials[profile] = leaf
 				materials.append(leaf)
 			mesh_node.material_override = foliage_materials[profile]
+			# Historical placements preserve the surveyed bed height. Vary
+			# each tuft from the root without creating unique materials.
+			var seed_position := mesh_node.position
+			var variation := fposmod(sin(seed_position.x * 13.17 + seed_position.z * 37.31) * 43758.54, 1.0)
+			mesh_node.scale.y *= lerpf(0.68, 1.26, variation)
+			mesh_node.rotation.y += variation * TAU
+			mesh_node.position.y -= 0.025
 			mesh_node.extra_cull_margin = 0.30
 			mesh_node.visibility_range_end = 36.0 if profile == "kelp" else 25.0
 		if mesh_node.name.begins_with("School_"):
@@ -192,11 +199,16 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 			camera.environment = underwater_env
 		var clear := weather == "day"
 		var night := weather == "night"
-		var scatter := Color(0.037, 0.22, 0.28) if clear else (Color(0.020, 0.062, 0.082) if night else Color(0.051, 0.16, 0.21))
+		var column := 1.0 - exp(-maxf(depth, 0.0) * 0.082)
+		var scatter := Color(0.052, 0.23, 0.26).lerp(Color(0.026, 0.112, 0.145), column)
+		if night:
+			scatter = Color(0.022, 0.060, 0.079)
+		elif not clear:
+			scatter = Color(0.036, 0.143, 0.176).lerp(scatter, column * 0.52)
+		var density := (0.033 if clear else (0.058 if night else 0.047)) + column * 0.012
 		underwater_env.fog_light_color = lighting.env_res.fog_light_color.lerp(scatter, water_blend)
-		underwater_env.fog_light_energy = lerpf(lighting.env_res.fog_light_energy, 0.47 if night else 0.71, water_blend)
-		underwater_env.fog_density = lerpf(lighting.env_res.fog_density,
-			(0.047 if clear else (0.075 if night else 0.064)) + clampf(depth, 0.0, 23.0) * 0.0016, water_blend)
+		underwater_env.fog_light_energy = lerpf(lighting.env_res.fog_light_energy, 0.46 if night else 0.70, water_blend)
+		underwater_env.fog_density = lerpf(lighting.env_res.fog_density, density, water_blend)
 		underwater_env.fog_sky_affect = 1.0
 	if _weather != weather:
 		_weather = weather

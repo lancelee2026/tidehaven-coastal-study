@@ -34,10 +34,19 @@ bool is_district_sheltered(vec3 point) {
 	for (int i = 0; i < district_roof_count; i++) {
 		vec4 bounds = district_roof_bounds[i];
 		vec4 axes = district_roof_axes[i];
-		vec2 d = point.xz - bounds.xy;
-		vec2 local = vec2(dot(d, vec2(axes.x,-axes.y)),dot(d,vec2(axes.y,axes.x)));
-		if (point.y <= axes.z && point.y >= axes.w && all(lessThanEqual(abs(local), bounds.zw))) {
-			return true;
+		if (point.y <= axes.z && point.y >= axes.w) {
+			vec2 axis_x = vec2(axes.x, -axes.y);
+			vec2 axis_z = vec2(axes.y, axes.x);
+			vec2 d = point.xz - bounds.xy;
+			vec2 local = vec2(dot(d, axis_x), dot(d, axis_z));
+			// Trace this wind-slanted streak up to the roof. Keep the
+			// interior clear even under grazing wind at portals and eaves.
+			vec2 upstream = d - wind_slant * ((axes.z - point.y) * (28.0 * 0.055 / 14.0));
+			vec2 roof_hit = vec2(dot(upstream, axis_x), dot(upstream, axis_z));
+			if (all(lessThanEqual(abs(local), bounds.zw)) ||
+				all(lessThanEqual(abs(roof_hit), bounds.zw))) {
+				return true;
+			}
 		}
 	}
 	return false;

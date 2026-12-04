@@ -22,7 +22,12 @@ void fragment() {
 	if (recovered_optics) {
 		// The archive packs linear height and roughness in R and G.
 		vec2 physical = texture(relief, UV).rg;
-		float height = (physical.r - 0.5) * (stone ? 0.089 : 0.031);
+		// Use the same historical texture in a second, rotated world-space
+		// projection on the bed. Break up stripes following the mesh UVs.
+		vec2 sediment_uv = vec2(dot(world_point.xz, vec2(0.42, 0.21)),
+			dot(world_point.xz, vec2(-0.21, 0.42)));
+		float sediment = stone ? physical.r : texture(relief, sediment_uv).r;
+		float height = (mix(physical.r, sediment, 0.27) - 0.5) * (stone ? 0.115 : 0.048);
 		vec3 dpdx = dFdx(VERTEX);
 		vec3 dpdy = dFdy(VERTEX);
 		vec3 n = normalize(NORMAL);
@@ -35,13 +40,14 @@ void fragment() {
 		}
 		roughness = stone ? mix(0.54, 0.92, physical.g) : mix(0.71, 0.94, physical.g);
 		base *= material_tint;
-		// Keep sediment organic over a wider traverse without altering its relief or scale.
-		float bank = 0.5 + 0.5 * sin(world_point.x * 0.53 + sin(world_point.z * 0.79) * 1.2);
-		base *= mix(0.93, 1.07, bank);
+		float sorting = sin(world_point.x * 0.48 + world_point.z * 0.29)
+			* cos(world_point.z * 0.63 - world_point.x * 0.11);
+		base *= mix(vec3(0.78, 0.81, 0.80), vec3(1.08, 1.05, 1.00),
+			smoothstep(-0.70, 0.75, sorting + (sediment - 0.5) * 0.7));
 	}
 	// Native lights still supply the light energy and cast the rock shadows.
-	float contrast = recovered_optics ? (stone ? 0.79 : 1.02) : 0.0;
-	ALBEDO = base * reef_water_transmission(world_point) * (0.87 + focus * contrast);
+	float contrast = recovered_optics ? (stone ? 0.73 : 0.86) : 0.0;
+	ALBEDO = base * reef_water_transmission(world_point) * (0.96 + focus * contrast);
 	ROUGHNESS = roughness;
 	SPECULAR = 0.24;
 }

@@ -1,13 +1,13 @@
 {
-  "task": "TE-G11-B",
+  "task": "TE-G11-B.1",
   "status": "PARTIAL",
-  "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
-  "build": "te-g11b-living-world-01",
+  "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
+  "build": "te-g11b1-immersion-02",
   "baseline": {
-    "publicCommit": "3965026b52d99f440889962c934f157402f48542",
-    "sourceCommit": "8d8118393027517f9f9dbd9acd8acbe024991529",
-    "build": "te-g11a-visual-polish-01",
-    "playtest": "../HS09-TE-G11/godot/project.godot"
+    "publicCommit": "26909f4a015504a5e60abb8c5028b10eb50cbcf8",
+    "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
+    "localBranch": "te-g11/b-living-world",
+    "build": "te-g11b-living-world-01"
   },
   "playtest": {
     "project": "godot/project.godot",
@@ -19,51 +19,69 @@
     "G3": "PARTIAL",
     "W1": "WEB_ROOM_CANDIDATE",
     "G11-C": "NOT_STARTED",
-    "Windows": "NOT_RUN",
+    "visualOwnerAcceptance": "NOT_RUN",
+    "audioListening": "NOT_RUN",
     "historicPerformance": "NOT_RUN",
-    "audioListening": "NOT_RUN"
+    "runtimeResourceGrowth": "NOT_RUN",
+    "Windows": "NOT_RUN",
+    "continuousRealInput": "PASS",
+    "cleanProcessExit": "FAIL"
   },
   "representativePerformance": {
-    "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
-    "m4_1080p_medium_shallow_day": {
-      "fps": 60.0540733274899,
-      "max_ms": 19.3740005493164,
-      "p95_ms": 18.2679996490479,
-      "seconds": 30.006291
+    "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
+    "setup": "Apple M4 / 1920x1080 / Medium / Forward+ Metal",
+    "shallowReefDay": {
+      "fps": 59.998,
+      "p95_ms": 19.036,
+      "max_ms": 22.327,
+      "seconds": 30.001,
+      "gate": {
+        "fps_min": 45,
+        "p95_ms_max": 33.3,
+        "basis": "Original water gate"
+      },
+      "status": "PASS"
     },
-    "gate": {
-      "fps_min": 45,
-      "p95_ms_max": 33.3
-    },
-    "status": "PASS"
+    "cafeRainNight": {
+      "fps": 42.211,
+      "p95_ms": 25.985,
+      "max_ms": 29.353,
+      "seconds": 30.016,
+      "gate": {
+        "fps_min": 45,
+        "p95_ms_max": 23.012,
+        "basis": "45 fps indoor baseline; historical cottage rain-night P95 used as comparison because there is no separate café P95 threshold"
+      },
+      "status": "FAIL"
+    }
   },
   "screenshots": [
     {
-      "path": "handoff/screenshots/te-g11b/01-grounded-coast.jpg",
-      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
-      "mode": "Godot native Forward+ Metal Medium"
+      "path": "handoff/screenshots/te-g11b1/01-grounded-coast.jpg",
+      "sourceCommit": "2ff8048d1d404e5f5d5aa67184a7b962c46e05ef",
+      "mode": "Godot native Forward+ Metal Medium 1920×1080"
     },
     {
-      "path": "handoff/screenshots/te-g11b/02-sunlit-reef.jpg",
-      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
-      "mode": "Godot native Forward+ Metal Medium"
+      "path": "handoff/screenshots/te-g11b1/02-sunlit-reef.jpg",
+      "sourceCommit": "2ff8048d1d404e5f5d5aa67184a7b962c46e05ef",
+      "mode": "Godot native Forward+ Metal Medium 1920×1080"
     },
     {
-      "path": "handoff/screenshots/te-g11b/03-reef-canyon.jpg",
-      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
-      "mode": "Godot native Forward+ Metal Medium"
+      "path": "handoff/screenshots/te-g11b1/03-canyon.jpg",
+      "sourceCommit": "2ff8048d1d404e5f5d5aa67184a7b962c46e05ef",
+      "mode": "Godot native Forward+ Metal Medium 1920×1080"
     },
     {
-      "path": "handoff/screenshots/te-g11b/04-cottage-rain.jpg",
-      "sourceCommit": "bb946fd8f50e4f63e8f82e0403ba5802c09e71d7",
-      "mode": "Godot native Forward+ Metal Medium"
+      "path": "handoff/screenshots/te-g11b1/04-cottage-rain.jpg",
+      "sourceCommit": "2ff8048d1d404e5f5d5aa67184a7b962c46e05ef",
+      "mode": "Godot native Forward+ Metal Medium 1920×1080"
     },
     {
-      "path": "handoff/screenshots/te-g11b/05-cafe-rain.jpg",
-      "sourceCommit": "db2e893fcd1cc639eefe14d0fa619a5d72cd5452",
-      "mode": "Godot native Forward+ Metal Medium"
+      "path": "handoff/screenshots/te-g11b1/05-cafe-rain-resident.jpg",
+      "sourceCommit": "4402edcceaa2437db3a75f3dae1164abfb07a00e",
+      "mode": "Godot native Forward+ Metal Medium 1920×1080"
     }
   ],
-  "evidence": "handoff/evidence/te-g11b",
+  "evidence": "handoff/evidence/te-g11b1",
   "resume": "handoff/TE-G11_RESUME.md"
 }
