@@ -146,3 +146,7 @@ G07-PERF-NIGHT 继续 OPEN。G09 同会话带猫 50.68 FPS / P95 21.66 ms 单次
 ## TE-G12-SPACE
 
 候选 A 的空间遮挡与静态投影合批可复现降低提交。原生小屋和浅礁通过，咖啡馆失败。默认沿用 C.0.1 渲染路径。5 分钟跨区复测完成，进程退出仍有 7 Texture RID 与 11 个对象告警。B 绑定成功，净收益不足，邻区切换退化，BLOCKED。[独立 QA](../handoff/TE-G12_SPACE_RESUME.md)
+
+## TE-G14 猫咪陪伴
+
+TE-G04-CAT 保持开放。自主陪伴及本轮隔离档跨进程恢复通过独立 QA，局部侧卧试做因支撑与动作观感未签收仅保留诊断，真实睡眠 BLOCKED。[开发接力](../handoff/TE-G14_RESUME.md)

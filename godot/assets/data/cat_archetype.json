@@ -25,20 +25,35 @@
     "rest": "rest",
     "sleep": "sleep",
     "stand_up": "stand_up",
-    "pet_reaction": "pet_reaction"
+    "pet_reaction": "pet_reaction",
+    "lie_down": "g14_lie_down",
+    "side_sleep": "g14_side_sleep",
+    "rise": "g14_rise"
   },
   "behavior": {
-    "idleDurationRangeSec": [4.0, 9.0],
-    "sitDurationRangeSec": [8.0, 18.0],
-    "restDurationRangeSec": [14.0, 32.0],
-    "sleepDurationRangeSec": [24.0, 55.0],
+    "idleDurationRangeSec": [
+      4.0,
+      9.0
+    ],
+    "sitDurationRangeSec": [
+      8.0,
+      18.0
+    ],
+    "restDurationRangeSec": [
+      14.0,
+      32.0
+    ],
+    "sleepDurationRangeSec": [
+      24.0,
+      55.0
+    ],
     "roamCooldownSec": 6.0,
     "petCooldownSec": 3.2,
     "petMaxDistM": 2.35,
     "petMinLookDot": 0.55,
     "chirpCooldownSec": 18.0,
     "companionInterestProb": 0.65,
-    "ignoreWhenDeepSleepProb": 0.30,
+    "ignoreWhenDeepSleepProb": 0.3,
     "lodFarDistanceM": 9.5
   },
   "audio": {
@@ -46,5 +61,6 @@
     "chirpResPath": "res://assets/audio/cat_chirp.wav",
     "purrMaxDistM": 4.8,
     "chirpMaxDistM": 9.0
-  }
+  },
+  "sleepGlbResPath": "res://assets/glb/cat_g14_local.glb"
 }

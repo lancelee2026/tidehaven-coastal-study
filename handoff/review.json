@@ -1,48 +1,26 @@
 {
-  "task": "TE-G13",
+  "task": "TE-G14-CAT-LIFE",
   "status": "PARTIAL",
-  "sourceCommit": "5451efb61d7fb176185c3bd1e253cd4ca6f74d6d",
-  "qaHarnessCommit": "ea72fd747bb7efebf40441b12e263d32b1e908ab",
-  "previousPublicCommit": "bb3420ce95ba792982d60a772075475b6ca042e2",
-  "build": "te-g13-product-quality-01",
-  "nativeRender": [
-    1920,
-    1080
-  ],
-  "output": [
-    1920,
-    1080
-  ],
-  "fsr2InternalRender": [
-    1478,
-    831
-  ],
-  "historicalNativeCafe": "FAIL",
-  "fsr2_67Performance": "NOT_RUN",
-  "selectedPerformance": "PASS",
-  "gates": {
-    "cafe_1": "PASS",
-    "cafe_2": "PASS",
-    "cottage_1": "PASS",
-    "cottage_2": "PASS",
-    "cottage_owned_lamp": "PASS",
-    "shallow": "PASS"
-  },
-  "visual": "PARTIAL",
-  "catMovingShadow": "NOT_RUN",
-  "menuNativeRestore": "PASS",
-  "saveCompatibility": "PASS",
-  "longLifecycle": "NOT_RUN",
-  "historicalExit": "FAIL",
+  "sourceCommit": "44e52cba9ff31d566f9c1ea47fb371db1cccf2e3",
+  "qaHarnessCommit": "2c1636e",
+  "baseline": "29937aa76d800c4b89b89cf338ed199fe986ed4e",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather night --g12-space --upsampling fsr2-77"
   },
+  "gates": {
+    "sleep": "BLOCKED",
+    "companion": "PASS",
+    "closedDoor": "PASS",
+    "newProcessSave": "PASS",
+    "performance": "PASS",
+    "movingCatVisual": "PARTIAL",
+    "manualAudio": "NOT_RUN",
+    "historicalExit": "FAIL"
+  },
   "screenshots": [
-    "handoff/screenshots/te-g13/01-cafe-native.jpg",
-    "handoff/screenshots/te-g13/02-cafe-fsr2.jpg",
-    "handoff/screenshots/te-g13/03-rain-window-motion.jpg",
-    "handoff/screenshots/te-g13/04-owned-lamp.jpg",
-    "handoff/screenshots/te-g13/05-reef.jpg"
+    "handoff/screenshots/te-g14/01-seated.jpg",
+    "handoff/screenshots/te-g14/02-rainy-walk.jpg",
+    "handoff/screenshots/te-g14/03-sunny-walk.jpg"
   ]
 }

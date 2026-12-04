@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g13-product-quality-01"
+const G07_BUILD := "te-g14-cat-life-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -626,7 +626,7 @@ func _update_contextual_crosshair_and_preview() -> void:
 			life_ui.set_prompt("「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
 		return
 	if cat_companion != null and is_instance_valid(cat_companion):
-		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		var to_c = cat_companion.pet_focus() - ray["origin"]
 		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
 			life_ui.set_prompt("[E] 轻抚海边狸花猫")
 			return
@@ -1273,7 +1273,7 @@ func _action_contextual_interact() -> void:
 		return
 	# 5. Close unobstructed cat petting
 	if cat_companion != null and is_instance_valid(cat_companion):
-		var to_c = (cat_companion.global_position + Vector3(0.0, 0.22, 0.0)) - ray["origin"]
+		var to_c = cat_companion.pet_focus() - ray["origin"]
 		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
 			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
 			if pres.get("accepted", false):

@@ -28,10 +28,18 @@ var anchors: Array = []          # [{id, pos:[x,y,z], yaw, tags:[...], zone}]
 var hazard_zones: Array = []     # [{center:Vector3, radius:float}]
 
 # Finite State Machine
-var state: String = "idle"       # idle, roam, approach, sit, rest, sleep, pet_reaction, stand_up
+var state: String = "idle"       # idle, roam, approach, sit, rest, sleep, pet_reaction, lie_down, stand_up
 var state_timer: float = 0.0
 var state_duration: float = 5.0
 var pending_next_state: String = ""
+var _pending_duration := -1.0
+var _lying_available := false
+var _purr_remaining := 0.0
+const LYING_SIZE := Vector3(.30, .14, .62)
+@onready var _body_shape: CollisionShape3D = $CollisionShape3D
+@onready var _standing_shape: Shape3D = _body_shape.shape
+@onready var _standing_offset: Vector3 = _body_shape.position
+var _lying_shape := BoxShape3D.new()
 var current_anim: String = ""
 var target_anchor: Dictionary = {}
 var last_anchor_id: String = ""
@@ -66,6 +74,7 @@ var stats := {
 
 func _ready() -> void:
 	rng.seed = 20260404
+	_lying_shape.size = LYING_SIZE
 	collision_layer = 8
 	collision_mask = 1 # Floors, terrain, walls, closed doors (does not hard-block player capsule)
 	floor_max_angle = deg_to_rad(42.0)
@@ -128,7 +137,11 @@ func configure(p_world_scope: String, p_anchors: Array, p_hazards: Array, p_worl
 	_enter_state("idle", 3.5)
 
 func _load_visual_and_audio() -> void:
-	var glb_path = str(archetype.get("glbResPath", "res://assets/glb/cat_domestic_tabby.glb"))
+	var glb_path := str(archetype.get("glbResPath", "res://assets/glb/cat_domestic_tabby.glb"))
+	var sleep_model := str(archetype.get("sleepGlbResPath", ""))
+	var preview_requested := OS.is_debug_build() and "--g14-sleep-preview" in OS.get_cmdline_user_args()
+	if preview_requested and not sleep_model.is_empty() and (ResourceLoader.exists(sleep_model) or FileAccess.file_exists(sleep_model)):
+		glb_path = sleep_model
 	if ResourceLoader.exists(glb_path):
 		var packed = ResourceLoader.load(glb_path)
 		if packed is PackedScene:
@@ -149,12 +162,13 @@ func _load_visual_and_audio() -> void:
 	assert(anim_player != null, "Cat GLB missing AnimationPlayer!")
 
 	# Set seamless loop mode on cyclic animations
-	var loops = ["idle", "walk", "turn_left", "turn_right", "sit", "rest", "sleep"]
+	_lying_available = not _resolve_anim_name("lie_down").is_empty() and not _resolve_anim_name("side_sleep").is_empty() and not _resolve_anim_name("rise").is_empty()
+	var loops = ["idle", "walk", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep"]
 	for lname in loops:
 		var an = _resolve_anim_name(lname)
 		if an != "" and anim_player.has_animation(an):
 			anim_player.get_animation(an).loop_mode = Animation.LOOP_LINEAR
-	for oneshot in ["stand_up", "pet_reaction"]:
+	for oneshot in ["stand_up", "pet_reaction", "lie_down", "rise"]:
 		var an = _resolve_anim_name(oneshot)
 		if an != "" and anim_player.has_animation(an):
 			anim_player.get_animation(an).loop_mode = Animation.LOOP_NONE
@@ -271,7 +285,8 @@ func _play_anim(logical_key: String, speed_scale: float = 1.0, blend: float = 0.
 	if an == "":
 		return
 	if current_anim != an or not anim_player.is_playing():
-		anim_player.play(an, blend, speed_scale)
+		anim_player.speed_scale = speed_scale
+		anim_player.play(an, blend)
 		current_anim = an
 	else:
 		anim_player.speed_scale = speed_scale
@@ -281,52 +296,93 @@ func get_animation_list_names() -> Array:
 		return []
 	return Array(anim_player.get_animation_list())
 
-func _enter_state(new_state: String, duration_override: float = -1.0) -> void:
-	# If getting up from sit/rest/sleep into movement, play stand_up transition first!
-	if new_state in ["roam", "approach"] and state in ["sit", "rest", "sleep"] and pending_next_state == "":
-		pending_next_state = new_state
-		state = "stand_up"
-		state_timer = 0.0
-		state_duration = 0.72
-		_play_anim("stand_up", 1.0, 0.22)
-		stats["stateTransitions"] += 1
-		stats["visitedStates"]["stand_up"] = int(stats["visitedStates"].get("stand_up", 0)) + 1
-		return
+func _is_lying() -> bool:
+	return state in ["rest", "sleep"]
 
-	pending_next_state = ""
-	state = new_state
+
+func _start_posture_transition(transition: String, clip: String, next: String, duration_override: float) -> void:
+	pending_next_state = next
+	_pending_duration = duration_override
+	_set_state(transition)
+	if clip == "lie_down" or clip == "rise":
+		_set_lying_collider(true)
+	state_duration = anim_player.get_animation(_resolve_anim_name(clip)).length
+	_play_anim(clip, 1.0, 0.14)
+
+
+func _set_state(next: String) -> void:
+	state = next
 	state_timer = 0.0
 	stuck_timer = 0.0
 	_last_progress_pos = global_position
 	stats["stateTransitions"] += 1
-	stats["visitedStates"][new_state] = int(stats["visitedStates"].get(new_state, 0)) + 1
+	stats["visitedStates"][next] = int(stats["visitedStates"].get(next, 0)) + 1
 
-	var beh: Dictionary = archetype.get("behavior", {})
-	match new_state:
-		"idle":
-			var r = beh.get("idleDurationRangeSec", [4.0, 9.0])
-			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			_play_anim("idle", 1.0)
-		"sit":
-			var r = beh.get("sitDurationRangeSec", [8.0, 18.0])
-			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			_play_anim("sit", 1.0)
-		"rest":
-			var r = beh.get("restDurationRangeSec", [14.0, 32.0])
-			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			# TE-G06 G06-04: Use verified natural grounded "sit" clip at calm slowed tempo as temporary resting posture
-			# (eliminates awkward crouched-pounce pose; true curled-sleep remains honestly OPEN in QUALITY_BACKLOG!)
-			_play_anim("sit", 0.55, 0.35)
-		"sleep":
-			var r = beh.get("sleepDurationRangeSec", [24.0, 55.0])
-			state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(r[0]), float(r[1]))
-			_play_anim("sit", 0.35, 0.40)
+
+func _enter_state(next: String, duration_override: float = -1.0, restoring: bool = false) -> void:
+	if next in ["rest", "sleep"] and (not _lying_available or (not _is_lying() and not _has_lying_space())):
+		next = "sit"
+	if not restoring:
+		if state in ["lie_down", "stand_up"]:
+			# Finish the active movement before starting a different one.
+			pending_next_state = next
+			_pending_duration = duration_override
+			return
+		if next in ["rest", "sleep"] and not _is_lying():
+			_pet_turning = false
+			_start_posture_transition("lie_down", "lie_down", next, duration_override)
+			return
+		if _is_lying() and next not in ["rest", "sleep"]:
+			_start_posture_transition("stand_up", "rise", next, duration_override)
+			return
+		if state == "sit" and next in ["roam", "approach"] and not _resolve_anim_name("stand_up").is_empty():
+			_start_posture_transition("stand_up", "stand_up", next, duration_override)
+			return
+
+	pending_next_state = ""
+	_set_state(next)
+	_set_lying_collider(_is_lying())
+	var range_key := next + "DurationRangeSec"
+	var limits: Array = archetype.get("behavior", {}).get(range_key, [4.0, 9.0])
+	state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(limits[0]), float(limits[1]))
+	match next:
+		"idle", "sit":
+			_play_anim(next)
+		"rest", "sleep":
+			_play_anim("side_sleep")
 		"pet_reaction":
 			state_duration = duration_override if duration_override > 0.0 else 2.4
 			_play_anim("pet_reaction", 1.0, 0.18)
 		"roam", "approach":
 			state_duration = 28.0
 			_play_anim("walk", 1.0, 0.22)
+
+
+func _set_lying_collider(lying: bool) -> void:
+	_body_shape.shape = _lying_shape if lying else _standing_shape
+	_body_shape.position = Vector3.UP * LYING_SIZE.y * .5 if lying else _standing_offset
+
+
+func _has_lying_space() -> bool:
+	if not is_inside_tree() or _is_hazard_pos(global_position):
+		return false
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _lying_shape
+	query.transform = Transform3D(global_basis, global_position + Vector3.UP * .10)
+	# Support-surface AABBs are interaction targets. Floor props also have item collision.
+	query.collision_mask = LuminaireSystem.LAYER_WALLS | LuminaireSystem.LAYER_ITEMS
+	query.exclude = [get_rid()]
+	if not space.intersect_shape(query, 1).is_empty():
+		return false
+	for local_z in [-.26, .26]:
+		var point := global_transform * Vector3(0, 0, local_z)
+		var floor_ray := PhysicsRayQueryParameters3D.create(point + Vector3.UP * .055, point - Vector3.UP * .035, 1)
+		floor_ray.exclude = [get_rid()]
+		var hit := space.intersect_ray(floor_ray)
+		if hit.is_empty() or hit.normal.y < .90 or _is_hazard_pos(point):
+			return false
+	return true
 
 func command_walk_to_anchor(anchor_id: String) -> bool:
 	for a in anchors:
@@ -346,7 +402,7 @@ func command_walk_to_pos(target_pos: Vector3, mode_state: String = "roam") -> bo
 func force_state(target_state: String, duration: float = 12.0) -> void:
 	pending_next_state = ""
 	state = "idle" # bypass stand_up when explicitly setting showcase pose
-	_enter_state(target_state, duration)
+	_enter_state(target_state, duration, true)
 
 func _begin_nav_to_anchor(anchor: Dictionary, mode_state: String) -> bool:
 	var p = anchor["pos"]
@@ -386,7 +442,7 @@ func _find_anchor_by_tag(tag: String) -> Dictionary:
 			return a
 	return {}
 
-func _pick_next_anchor(prefer_tag: String = "") -> Dictionary:
+func _pick_next_anchor(prefer_tag: String = "", near_player: bool = false) -> Dictionary:
 	var candidates: Array = []
 	var weather = world_loader_ref.lighting.current_weather if (world_loader_ref != null and world_loader_ref.lighting != null) else "day"
 	for a in anchors:
@@ -395,27 +451,33 @@ func _pick_next_anchor(prefer_tag: String = "") -> Dictionary:
 			continue
 		var tags: Array = a.get("tags", [])
 		# Avoid outdoor courtyard anchors during heavy night rainstorm (cat stays cozy indoors!)
-		if weather == "night" and ("outdoor" in tags):
+		if weather != "day" and ("outdoor" in tags or "porch" in tags):
 			continue
 		var p = a["pos"]
 		var tp = Vector3(float(p[0]), float(p[1]), float(p[2]))
-		if not can_reach_position(tp):
+		if _is_hazard_pos(tp) or not can_reach_position(tp):
+			continue
+		if near_player and tp.distance_to(player_ref.global_position) > 2.4:
 			continue
 		if prefer_tag != "" and not (prefer_tag in tags):
 			continue
 		candidates.append(a)
 	if candidates.is_empty() and prefer_tag != "":
-		return _pick_next_anchor("")
+		return _pick_next_anchor("", near_player)
 	if candidates.is_empty():
 		return {}
 	return candidates[rng.randi_range(0, candidates.size() - 1)]
+
+func pet_focus() -> Vector3:
+	return global_position + Vector3.UP * (0.075 if _is_lying() else 0.22)
+
 
 func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: bool = true) -> Dictionary:
 	stats["petAttempts"] += 1
 	var beh: Dictionary = archetype.get("behavior", {})
 	var max_dist = float(beh.get("petMaxDistM", 2.35))
 	var min_dot = float(beh.get("petMinLookDot", 0.55))
-	var cat_focus = global_position + Vector3(0.0, 0.22, 0.0)
+	var cat_focus := pet_focus()
 	var to_cat = cat_focus - player_eye
 	var dist = to_cat.length()
 	if dist > max_dist:
@@ -436,38 +498,32 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 			if hit_d < dist - 0.14:
 				stats["petRejected"] += 1
 				return {"accepted": false, "reason": "OCCLUDED", "blocker": str(occ_hit["collider"].name), "message": "隔着墙壁或家具无法轻抚，绕到正面再试试"}
+	if state in ["lie_down", "stand_up"]:
+		stats["petRejected"] += 1
+		return {"accepted": false, "reason": "CHANGING_POSTURE", "message": "猫咪在换姿势，等它一下"}
 	if pet_cooldown > 0.0:
 		stats["petRejected"] += 1
 		return {"accepted": false, "reason": "COOLDOWN", "message": "猫咪刚享受完抚摸，正惬意地呼噜着"}
 	if allow_sleep_ignore and state == "sleep" and rng.randf() < float(beh.get("ignoreWhenDeepSleepProb", 0.30)):
 		pet_cooldown = 2.0
 		stats["petRejected"] += 1
-		return {"accepted": false, "reason": "SLEEPING_IGNORED", "message": "猫咪睡得很沉，只是轻轻呼噜了一声没有醒来"}
+		return {"accepted": false, "reason": "SLEEPING_IGNORED", "message": "猫咪还在安静地睡着"}
 
 	# Accepted gentle petting reaction!
 	stats["petAccepted"] += 1
 	pet_cooldown = float(beh.get("petCooldownSec", 3.2))
-	# Smooth target yaw toward player (interpolated in _physics_process — NO unnatural instant snap-turn!)
+	_purr_remaining = 2.8
+	if _is_lying():
+		return {"accepted": true, "reason": "OK_SLEEP_PURR" if state == "sleep" else "OK_REST_PURR",
+			"distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜，继续躺着"}
 	var flat_to_p = Vector2(player_eye.x - global_position.x, player_eye.z - global_position.z)
 	if flat_to_p.length() > 0.05:
 		_pet_target_yaw = atan2(-flat_to_p.x, -flat_to_p.y)
 		_pet_turning = true
-	pending_next_state = ""
-	if state == "sleep":
-		# Deep sleep: gentle calm purr acknowledgement without jarring jump-arch!
-		state_timer = 0.0
+	_enter_state("pet_reaction", 2.4)
+	if rng.randf() < 0.25:
 		_play_chirp_if_ready()
-		return {"accepted": true, "reason": "OK_SLEEP_PURR", "distM": snapped(dist, 0.02), "message": "轻抚了熟睡中的狸花猫，它满足地发出温暖呼噜声"}
-	elif state == "rest":
-		# Resting loaf: gentle lifted gaze & purr
-		state = "pet_reaction"
-		state_timer = 0.0
-		state_duration = 2.2
-		_play_anim("pet_reaction", 0.85, 0.32)
-	else:
-		_enter_state("pet_reaction", 2.4)
-	_play_chirp_if_ready()
-	return {"accepted": true, "reason": "OK", "distM": snapped(dist, 0.02), "message": "轻抚了海边狸花猫，它弓起背翘起尾巴呼噜着蹭了蹭"}
+	return {"accepted": true, "reason": "OK", "distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜着，蹭了蹭你的手"}
 
 func _play_chirp_if_ready() -> void:
 	if chirp_cooldown <= 0.0 and chirp_audio != null and chirp_audio.stream != null:
@@ -484,12 +540,11 @@ func _physics_process(delta: float) -> void:
 	chirp_cooldown = max(0.0, chirp_cooldown - delta)
 	state_timer += delta
 
-	# Gentle purr audio envelope (audible during pet_reaction, rest, sleep, sit)
+	_purr_remaining = maxf(0.0, _purr_remaining - delta)
 	if purr_audio != null and purr_audio.stream != null:
-		var target_purr_db = -80.0
-		if state == "pet_reaction": target_purr_db = -8.5
-		elif state in ["rest", "sleep"]: target_purr_db = -17.0
-		elif state == "sit": target_purr_db = -24.0
+		var target_purr_db := -80.0
+		if _purr_remaining > 0.0:
+			target_purr_db = -16.0 if _is_lying() else -10.0
 		purr_audio.volume_db = lerpf(purr_audio.volume_db, target_purr_db, clamp(delta * 4.0, 0.0, 1.0))
 
 	# Distance LOD throttling for non-moving AI decisions
@@ -498,14 +553,21 @@ func _physics_process(delta: float) -> void:
 		dist_to_player = global_position.distance_to(player_ref.global_position)
 	var far_lod = dist_to_player > float(archetype.get("behavior", {}).get("lodFarDistanceM", 9.5))
 
-	if state == "stand_up":
-		velocity.x = 0.0; velocity.z = 0.0
+	if state in ["lie_down", "stand_up"]:
+		velocity.x = 0.0
+		velocity.z = 0.0
 		_apply_gravity_and_slide(delta)
-		if state_timer >= state_duration:
-			var nxt = pending_next_state if pending_next_state != "" else "idle"
-			pending_next_state = ""
-			state = "idle"
-			_enter_state(nxt)
+		if not anim_player.is_playing():
+			var next := pending_next_state
+			if state == "lie_down":
+				# A cancelled lie-down still reaches a full posture before rising.
+				state = "rest"
+				if next not in ["rest", "sleep"]:
+					_start_posture_transition("stand_up", "rise", next, _pending_duration)
+					return
+			else:
+				state = "idle"
+			_enter_state(next, _pending_duration, true)
 		return
 
 	if state in ["roam", "approach"]:
@@ -514,7 +576,7 @@ func _physics_process(delta: float) -> void:
 
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
-	if _pet_turning and state != "sleep":
+	if _pet_turning and not _is_lying():
 		var yd = wrapf(_pet_target_yaw - rotation.y, -PI, PI)
 		if abs(yd) < 0.04:
 			rotation.y = _pet_target_yaw
@@ -529,7 +591,7 @@ func _physics_process(delta: float) -> void:
 	_decision_accum = 0.0
 
 	# Check if player sat down nearby -> match generic semantic seat tags (ZERO hardcoded furniture IDs!)
-	if state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated:
+	if state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated and dist_to_player < 5.0:
 		companion_check_timer += delta
 		if companion_check_timer > 3.5:
 			companion_check_timer = 0.0
@@ -537,10 +599,11 @@ func _physics_process(delta: float) -> void:
 			if rng.randf() < prob:
 				var seat_tags: Array = player_ref.active_seat.get("semanticTags", [])
 				var pref = str(seat_tags[0]) if not seat_tags.is_empty() else "indoor"
-				var ca = _pick_next_anchor(pref)
+				var ca = _pick_next_anchor(pref, true)
 				if not ca.is_empty():
 					_begin_nav_to_anchor(ca, "approach")
 					return
+			roam_cooldown = 15.0
 	else:
 		companion_check_timer = 0.0
 
@@ -566,8 +629,6 @@ func _tick_locomotion(delta: float) -> void:
 		if not target_anchor.is_empty():
 			last_anchor_id = str(target_anchor.get("id", ""))
 			stats["visitedAnchors"][last_anchor_id] = int(stats["visitedAnchors"].get(last_anchor_id, 0)) + 1
-			if target_anchor.has("yaw"):
-				rotation.y = float(target_anchor["yaw"])
 		roam_cooldown = float(archetype.get("behavior", {}).get("roamCooldownSec", 6.0))
 		var post_roll = rng.randf()
 		if state == "approach":
@@ -661,7 +722,7 @@ func _choose_next_autonomous_state() -> void:
 		return
 	if roam_cooldown <= 0.0 and roll < 0.58:
 		var weather = world_loader_ref.lighting.current_weather if (world_loader_ref != null and world_loader_ref.lighting != null) else "day"
-		var pref = "hearth" if (weather == "night" and rng.randf() < 0.45) else ("sunspot" if (weather == "day" and rng.randf() < 0.35) else "")
+		var pref = "hearth" if (weather != "day" and rng.randf() < 0.45) else ("sunspot" if (weather == "day" and rng.randf() < 0.35) else "")
 		var nxt_a = _pick_next_anchor(pref)
 		if not nxt_a.is_empty():
 			_begin_nav_to_anchor(nxt_a, "roam")
@@ -682,7 +743,8 @@ func serialize() -> Dictionary:
 		"worldScope": world_scope,
 		"pos": [snapped(global_position.x, 0.001), snapped(global_position.y, 0.001), snapped(global_position.z, 0.001)],
 		"yaw": snapped(rotation.y, 0.001),
-		"state": state if state != "stand_up" else "idle",
+		"state": "idle" if state in ["lie_down", "stand_up"] else ("sit" if state == "pet_reaction" else state),
+		"sideLying": _is_lying(),
 		"lastAnchorId": last_anchor_id,
 		"petAcceptedCount": int(stats["petAccepted"]),
 	}
@@ -706,7 +768,11 @@ func deserialize(d: Dictionary) -> bool:
 	rotation.y = float(d.get("yaw", rotation.y))
 	last_anchor_id = str(d.get("lastAnchorId", last_anchor_id))
 	var st = str(d.get("state", "idle"))
-	if st in ["roam", "approach", "pet_reaction", "stand_up"]:
+	stats["petAccepted"] = maxi(0, int(d.get("petAcceptedCount", 0)))
+	_pet_turning = false
+	_purr_remaining = 0.0
+	velocity = Vector3.ZERO
+	if st not in ["idle", "sit", "rest", "sleep"] or (st in ["rest", "sleep"] and not d.get("sideLying", false)):
 		st = "sit"
 	force_state(st)
 	return true

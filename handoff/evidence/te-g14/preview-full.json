@@ -1,0 +1,946 @@
+{
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "interrupt": {
+    "accepted": 1,
+    "chirps": 0,
+    "rejected": 0,
+    "state": "sleep",
+    "yaw_after": -0.800000011920929,
+    "yaw_before": -0.800000011920929
+  },
+  "pid": 98684,
+  "render": {
+    "backend_buffers": {
+      "internal": "(1478, 831)",
+      "mode": 2,
+      "msaa": 0,
+      "output": "(1920, 1080)",
+      "screen_aa": 0,
+      "taa": false
+    },
+    "directional_shadow": true,
+    "fixtures": [
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-3.42, 3.39, -4.045)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_table"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.0, -1.0, 0.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": 71.0467681884766,
+        "omni_mode": null,
+        "origin": "(-6.3, 5.079, -4.64)",
+        "player_owned": false,
+        "range": 7.59999990463257,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_dining"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.0, -1.0, 0.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": 67.609016418457,
+        "omni_mode": null,
+        "origin": "(-5.0, 4.837, 1.55)",
+        "player_owned": false,
+        "range": 5.40000009536743,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_porch"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-12.34, 3.6902, -6.28)",
+        "player_owned": false,
+        "range": 3.90000009536743,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_bedside"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-10.22, 3.9, -0.51)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_hall"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.71, 4.12, -5.8)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_floor"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(-0.489169, -0.728762, -0.479186)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": 60.1605682373047,
+        "omni_mode": null,
+        "origin": "(-1.59, 4.022, -0.62)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_reading"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.099875, -0.938827, 0.329588)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": 52.7121162414551,
+        "omni_mode": null,
+        "origin": "(-5.18, 5.046, -7.04)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_sink-task"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(-0.139958, -0.809757, 0.569829)",
+        "distance_fade": false,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": 52.7121162414551,
+        "omni_mode": null,
+        "origin": "(-1.67, 4.07, -6.97)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_prep-task"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.28, 5.92, -10.6)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "cafe_wharf",
+        "stable_id": "pendant-0"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.28, 5.97, -13.8)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "cafe_wharf",
+        "stable_id": "pendant-1"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(0.55, 5.68, -21.15)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-sales-w"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.15, 5.68, -22.95)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-sales-e"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": false,
+        "energy": 0.0,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(0.45, 5.64, -25.72)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-storage"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.419236570596695,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-8.84, 3.03, -5.82)",
+        "player_owned": false,
+        "range": 3.20000004768372,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "HearthFireLight"
+      },
+      {
+        "asset": "shared_coastal_table_lamp",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-table-1"
+      },
+      {
+        "asset": "shared_coastal_candlestick",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-candle-1"
+      },
+      {
+        "asset": "shared_coastal_floor_lamp",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-floor-1"
+      },
+      {
+        "asset": "shared_coastal_flashlight",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-torch-1"
+      }
+    ],
+    "mip_bias": 0.0,
+    "output_texture": "(1920.0, 1080.0)",
+    "quality": "medium",
+    "scale": 0.769999980926514,
+    "sdfgi": true,
+    "sharpness": 0.200000002980232,
+    "ssao": true,
+    "viewport": "(1920, 1080)",
+    "viewport_mode": 2,
+    "viewport_taa": false,
+    "weather": "day"
+  },
+  "sequence": [
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.0,
+      "ms": 0,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.0888991481481482,
+      "ms": 91,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.184102481481482,
+      "ms": 178,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.279633481481482,
+      "ms": 274,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.362556481481482,
+      "ms": 357,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.445895481481482,
+      "ms": 440,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.529681481481482,
+      "ms": 524,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.614195481481482,
+      "ms": 608,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.696035481481482,
+      "ms": 690,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.780237481481482,
+      "ms": 774,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.863827481481482,
+      "ms": 858,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 0.947085481481482,
+      "ms": 941,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.02920748148148,
+      "ms": 1023,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.11299748148148,
+      "ms": 1107,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.19568948148148,
+      "ms": 1189,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.27995448148148,
+      "ms": 1274,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.36292748148148,
+      "ms": 1357,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.44600748148148,
+      "ms": 1440,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.52959848148148,
+      "ms": 1524,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_lie_down",
+      "clip_s": 1.61271248148148,
+      "ms": 1607,
+      "state": "lie_down"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.0275543333333333,
+      "ms": 1707,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.113101,
+      "ms": 1776,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.194107,
+      "ms": 1857,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.278416,
+      "ms": 1941,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.362548,
+      "ms": 2026,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.443571,
+      "ms": 2107,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.527151,
+      "ms": 2190,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.610298,
+      "ms": 2273,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.693854,
+      "ms": 2357,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.776984,
+      "ms": 2440,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.861602,
+      "ms": 2525,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.950391,
+      "ms": 2614,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.031228,
+      "ms": 2694,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.12752233333333,
+      "ms": 2791,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.212448,
+      "ms": 2875,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.296664,
+      "ms": 2967,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.376795,
+      "ms": 3040,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.461473,
+      "ms": 3124,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.65766633333333,
+      "ms": 3212,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.74099966666667,
+      "ms": 3409,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.82789666666667,
+      "ms": 3491,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.913589,
+      "ms": 3577,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 1.995646,
+      "ms": 3659,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.07965037037037,
+      "ms": 3743,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.162219,
+      "ms": 3825,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.243441,
+      "ms": 3906,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.329293,
+      "ms": 3992,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.413312,
+      "ms": 4076,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.51339437037037,
+      "ms": 4177,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.595931,
+      "ms": 4259,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.681629,
+      "ms": 4344,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.778672,
+      "ms": 4442,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.862328,
+      "ms": 4525,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 2.945826,
+      "ms": 4609,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.029448,
+      "ms": 4693,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.1137,
+      "ms": 4777,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.195516,
+      "ms": 4859,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.277761,
+      "ms": 4940,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.362774,
+      "ms": 5026,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.44635137037037,
+      "ms": 5110,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.528034,
+      "ms": 5191,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.610111,
+      "ms": 5273,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.693008,
+      "ms": 5355,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 3.776987,
+      "ms": 5440,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.0607430476837142,
+      "ms": 5524,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.144421047683714,
+      "ms": 5607,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.227316047683714,
+      "ms": 5690,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_side_sleep",
+      "clip_s": 0.310293047683714,
+      "ms": 5773,
+      "state": "sleep"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.0,
+      "ms": 5857,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.0488586666666667,
+      "ms": 5940,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.132305666666667,
+      "ms": 6024,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.220972666666667,
+      "ms": 6112,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.303698666666667,
+      "ms": 6195,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.385785666666667,
+      "ms": 6277,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.472556666666667,
+      "ms": 6363,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.568709666666667,
+      "ms": 6460,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.653117666666667,
+      "ms": 6544,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.734407666666667,
+      "ms": 6626,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.820584666666667,
+      "ms": 6712,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 0.917345666666667,
+      "ms": 6809,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.00608166666667,
+      "ms": 6897,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.08985466666667,
+      "ms": 6981,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.18481766666667,
+      "ms": 7076,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.27051666666667,
+      "ms": 7162,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.35586266666667,
+      "ms": 7247,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.45026966666667,
+      "ms": 7342,
+      "state": "stand_up"
+    },
+    {
+      "clip": "g14_rise",
+      "clip_s": 1.53221866666667,
+      "ms": 7423,
+      "state": "stand_up"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.0308152962962963,
+      "ms": 7509,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.113006296296296,
+      "ms": 7591,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.199749296296296,
+      "ms": 7677,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.284395296296296,
+      "ms": 7762,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.37703162962963,
+      "ms": 7857,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.464686296296296,
+      "ms": 7943,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.548522296296296,
+      "ms": 8027,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.630430296296296,
+      "ms": 8109,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.712588296296296,
+      "ms": 8190,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.799717296296296,
+      "ms": 8277,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.880888296296296,
+      "ms": 8359,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 0.964199296296296,
+      "ms": 8443,
+      "state": "idle"
+    },
+    {
+      "clip": "idle",
+      "clip_s": 1.0479282962963,
+      "ms": 8526,
+      "state": "idle"
+    }
+  ]
+}

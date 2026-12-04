@@ -1,0 +1,465 @@
+{
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g14-cat-life-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "day-cat": {
+    "frames": [
+      {
+        "at": "(-2.530227, 2.680943, -2.231066)",
+        "clip": "walk",
+        "floor": true,
+        "yaw": 1.30864477157593
+      },
+      {
+        "at": "(-2.519771, 2.680943, -2.230103)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": 1.02864503860474
+      },
+      {
+        "at": "(-2.510809, 2.680943, -2.229278)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": 0.788644909858704
+      },
+      {
+        "at": "(-2.500353, 2.680943, -2.228315)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": 0.508644640445709
+      },
+      {
+        "at": "(-2.491391, 2.680943, -2.22749)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": 0.268644779920578
+      },
+      {
+        "at": "(-2.480935, 2.680943, -2.226527)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": -0.0113552380353212
+      },
+      {
+        "at": "(-2.471973, 2.680943, -2.225701)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": -0.251355290412903
+      },
+      {
+        "at": "(-2.463952, 2.680943, -2.221375)",
+        "clip": "turn_right",
+        "floor": true,
+        "yaw": -0.531355202198029
+      }
+    ],
+    "motion_m": 0.0742832347750664,
+    "yaw_delta": -2.08000010251999
+  },
+  "day_request": true,
+  "night-cat": {
+    "frames": [
+      {
+        "at": "(-2.083748, 2.680511, -2.165054)",
+        "clip": "walk",
+        "floor": true,
+        "yaw": -1.60548770427704
+      },
+      {
+        "at": "(-2.093949, 2.680511, -2.167544)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -1.32548797130585
+      },
+      {
+        "at": "(-2.102692, 2.680511, -2.169678)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -1.08548820018768
+      },
+      {
+        "at": "(-2.111435, 2.680511, -2.171813)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -0.845488250255585
+      },
+      {
+        "at": "(-2.121636, 2.680511, -2.174303)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -0.56548810005188
+      },
+      {
+        "at": "(-2.130379, 2.680511, -2.176437)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -0.325488269329071
+      },
+      {
+        "at": "(-2.139122, 2.680511, -2.178571)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": -0.0854882821440697
+      },
+      {
+        "at": "(-2.147866, 2.680511, -2.180706)",
+        "clip": "turn_left",
+        "floor": true,
+        "yaw": 0.154511734843254
+      }
+    ],
+    "motion_m": 0.0750001817941666,
+    "yaw_delta": 1.99999940395355
+  },
+  "night_request": true,
+  "owned_lamp": {
+    "on": true,
+    "owned": true,
+    "shadows": true,
+    "visible": true
+  },
+  "pid": 98592,
+  "render": {
+    "backend_buffers": {
+      "internal": "(1478, 831)",
+      "mode": 2,
+      "msaa": 0,
+      "output": "(1920, 1080)",
+      "screen_aa": 0,
+      "taa": false
+    },
+    "directional_shadow": true,
+    "fixtures": [
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.111599996685982,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-3.42, 3.39, -4.045)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_table"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.0, -1.0, 0.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 1.05599999427795,
+        "half_angle": 71.0467681884766,
+        "omni_mode": null,
+        "origin": "(-6.3, 5.079, -4.64)",
+        "player_owned": false,
+        "range": 7.59999990463257,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_dining"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.0, -1.0, 0.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.791999995708466,
+        "half_angle": 67.609016418457,
+        "omni_mode": null,
+        "origin": "(-5.0, 4.837, 1.55)",
+        "player_owned": false,
+        "range": 5.40000009536743,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_porch"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.449499994516373,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-12.34, 3.6902, -6.28)",
+        "player_owned": false,
+        "range": 3.90000009536743,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_bedside"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.52700001001358,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-10.22, 3.9, -0.51)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_hall"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.604499995708466,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.71, 4.12, -5.8)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_floor"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(-0.489169, -0.728762, -0.479186)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.75900000333786,
+        "half_angle": 60.1605682373047,
+        "omni_mode": null,
+        "origin": "(-1.59, 4.022, -0.62)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_reading"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(0.099875, -0.938827, 0.329588)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.462000012397766,
+        "half_angle": 52.7121162414551,
+        "omni_mode": null,
+        "origin": "(-5.18, 5.046, -7.04)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_sink-task"
+      },
+      {
+        "class": "SpotLight3D",
+        "direction": "(-0.139958, -0.809757, 0.569829)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.263999998569489,
+        "half_angle": 52.7121162414551,
+        "omni_mode": null,
+        "origin": "(-1.67, 4.07, -6.97)",
+        "player_owned": false,
+        "range": 7.19999980926514,
+        "shadow": false,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "cottage_prep-task"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": true,
+        "energy": 1.42599999904633,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.28, 5.92, -10.6)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "cafe_wharf",
+        "stable_id": "pendant-0"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": true,
+        "energy": 1.42599999904633,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.28, 5.97, -13.8)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "cafe_wharf",
+        "stable_id": "pendant-1"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": true,
+        "energy": 1.37950003147125,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(0.55, 5.68, -21.15)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-sales-w"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": true,
+        "energy": 1.51900005340576,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-0.15, 5.68, -22.95)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-sales-e"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(-1.0, 0.0, 0.0)",
+        "distance_fade": true,
+        "enabled": true,
+        "energy": 1.11600005626678,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(0.45, 5.64, -25.72)",
+        "player_owned": false,
+        "range": 5.19999980926514,
+        "shadow": true,
+        "shadow_fade_span": 2.5,
+        "shadow_fade_start": 7.0,
+        "shadow_mask": 4294967295,
+        "space": "grocery_harbor",
+        "stable_id": "pendant-storage"
+      },
+      {
+        "class": "OmniLight3D",
+        "direction": "(0.0, 0.0, -1.0)",
+        "distance_fade": false,
+        "enabled": true,
+        "energy": 0.398184061050415,
+        "half_angle": null,
+        "omni_mode": 1,
+        "origin": "(-8.84, 3.03, -5.82)",
+        "player_owned": false,
+        "range": 3.20000004768372,
+        "shadow": true,
+        "shadow_fade_span": 10.0,
+        "shadow_fade_start": 50.0,
+        "shadow_mask": 4294967295,
+        "space": "cottage_a87_phase1",
+        "stable_id": "HearthFireLight"
+      },
+      {
+        "asset": "shared_coastal_table_lamp",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-table-1"
+      },
+      {
+        "asset": "shared_coastal_candlestick",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-candle-1"
+      },
+      {
+        "asset": "shared_coastal_floor_lamp",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-floor-1"
+      },
+      {
+        "asset": "shared_coastal_flashlight",
+        "enabled": false,
+        "player_owned": false,
+        "space": "",
+        "stable_id": "cottage-torch-1"
+      },
+      {
+        "asset": "shared_coastal_table_lamp",
+        "enabled": true,
+        "player_owned": true,
+        "space": "",
+        "stable_id": "town_default-table_lamp-5"
+      }
+    ],
+    "mip_bias": 0.0,
+    "output_texture": "(1920.0, 1080.0)",
+    "quality": "medium",
+    "scale": 0.769999980926514,
+    "sdfgi": true,
+    "sharpness": 0.200000002980232,
+    "ssao": true,
+    "viewport": "(1920, 1080)",
+    "viewport_mode": 2,
+    "viewport_taa": false,
+    "weather": "night"
+  },
+  "seated_interest": {
+    "approach": 1,
+    "requested": 1,
+    "seated": true,
+    "state": "approach"
+  }
+}
