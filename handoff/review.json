@@ -1,36 +1,33 @@
 {
-  "development": {"task":"TE-G16","status":"READY_FOR_QA","source":"3b8d4bf1555349b700c052cbd24068f374d8e49a","resume":"TE-G16_RESUME.md"},
-  "task": "TE-G15-REEF-LIFE",
+  "task": "TE-G16-COAST-CONTINUITY",
   "status": "PARTIAL",
-  "sourceCommit": "a22997636ae14989aa2d0aa0dd94df801fcca314",
-  "diagnosticCommit": "6a0e1d1",
-  "baseline": "d9530713766849cabd523f869a72f32dde4061d7",
+  "sourceCommit": "3b8d4bf1555349b700c052cbd24068f374d8e49a",
+  "baseline": "588d1392d0abf2050656f52e005fb0af65ee91e4",
+  "previousAcceptedQA": "f7dc8132685c1d26b36032336f45d115e2ceedf4",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather day --g12-space --upsampling fsr2-77"
   },
   "gates": {
-    "nativeReefSlice": "PASS",
-    "inventoryContract": "PASS",
-    "catMotion": "PARTIAL",
-    "catSleep": "BLOCKED",
-    "manualAudio": "NOT_RUN",
-    "reefPerf": "PASS",
+    "route": "PASS",
+    "lifecycle": "PASS",
+    "coastPerf": "PASS",
     "cottagePerf": "PASS",
-    "actualExchange": "PASS",
-    "newProcessRestore": "PASS",
-    "renewal": "PASS",
-    "ecologyVisual": "PARTIAL",
-    "independentContinuousRoute": "PARTIAL",
-    "catRainMixCapture": "PASS"
+    "saveCompatibility": "PASS",
+    "resourceRenewal": "PASS",
+    "deepWaterVisual": "PARTIAL",
+    "manualAudio": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "nativeScale": "NOT_RUN",
+    "publicHistory": "PASS"
   },
   "screenshots": [
-    "handoff/screenshots/te-g15-qa/01-shoal.jpg",
-    "handoff/screenshots/te-g15-qa/02-cottage-cat.jpg",
-    "handoff/screenshots/te-g15-qa/03-living-scallop.jpg",
-    "handoff/screenshots/te-g15-qa/04-trade.jpg",
-    "handoff/screenshots/te-g15-qa/05-ashore.jpg"
+    "screenshots/te-g16/apron-hidden-diagnostic.jpg",
+    "screenshots/te-g16/conch.jpg",
+    "screenshots/te-g16/offshore.jpg",
+    "screenshots/te-g16/shoal.jpg",
+    "screenshots/te-g16/shore.jpg"
   ],
-  "qaHarnessCommit": "0dbec0c",
-  "evidence": "handoff/evidence/te-g15-qa"
+  "evidence": "evidence/te-g16",
+  "resume": "TE-G16_RESUME.md"
 }

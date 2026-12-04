@@ -71,3 +71,5 @@ art/ 合计 887,883,078 字节，最大十项
 
 80398d9 的父提交清单确认 d682 为可编辑 Cove.blend，b2ea 为运行 cove.glb，分片不是缓存。树木原件、历史 A3、正式 library 与可再导出的 GLB 均保留。授权按各资产清单，未重新授权。可选将派生件移至带校验和的制品库，须先验证重建与授权。
 两目录同 blob 重复路径额外 7 个，未认定可删。
+
+- [G16 开发阶段四张原生和历史 Web 图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/588d1392d0abf2050656f52e005fb0af65ee91e4/handoff/screenshots/te-g16) 已逐字节核对。独立 QA 取代当前开发图。
