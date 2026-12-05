@@ -31,4 +31,6 @@ D=$(mktemp -d /tmp/g17.XXXXXX)
 
 [四张压缩实机 JPEG](screenshots/te-g17) · [开发原始证据](evidence/te-g17) · [G16 固定对照](https://github.com/lancelee2026/tidehaven-coastal-study/blob/492a155c377d5f804f151ca528b54bb9db555576/handoff/screenshots/te-g16/offshore.jpg)
 
-新增交接文件约 1,705,547 字节，G16 固定提交已验证后移出当前树 2,036,283 字节。公开快照约 1,674,807,578 字节，Git 历史对象保留。
+新增交接文件约 1,497,827 字节，G16 固定提交已验证后移出当前树 2,036,283 字节。公开快照约 1,674,600,046 字节，Git 历史对象保留。
+
+冠螺特写取自首轮真实捕捞。最终路线两次请求截图读到了同一帧，已保留独立的沉船发现画面和首轮有效特写。冠螺资产与位置两轮一致。
