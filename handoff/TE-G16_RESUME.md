@@ -46,6 +46,6 @@ M4 Metal Forward+。受控浅礁水面起步，注入 Godot 键鼠，Ctrl、E �
 - **旧档兼容 PASS**。PID 8556 从已知 G15 杂货铺档按 F9 恢复，同坐标、背包、采集历史及代次一致。返陆档新进程再生捕捞 **PASS**，返陆后记录 {'available': True, 'generation': 1.0, 'nextAt': 73.0277386666671}，实际再采后 {'available': False, 'generation': 2, 'nextAt': 283.352132666741}。
 - 旧捕捞专用音、人工品质及全边界仍未签收。Windows 与原生比例 NOT_RUN。交易、猫骨架、历史渲染门禁沿用旧范围。首轮读档夹具存在 GDScript 类型声明错误，已修正，以下数据来自重跑。
 
-[五张实机图](screenshots/te-g16) · [压缩原始数据](evidence/te-g16)
+[五张实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/492a155c377d5f804f151ca528b54bb9db555576/handoff/screenshots/te-g16) · [压缩原始数据](evidence/te-g16)
 
 独立 QA 新增交接文件 2,060,704 字节，开发图移出当前树 1,210,599 字节。最终公开快照 1,673,286,243 字节，handoff 13,449,041 字节。

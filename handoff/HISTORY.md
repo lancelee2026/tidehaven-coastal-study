@@ -73,3 +73,5 @@ art/ 合计 887,883,078 字节，最大十项
 两目录同 blob 重复路径额外 7 个，未认定可删。
 
 - [G16 开发阶段四张原生和历史 Web 图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/588d1392d0abf2050656f52e005fb0af65ee91e4/handoff/screenshots/te-g16) 已逐字节核对。独立 QA 取代当前开发图。
+
+- [G16 独立 QA 五张实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/492a155c377d5f804f151ca528b54bb9db555576/handoff/screenshots/te-g16) 已匿名逐字节核对，开发 G17 时移出当前树 2,036,283 字节。G16 原始 QA 数值继续留存。

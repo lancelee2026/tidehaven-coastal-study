@@ -121,7 +121,7 @@ func setup() -> bool:
 			mesh_node.visibility_range_end = 36.0 if profile == "kelp" else 25.0
 		if mesh_node.name.begins_with("School_"):
 			mesh_node.hide()
-	coast.setup(material_by_name, ecology)
+	coast.setup(material_by_name, ecology, waterline())
 	_restore_conch()
 	marine_life = MarineLife.new()
 	ecology.add_child(marine_life)
@@ -188,8 +188,8 @@ func _restore_conch() -> void:
 	scan.mesh = tool.commit()
 	scan.material_override = mat
 
-# The old far-field apron ends at X=70, just below the surface. Sink its
-# submerged extension under the surveyed bed instead of leaving a floating lip.
+# The streamed southern terrain replaces the apron east of a source grid
+# column. Both meshes share that rim, including the original Z breakpoints.
 func join_apron(node: MeshInstance3D) -> void:
 	var result := ArrayMesh.new()
 	var frame := global_transform.affine_inverse() * node.global_transform
@@ -197,13 +197,31 @@ func join_apron(node: MeshInstance3D) -> void:
 	for si in node.mesh.get_surface_count():
 		var arrays := node.mesh.surface_get_arrays(si)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var omit := PackedByteArray()
+		omit.resize(vertices.size())
 		for i in vertices.size():
 			var v := frame * vertices[i]
+			if v.z >= 38.0 - 0.001:
+				omit[i] = 2 if v.x > coast.apron_west + 0.001 else (1 if v.x >= coast.apron_west - 0.001 else 0)
+				continue
+			# Keep the G16 northern taper outside the extension.
 			var slope := smoothstep(float(survey.seamX)-3.0,34.0,v.x)
 			if v.y < waterline() and slope>0.0:
 				v.y = lerpf(v.y,-36.0,slope)
 				vertices[i] = inv*v
+		var kept := PackedInt32Array()
+		for i in range(0,indices.size(),3):
+			var a := indices[i]
+			var b := indices[i+1]
+			var c := indices[i+2]
+			if mini(omit[a],mini(omit[b],omit[c])) >= 1:
+				continue
+			kept.append(a)
+			kept.append(b)
+			kept.append(c)
 		arrays[Mesh.ARRAY_VERTEX] = vertices
+		arrays[Mesh.ARRAY_INDEX] = kept
 		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		result.surface_set_material(si,node.get_active_material(si))
 	node.mesh = result
@@ -270,6 +288,7 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 		_weather = weather
 		var solar := 1.0 if weather == "day" else (0.18 if weather == "overcast" else 0.0)
 		var toward_sun: Vector3 = lighting.sun_light.global_basis.z
+		coast.update_sun(solar,toward_sun)
 		for mat in materials:
 			mat.set_shader_parameter("solar_weight", solar)
 			mat.set_shader_parameter("sun_direction", toward_sun)

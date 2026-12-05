@@ -12,5 +12,5 @@
     {"id":"the_first_small_thing","title":"海边的第一件小东西","when":{"any":["arrive:cottage","cat:companion","place:*"]}}
   ],
   "ending": {"title":"海边的第一件小东西","text":"这里的事不用一口气做完。门外的脚步声渐远，屋里还留着一盏灯。\n\n明天想去哪里，明天再想。", "close":"继续海边生活"},
-  "trackedEvents":["arrive:cottage","arrive:town_street","talk:cafe_keeper","talk:grocery_keeper","talk:bay_fisher","talk:*","cat:companion","place:*","trade:*","forage:*","choice:*"]
+  "trackedEvents":["arrive:coast_wreck_point_reyes","arrive:cottage","arrive:town_street","talk:cafe_keeper","talk:grocery_keeper","talk:bay_fisher","talk:*","cat:companion","place:*","trade:*","forage:*","choice:*"]
 }

@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g16-coast-01"
+const G07_BUILD := "te-g17-reef-discovery-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -400,6 +400,11 @@ func _process(delta: float) -> void:
 	if worlds.reef_water != null:
 		worlds.reef_water.update_view(delta, player.camera, lighting)
 		water_mix = worlds.reef_water.water_blend
+		if life_ui != null and player.water_mode == player.WaterMode.SUBMERGED and not life_ui.any_panel_open() and Engine.get_process_frames()%12 == 0:
+			var site: Dictionary = worlds.reef_water.coast.discovery_near(player.camera.global_position)
+			if not site.is_empty() and not residents.story.facts.has("arrive:"+site.id):
+				residents.story.record("arrive",site.id)
+				life_ui.show_toast("发现 · "+site.title,3.5)
 	if player.water_recovery_notice != "" and life_ui != null:
 		life_ui.show_toast(player.water_recovery_notice)
 		player.water_recovery_notice = ""

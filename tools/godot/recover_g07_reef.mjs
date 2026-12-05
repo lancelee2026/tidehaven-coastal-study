@@ -24,11 +24,12 @@ import * as plants from './ecology.ts';
 import {decodeAuditedGeometry} from './audit-mesh.ts';
 import {auditedModels} from './audited-models.ts';
 import {conchModel} from './wildlife-assets.ts';
-export {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel};`,resolveDir:archive,sourcefile:'g07-export.ts'},
+import {placeWreck,wreckSite} from './wreck.ts';
+export {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel,placeWreck,wreckSite};`,resolveDir:archive,sourcefile:'g07-export.ts'},
   nodePaths:[join(app,'node_modules'),join(app,'../../node_modules')],
   bundle:true,platform:'node',format:'esm',write:false,logLevel:'warning',
 })).outputFiles[0];
-const {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel} =
+const {geo,ocean,plants,decodeAuditedGeometry,auditedModels,conchModel,placeWreck,wreckSite} =
   await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'));
 
 const definition = JSON.parse(readFileSync(join(outputPath,'assets/data/worlds/cottage_a87_phase1.json'),'utf8'));
@@ -124,19 +125,56 @@ const geom = (g, f, rotation = false) => {
 };
 
 // G16 is additive: never rewrite the surveyed G07 meshes or the save IDs.
-if(process.argv.includes('--coast')){
+// Load the original exported apron rather than guessing its shoreline profile.
+function readSouthApron() {
+  const glb=readFileSync(join(outputPath,'assets/glb/cottage_a87_phase1.glb'));
+  const length=glb.readUInt32LE(12), root=JSON.parse(glb.subarray(20,20+length));
+  const node=root.nodes.find(n=>n.name==='Land | distant bluffs · Far meadow');
+  const attr=root.accessors[root.meshes[node.mesh].primitives[0].attributes.POSITION];
+  const offset=28+length+root.bufferViews[attr.bufferView].byteOffset+(attr.byteOffset??0);
+  const sampleRows=new Map();
+  for (let i=0;i<attr.count;i++){
+    const x=glb.readFloatLE(offset+i*12),y=glb.readFloatLE(offset+i*12+4),z=glb.readFloatLE(offset+i*12+8);
+    if(z<38||x<0)continue;
+    if(!sampleRows.has(z))sampleRows.set(z,new Map());
+    sampleRows.get(z).set(x,y);
+  }
+  const zs=[...sampleRows.keys()].sort((a,b)=>a-b), xs=[...sampleRows.get(zs[0]).keys()].sort((a,b)=>a-b);
+  const west=xs.find(x=>x>=6);
+  const bracket=(keys,v)=>{
+    const upper=keys.findIndex(p=>p>v);
+    return upper<0?keys.length-2:Math.max(0,upper-1);
+  };
+  const at=(x,z)=>{
+    const i=bracket(xs,x),j=bracket(zs,z);
+    const a=sampleRows.get(zs[j]), b=sampleRows.get(zs[j+1]);
+    const u=(x-xs[i])/(xs[i+1]-xs[i]), v=(z-zs[j])/(zs[j+1]-zs[j]);
+    const h00=a.get(xs[i]),h10=a.get(xs[i+1]),h01=b.get(xs[i]),h11=b.get(xs[i+1]);
+    return u+v<=1?h00+u*(h10-h00)+v*(h01-h00):h11+(1-u)*(h01-h11)+(1-v)*(h10-h11);
+  };
+  return {west,zs,at};
+}
+
+const discovery=process.argv.includes('--discovery');
+if(process.argv.includes('--coast')||discovery){
   const path='coast/';
   mkdirSync(join(out,path),{recursive:true});
   const width=(187-seam)/7;
+  const apron=discovery?readSouthApron():null;
+  // The southern seam follows an existing original mesh column. The first
+  // rows retain the surveyed G07 edge, including its graded depths.
   const height=(x,z)=>{
     const h=bed(x,z), deep=shore.level-9+ocean.bedHeight(localX(x,z),localZ(x));
-    return h+(deep-h)*smooth(39,60,z);
+    const openBed=h+(deep-h)*smooth(39,60,z);
+    if(!apron||z<38||x>=35)return openBed;
+    const apronBed=apron.at(x,z)+(bed(x,38)-oldBed(x,38))*(1-smooth(38,52,z));
+    return apronBed+(openBed-apronBed)*smooth(apron.west,35,x);
   };
   const chunks=[];
   for(let j=0;j<4;j++) for(let i=-1;i<8;i++){
-    const a=seam+i*width,b=seam+(i+1)*width,z0=38+32*j;
+    const a=i===-1&&apron?apron.west:seam+i*width,b=seam+(i+1)*width,z0=38+32*j;
     const pack=new Pack(), id='s'+(i+1)+'_'+j;
-    const chunk={id,rect:[a,z0,width,32],plants:[]};
+    const chunk={id,rect:[a,z0,b-a,32],plants:[]};
     const pos=[],norm=[],uv=[],ix=[];
     for(let v=0;v<=32;v++)for(let u=0;u<=32;u++){
       const x=a+(b-a)*u/32,z=z0+v;
@@ -144,7 +182,27 @@ if(process.argv.includes('--coast')){
       const length=Math.hypot(dx,.5,dz);
       pos.push(x,height(x,z),z);norm.push(dx/length,.5/length,dz/length);uv.push(x*.22,z*.22);
       const n=33*v+u;
-      if(u<32&&v<32)ix.push(n,n+33,n+1,n+1,n+33,n+34);
+      if(u<32&&v<32){
+        if(!(apron&&i===-1&&u===0))ix.push(n,n+33,n+1);
+        ix.push(n+1,n+33,n+34);
+      }
+    }
+    // The western edge must also follow the source grid's Z breakpoints.
+    // Subdivide only the boundary triangles, preserving all other block edges.
+    if(apron&&i===-1){
+      for(let v=0;v<32;v++){
+        let previous=33*v;
+        const zs=apron.zs.filter(z=>z>z0+v&&z<z0+v+1);
+        for(const z of zs){
+          const n=pos.length/3;
+          const dx=height(a-.25,z)-height(a+.25,z),dz=height(a,z-.25)-height(a,z+.25);
+          const length=Math.hypot(dx,.5,dz);
+          pos.push(a,height(a,z),z);norm.push(dx/length,.5/length,dz/length);uv.push(a*.22,z*.22);
+          ix.push(previous,n,33*v+1);
+          previous=n;
+        }
+        ix.push(previous,33*v+33,33*v+1);
+      }
     }
     pack.node('Bed-col',pack.mesh('Bed',{position:Float32Array.from(pos),normal:Float32Array.from(norm),
       uv:Float32Array.from(uv),index:ix},pack.material('ReefSand',[1,1,1])));
@@ -172,12 +230,54 @@ if(process.argv.includes('--coast')){
         chunk.plants.push([t.kind,x,height(x,z)-.13,z,t.turn,t.scale]);
       }
     }
+    if(discovery&&id==='s2_0'){
+      const [cx,cz]=[64,60];
+      const [sourceX,sourceZ]=wreckSite;
+      const wreck=placeWreck(decodeAuditedGeometry(auditedModels.wreck),new Three.MeshStandardMaterial());
+      const [oldX,oldY,oldZ]=transform(sourceX,ocean.bedHeight(sourceX,sourceZ)-.22,sourceZ);
+      // Keep the historical hull size and yaw, replacing only its old
+      // settlement grade with the tangent plane of the destination bed.
+      const anchorY=height(cx,cz)-.49;
+      const gradeX=(height(cx+4,cz)-height(cx-4,cz))/8+(ocean.bedHeight(sourceX,sourceZ+4)-ocean.bedHeight(sourceX,sourceZ-4))/8;
+      const gradeZ=(height(cx,cz+4)-height(cx,cz-4))/8-(ocean.bedHeight(sourceX+4,sourceZ)-ocean.bedHeight(sourceX-4,sourceZ))/8;
+      const data=geom(wreck.geometry,(x,y,z)=>{
+        const [wx,wy,wz]=transform(x,y,z), dx=wx-oldX, dz=wz-oldZ;
+        return [cx+dx,wy-oldY+anchorY+gradeX*dx+gradeZ*dz,cz+dz];
+      },true);
+      for(let i=0;i<data.normal.length;i+=3){
+        const y=data.normal[i+1], x=data.normal[i]-gradeX*y, z=data.normal[i+2]-gradeZ*y;
+        const n=Math.hypot(x,y,z);
+        data.normal.set([x/n,y/n,z/n],i);
+      }
+      // Three uses flipY=false on the reprojected scan, so retain original V.
+      data.uv=Float32Array.from(wreck.geometry.attributes.uv.array);
+      pack.node('Wreck-col',pack.mesh('Wreck',data,
+        pack.material('ReefTimber',[1,1,1],null,true)));
+      chunk.discovery={id:'coast_wreck_point_reyes',title:'沉木湾的旧船',at:[cx,anchorY+3,cz],radius:11.0};
+      chunk.forage=[
+        {id:'reef_coast_s2_0_wreck_conch',item:'reef_conch',mesh:'conch',x:57.5,z:53.5,scale:3.315,yaw:0.72},
+        {id:'reef_coast_s2_0_wreck_scallop',item:'reef_scallop',mesh:'scallop',species:'reef_scallop',aim_height:0.055,x:68,z:51.5,scale:0.30,yaw:1.65},
+      ].map(({x,z,...spec})=>({...spec,at:[x,height(x,z),z],water_id:'reef_coast'}));
+      console.log('wreck mesh bounds relative to original anchor',wreck.geometry.boundingBox.min.toArray(),
+        wreck.geometry.boundingBox.max.toArray(),'destination',cx,anchorY,cz,chunk.forage);
+    }
+    if(discovery&&id==='s2_1'){
+      const [x,z]=[58,83];
+      chunk.forage=[{id:'reef_coast_s2_1_sand_scallop',item:'reef_scallop',mesh:'scallop',
+        at:[x,height(x,z),z],water_id:'reef_coast',species:'reef_scallop',aim_height:0.055,scale:0.30,yaw:2.22}];
+    }
     pack.write(path+id);
     chunks.push(chunk);
   }
-  writeFileSync(join(out,'coast.json'),JSON.stringify({version:1,swim:[35,25,165,126],chunks},
+  writeFileSync(join(out,'coast.json'),JSON.stringify({version:1,swim:[35,25,165,126],...(apron?{apronWest:apron.west}:{}),chunks},
     (_,v)=>typeof v==='number'?Number(v.toFixed(6)):v));
-  copyFileSync(join(previewPath,'assets/textures/conch-normal.jpg'),join(out,'conch-normal.jpg'));
+  if(discovery){
+    for(const file of ['wreck-color.webp','wreck-timber-color.webp','wreck-timber-relief.jpg']){
+      copyFileSync(join(previewPath,'assets/textures',file),join(out,file));
+    }
+  }else{
+    copyFileSync(join(previewPath,'assets/textures/conch-normal.jpg'),join(out,'conch-normal.jpg'));
+  }
   process.exit();
 }
 

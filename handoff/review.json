@@ -1,33 +1,30 @@
 {
-  "task": "TE-G16-COAST-CONTINUITY",
-  "status": "PARTIAL",
-  "sourceCommit": "3b8d4bf1555349b700c052cbd24068f374d8e49a",
-  "baseline": "588d1392d0abf2050656f52e005fb0af65ee91e4",
-  "previousAcceptedQA": "f7dc8132685c1d26b36032336f45d115e2ceedf4",
+  "task": "TE-G17-REEF-DISCOVERY",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "913423c13c7e66ba2664874b34ad212bd6a10227",
+  "build": "te-g17-reef-discovery-01",
+  "baseline": "492a155c377d5f804f151ca528b54bb9db555576",
   "playtest": {
     "project": "godot/project.godot",
-    "command": "godot --path godot --resolution 1920x1080 -- --world town --quality medium --weather day --g12-space --upsampling fsr2-77"
+    "command": "godot --path godot --resolution 1920x1080 -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77"
   },
   "gates": {
-    "route": "PASS",
-    "lifecycle": "PASS",
-    "coastPerf": "PASS",
-    "cottagePerf": "PASS",
-    "saveCompatibility": "PASS",
-    "resourceRenewal": "PASS",
-    "deepWaterVisual": "PARTIAL",
-    "manualAudio": "NOT_RUN",
-    "windows": "NOT_RUN",
-    "nativeScale": "NOT_RUN",
-    "publicHistory": "PASS"
+    "developmentRoute": "PASS",
+    "developmentSaveCompatibility": "PASS",
+    "tradeContract": "PASS",
+    "renewalContract": "PASS",
+    "apronSamples": "PASS",
+    "independentQA": "NOT_RUN",
+    "independentPerformance": "NOT_RUN",
+    "manualVisual": "NOT_RUN",
+    "manualAudio": "NOT_RUN"
   },
   "screenshots": [
-    "screenshots/te-g16/apron-hidden-diagnostic.jpg",
-    "screenshots/te-g16/conch.jpg",
-    "screenshots/te-g16/offshore.jpg",
-    "screenshots/te-g16/shoal.jpg",
-    "screenshots/te-g16/shore.jpg"
+    "screenshots/te-g17/conch.jpg",
+    "screenshots/te-g17/seabed-join.jpg",
+    "screenshots/te-g17/shore.jpg",
+    "screenshots/te-g17/wreck.jpg"
   ],
-  "evidence": "evidence/te-g16",
-  "resume": "TE-G16_RESUME.md"
+  "evidence": "evidence/te-g17",
+  "resume": "TE-G17_RESUME.md"
 }

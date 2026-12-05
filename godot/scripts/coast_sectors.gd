@@ -1,9 +1,17 @@
 extends Node3D
 ## Finite survey. Only PackedScene decoding runs off-thread. Never cache freed sectors.
+signal sector_mounted(id: String, node: Node3D)
+signal sector_removing(id: String)
+
+const SCANNED_SHADER = preload("res://shaders/reef_scanned_surface.gdshader")
 const ROOT := "res://assets/reef/coast/"
 const LOAD_M := 46.0
 const KEEP_M := 56.0
 var bounds: Rect2
+var apron_west := 0.0
+var _solar := 1.0
+var _sun := Vector3(0.49,0.59,0.63)
+var _waterline := 0.034
 var cells: Dictionary = {}
 var active: Dictionary = {}
 var pending := ""
@@ -16,9 +24,11 @@ var _plants: Dictionary = {}
 var _last := Vector2.INF
 var _queue: Array[String] = []
 
-func setup(materials: Dictionary, ecology: Node3D) -> void:
+func setup(materials: Dictionary, ecology: Node3D, line: float) -> void:
 	_materials = materials
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/reef/coast.json"))
+	_waterline = line
+	apron_west = float(data.apronWest)
 	var b: Array = data.swim
 	bounds = Rect2(b[0],b[1],b[2]-b[0],b[3]-b[1])
 	for cell in data.chunks:
@@ -42,6 +52,7 @@ func follow(pos: Vector3) -> void:
 		_queue.clear()
 		for id in active.keys():
 			if p.x < 14.0 or _distance(id,p)>KEEP_M:
+				sector_removing.emit(id)
 				active[id].node.queue_free()
 				active.erase(id)
 				releases += 1
@@ -81,11 +92,17 @@ func _mount(id: String, pack: PackedScene) -> void:
 		body.collision_mask = 0
 		body.set_meta("surface_type","terrain")
 		body.set_meta("sector",id)
+	var scanned: ShaderMaterial
 	for mesh in meshes:
 		var stone: bool = str(mesh.name).begins_with("Bank")
-		mesh.material_override = _materials["ReefStone" if stone else "ReefSand"]
+		var hull: bool = mesh.mesh.surface_get_material(0).resource_name == "ReefTimber"
+		if hull:
+			scanned = _make_scan_material()
+			mesh.material_override = scanned
+		else:
+			mesh.material_override = _materials["ReefStone" if stone else "ReefSand"]
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if stone else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if stone or hull else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for plant in cells[id].plants:
 		var source: MeshInstance3D = _plants.get(plant[0])
 		if source == null:
@@ -102,8 +119,41 @@ func _mount(id: String, pack: PackedScene) -> void:
 		leaf.extra_cull_margin = 0.30
 		node.add_child(leaf)
 	add_child(node)
-	active[id] = {"node":node,"frame":Engine.get_physics_frames(),"ready":false}
+	active[id] = {"node":node,"frame":Engine.get_physics_frames(),"ready":false,"scan":scanned}
 	loads += 1
+	sector_mounted.emit(id,node)
+
+func discovery_near(pos: Vector3) -> Dictionary:
+	for id in active:
+		var site: Dictionary = cells[id].get("discovery",{})
+		if not site.is_empty():
+			var at: Array = site.at
+			if pos.distance_to(Vector3(at[0],at[1],at[2])) <= float(site.radius):
+				return site
+	return {}
+
+func update_sun(solar: float, direction: Vector3) -> void:
+	_solar = solar
+	_sun = direction
+	for rec in active.values():
+		if rec.scan != null:
+			_set_scan_light(rec.scan)
+
+func _set_scan_light(mat: ShaderMaterial) -> void:
+	mat.set_shader_parameter("solar_weight",_solar)
+	mat.set_shader_parameter("sun_direction",_sun)
+
+func _make_scan_material() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = SCANNED_SHADER
+	var root := "res://assets/reef/"
+	mat.set_shader_parameter("scan_color",load(root+"wreck-color.webp"))
+	mat.set_shader_parameter("detail_color",load(root+"wreck-timber-color.webp"))
+	mat.set_shader_parameter("detail_relief",load(root+"wreck-timber-relief.jpg"))
+	mat.set_shader_parameter("focus_atlas",_materials["ReefSand"].get_shader_parameter("focus_atlas"))
+	mat.set_shader_parameter("waterline",_waterline)
+	_set_scan_light(mat)
+	return mat
 
 func passage_ready(pos: Vector3) -> bool:
 	# Require neighboring beds too, including any outcrop extending across a border.

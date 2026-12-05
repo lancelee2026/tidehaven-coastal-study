@@ -25,6 +25,8 @@ var shore_sound: AudioStream
 var water_sound: AudioStreamWAV
 var pickup_sfx: AudioStreamPlayer = null
 var trade_sfx: AudioStreamPlayer = null
+var _stream: Node3D
+var _stream_specs: Dictionary = {}
 var _forage_pack: Node = null
 var _cjk_font: Font = null
 
@@ -82,6 +84,14 @@ func _load_sfx_safe(player_node: AudioStreamPlayer, res_path: String) -> void:
 			player_node.stream = s
 
 func clear_all() -> void:
+	if is_instance_valid(_stream):
+		_stream.sector_mounted.disconnect(_mount_stream_resources)
+		_stream.sector_removing.disconnect(_forget_stream_resources)
+		for rec in forage_nodes:
+			if rec.has("sector") and is_instance_valid(rec.node):
+				rec.node.queue_free()
+	_stream = null
+	_stream_specs.clear()
 	for c in get_children():
 		if c != pickup_sfx and c != trade_sfx:
 			remove_child(c)
@@ -187,32 +197,56 @@ func _mount_reef_foraging() -> void:
 	if reef == null:
 		return
 	for spec in reef.survey["spawns"]:
-		var root: Node3D = reef.spawn_mesh(spec)
-		if root == null:
-			continue
-		root.name = str(spec["id"])
-		var pos: Vector3 = reef.vector(spec["at"])
-		root.position = pos
-		add_child(root)
-		var body := StaticBody3D.new()
-		body.name = "ReefCaptureShape"
-		body.collision_layer = LAYER_INTERACT
-		body.collision_mask = 0
-		var cs := CollisionShape3D.new()
-		var aim_height := float(spec.get("aim_height", 0.12))
-		var hit := SphereShape3D.new()
-		hit.radius = 0.24
-		cs.shape = hit
-		cs.position.y = aim_height
-		body.add_child(cs)
-		root.add_child(body)
-		forage_nodes.append({
-			"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
-			"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
-			"pos": pos, "aim_height": aim_height, "renewal": reef.survey.get("renewal", {}),
-		})
+		_register_reef_resource(spec,self)
+	_stream = reef.coast
+	_stream.sector_mounted.connect(_mount_stream_resources)
+	_stream.sector_removing.connect(_forget_stream_resources)
+	for id in _stream.cells:
+		for spec in _stream.cells[id].get("forage",[]):
+			_stream_specs[spec.id] = {"pos":reef.vector(spec.at),"renewal":reef.survey.renewal}
+	for id in _stream.active:
+		_mount_stream_resources(id,_stream.active[id].node)
 	refresh_forage_visibility()
 
+func _mount_stream_resources(id: String, node: Node3D) -> void:
+	for spec in _stream.cells[id].get("forage",[]):
+		_register_reef_resource(spec,node,id)
+	refresh_forage_visibility()
+
+func _forget_stream_resources(id: String) -> void:
+	for i in range(forage_nodes.size()-1,-1,-1):
+		if forage_nodes[i].get("sector","") == id:
+			forage_nodes.remove_at(i)
+
+func _register_reef_resource(spec: Dictionary, parent: Node3D, sector := "") -> void:
+	var reef = world_loader.reef_water
+	var root: Node3D = reef.spawn_mesh(spec)
+	if root == null:
+		return
+	root.name = str(spec["id"])
+	var pos: Vector3 = reef.vector(spec["at"])
+	root.position = pos
+	parent.add_child(root)
+	var body := StaticBody3D.new()
+	body.name = "ReefCaptureShape"
+	body.collision_layer = LAYER_INTERACT
+	body.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var aim_height := float(spec.get("aim_height", 0.12))
+	var hit := SphereShape3D.new()
+	hit.radius = 0.24
+	cs.shape = hit
+	cs.position.y = aim_height
+	body.add_child(cs)
+	root.add_child(body)
+	var rec := {
+		"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
+		"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
+		"pos": pos, "aim_height": aim_height, "renewal": reef.survey.get("renewal", {}),
+	}
+	if sector != "":
+		rec["sector"] = sector
+	forage_nodes.append(rec)
 
 func _build_collectible_mesh(item_id: String, nid: String) -> Node3D:
 	var root = Node3D.new()
@@ -380,17 +414,25 @@ func refresh_forage_visibility() -> void:
 	if inventory == null:
 		return
 	var now_sec = Time.get_unix_time_from_system()
+	# Known resource IDs remain eligible for the old time/return-to-land rule,
+	# including while their visual sectors and interaction shapes are absent.
+	for id in _stream_specs:
+		var spec: Dictionary = _stream_specs[id]
+		_update_bed_resource(id,spec.pos,spec.renewal)
 	for rec in forage_nodes:
 		var avail: bool
 		if rec.has("renewal"):
-			var away: bool = is_instance_valid(observer) and observer.water_mode == observer.WaterMode.LAND and observer.global_position.distance_to(rec.pos) > float(rec.renewal.get("distance", 22.0))
-			avail = inventory.update_renewable(rec.id, float(rec.renewal.get("seconds",55.0)), away)
+			avail = inventory.renewable_available(rec.id) if rec.has("sector") else _update_bed_resource(rec.id,rec.pos,rec.renewal)
 		else:
 			avail = inventory.is_forage_available(rec.id, now_sec)
 		if is_instance_valid(rec["node"]):
 			rec["node"].visible = avail
 		if is_instance_valid(rec["shape"]):
 			rec["shape"].disabled = not avail
+
+func _update_bed_resource(id: String, pos: Vector3, renewal: Dictionary) -> bool:
+	var away: bool = is_instance_valid(observer) and observer.water_mode == observer.WaterMode.LAND and observer.global_position.distance_to(pos) > float(renewal.get("distance",22.0))
+	return inventory.update_renewable(id,float(renewal.get("seconds",55.0)),away)
 
 func _process(_delta: float) -> void:
 	if Engine.get_process_frames() % 60 == 0:
