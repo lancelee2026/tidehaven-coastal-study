@@ -1,0 +1,37 @@
+{
+  "closed": true,
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g18-coast-journal-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "journal": {
+    "counts": {
+      "reef_conch": 2
+    },
+    "sites": [
+      "沉木湾的旧船"
+    ],
+    "total": 2
+  },
+  "mounted": [
+    "s2_0",
+    "s1_0",
+    "s3_0",
+    "s2_1",
+    "s1_1",
+    "s3_1",
+    "s0_0",
+    "s4_0",
+    "s0_1",
+    "s4_1"
+  ],
+  "opened": true,
+  "shore_meshes": 8
+}

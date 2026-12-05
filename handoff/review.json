@@ -1,39 +1,25 @@
 {
-  "task": "TE-G17-REEF-DISCOVERY",
-  "status": "PARTIAL",
-  "sourceCommit": "913423c13c7e66ba2664874b34ad212bd6a10227",
-  "build": "te-g17-reef-discovery-01",
-  "baseline": "babc4797bd33b960cc9b8532209da2edcd44ec6e",
+  "task": "TE-G18-COAST-AND-DIVE-JOURNAL",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "00f8e1ab6d775feafe2f8d487a2fbcc5668531bd",
+  "terrainEvidenceSource": "88b9b03",
+  "build": "te-g18-coast-journal-01",
+  "baseline": "37b01957c613760ea1bb4a54ac2e8834f7e3fa0a",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77"
   },
   "gates": {
-    "developmentRoute": "PASS",
-    "developmentSaveCompatibility": "PASS",
-    "tradeContract": "PASS",
-    "renewalContract": "PASS",
-    "apronSamples": "PASS",
-    "independentQA": "PARTIAL",
-    "manualVisual": "NOT_RUN",
-    "manualAudio": "NOT_RUN",
-    "route": "PASS",
-    "unloadReentry": "PASS",
-    "renewalActual": "PASS",
-    "restart": "PASS",
-    "coastPerformance": "PASS",
-    "rainCottagePerformance": "PASS",
-    "lifecycle": "PASS",
-    "apronNaturalJoin": "FAIL",
-    "visual": "PARTIAL"
+    "oldSaveJournal": "PASS",
+    "visual": "PARTIAL",
+    "exitResources": "FAIL",
+    "independentQA": "NOT_RUN",
+    "performance": "NOT_RUN"
   },
   "screenshots": [
-    "screenshots/te-g17/rain-cottage.jpg",
-    "screenshots/te-g17/seabed-join.jpg",
-    "screenshots/te-g17/surface-west.jpg",
-    "screenshots/te-g17/west-slope.jpg",
-    "screenshots/te-g17/wreck.jpg"
-  ],
-  "evidence": "evidence/te-g17",
-  "resume": "TE-G17_RESUME.md"
+    "screenshots/te-g18/apron-west.jpg",
+    "screenshots/te-g18/apron.jpg",
+    "screenshots/te-g18/journal.jpg",
+    "screenshots/te-g18/surface.jpg"
+  ]
 }

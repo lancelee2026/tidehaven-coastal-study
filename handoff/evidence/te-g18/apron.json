@@ -1,0 +1,71 @@
+{
+  "bottom_contact": {
+    "bed_y": -21.9529323577881,
+    "contacts": 1,
+    "feet_y": -21.9464206695557
+  },
+  "config": {
+    "adapter": "Apple M4 (Apple9)",
+    "build": "te-g17-reef-discovery-01",
+    "cat": true,
+    "driver": "metal",
+    "engine": "4.7.2-stable (official)",
+    "renderer": "forward_plus",
+    "residents": 3,
+    "space_a": true,
+    "vsync": 1
+  },
+  "pid": 12506,
+  "reload": {
+    "catch_node_visible": true,
+    "catch_shape_disabled": false,
+    "facts": {
+      "arrive:cottage": true,
+      "arrive:town_street": true,
+      "forage:*": true
+    },
+    "feet": "(55.989, -0.396, 102.555)",
+    "mode": 1,
+    "mounted": true,
+    "stacks": {
+      "reef_conch": 1
+    },
+    "state": {
+      "reef_canyon_conch_01": {
+        "available": false,
+        "generation": 1.0,
+        "nextAt": 73.0277386666671
+      }
+    }
+  },
+  "surface": {
+    "mode": 1,
+    "pos": "(56.62673, -0.390001, 102.9407)"
+  },
+  "west_bed_profile": [
+    [
+      32.0,
+      -20.4072246551514
+    ],
+    [
+      34.5,
+      -20.5667686462402
+    ],
+    [
+      35.0,
+      -20.6077823638916
+    ],
+    [
+      36.0,
+      -20.720516204834
+    ],
+    [
+      40.0,
+      -20.6999626159668
+    ],
+    [
+      55.989,
+      -21.7382030487061
+    ]
+  ]
+}
