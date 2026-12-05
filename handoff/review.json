@@ -1,9 +1,9 @@
 {
   "task": "TE-G17-REEF-DISCOVERY",
-  "status": "READY_FOR_QA",
+  "status": "PARTIAL",
   "sourceCommit": "913423c13c7e66ba2664874b34ad212bd6a10227",
   "build": "te-g17-reef-discovery-01",
-  "baseline": "492a155c377d5f804f151ca528b54bb9db555576",
+  "baseline": "babc4797bd33b960cc9b8532209da2edcd44ec6e",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77"
@@ -14,15 +14,24 @@
     "tradeContract": "PASS",
     "renewalContract": "PASS",
     "apronSamples": "PASS",
-    "independentQA": "NOT_RUN",
-    "independentPerformance": "NOT_RUN",
+    "independentQA": "PARTIAL",
     "manualVisual": "NOT_RUN",
-    "manualAudio": "NOT_RUN"
+    "manualAudio": "NOT_RUN",
+    "route": "PASS",
+    "unloadReentry": "PASS",
+    "renewalActual": "PASS",
+    "restart": "PASS",
+    "coastPerformance": "PASS",
+    "rainCottagePerformance": "PASS",
+    "lifecycle": "PASS",
+    "apronNaturalJoin": "FAIL",
+    "visual": "PARTIAL"
   },
   "screenshots": [
-    "screenshots/te-g17/conch.jpg",
+    "screenshots/te-g17/rain-cottage.jpg",
     "screenshots/te-g17/seabed-join.jpg",
-    "screenshots/te-g17/shore.jpg",
+    "screenshots/te-g17/surface-west.jpg",
+    "screenshots/te-g17/west-slope.jpg",
     "screenshots/te-g17/wreck.jpg"
   ],
   "evidence": "evidence/te-g17",
