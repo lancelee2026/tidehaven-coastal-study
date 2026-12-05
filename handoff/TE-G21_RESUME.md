@@ -2,9 +2,14 @@
 
 - **状态**：`READY_FOR_QA`（开发自检完成；待独立 QA 实操验收与外审）
 - **工作树 / 分支**：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20` · `te-g21/reef-life-recovery`
-- **基线提交**：本地 `c13faaa` / 公开 `7bc61f2c75f14a2db8694bf2385c1d71a3c1c336`（TE-G20.1 独立 QA 基线，已冻结地形与渲染架构）
+- **基线提交**：本地 `c13faaa3c5c845f18d52448538167e5413732374` / 公开 `7bc61f2c75f14a2db8694bf2385c1d71a3c1c336`（TE-G20.1 独立 QA 基线，已冻结地形与渲染架构）
 - **历史事实源**：只读本地冻结仓 `bluetime@72c124f6d396ff4caee53944c37db42bcc63d807`（`apps/blue-hour/studies/reef-canyon/` 与 `apps/blue-hour/src/audio.ts`）
 - **默认地图**：**继续保持 G18 默认不切换**；全部 G21 海洋生命仅挂载于 `--g20-coast` 候选世界的 `CoastWorldStream` 公共分块生命周期，零污染 G18 默认地图与正式用户存档 `user://tidehaven_save_v2.json`。
+
+- **接管保护提交** `1f59891561fb6200d30274c5e424c9c29b96bae4`。实际候选源码 `3243353f80b004c91059edca125f37a9d15dc4d6`，其中存档定向修复为 `b2a96a1`。公开源码检查点 [`887ef91`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/887ef91416b429da35aae4e17a852b422eab0e38)。最终公开交接见本分支当前提交。
+- **收口复核**。已核对原生日志、五张 1080p JPEG、4.33 秒 720p H.264 动态短片和 14.03 秒 48 kHz 立体声 Master 混音。蟹模型、贴图和四条呼吸音轨与溯源哈希一致。历史泥蟹归档标 CC BY 4.0，当前 Sketchfab API 显示 CC0，保留原归档署名和修改说明。既有公开快照过滤继续有效，受限猫模型仅在本地运行。四条 MP3 的导入配置沿用既有规则，由 Godot 生成，不提交缓存。
+- **最小修复 PASS**。原校验会拒绝 `g21_crab:0:1:0`，前次证据只能证明同进程重挂载。现在仅接受规范的蟹类坐标/槽位 ID。原生写入后新进程读回库存 1、手记 1 和耗尽状态，非法槽位仍被拒绝。捕捞通过业务 API 构造，未替代独立键鼠测试。长期采集仍受既有 256 条再生记录上限约束。重现使用 `tools/godot/g21/check_crab_save.gd`，附 `--g20-coast --g10-qa-slot /tmp/g21-close-<唯一目录>/slot.json`，第二次另附 `--g21-read`。[定向实测](evidence/te-g21/closure_save_smoke.json)
+- **此前短测环境**。4 秒 24.1 FPS 和复用旧脚本的 10 秒 25.54 FPS 是原开发记录，后者保留[原始 JSON](evidence/te-g21/dev_rain_10s.json)。电池与低电量模式来自原开发记录，未找到同机位 AC/电池 A/B 或同时段功耗日志。接管查询显示 AC Power、93% 且 discharging、AC 配置 lowpowermode=0，只代表当前。正式性能、零室内增量及主观听感尚未验收。
 
 ---
 
@@ -15,21 +20,21 @@ cd /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20
 G=/Applications/Godot.app/Contents/MacOS/Godot
 
 # 1. TE-G21 候选世界（自由潜默认关闭水肺音效；按 N 随时开关可选水肺呼吸音效）
-"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77
+"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77
 
 # 2. TE-G21 启动时直接开启可选水肺呼吸音效（仍无氧气倒计时、无死亡惩罚）
-"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77 --scuba-audio
+"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77 --scuba-audio
 
 # 3. G18 默认回退对照（无 G20/G21 挂载）
-"$G" --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77
+"$G" --path godot --resolution 1920x1080 -- --world town --g12-space --quality medium --upsampling fsr2-77
 
 # 4. 偶发抖动 F8 实时抓帧诊断包装器（沿用 G20.1）
-"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g20/diag_live_capture.gd" -- --world town --g20-coast --upsampling fsr2-77
+"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g20/diag_live_capture.gd" -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77
 
 # 5. 开发最小核查与音频混音采集脚本（不替代独立 QA 30s 性能与手操验证）
-"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --world town --g20-coast --upsampling fsr2-77 --g10-qa-slot /tmp/g21_dev_save.json --cat on
-"$G" --headless --path godot --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --g18-fallback-smoke --world town
-"$G" --path godot --resolution 960x540 --script "$PWD/tools/godot/g21/capture_g21_audio_mix.gd" -- --world town --g20-coast --upsampling fsr2-77
+"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot /tmp/g21_dev_save.json --cat on
+"$G" --headless --path godot --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --g18-fallback-smoke --world town --g10-qa-slot /tmp/g21_fallback_save.json
+"$G" --path godot --resolution 960x540 --script "$PWD/tools/godot/g21/capture_g21_audio_mix.gd" -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77
 ```
 
 ---
@@ -58,7 +63,7 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 
 ## 四、开发最小实机核查结果（区分已观察 / 环境约束 / `NOT_RUN`）
 
-### 4.1 自动化实机核查（Apple M4, Godot 4.7.2-stable Forward+ Metal, `1920×1080`, `--world town --g20-coast --upsampling fsr2-77`）
+### 4.1 自动化实机核查（Apple M4, Godot 4.7.2-stable Forward+ Metal, `1920×1080`, `--world town --g20-coast --g12-space --quality medium --upsampling fsr2-77`）
 
 完整原始记录见 [`dev_verify_report.json`](evidence/te-g21/dev_verify_report.json)、[`g18_fallback_smoke.json`](evidence/te-g21/g18_fallback_smoke.json) 与 [`g21_audio_mix_metrics.json`](evidence/te-g21/g21_audio_mix_metrics.json)：
 
@@ -66,14 +71,14 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
   - 标志性浅礁蟹 `g21_crab:0:1:0` 贴底误差 **`0.0 m`**，具备全部 8 关节螯节点 + 16 节步足股胫 + 8 节尖趾；
   - 触发真实惊吓躲避（`escapes: 2`，举螯防御峰值 `defensePeak: 1.0`，侧逃位移 **`2.54 m`**）；
   - 水下瞄准实采成功（`catchOk: true`，播放继承水下 ping 音 `usedUnderwaterPing: true`），`reef_crab` 背包 `= 1`、手记 `= 1`；
-  - 连按重复采拒绝（`doubleCatchRejected: true`）；隔离存档后移出 `> 180 m` 强制卸载分块再返航重载，`staysCollectedAfterTileRemount: true`（零重入刷物）。
+  - 连按重复采拒绝（`doubleCatchRejected: true`）；同进程移出 `> 180 m` 强制卸载分块再返航重载，`staysCollectedAfterTileRemount: true`（零重入刷物）。
 - **海月水母 (`moon_jelly`)**：`PASS`
   - 近场挂载 `38–46` 只，实测全部满足水面下净空 **`>= 0.95 m`**、离海底净空 **`>= 1.46 m`**（零露出水面、零穿底）；
   - 动态帧位移 `0.41 m` + 伞体实时 GPU 搏动；水下近距离直瞄 `observationOnlyNonCatchable: true`。
 - **浅礁海草草甸 (`shallow_seagrass_meadow`)**：`PASS`（`tile 0:1` 实挂弯曲多叶片草簇，贴地无浮空）。
-- **室内空间预算零开销 + 4 s / 10 s 电量环境说明**：
-  - 室内雨夜实测 `aboveWaterFar: true`、`allG21LifeHiddenIndoors: true`（全部 `G21Life` 节点隐藏），绘制调用 `avgDrawCalls: 905.5–1093.6`（`visibleTiles: 20`，零新增室内 Draw Calls）；
-  - **诚实环境披露（关键）**：本轮开发短测期间宿主机处于 **macOS 电池供电 + 低电量模式（`Battery Power`, `lowpowermode=1`）**，导致 Metal 降频实测仅 **`24.1–25.54 FPS`（同条件旧 `dev_verify_g20_1.gd` 亦为 `25.54 FPS / 905.5 draw calls`）**。**请独立 QA 务必在插电且关闭低电量模式下执行正式 30 s 性能门禁！**
+- **室内生物可见性预算 + 4 s / 10 s 电量环境说明**：
+  - 室内雨夜实测 `aboveWaterFar: true`、`allG21LifeHiddenIndoors: true`（全部 `G21Life` 节点隐藏），绘制调用 `avgDrawCalls: 905.5–1093.6`（`visibleTiles: 20`，已观察到新增生物节点隐藏，增量 Draw Calls 待同条件复测）；
+  - **诚实环境披露（关键）**：本轮开发短测期间宿主机处于 **macOS 电池供电 + 低电量模式（`Battery Power`, `lowpowermode=1`）**，短测读数为 **`24.1–25.54 FPS`（复用 G20.1 测试脚本的另一份短测为 `25.54 FPS / 905.5 draw calls`）**。**请独立 QA 务必在插电且关闭低电量模式下执行正式 30 s 性能门禁！**
 - **可选水肺音频与真实 Master 混音试听样带**：
   - 默认 `scuba_gear_mode == false`，自由潜段 `freediveScubaBreaths: 0`；开启后水下触发真实 CC0 呼吸 `scubaModeBreathsPlayed: 1`，上浮自动平滑淡出并停止（`scubaStoppedOnSurface: true`）；
   - 已通过 `AudioEffectRecord` 录制 `14.03 s` 真实 48 kHz 立体声主混音并压制为 [`g21_audio_mix_sample.mp3`](evidence/te-g21/g21_audio_mix_sample.mp3)（`110.1 KiB`），客观分段电平：
@@ -100,7 +105,7 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 ## 五、资产来源、许可与 SHA-256
 
 完整机器清单见 [`godot/assets/reef/g21_provenance.json`](../godot/assets/reef/g21_provenance.json) 与 [`godot/assets/reef/LICENSES.md`](../godot/assets/reef/LICENSES.md)：
-- **`mudflat-crab.glb` + `crab-color.webp`**：*Mudflat crab (`Chasmagnathus convexus`), male*，作者 `ffish.asia / floraZia.com`，**CC-BY-4.0**（Sketchfab `18274b2d31cb4c58aba07c5f9c6fa950`，上游 SHA-256 `ea6cb330576fdbbf0845bde94a2332a3538bba542a4a8dfa7b14c50e80dd9e49`）；衍生转换脚本 `tools/godot/g21/build_g21_assets.py` 100% 可复现。
+- **`mudflat-crab.glb` + `crab-color.webp`**：*Mudflat crab (`Chasmagnathus convexus`), male*，作者 `ffish.asia / floraZia.com`，**CC-BY-4.0**（Sketchfab `18274b2d31cb4c58aba07c5f9c6fa950`，上游 SHA-256 `ea6cb330576fdbbf0845bde94a2332a3538bba542a4a8dfa7b14c50e80dd9e49`）；保留衍生转换脚本 `tools/godot/g21/build_g21_assets.py`，本次未重建资产。
 - **海月水母 & 浅礁海草草甸**：项目原创程序化几何与 Shader（MIT / Tidehaven），无第三方许可限制。
 - **`scuba_breath_01..04.mp3`**：*Under water sounds while scuba diving*，作者 `timsc`（Freesound `274491`），**CC0-1.0**（上游 SHA-256 `fac0c26fe3c7ded27bd063c45f88d958ed94b58d3f93239c73fd89ed7419f56b`）。
 - 受限猫咪原始模型 `cat_domestic_tabby.glb` 继续与公开镜像隔离。

@@ -1,0 +1,30 @@
+{
+  "native": {
+    "candidate": true,
+    "ok": true,
+    "pid": 31126,
+    "reason": "",
+    "rejectMalformed": true,
+    "reopen": false,
+    "saved": true,
+    "scubaDefaultOff": true
+  },
+  "read": {
+    "candidate": true,
+    "inventory": 1,
+    "journal": 1,
+    "loaded": true,
+    "ok": true,
+    "pid": 31181,
+    "reopen": true,
+    "scubaDefaultOff": true,
+    "stillDepleted": true
+  },
+  "method": "Inventory API seed, normal save transaction and separate process read. No gameplay route or timing gate.",
+  "hostPower": {
+    "pmset": "AC Power",
+    "battery": "93%, discharging",
+    "lowpowermode": 0
+  },
+  "sourceCommit": "3243353f80b004c91059edca125f37a9d15dc4d6"
+}

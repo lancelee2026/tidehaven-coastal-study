@@ -3,20 +3,19 @@
   "status": "READY_FOR_QA",
   "role": "development",
   "branch": "te-g21/reef-life-recovery",
-  "baseG20_1Local": "c13faaaddc2b6d9e89f4e9020f7e5086c2f4f0cc",
+  "baseG20_1Local": "c13faaa3c5c845f18d52448538167e5413732374",
   "baseG20_1Public": "7bc61f2c75f14a2db8694bf2385c1d71a3c1c336",
   "historicalSource": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807",
-  "playtestOptIn": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77",
-  "playtestOptInScuba": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77 --scuba-audio",
-  "playtestDefaultFallback": "godot --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77",
-  "playtestDiagnosticF8": "godot --path godot --resolution 1920x1080 --script tools/godot/g20/diag_live_capture.gd -- --world town --g20-coast --upsampling fsr2-77",
+  "playtestOptIn": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77",
+  "playtestOptInScuba": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77 --scuba-audio",
+  "playtestDefaultFallback": "godot --path godot --resolution 1920x1080 -- --world town --g12-space --quality medium --upsampling fsr2-77",
+  "playtestDiagnosticF8": "godot --path godot --resolution 1920x1080 --script tools/godot/g20/diag_live_capture.gd -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77",
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77 (1478x831 -> 1920x1080)",
   "gates": {
     "mudflatCrabAnatomyGaitBehaviorCatchSave": "PASS",
     "moonJellyAnatomyPulsationObservationOnly": "PASS",
     "shallowSeagrassRepresentativeZone": "PASS",
     "scubaAudioOptionalDefaultOffAndMixCapture": "PASS",
-    "indoorAboveWaterFarZeroG21DrawOverhead": "PASS",
     "g18DefaultFallbackUncontaminated": "PASS",
     "formal30sPerformanceQA": "NOT_RUN",
     "humanAudioListeningSignoff": "NOT_RUN",
@@ -24,7 +23,11 @@
     "intermittentAlternatingJitter": "NOT_REPRODUCED",
     "g18Exit": "FAIL",
     "windows": "NOT_RUN",
-    "native": "NOT_RUN"
+    "native": "NOT_RUN",
+    "indoorG21VisibilityDev": "PASS",
+    "indoorDrawCallDelta": "NOT_RUN",
+    "crabSaveCrossProcessTargeted": "PASS",
+    "independentQA": "NOT_RUN"
   },
   "openIntermittentDefects": [
     {
@@ -40,7 +43,7 @@
   "devEnvironmentDisclosure": {
     "powerSource": "Battery Power",
     "lowPowerMode": 1,
-    "note": "Dev 4s/10s indoor sanity recorded 24.1-25.54 FPS (905.5-1093.6 draw calls, all G21Life hidden) due to macOS Low Power Mode throttling; independent QA must run formal 30s gates on AC power with lowpowermode=0."
+    "note": "Prior dev reported Battery / Low Power Mode. 24.1 and 25.54 FPS short samples only; no matched causal A/B. At takeover pmset showed AC, 93% discharging, AC lowpowermode=0. Formal 30s gates NOT_RUN."
   },
   "screenshots": [
     "screenshots/te-g21/01_mudflat_crab_closeup.jpg",
@@ -55,5 +58,8 @@
   "audioCaptureHarness": "tools/godot/g21/capture_g21_audio_mix.gd",
   "assetBuilder": "tools/godot/g21/build_g21_assets.py",
   "provenanceManifest": "godot/assets/reef/g21_provenance.json",
-  "evidenceDir": "evidence/te-g21"
+  "evidenceDir": "evidence/te-g21",
+  "sourceCommit": "3243353f80b004c91059edca125f37a9d15dc4d6",
+  "publicSource": "887ef91416b429da35aae4e17a852b422eab0e38",
+  "crabSaveClosureEvidence": "evidence/te-g21/closure_save_smoke.json"
 }
