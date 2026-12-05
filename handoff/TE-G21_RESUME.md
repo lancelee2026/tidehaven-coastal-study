@@ -1,6 +1,6 @@
-# TE-G21-REEF-LIFE-RECOVERY · 开发检查点交接（`READY_FOR_QA`）
+# TE-G21-REEF-LIFE-RECOVERY · 独立 QA PARTIAL
 
-- **状态**：`READY_FOR_QA`（开发自检完成；待独立 QA 实操验收与外审）
+- **状态** `PARTIAL`。独立 QA 完成，等待外审。下方保留开发记录及接管快照。
 - **工作树 / 分支**：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20` · `te-g21/reef-life-recovery`
 - **基线提交**：本地 `c13faaa3c5c845f18d52448538167e5413732374` / 公开 `7bc61f2c75f14a2db8694bf2385c1d71a3c1c336`（TE-G20.1 独立 QA 基线，已冻结地形与渲染架构）
 - **历史事实源**：只读本地冻结仓 `bluetime@72c124f6d396ff4caee53944c37db42bcc63d807`（`apps/blue-hour/studies/reef-canyon/` 与 `apps/blue-hour/src/audio.ts`）
@@ -92,11 +92,11 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 ### 4.2 轻量交接媒体清单（总增量 **`3.04 MiB <= 5.00 MiB`**）
 
 - 5 张实机 1080p JPEG（均经人工视觉审阅，已修复首轮发现的 `crab-color` `flipY=false` UV 翻转与钳掌蓝偏）：
-  - [`01_mudflat_crab_closeup.jpg`](screenshots/te-g21/01_mudflat_crab_closeup.jpg) — 浅礁砂地泥蟹近景（完整 8 足、扫描甲壳、实时 `[E] 捕捞 礁岸泥蟹（+2 贝壳值）` 提示）
-  - [`02_mudflat_crab_defense_flee.jpg`](screenshots/te-g21/02_mudflat_crab_defense_flee.jpg) — 泥蟹受惊举螯警示与侧逃姿态
+  - [`01_mudflat_crab_closeup.jpg`](https://github.com/lancelee2026/tidehaven-coastal-study/blob/c1f3a6322423ebd56d9e9741942b0d6c393d65a8/handoff/screenshots/te-g21/01_mudflat_crab_closeup.jpg) — 浅礁砂地泥蟹近景（完整 8 足、扫描甲壳、实时 `[E] 捕捞 礁岸泥蟹（+2 贝壳值）` 提示）
+  - [`02_mudflat_crab_defense_flee.jpg`](https://github.com/lancelee2026/tidehaven-coastal-study/blob/c1f3a6322423ebd56d9e9741942b0d6c393d65a8/handoff/screenshots/te-g21/02_mudflat_crab_defense_flee.jpg) — 泥蟹受惊举螯警示与侧逃姿态
   - [`03_moon_jellies_pelagic.jpg`](screenshots/te-g21/03_moon_jellies_pelagic.jpg) — 海月水母双层透明伞体、内部粉红马蹄生殖腺、褶皱口腕与边缘触须（远景为小屋与灯塔）
-  - [`04_shallow_reef_ecosystem.jpg`](screenshots/te-g21/04_shallow_reef_ecosystem.jpg) — 浅礁综合生态（弯扭海草草甸 + 双泥蟹 + 冠螺/扇贝/珊瑚/海带/帆船）
-  - [`05_rain_night_cottage_budget.jpg`](screenshots/te-g21/05_rain_night_cottage_budget.jpg) — 雨夜小屋窗景与室内预算隐藏校验
+  - [`04_shallow_reef_ecosystem.jpg`](https://github.com/lancelee2026/tidehaven-coastal-study/blob/c1f3a6322423ebd56d9e9741942b0d6c393d65a8/handoff/screenshots/te-g21/04_shallow_reef_ecosystem.jpg) — 浅礁综合生态（弯扭海草草甸 + 双泥蟹 + 冠螺/扇贝/珊瑚/海带/帆船）
+  - [`05_rain_night_cottage_budget.jpg`](https://github.com/lancelee2026/tidehaven-coastal-study/blob/c1f3a6322423ebd56d9e9741942b0d6c393d65a8/handoff/screenshots/te-g21/05_rain_night_cottage_budget.jpg) — 雨夜小屋窗景与室内预算隐藏校验
 - 1 段 720p 动态观察短视频：[`g21_life_motion_clip.mp4`](evidence/te-g21/g21_life_motion_clip.mp4)（`1.23 MiB`，展示泥蟹举螯侧逃步态 + 海月水母伞体搏动漂移）
 - 1 段主混音试听样带：[`g21_audio_mix_sample.mp3`](evidence/te-g21/g21_audio_mix_sample.mp3)（`110.1 KiB`）
 
@@ -126,3 +126,17 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 3. 验证可选水肺音效默认关闭（自由潜零呼吸声）、按 `N` 开启后仅水下播放且上浮平滑停止、无氧气倒计时/死亡机制；提供人工听感反馈或明确标 `NOT_RUN`。
 4. 在插电 + `lowpowermode=0`、M4 Forward+ Metal 1080p FSR2 0.77 + G12-A 下复核正式 30 s 跨区动态加载（`>= 45 FPS / P95 <= 33.3 ms`）与雨夜带猫亮自购灯小屋（`>= 45 FPS / P95 <= 23.012 ms`）无性能退化。
 5. 复核 G18 默认入口无污染；不切换默认地图，不启动 G22。
+
+## 独立 QA 进度
+
+被测候选源码 3243353，开发公开源码 887ef91，开发交接 c1f3a63。雨夜原始 30 s 采样已保全。原生 M4 Metal，实绘 1485 帧 / 30.000 s，49.50 FPS，P95 21.672 ms / P99 22.381 ms / 最大 51.187 ms。插电，AC lowpowermode=0，灯自购、实际亮且投影，猫走 4.077 m，菜单 0 帧。FSR2 输出 1920×1080，内部 1478×831。与 G20.1 49.80 FPS / 21.306 ms 接近。退出 7 Texture RID / 23 ObjectDB，与 G20.1 相同。[雨夜原始数据](evidence/te-g21/qa-rain.json.gz)
+- 已核对固定历史源码浅滩生物、蟹模型、海月水母、水肺录音，文件与冻结本地副本逐字节一致。独立轮从小屋连续键鼠下水，面对蟹、实际捕捞与转看水母的短动态证据已保全。原版两次惊吓钻沙及沙尘仍未迁移。现有蟹选路检查海床高程/坡度，独立礁石碰撞规避未见对应探测，留专项验收。
+- 晴天跨区独立采样已保全。30 秒窗口实绘 1791 帧，59.73 FPS，P95 19.193 ms，P99 21.118 ms，最大 89.126 ms，新装 34 块。水下键鼠移动，无菜单，活动约 306 块，新增海月水母可见 44→59、泥蟹可见 4→0。两趟远游后起始格的近场生命实例已释放并重建，9 个 ID 不变。两次回程资源/节点/碰撞/音频对象数均相等。原始序列见 [跨区数据](evidence/te-g21/qa-sea.json.gz)。
+- **捕捞与保存 PASS**。原生键鼠出屋、入水，接近 `g21_crab:0:1:0` 后触发举螯和侧逃。背身 E 保持 0。第一、第二代均一次成功并立即复按 E，单代只记一次，两趟累计手记 2。第一次耗尽随浅礁 Near 实例重挂载保留，上岸后才记录可再采，随后同 ID 进入第二代。水下拾取播放器使用历史 ping。通过正式业务 API 另验发奖失败回滚和等值兑换。真实 J/F5 保存，新进程 F9 恢复蟹 1、陶杯 1、手记 2 和代次 2。[新进程数据](evidence/te-g21/qa-reload.json.gz)
+- **历史生态 PARTIAL**。新旧海草、礁石与新增物种在浅礁与远海同场可见。泥蟹双螯、腿部活动与侧逃由独立短片记录。两次追逐测得约 1.58 m 位移、举螯峰值 1.0。新水母群记录到 0.69 m 漂移，终端生物 ID 无采集注册。独立 E 检查距离约 8.8 m，近身瞄准仍待覆盖。开发近景短片用于伞体和触须细节参考。蟹路线未继承原版礁石 clearance/遮挡选路和多次惊吓钻沙，局部脚步接地和障碍边缘的自然程度留外审。鱼群与扇贝的全场视觉回归沿用已有证据。
+- **潜水音频技术 PASS，人工听感 NOT_RUN**。独立自由潜阶段未播放呼吸。真实 N 开启后 9 次事件全部在深潜，水体混合权重 0.997–1.0；回到水面停止，单个呼吸播放器随状态保留。开发 Master 样段继续供试听，未独立签收叠音、自然性或音色。源代码与输入检查未见氧气倒计时或生存惩罚。
+- **有限生命周期 PASS**。两趟往返新增生物的 Near 实例均释放并按 5 蟹、4 水母的同一组 ID 与蟹初始坐标重建，远处保留该格的床面属于渲染预算。回程活动分块 306、近场 30、节点 2834、静态碰撞体 46、资源 1939、音频播放对象 4，队列皆清空。静态内存 247.07→247.33 MiB。两趟数据不用于长期泄漏结论。G18 默认入口在临时槽复验未挂载 G20/G21，呼吸默认关闭。正式用户存档未写入。
+- **雨夜完整计数补样 PASS**。首次采样器缺新增生态计数，独立补一段 30.023 s。1435 实绘帧，47.80 FPS，P95 22.873 ms / P99 23.714 ms / 最大 25.327 ms。63 活动块、20 可见块、226 待处理、15 蟹和 33 水母挂载，父层处于室内隐藏预算。计数中的 visible 是生物局部属性，实际父节点隐藏。G20.1 雨夜 49.80 FPS / 21.306 ms，补样 P95 仅比门槛低 0.139 ms，保留余量收窄风险。两轮均插电且 AC lowpowermode=0，没有调低画质或关闭生态。晴天跨区与旧基线接近，但最长帧 89.126 ms，高于旧 49.677 ms，记录后续观察，不从单次峰值归因。[补样原始数据](evidence/te-g21/qa-rain-final.json.gz)
+- **遗留**。两段雨夜均为 7 Texture RID / 23 ObjectDB 退出告警，退出清理继续 FAIL。晴天路线退出记录 7 Texture RID。RENDER-JITTER-01 继续 OPEN / INTERMITTENT，根因 UNKNOWN，本轮观察未复现，F8 入口保留。无人工最终音画签收，未启动 G22。
+- **真实店内兑换 PASS**。从主线隔离档另复制一份，原生窗口按 F9 恢复，键鼠从返岸点走入杂货铺，面对柜台按 E，再点击 2 值兑换按钮。蟹库存 1→0，陶杯 1→2，手记 2 与再生代次 2 保持。[店内实操记录](evidence/te-g21/qa-shop.json.gz)
+- **复跑入口**。原命令加 `--script "$PWD/tools/godot/g21/qa.gd"`（放在 `--` 前），并提供 `--out-dir /tmp/g21qa/sea --g10-qa-slot /tmp/g21qa/sea/slot.json`。正常路线从空槽开始。另复制隔离档后使用 `--qa-mode reload` 或 `--qa-mode shop`，默认对照使用空槽、去掉 `--g20-coast` 并用 `--qa-mode default`。雨夜脚本 `tools/godot/g21/qa_rain.gd` 使用带猫及自购亮灯存档。测试代码与原生生产源码相互独立。

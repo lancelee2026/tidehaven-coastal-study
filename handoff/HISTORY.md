@@ -79,3 +79,4 @@ art/ 合计 887,883,078 字节，最大十项
 - [G17 开发四张实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/babc4797bd33b960cc9b8532209da2edcd44ec6e/handoff/screenshots/te-g17) 已匿名逐字节核对。独立 QA 取代当前开发图，历史图从固定提交读取。
 - [G18 开发检查点的四张原生图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/8e57406f70bdbbacb13221fbdc610e9a0f299712/handoff/screenshots/te-g18) 已匿名逐字节核对。独立 QA 用同一目录交付新实拍。
 - [G19 开发检查点五张原生和 Web 图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/2cd1b8bae6bb068bbfb6dd634a5230f16e9bcc9f/handoff/screenshots/te-g19) 已匿名逐字节核对。保留初版岸线失效与原 Web 图，其他开发视角从固定提交恢复。
+- [G21 开发交接原始媒体](https://github.com/lancelee2026/tidehaven-coastal-study/tree/c1f3a6322423ebd56d9e9741942b0d6c393d65a8/handoff/screenshots/te-g21) 五张图及开发视频和音频已逐字节回读。独立 QA 复用开发水母近照及 Master 混音，其余开发图保存在固定提交。

@@ -1,7 +1,7 @@
 {
   "task": "TE-G21-REEF-LIFE-RECOVERY",
-  "status": "READY_FOR_QA",
-  "role": "development",
+  "status": "PARTIAL",
+  "role": "independent_qa",
   "branch": "te-g21/reef-life-recovery",
   "baseG20_1Local": "c13faaa3c5c845f18d52448538167e5413732374",
   "baseG20_1Public": "7bc61f2c75f14a2db8694bf2385c1d71a3c1c336",
@@ -12,22 +12,23 @@
   "playtestDiagnosticF8": "godot --path godot --resolution 1920x1080 --script tools/godot/g20/diag_live_capture.gd -- --world town --g20-coast --g12-space --quality medium --upsampling fsr2-77",
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77 (1478x831 -> 1920x1080)",
   "gates": {
-    "mudflatCrabAnatomyGaitBehaviorCatchSave": "PASS",
-    "moonJellyAnatomyPulsationObservationOnly": "PASS",
-    "shallowSeagrassRepresentativeZone": "PASS",
-    "scubaAudioOptionalDefaultOffAndMixCapture": "PASS",
-    "g18DefaultFallbackUncontaminated": "PASS",
-    "formal30sPerformanceQA": "NOT_RUN",
+    "realCaptureAndRegeneration": "PASS",
+    "exchangeAndCrossProcessLoad": "PASS",
+    "defaultIsolation": "PASS",
+    "twoTripLifeCycle": "PASS",
+    "historicalAssetLineage": "PASS",
+    "historicalFullExperience": "PARTIAL",
+    "independentRockAvoidance": "PARTIAL",
+    "nearJellyNonCapture": "NOT_RUN",
+    "scubaTechnicalSwitch": "PASS",
     "humanAudioListeningSignoff": "NOT_RUN",
     "humanVisualFinalSignoff": "NOT_RUN",
+    "sunnyUnderwater30s": "PASS",
+    "rainCottage30s": "PASS",
+    "exitResources": "FAIL",
     "intermittentAlternatingJitter": "NOT_REPRODUCED",
-    "g18Exit": "FAIL",
     "windows": "NOT_RUN",
-    "native": "NOT_RUN",
-    "indoorG21VisibilityDev": "PASS",
-    "indoorDrawCallDelta": "NOT_RUN",
-    "crabSaveCrossProcessTargeted": "PASS",
-    "independentQA": "NOT_RUN"
+    "native": "NOT_RUN"
   },
   "openIntermittentDefects": [
     {
@@ -46,11 +47,11 @@
     "note": "Prior dev reported Battery / Low Power Mode. 24.1 and 25.54 FPS short samples only; no matched causal A/B. At takeover pmset showed AC, 93% discharging, AC lowpowermode=0. Formal 30s gates NOT_RUN."
   },
   "screenshots": [
-    "screenshots/te-g21/01_mudflat_crab_closeup.jpg",
-    "screenshots/te-g21/02_mudflat_crab_defense_flee.jpg",
     "screenshots/te-g21/03_moon_jellies_pelagic.jpg",
-    "screenshots/te-g21/04_shallow_reef_ecosystem.jpg",
-    "screenshots/te-g21/05_rain_night_cottage_budget.jpg"
+    "screenshots/te-g21/qa-crab-catch.jpg",
+    "screenshots/te-g21/qa-deep-route.jpg",
+    "screenshots/te-g21/qa-journal.jpg",
+    "screenshots/te-g21/qa-rain-cottage.jpg"
   ],
   "motionClip": "evidence/te-g21/g21_life_motion_clip.mp4",
   "audioMixSample": "evidence/te-g21/g21_audio_mix_sample.mp3",
@@ -61,5 +62,9 @@
   "evidenceDir": "evidence/te-g21",
   "sourceCommit": "3243353f80b004c91059edca125f37a9d15dc4d6",
   "publicSource": "887ef91416b429da35aae4e17a852b422eab0e38",
-  "crabSaveClosureEvidence": "evidence/te-g21/closure_save_smoke.json"
+  "crabSaveClosureEvidence": "evidence/te-g21/closure_save_smoke.json",
+  "devHandoffPublic": "c1f3a6322423ebd56d9e9741942b0d6c393d65a8",
+  "qaScript": "tools/godot/g21/qa.gd",
+  "qaRainScript": "tools/godot/g21/qa_rain.gd",
+  "qaMotionClip": "evidence/te-g21/qa-input-motion.mp4"
 }
