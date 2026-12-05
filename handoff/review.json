@@ -10,6 +10,7 @@
   "playtestOptIn": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77",
   "playtestSlice": "godot --path godot --resolution 1280x720 res://experiments/g20/coast_slice.tscn",
   "playtestDefaultFallback": "godot --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77",
+  "playtestDiagnosticF8": "godot --path godot --resolution 1920x1080 --script tools/godot/g20/diag_live_capture.gd -- --world town --g20-coast --upsampling fsr2-77",
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77 (1478x831 -> 1920x1080)",
   "gates": {
     "official30sCrossZonePerf": "PASS",
@@ -20,11 +21,23 @@
     "gameplayContractsAndCrossProcessRelaunch": "PASS",
     "underwaterSeamAndSWCoast": "PASS",
     "northPelicanPointSeam": "PARTIAL",
+    "intermittentAlternatingJitter": "NOT_REPRODUCED",
     "g18Exit": "FAIL",
     "windows": "NOT_RUN",
     "native": "NOT_RUN",
     "ownerSignoff": "NOT_RUN"
   },
+  "openIntermittentDefects": [
+    {
+      "id": "RENDER-JITTER-01",
+      "severity": "P0",
+      "status": "OPEN / INTERMITTENT",
+      "rootCause": "UNKNOWN",
+      "reproduction": "NOT_REPRODUCED",
+      "diagnosticScript": "tools/godot/g20/diag_live_capture.gd",
+      "summary": "Owner observed high-frequency alternating perspective jitter on sea surface/underwater (2 phone clips). 70+ automated GPU ring-buffer cases and owner F8 manual playtest did not reproduce. Preserved F8 live capture tool in repo; do not mark FIXED or PASS."
+    }
+  ],
   "metrics": {
     "officialCrossZone30s": { "fps": 59.94, "p95Ms": 18.909, "p99Ms": 20.910, "maxMs": 49.677, "loads": 85, "drawnFrames": 1797 },
     "officialRainNightCottage30s": { "fps": 49.80, "p95Ms": 21.306, "p99Ms": 22.009, "maxMs": 25.815, "panelFrames": 0 },
@@ -38,5 +51,6 @@
     "screenshots/te-g20-1/05-cottage-rain-night-window.jpg"
   ],
   "qaHarness": "tools/godot/g20/qa.gd",
+  "diagnosticTool": "tools/godot/g20/diag_live_capture.gd",
   "evidenceDir": "evidence/te-g20-1"
 }
