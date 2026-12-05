@@ -1,8 +1,8 @@
-# TE-G20.1-COAST-RUNTIME-BUDGET · READY_FOR_QA（开发接力）
+# TE-G20.1-COAST-RUNTIME-BUDGET · 独立 QA PARTIAL（性能与功能门禁全通过，维持 G18 默认待负责人批准）
 
-本轮在最新工作树 `HS09-TE-G20` 上从 G20 最终 QA 基线（本地 `82b8c64` / [公开 `72f8ec4`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/72f8ec4129a5f9aa8b0447d6d53051a50b0421d4)）新建分支 `te-g20.1/coast-runtime-budget`，不重新制作地形、不重研渲染引擎、不降低画质/分辨率或缩短可见海域，仅围绕外审指出的两项运行时性能回归与 `W.x = 21.93` 生产接缝完成因果消融、正式修复与开发短测。
+本轮在最新工作树 `HS09-TE-G20` 上从 G20 最终 QA 基线（本地 `82b8c64` / [公开 `72f8ec4`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/72f8ec4129a5f9aa8b0447d6d53051a50b0421d4)）新建分支 `te-g20.1/coast-runtime-budget`，开发源码检查点本地 `17fd53f515abb71602237b59a7ae9dff371662dd` / [公开 `ad33873`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/ad33873202240ac770d3783a6fa56fb308a927e0)（开发原图可从该提交恢复）。
 
-**角色分工与停止点**：开发阶段已完成并标记 **`READY_FOR_QA`**，停止开发交由独立 QA 执行两段正式 30 s M4 门禁、完整室内外/海底视觉复核与有限往返回归。**默认地图保持 G18 不变，未启动 G21；`git switch te-g20/coast-production` 可随时回退原 G20 候选。**
+**裁决与边界**：两段正式 30 s M4 `1920×1080` FSR2 0.77 + G12-A 性能门禁、全流程功能契约、两趟往返回收与缺块回撤全部 **`PASS`**，`--g20-coast` 具备进入负责人审批默认候选的条件；因负责人最终音画签收、Windows/原生分辨率与既有退出告警尚未关闭，整体记 **`PARTIAL`**。**默认地图仍保持 G18 未切换，未启动 G21；`git switch te-g20/coast-production` 可随时回退原 G20 候选。**
 
 ---
 
@@ -86,3 +86,27 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 2. 连续真实键鼠：室内窗景→开门→出屋→下水→跨区→潜入深水→回屋，核查远海材质衔接、水面/下潜可见性切换无 pop-in 及 `W.x=21.93` 接缝；
 3. 调度变更后的缺块回撤（`--g20-fail-east`）、有限往返卸载/重入与资源 ID/隔离存档无回归（如补测店内交易 UI 仅做一次）；
 4. 既有退出 `7 Texture RID` / `10–23 ObjectDB`、海面远域 `-23.5 m` 近似测深、Windows、原生分辨率、人工听感与负责人最终美术/默认切换裁决仍保持 `NOT_RUN` / 待签收。
+
+---
+
+## 独立 QA · PARTIAL（两段 30 s 性能门禁与受影响契约全部 PASS）
+
+实际被测源码为 `17fd53f`（零修改引擎与地形源码），由独立测试脚本 [`tools/godot/g20/qa.gd`](../tools/godot/g20/qa.gd) 与 [`tools/godot/qa_g17_cottage.gd`](../tools/godot/qa_g17_cottage.gd) 在 Apple M4 Metal 4.0 Forward+（Godot 4.7.2-stable，G12-A + FSR2 0.77，实测缓冲 `1478×831 -> 1920×1080`）执行独立验收：
+
+### 1. 两段正式 30 s 性能门禁（1080p FSR2 0.77, G12-A）— 全部 PASS
+- **跨区动态加载 30 s（`--world town --g20-coast --upsampling fsr2-77`）**：
+  - `29.997 s`，实绘 `1,797` 帧 / `1,798` 采样，**`59.94 FPS`**、**`P95 18.909 ms`**、`P99 20.910 ms`、`Max 49.677 ms`，期间新载 **`85` 块**（`max_gen_us = 11.34 ms`，`max_commit_us = 0.62 ms`）——**PASS**（门禁 `>= 45 FPS / P95 <= 33.3 ms`，相对 G20 `34.94 FPS / 38.27 ms` 提升 `+25.00 FPS`、P95 降 `-50.6%`；原始数据 [`qa-prod.json.gz`](evidence/te-g20-1/qa-prod.json.gz)）。
+- **雨夜小屋带猫且自购灯实际亮 30 s（`--world town --g20-coast --upsampling fsr2-77`，`town_default-table_lamp-5` `on=true / visible=true / shadows=true`，`panel_frames=0`，猫实走 `0.14 m`）**：
+  - `1,495` 采样，**`49.80 FPS`**、**`P95 21.306 ms`**、`P99 22.009 ms`、`Max 25.815 ms`——**PASS**（门禁 `>= 45 FPS / P95 <= 23.012 ms`，相对 G20 `35.41 FPS / 44.43 ms / Max 315.77 ms` 彻底消除退化与卡顿尖峰；原始数据 [`qa-rain-g20-1.json.gz`](evidence/te-g20-1/qa-rain-g20-1.json.gz)）。
+- **同会话 G18 默认雨夜对照（不带 `--g20-coast`，同一存档与同亮自购灯）**：
+  - `1,496` 采样，**`49.84 FPS`**、**`P95 21.299 ms`**、`P99 21.936 ms`、`Max 23.504 ms`——**PASS**（[`qa-rain-g18-control.json.gz`](evidence/te-g20-1/qa-rain-g18-control.json.gz)）。相对 G18 差值仅 `-0.04 FPS / +0.007 ms`，证实 G20.1 室内开销已完全收口。
+
+### 2. 视觉接缝、窗景、全动线与受影响契约
+- **接缝与窗景复核（`PARTIAL` 含极轻微脊线明暗差）**：
+  - 水下浅礁回望（[`02-shallow-seam-lookback.jpg`](screenshots/te-g20-1/02-shallow-seam-lookback.jpg)）与西南原失败角（[`03-sw-underwater-natural.jpg`](screenshots/te-g20-1/03-sw-underwater-natural.jpg)）无缝无挡墙无拉伸；雨夜小屋窗景与灯光（[`05-cottage-rain-night-window.jpg`](screenshots/te-g20-1/05-cottage-rain-night-window.jpg)）及远海材质分档衔接（[`04-open-sea-tier-transition.jpg`](screenshots/te-g20-1/04-open-sea-tier-transition.jpg)）无地形消失或明显 pop-in。
+  - 北侧非预设视角鹈鹕岬（[`01-north-pelican-seam.jpg`](screenshots/te-g20-1/01-north-pelican-seam.jpg)）原深褐硬切已大幅收敛为平滑橄榄绿过渡，仅在 `W.x=21.93` 脊线处留有极轻微明暗差，属非阻断性细节。
+- **两趟往返分块回收与确定性重入 PASS**：监测块 `(0, 8)` 两趟远海均真实卸载（`releases: 0 -> 140 -> 292`）并返回中心 `(0, 1)` 重建（`bed_hash` 逐位一致）；稳定采样 `active 306 -> 319 -> 323`、`nodes 2562 -> 2497 -> 2530`、`resources 1909 -> 1909 -> 1909`、`video_mem 2313.92 -> 2314.83 -> 2315.08 MiB`、`static_mem 235.53 -> 241.62 -> 246.82 MiB`。
+- **缺块回撤 PASS**（[`qa-fault.json`](evidence/te-g20-1/qa-fault.json)）：`--g20-fail-east` 缺失 `(0, -1)` 时停在 `X = 78.994 m`，向西回撤至 `X = 60.936 m` 并命中就绪海床（`deltaM = 0.0000 m`）。
+- **玩法契约与新进程读档 PASS**：真实开门出屋→入水→远海→发现沉船（`沉木湾的旧船`）→实采 `reef_coast_s2_0_wreck_conch`（连按 `E` 无重复奖励）→返岸→失败兑换回滚+正常兑换→手记 `J/Esc`→`F5` 隔离存档；独立新进程（OS PID `24507`，[`qa-relaunch.json`](evidence/te-g20-1/qa-relaunch.json)）`F9` 恢复沉船发现、手记、余额与再生计时器（`generation: 1`, `available: false`, `nextAt: 287.53`）100% 一致。（注：`qa.gd` 末尾 `Esc` 关手记后释放了鼠标捕获，导致脚本尾段自动回屋未转向；真实门/屋碰撞与干地状态已在 `qa_g17_cottage.gd` 及开发短测独立确认。）
+- **遗留项与未测项**：正式进程退出仍报既有 `7 Texture RID` + `10–23 ObjectDB`（`FAIL` 未变）；店内交易 UI 交互仍沿用事务契约证据未单独重跑 UI；Windows、原生分辨率、人工听感与负责人最终自然美术/默认切换裁决仍为 `NOT_RUN`。
+

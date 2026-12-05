@@ -1,0 +1,20 @@
+{
+	"beforeFailX": 61.66,
+	"blockedBeforeFailedTile": true,
+	"failedTiles": [
+		"(0, -1)"
+	],
+	"mode": "production_opt_in_fault_qa",
+	"retreatBedCheck": {
+		"collider": "Near",
+		"deltaM": 0.0,
+		"hit": true,
+		"rayY": -25.1154,
+		"surveyY": -25.1154,
+		"wx": 60.9358406066895,
+		"wz": 9.97706317901611
+	},
+	"retreatPos": "(60.93584, -0.396, 9.977063)",
+	"retreatedCleanly": true,
+	"stoppedPos": "(78.9936, -0.396, 9.998298)"
+}

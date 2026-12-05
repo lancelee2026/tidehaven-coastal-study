@@ -521,6 +521,21 @@ func _run_prod_qa() -> void:
 	for _i in 6:
 		await process_frame
 
+	# Walk back indoors into Cottage (返岸 -> 回屋) to verify return-home collision & visibility transition
+	await _move_toward_xz(player, cam, Vector3(-4.0, 1.80, 6.5), 0.75, 10.0, false)
+	await _move_toward_xz(player, cam, Vector3(-6.61, 2.40, 4.05), 0.55, 8.0, false)
+	await _move_toward_xz(player, cam, Vector3(-6.52, 2.68, 2.6), 0.45, 8.0, false)
+	await _move_toward_xz(player, cam, Vector3(-6.49, 2.68, -1.15), 0.45, 8.0, false)
+	var returned_indoors_cottage: bool = (app.worlds.town.building_at(player.global_position) == "cottage")
+	var stream_back_home := {
+		"above_water_far": stream._above_water_far,
+		"dry_inland": stream._dry_inland,
+		"visible_tiles": stream.visible_tiles_count,
+		"active_tiles": stream.active.size(),
+		"coastal_tiles": stream.coastal_tiles_count,
+		"open_sea_tiles": stream.open_sea_tiles_count
+	}
+
 	process_frame.disconnect(_observe_prod)
 
 	var ray_checks := [
@@ -557,7 +572,9 @@ func _run_prod_qa() -> void:
 			"journal_before_catch": journal_before_catch,
 			"journal_after_first": journal_after_first,
 			"journal_after_trade": app.dive_journal().duplicate(true),
-			"save_written": FileAccess.file_exists(app.session_path)
+			"save_written": FileAccess.file_exists(app.session_path),
+			"returned_indoors_cottage": returned_indoors_cottage,
+			"stream_back_home": stream_back_home
 		},
 		"round_trip_soak": {
 			"watched_tile": str(watched_id),
