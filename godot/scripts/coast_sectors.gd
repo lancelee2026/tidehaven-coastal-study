@@ -20,7 +20,6 @@ var loads := 0
 var releases := 0
 var waits := 0
 var _materials: Dictionary
-var _shore: Dictionary = {}
 var _plants: Dictionary = {}
 var _last := Vector2.INF
 var _queue: Array[String] = []
@@ -36,23 +35,6 @@ func setup(materials: Dictionary, ecology: Node3D, line: float) -> void:
 		var r: Array = cell.rect
 		cell.rect = Rect2(r[0],r[1],r[2],r[3])
 		cells[cell.id] = cell
-		# The visible coastline outlives the local physics/plant sectors.
-		# Retain only a reference to the imported bed mesh, never a second draw.
-		if cell.get("shoreline",false):
-			var pack := load(ROOT+str(cell.id)+".glb") as PackedScene
-			if pack == null:
-				continue
-			var survey := pack.instantiate()
-			var bed := survey.find_child("Bed",true,false) as MeshInstance3D
-			if bed != null:
-				var coast_mesh := MeshInstance3D.new()
-				coast_mesh.mesh = bed.mesh
-				coast_mesh.material_override = materials["ReefSand"]
-				coast_mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-				coast_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				get_parent().add_child(coast_mesh)
-				_shore[cell.id] = coast_mesh
-			survey.free()
 	for node in ecology.get_children():
 		if node is MeshInstance3D and node.material_override != null:
 			_plants[node.mesh.surface_get_material(0).resource_name] = node
@@ -112,10 +94,6 @@ func _mount(id: String, pack: PackedScene) -> void:
 		body.set_meta("sector",id)
 	var scanned: ShaderMaterial
 	for mesh in meshes:
-		if _shore.has(id) and str(mesh.name) == "Bed":
-			# Keep the imported -col body under the sector transform.
-			mesh.mesh = null
-			continue
 		var stone: bool = str(mesh.name).begins_with("Bank")
 		var hull: bool = mesh.mesh.surface_get_material(0).resource_name == "ReefTimber"
 		if hull:

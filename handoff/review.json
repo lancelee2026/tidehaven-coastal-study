@@ -1,25 +1,35 @@
 {
   "task": "TE-G18-COAST-AND-DIVE-JOURNAL",
-  "status": "READY_FOR_QA",
-  "sourceCommit": "00f8e1ab6d775feafe2f8d487a2fbcc5668531bd",
-  "terrainEvidenceSource": "88b9b03",
-  "build": "te-g18-coast-journal-01",
+  "status": "PARTIAL",
+  "sourceCommit": "9a4a1ef70cabedfc30ef4e10aa03d52d4a7a85e7",
+  "build": "te-g18-journal-g17-coast-02",
   "baseline": "37b01957c613760ea1bb4a54ac2e8834f7e3fa0a",
   "playtest": {
     "project": "godot/project.godot",
     "command": "godot --path godot --resolution 1920x1080 -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77"
   },
   "gates": {
+    "terrain": "FAIL",
+    "route": "PASS",
+    "journal": "PASS",
+    "tradeContract": "PASS",
+    "restart": "PASS",
     "oldSaveJournal": "PASS",
-    "visual": "PARTIAL",
+    "candidatePerformance": "PASS",
+    "candidateLifecycle": "PASS",
+    "failedTileRetreat": "PASS",
     "exitResources": "FAIL",
-    "independentQA": "NOT_RUN",
-    "performance": "NOT_RUN"
+    "fallbackPerformance": "NOT_RUN",
+    "manualAudio": "NOT_RUN",
+    "ownerSignoff": "NOT_RUN"
   },
   "screenshots": [
     "screenshots/te-g18/apron-west.jpg",
     "screenshots/te-g18/apron.jpg",
     "screenshots/te-g18/journal.jpg",
+    "screenshots/te-g18/oblique.jpg",
     "screenshots/te-g18/surface.jpg"
-  ]
+  ],
+  "candidateEvidenceSource": "00f8e1ab6d775feafe2f8d487a2fbcc5668531bd",
+  "candidateBuild": "te-g18-coast-journal-01"
 }

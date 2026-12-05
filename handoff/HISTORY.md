@@ -77,3 +77,4 @@ art/ 合计 887,883,078 字节，最大十项
 - [G16 独立 QA 五张实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/492a155c377d5f804f151ca528b54bb9db555576/handoff/screenshots/te-g16) 已匿名逐字节核对，开发 G17 时移出当前树 2,036,283 字节。G16 原始 QA 数值继续留存。
 
 - [G17 开发四张实机图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/babc4797bd33b960cc9b8532209da2edcd44ec6e/handoff/screenshots/te-g17) 已匿名逐字节核对。独立 QA 取代当前开发图，历史图从固定提交读取。
+- [G18 开发检查点的四张原生图](https://github.com/lancelee2026/tidehaven-coastal-study/tree/8e57406f70bdbbacb13221fbdc610e9a0f299712/handoff/screenshots/te-g18) 已匿名逐字节核对。独立 QA 用同一目录交付新实拍。

@@ -5,7 +5,6 @@ func _smoke() -> void:
 	await _tap(KEY_F9)
 	await _settle(2.0)
 	var coast = game.worlds.reef_water.coast
-	evidence["shore_meshes"] = coast._shore.size()
 	evidence["mounted"] = coast.active.keys()
 	evidence["journal"] = game.dive_journal()
 	await _tap(KEY_J)

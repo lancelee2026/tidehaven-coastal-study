@@ -38,4 +38,4 @@
 
 [TE-G17 沉船探索一期](../handoff/TE-G17_RESUME.md) 独立 QA 完成，整体 PARTIAL，正式美术待评审。恢复历史沉船外部、岸架接续、一次发现及三处可再生资源。沉船舱内、旧日志、水肺、章鱼洞及剩余历史物种仍属后续。
 
-[TE-G18](../handoff/TE-G18_RESUME.md) READY_FOR_QA。WORLD-REEF P0 原 G17 岸架 FAIL 保留，新坡与常驻岸线待多方向复核。PLAY-CATCH P0 水下手记读取有效代次与发现，旧档显示通过，交易后回看及再生待测。远端折线、失败回撤、退出资源及原有延期项仍开放。可选水肺和更多物种须另获批准。
+[TE-G18](../handoff/TE-G18_RESUME.md) 独立 QA PARTIAL。WORLD-REEF P0 自然接续 FAIL，候选原朝向右侧仍见床面硬截，已回退 G17 地形并暂停扩张。PLAY-CATCH 手记通过两代实采、重复拒绝、兑换保留、旧档与重启。退出资源告警及原有延期项继续开放。
