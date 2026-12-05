@@ -1,0 +1,69 @@
+{
+	"checks": [
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": 0.026,
+			"surveyY": 0.0261,
+			"wx": 4.0,
+			"wz": 10.0
+		},
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": -0.1997,
+			"surveyY": -0.1997,
+			"wx": 14.0,
+			"wz": -18.0
+		},
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": -1.0794,
+			"surveyY": -1.0794,
+			"wx": 21.93,
+			"wz": 10.0
+		},
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": -2.9941,
+			"surveyY": -2.9941,
+			"wx": 34.0,
+			"wz": 10.0
+		},
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": -9.4285,
+			"surveyY": -9.4285,
+			"wx": 38.0,
+			"wz": 48.0
+		},
+		{
+			"collider": "Near",
+			"deltaM": 0.0,
+			"hit": true,
+			"rayY": -22.9607,
+			"surveyY": -22.9607,
+			"wx": 58.0,
+			"wz": 32.0
+		}
+	],
+	"endPos": "(6.452747, -0.068256, 11.06942)",
+	"mode": "isolated_slice_qa",
+	"returnedAboveWater": false,
+	"scene": "res://experiments/g20/coast_slice.tscn",
+	"stream": {
+		"active": 323,
+		"loads": 362,
+		"near": 35,
+		"pending": 0,
+		"releases": 39
+	}
+}

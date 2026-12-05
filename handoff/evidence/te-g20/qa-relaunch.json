@@ -1,0 +1,26 @@
+{
+	"catAlive": true,
+	"conchCountRestored": 0,
+	"g20CoastMode": true,
+	"journalRestored": {
+		"counts": {
+			"reef_conch": 1
+		},
+		"sites": [
+			"沉木湾的旧船"
+		],
+		"total": 1
+	},
+	"mode": "production_opt_in_relaunch_qa",
+	"pid": 22915,
+	"playerPosRestored": "(4.094, 0.017906, 10.154)",
+	"renewableRestored": {
+		"available": false,
+		"generation": 1.0,
+		"nextAt": 280.847081666671
+	},
+	"residentsCount": 3,
+	"sessionPath": "/tmp/g20-qa/prod_loop_save.json",
+	"stonewareCupRestored": 0,
+	"wreckFactRestored": true
+}

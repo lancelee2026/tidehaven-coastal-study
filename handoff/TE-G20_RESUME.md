@@ -1,8 +1,8 @@
-# TE-G20-COAST-PRODUCTION · READY_FOR_QA（开发接力）
+# TE-G20-COAST-PRODUCTION · 独立 QA PARTIAL
 
 本轮在独立工作树 `HS09-TE-G20`（分支 `te-g20/coast-production`，基于 G19 最终提交本地 `a50c29b` / [公开 `625d4b3`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/625d4b3f6b6df9424757459f5de6a21fecc14e3d)）完成近岸人工地形生产、可编辑自然过渡带与冻结 G19 程序化远海核心的无缝合流，并提供隔离海岸切片与可回退正式试玩候选（`--g20-coast`）。
 
-**角色分工与停止点**：当前仅完成 Astra High 开发实现与最小真实输入验证，状态标记为 **`READY_FOR_QA`**，正式独立 QA（30 s 性能门禁、2–3 趟流式往返、跨进程存档重开、全角度海岸审查）交由 Sol Medium 执行。默认 G18 正式试玩入口（不带 `--g20-coast`）与冻结 G19 实验核心（`godot/experiments/g19/`）均保持原样未改。
+开发源码检查点：本地 `f910e9c8ddaca1085c9b45c297f3be6586cc9c2c` / [公开 `ba6ab2c`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/ba6ab2cbaeca8157d0ebb4c8192d905f18379c7d)（开发实机原件可从该固定提交恢复）。默认 G18 正式试玩入口（不带 `--g20-coast`）与冻结 G19 实验核心（`godot/experiments/g19/`）均保持原样未改，**本轮维持 G18 为正式默认，不切换默认地图，不启动 G21**。
 
 ---
 
@@ -100,3 +100,30 @@ python3 tools/godot/g20/build_coast_terrain.py --plot /tmp/g20-design/contour_an
   - 从水下浅礁低仰角（如 `(35.6, -2.44, 9.83)`）紧贴海床回望 `W.x = 21.93`（旧 `Ground` `0.519 m` 网格与 G20 `1.0 m` 网格接缝线）时，可见约 1 像素级细微虚线接缝（碰撞 `deltaM = 0.0000 m`，岸上视角与西南坡视角不可见），留待 QA 评估是否作为后续精修项；
   - 既有 G18 正式进程退出 `7 Texture RID` 告警未在本轮修改，维持历史基线状态；
   - Windows 实机、人工听感、猫咪/居民历史项及负责人最终自然美术签收均为 `NOT_RUN` / `PARTIAL`。
+
+---
+
+## 独立 QA · PARTIAL
+
+实际被测源码为 `f910e9c`（零修改引擎/地形源码），由独立测试脚本 [`tools/godot/g20/qa.gd`](../tools/godot/g20/qa.gd)（连续 `InputEventKey` / `InputEventMouseMotion` 驱动，含真实开门出屋路线）与既有 [`tools/godot/qa_g17_cottage.gd`](../tools/godot/qa_g17_cottage.gd) 在 Apple M4 Metal 4.0 Forward+（Godot 4.7.2-stable，G12-A + FSR2 0.77，`1478×831 -> 1920×1080`）完成独立验证。明确区分**隔离实验切片**与**可回退正式候选**证据：
+
+### 1. 隔离海岸切片（`res://experiments/g20/coast_slice.tscn`）
+- **自然海岸与非预设角度 PASS（待负责人最终美术签收）**：实跑陆地→北侧非预设岬角→海面回望海湾→西南原 G19 失败角水下→深礁谷（`13.9 m`）回望 5 角度，见 [`01-qa-slice-north-headland.jpg`](screenshots/te-g20/01-qa-slice-north-headland.jpg) 与 [`02-qa-slice-deep-triplanar.jpg`](screenshots/te-g20/02-qa-slice-deep-triplanar.jpg)。草坡/沙滩/岩岸分层自然、浪花水线贴合、扫描岸岩接地无悬空、彻底消除长段人工挡墙与深水岩石竖向 UV 拉伸。6 处跨地貌射线与同源高程查询差均为 **`0.0000 m`**，退出零告警。原始数据：[`qa-slice.json`](evidence/te-g20/qa-slice.json)。
+
+### 2. 可回退正式生产整合候选（`--world town --g20-coast --upsampling fsr2-77`）
+- **全流程玩法、历史契约与跨进程读档 PASS**：
+  - 真实开门出屋→海滩→北侧非预设沿岸→浅礁→西南水下→越过旧 G18 边界（`W.x = 182.2`）→发现沉船（`arrive:coast_wreck_point_reyes` / `沉木湾的旧船`，船体碰撞 `Wreck` 于 `-25.0335 m`）→实采历史稳定 ID `reef_coast_s2_0_wreck_conch`（连按两次 `E` 仅计 `reef_conch = 1`，无重复奖励）→返岸上陆（`water_mode = LAND`）→失败兑换原子回滚（`GRANT_ROLLED_BACK`，保留 `reef_conch = 1`）→正常兑换 `offer_stoneware_cup` 得 `decor_stoneware_cup`（手记保留 `reef_conch: 1` 与沉船发现）→`J/Esc` 手记开关→`F5` 写入隔离档 `/tmp/g20-qa/prod_loop_save.json`。
+  - **独立新进程重开验证 PASS**（OS PID `22915`，[`qa-relaunch.json`](evidence/te-g20/qa-relaunch.json)）：`F9` 恢复后沉船发现、手记、已扣海螺余额与再生状态（`generation: 1`, `available: false`, `nextAt: 280.85`）完全一致，不因世界重建产生重复奖励。
+- **两趟往返资源回收与缺块回撤 PASS**：
+  - 监测分块 `(0, 8)` 在两趟远海航行（`W.x = 182.2` 及 `W.x = 182.2, Z = 46.9`）中均真实卸载（`releases: 0 -> 90 -> 158 -> 239 -> 310`）并在返回同一中心 `(0, 1)` 后重建（新 `instance_id`，`bed_hash = 477757970` 完全一致）。
+  - 同一中心稳定采样（`origin_start -> trip1_return -> trip2_return`）：`active 324 -> 319 -> 323`、`near 36 -> 31 -> 35`、`pending 0 -> 0 -> 0`、`nodes 2580 -> 2497 -> 2530`、`resources 1909 -> 1909 -> 1909`、`video_mem 2282.80 -> 2282.83 -> 2283.08 MiB`、`static_mem 235.57 -> 241.47 -> 246.66 MiB`，无无界累积（[`qa-prod.json.gz`](evidence/te-g20/qa-prod.json.gz)）。
+  - 故障注入 `--g20-fail-east`（[`qa-fault.json`](evidence/te-g20/qa-fault.json)）：缺失分块 `(0, -1)` 前安全停在 `X = 78.999 m`，向西回撤至 `X = 60.889 m` 并命中就绪海床（`deltaM = 0.0000 m`）。
+- **生产整合海岸视觉 PARTIAL（发现非预设视角材质接缝）**：
+  - 岸边水线、浅礁回望、原西南失败角（[`04-qa-prod-sw-underwater.jpg`](screenshots/te-g20/04-qa-prod-sw-underwater.jpg)）与沉船盆地（[`05-qa-prod-wreck-discovery.jpg`](screenshots/te-g20/05-qa-prod-wreck-discovery.jpg)）自然流畅、无挡墙无拉伸。
+  - **北侧非预设视角新发现**（[`03-qa-prod-north-coast-seam.jpg`](screenshots/te-g20/03-qa-prod-north-coast-seam.jpg)）：从北侧海面回望鹈鹕岬（Pelican Point）时，沿 `W.x = 21.93` 陆上接缝可见较明显的直边色差（旧 `Ground` 浅绿草面与 G20 较深褐岩坡材质不连续）；连同水下极低仰角 `x = 21.93` 1 像素级细缝一并记为 `PARTIAL` 待后续收口。
+- **1080p FSR2 0.77 性能门禁 FAIL（`--g20-coast` 候选退化，G18 默认对照 PASS）**：
+  - **跨区流式 30 s（`--g20-coast`）**：`29.991 s`，`1,048` 采样，**`34.94 FPS`**、**`P95 38.268 ms`**、`P99 39.753 ms`、`Max 67.164 ms`（期间新载 `85` 块，`max_gen_us = 11.32 ms`，`max_commit_us = 0.39 ms`）——**未达 `>= 45 FPS / P95 <= 33.3 ms` 门禁（FAIL）**。
+  - **小屋雨夜带猫且自购灯亮 30 s（`--g20-coast`，`town_default-table_lamp-5` 实亮，`panel_frames = 0`）**：**`35.41 FPS`**、**`P95 44.426 ms`**、`P99 45.633 ms`、`Max 315.765 ms`（[`qa-rain-g20.json.gz`](evidence/te-g20/qa-rain-g20.json.gz)）——**未达 `>= 45 FPS / P95 <= 23.012 ms` 门禁（FAIL）**。
+  - **同会话 G18 默认对照（不带 `--g20-coast`，同一存档与同亮自购灯）**：**`50.41 FPS`**、**`P95 20.788 ms`**（[`qa-rain-g18-control.json.gz`](evidence/te-g20/qa-rain-g18-control.json.gz)）——**PASS**。A/B 对照实证 `-15.0 FPS / +23.6 ms P95` 退化直接源于 `--g20-coast` 常驻可见的 324 块三平面 `coast_surface.gdshader` 海床分块与完整小镇/小屋灯光并发提交，属架构/着色器分档问题，按分工交回开发与外审评估（后续可对远海分块回退轻量单面 `reef_substrate.gdshader` 并在室内/陆上按需裁切水下分块）。
+- **退出告警与未测项**：正式进程退出仍报既有 `7 Texture RID` + `10–23 ObjectDB`（`FAIL` 未变）；Windows、原生渲染比例、人工听感与负责人最终自然美术签收仍为 `NOT_RUN`。
+
