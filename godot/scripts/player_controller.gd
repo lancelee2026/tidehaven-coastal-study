@@ -388,11 +388,11 @@ func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
 		water_notice = "潜游 · 空格上浮 · Ctrl 下潜" if submerged else "海面 · Ctrl 潜入"
 	head.position.y = move_toward(head.position.y, 0.66, delta * 4.5)
 	velocity = velocity.lerp(target, 1.0 - exp(-delta * 7.5))
-	if not reef.coast.passage_ready(global_position + velocity * delta, global_position):
+	if not reef.passage_ready(global_position + velocity * delta, global_position):
 		velocity = Vector3.UP * maxf(0.0, velocity.y)
 		if velocity.y > 0.0:
 			move_and_collide(velocity * delta)
-		water_notice = "正在载入海床" if reef.coast.failed.is_empty() else "海床加载失败 · 空格上浮，沿原路退回浅礁"
+		water_notice = "正在载入海床" if not reef.has_failed_tiles() else "海床加载失败 · 空格上浮，沿原路退回浅礁"
 		return true
 	move_and_slide()
 	return true

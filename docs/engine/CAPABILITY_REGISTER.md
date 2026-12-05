@@ -163,3 +163,7 @@ G15 独立实机验证活扇贝与冠螺共同进入 3 值兑换、跨进程恢�
 [TE-G18](../../handoff/TE-G18_RESUME.md) 独立 QA PARTIAL。WORLD-REEF P0 自然接续 FAIL，候选原朝向右侧仍见床面硬截，已回退 G17 地形并暂停扩张。PLAY-CATCH 手记通过两代实采、重复拒绝、兑换保留、旧档与重启。退出资源告警及原有延期项继续开放。
 
 [G19 隔离世界核心](../../handoff/TE-G19_RESUME.md) 独立 QA PARTIAL。bluetime 72c124f 海床算法、两向扩展、分块及生态重建通过。tidehaven 95d766b 的岸线锚点通过，侧向陡壁导致自然岸线 FAIL。正式试玩继续沿用 G18 回退版 520a162，暂停正式整合。
+
+## TE-G20 海岸地形制作与可回退世界整合
+
+[TE-G20 开发接力](../../handoff/TE-G20_RESUME.md) **READY_FOR_QA**（开发阶段已完成，独立 QA 未执行）。冻结 G19 远海核心不动，新增可逆坐标桥（`coast_coords.gd`）、可编辑 EDT 海岸高程/材质源（`coast_design.json` + `build_coast_terrain.py` -> `coast_height.bin`/`coast_mask.bin`）、多材质三平面海岸着色器（`coast_surface.gdshader` + `reef_substrate.gdshader` 去拉伸）、14 处 5 点接地扫描岸岩与统一流式世界（`coast_world_stream.gd`）。外圈接缝误差 `0.000000 m`，7 处建筑/码头锚点误差 `<= 1.01 cm`，9 处水下采样点误差 `<= 1.30 cm`。隔离切片与 `--g20-coast` 可回退生产候选开发冒烟通过（保留 G18 默认与 `tidehaven_save_v2.json` 零改动）；正式 30 s 性能、多趟内存驻留、跨进程存档与独立全角度海岸验收交 Sol Medium QA。

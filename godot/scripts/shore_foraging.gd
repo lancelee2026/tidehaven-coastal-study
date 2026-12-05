@@ -85,8 +85,10 @@ func _load_sfx_safe(player_node: AudioStreamPlayer, res_path: String) -> void:
 
 func clear_all() -> void:
 	if is_instance_valid(_stream):
-		_stream.sector_mounted.disconnect(_mount_stream_resources)
-		_stream.sector_removing.disconnect(_forget_stream_resources)
+		if _stream.sector_mounted.is_connected(_mount_stream_resources):
+			_stream.sector_mounted.disconnect(_mount_stream_resources)
+		if _stream.sector_removing.is_connected(_forget_stream_resources):
+			_stream.sector_removing.disconnect(_forget_stream_resources)
 		for rec in forage_nodes:
 			if rec.has("sector") and is_instance_valid(rec.node):
 				rec.node.queue_free()
@@ -199,13 +201,19 @@ func _mount_reef_foraging() -> void:
 	for spec in reef.survey["spawns"]:
 		_register_reef_resource(spec,self)
 	_stream = reef.coast
-	_stream.sector_mounted.connect(_mount_stream_resources)
-	_stream.sector_removing.connect(_forget_stream_resources)
-	for id in _stream.cells:
-		for spec in _stream.cells[id].get("forage",[]):
-			_stream_specs[spec.id] = {"pos":reef.vector(spec.at),"renewal":reef.survey.renewal}
-	for id in _stream.active:
-		_mount_stream_resources(id,_stream.active[id].node)
+	if reef.g20_coast_mode:
+		# Opt-in G20 mode preserves all historical coast.json stable forage IDs & renewal without mounting legacy s0..s8 GLB beds!
+		for id in _stream.cells:
+			for spec in _stream.cells[id].get("forage", []):
+				_register_reef_resource(spec, self)
+	else:
+		_stream.sector_mounted.connect(_mount_stream_resources)
+		_stream.sector_removing.connect(_forget_stream_resources)
+		for id in _stream.cells:
+			for spec in _stream.cells[id].get("forage",[]):
+				_stream_specs[spec.id] = {"pos":reef.vector(spec.at),"renewal":reef.survey.renewal}
+		for id in _stream.active:
+			_mount_stream_resources(id,_stream.active[id].node)
 	refresh_forage_visibility()
 
 func _mount_stream_resources(id: String, node: Node3D) -> void:

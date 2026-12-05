@@ -1,5 +1,5 @@
-# TE-G19 · PARTIAL
+# TE-G20 · READY_FOR_QA（开发接力）
 
-历史算法复现、两向远海生成与碰撞、两趟卸载重建和实验跨区性能通过。跨区实测 59.52 FPS / P95 19.84 ms。G18 回退正式雨夜基线单独补测，48.18 FPS / P95 22.19 ms，通过。岸线水下侧向仍有陡壁，岸线自然品质 FAIL。正式工程隔离通过，G18 退出告警保留。
+冻结 G19 远海核心，新增可逆坐标桥、可编辑近岸等高/材质源（外圈误差 0 m、小镇锚点 <= 1.01 cm、9 处水下点 <= 1.30 cm）、多材质三平面海岸与 14 处接地扫描岩，消除西南直立挡墙与深水岩石竖向拉伸。提供隔离切片及 `--g20-coast` 可回退生产候选（默认 G18 与用户档零改动）。开发最小实机冒烟通过，30 s 性能、多趟往返、跨进程存档与全角度海岸审查交 Sol Medium 独立 QA。
 
-[试玩与独立 QA](TE-G19_RESUME.md) · [原始数据](evidence/te-g19) · [实机](screenshots/te-g19)
+[开发接力](TE-G20_RESUME.md) · [等高与剖面](../docs/terrain/te-g20-contour-and-profiles.jpg) · [原始数据](evidence/te-g20/development.json) · [实机](screenshots/te-g20)

@@ -8,6 +8,7 @@ render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
 uniform sampler2D heights : filter_nearest, repeat_disable;
 uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
 uniform vec4 survey = vec4(-24.0, -24.0, 14.0, 26.0);
+uniform float outside_bed_y = -5.0;
 uniform float reef_seam_x = 10000.0;
 uniform vec4 dry_hull = vec4(0.0);
 uniform float waterline_y = 0.034;
@@ -55,7 +56,7 @@ float bed_height(vec2 world_xz) {
 	vec2 edge = min(point - survey.xy, survey.zw - point);
 	float inside = min(edge.x, edge.y);
 	if (inside < 0.0) {
-		return -5.0;
+		return outside_bed_y;
 	}
 	ivec2 sz = textureSize(heights, 0);
 	vec2 g = clamp((point - survey.xy) / span * vec2(sz - ivec2(1)), vec2(0.0), vec2(sz - ivec2(1)) - vec2(0.001));
@@ -66,7 +67,7 @@ float bed_height(vec2 world_xz) {
 	float c = texelFetch(heights, i + ivec2(1, 1), 0).r;
 	float d = texelFetch(heights, i + ivec2(0, 1), 0).r;
 	float h = a + (f.x >= f.y ? f.x * (b - a) + f.y * (c - b) : f.x * (c - d) + f.y * (d - a));
-	return mix(-5.0, h, smoothstep(0.0, 4.0, inside));
+	return mix(outside_bed_y, h, smoothstep(0.0, 4.0, inside));
 }
 
 vec3 eval_sky_radiance(vec3 dir, float blur_amt) {

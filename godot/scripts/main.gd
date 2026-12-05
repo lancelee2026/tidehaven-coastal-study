@@ -159,6 +159,7 @@ func _ready() -> void:
 		elif args[i] == "--cat" and i + 1 < args.size(): cat_enabled = (args[i + 1].to_lower() != "off")
 		elif args[i] == "--dev-tools": dev_tools_enabled = true
 		elif args[i] == "--qa-bridge": qa_bridge_enabled = true
+		elif args[i] == "--g20-coast": worlds.g20_coast_enabled = true
 
 	play_story = run_mode == "interactive" and not OS.has_feature("web")
 	if start_world == "":
@@ -167,6 +168,9 @@ func _ready() -> void:
 		session_path = "user://g08_validation_save.json"
 	elif run_mode.begins_with("g07_"):
 		session_path = "user://g07_validation_save.json"
+	elif worlds.g20_coast_enabled and session_path == SAVE_V2_PATH:
+		# Opt-in G20 production candidate NEVER overwrites formal G18 user save!
+		session_path = "user://tidehaven_g20_candidate_save.json"
 	qa_bridge_enabled = qa_bridge_enabled or OS.has_feature("qa_bridge")
 	worlds.reef_enabled = not (OS.is_debug_build() and args.has("--g08-no-reef"))
 	residents = ResidentLife.new()
@@ -401,7 +405,7 @@ func _process(delta: float) -> void:
 		worlds.reef_water.update_view(delta, player.camera, lighting)
 		water_mix = worlds.reef_water.water_blend
 		if life_ui != null and player.water_mode == player.WaterMode.SUBMERGED and not life_ui.any_panel_open() and Engine.get_process_frames()%12 == 0:
-			var site: Dictionary = worlds.reef_water.coast.discovery_near(player.camera.global_position)
+			var site: Dictionary = worlds.reef_water.discovery_near(player.camera.global_position)
 			if not site.is_empty() and not residents.story.facts.has("arrive:"+site.id):
 				residents.story.record("arrive",site.id)
 				life_ui.show_toast("发现 · "+site.title+"   J 查看潜海手记",3.5)

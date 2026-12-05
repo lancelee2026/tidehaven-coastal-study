@@ -7,8 +7,28 @@ uniform sampler2D relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 material_tint = vec3(1.0);
 uniform bool stone = false;
 uniform bool recovered_optics = true;
+uniform bool triplanar_stone = true;
+uniform float stone_world_scale = 0.28;
 varying vec3 world_point;
 varying vec3 world_normal;
+
+vec3 sample_triplanar_color(sampler2D tex, vec3 wp, vec3 wn, float sc) {
+	vec3 w = pow(abs(wn), vec3(4.0));
+	w /= max(w.x + w.y + w.z, 1e-5);
+	vec3 cx = texture(tex, wp.zy * sc).rgb;
+	vec3 cy = texture(tex, wp.xz * sc).rgb;
+	vec3 cz = texture(tex, wp.xy * sc).rgb;
+	return cx * w.x + cy * w.y + cz * w.z;
+}
+
+vec2 sample_triplanar_rg(sampler2D tex, vec3 wp, vec3 wn, float sc) {
+	vec3 w = pow(abs(wn), vec3(4.0));
+	w /= max(w.x + w.y + w.z, 1e-5);
+	vec2 cx = texture(tex, wp.zy * sc).rg;
+	vec2 cy = texture(tex, wp.xz * sc).rg;
+	vec2 cz = texture(tex, wp.xy * sc).rg;
+	return cx * w.x + cy * w.y + cz * w.z;
+}
 
 void vertex() {
 	world_point = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -16,12 +36,18 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 base = texture(substrate, UV).rgb;
-	float focus = reef_sunlight(world_point, normalize(world_normal));
+	vec3 wn = normalize(world_normal);
+	bool use_tri = stone && triplanar_stone;
+	vec3 base = use_tri
+		? sample_triplanar_color(substrate, world_point, wn, stone_world_scale)
+		: texture(substrate, UV).rgb;
+	float focus = reef_sunlight(world_point, wn);
 	float roughness = 0.82;
 	if (recovered_optics) {
 		// The archive packs linear height and roughness in R and G.
-		vec2 physical = texture(relief, UV).rg;
+		vec2 physical = use_tri
+			? sample_triplanar_rg(relief, world_point, wn, stone_world_scale)
+			: texture(relief, UV).rg;
 		// Use the same historical texture in a second, rotated world-space
 		// projection on the bed. Break up stripes following the mesh UVs.
 		vec2 sediment_uv = vec2(dot(world_point.xz, vec2(0.42, 0.21)),

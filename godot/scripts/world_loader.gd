@@ -30,6 +30,7 @@ var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
 var reef_enabled := true
+var g20_coast_enabled := false
 const SpaceBudget := preload("res://scripts/space_render_budget.gd")
 var space_budget: SpaceBudget
 const TownScript = preload("res://scripts/coastal_town.gd")
@@ -247,8 +248,9 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 
 	if reef_enabled:
 		var reef_candidate = ReefWaterScript.new()
+		reef_candidate.g20_coast_mode = g20_coast_enabled
 		bld_root.add_child(reef_candidate)
-		if reef_candidate.setup():
+		if reef_candidate.setup(lighting):
 			reef_water = reef_candidate
 		else:
 			reef_candidate.queue_free()
@@ -432,6 +434,9 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 	bld_root.add_child(rbody)
 
 func sample_bed_height(wx: float, wz: float) -> float:
+	if g20_coast_enabled and reef_water != null and reef_water.g20_stream != null:
+		if wx > float(reef_water.survey["seamX"]) or wz < -71.0 or wz > 38.0:
+			return reef_water.g20_stream.sample_world_height(wx, wz)
 	if height_samples.is_empty() or height_grid.size() < 6:
 		return 1.0
 	var bx = wx
@@ -540,13 +545,16 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 		sm.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 
 	# Upload raw float32 bathymetry directly to GPU FORMAT_RF texture
-	var hpath = str(terr["heightFile"])
-	if FileAccess.file_exists(hpath):
-		var raw = FileAccess.get_file_as_bytes(hpath)
-		if raw.size() == nx * ny * 4:
-			var himg = Image.create_from_data(nx, ny, false, Image.FORMAT_RF, raw)
-			var htex = ImageTexture.create_from_image(himg)
-			sm.set_shader_parameter("heights", htex)
+	if g20_coast_enabled and reef_water != null and reef_water.g20_stream != null:
+		reef_water.g20_stream.apply_bathymetry_to_ocean(sm)
+	else:
+		var hpath = str(terr["heightFile"])
+		if FileAccess.file_exists(hpath):
+			var raw = FileAccess.get_file_as_bytes(hpath)
+			if raw.size() == nx * ny * 4:
+				var himg = Image.create_from_data(nx, ny, false, Image.FORMAT_RF, raw)
+				var htex = ImageTexture.create_from_image(himg)
+				sm.set_shader_parameter("heights", htex)
 
 	var rtex = _load_tex_safe("res://assets/textures/wind-waves.png")
 	if rtex != null:
@@ -587,7 +595,9 @@ func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
 		if node is MeshInstance3D and node.mesh != null:
 			var nm_low = node.name.to_lower()
 			if reef_water != null and "far meadow" in nm_low:
-				reef_water.join_apron(node)
+				reef_water.join_apron(node, false)
+			elif reef_water != null and g20_coast_enabled and "cove and intertidal" in nm_low:
+				reef_water.join_apron(node, true)
 			var scount = node.mesh.get_surface_count()
 			for si in range(scount):
 				var smat = node.get_active_material(si)

@@ -1,0 +1,102 @@
+# TE-G20-COAST-PRODUCTION · READY_FOR_QA（开发接力）
+
+本轮在独立工作树 `HS09-TE-G20`（分支 `te-g20/coast-production`，基于 G19 最终提交本地 `a50c29b` / [公开 `625d4b3`](https://github.com/lancelee2026/tidehaven-coastal-study/commit/625d4b3f6b6df9424757459f5de6a21fecc14e3d)）完成近岸人工地形生产、可编辑自然过渡带与冻结 G19 程序化远海核心的无缝合流，并提供隔离海岸切片与可回退正式试玩候选（`--g20-coast`）。
+
+**角色分工与停止点**：当前仅完成 Astra High 开发实现与最小真实输入验证，状态标记为 **`READY_FOR_QA`**，正式独立 QA（30 s 性能门禁、2–3 趟流式往返、跨进程存档重开、全角度海岸审查）交由 Sol Medium 执行。默认 G18 正式试玩入口（不带 `--g20-coast`）与冻结 G19 实验核心（`godot/experiments/g19/`）均保持原样未改。
+
+---
+
+## 启动命令
+
+从 `HS09-TE-G20` 根目录执行（Apple Silicon macOS, Godot 4.7.2-stable）：
+
+```zsh
+G=/Applications/Godot.app/Contents/MacOS/Godot
+
+# 1. 隔离 G20 海岸切片（近岸人工地形 + 扫描岩 + G19 远海无缝合流，零游戏存档）
+"$G" --path godot --resolution 1280x720 res://experiments/g20/coast_slice.tscn
+
+# 2. 可回退正式小镇 + G20 海岸候选（必须显式 --g20-coast，自动隔离至 tidehaven_g20_candidate_save.json）
+"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77
+
+# 3. G18 正式默认回退（100% 保持原样，不启用 G20）
+"$G" --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77
+
+# 4. 冻结 G19 纯海床实验（100% 保持原样）
+"$G" --path godot --resolution 1920x1080 res://experiments/g19/world.tscn
+
+# 5. 开发复跑最小真实键鼠验证（切片 + 生产候选 + G18 回退核对）
+"$G" --path godot --resolution 1280x720 --script "$PWD/tools/godot/g20/slice_smoke.gd" -- --out-dir /tmp/g20-slice-smoke
+"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g20/prod_smoke.gd" -- --world town --g20-coast --upsampling fsr2-77 --g10-qa-slot /tmp/g20-prod-smoke/qa_save.json --out-dir /tmp/g20-prod-smoke
+"$G" --path godot --resolution 1280x720 --script "$PWD/tools/godot/g20/prod_smoke.gd" -- --world town --check-g18-default --out-dir /tmp/g20-prod-smoke
+```
+
+重生成可编辑近岸地形源数据、等高图与剖面图（纯 Python 确定性构建，无隐藏手工状态）：
+
+```zsh
+python3 tools/godot/g20/build_coast_terrain.py --plot /tmp/g20-design/contour_and_profiles.png
+```
+
+---
+
+## 坐标桥接、等高图与剖面
+
+唯一可逆坐标转换实现在 [`godot/scripts/coast_coords.gd`](../godot/scripts/coast_coords.gd)（行列式 `+1`，刚体 90° 旋转+平移，零镜像）：
+
+| 坐标系 | 水面高度 `Y` | 转换关系 |
+|---|---|---|
+| 正式小镇生产世界 `W` (`ground-height.bin` / `coastal_town_01.json` / `reef-canyon-waters.json` / `coast.json`) | `0.034 m` | `W = (79.0 - R.z, R.y - 8.966, R.x + 9.2)` |
+| 冻结 G19 程序化远海 `R` (`experiments/g19/survey.gd`, 原 Web Reef Canyon) | `9.000 m` | `R = (W.z - 9.2, W.y + 8.966, 79.0 - W.x)` |
+| 历史 T01 (`95d766b:t01/geo.js`) | `0.0 m` | 原 `HOME(0,15,72)` 仅留存 G19 隔离实验，本轮不再作为正式小镇海岸母体 |
+
+- **可编辑地形源与生成产物**：[`tools/godot/g20/coast_design.json`](../tools/godot/g20/coast_design.json) + [`tools/godot/g20/build_coast_terrain.py`](../tools/godot/g20/build_coast_terrain.py) 生成 `209×177` 精对齐 G19 整米格点数据 [`godot/assets/coast_g20/coast_height.bin`](../godot/assets/coast_g20/coast_height.bin)（144 KiB）、四通道材质遮罩 [`godot/assets/coast_g20/coast_mask.bin`](../godot/assets/coast_g20/coast_mask.bin)（144 KiB，`R=岩/陡坡, G=草坡, B=碎石径, A=过渡权重`）与元数据 [`godot/assets/coast_g20/coast_meta.json`](../godot/assets/coast_g20/coast_meta.json)，覆盖正式世界 `W.x ∈ [-49, 127]`, `W.z ∈ [-102.8, 105.2]`。
+- **地形等高图与 4 条代表剖面（`P1–P4`）**：[`docs/terrain/te-g20-contour-and-profiles.jpg`](../docs/terrain/te-g20-contour-and-profiles.jpg)。采用精确 2D 欧氏距离场（EDT）从现有真实小镇岸线向外自然延展浅滩、西南/北缓坡岬角与浅礁沙道，根治旧 G17/G18/G19 在 `W.x=21` 处 `22 m` 断槽及长段直立挡墙。
+- **锚点与外圈边界精度**（见 [`handoff/evidence/te-g20/development.json`](evidence/te-g20/development.json)）：
+  - 外圈接缝误差（相对冻结 G19 `bed_vertex`）：**`0.000000 m`**（32 m 分块边界完全连续）。
+  - 全部 7 处正式小镇地标/码头/小屋锚点高差：**`0.0000–0.0101 m`**（`<= 1.01 cm`）。
+  - 全部 9 处水下稳定采样点（6 处浅礁 `reef_canyon_*` + 3 处沉船区 `reef_coast_s2_*`）高差：**`0.0000–0.0130 m`**（`<= 1.30 cm`），沉船底床 `-26.830 m`、船体 `-24.320 m`。
+
+---
+
+## 本轮改动与资产复用
+
+- **公共地形流式与单一真相源**：[`godot/scripts/coast_world_stream.gd`](../godot/scripts/coast_world_stream.gd) 复用冻结 G19 `survey.gd` + `reef-profiles.bin` + `reef-canyon-ecology.glb`，在生产世界坐标下运行 `17×17` 分块流式、2 圈同源碰撞与生态、3 圈滞回释放、工作线程数组构建与缺块回撤（`passage_ready`），并向 `coastal_ocean.gdshader` 注入同源 `177×209 FORMAT_RF` 水深图。
+- **多材质自然海岸与去拉伸岩石**：
+  - 新增 [`godot/shaders/coast_surface.gdshader`](../godot/shaders/coast_surface.gdshader)，复用既有草地/沙地/碎石径/扫描岸岩/礁砂与波面焦散图集，陡坡与岩石走世界空间三平面投影（Triplanar），消除纯砂覆盖与竖向拉伸。
+  - 升级 [`godot/shaders/reef_substrate.gdshader`](../godot/shaders/reef_substrate.gdshader) 增加 `triplanar_stone = true`，消除 G19 `north-depth.jpg` 暴露的深水岩壁竖向 UV 拉伸（默认向后兼容）。
+  - 复用 `godot/assets/town/g11a-coast-scans.glb`（Poly Haven CC0）在南/西南/北岬角嵌入 14 处扫描岸岩，采用 5 点底盘最低地表埋入（消除首版切片截图暴露的 2 处下坡边缘轻悬空）。
+- **可回退正式生产候选接入（`--g20-coast`）**：最小增量接入 `main.gd`、`world_loader.gd`、`reef_water.gd`、`player_controller.gd`、`shore_foraging.gd` 与 `coastal_ocean.gdshader`（`outside_bed_y` 默认保持 `-5.0`，仅 G20 设为 `-23.5`）。在 `--g20-coast` 下移除静态 `Bed_0..6` 与旧 `Coast_s*`，保留 13 块历史浅礁 `ReefBank_0..12`、恢复历史 `s2_0.glb` 沉船外体 `ReefTimber` 与发现手记、保留 21 处完整采集点（12 岸边 + 6 浅礁 + 3 沉船区），并自动隔离测试存档为 `user://tidehaven_g20_candidate_save.json`（不改正式用户 `tidehaven_save_v2.json`）。
+- **零新购资产、零重研渲染**：未引入第三方付费或新下载素材，未改动 GI/阴影/渲染后端与默认画质。
+
+---
+
+## 开发最小真实输入验证结果（macOS M4, Godot 4.7.2 Forward+）
+
+原始 JSON 见 [`handoff/evidence/te-g20/development.json`](evidence/te-g20/development.json)，精选 5 张实机 JPEG（总计 `1.35 MiB`，加等高图总计 `1.52 MiB`）见 [`handoff/screenshots/te-g20/`](screenshots/te-g20/)：
+
+1. **隔离海岸切片（`slice_smoke.gd`, 1280×720, 真实键鼠）**：
+   - 6 处跨地貌（陆地、潮线、浅礁、原西南失败角、西南水下缓坡、深礁谷）物理射线 vs 同源查询偏差均为 **`0.0000 m`**；
+   - 成功入水潜游并安全返回水面（`returnedAboveWater=true`）；5 点底盘埋入修复后，首版截图中的岸岩悬空已复验消除；深水岩壁三平面无竖向拉伸；进程退出零告警。
+2. **可回退生产候选（`prod_smoke.gd --world town --g20-coast --upsampling fsr2-77`, 1920×1080）**：
+   - 6 栋正式建筑、猫咪、3 名居民全部存活；`legacyStaticBedsCount=0`、`legacyCoastSectorsActive=0`、`historicalReefBanksKept=13`、`historicalWreckMounted=true`、`totalForageNodes=21`；
+   - 开放海床 4 处采样（`x=21.93` 接缝、浅礁 `(38,9.8)`、西南水下 `(32,36)`、旧 G18 边界外深海 `(196,140)`）射线与同源查询偏差均为 **`0.0000 m`**，沉船位置 `(64,60)` 命中船体 `-25.0335 m`（底床 `-26.830 m`）并触发 `沉木湾的旧船` 发现记录；
+   - 越过旧 G18 边界至 `(196, 140)` 分块就绪、返回小屋海滩陆地成功、隔离存档写出成功；累计分块 `loads=480 / releases=164 / active=316 / pending=0`；
+   - 针对生产首跑截图中发现的 `Far meadow` 西南角浅绿切块与 `s2_0` 挂载日志报错已完成单次定向修复并复测消除（`04-prod-sw-coast-natural-slope.jpg` 已无绿切块、无挡墙）。
+3. **G18 默认入口回归核对（`--world town --check-g18-default`）**：
+   - 确认 `g20CoastMode=false`、`g20StreamNull=true`、`sessionPath="user://tidehaven_save_v2.json"`、6 栋建筑 + 猫 + 3 居民 100% 沿用 G18 生产基线。
+
+---
+
+## 已知局限与交接 Sol Medium 独立 QA 清单
+
+以下项诚实标为未执行或未关闭，请 Sol Medium 独立 QA 接手核验：
+
+- **待 Sol Medium 独立 QA 执行（`NOT_RUN`）**：
+  1. `1920×1080` FSR2 0.77 正式 30 s M4 性能门禁（含新分块流式加载期间帧率/P95/P99 与小屋雨夜基线复测）；
+  2. 2–3 趟远海往返分块卸载/重建内存与 RID 驻留验证 + 缺块故障注入（`--g20-fail-east`）安全回撤验证；
+  3. `--g20-coast` 跨进程保存/重开存档验证，以及与 G18 默认入口互相切换零污染核查；
+  4. 独立多角度海岸审查（小屋门廊→海滩→浅礁回望小镇→西南/北岬角→沉船→远海）。
+- **已知残余观察项**：
+  - 从水下浅礁低仰角（如 `(35.6, -2.44, 9.83)`）紧贴海床回望 `W.x = 21.93`（旧 `Ground` `0.519 m` 网格与 G20 `1.0 m` 网格接缝线）时，可见约 1 像素级细微虚线接缝（碰撞 `deltaM = 0.0000 m`，岸上视角与西南坡视角不可见），留待 QA 评估是否作为后续精修项；
+  - 既有 G18 正式进程退出 `7 Texture RID` 告警未在本轮修改，维持历史基线状态；
+  - Windows 实机、人工听感、猫咪/居民历史项及负责人最终自然美术签收均为 `NOT_RUN` / `PARTIAL`。

@@ -9,11 +9,17 @@ const FOLIAGE_SHADER = preload("res://shaders/reef_foliage.gdshader")
 const FOCUS_ATLAS_PATH := ROOT + "wave-focus.webp"
 const TISSUE_PATH := ROOT + "living-tissue-atlas.jpg"
 const MarineLife := preload("res://scripts/reef_life.gd")
+const CoastWorldStreamScript := preload("res://scripts/coast_world_stream.gd")
+const CoastCoordsScript := preload("res://scripts/coast_coords.gd")
 
 static var collision_meshes: Dictionary = {}
 static var _packs: Array[PackedScene] = []
 
 var coast = preload("res://scripts/coast_sectors.gd").new()
+var g20_coast_mode := false
+var g20_stream: Node3D = null
+var _g20_wreck_node: Node3D = null
+var _g20_wreck_mat: ShaderMaterial = null
 var survey: Dictionary = {}
 var terrain: Node3D
 var ecology: Node3D
@@ -27,7 +33,7 @@ var underwater_env: Environment
 var _weather := ""
 var _fog_weather := ""
 
-func setup() -> bool:
+func setup(lighting_env = null) -> bool:
 	add_child(coast)
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SURVEY))
 	if not parsed is Dictionary or parsed.get("version") != 1:
@@ -56,6 +62,12 @@ func setup() -> bool:
 		var mesh_node := child as MeshInstance3D
 		if mesh_node == null or mesh_node.mesh == null:
 			continue
+		var key := str(mesh_node.name)
+		# In opt-in G20 coast mode, strip legacy static Bed_0..6 so G20+G19 streaming seabed has ZERO overlap!
+		# Keep historical ReefBank_0..12 canyon formations intact.
+		if g20_coast_mode and key.begins_with("Bed_"):
+			mesh_node.queue_free()
+			continue
 		var base := mesh_node.mesh.surface_get_material(0) as StandardMaterial3D
 		if not material_by_name.has(base.resource_name):
 			var mat := ShaderMaterial.new()
@@ -72,7 +84,6 @@ func setup() -> bool:
 			material_by_name[base.resource_name] = mat
 		mesh_node.material_override = material_by_name[base.resource_name]
 		mesh_node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		var key := str(mesh_node.name)
 		if not collision_meshes.has(key):
 			collision_meshes[key] = mesh_node.mesh.create_trimesh_shape()
 		var body := StaticBody3D.new()
@@ -122,14 +133,72 @@ func setup() -> bool:
 		if mesh_node.name.begins_with("School_"):
 			mesh_node.hide()
 	coast.setup(material_by_name, ecology, waterline())
+	if g20_coast_mode:
+		g20_stream = CoastWorldStreamScript.new()
+		g20_stream.name = "G20CoastWorldStream"
+		add_child(g20_stream)
+		if not g20_stream.setup(lighting_env, true):
+			push_error("TE-G20 CoastWorldStream failed to initialize")
+		else:
+			if OS.is_debug_build() and OS.get_cmdline_user_args().has("--g20-fail-east"):
+				g20_stream.failed[CoastCoordsScript.world_to_reef_tile(Vector3(96.0, -5.0, 10.0))] = true
+			_mount_g20_historical_wreck(focus_atlas)
 	_restore_conch()
 	marine_life = MarineLife.new()
 	ecology.add_child(marine_life)
 	marine_life.setup(self)
 	terrain.hide()
 	ecology.hide()
-	print("G07 Reef Canyon mounted: %s bank, bed and ecology nodes" % (terrain.get_child_count() + ecology.get_child_count()))
+	print("G07 Reef Canyon mounted: %s bank, bed and ecology nodes (g20_coast=%s)" % [terrain.get_child_count() + ecology.get_child_count(), str(g20_coast_mode)])
 	return true
+
+func _mount_g20_historical_wreck(focus_atlas: Texture2D) -> void:
+	## Mount ONLY the historical Point Reyes Wreck hull (ReefTimber) from s2_0.glb without legacy bed overlap!
+	var pack := ResourceLoader.load(ROOT + "coast/s2_0.glb") as PackedScene
+	if pack == null:
+		return
+	var src := pack.instantiate() as Node3D
+	_g20_wreck_node = Node3D.new()
+	_g20_wreck_node.name = "HistoricalPointReyesWreck"
+	add_child(_g20_wreck_node)
+	for mesh in src.find_children("*", "MeshInstance3D", true, false):
+		var mi := mesh as MeshInstance3D
+		if mi == null or mi.mesh == null or mi.mesh.get_surface_count() == 0:
+			continue
+		var sm := mi.mesh.surface_get_material(0)
+		if sm == null or sm.resource_name != "ReefTimber":
+			continue
+		var hull := MeshInstance3D.new()
+		hull.name = mi.name
+		hull.mesh = mi.mesh
+		var rel_xf := mi.transform
+		var par := mi.get_parent()
+		while par != null and par != src:
+			if par is Node3D:
+				rel_xf = (par as Node3D).transform * rel_xf
+			par = par.get_parent()
+		hull.transform = rel_xf
+		_g20_wreck_mat = ShaderMaterial.new()
+		_g20_wreck_mat.shader = preload("res://shaders/reef_scanned_surface.gdshader")
+		_g20_wreck_mat.set_shader_parameter("scan_color", load(ROOT + "wreck-color.webp"))
+		_g20_wreck_mat.set_shader_parameter("detail_color", load(ROOT + "wreck-timber-color.webp"))
+		_g20_wreck_mat.set_shader_parameter("detail_relief", load(ROOT + "wreck-timber-relief.jpg"))
+		_g20_wreck_mat.set_shader_parameter("focus_atlas", focus_atlas)
+		_g20_wreck_mat.set_shader_parameter("waterline", waterline())
+		hull.material_override = _g20_wreck_mat
+		hull.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		hull.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_g20_wreck_node.add_child(hull)
+		var body := StaticBody3D.new()
+		body.collision_layer = 3
+		body.collision_mask = 0
+		body.set_meta("surface_type", "terrain")
+		body.set_meta("sector", "s2_0")
+		var cs := CollisionShape3D.new()
+		cs.shape = mi.mesh.create_trimesh_shape()
+		body.add_child(cs)
+		hull.add_child(body)
+	src.free()
 
 func _exit_tree() -> void:
 	if is_instance_valid(specimens):
@@ -145,12 +214,17 @@ func vector(a: Array) -> Vector3:
 	return Vector3(float(a[0]), float(a[1]), float(a[2]))
 
 func contains(pos: Vector3) -> bool:
+	if g20_coast_mode:
+		return pos.x >= 2.0 and pos.x <= 460.0 and pos.z >= -420.0 and pos.z <= 420.0
 	var b: Array = survey["swimBounds"]
 	if coast.bounds.has_point(Vector2(pos.x,pos.z)):
 		return true
 	return pos.x >= float(b[0]) and pos.x <= float(b[2]) and pos.z >= float(b[1]) and pos.z <= float(b[3])
 
 func recovery_current(pos: Vector3) -> Vector3:
+	if g20_coast_mode:
+		var clamped := Vector3(clampf(pos.x, 3.0, 440.0), pos.y, clampf(pos.z, -400.0, 400.0))
+		return ((clamped - pos) * 1.8).limit_length(4.4)
 	var b: Array = survey["swimBounds"]
 	var nearest := Vector3(clampf(pos.x, float(b[0]) + 2.0, float(b[2]) - 2.0), pos.y,
 		clampf(pos.z, float(b[1]) + 2.0, float(b[3]) - 2.0))
@@ -160,6 +234,27 @@ func recovery_current(pos: Vector3) -> Vector3:
 	if extension.distance_squared_to(pos) < nearest.distance_squared_to(pos):
 		nearest = extension
 	return ((nearest - pos) * 2.0).limit_length(4.4)
+
+func passage_ready(pos: Vector3, origin := Vector3.INF) -> bool:
+	if g20_coast_mode and g20_stream != null:
+		return g20_stream.passage_ready(pos, origin)
+	return coast.passage_ready(pos, origin)
+
+func has_failed_tiles() -> bool:
+	if g20_coast_mode and g20_stream != null:
+		return not g20_stream.failed.is_empty()
+	return not coast.failed.is_empty()
+
+func discovery_near(pos: Vector3) -> Dictionary:
+	if g20_coast_mode:
+		for cell in coast.cells.values():
+			var site: Dictionary = cell.get("discovery", {})
+			if not site.is_empty():
+				var at: Array = site.at
+				if pos.distance_to(Vector3(at[0], at[1], at[2])) <= float(site.radius):
+					return site
+		return {}
+	return coast.discovery_near(pos)
 
 func sample_bottom(pos: Vector3, space: PhysicsDirectSpaceState3D) -> float:
 	var q := PhysicsRayQueryParameters3D.create(Vector3(pos.x, waterline() + 0.2, pos.z),
@@ -190,10 +285,11 @@ func _restore_conch() -> void:
 
 # The streamed southern terrain replaces the apron east of a source grid
 # column. Both meshes share that rim, including the original Z breakpoints.
-func join_apron(node: MeshInstance3D) -> void:
+func join_apron(node: MeshInstance3D, is_cottage_ground := false) -> void:
 	var result := ArrayMesh.new()
 	var frame := global_transform.affine_inverse() * node.global_transform
 	var inv := frame.affine_inverse()
+	var seam_x := float(survey.seamX)
 	for si in node.mesh.get_surface_count():
 		var arrays := node.mesh.surface_get_arrays(si)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
@@ -202,28 +298,47 @@ func join_apron(node: MeshInstance3D) -> void:
 		omit.resize(vertices.size())
 		for i in vertices.size():
 			var v := frame * vertices[i]
+			if g20_coast_mode:
+				if is_cottage_ground:
+					# Strip all Cottage Ground triangles strictly east of seamX (G20 seamless tiles own x >= seamX!)
+					omit[i] = 2 if v.x > seam_x + 0.005 else (1 if v.x >= seam_x - 0.005 else 0)
+					continue
+				else:
+					# Strip Far Meadow everywhere G20 sea/coast owns the terrain (east of x=-34 outside z in [-71,38], or x >= seamX anywhere!)
+					var outside_z := v.z >= 38.0 - 0.001 or v.z <= -71.0 + 0.001
+					if outside_z and v.x >= -34.0 - 0.001:
+						omit[i] = 2 if v.x > -34.0 + 0.001 else 1
+						continue
+					if v.x >= seam_x - 0.001:
+						omit[i] = 2 if v.x > seam_x + 0.001 else 1
+						continue
 			if v.z >= 38.0 - 0.001:
 				omit[i] = 2 if v.x > coast.apron_west + 0.001 else (1 if v.x >= coast.apron_west - 0.001 else 0)
 				continue
 			# Keep the G16 northern taper outside the extension.
-			var slope := smoothstep(float(survey.seamX)-3.0,34.0,v.x)
-			if v.y < waterline() and slope>0.0:
-				v.y = lerpf(v.y,-36.0,slope)
-				vertices[i] = inv*v
+			var slope := smoothstep(seam_x - 3.0, 34.0, v.x)
+			if v.y < waterline() and slope > 0.0:
+				v.y = lerpf(v.y, -36.0, slope)
+				vertices[i] = inv * v
 		var kept := PackedInt32Array()
-		for i in range(0,indices.size(),3):
+		for i in range(0, indices.size(), 3):
 			var a := indices[i]
-			var b := indices[i+1]
-			var c := indices[i+2]
-			if mini(omit[a],mini(omit[b],omit[c])) >= 1:
+			var b := indices[i + 1]
+			var c := indices[i + 2]
+			if g20_coast_mode and not is_cottage_ground:
+				if maxi(omit[a], maxi(omit[b], omit[c])) >= 2:
+					continue
+			if mini(omit[a], mini(omit[b], omit[c])) >= 1:
 				continue
 			kept.append(a)
 			kept.append(b)
 			kept.append(c)
+		if kept.is_empty():
+			continue
 		arrays[Mesh.ARRAY_VERTEX] = vertices
 		arrays[Mesh.ARRAY_INDEX] = kept
-		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-		result.surface_set_material(si,node.get_active_material(si))
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		result.surface_set_material(result.get_surface_count() - 1, node.get_active_material(si))
 	node.mesh = result
 
 func spawn_mesh(spec: Dictionary) -> Node3D:
@@ -241,8 +356,13 @@ func spawn_mesh(spec: Dictionary) -> Node3D:
 	return node
 
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
-	coast.follow(camera.global_position)
-	coast.visible = contains(camera.global_position)
+	if g20_coast_mode and g20_stream != null:
+		g20_stream.follow(camera.global_position)
+		g20_stream.visible = true
+		coast.visible = false
+	else:
+		coast.follow(camera.global_position)
+		coast.visible = contains(camera.global_position)
 	var weather: String = lighting.current_weather
 	var active: bool = contains(camera.global_position)
 	terrain.visible = active and (camera.global_position.x > float(survey["seamX"]) - 5.0 or camera.global_position.y < waterline() - 0.15)
@@ -288,7 +408,13 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 		_weather = weather
 		var solar := 1.0 if weather == "day" else (0.18 if weather == "overcast" else 0.0)
 		var toward_sun: Vector3 = lighting.sun_light.global_basis.z
-		coast.update_sun(solar,toward_sun)
+		if g20_coast_mode and g20_stream != null:
+			g20_stream.update_sun(solar, toward_sun)
+			if _g20_wreck_mat != null:
+				_g20_wreck_mat.set_shader_parameter("solar_weight", solar)
+				_g20_wreck_mat.set_shader_parameter("sun_direction", toward_sun)
+		else:
+			coast.update_sun(solar, toward_sun)
 		for mat in materials:
 			mat.set_shader_parameter("solar_weight", solar)
 			mat.set_shader_parameter("sun_direction", toward_sun)

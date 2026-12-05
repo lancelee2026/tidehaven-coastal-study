@@ -1,0 +1,298 @@
+{
+  "round": "TE-G20-COAST-PRODUCTION",
+  "role": "development_astra_high",
+  "status": "READY_FOR_QA",
+  "platform": "macOS Apple M4 (Apple9) Metal 4.0 Forward+ Godot 4.7.2-stable",
+  "coordinate_bridge": {
+    "productionWaterlineY": 0.034,
+    "g19WaterlineY": 9.0,
+    "yOffset": -8.966,
+    "reefToWorld": "W = (79.0 - R.z, R.y - 8.966, R.x + 9.2)",
+    "worldToReef": "R = (W.z - 9.2, W.y + 8.966, 79.0 - W.x)",
+    "cottageSeamX": 21.932773109243698,
+    "cottageZMin": -71.0,
+    "cottageZMax": 38.0
+  },
+  "terrain_build_summary": {
+    "grid_in_reef_coords": {
+      "rxMin": -112,
+      "rxMax": 96,
+      "rzMin": -48,
+      "rzMax": 128,
+      "nx": 209,
+      "nz": 177
+    },
+    "world_coverage": {
+      "wxMin": -49.0,
+      "wxMax": 127.0,
+      "wzMin": -102.8,
+      "wzMax": 105.2
+    },
+    "metrics": {
+      "perimeterMaxSeamErrorM": 0.0,
+      "seawardTransitionMaxSlopeDeg": 68.06,
+      "seawardTransitionMaxSlopeAtWorldXZ": [
+        10.0,
+        -91.8
+      ],
+      "wreckBedWorldY": -26.83,
+      "heightMinWorldY": -27.729,
+      "heightMaxWorldY": 7.76
+    },
+    "town_anchor_checks": {
+      "cottagePorchSteps": {
+        "cottageGroundY": 2.4177,
+        "g20Y": 2.4117,
+        "deltaM": -0.00598
+      },
+      "safeShore": {
+        "cottageGroundY": 0.1725,
+        "g20Y": 0.1826,
+        "deltaM": 0.0101
+      },
+      "cafeWharf": {
+        "cottageGroundY": 2.5079,
+        "g20Y": 2.515,
+        "deltaM": 0.00711
+      },
+      "groceryHarbor": {
+        "cottageGroundY": 2.5257,
+        "g20Y": 2.5208,
+        "deltaM": -0.00487
+      },
+      "headlandBeacon": {
+        "cottageGroundY": 4.6284,
+        "g20Y": 4.6212,
+        "deltaM": -0.00718
+      },
+      "eastWharfEnd": {
+        "cottageGroundY": -0.0568,
+        "g20Y": -0.0537,
+        "deltaM": 0.00306
+      },
+      "eastWharfDinghy": {
+        "cottageGroundY": -0.2194,
+        "g20Y": -0.2194,
+        "deltaM": -0.0
+      }
+    },
+    "spawn_checks": [
+      {
+        "id": "reef_canyon_scallop_sand_pocket_01",
+        "specY": -3.006,
+        "g20Y": -3.005,
+        "deltaM": 0.0011
+      },
+      {
+        "id": "reef_canyon_conch_01",
+        "specY": -2.975,
+        "g20Y": -2.977,
+        "deltaM": -0.0024
+      },
+      {
+        "id": "reef_canyon_cucumber_01",
+        "specY": -3.026,
+        "g20Y": -3.025,
+        "deltaM": 0.0003
+      },
+      {
+        "id": "reef_canyon_scallop_01",
+        "specY": -2.965,
+        "g20Y": -2.962,
+        "deltaM": 0.0037
+      },
+      {
+        "id": "reef_canyon_conch_02",
+        "specY": -25.035,
+        "g20Y": -25.035,
+        "deltaM": -0.0
+      },
+      {
+        "id": "reef_canyon_cucumber_02",
+        "specY": -25.325,
+        "g20Y": -25.312,
+        "deltaM": 0.013
+      },
+      {
+        "id": "reef_coast_s2_0_wreck_conch",
+        "specY": -25.675,
+        "g20Y": -25.675,
+        "deltaM": 0.0004
+      },
+      {
+        "id": "reef_coast_s2_0_wreck_scallop",
+        "specY": -26.197,
+        "g20Y": -26.197,
+        "deltaM": -0.0
+      },
+      {
+        "id": "reef_coast_s2_1_sand_scallop",
+        "specY": -22.727,
+        "g20Y": -22.727,
+        "deltaM": 0.0002
+      }
+    ],
+    "scanned_rocks_embedded_count": 14,
+    "rock_grounding_method": "5-point footprint minimum surface elevation minus max(0.38, embed*0.85)"
+  },
+  "isolated_slice_smoke": {
+    "checks": [
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": 2.3717,
+        "surveyY": 2.3717,
+        "wx": -4.5,
+        "wz": 6.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": 0.0337,
+        "surveyY": 0.0338,
+        "wx": 4.0,
+        "wz": 10.4
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -2.9921,
+        "surveyY": -2.9921,
+        "wx": 39.0,
+        "wz": 10.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -5.2723,
+        "surveyY": -5.2723,
+        "wx": 32.0,
+        "wz": 34.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -9.0162,
+        "surveyY": -9.0162,
+        "wx": 38.0,
+        "wz": 44.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -23.3324,
+        "surveyY": -23.3324,
+        "wx": 58.0,
+        "wz": 14.0
+      }
+    ],
+    "initialMs": 1811,
+    "route": {
+      "reachedShallowReef": "(37.54341, -2.589692, 9.998403)",
+      "reachedShore": "(2.783577, 0.263936, 9.770359)",
+      "returnedAboveWater": true,
+      "returnedToLand": "(3.908769, 0.053741, 10.40873)"
+    },
+    "stream": {
+      "active": 317,
+      "loads": 351,
+      "releases": 34
+    }
+  },
+  "production_opt_in_smoke": {
+    "catAlive": true,
+    "checks": [
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -1.077,
+        "surveyY": -1.077,
+        "wx": 21.93,
+        "wz": 10.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -3.005,
+        "surveyY": -3.005,
+        "wx": 38.0,
+        "wz": 9.8
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -4.7729,
+        "surveyY": -4.7729,
+        "wx": 32.0,
+        "wz": 36.0
+      },
+      {
+        "deltaM": 1.7965,
+        "hit": true,
+        "rayY": -25.0335,
+        "surveyY": -26.83,
+        "wx": 64.0,
+        "wz": 60.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -24.7859,
+        "surveyY": -24.7859,
+        "wx": 196.0,
+        "wz": 140.0
+      }
+    ],
+    "currentWorld": "town",
+    "g20CoastMode": true,
+    "historicalReefBanksKept": 13,
+    "historicalWreckMounted": true,
+    "legacyCoastSectorsActive": 0,
+    "legacyStaticBedsCount": 0,
+    "mode": "g20_opt_in_production",
+    "residentsCount": 3,
+    "route": {
+      "beyondOldG18BoundsReady": true,
+      "diveJournalSites": [
+        "沉木湾的旧船"
+      ],
+      "isolatedSaveWritten": true,
+      "returnedToShoreLand": true,
+      "shallowReefPos": "(35.60071, -2.441458, 9.830843)",
+      "wreckDiscovered": true
+    },
+    "sessionPath": "/tmp/g20-prod-smoke/qa_save.json",
+    "stream": {
+      "active": 316,
+      "loads": 480,
+      "pending": 0,
+      "releases": 164
+    },
+    "totalForageNodes": 21,
+    "townBuildings": [
+      "cottage",
+      "cafe_wharf",
+      "grocery_harbor",
+      "headland_beacon",
+      "east_wharf",
+      "east_wharf_dinghy"
+    ]
+  },
+  "g18_default_fallback_check": {
+    "buildingsCount": 6,
+    "catAlive": true,
+    "currentWorld": "town",
+    "g20CoastMode": false,
+    "g20StreamNull": true,
+    "mode": "g18_default_check",
+    "residentsCount": 3,
+    "sessionPath": "user://tidehaven_save_v2.json"
+  },
+  "not_run_left_for_qa": [
+    "30s 1080p FSR2 0.77 sustained M4 benchmark (Sol Medium QA)",
+    "2-3 round-trip chunk streaming memory/RID soak (Sol Medium QA)",
+    "Cross-process save/relaunch verification under --g20-coast and G18 fallback (Sol Medium QA)",
+    "Independent coastline visual/seam/shore-rock QA inspection (Sol Medium QA)",
+    "Windows / Linux runtime & audio device verification (NOT_RUN)"
+  ]
+}
