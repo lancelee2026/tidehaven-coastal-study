@@ -87,6 +87,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
+	stream.update_runtime_budget(camera.global_position, "day", water_weight > 0.05 or camera.global_position.y < Coords.PRODUCTION_WATERLINE + 0.65)
 	stream.follow(player.position)
 	ocean.position = Vector3(roundf(player.position.x / 8.0) * 8.0, Coords.PRODUCTION_WATERLINE, roundf(player.position.z / 8.0) * 8.0)
 	var depth := Coords.PRODUCTION_WATERLINE - camera.global_position.y

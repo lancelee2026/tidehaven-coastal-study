@@ -1,49 +1,39 @@
 {
-  "task": "TE-G20-COAST-PRODUCTION",
-  "status": "PARTIAL",
-  "role": "independent_qa_sol_medium",
-  "sourceCommit": "f910e9c8ddaca1085c9b45c297f3be6586cc9c2c",
-  "publicSource": "ba6ab2cbaeca8157d0ebb4c8192d905f18379c7d",
-  "baseG19Local": "a50c29b",
-  "baseG19Public": "625d4b3f6b6df9424757459f5de6a21fecc14e3d",
+  "task": "TE-G20.1-COAST-RUNTIME-BUDGET",
+  "status": "READY_FOR_QA",
+  "role": "development",
+  "baseG20Local": "82b8c641d41d9731e7d4a140d72611ce0574adf0",
+  "baseG20Public": "72f8ec4129a5f9aa8b0447d6d53051a50b0421d4",
   "g18FallbackPublic": "520a1625a9ed753c7d45fef9726809558f3c4b1d",
-  "playtestSlice": "godot --path godot --resolution 1280x720 res://experiments/g20/coast_slice.tscn",
   "playtestOptIn": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77",
+  "playtestSlice": "godot --path godot --resolution 1280x720 res://experiments/g20/coast_slice.tscn",
   "playtestDefaultFallback": "godot --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77",
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77 (1478x831 -> 1920x1080)",
   "gates": {
-    "sliceCoastNaturalQuality": "PASS",
-    "sliceCollisionAndExit": "PASS",
-    "optInCoastVisual": "PARTIAL",
-    "optInGameplayLoopAndContracts": "PASS",
-    "optInCrossProcessRelaunch": "PASS",
-    "optInRoundTripSoak": "PASS",
-    "optInFaultRetreat": "PASS",
-    "optInCrossZone30sPerf": "FAIL",
-    "optInRainNightCottage30sPerf": "FAIL",
-    "g18DefaultFallbackRainControl": "PASS",
-    "g18Exit": "FAIL",
+    "causalAblationABA": "PASS_DEV",
+    "materialTieringAndBranchSkip": "PASS_DEV",
+    "spatialVisibilityAndDryInlandPacing": "PASS_DEV",
+    "seamWx2193TargetedFix": "PASS_DEV_PARTIAL_SUBTLE_SHADE",
+    "devShortCrossZone10s": "PASS_DEV",
+    "devShortRainNightCottage10s": "PASS_DEV",
+    "g18DefaultFallbackUnchanged": "PASS_DEV",
+    "official30sCrossZoneQA": "NOT_RUN",
+    "official30sRainNightCottageQA": "NOT_RUN",
+    "independentVisualAndSoakQA": "NOT_RUN",
+    "g18Exit": "FAIL_UNCHANGED",
     "windows": "NOT_RUN",
-    "native": "NOT_RUN",
     "ownerSignoff": "NOT_RUN"
   },
-  "metrics": {
-    "optInCrossZone30s": { "fps": 34.94, "p95Ms": 38.268, "p99Ms": 39.753, "maxMs": 67.164, "loads": 85 },
-    "optInRainNightCottage30s": { "fps": 35.41, "p95Ms": 44.426, "p99Ms": 45.633, "maxMs": 315.765 },
-    "g18DefaultRainControl30s": { "fps": 50.41, "p95Ms": 20.788 }
+  "devShortMetrics": {
+    "crossZone10s": { "fps": 59.80, "p95Ms": 19.014, "p99Ms": 19.596, "maxMs": 45.513, "loads": 17, "avgDrawCalls": 131.7 },
+    "rainNightCottage10s": { "fps": 47.64, "p95Ms": 22.002, "p99Ms": 22.575, "maxMs": 23.787, "avgDrawCalls": 2250.0 }
   },
-  "designArtifacts": [
-    "docs/terrain/te-g20-contour-and-profiles.jpg",
-    "tools/godot/g20/coast_design.json",
-    "tools/godot/g20/build_coast_terrain.py"
-  ],
   "screenshots": [
-    "screenshots/te-g20/01-qa-slice-north-headland.jpg",
-    "screenshots/te-g20/02-qa-slice-deep-triplanar.jpg",
-    "screenshots/te-g20/03-qa-prod-north-coast-seam.jpg",
-    "screenshots/te-g20/04-qa-prod-sw-underwater.jpg",
-    "screenshots/te-g20/05-qa-prod-wreck-discovery.jpg"
+    "screenshots/te-g20-1/01-north-pelican-seam.jpg",
+    "screenshots/te-g20-1/02-shallow-seam-lookback.jpg",
+    "screenshots/te-g20-1/03-sw-underwater-natural.jpg",
+    "screenshots/te-g20-1/04-open-sea-tier-transition.jpg",
+    "screenshots/te-g20-1/05-cottage-rain-night-window.jpg"
   ],
-  "qaHarness": "tools/godot/g20/qa.gd",
-  "evidenceDir": "evidence/te-g20"
+  "evidenceDir": "evidence/te-g20-1"
 }

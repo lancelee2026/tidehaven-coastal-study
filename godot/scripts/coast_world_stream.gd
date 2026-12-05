@@ -33,6 +33,7 @@ var coast_heights_reef := PackedFloat32Array()
 var coast_mask_tex: ImageTexture
 
 var surface_mat: ShaderMaterial
+var open_sea_mat: ShaderMaterial
 var stone_mat: ShaderMaterial
 var grasses: Dictionary = {}
 var rock_profiles: Array[ArrayMesh] = []
@@ -43,9 +44,11 @@ var scanned_rocks_root: Node3D
 ## are snapped to the exact seam so zero overlapping mesh/collision exists.
 var exclude_cottage_box := false
 
-var active: Dictionary = {}      # Vector2i -> MeshInstance3D
-var ready_tiles: Dictionary = {} # Vector2i -> int (physics frame ready)
-var failed: Dictionary = {}      # Vector2i -> bool
+var active: Dictionary = {}        # Vector2i -> MeshInstance3D
+var ready_tiles: Dictionary = {}   # Vector2i -> int (physics frame ready)
+var tile_max_y: Dictionary = {}    # Vector2i -> float (max world Y of tile vertices)
+var tile_is_coast: Dictionary = {} # Vector2i -> bool (true if coastal/intertidal/steep-mask tile)
+var failed: Dictionary = {}        # Vector2i -> bool
 var pending: Array[Vector2i] = []
 var center := Vector2i(999999, 999999)
 
@@ -54,6 +57,15 @@ var releases := 0
 var waits := 0
 var last_generate_us := 0
 var last_commit_us := 0
+
+# Runtime spatial contribution & lifecycle budget (TE-G20.1)
+var _above_water_far := false
+var _dry_inland := false
+var _daylight_outcrop_shadows := false
+var _frame_tick := 0
+var visible_tiles_count := 0
+var coastal_tiles_count := 0
+var open_sea_tiles_count := 0
 
 var _job := -1
 var _building := Vector2i.ZERO
@@ -123,6 +135,18 @@ func _init_materials(lighting_env) -> void:
 	stone_mat.set_shader_parameter("triplanar_stone", true)
 	stone_mat.set_shader_parameter("sun_direction", _sun)
 	stone_mat.set_shader_parameter("solar_weight", _solar)
+
+	# Lightweight G19/G11 seabed material for pure open-sea tiles outside coastal mask (3 texture taps vs 19!)
+	open_sea_mat = ShaderMaterial.new()
+	open_sea_mat.shader = ROCK_SHADER
+	open_sea_mat.set_shader_parameter("substrate", preload("res://assets/reef/reef-sand-color.webp"))
+	open_sea_mat.set_shader_parameter("relief", preload("res://assets/reef/reef-sand-relief.webp"))
+	open_sea_mat.set_shader_parameter("focus_atlas", focus_atlas)
+	open_sea_mat.set_shader_parameter("waterline", Coords.PRODUCTION_WATERLINE)
+	open_sea_mat.set_shader_parameter("stone", false)
+	open_sea_mat.set_shader_parameter("recovered_optics", true)
+	open_sea_mat.set_shader_parameter("sun_direction", _sun)
+	open_sea_mat.set_shader_parameter("solar_weight", _solar)
 
 func _init_ecology_assets() -> void:
 	# Reuse frozen G19 unit rock profiles (4 Poly Haven CC0 silhouettes)
@@ -297,12 +321,64 @@ func update_sun(solar: float, direction: Vector3) -> void:
 	if surface_mat != null:
 		surface_mat.set_shader_parameter("solar_weight", solar)
 		surface_mat.set_shader_parameter("sun_direction", direction)
+	if open_sea_mat != null:
+		open_sea_mat.set_shader_parameter("solar_weight", solar)
+		open_sea_mat.set_shader_parameter("sun_direction", direction)
 	if stone_mat != null:
 		stone_mat.set_shader_parameter("solar_weight", solar)
 		stone_mat.set_shader_parameter("sun_direction", direction)
 	for pair in grasses.values():
 		pair[1].set_shader_parameter("solar_weight", solar)
 		pair[1].set_shader_parameter("sun_direction", direction)
+
+func _tile_overlaps_coast_grid(id: Vector2i) -> bool:
+	var rx0 := id.x * 32
+	var rx1 := rx0 + 32
+	var rz0 := id.y * 32
+	var rz1 := rz0 + 32
+	return rx1 >= rx_min and rx0 <= rx_max and rz1 >= rz_min and rz0 <= rz_max
+
+func update_runtime_budget(camera_pos: Vector3, weather: String, in_water: bool) -> void:
+	## Separates residency & physics readiness from render submission using physical depth/height hysteresis.
+	## Above-water & shallow-visible tiles (max_y > -4.5m) ALWAYS stay visible (zero window/reflection/shore loss!).
+	var wl := Coords.PRODUCTION_WATERLINE
+	var next_above_far := _above_water_far
+	if in_water or camera_pos.y <= wl + 0.65:
+		next_above_far = false
+	elif camera_pos.y >= wl + 1.15:
+		next_above_far = true
+
+	var next_dry_inland := next_above_far and exclude_cottage_box and camera_pos.x < Coords.COTTAGE_SEAM_X - 4.0 and camera_pos.z > Coords.COTTAGE_Z_MIN + 4.0 and camera_pos.z < Coords.COTTAGE_Z_MAX - 4.0
+	var next_outcrop_shadows := (not next_above_far) and weather != "night" and (in_water or camera_pos.y < wl + 0.25)
+
+	var state_changed := (next_above_far != _above_water_far) or (next_outcrop_shadows != _daylight_outcrop_shadows)
+	_above_water_far = next_above_far
+	_dry_inland = next_dry_inland
+	_daylight_outcrop_shadows = next_outcrop_shadows
+
+	if state_changed:
+		_refresh_all_tile_visibility()
+
+func _apply_tile_visibility(id: Vector2i, node: MeshInstance3D) -> void:
+	var max_y: float = float(tile_max_y.get(id, 0.0))
+	var hide_deep := _above_water_far and max_y <= -4.5
+	node.visible = not hide_deep
+	var detail := node.get_node_or_null("Near")
+	if detail != null:
+		for ch in detail.get_children():
+			if ch is MeshInstance3D:
+				ch.visible = not hide_deep
+				ch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _daylight_outcrop_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif ch is MultiMeshInstance3D:
+				ch.visible = not hide_deep
+
+func _refresh_all_tile_visibility() -> void:
+	visible_tiles_count = 0
+	for id: Vector2i in active.keys():
+		var node: MeshInstance3D = active[id]
+		_apply_tile_visibility(id, node)
+		if node.visible:
+			visible_tiles_count += 1
 
 # --- Frozen G19 17x17 Streaming Window & Worker Thread Pool ---
 
@@ -318,6 +394,8 @@ func _schedule(id: Vector2i) -> void:
 			active[k].queue_free()
 			active.erase(k)
 			ready_tiles.erase(k)
+			tile_max_y.erase(k)
+			tile_is_coast.erase(k)
 			releases += 1
 		else:
 			_detail(k)
@@ -361,7 +439,7 @@ func _arrays_world_at(id: Vector2i) -> Array:
 				var inside_x := w.x < Coords.COTTAGE_SEAM_X - 0.35
 				var inside_z := w.z > Coords.COTTAGE_Z_MIN + 0.35 and w.z < Coords.COTTAGE_Z_MAX - 0.35
 				if inside_x and inside_z:
-					w.y -= 0.022
+					w.y -= 0.012
 			pos.append(w)
 			var rn := Vector3(heights[k - 1] - heights[k + 1], 2.0, heights[k + halo] - heights[k - halo]).normalized()
 			normals.append(Coords.reef_normal_to_world(rn))
@@ -395,6 +473,7 @@ func _build_task(id: Vector2i) -> void:
 	_job_usec = Time.get_ticks_usec() - t
 
 func follow(world_pos: Vector3) -> void:
+	_frame_tick += 1
 	var id := Coords.world_to_reef_tile(world_pos)
 	if id != center:
 		_schedule(id)
@@ -408,23 +487,57 @@ func follow(world_pos: Vector3) -> void:
 			var t := Time.get_ticks_usec()
 			var node := MeshInstance3D.new()
 			node.name = "g20_bed_%d_%d" % [_building.x, _building.y]
+			var max_y := -999.0
+			var is_coast := false
 			if not _result.is_empty():
 				var mesh := ArrayMesh.new()
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _result)
+				var aabb := mesh.get_aabb()
+				max_y = aabb.position.y + aabb.size.y
+				# Geographic material tiering: edited coastal/intertidal/reef-slope tiles (max_y > -16m) use coast_surface;
+				# pure deep open-sea tiles reuse lightweight G19/G11 reef_substrate (stone=false).
+				is_coast = _tile_overlaps_coast_grid(_building) and max_y > -16.0
 				node.mesh = mesh
-				node.material_override = surface_mat
+				node.material_override = surface_mat if is_coast else open_sea_mat
 				node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 				node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			tile_max_y[_building] = max_y
+			tile_is_coast[_building] = is_coast
 			add_child(node)
 			active[_building] = node
 			loads += 1
 			_detail(_building)
+			_apply_tile_visibility(_building, node)
+			_recount_tile_stats()
 			tile_mounted.emit(_building, node)
 			last_commit_us = Time.get_ticks_usec() - t
 		_result = []
 	if not pending.is_empty():
-		_building = pending.pop_front()
-		_job = WorkerThreadPool.add_task(_build_task.bind(_building))
+		var pick_idx := -1
+		if not _dry_inland:
+			pick_idx = 0
+		else:
+			for pi in pending.size():
+				var cand: Vector2i = pending[pi]
+				if distance_to_center(cand) <= 3 or _tile_overlaps_coast_grid(cand):
+					pick_idx = pi
+					break
+		if pick_idx >= 0:
+			_building = pending[pick_idx]
+			pending.remove_at(pick_idx)
+			_job = WorkerThreadPool.add_task(_build_task.bind(_building))
+
+func _recount_tile_stats() -> void:
+	visible_tiles_count = 0
+	coastal_tiles_count = 0
+	open_sea_tiles_count = 0
+	for k: Vector2i in active.keys():
+		if active[k].visible:
+			visible_tiles_count += 1
+		if bool(tile_is_coast.get(k, false)):
+			coastal_tiles_count += 1
+		else:
+			open_sea_tiles_count += 1
 
 func _detail(id: Vector2i) -> void:
 	var node: MeshInstance3D = active[id]
@@ -516,6 +629,7 @@ func _mount_outcrop_world(site: Dictionary, parent: Node3D) -> void:
 		rock.mesh = rock_profiles[(seed_v + i) % rock_profiles.size()]
 		rock.material_override = stone_mat
 		rock.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _daylight_outcrop_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		rock.transform = Transform3D(
 			Basis(Vector3.UP, (sample.call(i, 16) - 0.5) * 0.8 - site.turn - PI * 0.5).scaled_local(sz),
 			w

@@ -356,15 +356,17 @@ func spawn_mesh(spec: Dictionary) -> Node3D:
 	return node
 
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
+	var weather: String = lighting.current_weather
+	var active: bool = contains(camera.global_position)
 	if g20_coast_mode and g20_stream != null:
+		var in_water := water_blend > 0.05 or camera.global_position.y < waterline() + 0.65
+		g20_stream.update_runtime_budget(camera.global_position, weather, in_water)
 		g20_stream.follow(camera.global_position)
 		g20_stream.visible = true
 		coast.visible = false
 	else:
 		coast.follow(camera.global_position)
-		coast.visible = contains(camera.global_position)
-	var weather: String = lighting.current_weather
-	var active: bool = contains(camera.global_position)
+		coast.visible = active
 	terrain.visible = active and (camera.global_position.x > float(survey["seamX"]) - 5.0 or camera.global_position.y < waterline() - 0.15)
 	ecology.visible = terrain.visible and camera.global_position.y < waterline() + 0.16
 	var depth: float = waterline() - camera.global_position.y

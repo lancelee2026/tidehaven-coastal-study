@@ -1,0 +1,99 @@
+{
+  "round": "TE-G20.1-COAST-RUNTIME-BUDGET",
+  "role": "development_short_verify",
+  "status": "READY_FOR_QA",
+  "platform": "macOS Apple M4 (Apple9) Metal 4.0 Forward+ Godot 4.7.2-stable (1478x831 -> 1920x1080 FSR2 0.77, G12-A)",
+  "gpu_timer": "NOT_AVAILABLE (Godot 4.7 Metal)",
+  "dev_short_rain_cottage_10s": {
+    "avg_draw_calls": 2250.0,
+    "fps": 47.64,
+    "max_ms": 23.787,
+    "mode": "dev_short_rain_cottage_10s",
+    "p95_ms": 22.002,
+    "p99_ms": 22.575,
+    "samples": 477,
+    "seconds": 10.011,
+    "stream": {
+      "above_water_far": true,
+      "active": 63,
+      "coastal": 25,
+      "dry_inland": true,
+      "open_sea": 38,
+      "pending": 226,
+      "visible": 20
+    }
+  },
+  "dev_short_coast_and_sea_10s": {
+    "mode": "dev_short_coast_and_sea_10s",
+    "perf_10s_cross_zone": {
+      "avg_draw_calls": 131.7,
+      "fps": 59.8,
+      "loads_during_10s": 17,
+      "max_ms": 45.513,
+      "p95_ms": 19.014,
+      "p99_ms": 19.596,
+      "samples": 598,
+      "seconds": 9.999
+    },
+    "ray_checks": [
+      {
+        "deltaM": 0.0024,
+        "hit": true,
+        "rayY": -1.077,
+        "surveyY": -1.0794,
+        "wx": 21.93,
+        "wz": 10.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -2.9534,
+        "surveyY": -2.9534,
+        "wx": 36.0,
+        "wz": -24.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -7.5359,
+        "surveyY": -7.5359,
+        "wx": 36.0,
+        "wz": 42.0
+      },
+      {
+        "deltaM": 0.0,
+        "hit": true,
+        "rayY": -24.8699,
+        "surveyY": -24.87,
+        "wx": 109.564888000488,
+        "wz": 11.139627456665
+      }
+    ],
+    "stream": {
+      "active": 322,
+      "coastal": 25,
+      "loads": 340,
+      "open_sea": 297,
+      "pending": 0,
+      "releases": 18,
+      "visible": 322
+    }
+  },
+  "g18_default_fallback_check": {
+    "buildingsCount": 6,
+    "catAlive": true,
+    "currentWorld": "town",
+    "g20CoastMode": false,
+    "g20StreamNull": true,
+    "mode": "g18_default_check",
+    "residentsCount": 3,
+    "sessionPath": "user://tidehaven_save_v2.json"
+  },
+  "not_run_left_for_independent_qa": [
+    "Official 30s cross-zone streaming gate (>=45 FPS / P95<=33.3ms)",
+    "Official 30s rain-night cottage gate with cat & lit owned lamp (>=45 FPS / P95<=23.012ms)",
+    "Real indoor/outdoor/underwater/seam/material-tier visual QA & finite round-trip soak",
+    "Optional real shop UI trade verification (G20 already passed inventory transaction & cross-process reload)",
+    "Windows / native resolution / audio / owner final sign-off (NOT_RUN)"
+  ]
+}
