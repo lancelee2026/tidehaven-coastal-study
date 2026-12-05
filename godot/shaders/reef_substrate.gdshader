@@ -45,6 +45,12 @@ void fragment() {
 		base *= mix(vec3(0.78, 0.81, 0.80), vec3(1.08, 1.05, 1.00),
 			smoothstep(-0.70, 0.75, sorting + (sediment - 0.5) * 0.7));
 	}
+	// Dry dunes grade from tidal sand to the HS meadow above the splash zone.
+	if (!stone && world_point.y > waterline) {
+		float cover = smoothstep(0.45, 2.25, world_point.y - waterline
+			+ 0.24 * sin(world_point.z * 0.83 + world_point.x * 0.36));
+		base = mix(base, vec3(0.250, 0.305, 0.112) * (0.78 + base.g), cover);
+	}
 	// Native lights still supply the light energy and cast the rock shadows.
 	float contrast = recovered_optics ? (stone ? 0.73 : 0.86) : 0.0;
 	ALBEDO = base * reef_water_transmission(world_point) * (0.96 + focus * contrast);

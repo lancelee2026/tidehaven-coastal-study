@@ -36,6 +36,8 @@ var toast_timer: float = 0.0
 var top_bar_panel: PanelContainer
 var top_bar_label: Label
 
+signal journal_requested
+var journal_panel: PanelContainer
 var inv_panel: PanelContainer
 var inv_res_label: Label
 var inv_items_box: VBoxContainer
@@ -157,9 +159,14 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	inv_panel.add_child(ivb)
 
 	var ihdr = HBoxContainer.new()
-	var ititle = Label.new(); ititle.text = "海边随身背包 · 拾获与家居陈设"; ititle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var ititle = Label.new(); ititle.text = "海边随身背包"; ititle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_label(ititle, 19, Color(0.98, 0.95, 0.86))
 	ihdr.add_child(ititle)
+	var journal := Button.new()
+	journal.text = "潜海手记 [J]"
+	_style_btn(journal, 14)
+	journal.pressed.connect(func(): journal_requested.emit())
+	ihdr.add_child(journal)
 	var iclose = Button.new(); iclose.text = "关闭 [Esc]"; _style_btn(iclose, 14)
 	iclose.pressed.connect(close_all_panels)
 	ihdr.add_child(iclose)
@@ -299,7 +306,7 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_style_label(help_text, 14, Color(0.85, 0.90, 0.89))
 	help_text.text = ("WASD 行走或游泳 · Shift 慢跑 · 鼠标环视\n"
-		+ "Ctrl 下潜 · 空格上浮 · E 互动或拾取 · I 背包\n"
+		+ "Ctrl 下潜 · 空格上浮 · E 互动或拾取 · I 背包 · J 手记\n"
 		+ "G 移动家居 · Q 旋转 · Z 收回 · F5 保存 · F9 读取\n"
 		+ "R 天气 · H 壁炉 · C 落座 · F 手电 · Esc 菜单")
 	help_text.hide()
@@ -399,10 +406,78 @@ func show_toast(text: String, duration: float = 3.2) -> void:
 func is_pause_menu_open() -> bool:
 	return menu_panel != null and menu_panel.visible
 
+func _clear_journal() -> void:
+	if is_instance_valid(journal_panel):
+		journal_panel.hide()
+		journal_panel.queue_free()
+		journal_panel = null
+
+func _entry(parent: Control, caption: String, size_px: int, tint: Color) -> Label:
+	var line := Label.new()
+	line.text = caption
+	_style_label(line, size_px, tint)
+	parent.add_child(line)
+	return line
+
+func toggle_journal(data: Dictionary) -> void:
+	if is_instance_valid(journal_panel):
+		close_all_panels()
+		return
+	inv_panel.hide()
+	menu_panel.hide()
+	shop_panel.hide()
+	journal_panel = PanelContainer.new()
+	journal_panel.add_theme_stylebox_override("panel", _make_panel_style(Color("#12272df5"), Color("#739c9966"), 14, 28, 22))
+	journal_panel.set_anchors_preset(Control.PRESET_CENTER)
+	journal_panel.offset_left = -250
+	journal_panel.offset_right = 250
+	journal_panel.offset_top = -200
+	journal_panel.offset_bottom = 200
+	add_child(journal_panel)
+	var ink := Color("#fff1ce")
+	var sea := Color("#9edbd1")
+	var quiet := Color("#bdcecd")
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 12)
+	journal_panel.add_child(page)
+	var header := HBoxContainer.new()
+	page.add_child(header)
+	_entry(header, "潜海手记", 23, ink).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var close := Button.new()
+	close.text = "合上 [J / Esc]"
+	_style_btn(close, 14)
+	close.pressed.connect(close_all_panels)
+	header.add_child(close)
+	page.add_child(HSeparator.new())
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(scroll)
+	var entries := VBoxContainer.new()
+	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	entries.add_theme_constant_override("separation", 10)
+	scroll.add_child(entries)
+	_entry(entries, "沿途发现", 16, sea)
+	if data.sites.is_empty():
+		_entry(entries, "下次潜水时，看看礁石后面有什么。", 16, quiet)
+	for site in data.sites:
+		_entry(entries, site, 18, ink)
+	entries.add_child(HSeparator.new())
+	_entry(entries, "水下渔获    ·    累计 %d 件" % data.total, 16, sea)
+	if data.counts.is_empty():
+		_entry(entries, "还没有带回渔获。", 16, quiet)
+	for item in data.counts:
+		var row := HBoxContainer.new()
+		entries.add_child(row)
+		_entry(row, inventory.get_def(item).name, 18, ink).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_entry(row, "× %d" % data.counts[item], 17, quiet)
+	_entry(page, "兑换后仍保留记录。旧存档只计入有记录的采获。", 14, quiet)
+	panel_visibility_changed.emit(true)
+
 func any_panel_open() -> bool:
-	return (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible) or is_dialogue_open()
+	return is_instance_valid(journal_panel) or (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible) or is_dialogue_open()
 
 func close_all_panels() -> void:
+	_clear_journal()
 	if is_dialogue_open():
 		dialogue_panel.hide()
 		dialogue_closed.emit()
@@ -412,6 +487,7 @@ func close_all_panels() -> void:
 	panel_visibility_changed.emit(false)
 
 func toggle_menu() -> void:
+	_clear_journal()
 	if menu_panel.visible:
 		close_all_panels()
 	else:
@@ -421,6 +497,7 @@ func toggle_menu() -> void:
 		panel_visibility_changed.emit(true)
 
 func open_menu(welcome_msg: String = "") -> void:
+	_clear_journal()
 	if inv_panel: inv_panel.visible = false
 	if shop_panel: shop_panel.visible = false
 	menu_panel.visible = true
@@ -429,6 +506,7 @@ func open_menu(welcome_msg: String = "") -> void:
 	panel_visibility_changed.emit(true)
 
 func toggle_inventory() -> void:
+	_clear_journal()
 	if inv_panel.visible:
 		close_all_panels()
 	else:
@@ -439,6 +517,7 @@ func toggle_inventory() -> void:
 		panel_visibility_changed.emit(true)
 
 func open_shop() -> void:
+	_clear_journal()
 	if inv_panel: inv_panel.visible = false
 	if menu_panel: menu_panel.visible = false
 	refresh_shop_ui()

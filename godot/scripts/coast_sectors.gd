@@ -20,6 +20,7 @@ var loads := 0
 var releases := 0
 var waits := 0
 var _materials: Dictionary
+var _shore: Dictionary = {}
 var _plants: Dictionary = {}
 var _last := Vector2.INF
 var _queue: Array[String] = []
@@ -35,6 +36,23 @@ func setup(materials: Dictionary, ecology: Node3D, line: float) -> void:
 		var r: Array = cell.rect
 		cell.rect = Rect2(r[0],r[1],r[2],r[3])
 		cells[cell.id] = cell
+		# The visible coastline outlives the local physics/plant sectors.
+		# Retain only a reference to the imported bed mesh, never a second draw.
+		if cell.get("shoreline",false):
+			var pack := load(ROOT+str(cell.id)+".glb") as PackedScene
+			if pack == null:
+				continue
+			var survey := pack.instantiate()
+			var bed := survey.find_child("Bed",true,false) as MeshInstance3D
+			if bed != null:
+				var coast_mesh := MeshInstance3D.new()
+				coast_mesh.mesh = bed.mesh
+				coast_mesh.material_override = materials["ReefSand"]
+				coast_mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+				coast_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				get_parent().add_child(coast_mesh)
+				_shore[cell.id] = coast_mesh
+			survey.free()
 	for node in ecology.get_children():
 		if node is MeshInstance3D and node.material_override != null:
 			_plants[node.mesh.surface_get_material(0).resource_name] = node
@@ -94,6 +112,10 @@ func _mount(id: String, pack: PackedScene) -> void:
 		body.set_meta("sector",id)
 	var scanned: ShaderMaterial
 	for mesh in meshes:
+		if _shore.has(id) and str(mesh.name) == "Bed":
+			# Keep the imported -col body under the sector transform.
+			mesh.mesh = null
+			continue
 		var stone: bool = str(mesh.name).begins_with("Bank")
 		var hull: bool = mesh.mesh.surface_get_material(0).resource_name == "ReefTimber"
 		if hull:
@@ -155,7 +177,7 @@ func _make_scan_material() -> ShaderMaterial:
 	_set_scan_light(mat)
 	return mat
 
-func passage_ready(pos: Vector3) -> bool:
+func passage_ready(pos: Vector3, origin := Vector3.INF) -> bool:
 	# Require neighboring beds too, including any outcrop extending across a border.
 	if pos.z < 26.0 or pos.x < 26.0:
 		return true
@@ -164,6 +186,15 @@ func passage_ready(pos: Vector3) -> bool:
 		if _distance(id,p)>12.0:
 			continue
 		if not active.has(id):
+			# A failed neighbor must not trap a restored swimmer in its buffer.
+			# Move away outside it; inside a failed tile only escape north on
+			# the surface. Other neighbors must still pass the normal checks.
+			if failed.has(id) and origin.is_finite():
+				var before := _distance(id,Vector2(origin.x,origin.z))
+				if before > 0.0 and _distance(id,p) >= before:
+					continue
+				if before == 0.0 and pos.y >= _waterline-0.55 and pos.z < origin.z:
+					continue
 			waits += 1
 			return false
 		var rec: Dictionary = active[id]

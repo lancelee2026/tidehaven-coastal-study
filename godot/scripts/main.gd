@@ -22,7 +22,7 @@ const C0AblationScript = preload("res://scripts/c0_ablation.gd")
 const G05VerifyRunnerScript = preload("res://scripts/g05_verify_runner.gd")
 const G08RunnerScript = preload("res://scripts/g08_validation.gd")
 const G07RunnerScript = preload("res://scripts/g07_validation.gd")
-const G07_BUILD := "te-g17-reef-discovery-01"
+const G07_BUILD := "te-g18-coast-journal-01"
 const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
@@ -404,7 +404,7 @@ func _process(delta: float) -> void:
 			var site: Dictionary = worlds.reef_water.coast.discovery_near(player.camera.global_position)
 			if not site.is_empty() and not residents.story.facts.has("arrive:"+site.id):
 				residents.story.record("arrive",site.id)
-				life_ui.show_toast("发现 · "+site.title,3.5)
+				life_ui.show_toast("发现 · "+site.title+"   J 查看潜海手记",3.5)
 	if player.water_recovery_notice != "" and life_ui != null:
 		life_ui.show_toast(player.water_recovery_notice)
 		player.water_recovery_notice = ""
@@ -499,6 +499,31 @@ func _on_story_panel_closed() -> void:
 	story_modal = ""
 
 
+# Read the full survey even when sectors are unmounted. A generation is
+# committed only with a successful catch. Pre-cycle saves prove one per ID.
+func dive_journal() -> Dictionary:
+	var sites: Array[String] = []
+	var counts: Dictionary = {}
+	var total := 0
+	var reef = worlds.reef_water
+	if reef != null:
+		var specs: Array = reef.survey.spawns.duplicate()
+		for cell in reef.coast.cells.values():
+			specs.append_array(cell.get("forage", []))
+			if cell.has("discovery") and residents.story.facts.has("arrive:"+cell.discovery.id):
+				sites.append(cell.discovery.title)
+		for spec in specs:
+			if not inventory.collected_forage.has(spec.id):
+				continue
+			var n := int(inventory.renewable.get(spec.id, {}).get("generation", 1))
+			counts[spec.item] = int(counts.get(spec.item, 0)) + n
+			total += n
+	return {"sites":sites, "counts":counts, "total":total}
+
+func _toggle_journal() -> void:
+	if life_ui != null and not life_ui.is_dialogue_open():
+		life_ui.toggle_journal(dive_journal())
+
 func _setup_life_ui() -> void:
 	if life_ui != null and is_instance_valid(life_ui):
 		return
@@ -506,6 +531,7 @@ func _setup_life_ui() -> void:
 	add_child(life_ui)
 	var has_s = FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")
 	life_ui.setup(inventory, lighting.quality_tier, audio_env.master_volume, audio_env.muted, has_s)
+	life_ui.journal_requested.connect(_toggle_journal)
 	if lighting.supports_upsampling():
 		life_ui.enable_upsampling_setting(lighting.upsampling_enabled, lighting.upsampling_scale)
 		life_ui.upsampling_changed.connect(lighting.set_upsampling_enabled)
@@ -1105,6 +1131,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if bench_runner != null and player.benchmark_override:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_J:
+			_toggle_journal()
+			return
 		if event.keycode == KEY_I or event.keycode == KEY_TAB:
 			if life_ui != null and life_ui.is_dialogue_open():
 				return

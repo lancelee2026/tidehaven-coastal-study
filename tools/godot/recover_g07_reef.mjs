@@ -135,12 +135,12 @@ function readSouthApron() {
   const sampleRows=new Map();
   for (let i=0;i<attr.count;i++){
     const x=glb.readFloatLE(offset+i*12),y=glb.readFloatLE(offset+i*12+4),z=glb.readFloatLE(offset+i*12+8);
-    if(z<38||x<0)continue;
+    if(z<38||x<xmin-1)continue;
     if(!sampleRows.has(z))sampleRows.set(z,new Map());
     sampleRows.get(z).set(x,y);
   }
   const zs=[...sampleRows.keys()].sort((a,b)=>a-b), xs=[...sampleRows.get(zs[0]).keys()].sort((a,b)=>a-b);
-  const west=xs.find(x=>x>=6);
+  const west=xmin;
   const bracket=(keys,v)=>{
     const upper=keys.findIndex(p=>p>v);
     return upper<0?keys.length-2:Math.max(0,upper-1);
@@ -166,9 +166,24 @@ if(process.argv.includes('--coast')||discovery){
   const height=(x,z)=>{
     const h=bed(x,z), deep=shore.level-9+ocean.bedHeight(localX(x,z),localZ(x));
     const openBed=h+(deep-h)*smooth(39,60,z);
-    if(!apron||z<38||x>=35)return openBed;
-    const apronBed=apron.at(x,z)+(bed(x,38)-oldBed(x,38))*(1-smooth(38,52,z));
-    return apronBed+(openBed-apronBed)*smooth(apron.west,35,x);
+    if(!apron||z<38||x>=43)return openBed;
+    // HS coast.py: retain the headland and its two scales of shoreline
+    // meander, set back from the canyon to leave a submerged tidal bench.
+    const tide=-13+3.3*Math.sin(-z*.104-.30)+1.7*Math.sin(-z*.245+.4)
+      +12*Math.exp(-(((z-78)/19)**2));
+    const d=tide-x;
+    const upland=2.48*smooth(-.7,10.8,d)+.06*d
+      +(.31*Math.sin(-z*.19)+.19*Math.sin(x*.62-z*.33))*smooth(2,8,d);
+    // Graded gullies follow the original Reef Canyon relief, not tile axes.
+    const toe=35+4*Math.sin(z*.13)+2*Math.sin(z*.37);
+    const t=smooth(tide-1,toe,x);
+    const shelf=upland+(deep-upland)*t
+      +4*t*(1-t)*(1.25*Math.sin(z*.39+x*.14)+.38*Math.sin(z*.84-x*.4));
+    const inland=smooth(apron.west,Math.min(tide-5,-9),x);
+    const old=apron.at(x,z);
+    const coastal=old+(shelf-old)*inland;
+    const north=bed(x,38)+(old-oldBed(x,38))*(1-smooth(seam,seam+14,x))+(openBed-bed(x,38))*smooth(seam,seam+14,x);
+    return north+(coastal-north)*smooth(38,62,z);
   };
   const chunks=[];
   for(let j=0;j<4;j++) for(let i=-1;i<8;i++){
@@ -176,33 +191,33 @@ if(process.argv.includes('--coast')||discovery){
     const pack=new Pack(), id='s'+(i+1)+'_'+j;
     const chunk={id,rect:[a,z0,b-a,32],plants:[]};
     const pos=[],norm=[],uv=[],ix=[];
-    for(let v=0;v<=32;v++)for(let u=0;u<=32;u++){
-      const x=a+(b-a)*u/32,z=z0+v;
+    const west=apron&&i===-1;
+    if(apron&&i<=0)chunk.shoreline=true;
+    const add=(x,z)=>{
+      const n=pos.length/3;
       const dx=height(x-.25,z)-height(x+.25,z),dz=height(x,z-.25)-height(x,z+.25);
       const length=Math.hypot(dx,.5,dz);
       pos.push(x,height(x,z),z);norm.push(dx/length,.5/length,dz/length);uv.push(x*.22,z*.22);
-      const n=33*v+u;
-      if(u<32&&v<32){
-        if(!(apron&&i===-1&&u===0))ix.push(n,n+33,n+1);
-        ix.push(n+1,n+33,n+34);
-      }
-    }
-    // The western edge must also follow the source grid's Z breakpoints.
-    // Subdivide only the boundary triangles, preserving all other block edges.
-    if(apron&&i===-1){
-      for(let v=0;v<32;v++){
-        let previous=33*v;
-        const zs=apron.zs.filter(z=>z>z0+v&&z<z0+v+1);
-        for(const z of zs){
-          const n=pos.length/3;
-          const dx=height(a-.25,z)-height(a+.25,z),dz=height(a,z-.25)-height(a,z+.25);
-          const length=Math.hypot(dx,.5,dz);
-          pos.push(a,height(a,z),z);norm.push(dx/length,.5/length,dz/length);uv.push(a*.22,z*.22);
-          ix.push(previous,n,33*v+1);
-          previous=n;
-        }
-        ix.push(previous,33*v+33,33*v+1);
-      }
+      return n;
+    };
+    const rows=Array.from({length:33},(_,v)=>z0+v);
+    // The distant headland continues to the original HS survey limit.
+    if(west&&j===3)rows.push(...apron.zs.filter(z=>z>166));
+    const cols=west?64:32, stride=cols+1;
+    for(const z of rows)for(let u=0;u<=cols;u++)add(a+(b-a)*u/cols,z);
+    for(let v=0;v<rows.length-1;v++)for(let u=0;u<cols;u++){
+      const n=stride*v+u;
+      // Fan through every original HS breakpoint on both shared borders.
+      const edge=[n];
+      if(west&&u===0)
+        for(const z of apron.zs.filter(z=>z>rows[v]&&z<rows[v+1]))edge.push(add(a,z));
+      edge.push(n+stride);
+      if(west&&j===0&&v===0){
+        const mid=add(a+(b-a)*(u+.5)/cols,38);
+        for(let k=1;k<edge.length;k++)ix.push(edge[k-1],edge[k],mid);
+        ix.push(mid,n+stride,n+1);
+      }else for(let k=1;k<edge.length;k++)ix.push(edge[k-1],edge[k],n+1);
+      ix.push(n+1,n+stride,n+stride+1);
     }
     pack.node('Bed-col',pack.mesh('Bed',{position:Float32Array.from(pos),normal:Float32Array.from(norm),
       uv:Float32Array.from(uv),index:ix},pack.material('ReefSand',[1,1,1])));
