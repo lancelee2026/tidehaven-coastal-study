@@ -1,5 +1,5 @@
-# TE-G19 · READY_FOR_QA
+# TE-G19 · PARTIAL
 
-Godot 隔离实验已从原版坐标函数生成海床、碰撞、礁群及代表性海草。真实 TS 对照 32 点、10 块，离散差异为零；原生键鼠完成两向跨块、回程、触底和缺块回撤。T01 小屋平台与潮线坡脚已接入同一高程查询，近岸陡坡与整体自然品质 PARTIAL。独立性能、生命周期与全方向视觉门禁 NOT_RUN。
+历史算法复现、两向远海生成与碰撞、两趟卸载重建和实验跨区性能通过。跨区实测 59.52 FPS / P95 19.84 ms。G18 回退正式雨夜基线单独补测，48.18 FPS / P95 22.19 ms，通过。岸线水下侧向仍有陡壁，岸线自然品质 FAIL。正式工程隔离通过，G18 退出告警保留。
 
-[试玩与接力](TE-G19_RESUME.md) · [原始数据](evidence/te-g19/development.json) · [实机图](screenshots/te-g19)
+[试玩与独立 QA](TE-G19_RESUME.md) · [原始数据](evidence/te-g19) · [实机](screenshots/te-g19)

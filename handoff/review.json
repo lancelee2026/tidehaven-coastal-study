@@ -1,6 +1,6 @@
 {
   "task": "TE-G19-WORLD-CORE",
-  "status": "READY_FOR_QA",
+  "status": "PARTIAL",
   "sourceCommit": "bda13b14fada1e63736f357ddb068ae82a9c9dac",
   "publicSource": "74eeaaefac5c3563f2f25b926ead30c39d282fe0",
   "baseline": "520a1625a9ed753c7d45fef9726809558f3c4b1d",
@@ -8,18 +8,30 @@
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77",
   "gates": {
     "numeric": "PASS",
-    "shortRoute": "PASS",
+    "unbakedRoute": "PASS",
+    "collision": "PASS",
+    "reentryEcology": "PASS",
+    "boundedLifecycle": "PASS",
     "faultRetreat": "PASS",
+    "openWaterCoverage": "PASS",
     "productionIsolation": "PASS",
-    "coastVisual": "PARTIAL",
-    "independentQA": "NOT_RUN",
-    "performance": "NOT_RUN"
+    "coastVisual": "FAIL",
+    "oceanArt": "PARTIAL",
+    "experimentPerformance": "PASS",
+    "g18FallbackRain": "PASS",
+    "g18Exit": "FAIL",
+    "windows": "NOT_RUN",
+    "native": "NOT_RUN",
+    "productionIntegration": "NOT_RUN",
+    "ownerSignoff": "NOT_RUN"
   },
   "screenshots": [
-    "screenshots/te-g19/home-anchor.jpg",
-    "screenshots/te-g19/new-seabed.jpg",
-    "screenshots/te-g19/shore-first.jpg",
-    "screenshots/te-g19/shore-revised.jpg",
-    "screenshots/te-g19/web-reef.jpg"
-  ]
+    "screenshots/te-g19/g18-rain.jpg",
+    "screenshots/te-g19/north-depth.jpg",
+    "screenshots/te-g19/shore-side.jpg",
+    "screenshots/te-g19/web-reef.jpg",
+    "screenshots/te-g19/west-surface.jpg"
+  ],
+  "qaHarness": "16dcdc5",
+  "baselinePerformanceSource": "9a4a1ef70cabedfc30ef4e10aa03d52d4a7a85e7"
 }

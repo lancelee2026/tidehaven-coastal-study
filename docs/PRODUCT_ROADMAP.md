@@ -40,4 +40,4 @@
 
 [TE-G18](../handoff/TE-G18_RESUME.md) 独立 QA PARTIAL。WORLD-REEF P0 自然接续 FAIL，候选原朝向右侧仍见床面硬截，已回退 G17 地形并暂停扩张。PLAY-CATCH 手记通过两代实采、重复拒绝、兑换保留、旧档与重启。退出资源告警及原有延期项继续开放。
 
-[G19 隔离世界核心](../handoff/TE-G19_RESUME.md) READY_FOR_QA。bluetime 72c124f 的海床、确定性生态与分块回收已在独立 Godot 入口恢复；tidehaven 95d766b 的有限海岸与建筑锚点 PARTIAL。正式试玩沿用 G18 回退版 520a162，整合待评审。
+[G19 隔离世界核心](../handoff/TE-G19_RESUME.md) 独立 QA PARTIAL。bluetime 72c124f 海床算法、两向扩展、分块及生态重建通过。tidehaven 95d766b 的岸线锚点通过，侧向陡壁导致自然岸线 FAIL。正式试玩继续沿用 G18 回退版 520a162，暂停正式整合。
