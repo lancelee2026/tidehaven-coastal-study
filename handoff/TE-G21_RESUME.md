@@ -1,0 +1,123 @@
+# TE-G21-REEF-LIFE-RECOVERY · 开发检查点交接（`READY_FOR_QA`）
+
+- **状态**：`READY_FOR_QA`（开发自检完成；待独立 QA 实操验收与外审）
+- **工作树 / 分支**：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20` · `te-g21/reef-life-recovery`
+- **基线提交**：本地 `c13faaa` / 公开 `7bc61f2c75f14a2db8694bf2385c1d71a3c1c336`（TE-G20.1 独立 QA 基线，已冻结地形与渲染架构）
+- **历史事实源**：只读本地冻结仓 `bluetime@72c124f6d396ff4caee53944c37db42bcc63d807`（`apps/blue-hour/studies/reef-canyon/` 与 `apps/blue-hour/src/audio.ts`）
+- **默认地图**：**继续保持 G18 默认不切换**；全部 G21 海洋生命仅挂载于 `--g20-coast` 候选世界的 `CoastWorldStream` 公共分块生命周期，零污染 G18 默认地图与正式用户存档 `user://tidehaven_save_v2.json`。
+
+---
+
+## 一、快速试玩与复测命令
+
+```bash
+cd /Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20
+G=/Applications/Godot.app/Contents/MacOS/Godot
+
+# 1. TE-G21 候选世界（自由潜默认关闭水肺音效；按 N 随时开关可选水肺呼吸音效）
+"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77
+
+# 2. TE-G21 启动时直接开启可选水肺呼吸音效（仍无氧气倒计时、无死亡惩罚）
+"$G" --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77 --scuba-audio
+
+# 3. G18 默认回退对照（无 G20/G21 挂载）
+"$G" --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77
+
+# 4. 偶发抖动 F8 实时抓帧诊断包装器（沿用 G20.1）
+"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g20/diag_live_capture.gd" -- --world town --g20-coast --upsampling fsr2-77
+
+# 5. 开发最小核查与音频混音采集脚本（不替代独立 QA 30s 性能与手操验证）
+"$G" --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --world town --g20-coast --upsampling fsr2-77 --g10-qa-slot /tmp/g21_dev_save.json --cat on
+"$G" --headless --path godot --script "$PWD/tools/godot/g21/dev_verify_g21.gd" -- --g18-fallback-smoke --world town
+"$G" --path godot --resolution 960x540 --script "$PWD/tools/godot/g21/capture_g21_audio_mix.gd" -- --world town --g20-coast --upsampling fsr2-77
+```
+
+---
+
+## 二、历史继承与差异对照表（`bluetime@72c124f` → `HS09-TE-G20`）
+
+| 模块 | 历史来源（`bluetime@72c124f`） | 本轮 Godot 恢复实现 | 已知取舍与差异 |
+|---|---|---|---|
+| **底栖可捕捞物种：礁岸泥蟹 (`Chasmagnathus convexus`)** | `audited-models.ts` 扫描甲壳 + `shore-models.ts` 雕塑螯与 8 足三节步态 IK + `shallow-life.ts` 自主巡游/举螯警示/侧逃 | `tools/godot/g21/build_g21_assets.py` 重建可复现 `mudflat-crab.glb`（分级骨骼节点 `Carapace → Arm/Forearm/Palm/Finger`）与 `crab-color.webp`（保留 `flipY=false` 原始 UV，校准线空间钳掌色偏）；`godot/scripts/reef_g21_life.gd` 实现 8 足三节 `MultiMesh`（16 股胫节 + 8 尖趾节，仅 2 Draw Calls/蟹）真步态贴地 IK、自主漫步、`0.24 s` 举螯警示、`1.85 s` 侧逃避障；接入 `CoastWorldStream` 分块生命周期、`ShoreForaging`（`E` 键射线+锥角+遮挡）、`InventorySystem`（`reef_crab`，贝壳值 2，55 s 离岸再生）、潜海手记 `J` 与杂货铺兑换 | 暂未移植历史微粒沙尘喷射 `Sediment` 与连续 2 次惊吓钻沙离场；采用 `MultiMesh` 关节节段替代每帧 CPU 顶点重写以保持零 GC 与高帧率 |
+| **浮游观赏物种：海月水母 (`Aurelia`)** | `moon-jellies.ts` 双层花瓣伞体、4 组马蹄形生殖腺、4 条褶皱口腕、16 条辐管、72 条交错边缘触须与 GPU 伞体搏动 Shader | `godot/scripts/reef_g21_life.gd` 忠实移植静态共享 `ArrayMesh`（`bell` + `tissue`，Godot 顺时针正面绕序），`godot/shaders/moon_jelly.gdshader` 完整移植搏动波形 `pow(0.5+0.5*cos(wave), 3.1)`、trailing 触须波、Fresnel 透明胶质、粉红马蹄生殖腺与 `reef_optics.gdshaderinc` 透射焦散；严格约束在 `[bed + 0.85 m, waterline - 0.95 m]` 水层缓慢漂移；**纯观赏不可捕捞** | 绑定到 `CoastWorldStream` Near 环分块生命周期及 `_above_water_far` 可见性预算，室内干地零绘制开销 |
+| **代表性生态区水下植被升级** | `ecology.ts` `meadowGeometry()` 多叶片弯曲扭转海草簇 | 在小屋下水浅礁代表生态区 `tile (0, 1)`（`W.x ∈ [31..48.5], W.z ∈ [4.5..18.5]`）新增 `G21ShallowSeagrassMeadow` `MultiMesh`（复现弯扭多叶片海草并复用 `reef_foliage.gdshader`），仅 +1 Draw Call 且随 `_above_water_far` 在室内完全隐藏 | 严格按执行令限定为单一代表生态区定点优化，不重建全局地形/全海植被 |
+| **历史捕捞操作与反馈音** | 源码核查证实：`studies/reef-canyon/snorkel.ts` **无独立捕捞音效**（仅视觉锁定环与提示）；早期 `apps/blue-hour/src/audio.ts` 含 `OceanAudio.ping(false)`（`660→440 Hz`, `0.35 s`） | 保留并复用已继承的 `shore_foraging.gd:_dive_ping()`，所有水下捕捞（含新增 `reef_crab`）触发清澈水下音脉冲，与陆地 `forage_pickup.wav` 清晰区分；维持现有 `E` 键向前锥角 `>= 0.94` + 3D 物理遮挡校验 | 无强行自造夸张电子音效 |
+| **可选水肺呼吸音效模式** | `scuba-recording.ts`（`timsc / Freesound 274491 / CC0-1.0`）+ `dive-sound.ts`（`period = 8.0 - 2.0 * swim_effort` 非重复随机节律，入水激活、出水平滑淡出） | 解码 4 段真实 CC0 剪辑呼吸（`scuba_breath_01..04.mp3`，总计 ~126 KiB）；**默认关闭**（自由潜零呼吸声），按 `N` 或传 `--scuba-audio` 可选开启；仅在 `scuba_gear_mode == true && water_mix > 0.55` 播放，`water_mix <= 0.45` 平滑淡出并停止；**零氧气倒计时、零装备损耗、零死亡惩罚** | 未做 3D 水肺背包模型与水面气泡粒子（归后续装备可视化扩展） |
+
+---
+
+## 三、物种分工表（观赏 vs 可捕捞）
+
+| 物种 | 角色 | 稳定 ID 契约 | 生态区与高度约束 | 交互与经济去向 |
+|---|---|---|---|---|
+| **礁岸泥蟹 (`reef_crab`)** | 可捕捞底栖生物 | `g21_crab:<tx>:<tz>:<slot>` | 浅礁至中浅砂岩底（水深 `0.70–10.5 m`，坡度 `<= 0.42`），含 `(0, 1)` 标志性浅礁蟹床 | 靠近 `< 2.15 m` 触发举螯警示与侧逃；水下准星对准 `< 2.6 m` 按 `E` 捕捞（水下 ping 音，+2 贝壳值，55 s 离岸再生）；写入潜海手记 `J`、杂货铺兑换、隔离存档防卸载重入刷物 |
+| **海月水母 (`Aurelia`)** | 纯观赏浮游生物 | `g21_jelly:<tx>:<tz>:<member>` | 浅礁陡坡至远海中层水柱（底深 `>= 2.35 m`），严格钳位 `[bed + 0.85 m, waterline - 0.95 m]` | **不可捕捞**（准星瞄准无拾取提示、不进背包/手记），保持中层漂移、GPU 伞体搏动与水面/底面安全净空 |
+| **既有历史海洋生物** | 全部原样保留 | 原 `reef_canyon_*` / `reef_coast_*` 稳定 ID | 鲱鱼群、扇贝、冠螺、刺参、沉船发现全部保持原样 | 零破坏、零改动 |
+
+---
+
+## 四、开发最小实机核查结果（区分已观察 / 环境约束 / `NOT_RUN`）
+
+### 4.1 自动化实机核查（Apple M4, Godot 4.7.2-stable Forward+ Metal, `1920×1080`, `--world town --g20-coast --upsampling fsr2-77`）
+
+完整原始记录见 [`dev_verify_report.json`](evidence/te-g21/dev_verify_report.json)、[`g18_fallback_smoke.json`](evidence/te-g21/g18_fallback_smoke.json) 与 [`g21_audio_mix_metrics.json`](evidence/te-g21/g21_audio_mix_metrics.json)：
+
+- **礁岸泥蟹 (`mudflat_crab`)**：`PASS`
+  - 标志性浅礁蟹 `g21_crab:0:1:0` 贴底误差 **`0.0 m`**，具备全部 8 关节螯节点 + 16 节步足股胫 + 8 节尖趾；
+  - 触发真实惊吓躲避（`escapes: 2`，举螯防御峰值 `defensePeak: 1.0`，侧逃位移 **`2.54 m`**）；
+  - 水下瞄准实采成功（`catchOk: true`，播放继承水下 ping 音 `usedUnderwaterPing: true`），`reef_crab` 背包 `= 1`、手记 `= 1`；
+  - 连按重复采拒绝（`doubleCatchRejected: true`）；隔离存档后移出 `> 180 m` 强制卸载分块再返航重载，`staysCollectedAfterTileRemount: true`（零重入刷物）。
+- **海月水母 (`moon_jelly`)**：`PASS`
+  - 近场挂载 `38–46` 只，实测全部满足水面下净空 **`>= 0.95 m`**、离海底净空 **`>= 1.46 m`**（零露出水面、零穿底）；
+  - 动态帧位移 `0.41 m` + 伞体实时 GPU 搏动；水下近距离直瞄 `observationOnlyNonCatchable: true`。
+- **浅礁海草草甸 (`shallow_seagrass_meadow`)**：`PASS`（`tile 0:1` 实挂弯曲多叶片草簇，贴地无浮空）。
+- **室内空间预算零开销 + 4 s / 10 s 电量环境说明**：
+  - 室内雨夜实测 `aboveWaterFar: true`、`allG21LifeHiddenIndoors: true`（全部 `G21Life` 节点隐藏），绘制调用 `avgDrawCalls: 905.5–1093.6`（`visibleTiles: 20`，零新增室内 Draw Calls）；
+  - **诚实环境披露（关键）**：本轮开发短测期间宿主机处于 **macOS 电池供电 + 低电量模式（`Battery Power`, `lowpowermode=1`）**，导致 Metal 降频实测仅 **`24.1–25.54 FPS`（同条件旧 `dev_verify_g20_1.gd` 亦为 `25.54 FPS / 905.5 draw calls`）**。**请独立 QA 务必在插电且关闭低电量模式下执行正式 30 s 性能门禁！**
+- **可选水肺音频与真实 Master 混音试听样带**：
+  - 默认 `scuba_gear_mode == false`，自由潜段 `freediveScubaBreaths: 0`；开启后水下触发真实 CC0 呼吸 `scubaModeBreathsPlayed: 1`，上浮自动平滑淡出并停止（`scubaStoppedOnSurface: true`）；
+  - 已通过 `AudioEffectRecord` 录制 `14.03 s` 真实 48 kHz 立体声主混音并压制为 [`g21_audio_mix_sample.mp3`](evidence/te-g21/g21_audio_mix_sample.mp3)（`110.1 KiB`），客观分段电平：
+    - 岸面自由潜关闭（`0.2–2.4 s`）：RMS `-32.16 dBFS` / Peak `-16.77 dBFS`
+    - 水下自由潜关闭（`2.7–5.4 s`）：RMS `-57.81 dBFS` / Peak `-41.09 dBFS`
+    - 水下开启水肺 + 捕捞音（`5.7–11.4 s`）：RMS `-43.77 dBFS` / Peak `-20.85 dBFS`
+    - 返岸水面淡出恢复（`11.7–14.03 s`）：RMS `-32.19 dBFS` / Peak `-16.76 dBFS`
+  - **人工主观听感与最终美术签收**：明确记录 **`NOT_RUN`**（不以 `is_playing` 或电平代表听感合格）。
+- **G18 默认地图非污染烟测**：`PASS`（`g20CoastMode: false`, `g20StreamNull: true`, `scubaDefaultOff: true`）。
+
+### 4.2 轻量交接媒体清单（总增量 **`3.04 MiB <= 5.00 MiB`**）
+
+- 5 张实机 1080p JPEG（均经人工视觉审阅，已修复首轮发现的 `crab-color` `flipY=false` UV 翻转与钳掌蓝偏）：
+  - [`01_mudflat_crab_closeup.jpg`](screenshots/te-g21/01_mudflat_crab_closeup.jpg) — 浅礁砂地泥蟹近景（完整 8 足、扫描甲壳、实时 `[E] 捕捞 礁岸泥蟹（+2 贝壳值）` 提示）
+  - [`02_mudflat_crab_defense_flee.jpg`](screenshots/te-g21/02_mudflat_crab_defense_flee.jpg) — 泥蟹受惊举螯警示与侧逃姿态
+  - [`03_moon_jellies_pelagic.jpg`](screenshots/te-g21/03_moon_jellies_pelagic.jpg) — 海月水母双层透明伞体、内部粉红马蹄生殖腺、褶皱口腕与边缘触须（远景为小屋与灯塔）
+  - [`04_shallow_reef_ecosystem.jpg`](screenshots/te-g21/04_shallow_reef_ecosystem.jpg) — 浅礁综合生态（弯扭海草草甸 + 双泥蟹 + 冠螺/扇贝/珊瑚/海带/帆船）
+  - [`05_rain_night_cottage_budget.jpg`](screenshots/te-g21/05_rain_night_cottage_budget.jpg) — 雨夜小屋窗景与室内预算隐藏校验
+- 1 段 720p 动态观察短视频：[`g21_life_motion_clip.mp4`](evidence/te-g21/g21_life_motion_clip.mp4)（`1.23 MiB`，展示泥蟹举螯侧逃步态 + 海月水母伞体搏动漂移）
+- 1 段主混音试听样带：[`g21_audio_mix_sample.mp3`](evidence/te-g21/g21_audio_mix_sample.mp3)（`110.1 KiB`）
+
+---
+
+## 五、资产来源、许可与 SHA-256
+
+完整机器清单见 [`godot/assets/reef/g21_provenance.json`](../godot/assets/reef/g21_provenance.json) 与 [`godot/assets/reef/LICENSES.md`](../godot/assets/reef/LICENSES.md)：
+- **`mudflat-crab.glb` + `crab-color.webp`**：*Mudflat crab (`Chasmagnathus convexus`), male*，作者 `ffish.asia / floraZia.com`，**CC-BY-4.0**（Sketchfab `18274b2d31cb4c58aba07c5f9c6fa950`，上游 SHA-256 `ea6cb330576fdbbf0845bde94a2332a3538bba542a4a8dfa7b14c50e80dd9e49`）；衍生转换脚本 `tools/godot/g21/build_g21_assets.py` 100% 可复现。
+- **海月水母 & 浅礁海草草甸**：项目原创程序化几何与 Shader（MIT / Tidehaven），无第三方许可限制。
+- **`scuba_breath_01..04.mp3`**：*Under water sounds while scuba diving*，作者 `timsc`（Freesound `274491`），**CC0-1.0**（上游 SHA-256 `fac0c26fe3c7ded27bd063c45f88d958ed94b58d3f93239c73fd89ed7419f56b`）。
+- 受限猫咪原始模型 `cat_domestic_tabby.glb` 继续与公开镜像隔离。
+
+---
+
+## 六、保留开放项（未在本轮误标关闭）
+
+- `RENDER-JITTER-01`（P0）：保持 **`OPEN / INTERMITTENT`**（根因 `UNKNOWN`，复现 `NOT_REPRODUCED`，保留 F8 诊断工具）。
+- 既有退出告警（`7 Texture RID` / `ObjectDB`）、Windows / 原生分辨率 / 人工主观音画最终签收、猫咪真蜷缩睡眠、`G1/G2/G3 PARTIAL` 全部保持原状态。
+
+---
+
+## 七、独立 QA 接管检查清单
+
+1. **先确认宿主机插电且关闭 macOS 低电量模式（`lowpowermode=0`）**，复核分支 `te-g21/reef-life-recovery` 与 `git status` 洁净。
+2. 真实连续键鼠验证：出屋→入水→观察浅礁海草与泥蟹自主漫步→靠近触发举螯侧逃→`E` 键捕捞（含隔墙/背身/重复 `E` 拦截、水下 ping 音）→观察海月水母中层搏动且不可捕捞→继续往远海验证历史鲱鱼/扇贝/冠螺/刺参/沉船无退化→返岸进杂货铺用 `reef_crab` 兑换→打开 `J` 潜海手记→`F5` 隔离存档→新进程 `F9` 读档且重返分块零重复奖励。
+3. 验证可选水肺音效默认关闭（自由潜零呼吸声）、按 `N` 开启后仅水下播放且上浮平滑停止、无氧气倒计时/死亡机制；提供人工听感反馈或明确标 `NOT_RUN`。
+4. 在插电 + `lowpowermode=0`、M4 Forward+ Metal 1080p FSR2 0.77 + G12-A 下复核正式 30 s 跨区动态加载（`>= 45 FPS / P95 <= 33.3 ms`）与雨夜带猫亮自购灯小屋（`>= 45 FPS / P95 <= 23.012 ms`）无性能退化。
+5. 复核 G18 默认入口无污染；不切换默认地图，不启动 G22。

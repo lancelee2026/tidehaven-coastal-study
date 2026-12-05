@@ -12,6 +12,7 @@ class_name CoastWorldStream
 
 const Coords = preload("res://scripts/coast_coords.gd")
 const G19Survey = preload("res://experiments/g19/survey.gd")
+const ReefG21LifeScript = preload("res://scripts/reef_g21_life.gd")
 
 const RADIUS := 8
 const COAST_DIR := "res://assets/coast_g20/"
@@ -66,6 +67,11 @@ var _frame_tick := 0
 var visible_tiles_count := 0
 var coastal_tiles_count := 0
 var open_sea_tiles_count := 0
+
+# TE-G21 modular marine life bound to Near tile lifecycle
+var g21_tile_life: Dictionary = {} # Vector2i -> {crabs: Array, jellies: Array, seagrass: Node3D}
+var g21_inventory: Node = null
+var _g21_sim_time := 0.0
 
 var _job := -1
 var _building := Vector2i.ZERO
@@ -330,6 +336,7 @@ func update_sun(solar: float, direction: Vector3) -> void:
 	for pair in grasses.values():
 		pair[1].set_shader_parameter("solar_weight", solar)
 		pair[1].set_shader_parameter("sun_direction", direction)
+	ReefG21LifeScript.update_sun(solar, direction)
 
 func _tile_overlaps_coast_grid(id: Vector2i) -> bool:
 	var rx0 := id.x * 32
@@ -371,6 +378,9 @@ func _apply_tile_visibility(id: Vector2i, node: MeshInstance3D) -> void:
 				ch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _daylight_outcrop_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			elif ch is MultiMeshInstance3D:
 				ch.visible = not hide_deep
+			elif ch.name == "G21Life":
+				# Keep underwater crabs, moon jellies & shallow seagrass completely hidden when dry indoors/above-water-far
+				ch.visible = not _above_water_far
 
 func _refresh_all_tile_visibility() -> void:
 	visible_tiles_count = 0
@@ -396,6 +406,7 @@ func _schedule(id: Vector2i) -> void:
 			ready_tiles.erase(k)
 			tile_max_y.erase(k)
 			tile_is_coast.erase(k)
+			g21_tile_life.erase(k)
 			releases += 1
 		else:
 			_detail(k)
@@ -562,6 +573,7 @@ func _detail(id: Vector2i) -> void:
 		node.remove_child(detail)
 		detail.queue_free()
 		ready_tiles.erase(id)
+		g21_tile_life.erase(id)
 
 func _populate_tile_ecology(id: Vector2i, parent: Node3D) -> void:
 	# 1. Frozen G19 deterministic rock outcrops (converted cleanly to Production World W!)
@@ -605,6 +617,81 @@ func _populate_tile_ecology(id: Vector2i, parent: Node3D) -> void:
 		node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		parent.add_child(node)
+
+	# 3. TE-G21 restored marine life (Mudflat Crabs, Moon Jellyfish, Shallow Seagrass Meadow)
+	var avail_fn := Callable()
+	if g21_inventory != null and g21_inventory.has_method("renewable_available"):
+		avail_fn = Callable(g21_inventory, "renewable_available")
+	var life_data: Dictionary = ReefG21LifeScript.populate_tile(
+		"%d:%d" % [id.x, id.y],
+		id.x,
+		id.y,
+		parent,
+		Callable(self, "sample_world_height"),
+		Coords.PRODUCTION_WATERLINE,
+		avail_fn
+	)
+	ReefG21LifeScript.update_sun(_solar, _sun)
+	g21_tile_life[id] = life_data
+	var g21_node := parent.get_node_or_null("G21Life")
+	if g21_node != null:
+		g21_node.visible = not _above_water_far
+
+func update_g21_life(delta: float, diver_pos: Vector3, diver_underwater: bool) -> void:
+	if _above_water_far:
+		return
+	_g21_sim_time += minf(delta, 0.05)
+	var height_fn := Callable(self, "sample_world_height")
+	var wl := Coords.PRODUCTION_WATERLINE
+	for tile_id: Vector2i in g21_tile_life.keys():
+		var tile_node: MeshInstance3D = active.get(tile_id, null)
+		var tile_vis := tile_node != null and is_instance_valid(tile_node) and tile_node.visible
+		var entry: Dictionary = g21_tile_life[tile_id]
+		for crab in entry.get("crabs", []):
+			if is_instance_valid(crab):
+				crab.update_crab(_g21_sim_time, diver_pos, diver_underwater, wl, height_fn, tile_vis)
+		for jelly in entry.get("jellies", []):
+			if is_instance_valid(jelly):
+				jelly.update_drift(_g21_sim_time, wl, height_fn, tile_vis)
+
+func get_active_g21_crabs() -> Array:
+	var out: Array = []
+	for entry: Dictionary in g21_tile_life.values():
+		for crab in entry.get("crabs", []):
+			if is_instance_valid(crab):
+				out.append(crab)
+	return out
+
+func get_active_g21_jellies() -> Array:
+	var out: Array = []
+	for entry: Dictionary in g21_tile_life.values():
+		for jelly in entry.get("jellies", []):
+			if is_instance_valid(jelly):
+				out.append(jelly)
+	return out
+
+func get_g21_life_stats() -> Dictionary:
+	var crabs := get_active_g21_crabs()
+	var jellies := get_active_g21_jellies()
+	var vis_crabs := 0
+	var vis_jellies := 0
+	var escapes_total := 0
+	for c in crabs:
+		if c.visible:
+			vis_crabs += 1
+		escapes_total += int(c.escapes)
+	for j in jellies:
+		if j.visible:
+			vis_jellies += 1
+	return {
+		"tiles": g21_tile_life.size(),
+		"crabsMounted": crabs.size(),
+		"crabsVisible": vis_crabs,
+		"crabEscapes": escapes_total,
+		"jelliesMounted": jellies.size(),
+		"jelliesVisible": vis_jellies,
+		"aboveWaterFar": _above_water_far,
+	}
 
 func _mount_outcrop_world(site: Dictionary, parent: Node3D) -> void:
 	var sample := func(i: int, salt: int) -> float: return G19Survey.noise(site.tx * 89 + i * 19 + salt, site.tz * 47 - i * 31 - salt)

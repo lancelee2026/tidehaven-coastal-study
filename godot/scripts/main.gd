@@ -160,6 +160,7 @@ func _ready() -> void:
 		elif args[i] == "--dev-tools": dev_tools_enabled = true
 		elif args[i] == "--qa-bridge": qa_bridge_enabled = true
 		elif args[i] == "--g20-coast": worlds.g20_coast_enabled = true
+		elif args[i] == "--scuba-audio": audio_env.set_scuba_mode(true)
 
 	play_story = run_mode == "interactive" and not OS.has_feature("web")
 	if start_world == "":
@@ -414,6 +415,7 @@ func _process(delta: float) -> void:
 		player.water_recovery_notice = ""
 	if audio_env != null and (life_ui == null or not life_ui.is_pause_menu_open()):
 		var indoors = worlds.is_player_indoors(player.camera.global_position)
+		var swim_effort := clampf(player.velocity.length() / 4.2, 0.0, 1.0) if player.water_mode != player.WaterMode.LAND else 0.0
 		audio_env.update_environment(
 			delta,
 			lighting.current_weather,
@@ -422,7 +424,8 @@ func _process(delta: float) -> void:
 			worlds.sea_window_open,
 			worlds.hearth_enabled,
 			worlds.is_cottage_active,
-			water_mix
+			water_mix,
+			swim_effort
 		)
 
 	var now_usec = Time.get_ticks_usec()
@@ -522,6 +525,13 @@ func dive_journal() -> Dictionary:
 			var n := int(inventory.renewable.get(spec.id, {}).get("generation", 1))
 			counts[spec.item] = int(counts.get(spec.item, 0)) + n
 			total += n
+		# TE-G21 dynamic streamed crabs (stable ID prefix g21_crab:<tx>:<tz>:<slot>).
+		for fid in inventory.collected_forage.keys():
+			var fid_s := str(fid)
+			if fid_s.begins_with("g21_crab:"):
+				var n := int(inventory.renewable.get(fid_s, {}).get("generation", 1))
+				counts["reef_crab"] = int(counts.get("reef_crab", 0)) + n
+				total += n
 	return {"sites":sites, "counts":counts, "total":total}
 
 func _toggle_journal() -> void:
@@ -1196,6 +1206,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_M:
 				var m_on = audio_env.toggle_mute()
 				if life_ui != null: life_ui.show_toast("音频已静音" if m_on else "音频已恢复")
+			KEY_N:
+				var scuba_on = audio_env.toggle_scuba_mode()
+				if life_ui != null: life_ui.show_toast("水肺呼吸音效：开启（可选装备体验）" if scuba_on else "水肺呼吸音效：关闭（自由潜模式）")
 			KEY_MINUS:
 				audio_env.set_master_volume(audio_env.master_volume - 0.1)
 				if life_ui != null: life_ui.show_toast("主音量：%d%%" % int(round(audio_env.master_volume * 100.0)))
@@ -1280,7 +1293,8 @@ func _action_contextual_interact() -> void:
 		var fres = foraging.try_collect_forage_node(str(ftarget["id"]))
 		if bool(fres.get("ok", false)):
 			residents.story.record("forage", str(ftarget["id"]))
-			var msg = "拾取了 %s（当前总贝壳值: %d）" % [str(fres["name"]), int(fres["totalShellValue"])]
+			var verb := "捕捞了" if ftarget.has("water_id") else "拾取了"
+			var msg = "%s %s（当前总贝壳值: %d）" % [verb, str(fres["name"]), int(fres["totalShellValue"])]
 			_set_status(msg)
 			if life_ui != null: life_ui.show_toast(msg)
 		return

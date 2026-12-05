@@ -1,31 +1,30 @@
 {
-  "task": "TE-G20.1-COAST-RUNTIME-BUDGET",
-  "status": "PARTIAL",
-  "role": "independent_qa",
-  "sourceCommit": "17fd53f515abb71602237b59a7ae9dff371662dd",
-  "publicSource": "ad33873202240ac770d3783a6fa56fb308a927e0",
-  "baseG20Local": "82b8c641d41d9731e7d4a140d72611ce0574adf0",
-  "baseG20Public": "72f8ec4129a5f9aa8b0447d6d53051a50b0421d4",
-  "g18FallbackPublic": "520a1625a9ed753c7d45fef9726809558f3c4b1d",
+  "task": "TE-G21-REEF-LIFE-RECOVERY",
+  "status": "READY_FOR_QA",
+  "role": "development",
+  "branch": "te-g21/reef-life-recovery",
+  "baseG20_1Local": "c13faaaddc2b6d9e89f4e9020f7e5086c2f4f0cc",
+  "baseG20_1Public": "7bc61f2c75f14a2db8694bf2385c1d71a3c1c336",
+  "historicalSource": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807",
   "playtestOptIn": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77",
-  "playtestSlice": "godot --path godot --resolution 1280x720 res://experiments/g20/coast_slice.tscn",
+  "playtestOptInScuba": "godot --path godot --resolution 1920x1080 -- --world town --g20-coast --upsampling fsr2-77 --scuba-audio",
   "playtestDefaultFallback": "godot --path godot --resolution 1920x1080 -- --world town --upsampling fsr2-77",
   "playtestDiagnosticF8": "godot --path godot --resolution 1920x1080 --script tools/godot/g20/diag_live_capture.gd -- --world town --g20-coast --upsampling fsr2-77",
   "render": "Forward+ Metal, medium, G12-A, FSR2 0.77 (1478x831 -> 1920x1080)",
   "gates": {
-    "official30sCrossZonePerf": "PASS",
-    "official30sRainNightCottagePerf": "PASS",
-    "g18SameSessionRainControl": "PASS",
-    "roundTripSoakAndDeterministicRebuild": "PASS",
-    "faultRetreat": "PASS",
-    "gameplayContractsAndCrossProcessRelaunch": "PASS",
-    "underwaterSeamAndSWCoast": "PASS",
-    "northPelicanPointSeam": "PARTIAL",
+    "mudflatCrabAnatomyGaitBehaviorCatchSave": "PASS",
+    "moonJellyAnatomyPulsationObservationOnly": "PASS",
+    "shallowSeagrassRepresentativeZone": "PASS",
+    "scubaAudioOptionalDefaultOffAndMixCapture": "PASS",
+    "indoorAboveWaterFarZeroG21DrawOverhead": "PASS",
+    "g18DefaultFallbackUncontaminated": "PASS",
+    "formal30sPerformanceQA": "NOT_RUN",
+    "humanAudioListeningSignoff": "NOT_RUN",
+    "humanVisualFinalSignoff": "NOT_RUN",
     "intermittentAlternatingJitter": "NOT_REPRODUCED",
     "g18Exit": "FAIL",
     "windows": "NOT_RUN",
-    "native": "NOT_RUN",
-    "ownerSignoff": "NOT_RUN"
+    "native": "NOT_RUN"
   },
   "openIntermittentDefects": [
     {
@@ -35,22 +34,26 @@
       "rootCause": "UNKNOWN",
       "reproduction": "NOT_REPRODUCED",
       "diagnosticScript": "tools/godot/g20/diag_live_capture.gd",
-      "summary": "Owner observed high-frequency alternating perspective jitter on sea surface/underwater (2 phone clips). 70+ automated GPU ring-buffer cases and owner F8 manual playtest did not reproduce. Preserved F8 live capture tool in repo; do not mark FIXED or PASS."
+      "summary": "Owner observed high-frequency alternating perspective jitter on sea surface/underwater (2 phone clips). Preserved F8 live capture tool; do not mark FIXED or PASS."
     }
   ],
-  "metrics": {
-    "officialCrossZone30s": { "fps": 59.94, "p95Ms": 18.909, "p99Ms": 20.910, "maxMs": 49.677, "loads": 85, "drawnFrames": 1797 },
-    "officialRainNightCottage30s": { "fps": 49.80, "p95Ms": 21.306, "p99Ms": 22.009, "maxMs": 25.815, "panelFrames": 0 },
-    "g18SameSessionRainControl30s": { "fps": 49.84, "p95Ms": 21.299, "p99Ms": 21.936, "maxMs": 23.504, "panelFrames": 0 }
+  "devEnvironmentDisclosure": {
+    "powerSource": "Battery Power",
+    "lowPowerMode": 1,
+    "note": "Dev 4s/10s indoor sanity recorded 24.1-25.54 FPS (905.5-1093.6 draw calls, all G21Life hidden) due to macOS Low Power Mode throttling; independent QA must run formal 30s gates on AC power with lowpowermode=0."
   },
   "screenshots": [
-    "screenshots/te-g20-1/01-north-pelican-seam.jpg",
-    "screenshots/te-g20-1/02-shallow-seam-lookback.jpg",
-    "screenshots/te-g20-1/03-sw-underwater-natural.jpg",
-    "screenshots/te-g20-1/04-open-sea-tier-transition.jpg",
-    "screenshots/te-g20-1/05-cottage-rain-night-window.jpg"
+    "screenshots/te-g21/01_mudflat_crab_closeup.jpg",
+    "screenshots/te-g21/02_mudflat_crab_defense_flee.jpg",
+    "screenshots/te-g21/03_moon_jellies_pelagic.jpg",
+    "screenshots/te-g21/04_shallow_reef_ecosystem.jpg",
+    "screenshots/te-g21/05_rain_night_cottage_budget.jpg"
   ],
-  "qaHarness": "tools/godot/g20/qa.gd",
-  "diagnosticTool": "tools/godot/g20/diag_live_capture.gd",
-  "evidenceDir": "evidence/te-g20-1"
+  "motionClip": "evidence/te-g21/g21_life_motion_clip.mp4",
+  "audioMixSample": "evidence/te-g21/g21_audio_mix_sample.mp3",
+  "devHarness": "tools/godot/g21/dev_verify_g21.gd",
+  "audioCaptureHarness": "tools/godot/g21/capture_g21_audio_mix.gd",
+  "assetBuilder": "tools/godot/g21/build_g21_assets.py",
+  "provenanceManifest": "godot/assets/reef/g21_provenance.json",
+  "evidenceDir": "evidence/te-g21"
 }

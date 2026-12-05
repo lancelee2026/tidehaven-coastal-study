@@ -362,6 +362,7 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 		var in_water := water_blend > 0.05 or camera.global_position.y < waterline() + 0.65
 		g20_stream.update_runtime_budget(camera.global_position, weather, in_water)
 		g20_stream.follow(camera.global_position)
+		g20_stream.update_g21_life(delta, camera.global_position, water_blend > 0.35 or camera.global_position.y < waterline() - 0.12)
 		g20_stream.visible = true
 		coast.visible = false
 	else:

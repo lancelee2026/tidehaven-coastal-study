@@ -145,6 +145,19 @@
       "assetId": "reef_canyon_scallop",
       "license": "CC BY 4.0 Tyler Jackson, see reef asset licenses",
       "version": "1.0.0"
+    },
+    "reef_crab": {
+      "item_id": "reef_crab",
+      "type": "resource",
+      "icon": "🦀",
+      "name": "礁岸泥蟹",
+      "description": "礁岸浅砂与岩缝间活动的小型泥蟹，受惊会举螯侧逃；可在海边杂货铺等价兑换。",
+      "stackMax": 99,
+      "shellValue": 2,
+      "placeable": false,
+      "assetId": "g21_mudflat_crab",
+      "license": "CC BY 4.0 ffish.asia / floraZia.com (adapted), see reef asset licenses",
+      "version": "1.0.0"
     }
   },
   "groceryOffers": [

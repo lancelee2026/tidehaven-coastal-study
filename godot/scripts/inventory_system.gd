@@ -326,6 +326,18 @@ func try_trade_offer(offer_id: String, simulate_grant_fail: bool = false) -> Dic
 		"message": "兑换成功（消耗 %d 贝壳值）！获得「%s」，已放入背包（按 I 摆放）" % [cost, str(items_def[reward_id].get("name", reward_id))],
 	}
 
+func _valid_renewable_id(id: String) -> bool:
+	if id.is_valid_identifier():
+		return true
+	var parts := id.split(":")
+	if parts.size() != 4 or parts[0] != "g21_crab":
+		return false
+	for part in parts.slice(1):
+		if not part.is_valid_int() or str(int(part)) != part:
+			return false
+	var slot := int(parts[3])
+	return slot >= 0 and slot <= 4
+
 func validate_serialized_dict(data: Variant) -> Dictionary:
 	if not (data is Dictionary):
 		return {"valid": false, "reason": "INVENTORY_NOT_DICT"}
@@ -357,7 +369,7 @@ func validate_serialized_dict(data: Variant) -> Dictionary:
 		return {"valid":false,"reason":"INVALID_FORAGE_HISTORY"}
 	for id in records:
 		var record = records[id]
-		if not id.is_valid_identifier() or not history.has(id) or not record is Dictionary or not record.get("available") is bool:
+		if not _valid_renewable_id(str(id)) or not history.has(id) or not record is Dictionary or not record.get("available") is bool:
 			return {"valid":false,"reason":"INVALID_RESOURCE_RECORD"}
 		var next_at = record.get("nextAt")
 		var generation = record.get("generation")

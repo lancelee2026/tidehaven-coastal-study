@@ -1,0 +1,78 @@
+{
+  "stage": "TE-G21-REEF-LIFE-RECOVERY",
+  "source_commit": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807",
+  "crab": {
+    "model": "godot/assets/reef/mudflat-crab.glb",
+    "model_sha256": "2fa9e35d3fd6add1f56c44a25dd0b0fff28620594412020f9fcbd83f0abda5de",
+    "model_bytes": 446852,
+    "triangles": 6082,
+    "texture": "godot/assets/reef/crab-color.webp",
+    "texture_sha256": "55b1f36e1f474e177828d1c45ba51fe9dd4d2dca5c6d2d0cd759555d754f0774",
+    "texture_bytes": 127544,
+    "source_file": "bluetime@72c124f:apps/blue-hour/studies/reef-canyon/audited-models.ts (crab)",
+    "source_texture_sha256": "9c8544d439492b3c8488c6cb50f49850b714fd03ed80bc375d30c69581c428bd",
+    "upstream_title": "Mudflat crab (Chasmagnathus convexus), male",
+    "upstream_creator": "ffish.asia / floraZia.com",
+    "upstream_license": "CC-BY-4.0",
+    "upstream_url": "https://sketchfab.com/3d-models/cc0-mudflat-crab-c-convexus-18274b2d31cb4c58aba07c5f9c6fa950",
+    "upstream_sha256": "ea6cb330576fdbbf0845bde94a2332a3538bba542a4a8dfa7b14c50e80dd9e49",
+    "license_note": "Frozen historical source manifest records CC-BY-4.0. Current Sketchfab API for the identical model ID displays CC0. The historical attribution and modification notice are retained for the archived derivative.",
+    "godot_import_texture": {
+      "file": "godot/assets/reef/mudflat-crab_0.jpg",
+      "sha256": "9c8544d439492b3c8488c6cb50f49850b714fd03ed80bc375d30c69581c428bd",
+      "bytes": 156297,
+      "source": "Extracted from the GLB embedded base-color image by Godot."
+    }
+  },
+  "moon_jelly": {
+    "source": "bluetime@72c124f:apps/blue-hour/studies/reef-canyon/moon-jellies.ts",
+    "license": "Project-original procedural anatomy & shader (MIT / Tidehaven)",
+    "runtime_files": [
+      "godot/scripts/reef_g21_life.gd",
+      "godot/shaders/moon_jelly.gdshader"
+    ]
+  },
+  "shallow_seagrass": {
+    "source": "bluetime@72c124f:apps/blue-hour/studies/reef-canyon/ecology.ts (meadowGeometry)",
+    "license": "Project-original procedural geometry & reef_foliage.gdshader (MIT / Tidehaven)"
+  },
+  "scuba_breaths": {
+    "upstream_title": "Under water sounds while scuba diving",
+    "upstream_creator": "timsc",
+    "upstream_url": "https://freesound.org/people/timsc/sounds/274491/",
+    "upstream_license": "CC0-1.0",
+    "upstream_download_sha256": "fac0c26fe3c7ded27bd063c45f88d958ed94b58d3f93239c73fd89ed7419f56b",
+    "source_ts": "bluetime@72c124f:apps/blue-hour/studies/reef-canyon/scuba-recording.ts",
+    "source_ts_sha256": "de62bd3d4b9680b5a5de9e51b93aabb3f2dca0e7fecd7b58455d1939120de833",
+    "clips": [
+      {
+        "file": "godot/assets/audio/scuba_breath_01.mp3",
+        "source_clip_index": 0,
+        "seconds": 3.62,
+        "bytes": 29997,
+        "sha256": "e308a43e161fe41d63839c152c1dc743dfc971c8d83f6baed295b58d0a6c3a59"
+      },
+      {
+        "file": "godot/assets/audio/scuba_breath_02.mp3",
+        "source_clip_index": 2,
+        "seconds": 4.17,
+        "bytes": 34317,
+        "sha256": "c900c3ee1eba29083f73ac696952e5a255fd2273e2ce493302c2618c396548a5"
+      },
+      {
+        "file": "godot/assets/audio/scuba_breath_03.mp3",
+        "source_clip_index": 4,
+        "seconds": 3.93,
+        "bytes": 32589,
+        "sha256": "c1d9499fe1952b90ad8ccd2b5682721f1db95b37d7c038fcea6571cfd69c0e66"
+      },
+      {
+        "file": "godot/assets/audio/scuba_breath_04.mp3",
+        "source_clip_index": 6,
+        "seconds": 4.18,
+        "bytes": 34605,
+        "sha256": "9734c784f71b22f5319c108eddcdd390343f0a53e8547028f5c68bd7e7160361"
+      }
+    ]
+  }
+}

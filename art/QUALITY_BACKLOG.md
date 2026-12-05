@@ -190,3 +190,8 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - **TE-G20.1 独立 QA（PARTIAL，性能与契约门禁全通过）**：地理材质分档、水线滞回可见性预算与干地外海推迟调度通过两段正式 30 s 1080p FSR2 0.77 + G12-A 门禁（跨区动态加载 85 块 `59.94 FPS / P95 18.91 ms` PASS；雨夜带猫亮灯小屋 `49.80 FPS / P95 21.31 ms / Max 25.82 ms` PASS，同会话 G18 对照 `49.84 / 21.30`），两趟往返卸载重建、缺块回撤与新进程读档全通；`W.x=21.93` 水下细缝已消除，北侧鹈鹕岬大幅收敛（仅留极轻微脊线明暗差）。具备默认候选资格，维持 G18 默认待负责人最终音画与切换裁决。见 [TE-G20.1 独立 QA 接力](../handoff/TE-G20_1_RESUME.md)。
 - `RENDER-JITTER-01` · P0 · **`OPEN / INTERMITTENT`**（根因 `UNKNOWN` · 复现 `NOT_REPRODUCED`）：负责人实机曾观察到海面与水下高频视角交替抖动（两段手机录屏，外审逐帧确认为相邻帧在两不同视角间规律交替）。开发 70+ 场景零停顿 GPU 环形缓冲诊断及负责人 F8 人工大范围试玩均未复现；按外审决议不得标 `FIXED`/`PASS`，暂不作为 G20.1 阶段唯一阻断项。F8 实时抓帧脚本已持久化至 `tools/godot/g20/diag_live_capture.gd`（启动命令见 `handoff/TE-G20_1_RESUME.md`），后续若复现立即按 F8 抓取原始鼠标/相机/连续帧定向定位。
 - 维持 G18 默认入口不切换；既有退出 `7 Texture RID` + `10–23 ObjectDB` 告警、Windows/人工听感及负责人最终自然美术签收继续开放。见 [TE-G20 独立 QA 接力](../handoff/TE-G20_RESUME.md)。
+
+## TE-G21 开发检查点（`READY_FOR_QA`）
+
+- `WORLD-REEF` / `PLAY-CATCH` / `PLAY-DIVE` · PARTIAL（进入独立 QA）。在 `--g20-coast` 候选世界恢复 `bluetime@72c124f` 两种互补海洋生物：可捕捞底栖**礁岸泥蟹**（CC-BY-4.0 扫描甲壳 + 4 关节螯 + 8 足三节步态 IK + 举螯侧逃 + `E` 键水下 ping 捕捞/手记/兑换/隔离存档防重入刷物）与纯观赏浮游**海月水母**（项目原创双层伞体/粉红马蹄生殖腺/口腕/72 触须/GPU 搏动，严格水层净空且不可捕捞）；升级浅礁 `tile (0, 1)` 弯扭多叶片海草草甸；新增默认关闭的可选 CC0 水肺呼吸音效模式（`N` / `--scuba-audio`，零氧气惩罚，附 14 s 真实 Master 混音样带）。
+- 保留全部开放项：`RENDER-JITTER-01` 继续 `OPEN / INTERMITTENT`（`NOT_REPRODUCED`）、人工音画签收 `NOT_RUN`、正式 30 s 性能门禁留待独立 QA（插电且关闭 `lowpowermode`）、既有退出 `7 Texture RID` 告警与 G18 默认不切换均原样保留。见 [TE-G21 开发接力](../handoff/TE-G21_RESUME.md)。

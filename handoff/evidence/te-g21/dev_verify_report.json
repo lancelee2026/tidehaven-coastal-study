@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "audio_and_scuba": {
+      "defaultScubaOff": true,
+      "freediveScubaBreaths": 0,
+      "humanListeningSignoff": "NOT_RUN",
+      "mixWavCaptured": true,
+      "ok": true,
+      "scubaModeBreathsPlayed": 1,
+      "scubaStoppedOnSurface": true
+    },
+    "moon_jelly": {
+      "driftDisplacementM": 0.41,
+      "minClearanceAboveBedM": 1.46,
+      "minClearanceBelowWaterM": 0.95,
+      "mountedCount": 38,
+      "observationOnlyNonCatchable": true,
+      "ok": true,
+      "speciesRole": "observation"
+    },
+    "mudflat_crab": {
+      "bedDeltaM": 0.0,
+      "catchOk": true,
+      "defensePeak": 1.0,
+      "doubleCatchRejected": true,
+      "escapes": 2,
+      "fleeDisplacementM": 2.54,
+      "hasArticulatedClaws": true,
+      "inventoryCount": 1,
+      "journalCount": 1,
+      "legLimbInstances": 16,
+      "legTarsusInstances": 8,
+      "ok": true,
+      "stableId": "g21_crab:0:1:0",
+      "staysCollectedAfterTileRemount": true,
+      "usedUnderwaterPing": true
+    },
+    "rain_night_cottage_sanity": {
+      "aboveWaterFar": true,
+      "activeTiles": 289,
+      "allG21LifeHiddenIndoors": true,
+      "avgDrawCalls": 1093.6,
+      "note": "Dev 4s sanity check only; formal 30s QA performance gate deferred to QA phase.",
+      "ok": false,
+      "sanity4sAvgFps": 24.1,
+      "sanity4sP95Ms": 51.4,
+      "visibleTiles": 20
+    },
+    "scuba_default_off": true,
+    "shallow_seagrass_meadow": {
+      "ok": true,
+      "tile": "0:1",
+      "tuftInstances": 41
+    }
+  },
+  "human_audio_listening_signoff": "NOT_RUN",
+  "human_visual_final_signoff": "NOT_RUN",
+  "scope": "DEV_MINIMAL_VERIFICATION",
+  "screenshots": [
+    "01_mudflat_crab_closeup.jpg",
+    "02_mudflat_crab_defense_flee.jpg",
+    "03_moon_jellies_pelagic.jpg",
+    "04_shallow_reef_ecosystem.jpg",
+    "05_rain_night_cottage_budget.jpg"
+  ],
+  "stage": "TE-G21-REEF-LIFE-RECOVERY"
+}

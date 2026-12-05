@@ -103,6 +103,8 @@ func clear_all() -> void:
 
 func mount_for_world(world_name: String, town: Node3D = null) -> void:
 	clear_all()
+	if world_loader != null and world_loader.reef_water != null and world_loader.reef_water.g20_stream != null:
+		world_loader.reef_water.g20_stream.g21_inventory = inventory
 	if world_name == "cottage":
 		_mount_cottage_intertidal_foraging()
 		_mount_reef_foraging()
@@ -418,6 +420,14 @@ func _register_zone(zid: String, kind: String, label: String, pos: Vector3, radi
 	parent_node.add_child(body)
 	interact_zones.append({"id": zid, "kind": kind, "label": label, "pos": pos, "radius": radius, "body": body})
 
+func _get_g21_crabs() -> Array:
+	if world_loader == null or world_loader.reef_water == null:
+		return []
+	var stream = world_loader.reef_water.g20_stream
+	if stream == null or not stream.has_method("get_active_g21_crabs"):
+		return []
+	return stream.get_active_g21_crabs()
+
 func refresh_forage_visibility() -> void:
 	if inventory == null:
 		return
@@ -437,6 +447,12 @@ func refresh_forage_visibility() -> void:
 			rec["node"].visible = avail
 		if is_instance_valid(rec["shape"]):
 			rec["shape"].disabled = not avail
+	var g21_renewal := {"seconds": 55.0, "distance": 22.0}
+	for crab in _get_g21_crabs():
+		if not is_instance_valid(crab):
+			continue
+		var avail := _update_bed_resource(crab.stable_id, crab.origin_w, g21_renewal)
+		crab.sync_availability(avail)
 
 func _update_bed_resource(id: String, pos: Vector3, renewal: Dictionary) -> bool:
 	var away: bool = is_instance_valid(observer) and observer.water_mode == observer.WaterMode.LAND and observer.global_position.distance_to(pos) > float(renewal.get("distance",22.0))
@@ -488,6 +504,32 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 		if score < best_score:
 			best_score = score
 			best = rec
+	if underwater:
+		for crab in _get_g21_crabs():
+			if not is_instance_valid(crab) or not crab.is_catchable():
+				continue
+			if not inventory.renewable_available(crab.stable_id):
+				continue
+			var target_pt: Vector3 = crab.get_aim_point()
+			var d := player_eye.distance_to(target_pt)
+			if d > max_dist:
+				continue
+			var to_n := (target_pt - player_eye).normalized()
+			var dot_v := ad.dot(to_n)
+			if dot_v < 0.94:
+				continue
+			if not _has_clear_line_of_sight(space_state, player_eye, target_pt, 0.28):
+				continue
+			var score := d - dot_v * 0.6
+			if score < best_score:
+				best_score = score
+				best = {
+					"id": crab.stable_id,
+					"item_id": crab.item_id,
+					"water_id": crab.stable_id,
+					"g21_crab": crab,
+					"renewal": {"seconds": 55.0, "distance": 22.0},
+				}
 	return best
 
 func find_zone_target(player_pos: Vector3, aim_dir: Vector3, space_state: PhysicsDirectSpaceState3D = null, player_eye: Vector3 = Vector3.ZERO) -> Dictionary:
@@ -516,6 +558,19 @@ func try_collect_forage_node(node_id: String) -> Dictionary:
 		if str(r["id"]) == node_id:
 			rec = r; break
 	if rec.is_empty():
+		for crab in _get_g21_crabs():
+			if is_instance_valid(crab) and crab.stable_id == node_id and crab.is_catchable():
+				var cres := inventory.collect_renewable(node_id, crab.item_id, 55.0)
+				if bool(cres.get("ok", false)):
+					var sim_t := 0.0
+					if world_loader != null and world_loader.reef_water != null and world_loader.reef_water.g20_stream != null:
+						sim_t = float(world_loader.reef_water.g20_stream._g21_sim_time)
+					crab.mark_collected(sim_t)
+					if pickup_sfx != null:
+						pickup_sfx.stream = water_sound
+						if pickup_sfx.stream != null:
+							pickup_sfx.play()
+				return cres
 		return {"ok": false, "reason": "NOT_FOUND"}
 	var now_sec = Time.get_unix_time_from_system()
 	var res := inventory.collect_renewable(node_id, rec.item_id, float(rec.renewal.get("seconds",55.0))) if rec.has("renewal") else inventory.record_forage_pickup(node_id, rec.item_id, now_sec)

@@ -21,6 +21,24 @@ var rain_glass_player: AudioStreamPlayer3D
 var hearth_player: AudioStreamPlayer3D
 var reef_ambience: AudioStreamPlayer
 
+# TE-G21 Optional Scuba Audio Mode (OFF by default — zero oxygen timer, zero survival penalty).
+# Uses 4 CC0 edited regulator breath clips from bluetime@72c124f (timsc / Freesound 274491).
+const SCUBA_CLIP_PATHS := [
+	"res://assets/audio/scuba_breath_01.mp3",
+	"res://assets/audio/scuba_breath_02.mp3",
+	"res://assets/audio/scuba_breath_03.mp3",
+	"res://assets/audio/scuba_breath_04.mp3",
+]
+var scuba_gear_mode: bool = false
+var scuba_player: AudioStreamPlayer = null
+var _scuba_clips: Array[AudioStream] = []
+var _scuba_order: Array[int] = []
+var _scuba_next_at: float = 0.0
+var _scuba_sim_time: float = 0.0
+var _scuba_gain: float = 0.0
+var _scuba_was_submerged: bool = false
+var scuba_breaths_played: int = 0
+
 var current_cutoff_hz: float = 18000.0
 var current_outdoor_db: float = 0.0
 var loaded_streams: Dictionary = {}
@@ -167,13 +185,13 @@ func _build_players() -> void:
 		hearth_player.play()
 
 func set_paused(paused: bool) -> void:
-	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience]:
+	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience, scuba_player]:
 		if stream_player != null:
 			stream_player.stream_paused = paused
 
 func stop_for_exit() -> void:
 	_stopping = true
-	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience]:
+	for stream_player in [ocean_player, wind_player, rain_ext_player, rain_glass_player, hearth_player, reef_ambience, scuba_player]:
 		if is_instance_valid(stream_player):
 			stream_player.stop()
 			stream_player.stream = null
@@ -182,7 +200,44 @@ func stop_for_exit() -> void:
 	if not DisplayServer.get_name() == "headless":
 		await get_tree().create_timer(clampf(AudioServer.get_output_latency() * 2.0 + 0.05, 0.10, 0.32)).timeout
 
-func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool, water_mix: float = 0.0) -> void:
+func _ensure_scuba_ready() -> void:
+	if scuba_player == null:
+		scuba_player = AudioStreamPlayer.new()
+		scuba_player.name = "ScubaRegulatorBreath"
+		scuba_player.bus = "Master"
+		scuba_player.volume_db = -80.0
+		add_child(scuba_player)
+	if _scuba_clips.is_empty():
+		for p in SCUBA_CLIP_PATHS:
+			if ResourceLoader.exists(p):
+				var s = ResourceLoader.load(p)
+				if s is AudioStream:
+					_scuba_clips.append(s)
+		loaded_streams["scuba_breaths"] = _scuba_clips.size()
+
+func _next_scuba_clip() -> AudioStream:
+	if _scuba_clips.is_empty():
+		return null
+	if _scuba_order.is_empty():
+		for i in _scuba_clips.size():
+			_scuba_order.append(i)
+		_scuba_order.shuffle()
+	var idx: int = _scuba_order.pop_back()
+	return _scuba_clips[idx]
+
+func set_scuba_mode(enabled: bool) -> void:
+	scuba_gear_mode = enabled
+	if scuba_gear_mode:
+		_ensure_scuba_ready()
+		_scuba_next_at = _scuba_sim_time + 0.45
+	else:
+		_scuba_was_submerged = false
+
+func toggle_scuba_mode() -> bool:
+	set_scuba_mode(not scuba_gear_mode)
+	return scuba_gear_mode
+
+func update_environment(delta: float, weather: String, is_indoors: bool, front_door_open: bool, sea_window_open: bool, hearth_on: bool, active_cottage: bool, water_mix: float = 0.0, swim_effort: float = 0.0) -> void:
 	if _stopping:
 		return
 	# Indoor vs outdoor acoustic occlusion + door/window openness
@@ -213,6 +268,35 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 			reef_ambience.volume_db = linear_to_db(maxf(amplitude, REEF_SILENCE))
 			if reef_gain <= REEF_SILENCE and amplitude <= REEF_SILENCE:
 				reef_ambience.stop()
+
+	# Optional scuba regulator cadence (bluetime@72c124f dive-sound.ts: 6.0-8.0s swim-effort cadence,
+	# strictly OFF by default, active only when submerged water_mix > 0.55, smooth fade-out on surfacing).
+	_scuba_sim_time += minf(delta, 0.1)
+	var scuba_submerged := scuba_gear_mode and water_mix > 0.55
+	var target_scuba_gain := db_to_linear(-14.5) if scuba_submerged else 0.0
+	if scuba_submerged:
+		_ensure_scuba_ready()
+		if not _scuba_was_submerged:
+			_scuba_was_submerged = true
+			_scuba_next_at = _scuba_sim_time + 0.55
+		if scuba_player != null and not _scuba_clips.is_empty() and _scuba_sim_time >= _scuba_next_at and not scuba_player.playing:
+			var clip := _next_scuba_clip()
+			if clip != null:
+				scuba_player.stream = clip
+				scuba_player.pitch_scale = randf_range(0.97, 1.03)
+				scuba_player.play()
+				scuba_breaths_played += 1
+				var period := 8.0 - 2.0 * clampf(swim_effort, 0.0, 1.0)
+				_scuba_next_at = _scuba_sim_time + period + randf_range(-0.35, 0.45)
+	else:
+		_scuba_was_submerged = false
+
+	if scuba_player != null:
+		var fade_rate := 5.5 if scuba_submerged else 8.5
+		_scuba_gain = lerpf(_scuba_gain, target_scuba_gain, 1.0 - exp(-delta * fade_rate))
+		scuba_player.volume_db = linear_to_db(maxf(_scuba_gain, REEF_SILENCE))
+		if not scuba_submerged and _scuba_gain <= 0.0005 and scuba_player.playing:
+			scuba_player.stop()
 
 	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 460.0, water_mix)
 	var target_out_db = lerpf(lerpf(-11.5, 0.0, openness), -23.0, water_mix)
@@ -262,6 +346,9 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 		"outdoorBusDb": snapped(current_outdoor_db, 0.1),
 		"hearthDb": snapped(hearth_player.volume_db, 0.1),
 		"rainGlassDb": snapped(rain_glass_player.volume_db, 0.1),
+		"scubaGearMode": scuba_gear_mode,
+		"scubaPlaying": scuba_player != null and scuba_player.playing,
+		"scubaBreathsPlayed": scuba_breaths_played,
 		"loadedStreams": loaded_streams,
 	}
 
@@ -284,9 +371,11 @@ func get_state_dict() -> Dictionary:
 	return {
 		"muted": muted,
 		"masterVolume": snapped(master_volume, 0.02),
+		"scubaGearMode": scuba_gear_mode,
 	}
 
 func apply_state_dict(d: Dictionary) -> void:
 	muted = bool(d.get("muted", false))
 	master_volume = clamp(float(d.get("masterVolume", 0.85)), 0.0, 1.0)
+	set_scuba_mode(bool(d.get("scubaGearMode", false)))
 	_apply_master_bus()

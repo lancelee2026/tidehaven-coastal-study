@@ -1,0 +1,35 @@
+{
+  "file": "handoff/evidence/te-g21/g21_audio_mix_sample.mp3",
+  "sampleRateHz": 48000,
+  "channels": 2,
+  "durationSeconds": 14.03,
+  "mp3Bytes": 112749,
+  "segments": {
+    "surface_scuba_off": {
+      "t0_s": 0.2,
+      "t1_s": 2.4,
+      "rms_dbfs": -32.16,
+      "peak_dbfs": -16.77
+    },
+    "freedive_underwater_scuba_off": {
+      "t0_s": 2.7,
+      "t1_s": 5.4,
+      "rms_dbfs": -57.81,
+      "peak_dbfs": -41.09
+    },
+    "scuba_on_underwater_with_catch_ping": {
+      "t0_s": 5.7,
+      "t1_s": 11.4,
+      "rms_dbfs": -43.77,
+      "peak_dbfs": -20.85
+    },
+    "surface_return_fadeout": {
+      "t0_s": 11.7,
+      "t1_s": 14.03,
+      "rms_dbfs": -32.19,
+      "peak_dbfs": -16.76
+    }
+  },
+  "humanListeningSignoff": "NOT_RUN",
+  "note": "Objective Master-bus mix RMS/peak metrics only; human subjective listening sign-off remains NOT_RUN."
+}
