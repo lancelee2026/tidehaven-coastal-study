@@ -197,3 +197,4 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - 保留全部开放项：`RENDER-JITTER-01` 继续 `OPEN / INTERMITTENT`（`NOT_REPRODUCED`）、人工音画签收 `NOT_RUN`、正式 30 s 性能门禁留待独立 QA（插电且关闭 `lowpowermode`）、既有退出 `7 Texture RID` 告警与 G18 默认不切换均原样保留。见 [TE-G21 开发接力](../handoff/TE-G21_RESUME.md)。
 - G21 收口已定向修复冒号命名空间的蟹类 ID 被存档校验拒绝。隔离写入及新进程恢复通过，完整实操留独立 QA。既有 256 条再生记录上限在扩域长线存档仍需验证。室内节点隐藏已观察，零增量绘制尚未做同条件对照。
 - G21 独立 QA PARTIAL。水下泥蟹选路缺历史礁石网格 clearance/遮挡检测，腿脚贴地与近礁避障待外审。独立水母近身拒捕与人工听感 NOT_RUN。两段性能门禁过线，保留晴天 89.126 ms 长帧与雨夜补样 P95 窄余量。退出 7 Texture RID / 23 ObjectDB FAIL，F8 抖动未复现，根因仍 UNKNOWN。
+- RENDER-JITTER-01 定向复现：G21 自动化输入在两方向相机姿态间每两帧交替，鼠标增量同步反号。该次自动化来源已定位，原负责人手机视频与手动试玩的关联仍待验证，保留 OPEN / INTERMITTENT。详见 G21 接力与连续帧。

@@ -140,3 +140,11 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 - **遗留**。两段雨夜均为 7 Texture RID / 23 ObjectDB 退出告警，退出清理继续 FAIL。晴天路线退出记录 7 Texture RID。RENDER-JITTER-01 继续 OPEN / INTERMITTENT，根因 UNKNOWN，本轮观察未复现，F8 入口保留。无人工最终音画签收，未启动 G22。
 - **真实店内兑换 PASS**。从主线隔离档另复制一份，原生窗口按 F9 恢复，键鼠从返岸点走入杂货铺，面对柜台按 E，再点击 2 值兑换按钮。蟹库存 1→0，陶杯 1→2，手记 2 与再生代次 2 保持。[店内实操记录](evidence/te-g21/qa-shop.json.gz)
 - **复跑入口**。原命令加 `--script "$PWD/tools/godot/g21/qa.gd"`（放在 `--` 前），并提供 `--out-dir /tmp/g21qa/sea --g10-qa-slot /tmp/g21qa/sea/slot.json`。正常路线从空槽开始。另复制隔离档后使用 `--qa-mode reload` 或 `--qa-mode shop`，默认对照使用空槽、去掉 `--g20-coast` 并用 `--qa-mode default`。雨夜脚本 `tools/godot/g21/qa_rain.gd` 使用带猫及自购亮灯存档。测试代码与原生生产源码相互独立。
+
+## RENDER-JITTER-01 · 自动化输入定向排查
+
+负责人观察 G21 自动化时出现高频交替。原运行使用 `--script tools/godot/g21/qa.gd`，未加载 F8 诊断。原 /tmp/p0_live_capture 不存在，原按键无抓帧。该运行未改变正式源码。
+
+在同一 Godot、参数和自动化路线中继承 qa.gd，接入原 diag_live_capture.gd 的同一帧抓取函数，于水下动态采样开始后 3 秒自动触发（并保留 F8 输入）。连续帧、24 帧姿态和鼠标事件记录见 [诊断报告](evidence/te-g21/jitter/report.json)，六帧 f08–f13 位于同目录。单相机 ID 未切换、玩家坐标连续，yaw 在 −1.3853 与 −1.7508 rad 之间反复交替，13 条鼠标相对增量在 [−166.14,10.11] 和 [166.14,−10.11] 两值间每两帧反转。证据直接定位该次测试画面交替来自自动化鼠标输入与相机姿态，不足以排除其他情况下独立存在的渲染问题。
+
+qa.gd 继承 g20/qa.gd 的 _aim_player_toward，每两帧根据当前朝向重新注入鼠标，限制每次请求 ±140。抓帧收到 ±166.14，约为 140 的 1.187 倍，具体输入缩放来源还需独立确认。该函数在水下目标上持续过冲并纠正，引入约 20.94° 的来回转向。原诊断的 yaw_flips 阈值基于连续帧，会漏掉隔帧交替，本次以原始帧与鼠标列表为准。未改正式游戏代码。用户可手动体验验证，RENDER-JITTER-01 继续 OPEN / INTERMITTENT，原始负责人手机视频是否同因仍待对照。新增脚本 `tools/godot/g21/qa_jitter.gd` 可用 G21 同参数替换 qa.gd 复现，自动在跨区采样内触发，也支持 F8。此次抓帧来自新一轮模拟而非负责人刚才按键。
