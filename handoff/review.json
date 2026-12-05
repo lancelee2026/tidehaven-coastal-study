@@ -1,35 +1,25 @@
 {
-  "task": "TE-G18-COAST-AND-DIVE-JOURNAL",
-  "status": "PARTIAL",
-  "sourceCommit": "9a4a1ef70cabedfc30ef4e10aa03d52d4a7a85e7",
-  "build": "te-g18-journal-g17-coast-02",
-  "baseline": "37b01957c613760ea1bb4a54ac2e8834f7e3fa0a",
-  "playtest": {
-    "project": "godot/project.godot",
-    "command": "godot --path godot --resolution 1920x1080 -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77"
-  },
+  "task": "TE-G19-WORLD-CORE",
+  "status": "READY_FOR_QA",
+  "sourceCommit": "bda13b14fada1e63736f357ddb068ae82a9c9dac",
+  "publicSource": "74eeaaefac5c3563f2f25b926ead30c39d282fe0",
+  "baseline": "520a1625a9ed753c7d45fef9726809558f3c4b1d",
+  "playtest": "godot --path godot --resolution 1920x1080 res://experiments/g19/world.tscn",
+  "render": "Forward+ Metal, medium, G12-A, FSR2 0.77",
   "gates": {
-    "terrain": "FAIL",
-    "route": "PASS",
-    "journal": "PASS",
-    "tradeContract": "PASS",
-    "restart": "PASS",
-    "oldSaveJournal": "PASS",
-    "candidatePerformance": "PASS",
-    "candidateLifecycle": "PASS",
-    "failedTileRetreat": "PASS",
-    "exitResources": "FAIL",
-    "fallbackPerformance": "NOT_RUN",
-    "manualAudio": "NOT_RUN",
-    "ownerSignoff": "NOT_RUN"
+    "numeric": "PASS",
+    "shortRoute": "PASS",
+    "faultRetreat": "PASS",
+    "productionIsolation": "PASS",
+    "coastVisual": "PARTIAL",
+    "independentQA": "NOT_RUN",
+    "performance": "NOT_RUN"
   },
   "screenshots": [
-    "screenshots/te-g18/apron-west.jpg",
-    "screenshots/te-g18/apron.jpg",
-    "screenshots/te-g18/journal.jpg",
-    "screenshots/te-g18/oblique.jpg",
-    "screenshots/te-g18/surface.jpg"
-  ],
-  "candidateEvidenceSource": "00f8e1ab6d775feafe2f8d487a2fbcc5668531bd",
-  "candidateBuild": "te-g18-coast-journal-01"
+    "screenshots/te-g19/home-anchor.jpg",
+    "screenshots/te-g19/new-seabed.jpg",
+    "screenshots/te-g19/shore-first.jpg",
+    "screenshots/te-g19/shore-revised.jpg",
+    "screenshots/te-g19/web-reef.jpg"
+  ]
 }

@@ -39,3 +39,5 @@
 [TE-G17 沉船探索一期](../handoff/TE-G17_RESUME.md) 独立 QA 完成，整体 PARTIAL，正式美术待评审。恢复历史沉船外部、岸架接续、一次发现及三处可再生资源。沉船舱内、旧日志、水肺、章鱼洞及剩余历史物种仍属后续。
 
 [TE-G18](../handoff/TE-G18_RESUME.md) 独立 QA PARTIAL。WORLD-REEF P0 自然接续 FAIL，候选原朝向右侧仍见床面硬截，已回退 G17 地形并暂停扩张。PLAY-CATCH 手记通过两代实采、重复拒绝、兑换保留、旧档与重启。退出资源告警及原有延期项继续开放。
+
+[G19 隔离世界核心](../handoff/TE-G19_RESUME.md) READY_FOR_QA。bluetime 72c124f 的海床、确定性生态与分块回收已在独立 Godot 入口恢复；tidehaven 95d766b 的有限海岸与建筑锚点 PARTIAL。正式试玩沿用 G18 回退版 520a162，整合待评审。

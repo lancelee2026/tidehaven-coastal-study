@@ -14,3 +14,5 @@
 代表水下实跑：[原 Chrome 与 Godot 对比](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f7dc8132685c1d26b36032336f45d115e2ceedf4/handoff/screenshots/te-g07/01-reef-history-to-godot.jpg)、[迁移验证和证据](TE-G07-AUDIT.md)。资产归属、逐项文件哈希、保留缺陷及后续归属列于 [机器矩阵](TE-G07-HISTORICAL-INHERITANCE.json)。原水下光学观感、部分生态、沉船、老捕捞日志与水肺装备仍保留在原工作树。
 
 原始归档 SHA-256：源码 `054fa58f539950438b3f665f26d3190b356f75f788a64641538b0c1678a54648`，试玩 `e872510c35848f92294bc5483f37dcc3fd2e52505ecef1c08764fc5c60cb7270`。两者分别核对 266、35 条，拒绝绝对路径、越界路径、符号链接和特殊项后解包至隔离临时目录。
+
+[G19 隔离世界核心](../../handoff/TE-G19_RESUME.md) READY_FOR_QA。bluetime 72c124f 的海床、确定性生态与分块回收已在独立 Godot 入口恢复；tidehaven 95d766b 的有限海岸与建筑锚点 PARTIAL。正式试玩沿用 G18 回退版 520a162，整合待评审。

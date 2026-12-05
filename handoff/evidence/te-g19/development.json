@@ -1,0 +1,157 @@
+{
+  "sea": {
+    "contact": {
+      "floor": true,
+      "hit_y": 6.01227998733521,
+      "id": "(0, 1)",
+      "loads": 289,
+      "p": "(0.8, 6.737499, 38.0)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 6.01225249309579
+    },
+    "initial_ms": 5678,
+    "north": {
+      "floor": false,
+      "hit_y": -17.0181465148926,
+      "id": "(0, -2)",
+      "loads": 391,
+      "p": "(8.549685, -14.17708, -35.90707)",
+      "queue": 0,
+      "released": 70,
+      "surface_y": -17.018151536572
+    },
+    "return": {
+      "floor": false,
+      "hit_y": 6.01580905914307,
+      "id": "(0, 1)",
+      "loads": 328,
+      "p": "(1.13167, 7.93832, 38.03328)",
+      "queue": 11,
+      "released": 34,
+      "surface_y": 6.01577817133285
+    },
+    "start": {
+      "floor": false,
+      "hit_y": 6.01227998733521,
+      "id": "(0, 1)",
+      "loads": 289,
+      "p": "(0.8, 7.1, 38.0)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 6.01225249309579
+    },
+    "west": {
+      "floor": false,
+      "hit_y": -13.922830581665,
+      "id": "(-2, 1)",
+      "loads": 323,
+      "p": "(-49.77927, 7.93832, 32.92489)",
+      "queue": 0,
+      "released": 17,
+      "surface_y": -13.9228394929259
+    }
+  },
+  "fault": {
+    "blocked": {
+      "floor": false,
+      "hit_y": 5.99987268447876,
+      "id": "(0, 1)",
+      "loads": 288,
+      "p": "(0.335665, 7.1, 37.9534)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 5.99986776324946
+    },
+    "initial_ms": 5103,
+    "retreated": {
+      "floor": false,
+      "hit_y": 6.01780128479004,
+      "id": "(0, 1)",
+      "loads": 288,
+      "p": "(6.703696, 7.1, 38.59244)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 6.01779159665828
+    },
+    "start": {
+      "floor": false,
+      "hit_y": 6.01227998733521,
+      "id": "(0, 1)",
+      "loads": 288,
+      "p": "(0.8, 7.1, 38.0)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 6.01225249309579
+    }
+  },
+  "coast": {
+    "initial_ms": 5191,
+    "shore": {
+      "floor": false,
+      "hit_y": -0.602542877197266,
+      "id": "(0, 1)",
+      "loads": 306,
+      "p": "(1.775583, 7.645114, 54.30367)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": -0.602569247495111
+    },
+    "start": {
+      "floor": true,
+      "hit_y": 15.0,
+      "id": "(0, 2)",
+      "loads": 289,
+      "p": "(0.0, 15.7251, 72.0)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 15.0
+    }
+  },
+  "coast-final": {
+    "initial_ms": 5141,
+    "shore": {
+      "floor": false,
+      "hit_y": 5.87990522384644,
+      "id": "(0, 1)",
+      "loads": 306,
+      "p": "(1.775583, 7.645114, 54.30367)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 5.87990547248341
+    },
+    "start": {
+      "floor": true,
+      "hit_y": 15.0,
+      "id": "(0, 2)",
+      "loads": 289,
+      "p": "(0.0, 15.7251, 72.0)",
+      "queue": 0,
+      "released": 0,
+      "surface_y": 15.0
+    },
+    "toward_coast": {
+      "floor": true,
+      "hit_y": -14.3778028488159,
+      "id": "(0, -1)",
+      "loads": 340,
+      "p": "(8.403727, -13.64901, -11.86274)",
+      "queue": 0,
+      "released": 34,
+      "surface_y": -14.3777967577644
+    }
+  },
+  "numeric": {
+    "max_error": 9.50695149271041e-07,
+    "mismatch": 0,
+    "points": 32,
+    "tiles": 10
+  },
+  "web": "reef {\n  phase: undefined,\n  depth: '2.0 m',\n  canvases: [ [ 1080, 640 ] ],\n  frames: []\n}\nt01 {\n  phase: 'ready',\n  depth: undefined,\n  canvases: [],\n  frames: [ 1080, 1080 ]\n}\n",
+  "t01GeoBlob": "f2d3abaaceabb0fe19c7ef14feebcf363062db5a",
+  "originalSHA256": {
+    "open-water.ts": "b323cf7475e990515c96b9ed456192a40fd10c46b0b79e946dc02c64dcac9924",
+    "engine.ts": "2466016147c11a9ddd13ef2063c313330624c07c7f94a623903f9067eab237ee",
+    "landscape.ts": "8e1dc20cb28684315da157d7315a4a199b7757786e3f0e0cd24e7cb72ca8ed30"
+  }
+}
