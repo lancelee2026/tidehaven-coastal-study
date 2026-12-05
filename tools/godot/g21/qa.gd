@@ -193,7 +193,11 @@ func route(s:Node)->void:
 		await _tap(KEY_E)
 		await create_timer(3.1).timeout
 		data["jelly"]={"id":best.stable_id,"distance":dist,"drift_m":j0.distance_to(best.global_position),"after_e":ledger()}
-	await _move_in_3d(p,c,Vector3(51,-4,10),1.8,10,true)
+	# Clear the shallow rock shelf before beginning the same eastbound dive.
+	# A correctly converged heading no longer accidentally zigzags around it.
+	await _hold(KEY_SPACE,3)
+	await _move_toward_xz(p,c,Vector3(54,0,10),1.8,12,true)
+	await _hold(KEY_CTRL,1.5)
 	var loads0:int=s.loads
 	_first_drawn=Engine.get_frames_drawn()
 	_last_drawn=_first_drawn
@@ -211,6 +215,8 @@ func route(s:Node)->void:
 		"loads":last_sample_load-loads0,"menu_frames":nframes_menu,"frame_ms":_frame_samples_ms,"life":life_samples}
 	data["away1"]=checkpoint(s)
 	await _snap("deep")
+	if qa_mode=="performance":
+		return
 	await _hold(KEY_SPACE,4)
 	await _move_toward_xz(p,c,Vector3(40,0,11),1.3,46,true)
 	await _settle_stream(s,2500)

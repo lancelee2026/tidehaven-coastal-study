@@ -21,6 +21,9 @@ var _last_drawn := 0
 var _last_loads := -1
 var _last_center := Vector2i(9999, 9999)
 var _run_start_us := 0
+# Feedback below unity accommodates viewport input scaling and asynchronous dispatch.
+const AIM_GAIN := 0.25
+const AIM_DEADBAND_RAD := 0.015
 var _max_gen_us := 0
 var _max_commit_us := 0
 
@@ -72,9 +75,10 @@ func _aim_player_toward(player: Node3D, cam: Camera3D, target: Vector3, steps: i
 		var dyaw := wrapf(desired_yaw - player.rotation.y, -PI, PI)
 		var dpitch := desired_pitch - cur_pitch
 		var sens := 0.0022
-		if absf(dyaw) < 0.015 and absf(dpitch) < 0.015:
+		if absf(dyaw) < AIM_DEADBAND_RAD and absf(dpitch) < AIM_DEADBAND_RAD:
 			break
-		_mouse_rel(clampf(-dyaw / sens, -140.0, 140.0), clampf(-dpitch / sens, -90.0, 90.0))
+		_mouse_rel(clampf(-dyaw * AIM_GAIN / sens, -80.0, 80.0), clampf(-dpitch * AIM_GAIN / sens, -60.0, 60.0))
+		await process_frame
 		await process_frame
 
 func _move_toward_xz(player: Node3D, cam: Camera3D, target: Vector3, tol: float, max_secs: float, sprint: bool = true) -> bool:

@@ -175,3 +175,6 @@ G15 独立实机验证活扇贝与冠螺共同进入 3 值兑换、跨进程恢�
 [TE-G21 开发接力](../../handoff/TE-G21_RESUME.md) **`READY_FOR_QA`**（历史海洋生命与可选水肺音频恢复一期，限定 `--g20-coast` 候选世界，维持 G18 默认不切换）。从冻结 `bluetime@72c124f` 恢复两种互补海洋生命：(1) 底栖可捕捞**礁岸泥蟹**（`mudflat-crab.glb` + `crab-color.webp`，CC-BY-4.0 `ffish.asia`，4 关节雕塑螯 + 8 足三节步态贴地 IK + 自主漫步/举螯警示/侧逃，接入 `CoastWorldStream` 分块、`ShoreForaging` `E` 键捕捞与继承水下 ping 音、`InventorySystem` `reef_crab` 贝壳值 2、潜海手记 `J`、杂货铺兑换与卸载重入不刷物）；(2) 浮游纯观赏**海月水母**（项目原创双层伞体 + 4 粉红马蹄生殖腺 + 4 褶皱口腕 + 16 辐管 + 72 触须 + `moon_jelly.gdshader` GPU 搏动，严格钳位水层且不可捕捞）；(3) 浅礁代表区 `tile (0, 1)` 弯扭多叶片海草草甸；(4) 默认关闭的可选 CC0 水肺呼吸音效模式（`N` / `--scuba-audio`，`scuba_breath_01..04.mp3`，零氧气惩罚，附 14 s 真实 Master 混音样带，人工听感 `NOT_RUN`）。开发核查均通，室内 `_above_water_far` 全隐藏 `G21Life`（同条件绘制增量未测），正式 30 s 性能门禁（需插电关闭 `lowpowermode`）与完整键鼠实操留待独立 QA。
 
 [G21 独立 QA](../../handoff/TE-G21_RESUME.md) PARTIAL。泥蟹两代真实捕捞、实体重建、店内兑换与跨进程手记恢复 PASS。现有泥蟹未继承历史显式礁石避障，水母近身拒捕与人工音画未签收。已通过两段性能门禁，雨夜补样 P95 22.873 ms 接近 23.012 ms 门槛。G18 默认隔离复验通过。
+
+
+- G21 公共 QA 输入：阻尼反馈、容忍区、输入处理等待及跨静止帧角度反转诊断已在真实 Godot 验证；不改变正式玩家控制。旧 1.187 差值来源 UNKNOWN，正式 RENDER-JITTER-01 保持 OPEN。详见 [G21 接力](../../handoff/TE-G21_RESUME.md)。

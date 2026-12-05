@@ -38,7 +38,7 @@
       "rootCause": "UNKNOWN",
       "reproduction": "NOT_REPRODUCED",
       "diagnosticScript": "tools/godot/g20/diag_live_capture.gd",
-      "summary": "Owner observed high-frequency alternating perspective jitter on sea surface/underwater (2 phone clips). Preserved F8 live capture tool; do not mark FIXED or PASS."
+      "summary": "Automated aim oscillation fixed and separately verified; historical manual jitter remains open with unknown cause."
     }
   ],
   "devEnvironmentDisclosure": {
@@ -66,5 +66,21 @@
   "devHandoffPublic": "c1f3a6322423ebd56d9e9741942b0d6c393d65a8",
   "qaScript": "tools/godot/g21/qa.gd",
   "qaRainScript": "tools/godot/g21/qa_rain.gd",
-  "qaMotionClip": "evidence/te-g21/qa-input-motion.mp4"
+  "qaMotionClip": "evidence/te-g21/qa-input-motion.mp4",
+  "qaInputFix": {
+    "status": "PASS",
+    "defect": "QA-AIM-OSCILLATION-01",
+    "localTestedSource": "c577db7",
+    "oldFactorCause": "UNKNOWN",
+    "convergence": "evidence/te-g21/qa-input-fix/convergence-probe.json",
+    "movingCapture": "evidence/te-g21/qa-input-fix/clean-moving-report.json",
+    "performance": "evidence/te-g21/qa-input-fix/clean-performance.json.gz",
+    "fps": 59.432,
+    "p95Ms": 19.159,
+    "p99Ms": 20.738,
+    "maxMs": 243.146,
+    "captureDuringSampling": true,
+    "loadedTiles": 51,
+    "output": "1920x1080 FSR2 0.77"
+  }
 }

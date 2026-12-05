@@ -1,0 +1,40 @@
+{
+	"content_scale_mode": 0,
+	"content_scale_size": "(1280, 720)",
+	"events": [
+		{
+			"relative": [
+				80.0,
+				20.0
+			],
+			"screen": [
+				0.0,
+				0.0
+			],
+			"stage": "input",
+			"time": 8371403
+		},
+		{
+			"relative": [
+				80.0,
+				20.0
+			],
+			"screen": [
+				0.0,
+				0.0
+			],
+			"stage": "unhandled",
+			"time": 8371413
+		}
+	],
+	"player_sensitivity": 0.0022,
+	"requested": [
+		80.0,
+		20.0
+	],
+	"screen_scale": 2.0,
+	"stretch_transform": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+	"viewport_size": "(1920, 1080)",
+	"window_size": "(1920, 1080)",
+	"yaw_delta": -0.175999999046326
+}

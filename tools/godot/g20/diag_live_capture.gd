@@ -179,6 +179,9 @@ func _trigger_capture() -> void:
 	var d2s: Array[float] = []
 	var yaw_flips := 0
 	var pos_alt := 0
+	var previous_turn := 0.0
+	var event_turn_flips := 0
+	var event_turns := 0
 	for f in range(4, CAPTURE_MAX):
 		var d1 := _l1_diff(imgs[f], imgs[f - 1])
 		var d2 := _l1_diff(imgs[f], imgs[f - 2])
@@ -190,6 +193,11 @@ func _trigger_capture() -> void:
 		var dy1 := float(frames[f]["yaw"]) - float(frames[f - 1]["yaw"])
 		if dy0 * dy1 < -0.00001:
 			yaw_flips += 1
+		if absf(dy1) > 0.001:
+			if previous_turn * dy1 < -0.000001:
+				event_turn_flips += 1
+			previous_turn = dy1
+			event_turns += 1
 		var p0: Array = frames[f - 2]["cam_pos"]
 		var p1: Array = frames[f - 1]["cam_pos"]
 		var p2: Array = frames[f]["cam_pos"]
@@ -223,6 +231,8 @@ func _trigger_capture() -> void:
 		"avg_diff2": snappedf(avg_d2, 0.02),
 		"alt_ratio": snappedf(alt_ratio, 0.003),
 		"yaw_flips": yaw_flips,
+		"nonzero_yaw_turns": event_turns,
+		"nonzero_yaw_turn_flips": event_turn_flips,
 		"pos_alt": pos_alt,
 		"raw_mouse_events": raw_mouse_events.duplicate(true),
 		"frames": frames,

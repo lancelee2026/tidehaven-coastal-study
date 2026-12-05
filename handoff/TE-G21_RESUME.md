@@ -148,3 +148,18 @@ G=/Applications/Godot.app/Contents/MacOS/Godot
 在同一 Godot、参数和自动化路线中继承 qa.gd，接入原 diag_live_capture.gd 的同一帧抓取函数，于水下动态采样开始后 3 秒自动触发（并保留 F8 输入）。连续帧、24 帧姿态和鼠标事件记录见 [诊断报告](evidence/te-g21/jitter/report.json)，六帧 f08–f13 位于同目录。单相机 ID 未切换、玩家坐标连续，yaw 在 −1.3853 与 −1.7508 rad 之间反复交替，13 条鼠标相对增量在 [−166.14,10.11] 和 [166.14,−10.11] 两值间每两帧反转。证据直接定位该次测试画面交替来自自动化鼠标输入与相机姿态，不足以排除其他情况下独立存在的渲染问题。
 
 qa.gd 继承 g20/qa.gd 的 _aim_player_toward，每两帧根据当前朝向重新注入鼠标，限制每次请求 ±140。抓帧收到 ±166.14，约为 140 的 1.187 倍，具体输入缩放来源还需独立确认。该函数在水下目标上持续过冲并纠正，引入约 20.94° 的来回转向。原诊断的 yaw_flips 阈值基于连续帧，会漏掉隔帧交替，本次以原始帧与鼠标列表为准。未改正式游戏代码。用户可手动体验验证，RENDER-JITTER-01 继续 OPEN / INTERMITTENT，原始负责人手机视频是否同因仍待对照。新增脚本 `tools/godot/g21/qa_jitter.gd` 可用 G21 同参数替换 qa.gd 复现，自动在跨区采样内触发，也支持 F8。此次抓帧来自新一轮模拟而非负责人刚才按键。
+
+## QA 输入振荡修复检查点
+
+本地工具源码 `3b38424`（生产 `godot/` 无差异）；最终独立 QA：工具振荡子问题 PASS，G21 整体 PARTIAL。公共 G20 直接输入瞄准加 0.25 比例反馈、0.015 rad 容忍区、鼠标限幅和两帧处理等待；G20/G21 诊断记录忽略无角度变化帧后的连续转向及反向数。相同东向海底路线在上浮跨越浅礁后恢复下潜，避免修复后的直线碰撞卡住。原单帧差分漏报：旧 24 帧含 11 次非零转向、10 次反向；新移动帧玩家前进 1.207 m、24 帧 yaw 恒为 -1.5564 rad、零反向。固定前证据 [`jitter/report.json`](evidence/te-g21/jitter/report.json)，修复后 [`moving-report.json`](evidence/te-g21/qa-input-fix/moving-report.json)、[动态生态](evidence/te-g21/qa-input-fix/ecology-motion.mp4)。自动化注入是真实 Godot 输入事件，并非人工键鼠。
+
+单次 viewport 探针 [`input-probe.json`](evidence/te-g21/qa-input-fix/input-probe.json)：请求 (80,20)，`_input` 和 `_unhandled_input` 均 (80,20)，`screen_relative` 为 (0,0)，玩家 yaw -0.176 rad，恰等于 80 × 灵敏度 0.0022。窗口和 viewport 都为 1920×1080，stretch 为单位矩阵。故旧的 166.14/140 ≈ 1.187 并非已证实的通用 viewport 缩放；旧抓帧没有同步记录发送序列，事件聚合/时序等来源仍 UNKNOWN，禁止硬编码补偿。保留老帧并记录原因为未知，不将自动输入原因推广至负责人历史手动症状。`RENDER-JITTER-01` 继续 OPEN / INTERMITTENT。
+
+
+### 最终定向复测（本地源码 c577db7）
+
+`QA-AIM-OSCILLATION-01` **PASS / CLOSED**：真实 Godot 探针 11 次输入单向收敛、零反向，最终 yaw -0.79877 rad，目标 -0.78540 rad，误差 0.01337 rad（容忍 0.015）；原始轨迹见 [收敛探针](evidence/te-g21/qa-input-fix/convergence-probe.json)。修复后跨区 24 帧移动 1.207 m，yaw 恒为 -1.5568 rad，无非零转向反转，见 [独占进程动态抓帧](evidence/te-g21/qa-input-fix/clean-moving-report.json)。此结论仅覆盖该工具及本轮路线；旧 1.187 差值的确切来源仍 UNKNOWN。
+
+晴天跨区 **PASS（FSR2 0.77，上采样非原生）**：Apple M4、AC / AC lowpowermode=0、Godot 4.7.2 Forward+ Metal，1920×1080 输出；30 秒 1782 实绘帧，59.432 FPS / P95 19.159 ms / P99 20.738 ms / 最长 243.146 ms；实际水下移动约 91.4 m，新加载 51 块、菜单 0 帧、可见水母 45→57。与 G20.1 59.94 / 18.909 ms 接近。该次诊断抓帧处于采样内，最长帧可能含抓帧开销，未做无插桩长帧归因。数据：[帧时间与生态](evidence/te-g21/qa-input-fix/clean-performance.json.gz)、[供电](evidence/te-g21/qa-input-fix/clean-power.txt)。第一次修复后采样发现另一个历史 Godot 诊断进程仍在运行，已停止，受背景负载影响的数据单独留存 [背景负载采样](evidence/te-g21/qa-input-fix/background-load-run.json.gz)，不作同条件正式结论。雨夜沿用上文有效证据。
+
+复测入口（用独立临时存档；原生 macOS Godot）：`godot --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g21/qa_jitter.gd" -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77 --g20-coast --qa-mode performance --out-dir /tmp/g21qa/retest --g10-qa-slot /tmp/g21qa/retest/slot.json`。自动输入经过真实事件处理；未替代人工感官签收。未改 `godot/` 生产源码。RENDER-JITTER-01 继续 OPEN / INTERMITTENT，历史手动现象归因 UNKNOWN；海洋生物完整历史行为 PARTIAL、人工音画 NOT_RUN、退出 RID/ObjectDB FAIL。无 G22。
