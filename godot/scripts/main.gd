@@ -163,6 +163,9 @@ func _ready() -> void:
 		elif args[i] == "--scuba-audio": audio_env.set_scuba_mode(true)
 
 	worlds.g22_boating_enabled = worlds.g20_coast_enabled and args.has("--g22-boating")
+	worlds.g23_town_enabled = worlds.g22_boating_enabled and args.has("--g23-town")
+	if worlds.g23_town_enabled and session_path == SAVE_V2_PATH:
+		session_path = "user://tidehaven_g23_candidate_save.json"
 	if worlds.g22_boating_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g22_candidate_save.json"
 	play_story = run_mode == "interactive" and not OS.has_feature("web")
@@ -850,7 +853,11 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 				var building_id: String = str(item.get("buildingInstanceId", ""))
 				if building_id != "":
 					var buildings: Array = WorldLoaderScript.TownScript.definition()["buildings"]
-					if str(wn) != "town" or not buildings.any(func(rec): return str(rec["instanceId"]) == building_id):
+					var known := buildings.any(func(rec): return str(rec["instanceId"]) == building_id)
+					if not known and worlds.g23_town_enabled:
+						var lots: Array = WorldLoaderScript.TownScript.production_definition()["buildings"]
+						known = lots.any(func(lot): return lot.get("interior", false) and str(lot.id) == building_id)
+					if str(wn) != "town" or not known:
 						return {"valid": false, "reason": "INVALID_BUILDING_SCOPE:" + building_id}
 					if not _is_valid_vec3_arr(item.get("localAt")) or typeof(item.get("localYaw")) not in [TYPE_FLOAT, TYPE_INT]:
 						return {"valid": false, "reason": "INVALID_BUILDING_LOCAL_POSE:" + iid}

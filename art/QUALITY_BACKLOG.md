@@ -226,3 +226,8 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 独立 M4 Metal QA 复见 `G22-DOCK-HORIZON` 远岸悬空岩块及两栋白色房体，检查的两条临港航线连续可通行。沿用 P2 / OPEN，触发实质通行破坏时重新分诊。 `G22-HULL-WATER-EDGE` 复见艇内细水线及近舷水线，动态样本通过下水及返船，未见持续严重穿模或整艇浸水。沿用 P3 / OPEN。`G22-BOAT-AUDIO` 人工听感继续 NOT_RUN。[返港原片](../handoff/screenshots/te-g22-qa/04-return.jpg) · [独立动态证据](../handoff/evidence/te-g22-qa/native-motion.mp4)
 
 `RENDER-JITTER-01` 代表路线 NOT_REPRODUCED，保留 OPEN / INTERMITTENT 和原暂不阻断例外。 `ENG-12` 雨夜退出复见 7 Texture RID / 23 ObjectDB，历史 FAIL / OPEN；两趟有限挂卸没有第二趟重复增长，长期增长 NOT_RUN。 `G21-RAIN-HEADROOM` G22 正式雨夜 P95 21.801 ms，原风险及历史失败数据保留。[独立 QA 接力](../handoff/TE-G22_RESUME.md)
+
+### G23 主体承载与品质余项
+
+- **G22-DOCK-HORIZON**。G22 原始悬空截图和 P2/OPEN 历史保留。G23 主体范围按 TOWN-02 验收。已定向处理原 Pelican Light 远景组和在 G20 高程之上显著脱离地面的 A8 旧岩石。证据见 [G23 接力](../handoff/TE-G23_RESUME.md)。
+- **G23-CANOPY-RAIN** · P2 / 实际雨滴观感 NOT_RUN / 非阻断。候选复用四项街区雨遮挡预算。三间公共建筑屋顶优先，杂货铺一段廊檐未进入候选遮挡列表。ART 集中验收时以小雨贴近杂货铺外廊复查，评估按相机区段挑选遮挡体。

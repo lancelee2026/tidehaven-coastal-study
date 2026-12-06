@@ -1,0 +1,28 @@
+{
+  "old": {
+    "g22_write": true
+  },
+  "read": {
+    "bag_and_cargo": true,
+    "cat": true,
+    "exact_exchange": true,
+    "g22_read_in_g23": true,
+    "old_outdoor_overlap_recovered": true,
+    "owned_lamp": true,
+    "relationship_and_actors": true,
+    "relocated_pose_supported": true,
+    "same_berth": true
+  },
+  "g18": {
+    "layout_and_save_isolation": true,
+    "legacy_world_mode": true
+  },
+  "g21": {
+    "layout_and_save_isolation": true,
+    "legacy_world_mode": true
+  },
+  "g22": {
+    "layout_and_save_isolation": true,
+    "legacy_world_mode": true
+  }
+}

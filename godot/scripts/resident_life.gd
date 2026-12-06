@@ -30,6 +30,13 @@ func setup(scene_host: Node3D) -> void:
 	var graph: Variant = _read(GRAPH_PATH)
 	if residents is Dictionary and graph is Dictionary and verify_definitions(residents, graph):
 		available = true
+		if host.worlds.g23_town_enabled:
+			var extension: Dictionary = host.worlds.TownScript.production_definition()["residentExtension"]
+			var spec: Dictionary = specs[extension.id]
+			for at in extension.stops:
+				spec.route.append({"at": at})
+			spec.activities[1] = extension.activity
+			spec["initialDistrictDwell"] = float(extension.initialDwellSeconds)
 	else:
 		specs.clear()
 		nodes.clear()
@@ -184,6 +191,9 @@ func mount(town: Node3D) -> void:
 		add_child(actor)
 		if poses.has(id):
 			actor.restore(poses[id])
+		elif spec.has("initialDistrictDwell"):
+			var at: Vector3 = points.back() + Vector3.UP * 0.06
+			actor.restore({"at":[at.x,at.y,at.z], "yaw":spec.lookYaw[1], "target":points.size()-1, "direction":-1, "dwell":spec.initialDistrictDwell})
 		actors[id] = actor
 
 func _point(arr: Array) -> Vector3:

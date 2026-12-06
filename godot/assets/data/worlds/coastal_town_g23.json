@@ -1,0 +1,30 @@
+{
+  "districts": {
+    "terrace": "山坡住宅",
+    "market": "石巷商业",
+    "waterfront": "滨海公共空间"
+  },
+  "retiredPanoramaGroups": ["Landmark | Pelican Light"],
+  "residentExtension": {
+    "id":"bay_fisher",
+    "stops":[[7.4,2.7,-23.8],[5.2,3.03,-23.8],[5.18,3.03,-26.8],[4.9,3.32,-29.3],[4.8,3.65,-31.1],[7.60,4.11,-33.0],[8.15,4.35,-31.62]],
+    "activity":"在阅览室外核对潮汐",
+    "initialDwellSeconds":85
+  },
+  "roads": [
+    {"id":"terrace_lane","halfWidth":1.05,"terrainShoulders":true,"points":[[4.85,3.26,-8.35],[1.0,2.77,-8.55],[-3.5,2.94,-9.35],[-7.5,3.34,-10.2],[-10.9,4.20,-11.1],[-10.9,4.14,-15.2],[-10.9,4.14,-19.5],[-10.9,4.66,-24],[-10.0,5.11,-27.2],[-7.0,4.98,-28.8],[-3.0,4.59,-29.2],[0.0,3.66,-29.35],[4.9,3.33,-29.3]]},
+    {"id":"headland_promenade","halfWidth":1.12,"terrainShoulders":true,"points":[[4.8,3.66,-31.1],[7.6,4.11,-33.0],[9.3,4.82,-32.36],[11.9,3.91,-33.8],[13.1,4.08,-36.3],[12.9,4.39,-38.1]]},
+    {"id":"tide_reading_pullout","halfWidth":0.64,"terrainShoulders":true,"points":[[7.6,4.11,-33.0],[7.97,4.30,-32.12],[8.15,4.35,-31.52]]},
+    {"id":"overlook_path","halfWidth":0.92,"terrainShoulders":true,"points":[[12.9,4.39,-38.1],[12.6,4.6,-40.0],[10.8,4.87,-41.4],[8.2,5.02,-41.2],[6.3,5.29,-40.2]]}
+  ],
+  "buildings": [
+    {"id":"terrace_house","label":"松石屋","district":"terrace","form":"gable","at":[-15.3,0,-12.8],"yaw":1.5707963,"size":[4.8,3.9],"wallHeight":2.85,"rise":1.35,"palette":"cream"},
+    {"id":"garden_duplex","label":"双檐住宅","district":"terrace","form":"cross_gable","at":[-15.4,0,-20.2],"yaw":1.5707963,"size":[5.6,4.6],"wallHeight":3.2,"rise":1.55,"palette":"sand"},
+    {"id":"hill_cottage","label":"坡上人家","district":"terrace","form":"hip","at":[-15,0,-26.4],"yaw":1.29,"size":[4.5,3.9],"wallHeight":2.7,"rise":1.22,"palette":"blue"},
+    {"id":"lane_bakery","label":"石巷面包房","district":"market","form":"shop","at":[-6.6,0,-14.8],"yaw":-1.5707963,"size":[4.3,3.6],"wallHeight":2.95,"rise":0.95,"palette":"cream"},
+    {"id":"market_weaver","label":"织物铺","district":"market","form":"cross_gable","at":[-6.5,0,-22.20],"yaw":-1.5707963,"size":[4.25,3.25],"wallHeight":2.94,"rise":1.32,"palette":"rust"},
+    {"id":"market_storehouse","label":"石巷仓房","district":"market","form":"shed","at":[-4.6,0,-26.55],"yaw":3.14159265,"size":[4.4,3.2],"wallHeight":2.67,"rise":0.88,"palette":"sand"},
+    {"id":"harbor_reading_room","label":"海岬阅览室","district":"waterfront","form":"hip","at":[9.3,0,-35.5],"yaw":0,"size":[5.5,4.1],"wallHeight":3.05,"rise":1.16,"palette":"cream","interior":true,"entry":[9.3,4.82,-32.36]},
+    {"id":"coast_workshop","label":"海岸修具间","district":"waterfront","form":"shed","at":[6.5,0,-43.35],"yaw":0,"size":[4.1,3.3],"wallHeight":2.7,"rise":0.93,"palette":"blue"}
+  ]
+}

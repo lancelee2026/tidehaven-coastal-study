@@ -1,0 +1,140 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.405573, 2.68, -1.298836)",
+			"stage": "cottage_spawn"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.529918, 2.68, 2.446848)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.597775, 2.432114, 3.924958)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.864458, 2.566048, 3.705058)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.36326, 2.546538, 1.592049)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.437814, 2.879897, -5.520275)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(4.7, -8.4)",
+			"ok": true,
+			"position": "(4.621712, 3.233886, -8.254951)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(1.279223, 2.806966, -8.564752)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-3.5, -9.35)",
+			"ok": true,
+			"position": "(-3.392281, 2.935828, -9.295333)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-7.5, -10.2)",
+			"ok": true,
+			"position": "(-7.221381, 3.284106, -10.1483)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-10.9, -11.1)",
+			"ok": true,
+			"position": "(-10.61148, 4.250625, -11.0152)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-10.9, -15.2)",
+			"ok": true,
+			"position": "(-10.92016, 4.0051, -14.92635)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-10.9, -19.5)",
+			"ok": true,
+			"position": "(-10.89014, 4.028077, -19.22717)",
+			"stage": "terrace_lane"
+		},
+		{
+			"goal": "(-10.9, -24.0)",
+			"ok": true,
+			"position": "(-10.90619, 4.551555, -23.84282)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(-10.0, -27.2)",
+			"ok": true,
+			"position": "(-10.08036, 5.055062, -26.93814)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(-7.0, -28.8)",
+			"ok": true,
+			"position": "(-7.266982, 4.998435, -28.66797)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(-3.0, -29.2)",
+			"ok": true,
+			"position": "(-3.196136, 4.693639, -29.18825)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(0.0, -29.35)",
+			"ok": true,
+			"position": "(-0.24603, 3.82301, -29.34608)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(4.9, -29.3)",
+			"ok": true,
+			"position": "(4.640366, 3.348327, -29.31324)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(4.8, -31.1)",
+			"ok": true,
+			"position": "(4.879015, 3.681127, -30.82935)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(7.6, -33.0)",
+			"ok": true,
+			"position": "(7.373766, 4.083434, -32.78818)",
+			"stage": "terrace_to_waterfront"
+		},
+		{
+			"goal": "(9.3, -32.6)",
+			"ok": false,
+			"position": "(7.74156, 4.285345, -32.88026)",
+			"stage": "terrace_to_waterfront"
+		}
+	],
+	"walk_frame_count": 517,
+	"walk_p95_ms": 20.06
+}

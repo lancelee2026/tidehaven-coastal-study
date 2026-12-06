@@ -28,6 +28,7 @@ var wind_time: float = 0.0
 # Cottage E1/E2/E3 live state
 var reef_water = null
 var g22_boating_enabled := false
+var g23_town_enabled := false
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -132,9 +133,14 @@ func mount_town() -> Dictionary:
 	town = TownScript.new()
 	town.name = "CoastalTown"
 	add_child(town)
-	town.setup(cottage, lighting, sample_bed_height)
+	town.setup(cottage, lighting, sample_bed_height, g23_town_enabled)
 	town.mount_verge(cottage["node"], sample_bed_height)
-	_apply_town_scenery_cut(cottage["node"], layout.get("legacySceneryCut", {}))
+	if g23_town_enabled:
+		for group in town.production["retiredPanoramaGroups"]:
+			for node in cottage["node"].find_children(str(group) + "*", "MeshInstance3D", true, false):
+				node.hide()
+	else:
+		_apply_town_scenery_cut(cottage["node"], layout.get("legacySceneryCut", {}))
 	town.ocean = cottage_ocean_material
 	if g22_boating_enabled and reef_water != null and reef_water.g20_stream != null:
 		town.boat = CoastalBoatScript.new()
@@ -155,6 +161,7 @@ func mount_town() -> Dictionary:
 		town.records[instance_id] = record
 		town.add_building_sign(instance_id, "海边咖啡馆" if building["role"] == "cafe" else "海边杂货铺",
 			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
+	town.mount_production_buildings()
 	_configure_town_rain_shelter()
 	if _space_requested():
 		space_budget = SpaceBudget.new()
@@ -202,7 +209,14 @@ func _apply_town_scenery_cut(cottage: Node3D, spec: Dictionary) -> void:
 func _configure_town_rain_shelter() -> void:
 	var bounds := PackedVector4Array()
 	var axes := PackedVector4Array()
-	for building in mounted_buildings:
+	var canopies := PackedVector4Array()
+	var canopy_axes := PackedVector4Array()
+	var buildings := mounted_buildings.duplicate()
+	if g23_town_enabled:
+		for building in town.production_buildings.values():
+			if building.spec.get("interior", false):
+				buildings.push_front(building)
+	for building in buildings:
 		if building["node"].name == "cottage_a87_phase1":
 			continue
 		var root: Node3D = building["node"]
@@ -223,8 +237,16 @@ func _configure_town_rain_shelter() -> void:
 			var middle := (north+south)*0.5
 			var extent := (south-north)*0.5
 			var center := root.to_global(Vector3(middle.x,0,middle.y))
-			bounds.append(Vector4(center.x,center.z,extent.x,extent.y))
-			axes.append(Vector4(cos(root.rotation.y),sin(root.rotation.y),center.y+float(canopy[2]),center.y))
+			var canopy_bound := Vector4(center.x,center.z,extent.x,extent.y)
+			var canopy_axis := Vector4(cos(root.rotation.y),sin(root.rotation.y),center.y+float(canopy[2]),center.y)
+			if g23_town_enabled:
+				canopies.append(canopy_bound)
+				canopy_axes.append(canopy_axis)
+			else:
+				bounds.append(canopy_bound)
+				axes.append(canopy_axis)
+	bounds.append_array(canopies)
+	axes.append_array(canopy_axes)
 	var count := mini(bounds.size(),4)
 	bounds.resize(4)
 	axes.resize(4)
@@ -719,7 +741,14 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		mm.mesh = mesh_copy
 		mm.instance_count = mats.size()
 		for i in range(mats.size()):
-			mm.set_instance_transform(i, _mat16_to_transform(mats[i]))
+			var placement := _mat16_to_transform(mats[i])
+			if g23_town_enabled and cat in ["ledge", "weathered"] and reef_water != null:
+				var at := bld_root.to_global(placement.origin)
+				if at.x > float(reef_water.survey["seamX"]) and at.z < -28.0:
+					var bed := sample_bed_height(at.x, at.z)
+					if at.y - bed > 0.45:
+						placement.origin.y += bed - at.y - 0.14
+			mm.set_instance_transform(i, placement)
 
 		var mmi = MultiMeshInstance3D.new()
 		mmi.name = "A8_MM_" + str(cat)

@@ -1,0 +1,112 @@
+{
+	"new_buildings": [
+		{
+			"bed_range": "(4.529854, 5.269427)",
+			"bodies": 3,
+			"district": "terrace",
+			"footprint": "(4.8, 3.9)",
+			"form": "gable",
+			"foundation_bottom": 4.3298543701633,
+			"id": "terrace_house",
+			"interior": false,
+			"node": "terrace_house",
+			"position": "(-15.3, 5.369427, -12.8)"
+		},
+		{
+			"bed_range": "(4.087443, 5.019718)",
+			"bodies": 3,
+			"district": "terrace",
+			"footprint": "(5.6, 4.6)",
+			"form": "cross_gable",
+			"foundation_bottom": 3.88744281682905,
+			"id": "garden_duplex",
+			"interior": false,
+			"node": "garden_duplex",
+			"position": "(-15.4, 5.119718, -20.2)"
+		},
+		{
+			"bed_range": "(4.233164, 5.267444)",
+			"bodies": 3,
+			"district": "terrace",
+			"footprint": "(4.5, 3.9)",
+			"form": "hip",
+			"foundation_bottom": 4.03316382641195,
+			"id": "hill_cottage",
+			"interior": false,
+			"node": "hill_cottage",
+			"position": "(-15.0, 5.367444, -26.4)"
+		},
+		{
+			"bed_range": "(2.737683, 3.53028)",
+			"bodies": 3,
+			"district": "market",
+			"footprint": "(4.3, 3.6)",
+			"form": "shop",
+			"foundation_bottom": 2.53768282315392,
+			"id": "lane_bakery",
+			"interior": false,
+			"node": "lane_bakery",
+			"position": "(-6.6, 3.63028, -14.8)"
+		},
+		{
+			"bed_range": "(2.547616, 4.049014)",
+			"bodies": 3,
+			"district": "market",
+			"footprint": "(4.25, 3.25)",
+			"form": "cross_gable",
+			"foundation_bottom": 2.34761601567757,
+			"id": "market_weaver",
+			"interior": false,
+			"node": "market_weaver",
+			"position": "(-6.5, 4.149014, -22.2)"
+		},
+		{
+			"bed_range": "(2.777004, 4.554887)",
+			"bodies": 3,
+			"district": "market",
+			"footprint": "(4.4, 3.2)",
+			"form": "shed",
+			"foundation_bottom": 2.57700418871946,
+			"id": "market_storehouse",
+			"interior": false,
+			"node": "market_storehouse",
+			"position": "(-4.6, 4.654887, -26.0)"
+		},
+		{
+			"bed_range": "(3.543364, 5.008964)",
+			"bodies": 9,
+			"district": "waterfront",
+			"footprint": "(5.5, 4.1)",
+			"form": "hip",
+			"foundation_bottom": 3.34336345542505,
+			"id": "harbor_reading_room",
+			"interior": true,
+			"node": "harbor_reading_room",
+			"position": "(9.3, 5.108963, -35.5)"
+		},
+		{
+			"bed_range": "(2.508433, 4.955416)",
+			"bodies": 3,
+			"district": "waterfront",
+			"footprint": "(4.1, 3.3)",
+			"form": "shed",
+			"foundation_bottom": 2.30843265191227,
+			"id": "coast_workshop",
+			"interior": false,
+			"node": "coast_workshop",
+			"position": "(9.1, 5.055416, -39.0)"
+		}
+	],
+	"new_forms": [
+		"gable",
+		"cross_gable",
+		"hip",
+		"shop",
+		"shed"
+	],
+	"original_accessible": [
+		"cottage",
+		"cafe_wharf",
+		"grocery_harbor"
+	]
+}

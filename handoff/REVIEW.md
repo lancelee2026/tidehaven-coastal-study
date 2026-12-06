@@ -1,9 +1,7 @@
-# G22 海上交通一期
+# G23 海边小镇主体建设一期
 
-**独立 QA PARTIAL** · **PRODUCTION_GATE: READY_TO_ADVANCE**
+**READY_FOR_QA · PRODUCTION_GATE: HOLD**
 
-BOAT-01～05 工程门禁均通过。独立 Godot 事件实跑出海、潜捕、返同艇、替代路线靠岸和两次游离挂卸。货仓、回滚、跨进程、旧档、精确兑换及 G18 隔离通过。晴天连续航行 94.53 m，59.80 FPS / P95 19.295 ms。雨夜带猫和自购投影灯，49.57 FPS / P95 21.801 ms。
+12 栋有效建筑（8 新增）、5 种新增形态、4 栋实机进出。住宅、商业与滨海由主路和山坡替代路线连接。新增可进入阅览室与原渔人潮汐停留点。原生路线通过新室内、居民、既有商店、短程驾船、回泊和返屋。首轮咖啡馆受阻保留，分段复测进出通过。旧档、摆放物、居民关系、货仓及回退隔离通过开发检查。正式性能门禁与人工签收待验。
 
-人工音画与舒适度待负责人签收。历史抖动本轮未复现，维持 OPEN。退出 7 Texture RID / 23 ObjectDB 仍见于雨夜。等待 ChatGPT 最终技术外审与负责人裁决。[复测、回退、证据与门禁](TE-G22_RESUME.md)
-
-[第一次开发快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/bec35d5cffbfa6051180519a4cbee79b1bbe0079)
+[完整接力](TE-G23_RESUME.md)

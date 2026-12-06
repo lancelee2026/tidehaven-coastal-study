@@ -1,0 +1,124 @@
+{
+	"boat": {},
+	"ok": true,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.306512, 2.68, -1.383735)",
+			"stage": "cottage_spawn"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.529489, 2.68, 2.349132)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.594853, 2.436331, 3.875645)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.848413, 2.565671, 3.699426)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.454074, 2.549109, 1.525523)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.430953, 2.871685, -5.406009)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(4.7, -8.4)",
+			"ok": true,
+			"position": "(4.617471, 3.231962, -8.240696)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(5.18, -10.3)",
+			"ok": true,
+			"position": "(5.092228, 3.25005, -10.05697)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(5.18, -17.7)",
+			"ok": true,
+			"position": "(5.192902, 3.175501, -17.39813)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(5.18, -23.8)",
+			"ok": true,
+			"position": "(5.169992, 3.027742, -23.5838)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(4.9, -29.3)",
+			"ok": true,
+			"position": "(4.960659, 3.322919, -29.1763)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(4.8, -31.1)",
+			"ok": true,
+			"position": "(4.801536, 3.72109, -30.94666)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(7.6, -33.0)",
+			"ok": true,
+			"position": "(7.378777, 4.257004, -32.80254)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"goal": "(9.3, -32.36)",
+			"ok": true,
+			"position": "(9.034797, 4.884992, -32.45653)",
+			"stage": "main_to_reading_room"
+		},
+		{
+			"ok": true,
+			"stage": "new_district_fisher_dialogue"
+		},
+		{
+			"goal": "(9.3, -33.5)",
+			"ok": true,
+			"position": "(9.158826, 5.127277, -33.41246)",
+			"stage": "reading_room_entry"
+		},
+		{
+			"goal": "(9.3, -35.45)",
+			"ok": true,
+			"position": "(9.335291, 5.109503, -35.26752)",
+			"stage": "reading_room_entry"
+		},
+		{
+			"ok": true,
+			"stage": "reading_room_interior"
+		},
+		{
+			"goal": "(9.3, -32.36)",
+			"ok": true,
+			"position": "(9.234233, 4.918511, -32.5336)",
+			"stage": "reading_room_exit"
+		},
+		{
+			"goal": "(7.6, -33.0)",
+			"ok": true,
+			"position": "(7.610387, 4.384854, -32.70982)",
+			"stage": "reading_room_exit"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}

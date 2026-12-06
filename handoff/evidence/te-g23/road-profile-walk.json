@@ -1,0 +1,56 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.389046, 2.68, -1.293074)",
+			"stage": "cottage_spawn"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.532265, 2.68, 2.397785)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.598237, 2.432014, 3.924275)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.862363, 2.566074, 3.704478)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.364934, 2.546582, 1.590929)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.437986, 2.879996, -5.521637)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(4.7, -8.4)",
+			"ok": true,
+			"position": "(4.62284, 3.234621, -8.256667)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": false,
+			"position": "(3.037639, 3.239346, -8.872314)",
+			"stage": "terrace_lane"
+		}
+	],
+	"walk_frame_count": 481,
+	"walk_p95_ms": 18.154
+}

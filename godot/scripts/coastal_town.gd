@@ -5,6 +5,10 @@ const LAYOUT := "res://assets/data/worlds/coastal_town_01.json"
 const CJK := preload("res://assets/fonts/NotoSansSC-Regular.otf")
 
 var data: Dictionary
+var production: Dictionary = {}
+var production_buildings: Dictionary = {}
+const PRODUCTION_LAYOUT := "res://assets/data/worlds/coastal_town_g23.json"
+const ProductionBuilding = preload("res://scripts/town_building.gd")
 var records: Dictionary[String, Dictionary] = {}
 var sector_resource: PackedScene
 var stone: StandardMaterial3D
@@ -23,13 +27,16 @@ var port_mount_ms := 0.0
 static func definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 
+static func production_definition() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(PRODUCTION_LAYOUT))
+
 static func vector(v: Array) -> Vector3:
 	return Vector3(float(v[0]), float(v[1]), float(v[2]))
 
 static func frame(spec: Dictionary) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, float(spec.get("yaw", 0.0))), vector(spec["at"]))
 
-func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable()) -> void:
+func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable(), expanded := false) -> void:
 	light_system = lighting
 	sample_terrain = terrain_height
 	data = definition()
@@ -49,6 +56,29 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 		_build_road(road)
 	for base in data["foundations"]:
 		_build_foundation(base)
+	if expanded:
+		production = production_definition()
+		for route in production["roads"]:
+			var road: Dictionary = route.duplicate()
+			road["raiseRestoredGroundPose"] = true
+			_build_road(road)
+			data["roads"].append(road)
+
+func mount_production_buildings() -> void:
+	if production.is_empty():
+		return
+	var kit := ProductionBuilding.new(self)
+	for spec in production["buildings"]:
+		var record := kit.mount(spec)
+		production_buildings[spec.id] = record
+		if spec.get("interior", false):
+			records[spec.id] = record
+			data["buildings"].append({"instanceId":spec.id, "role":"public"})
+			var entry := vector(spec.entry)
+			var landing: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 - 0.14))
+			var front: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 + 0.39))
+			_build_road({"id":spec.id + "_entry", "halfWidth":0.70, "terrainShoulders":true,
+				"points":[[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]})
 
 func mount_verge(cottage: Node3D, ground_height: Callable) -> void:
 	var prototype := cottage.find_child("A8_MM_grass-mat", true, false) as MultiMeshInstance3D
@@ -175,6 +205,26 @@ func _apply_transit_materials(asset: Node3D) -> void:
 	light_system.set_fixtures_enabled(light_system.fixtures_enabled)
 
 func restore_ground_pose(feet: Vector3) -> Vector3:
+	# A G22 outdoor save can sit under a new foundation. Lift open-room saves
+	# to the floor; relocate closed-building overlaps to an adjacent dry edge.
+	if feet.y > float(data["waterline"]):
+		for record in production_buildings.values():
+			var lot: Node3D = record.node
+			var local := lot.to_local(feet)
+			var w := float(record.spec.size[0])/2
+			var d := float(record.spec.size[1])/2
+			if absf(local.x) > w+0.22 or absf(local.z) > d+0.22 or local.y > float(record.spec.wallHeight):
+				continue
+			if record.spec.get("interior", false) and absf(local.x) < w-0.38 and absf(local.z) < d-0.38:
+				feet.y = maxf(feet.y,lot.global_position.y+0.065)
+				break
+			var candidates := [Vector3(local.x,0,d+0.60),Vector3(local.x,0,-d-0.60),Vector3(w+0.60,0,local.z),Vector3(-w-0.60,0,local.z)]
+			candidates.sort_custom(func(a,b): return local.distance_squared_to(a)<local.distance_squared_to(b))
+			for candidate in candidates:
+				var edge := lot.to_global(candidate)
+				var height: float = sample_terrain.call(edge.x,edge.z)
+				if height > 0.14:
+					return Vector3(edge.x,height+0.065,edge.z)
 	# The remodeled road occupies space above some older dry land poses.
 	# Recover only grounded saves underneath a flagged walking surface.
 	if feet.y <= float(data.get("waterline", 0.034)):
