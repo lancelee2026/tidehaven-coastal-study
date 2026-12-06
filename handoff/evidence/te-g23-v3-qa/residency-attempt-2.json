@@ -1,0 +1,280 @@
+{
+	"runtime": [
+		{
+			"activeTiles": 63,
+			"atBuilding": "cottage",
+			"floorHit": "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor",
+			"furnishedRooms": [],
+			"interiorMounts": 0,
+			"interiorReleases": 0,
+			"loads": 63,
+			"lots": 23,
+			"nodes": 3038.0,
+			"onFloor": true,
+			"pendingTiles": 226,
+			"portMounted": true,
+			"position": "(-6.40719, 2.68, -1.277227)",
+			"readyTiles": 25,
+			"releases": 0,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 8,
+			"stage": "home",
+			"tile": "(-1, 2)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2463956992.0,
+			"zoneDistanceM": 186.627059936523
+		},
+		{
+			"activeTiles": 63,
+			"atBuilding": "cottage",
+			"floorHit": "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor",
+			"furnishedRooms": [],
+			"interiorMounts": 0,
+			"interiorReleases": 0,
+			"loads": 63,
+			"lots": 23,
+			"nodes": 3038.0,
+			"onFloor": true,
+			"pendingTiles": 226,
+			"portMounted": true,
+			"position": "(-6.40719, 2.68, -1.277227)",
+			"readyTiles": 25,
+			"releases": 0,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 8,
+			"stage": "home_1",
+			"tile": "(-1, 2)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2463956992.0,
+			"zoneDistanceM": 186.627059936523
+		},
+		{
+			"activeTiles": 306,
+			"atBuilding": "",
+			"floorHit": "/root/Main/WorldLoader/CoastalTown/saltwind_commute_collision",
+			"furnishedRooms": [],
+			"interiorMounts": 1,
+			"interiorReleases": 1,
+			"loads": 306,
+			"lots": 23,
+			"nodes": 3345.0,
+			"onFloor": true,
+			"pendingTiles": 0,
+			"portMounted": false,
+			"position": "(-32.89552, 10.85487, -98.7884)",
+			"readyTiles": 34,
+			"releases": 0,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 5,
+			"stage": "outbound_wind_chime_1",
+			"tile": "(-4, 3)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2476752896.0,
+			"zoneDistanceM": 88.7083587646484
+		},
+		{
+			"indoors": true,
+			"pass": 1,
+			"secondsIncludingStops": 80.767,
+			"stage": "commute_distance",
+			"straightM": 190.095611572266,
+			"walkM": 230.802458066493
+		},
+		{
+			"activeTiles": 306,
+			"atBuilding": "saltwind_tide_hall",
+			"floorHit": "/root/Main/WorldLoader/CoastalTown/saltwind_tide_hall/@StaticBody3D@545",
+			"furnishedRooms": [
+				"saltwind_tide_hall"
+			],
+			"interiorMounts": 2,
+			"interiorReleases": 1,
+			"loads": 357,
+			"lots": 23,
+			"nodes": 3329.0,
+			"onFloor": true,
+			"pendingTiles": 0,
+			"portMounted": false,
+			"position": "(-23.66332, 7.896214, -187.0038)",
+			"readyTiles": 31,
+			"releases": 51,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": true,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 5,
+			"stage": "town_1",
+			"tile": "(-7, 3)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2476752896.0,
+			"zoneDistanceM": 0.336702466011047
+		},
+		{
+			"activeTiles": 322,
+			"atBuilding": "",
+			"floorHit": "/root/Main/WorldLoader/CoastalTown/saltwind_commute_collision",
+			"furnishedRooms": [],
+			"interiorMounts": 2,
+			"interiorReleases": 2,
+			"loads": 408,
+			"lots": 23,
+			"nodes": 3392.0,
+			"onFloor": true,
+			"pendingTiles": 0,
+			"portMounted": false,
+			"position": "(-28.42041, 9.749433, -88.24581)",
+			"readyTiles": 34,
+			"releases": 86,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": false,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 5,
+			"stage": "inbound_wind_chime_1",
+			"tile": "(-4, 3)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2477965312.0,
+			"zoneDistanceM": 98.8704452514648
+		},
+		{
+			"activeTiles": 285,
+			"atBuilding": "cottage",
+			"floorHit": "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor",
+			"furnishedRooms": [],
+			"interiorMounts": 3,
+			"interiorReleases": 3,
+			"loads": 425,
+			"lots": 23,
+			"nodes": 3421.0,
+			"onFloor": true,
+			"pendingTiles": 37,
+			"portMounted": true,
+			"position": "(-6.483945, 2.680373, -0.942567)",
+			"readyTiles": 35,
+			"releases": 140,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 8,
+			"stage": "returned_home_1",
+			"tile": "(-1, 2)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2478080000.0,
+			"zoneDistanceM": 186.952880859375
+		},
+		{
+			"activeTiles": 285,
+			"atBuilding": "cottage",
+			"floorHit": "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor",
+			"furnishedRooms": [],
+			"interiorMounts": 3,
+			"interiorReleases": 3,
+			"loads": 425,
+			"lots": 23,
+			"nodes": 3421.0,
+			"onFloor": true,
+			"pendingTiles": 37,
+			"portMounted": true,
+			"position": "(-6.483945, 2.680373, -0.942567)",
+			"readyTiles": 35,
+			"releases": 140,
+			"resources": 1952.0,
+			"roomDetails": {
+				"harbor_reading_room": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"inFrustum": true,
+					"mounted": false,
+					"visibleInTree": true
+				}
+			},
+			"rooms": 8,
+			"stage": "home_2",
+			"tile": "(-1, 2)",
+			"visibleShellRootsInTree": 23,
+			"vram": 2478080000.0,
+			"zoneDistanceM": 186.952880859375
+		}
+	]
+}

@@ -1,0 +1,28 @@
+{
+  "seam-original": [],
+  "seam-p1-attempt": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "roundtrip-attempt-1": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "roundtrip-attempt-2": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "near-home-route": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "old-doors": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "rain-cottage": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked.",
+    "WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+  ],
+  "street-walk": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ],
+  "sunny-sailing": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ]
+}

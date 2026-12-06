@@ -1,0 +1,68 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.41534, 2.68, -1.275391)",
+			"stage": "inside_cottage"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.532026, 2.68, 2.419553)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.596011, 2.434132, 3.89765)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.857194, 2.566144, 3.702288)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.369284, 2.546702, 1.5879)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.438363, 2.880261, -5.525267)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.764511, 3.235025, -8.207325)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(2.95, -7.35)",
+			"ok": true,
+			"position": "(3.003267, 3.030683, -7.477781)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(0.7, -7.38)",
+			"ok": true,
+			"position": "(0.927011, 2.686153, -7.332028)",
+			"stage": "outbound_regraded"
+		},
+		{
+			"goal": "(-2.95, -7.52)",
+			"ok": false,
+			"position": "(0.351978, 2.668243, -7.387853)",
+			"stage": "outbound_regraded"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}

@@ -1,0 +1,494 @@
+{
+	"after": {
+		"active": 323,
+		"boatRiding": false,
+		"catActivity": "roam",
+		"catDistanceM": 0.0,
+		"center": "(-7, 3)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 0,
+			"crabsVisible": 0,
+			"jelliesMounted": 74,
+			"jelliesVisible": 74,
+			"tiles": 35
+		},
+		"g23": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 323,
+		"near": 35,
+		"nodes": 3400.0,
+		"pending": 0,
+		"pos": "(-30.03293, 8.209099, -185.5607)",
+		"releases": 0,
+		"resources": 1952.0,
+		"room": "",
+		"static_mem_mib": 268.47,
+		"time_ms": 43131,
+		"unloaded_watched": false,
+		"video_mem_mib": 2329.84
+	},
+	"before": {
+		"active": 289,
+		"boatRiding": false,
+		"catActivity": "sit",
+		"catDistanceM": 0.0,
+		"center": "(-7, 3)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 0,
+			"crabsVisible": 0,
+			"jelliesMounted": 52,
+			"jelliesVisible": 52,
+			"tiles": 25
+		},
+		"g23": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 289,
+		"near": 25,
+		"nodes": 3195.0,
+		"pending": 0,
+		"pos": "(-29.75031, 8.233257, -187.0097)",
+		"releases": 0,
+		"resources": 1952.0,
+		"room": "",
+		"static_mem_mib": 258.83,
+		"time_ms": 13114,
+		"unloaded_watched": false,
+		"video_mem_mib": 2327.91
+	},
+	"case": "street-walk",
+	"course": [
+		{
+			"movedM": 2.90001845359802,
+			"nextCorner": 0,
+			"position": [
+				-29.8610553741455,
+				-184.111770629883
+			],
+			"seconds": 1.002679,
+			"tile": [
+				-7,
+				3
+			]
+		},
+		{
+			"movedM": 2.94873571395874,
+			"nextCorner": 0,
+			"position": [
+				-29.9555892944336,
+				-181.16455078125
+			],
+			"seconds": 2.014917,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.88321566581726,
+			"nextCorner": 1,
+			"position": [
+				-29.9153308868408,
+				-178.281616210938
+			],
+			"seconds": 3.014952,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.81313753128052,
+			"nextCorner": 1,
+			"position": [
+				-27.1261177062988,
+				-177.915512084961
+			],
+			"seconds": 4.015499,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.9032666683197,
+			"nextCorner": 1,
+			"position": [
+				-24.2229442596436,
+				-177.938766479492
+			],
+			"seconds": 5.01396,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90075755119324,
+			"nextCorner": 2,
+			"position": [
+				-21.3227367401123,
+				-177.995254516602
+			],
+			"seconds": 6.015685,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.87148857116699,
+			"nextCorner": 2,
+			"position": [
+				-18.4514122009277,
+				-178.025955200195
+			],
+			"seconds": 7.017841,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.87440228462219,
+			"nextCorner": 2,
+			"position": [
+				-15.5770139694214,
+				-178.030807495117
+			],
+			"seconds": 8.017245,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.31278800964355,
+			"nextCorner": 3,
+			"position": [
+				-13.8950805664062,
+				-176.443328857422
+			],
+			"seconds": 9.015912,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.9006974697113,
+			"nextCorner": 3,
+			"position": [
+				-13.8918561935425,
+				-173.542633056641
+			],
+			"seconds": 10.016485,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.85036540031433,
+			"nextCorner": 3,
+			"position": [
+				-13.9034423828125,
+				-170.692291259766
+			],
+			"seconds": 11.009897,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.89308452606201,
+			"nextCorner": 3,
+			"position": [
+				-13.9400587081909,
+				-167.799438476562
+			],
+			"seconds": 12.011644,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.85213017463684,
+			"nextCorner": 4,
+			"position": [
+				-14.4922952651978,
+				-165.001281738281
+			],
+			"seconds": 13.005999,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.88723373413086,
+			"nextCorner": 4,
+			"position": [
+				-15.5794315338135,
+				-162.326538085938
+			],
+			"seconds": 14.011462,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.9273726940155,
+			"nextCorner": 4,
+			"position": [
+				-16.7148818969727,
+				-159.628341674805
+			],
+			"seconds": 15.016391,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.82735586166382,
+			"nextCorner": 5,
+			"position": [
+				-19.1165008544922,
+				-158.136306762695
+			],
+			"seconds": 16.013926,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90026760101318,
+			"nextCorner": 5,
+			"position": [
+				-21.7633438110352,
+				-156.950653076172
+			],
+			"seconds": 17.014465,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.87313675880432,
+			"nextCorner": 6,
+			"position": [
+				-24.4922752380371,
+				-156.051849365234
+			],
+			"seconds": 18.014661,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90002155303955,
+			"nextCorner": 6,
+			"position": [
+				-27.3917922973633,
+				-155.997756958008
+			],
+			"seconds": 19.016452,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.65046715736389,
+			"nextCorner": 7,
+			"position": [
+				-29.9785289764404,
+				-156.575485229492
+			],
+			"seconds": 20.014611,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89796209335327,
+			"nextCorner": 7,
+			"position": [
+				-30.0571155548096,
+				-159.472381591797
+			],
+			"seconds": 21.017429,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90358257293701,
+			"nextCorner": 7,
+			"position": [
+				-30.0529651641846,
+				-162.375961303711
+			],
+			"seconds": 22.016973,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90240240097046,
+			"nextCorner": 8,
+			"position": [
+				-30.0099925994873,
+				-165.278045654297
+			],
+			"seconds": 23.015749,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90001845359802,
+			"nextCorner": 8,
+			"position": [
+				-29.9740467071533,
+				-168.177841186523
+			],
+			"seconds": 24.015544,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90160179138184,
+			"nextCorner": 8,
+			"position": [
+				-29.9502773284912,
+				-171.079345703125
+			],
+			"seconds": 25.019012,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89672470092773,
+			"nextCorner": 8,
+			"position": [
+				-29.9421100616455,
+				-173.976058959961
+			],
+			"seconds": 26.018589,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.88838982582092,
+			"nextCorner": 8,
+			"position": [
+				-29.9641513824463,
+				-176.864364624023
+			],
+			"seconds": 27.016302,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89972329139709,
+			"nextCorner": 9,
+			"position": [
+				-30.0095291137695,
+				-179.763732910156
+			],
+			"seconds": 28.016637,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89856576919556,
+			"nextCorner": 9,
+			"position": [
+				-30.0351066589355,
+				-182.662185668945
+			],
+			"seconds": 29.014582,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89856028556824,
+			"nextCorner": 9,
+			"position": [
+				-30.0329322814941,
+				-185.560745239258
+			],
+			"seconds": 30.016278,
+			"tile": [
+				-7,
+				3
+			]
+		}
+	],
+	"displacementM": 1.47623419761658,
+	"drawnFrames": 1786,
+	"fps": 59.5010480646535,
+	"frameCount": 1786,
+	"inputs": "Godot InputEventKey W plus shared damped relative mouse. F9 before window.",
+	"maxMs": 50.527,
+	"menuOrUnfocusedFrames": 0,
+	"p95Ms": 19.406,
+	"p99Ms": 22.412,
+	"paceMinMPerSecond": 2.31278800964355,
+	"pass": true,
+	"render": {
+		"device": "Apple M4 (Apple9)",
+		"driver": "metal",
+		"engine": "4.7.2-stable (official)",
+		"g12A": true,
+		"internal": "(1478, 831)",
+		"mode": 2,
+		"msaa": 0,
+		"output": "(1920, 1080)",
+		"quality": "medium",
+		"renderer": "forward_plus",
+		"scale": 0.769999980926514,
+		"screen_aa": 0,
+		"sdfgi": true,
+		"sunShadow": true,
+		"taa": false,
+		"weather": "day"
+	},
+	"renderValid": true,
+	"sampledPathM": 85.857474565506,
+	"sceneValid": true,
+	"seconds": 30.016278
+}

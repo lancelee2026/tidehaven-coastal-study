@@ -1,0 +1,332 @@
+{
+  "effectiveCount": 26,
+  "newCount": 23,
+  "centerCount": 15,
+  "originalIds": [
+    "cottage",
+    "cafe_wharf",
+    "grocery_harbor"
+  ],
+  "interiorIds": [
+    "cottage",
+    "cafe_wharf",
+    "grocery_harbor",
+    "harbor_reading_room",
+    "saltwind_tide_hall"
+  ],
+  "grades": {
+    "C": 11,
+    "B": 10,
+    "A": 5
+  },
+  "newForms": [
+    "cross_gable",
+    "gable",
+    "hip",
+    "saltbox",
+    "shed",
+    "shop"
+  ],
+  "rows": [
+    {
+      "id": "terrace_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        4.8,
+        3.9
+      ],
+      "district": "terrace",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "garden_duplex",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.6,
+        4.6
+      ],
+      "district": "terrace",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "hill_cottage",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        4.5,
+        3.9
+      ],
+      "district": "terrace",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "lane_bakery",
+      "use": "bakery",
+      "grade": "B",
+      "footprintM": [
+        4.3,
+        3.6
+      ],
+      "district": "market",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "market_weaver",
+      "use": "textile_shop",
+      "grade": "B",
+      "footprintM": [
+        4.25,
+        3.25
+      ],
+      "district": "market",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "market_storehouse",
+      "use": "storehouse",
+      "grade": "B",
+      "footprintM": [
+        4.4,
+        3.2
+      ],
+      "district": "market",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "harbor_reading_room",
+      "use": "reading_room",
+      "grade": "A",
+      "footprintM": [
+        5.5,
+        4.1
+      ],
+      "district": "waterfront",
+      "center": false,
+      "bodies": 9,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "coast_workshop",
+      "use": "harbor_workshop",
+      "grade": "B",
+      "footprintM": [
+        4.1,
+        3.3
+      ],
+      "district": "waterfront",
+      "center": false,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "saltwind_fish_shop",
+      "use": "fish_shop",
+      "grade": "B",
+      "footprintM": [
+        6.0,
+        4.0
+      ],
+      "district": "town_market",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "saltwind_tide_hall",
+      "use": "tide_service",
+      "grade": "A",
+      "footprintM": [
+        6.4,
+        4.5
+      ],
+      "district": "town_public",
+      "center": true,
+      "bodies": 9,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "stone_steps_repair",
+      "use": "repair_shop",
+      "grade": "B",
+      "footprintM": [
+        5.4,
+        4.1
+      ],
+      "district": "town_market",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "sea_glass_studio",
+      "use": "craft_studio",
+      "grade": "B",
+      "footprintM": [
+        4.5,
+        3.6
+      ],
+      "district": "town_market",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "harbor_noodle_house",
+      "use": "eatery",
+      "grade": "B",
+      "footprintM": [
+        5.7,
+        4.4
+      ],
+      "district": "town_market",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "post_lane_provisions",
+      "use": "provisions",
+      "grade": "B",
+      "footprintM": [
+        4.5,
+        4.1
+      ],
+      "district": "town_market",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "shore_rest_house",
+      "use": "rest_house",
+      "grade": "B",
+      "footprintM": [
+        5.7,
+        4.2
+      ],
+      "district": "town_public",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "saltstone_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.5,
+        4.2
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "lantern_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        4.6,
+        4.1
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "two_courts_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.7,
+        4.5
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "rain_chain_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.0,
+        4.0
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "olive_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        4.5,
+        3.9
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "net_mender_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.5,
+        4.1
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "porch_corner_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        5.7,
+        4.1
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    },
+    {
+      "id": "shore_house",
+      "use": "residence",
+      "grade": "C",
+      "footprintM": [
+        4.6,
+        4.2
+      ],
+      "district": "town_terrace",
+      "center": true,
+      "bodies": 3,
+      "foundationDepthBelowLowestSampleM": 0.2
+    }
+  ],
+  "scope": "Loaded native collision and foundation metadata compared with the candidate layout. Original buildings use their existing templates. Interior entry and visible support require separate route evidence."
+}

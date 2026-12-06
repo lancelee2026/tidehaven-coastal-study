@@ -2,7 +2,7 @@
   "task": "TE-G23-TOWN-PRODUCTION",
   "revision": "v3",
   "status": "PARTIAL",
-  "role": "development",
+  "role": "independentQA",
   "productionGate": "HOLD",
   "branch": "te-g23/town-production",
   "sourceCommit": "5e73adbe8656f98f9e516b62f38258e2af6f9509",
@@ -31,41 +31,80 @@
     }
   },
   "commute": {
-    "walkM": 230.724694341421,
-    "secondsIncludingStops": 80.734,
-    "straightM": 190.16374206543,
+    "walkM": 230.802458066493,
+    "secondsIncludingStops": 80.767,
+    "straightM": 190.2,
     "newRoadWidthM": 3.6,
-    "completedHomeTownHomeTripsOnFinalSource": 0
+    "completedHomeTownHomeTripsOnFinalSource": 1,
+    "requiredConsecutiveTrips": 2,
+    "fullRouteAttempts": 2
   },
   "gates": {
-    "TOWN-01": "PASS_DEV",
-    "TOWN-02": "PARTIAL_SCOPED_RETEST_PASS",
-    "TOWN-03": "PASS_DEV_SCOPED",
-    "TOWN-04": "PASS_DEV_SCOPED",
-    "TOWN-05": "PARTIAL_FORMAL_NOT_RUN",
-    "TOWN-06": "PARTIAL",
+    "TOWN-01": "PASS",
+    "TOWN-02": "FAIL_P1_REVERSE_SEAM",
+    "TOWN-03": "PASS_SCOPED",
+    "TOWN-04": "PASS_SCOPED",
+    "TOWN-05": "PARTIAL_FORMAL_PASS_LIFECYCLE_INCOMPLETE",
+    "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
-    "independentQA": "NOT_RUN"
+    "windowsAndNativeScale": "NOT_RUN",
+    "independentQA": "PARTIAL"
   },
   "performance": {
-    "status": "DEV_OBSERVATION",
-    "frames": 1008,
-    "seconds": 17.081684000000003,
-    "fps": 59.01057530393373,
-    "p95Ms": 19.888,
-    "p99Ms": 22.972,
-    "maxMs": 56.787
+    "street-walk": {
+      "pass": true,
+      "seconds": 30.016278,
+      "drawnFrames": 1786,
+      "fps": 59.5010480646535,
+      "p95Ms": 19.406,
+      "p99Ms": 22.412,
+      "maxMs": 50.527,
+      "displacementM": 1.47623419761658,
+      "sampledPathM": 85.857474565506
+    },
+    "rain-cottage": {
+      "pass": true,
+      "seconds": 30.002175,
+      "drawnFrames": 1445,
+      "fps": 48.163174836491,
+      "p95Ms": 22.614,
+      "p99Ms": 23.267,
+      "maxMs": 24.99,
+      "displacementM": 0.0
+    },
+    "sunny-sailing": {
+      "pass": true,
+      "seconds": 30.016829,
+      "drawnFrames": 1796,
+      "fps": 59.8331022907183,
+      "p95Ms": 19.207,
+      "p99Ms": 21.884,
+      "maxMs": 58.64,
+      "displacementM": 94.5789947509766
+    }
   },
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/screenshots/te-g23-v3/01-coastal-commute.jpg",
-    "handoff/screenshots/te-g23-v3/03-market-signs.jpg",
-    "handoff/screenshots/te-g23-v3/04-tide-station.jpg",
-    "handoff/screenshots/te-g23-v3/05-dialogue.jpg",
-    "handoff/screenshots/te-g23-v3/06-g22-g23-fixed-views.jpg"
+    "handoff/screenshots/te-g23-v3-qa/01-seam-original.jpg",
+    "handoff/screenshots/te-g23-v3-qa/02-coastal-commute.jpg",
+    "handoff/screenshots/te-g23-v3-qa/03-saltwind-street.jpg",
+    "handoff/screenshots/te-g23-v3-qa/04-tide-station.jpg",
+    "handoff/screenshots/te-g23-v3-qa/05-rain-cottage.jpg"
   ],
-  "evidence": {
+  "developmentLocalHead": "b529c75542ab0aec262e017118b27a00b94cf4c3",
+  "developmentPublicSnapshot": "5205ecbf3656a819070bd80f81da17b8965c098b",
+  "temporaryP1Attempt": "fff6a24e3eccf08ab8ccfdfbdb1f58858ba04238",
+  "temporaryP1Revert": "8965c8b6ea177c7837ed96c53a333715f14a0b9e",
+  "finalWorktree": "HS09-TE-G20",
+  "testedInteriors": [
+    "cottage",
+    "cafe_wharf",
+    "grocery_harbor",
+    "harbor_reading_room",
+    "saltwind_tide_hall"
+  ],
+  "developmentEvidence": {
     "first-commute-join": "handoff/evidence/te-g23-v3/first-commute-join.json",
     "first-road-profile": "handoff/evidence/te-g23-v3/first-road-profile.json",
     "first-town-residency": "handoff/evidence/te-g23-v3/first-town-residency.json",
@@ -83,7 +122,32 @@
     "walk-dev-frames.json": "handoff/evidence/te-g23-v3/walk-dev-frames.json.gz",
     "walk-dev-summary": "handoff/evidence/te-g23-v3/walk-dev-summary.json"
   },
-  "finalLocalHead": "b529c75542ab0aec262e017118b27a00b94cf4c3",
-  "finalLocalWorktreeStatus": "clean",
-  "snapshotRef": "refs/heads/te-g23/town-production"
+  "evidence": {
+    "building-audit.json": "handoff/evidence/te-g23-v3-qa/building-audit.json",
+    "cross-process-f9.json": "handoff/evidence/te-g23-v3-qa/cross-process-f9.json",
+    "exit-warnings.json": "handoff/evidence/te-g23-v3-qa/exit-warnings.json",
+    "near-home-route.json": "handoff/evidence/te-g23-v3-qa/near-home-route.json",
+    "old-doors.json": "handoff/evidence/te-g23-v3-qa/old-doors.json",
+    "rain-cottage-conditions.txt": "handoff/evidence/te-g23-v3-qa/rain-cottage-conditions.txt",
+    "rain-cottage-frames.json.gz": "handoff/evidence/te-g23-v3-qa/rain-cottage-frames.json.gz",
+    "rain-cottage.json": "handoff/evidence/te-g23-v3-qa/rain-cottage.json",
+    "residency-attempt-1.json": "handoff/evidence/te-g23-v3-qa/residency-attempt-1.json",
+    "residency-attempt-2.json": "handoff/evidence/te-g23-v3-qa/residency-attempt-2.json",
+    "road-profile.json": "handoff/evidence/te-g23-v3-qa/road-profile.json",
+    "roundtrip-attempt-1.json": "handoff/evidence/te-g23-v3-qa/roundtrip-attempt-1.json",
+    "roundtrip-attempt-2.json": "handoff/evidence/te-g23-v3-qa/roundtrip-attempt-2.json",
+    "runtime-buildings.json": "handoff/evidence/te-g23-v3-qa/runtime-buildings.json",
+    "save-isolation.json": "handoff/evidence/te-g23-v3-qa/save-isolation.json",
+    "seam-original.json": "handoff/evidence/te-g23-v3-qa/seam-original.json",
+    "seam-p1-attempt.jpg": "handoff/evidence/te-g23-v3-qa/seam-p1-attempt.jpg",
+    "seam-p1-attempt.json": "handoff/evidence/te-g23-v3-qa/seam-p1-attempt.json",
+    "seam-survey.txt": "handoff/evidence/te-g23-v3-qa/seam-survey.txt",
+    "street-walk-conditions.txt": "handoff/evidence/te-g23-v3-qa/street-walk-conditions.txt",
+    "street-walk-frames.json.gz": "handoff/evidence/te-g23-v3-qa/street-walk-frames.json.gz",
+    "street-walk.json": "handoff/evidence/te-g23-v3-qa/street-walk.json",
+    "sunny-sailing-conditions.txt": "handoff/evidence/te-g23-v3-qa/sunny-sailing-conditions.txt",
+    "sunny-sailing-frames.json.gz": "handoff/evidence/te-g23-v3-qa/sunny-sailing-frames.json.gz",
+    "sunny-sailing-input.txt": "handoff/evidence/te-g23-v3-qa/sunny-sailing-input.txt",
+    "sunny-sailing.json": "handoff/evidence/te-g23-v3-qa/sunny-sailing.json"
+  }
 }

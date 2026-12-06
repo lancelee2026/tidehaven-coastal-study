@@ -55,10 +55,14 @@ func _run() -> void:
 		await _aim_player_toward(pilot, cam, Vector3(-6.48, 3.68, -0.02), 24)
 		await _tap(KEY_E)
 	_observe_site("home")
-	var north: Array = routes.terrace_lane.slice(1, 7)
+	var independent := qa_mode == "v3-independent"
+	var lane: Array = routes.terrace_lane
+	var north_join := lane.find(Vector2(-10.9, -19.5))
+	var north: Array = lane.slice(1, north_join + 1)
 	var commute: Array = routes.saltwind_commute.slice(0, 20)
 	var each_pass := true
 	for pass_no in range(1, 3):
+		_observe_site("home_%d" % pass_no)
 		if not await _path(HOME_APPROACH.slice(0, 1), "door"):
 			await _complete(false)
 			return
@@ -68,8 +72,9 @@ func _run() -> void:
 		travel_started = Time.get_ticks_msec()
 		physics_frame.connect(_walk_distance)
 		var outbound := await _path(HOME_APPROACH.slice(1) + north + commute.slice(1, 12), "north_approach")
+		if outbound:
+			_observe_site("outbound_wind_chime_%d" % pass_no)
 		if outbound and pass_no == 1:
-			_observe_site("wind_chime_slope")
 			await _aim_player_toward(pilot, cam, Vector3(-24, 9, -166), 24)
 			await _snap("01-coastal-commute")
 		if not outbound or not await _path(commute.slice(12), "arrival_at_saltwind"):
@@ -102,7 +107,7 @@ func _run() -> void:
 			await _snap("04-tide-station")
 			await _tap(KEY_F5)
 			await _pause(0.4)
-		if not await _path([Vector2(-27.3, -187), Vector2(-30.0, -187)], "tide_station_exit"):
+		if not await _path([Vector2(-26.9, -187), Vector2(-30.0, -187)], "tide_station_exit"):
 			await _complete(false)
 			return
 		if pass_no == 1:
@@ -123,15 +128,60 @@ func _run() -> void:
 				return
 		var homebound := commute.slice(0, 17)
 		homebound.reverse()
-		var near_harbor: Array = routes.terrace_lane.slice(7)
+		if not await _path(homebound.slice(0, 7), "return_coastal_road"):
+			await _complete(false)
+			return
+		_observe_site("inbound_wind_chime_%d" % pass_no)
+		var near_harbor: Array = lane.slice(north_join + 1)
+		if not await _path(homebound.slice(7) + near_harbor, "return_residential_or_harbor"):
+			await _complete(false)
+			return
+		if independent and pass_no == 2:
+			each_pass = await _qa_near_home_interiors() and each_pass
 		var to_home := [Vector2(5.18,-23.8), Vector2(5.18,-16.5), Vector2(5.18,-10.3),
 			Vector2(3.5,-6.3), Vector2(3.05,-2.3), Vector2(1.9,1.6), Vector2(-0.5,3.6),
 			Vector2(-6.4,4.05), Vector2(-6.52,2.6), Vector2(-6.5,0.8), Vector2(-6.49,-1.15)]
-		if not await _path(homebound + near_harbor + to_home, "return_home_via_harbor_street"):
+		if not await _path(to_home, "return_home"):
 			await _complete(false)
 			return
+		await _pause(2.0)
 		_observe_site("returned_home_%d" % pass_no)
+		var home: bool = town.building_at(pilot.global_position) == "cottage"
+		each_pass = each_pass and home
 	await _complete(each_pass)
+
+func _qa_near_home_interiors() -> bool:
+	var walked := await _path([Vector2(4.8,-31.1), Vector2(7.6,-33), Vector2(9.3,-32.36),
+		Vector2(9.3,-33.5), Vector2(9.3,-35.45)], "qa_reading_room_entry", 0.27)
+	var entered: bool = walked and town.building_at(pilot.global_position) == "harbor_reading_room"
+	if entered:
+		await _aim_player_toward(pilot, cam, Vector3(8.85,6.2,-37.4), 24)
+		await _snap("qa-reading-room")
+	var left := await _path([Vector2(9.3,-32.36), Vector2(7.6,-33), Vector2(4.8,-31.1),
+		Vector2(4.9,-29.3), Vector2(5.12,-26.0)], "qa_reading_room_exit")
+	steps.append({"stage":"qa_reading_room_in_out","ok":entered and left})
+	var grocery := left and await _visit_shop("grocery_harbor", -2.4)
+	var approach := await _path([Vector2(5.18,-20), Vector2(5.18,-15.15)], "qa_cafe_approach")
+	var cafe := approach and await _visit_shop("cafe_wharf", 2.4)
+	steps.append({"stage":"qa_shops_in_out","ok":grocery and cafe,"grocery":grocery,"cafe":cafe})
+	return entered and left and grocery and cafe
+
+func _path(points: Array, label: String, tolerance := 0.36) -> bool:
+	var passed := await super._path(points, label, tolerance)
+	if passed or qa_mode != "v3-independent":
+		return passed
+	var actor := pilot as CharacterBody3D
+	var hit := KinematicCollision3D.new()
+	var direction := -actor.global_basis.z
+	var collision := actor.test_move(actor.global_transform, direction * 0.5, hit)
+	var diagnostic := {"stage":label + "_diagnostic","ok":false,"facing":str(direction),
+		"position":str(actor.global_position),"testMoveHit":collision,"windowFocused":root.has_focus()}
+	if collision:
+		diagnostic.merge({"collider":str(hit.get_collider().get_path()),
+			"point":str(hit.get_position()),"normal":str(hit.get_normal())})
+	steps.append(diagnostic)
+	await _snap("qa-stopped")
+	return false
 
 func _baseline_view() -> void:
 	if qa_mode == "baseline-rain":
@@ -181,11 +231,26 @@ func _observe_site(label: String) -> void:
 	var region: Node3D = town.production_buildings.saltwind_tide_hall.node
 	var stream: Node = app.worlds.reef_water.g20_stream
 	var furnishings := []
+	var room_details := {}
+	var shells := 0
 	for rec in town.production_buildings.values():
+		shells += int(rec.node.is_visible_in_tree())
 		if rec.has("furnishings") and rec.furnishings.mesh != null:
 			furnishings.append(rec.spec.id)
+		if rec.has("furnishings"):
+			room_details[rec.spec.id] = {"cached": rec.get("furnishingsMesh") != null,
+				"mounted": rec.furnishings.mesh != null, "visibleInTree": rec.furnishings.is_visible_in_tree(),
+				"inFrustum": cam.is_position_in_frustum(rec.furnishings.global_position)}
+	var space: PhysicsDirectSpaceState3D = pilot.get_world_3d().direct_space_state
+	var foot: Vector3 = pilot.global_position
+	var ground := space.intersect_ray(PhysicsRayQueryParameters3D.create(foot + Vector3.UP * 0.2,
+		foot - Vector3.UP * 0.5, 1))
 	observations.append({"stage":label, "position":str(pilot.global_position), "tile":str(stream.center),
 		"lots":town.production_buildings.size(), "rooms":town.records.size(), "zoneDistanceM":pilot.global_position.distance_to(region.global_position),
+		"roomDetails":room_details, "visibleShellRootsInTree":shells, "atBuilding":town.building_at(foot),
+		"onFloor":pilot.is_on_floor(), "floorHit":str(ground.collider.get_path()) if not ground.is_empty() else "",
+		"readyTiles":stream.ready_tiles.size(), "activeTiles":stream.active.size(), "pendingTiles":stream.pending.size(),
+		"portMounted":is_instance_valid(town.port_group),
 		"furnishedRooms":furnishings, "interiorMounts":town.interior_mounts, "interiorReleases":town.interior_releases,
 		"resources":Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT), "nodes":Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		"vram":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED), "loads":stream.loads, "releases":stream.releases})

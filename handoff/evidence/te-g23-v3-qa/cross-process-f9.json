@@ -1,0 +1,31 @@
+{
+	"boat": {
+		"cargo": {},
+		"id": "east_wharf_dinghy",
+		"xz": [
+			17.2600002288818,
+			-23.7999992370605
+		],
+		"yaw": 1.570796327
+	},
+	"cat": true,
+	"position": "(-23.672, 7.89592, -187.004)",
+	"positionErrorM": 0.000080108642578125,
+	"relationships": {
+		"bay_fisher": [
+			"met"
+		]
+	},
+	"residents": [
+		"cafe_keeper",
+		"grocery_keeper",
+		"bay_fisher"
+	],
+	"sameInterior": true,
+	"savedLayout": "g23-v3",
+	"savedPosition": [
+		-23.672,
+		7.896,
+		-187.004
+	]
+}

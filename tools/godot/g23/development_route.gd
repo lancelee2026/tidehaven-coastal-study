@@ -40,6 +40,14 @@ func _run() -> void:
 		var cafe_ok := await _visit_shop("cafe_wharf",2.4)
 		await _complete(cafe_ok)
 		return
+	if qa_mode == "qa-doors":
+		var cafe_reached := await _path([Vector2(5.18,-10.3),Vector2(5.18,-15.10)],"cafe_street")
+		var cafe_ok := cafe_reached and await _visit_shop("cafe_wharf",2.4)
+		var grocery_reached := await _path([Vector2(5.18,-15.10),Vector2(5.18,-20.90)],"grocery_street")
+		var grocery_ok := grocery_reached and await _visit_shop("grocery_harbor",-2.4)
+		steps.append({"stage":"qa_doors","ok":cafe_ok and grocery_ok,"cafe":cafe_ok,"grocery":grocery_ok})
+		await _complete(cafe_ok and grocery_ok)
+		return
 	if qa_mode == "v3-harbor":
 		var reached := await _path([Vector2(5.18,-10.3),Vector2(5.18,-17.7),Vector2(5.18,-23.8),Vector2(5.12,-26.0)],"harbor_shops")
 		var grocery_ok := reached and await _visit_shop("grocery_harbor",-2.4)
@@ -63,7 +71,7 @@ func _run() -> void:
 		return
 	await _aim_player_toward(pilot,cam,Vector3(4.8,4.2,-23.0),24)
 	await _snap("01-main-street")
-	if qa_mode == "room":
+	if qa_mode in ["room", "qa-near-home"]:
 		if not await _path([Vector2(5.18,-10.3),Vector2(5.18,-17.7),Vector2(5.18,-23.8),Vector2(4.9,-29.3),Vector2(4.8,-31.1),Vector2(7.6,-33),Vector2(9.3,-32.36)],"main_to_reading_room"):
 			await _complete(false)
 			return
@@ -106,8 +114,8 @@ func _run() -> void:
 		await _complete(false)
 		return
 	var grocery := await _visit_shop("grocery_harbor",-2.4)
-	await _path([Vector2(5.18,-20),Vector2(5.18,-15.3)],"commercial_street")
-	var cafe := await _visit_shop("cafe_wharf",2.4)
+	var reached_cafe := await _path([Vector2(5.18,-20),Vector2(5.18,-15.15)],"commercial_street")
+	var cafe := reached_cafe and await _visit_shop("cafe_wharf",2.4)
 	steps.append({"stage":"old_cafe_and_grocery","ok":grocery and cafe,"cafe":cafe,"grocery":grocery})
 	if not await _path([Vector2(5.18,-18),Vector2(5.18,-23.8),Vector2(6.2,-23.8),Vector2(8.3,-23.8),Vector2(13.9,-23.8),Vector2(15.74,-23.8)],"main_street_to_berth",0.27):
 		await _complete(false)
@@ -128,7 +136,8 @@ func _run() -> void:
 	var saved := FileAccess.file_exists(app.session_path)
 	steps.append({"stage":"isolated_f5","ok":saved})
 	var returned := await _path([Vector2(13.9,-23.8),Vector2(8.3,-23.8),Vector2(6.2,-23.8),Vector2(5.18,-23.8),Vector2(5.18,-16.5),Vector2(5.18,-10.3),Vector2(3.5,-6.3),Vector2(3.05,-2.3),Vector2(1.9,1.6),Vector2(-0.5,3.6),Vector2(-6.4,4.05),Vector2(-6.52,2.6),Vector2(-6.5,0.8),Vector2(-6.5,-1.15)],"return_to_cottage")
-	await _complete(interior and talked and grocery and cafe and saved and returned and checks.get("deck_exit",{}).get("ok",false))
+	var resident_checked := talked or qa_mode == "qa-near-home"
+	await _complete(interior and resident_checked and grocery and cafe and saved and returned and checks.get("deck_exit",{}).get("ok",false))
 
 func _path(points: Array, label: String, tolerance := 0.36) -> bool:
 	for at: Vector2 in points:
@@ -143,6 +152,8 @@ func _visit_shop(id: String, local_x: float) -> bool:
 	var in_front: Vector3 = town.local_to_world(id,Vector3(local_x,0,3.56))
 	var threshold: Vector3 = town.local_to_world(id,Vector3(local_x,1.17,2.4))
 	var inside: Vector3 = town.local_to_world(id,Vector3(local_x,0,1.43))
+	if qa_mode == "qa-doors":
+		await _aim_player_toward(pilot,cam,Vector3(in_front.x,cam.global_position.y,in_front.z),24)
 	if not await _path([Vector2(in_front.x,in_front.z)],id+"_front",0.30):
 		return false
 	await _aim_player_toward(pilot,cam,threshold,24)
@@ -162,8 +173,10 @@ func _visit_shop(id: String, local_x: float) -> bool:
 	if entered and qa_mode == "cafe":
 		await _aim_player_toward(pilot,cam,town.local_to_world(id,Vector3(0,1.2,0)),24)
 		await _snap("cafe-entry")
-	await _path([Vector2(in_front.x,in_front.z)],id+"_exit",0.34)
-	return entered
+	if qa_mode == "qa-doors":
+		await _aim_player_toward(pilot,cam,Vector3(in_front.x,cam.global_position.y,in_front.z),24)
+	var exited := await _path([Vector2(in_front.x,in_front.z)],id+"_exit",0.34)
+	return entered and exited and town.building_at(pilot.global_position) != id
 
 func _inventory() -> void:
 	var results: Array = []

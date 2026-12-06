@@ -1,0 +1,116 @@
+{
+	"boat": {},
+	"ok": true,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.3993, 2.68, -1.290504)",
+			"stage": "cottage_spawn"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.53212, 2.68, 2.402981)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.598467, 2.431585, 3.929458)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.866287, 2.566021, 3.706317)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.361533, 2.546491, 1.593207)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.429871, 2.872461, -5.417197)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(4.7, -8.4)",
+			"ok": true,
+			"position": "(4.622172, 3.234025, -8.251357)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(5.18, -10.3)",
+			"ok": true,
+			"position": "(5.128894, 3.250234, -10.06276)",
+			"stage": "cafe_street"
+		},
+		{
+			"goal": "(5.18, -15.1)",
+			"ok": true,
+			"position": "(5.189281, 3.250234, -14.89288)",
+			"stage": "cafe_street"
+		},
+		{
+			"goal": "(3.96, -15.1)",
+			"ok": true,
+			"position": "(4.14154, 3.240664, -15.07485)",
+			"stage": "cafe_wharf_front"
+		},
+		{
+			"goal": "(1.83, -15.1)",
+			"ok": true,
+			"position": "(2.065636, 3.249957, -15.09916)",
+			"stage": "cafe_wharf_inside"
+		},
+		{
+			"goal": "(3.96, -15.1)",
+			"ok": true,
+			"position": "(3.708994, 3.240797, -15.10764)",
+			"stage": "cafe_wharf_exit"
+		},
+		{
+			"goal": "(5.18, -15.1)",
+			"ok": true,
+			"position": "(5.011611, 3.250491, -15.09573)",
+			"stage": "grocery_street"
+		},
+		{
+			"goal": "(5.18, -20.9)",
+			"ok": true,
+			"position": "(5.211321, 3.012551, -20.63717)",
+			"stage": "grocery_street"
+		},
+		{
+			"goal": "(3.96, -20.9)",
+			"ok": true,
+			"position": "(4.076932, 2.99087, -20.88023)",
+			"stage": "grocery_harbor_front"
+		},
+		{
+			"goal": "(1.83, -20.9)",
+			"ok": true,
+			"position": "(2.050343, 3.000336, -20.89981)",
+			"stage": "grocery_harbor_inside"
+		},
+		{
+			"goal": "(3.96, -20.9)",
+			"ok": true,
+			"position": "(3.83863, 2.990356, -20.90567)",
+			"stage": "grocery_harbor_exit"
+		},
+		{
+			"cafe": true,
+			"grocery": true,
+			"ok": true,
+			"stage": "qa_doors"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}

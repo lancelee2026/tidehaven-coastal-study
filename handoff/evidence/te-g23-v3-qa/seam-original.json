@@ -1,0 +1,104 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.31746, 2.68, -1.389113)",
+			"stage": "inside_cottage"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.530563, 2.68, 2.299273)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.595516, 2.436675, 3.874619)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.847381, 2.565685, 3.699078)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.454923, 2.549132, 1.524928)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.431077, 2.871751, -5.406725)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.710062, 3.246531, -8.084484)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(1.266755, 2.805446, -8.564334)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-3.5, -9.35)",
+			"ok": true,
+			"position": "(-3.228301, 2.930313, -9.217749)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-7.5, -10.2)",
+			"ok": true,
+			"position": "(-7.378746, 3.330062, -10.18009)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-10.9, -11.1)",
+			"ok": true,
+			"position": "(-10.63232, 4.256872, -11.02141)",
+			"stage": "outbound"
+		},
+		{
+			"goal": "(-7.5, -10.2)",
+			"ok": true,
+			"position": "(-7.654975, 3.406662, -10.32323)",
+			"stage": "reverse_original"
+		},
+		{
+			"goal": "(-3.5, -9.35)",
+			"ok": true,
+			"position": "(-3.66347, 2.957676, -9.375836)",
+			"stage": "reverse_original"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": false,
+			"position": "(-2.426201, 2.900528, -9.151598)",
+			"stage": "reverse_original"
+		},
+		{
+			"collider": "/root/Main/WorldLoader/cafe_wharf/coastal_window_bay/Dressed footing/Surface_wall",
+			"end": "(-2.426201, 2.900528, -9.151598)",
+			"forward": "(0.983965, 0.0, 0.178332)",
+			"movementM": 0.0,
+			"normal": "(-1.0, 0.0, 0.0)",
+			"obstructed": true,
+			"ok": false,
+			"point": "(-2.17, 4.021, -9.148715)",
+			"stage": "fixed_heading_reverse",
+			"start": "(-2.426201, 2.900528, -9.151598)"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}
