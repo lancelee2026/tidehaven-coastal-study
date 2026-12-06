@@ -10,6 +10,10 @@ uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
 uniform vec4 survey = vec4(-24.0, -24.0, 14.0, 26.0);
 uniform float outside_bed_y = -5.0;
 uniform float reef_seam_x = 10000.0;
+uniform bool boat_wave_clock_enabled = false;
+uniform float boat_wave_clock = 0.0;
+uniform float boat_hull_y = 0.0;
+uniform mat3 boat_hull_inverse;
 uniform vec4 dry_hull = vec4(0.0);
 uniform float waterline_y = 0.034;
 
@@ -81,7 +85,7 @@ vec3 eval_sky_radiance(vec3 dir, float blur_amt) {
 
 void vertex() {
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec3 shape = ocean_shape(wp.xz, TIME);
+	vec3 shape = ocean_shape(wp.xz, boat_wave_clock_enabled ? boat_wave_clock : TIME);
 	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	float fade = 1.0 - smoothstep(65.0, 130.0, length(wp.xz - cam_w.xz));
 	wp.y += shape.x * fade;
@@ -93,13 +97,22 @@ void vertex() {
 void fragment() {
 	vec2 p = v_world.xz;
 	if (dry_hull.w > 0.5) {
-		vec2 delta = p - dry_hull.xy;
-		float c = cos(dry_hull.z);
-		float s = sin(dry_hull.z);
-		vec2 local = vec2(dot(delta,vec2(c,-s)),dot(delta,vec2(s,c)));
-		float span = abs(local.y)/2.37;
-		float rib = (0.16 + 0.79 * pow(max(0.0,1.0-span*span),0.68))*0.68;
-		if (span < 0.97 && abs(local.x) < rib) { discard; }
+		if (boat_wave_clock_enabled) {
+			vec3 local = boat_hull_inverse * (v_world - vec3(dry_hull.x, boat_hull_y, dry_hull.y));
+			float span = abs(local.z) / 2.37;
+			float section_y = local.y - 0.19 * span * span;
+			float height = clamp((section_y + 0.24) / 0.73, 0.0, 1.0);
+			float rib = (0.16 + 0.79 * pow(max(0.0, 1.0 - span * span), 0.68)) * (0.49 + 0.51 * height);
+			if (span < 0.995 && section_y > -0.24 && section_y < 0.49 && abs(local.x) < rib - 0.006) { discard; }
+		} else {
+			vec2 delta = p - dry_hull.xy;
+			float c = cos(dry_hull.z);
+			float s = sin(dry_hull.z);
+			vec2 local = vec2(dot(delta,vec2(c,-s)),dot(delta,vec2(s,c)));
+			float span = abs(local.y)/2.37;
+			float rib = (0.16 + 0.79 * pow(max(0.0,1.0-span*span),0.68))*0.68;
+			if (span < 0.97 && abs(local.x) < rib) { discard; }
+		}
 	}
 	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec3 ray = v_world - cam_w;

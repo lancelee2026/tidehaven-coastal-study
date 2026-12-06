@@ -162,6 +162,9 @@ func _ready() -> void:
 		elif args[i] == "--g20-coast": worlds.g20_coast_enabled = true
 		elif args[i] == "--scuba-audio": audio_env.set_scuba_mode(true)
 
+	worlds.g22_boating_enabled = worlds.g20_coast_enabled and args.has("--g22-boating")
+	if worlds.g22_boating_enabled and session_path == SAVE_V2_PATH:
+		session_path = "user://tidehaven_g22_candidate_save.json"
 	play_story = run_mode == "interactive" and not OS.has_feature("web")
 	if start_world == "":
 		start_world = "town" if run_mode == "interactive" or run_mode.begins_with("g08_") else "cottage"
@@ -304,6 +307,9 @@ func _capture_current_world_state() -> void:
 		ws["cat"] = cat_companion.serialize()
 	elif world_states.has(current_world) and world_states[current_world].has("cat"):
 		ws["cat"] = world_states[current_world]["cat"]
+	var boat = _coastal_boat()
+	if boat != null:
+		ws["coastalBoat"] = boat.snapshot()
 	world_states[current_world] = ws
 
 func _restore_world_state_if_present(world_name: String) -> bool:
@@ -336,6 +342,8 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	_despawn_cat()
 	luminaires.clear_all()
 	luminaires.storage_scope = world_name + "_" + layout_variant
+	player.clear_boat_mode()
+	player.collision_mask = 1
 	worlds.clear_all()
 	current_world_def = {}
 
@@ -390,6 +398,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	# Restore persisted cross-scene room state (cat, doors, hearth, seaWindow, fixtures) when returning!
 	if preserve_current_items:
 		_restore_world_state_if_present(world_name)
+		_restore_coastal_boat()
 
 	if hud_layer != null:
 		_refresh_hud_lists()
@@ -556,6 +565,13 @@ func _setup_life_ui() -> void:
 		_set_status("进入摆放模式「%s」：对准合法表面按 E 摆放 · Q 旋转 · Esc 取消" % nm)
 		life_ui.show_toast("对准桌面或地面按 E 摆放「%s」，Q 旋转，Esc 取消" % nm)
 	)
+	life_ui.cargo_transfer_requested.connect(func(item: String, stow: bool):
+		var result := transfer_boat_resource(item, stow)
+		_refresh_boat_cargo()
+		life_ui.refresh_inventory_ui()
+		life_ui.set_has_save(FileAccess.file_exists(session_path))
+		life_ui.show_toast(str(result.message))
+	)
 	life_ui.trade_offer_requested.connect(func(oid: String):
 		var tres = execute_trade_offer(oid)
 		life_ui.refresh_shop_ui()
@@ -644,6 +660,13 @@ func _update_contextual_crosshair_and_preview() -> void:
 	else:
 		if player.preview_mesh != null:
 			player.preview_mesh.visible = false
+
+	var boat = _coastal_boat()
+	if boat != null:
+		var boat_prompt: String = boat.prompt(player)
+		if not boat_prompt.is_empty():
+			life_ui.set_prompt(boat_prompt)
+			return
 
 	# Contextual prompt priority (real physics occlusion + strict facing cone!)
 	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space, player.water_mode == player.WaterMode.SUBMERGED) if foraging != null else {}
@@ -837,15 +860,26 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 	if d.has("cat") and d["cat"] is Dictionary and not d["cat"].is_empty():
 		if d["cat"].has("pos") and not _is_valid_vec3_arr(d["cat"]["pos"]):
 			return {"valid": false, "reason": "INVALID_CAT_POS"}
+	var saved_boat: Dictionary = {}
 	if d.has("worldStates"):
 		var wss = d["worldStates"]
 		if not (wss is Dictionary):
 			return {"valid": false, "reason": "WORLD_STATES_NOT_DICT"}
 		for wn in wss.keys():
 			var ws = wss[wn]
+			if ws is Dictionary and ws.has("coastalBoat"):
+				if wn != "town" or not worlds.g22_boating_enabled or not WorldLoaderScript.CoastalBoatScript.validate_snapshot(ws["coastalBoat"], inventory):
+					return {"valid": false, "reason": "INVALID_COASTAL_BOAT"}
+				saved_boat = ws["coastalBoat"]
 			if ws is Dictionary and ws.has("cat") and ws["cat"] is Dictionary and ws["cat"].has("pos"):
 				if not _is_valid_vec3_arr(ws["cat"]["pos"]):
 					return {"valid": false, "reason": "INVALID_WORLD_STATE_CAT_POS:" + str(wn)}
+	if d.get("player", {}).has("aboard"):
+		var pd: Dictionary = d["player"]
+		if w != "town" or saved_boat.is_empty() or pd["aboard"] != saved_boat.id or not pd.has("pos"):
+			return {"valid": false, "reason": "INVALID_BOAT_RIDER"}
+		if Vector2(pd.pos[0], pd.pos[2]).distance_to(Vector2(saved_boat.xz[0], saved_boat.xz[1])) > 0.02:
+			return {"valid": false, "reason": "BOAT_RIDER_POSITION_MISMATCH"}
 	return {"valid": true, "schemaVersion": sv}
 
 func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false) -> Dictionary:
@@ -928,6 +962,8 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"worldStates": world_states.duplicate(true),
 		"luminaireCount": luminaires.entries.size(),
 	}
+	if player.boat_riding:
+		payload["player"]["aboard"] = WorldLoaderScript.CoastalBoatScript.ID
 	var pv = validate_save_payload(payload)
 	if not bool(pv.get("valid", false)):
 		return {"saved": false, "path": sess_path, "reason": "PAYLOAD_INVALID:" + str(pv.get("reason", "")), "message": "存档数据校验失败，未写入磁盘"}
@@ -1007,6 +1043,8 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		worlds.apply_doors_state_dict(d["doors"])
 	if d.has("audio") and d["audio"] is Dictionary:
 		audio_env.apply_state_dict(d["audio"])
+	player.clear_boat_mode()
+	_restore_coastal_boat()
 	if d.has("player") and d["player"] is Dictionary:
 		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world in ["cottage", "town"] else Vector3(0.0, 0.0, 4.0)
 		var kept_pose: Dictionary = d["player"]
@@ -1017,6 +1055,9 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 				kept_pose = kept_pose.duplicate()
 				kept_pose["pos"] = [supported.x, supported.y, supported.z]
 		player.apply_pose_dict(kept_pose, safe_fb)
+		var boat = _coastal_boat()
+		if boat != null and kept_pose.get("aboard") == boat.ID:
+			boat.board(player, false)
 	var cat_restored = false
 	var cat_data: Dictionary = {}
 	if current_world == "cottage" and world_states.has("cottage") and world_states["cottage"].has("cat"):
@@ -1027,7 +1068,9 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		cat_restored = cat_companion.deserialize(cat_data)
 	selected_lum_id = luminaires.entries[0]["id"] if luminaires.entries.size() > 0 else ""
 	_refresh_hud_lists()
-	if life_ui != null: life_ui.refresh_inventory_ui()
+	if life_ui != null:
+		_refresh_boat_cargo()
+		life_ui.refresh_inventory_ui()
 	return {"catRestored": cat_restored, "luminaireCount": luminaires.entries.size()}
 
 func load_session_state(custom_path: String = "") -> Dictionary:
@@ -1038,7 +1081,7 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 	# Case 1: Primary missing -> check legacy G04 v1 migration (preserving original + .v1.bak) or .bak recovery
 	if not FileAccess.file_exists(sess_path):
 		var v1_path = "user://te_g04_session_" + current_world + ".json"
-		if custom_path == "" and FileAccess.file_exists(v1_path):
+		if custom_path == "" and sess_path == SAVE_V2_PATH and FileAccess.file_exists(v1_path):
 			var v1_check = _read_and_validate_save_file(v1_path, true)
 			if bool(v1_check.get("ok", false)):
 				var bak1 = FileAccess.open(v1_path + ".v1.bak", FileAccess.WRITE)
@@ -1149,9 +1192,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_journal()
 			return
 		if event.keycode == KEY_I or event.keycode == KEY_TAB:
-			if life_ui != null and life_ui.is_dialogue_open():
-				return
-			if life_ui != null: life_ui.toggle_inventory()
+			if life_ui != null and not life_ui.is_dialogue_open():
+				_refresh_boat_cargo()
+				life_ui.toggle_inventory()
 			return
 		if event.keycode == KEY_ESCAPE:
 			if life_ui != null and life_ui.any_panel_open():
@@ -1182,6 +1225,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					_set_status(msg)
 					if life_ui != null: life_ui.show_toast(msg)
 			KEY_C:
+				if player.boat_riding:
+					return
 				if player.is_seated:
 					player.stand_up()
 					_set_status("已起身")
@@ -1278,6 +1323,37 @@ func _unhandled_input(event: InputEvent) -> void:
 				if life_ui != null:
 					life_ui.show_toast(str(lr.get("message", "")), 4.0)
 
+func _coastal_boat():
+	return worlds.town.boat if worlds.town != null else null
+
+func _restore_coastal_boat() -> void:
+	var boat = _coastal_boat()
+	if boat != null:
+		boat.restore(world_states.get("town", {}).get("coastalBoat", {}))
+
+func _refresh_boat_cargo() -> void:
+	var boat = _coastal_boat()
+	if boat != null and player.boat_riding:
+		life_ui.set_boat_cargo(boat.cargo, boat.cargo_count(), boat.CARGO_CAPACITY)
+	else:
+		life_ui.set_boat_cargo({}, 0, 0)
+
+func transfer_boat_resource(item: String, stow: bool, save_options: Dictionary = {}) -> Dictionary:
+	var boat = _coastal_boat()
+	if boat == null or boat.hull == null or not player.boat_riding:
+		return {"ok": false, "reason": "NOT_ABOARD", "message": "请先登船"}
+	var bag_before := inventory.snapshot_state()
+	var cargo_before: Dictionary = boat.cargo.duplicate()
+	var result: Dictionary = boat.transfer_resource(inventory, item, stow)
+	if not result.ok:
+		return result
+	if not save_session_state("", save_options).saved:
+		inventory.restore_snapshot(bag_before)
+		boat.cargo = cargo_before
+		_capture_current_world_state()
+		return {"ok": false, "reason": "SAVE_FAILED", "message": "保存失败，背包和货仓均已恢复"}
+	return result
+
 func _action_contextual_interact() -> void:
 	var ray = player.get_aim_ray()
 	var space = get_world_3d().direct_space_state
@@ -1287,6 +1363,16 @@ func _action_contextual_interact() -> void:
 		_set_status(str(pres.get("message", "")))
 		if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
 		return
+	var boat = _coastal_boat()
+	if boat != null:
+		if player.boat_riding:
+			var message: String = boat.disembark(player)
+			if life_ui != null:
+				life_ui.show_toast(message)
+			return
+		if boat.can_board(player):
+			boat.board(player)
+			return
 	# 2. Intertidal beach foraging pickup (occlusion + facing cone enforced!)
 	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space, player.water_mode == player.WaterMode.SUBMERGED) if foraging != null else {}
 	if not ftarget.is_empty():

@@ -70,7 +70,7 @@
 | G08-UI-01 | P2 | VERIFIED（G09） | G08 原生弹窗失败保留。G09 改为同 Canvas 的三档互斥按钮，实机鼠标 Low/Medium/High 均通过。保存 High、改到 Low 后 F9 恢复 High |
 | G08-ASSET-01 | P2 | OPEN | G08 资源收口。港区恢复资产约 16 MiB，超过 12 MiB 预登记。保留源材质，量化合图与压缩画质后复测 |
 | NPC-STORY | P1 | OPEN | G09 对话、行为与导航，G10 主线。依赖街区与公共状态 |
-| PLAY-TRANSPORT | P2 | OPEN | 自行车与后续海上交通。依赖 G08 持续通行和输入预算 |
+| PLAY-TRANSPORT | P2 | OPEN | G22 候选恢复小艇交通，独立 QA 待核。自行车及后续海运沿用公共通行和输入预算 |
 | PLAY-MANAGEMENT | P2 | OPEN | 手工、经营与居所。依赖 G07 经济及独立内容授权 |
 | PLAY-COOP | P2 | OPEN | 可选双人陪伴。依赖单人核心验收、状态隔离和网络决策 |
 
@@ -200,3 +200,25 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - RENDER-JITTER-01 定向复现：G21 自动化输入在两方向相机姿态间每两帧交替，鼠标增量同步反号。该次自动化来源已定位，原负责人手机视频与手动试玩的关联仍待验证，保留 OPEN / INTERMITTENT。详见 G21 接力与连续帧。
 
 - `QA-AIM-OSCILLATION-01` · P1 · **PASS / CLOSED（该自动化路线）**：G20 公共自动瞄准的过量反馈导致 G21 自动测试隔帧来回转向；已实现阻尼、容忍区和等待，并在移动抓帧复测。旧请求与接收量约 1.187 倍差异具体来源 UNKNOWN。与 `RENDER-JITTER-01` 正式玩家症状分开跟踪。
+
+### G21 收口与 Production First 裁决
+
+证据锚点为 [DS-R01 原始报告与探针](../handoff/evidence/te-g21-ds-r01) 及 [G21 收口](../handoff/TE-G21_RESUME.md)。
+
+| ID / 批次 | 来源、环境与证据 | 严重度 / 验证 / 阻断 | 归属与触发 |
+| --- | --- | --- | --- |
+| G21-CRAB-CLEARANCE / ECO | G21 开发与 GLM 独立原生 A/B。泥蟹在扇贝中心停留，独立复跑近壳侧逃 107→0 碰撞球侵入帧 | P2 / 扇贝定向 VERIFIED，完整生态 PARTIAL / G22 非阻断 | 泥蟹避障。历史完整行为集中打磨 |
+| G21-CRAB-CLEARANCE-EDGE / ECO | GLM 独立 native、synthetic。足迹 0.30 m 外缘、低矮及高凹体、脱困误放行；腿或钳可重叠，正常卡死未证实 | P2 / PARTIAL / G22 非阻断 | 泥蟹。集中打磨，出现卡死或核心阻断重新分诊 |
+| G21-CRAB-QUERY / PERF | GLM 合成密障最坏约 10–15 ms/蟹；普通定向 A/B 接近，密集原生退化 UNKNOWN | P2 / RISK / G22 非阻断 | 密集生态或实测长帧时处理 |
+| RENDER-JITTER-01 / PERF | 负责人历史人工高频抖动，G20.1/G21 F8，归因 UNKNOWN | P0 / OPEN、INTERMITTENT、NOT_REPRODUCED / 沿用负责人暂不阻断例外 | 实复现立即 F8 取证并裁决 |
+| ENG-12 / ENG、PERF | G21 原生雨夜退出 7 Texture RID / 23 ObjectDB，长期增长 UNKNOWN | 历史 P1 / FAIL、OPEN / 目前退出债不阻断 G22 | 崩溃、持续增长或影响正常退出时处理 |
+| G21-RAIN-HEADROOM / PERF | G21 M4 雨夜门禁 PASS 余量窄，晴天 243.146 ms 长帧含诊断窗口、归因 UNKNOWN | P2 / RISK / G22 实际门槛独立验证 | 原生实测违反门禁时处理 |
+| WORLD-REEF / PLAY-CATCH / PLAY-DIVE · ECO、ART、UIUX、AUDIO | 沿用水母近身拒捕、完整历史行为、猫动作、水下风格、交互提示 | 原级别保留 / PARTIAL 或 NOT_RUN / G22 非阻断 | 主体完成后分批。负责人音画签收 NOT_RUN |
+
+### G22 非阻断品质债
+
+| ID / 批次 | 来源、环境、现象与证据 | 严重度 / 验证 / 阻断 | 归属与触发 |
+| --- | --- | --- | --- |
+| G22-DOCK-HORIZON / WORLD | 开发 M4 Metal，栈桥朝船和远岸。返港两轮 JPEG 左缘可见远岸局部悬岩，根因 UNKNOWN，主路线连续通过。见 [返港截图](../handoff/screenshots/te-g22/04-return.jpg) | P2 / OPEN / 当前远景问题，G22 非阻断 | 世界布局批次。若切入可航区域出现地形破裂或路径受阻，重新分诊 |
+| G22-HULL-WATER-EDGE / ART | 开发 M4 Metal，靠泊时看木横座两侧，有细水线和局部亮边；艇内无整体浸水，含浪的完整动态观感待独立 QA。见 [返港截图](../handoff/screenshots/te-g22/04-return.jpg) | P3 / OPEN / G22 非阻断 | 船资产与水体接合集中打磨 |
+| G22-BOAT-AUDIO / AUDIO | T01 船只输入路径调用公共声音解锁，未发现专用历史合法音轨。G22 使用原公共海岸环境音，人工听感 NOT_RUN。见 [历史回查](../handoff/TE-G22_RESUME.md) | P2 / NOT_RUN（人工） / 基础驾驶反馈已交付 | 音频批次核对速度反馈、配乐及水花 |

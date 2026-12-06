@@ -9,6 +9,7 @@ class_name LifeLoopUI
 # - Clean minimal top-right status pill & centered dot crosshair + contextual [E] prompt.
 # - ZERO QA toggles or engine debug numbers in production!
 
+signal cargo_transfer_requested(item_id: String, stow: bool)
 signal place_item_requested(item_id: String)
 signal trade_offer_requested(offer_id: String)
 signal save_game_requested()
@@ -41,6 +42,15 @@ var journal_panel: PanelContainer
 var inv_panel: PanelContainer
 var inv_res_label: Label
 var inv_items_box: VBoxContainer
+var inv_place_title: Label
+var cargo_box: VBoxContainer
+var cargo_title: Label
+var cargo_pick: OptionButton
+var cargo_put: Button
+var cargo_take: Button
+var _cargo_contents: Dictionary = {}
+var _cargo_capacity := 0
+var _cargo_count := 0
 
 var shop_panel: PanelContainer
 var shop_res_label: Label
@@ -177,13 +187,15 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	ivb.add_child(inv_res_label)
 	ivb.add_child(HSeparator.new())
 
-	var ptitle = Label.new(); ptitle.text = "已拥有的家居物品（选择后对准地面/桌面按 E 摆放 · Q 旋转 · Z 收回）："
-	_style_label(ptitle, 14, Color(0.92, 0.90, 0.84))
-	ivb.add_child(ptitle)
+	inv_place_title = Label.new()
+	inv_place_title.text = "已拥有的家居物品（选择后对准地面/桌面按 E 摆放 · Q 旋转 · Z 收回）："
+	_style_label(inv_place_title, 14, Color(0.92, 0.90, 0.84))
+	ivb.add_child(inv_place_title)
 
 	inv_items_box = VBoxContainer.new(); inv_items_box.add_theme_constant_override("separation", 8)
 	inv_items_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ivb.add_child(inv_items_box)
+	_build_boat_cargo(ivb)
 
 	var iact = HBoxContainer.new(); iact.add_theme_constant_override("separation", 10)
 	var b_save = Button.new(); b_save.text = "保存进度 [F5]"; _style_btn(b_save, 14)
@@ -535,9 +547,76 @@ func _format_resource_line() -> String:
 		return "背包暂无可兑换资源"
 	return "背包资源（总贝壳值 %d）：" % inventory.get_total_shell_value() + "  |  ".join(parts)
 
+func _build_boat_cargo(parent: VBoxContainer) -> void:
+	cargo_box = VBoxContainer.new()
+	cargo_box.hide()
+	cargo_box.add_theme_constant_override("separation", 8)
+	parent.add_child(cargo_box)
+	cargo_title = Label.new()
+	_style_label(cargo_title)
+	cargo_box.add_child(cargo_title)
+	cargo_pick = OptionButton.new()
+	_style_btn(cargo_pick)
+	if cjk_font != null:
+		cargo_pick.get_popup().add_theme_font_override("font", cjk_font)
+	cargo_pick.item_selected.connect(func(_index: int): _refresh_cargo_buttons())
+	cargo_box.add_child(cargo_pick)
+	var actions := HBoxContainer.new()
+	cargo_box.add_child(actions)
+	cargo_put = Button.new()
+	cargo_put.text = "存入 1 件"
+	cargo_take = Button.new()
+	cargo_take.text = "取回 1 件"
+	for button in [cargo_put, cargo_take]:
+		_style_btn(button)
+		actions.add_child(button)
+	cargo_put.pressed.connect(func(): cargo_transfer_requested.emit(_cargo_selection(), true))
+	cargo_take.pressed.connect(func(): cargo_transfer_requested.emit(_cargo_selection(), false))
+
+func set_boat_cargo(contents: Dictionary, count: int, capacity: int) -> void:
+	_cargo_contents = contents.duplicate()
+	_cargo_count = count
+	_cargo_capacity = capacity
+
+func _cargo_selection() -> String:
+	return str(cargo_pick.get_selected_metadata()) if cargo_pick.selected >= 0 else ""
+
+func _refresh_cargo_buttons() -> void:
+	var selected := _cargo_selection()
+	cargo_put.disabled = selected.is_empty() or _cargo_count >= _cargo_capacity or inventory.get_count(selected) == 0
+	cargo_take.disabled = selected.is_empty() or int(_cargo_contents.get(selected, 0)) == 0
+
+func _refresh_cargo_ui() -> void:
+	var selected := _cargo_selection()
+	cargo_title.text = "小艇货仓  %d / %d 件" % [_cargo_count, _cargo_capacity]
+	cargo_pick.clear()
+	var matching_index := 0
+	for resource in inventory.get_resource_items():
+		var item: String = resource.item_id
+		var bag_count: int = resource.count
+		var cargo_count := int(_cargo_contents.get(item, 0))
+		if bag_count > 0 or cargo_count > 0:
+			var index := cargo_pick.item_count
+			cargo_pick.add_item("%s   背包 %d · 货仓 %d" % [str(resource.def.name), bag_count, cargo_count])
+			cargo_pick.set_item_metadata(index, item)
+			if item == selected:
+				matching_index = index
+	if cargo_pick.item_count == 0:
+		cargo_pick.add_item("背包和货仓暂无可转移资源")
+		cargo_pick.set_item_metadata(0, "")
+	cargo_pick.select(matching_index)
+	_refresh_cargo_buttons()
+
+
 func refresh_inventory_ui() -> void:
 	if inventory == null or inv_res_label == null: return
 	inv_res_label.text = _format_resource_line()
+	cargo_box.visible = _cargo_capacity > 0
+	inv_place_title.visible = not cargo_box.visible
+	inv_items_box.visible = not cargo_box.visible
+	if cargo_box.visible:
+		_refresh_cargo_ui()
+		return
 	for c in inv_items_box.get_children():
 		inv_items_box.remove_child(c); c.queue_free()
 	var placeables = inventory.get_placeable_inventory_items()

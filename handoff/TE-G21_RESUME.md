@@ -163,3 +163,11 @@ qa.gd 继承 g20/qa.gd 的 _aim_player_toward，每两帧根据当前朝向重�
 晴天跨区 **PASS（FSR2 0.77，上采样非原生）**：Apple M4、AC / AC lowpowermode=0、Godot 4.7.2 Forward+ Metal，1920×1080 输出；30 秒 1782 实绘帧，59.432 FPS / P95 19.159 ms / P99 20.738 ms / 最长 243.146 ms；实际水下移动约 91.4 m，新加载 51 块、菜单 0 帧、可见水母 45→57。与 G20.1 59.94 / 18.909 ms 接近。该次诊断抓帧处于采样内，最长帧可能含抓帧开销，未做无插桩长帧归因。数据：[帧时间与生态](evidence/te-g21/qa-input-fix/clean-performance.json.gz)、[供电](evidence/te-g21/qa-input-fix/clean-power.txt)。第一次修复后采样发现另一个历史 Godot 诊断进程仍在运行，已停止，受背景负载影响的数据单独留存 [背景负载采样](evidence/te-g21/qa-input-fix/background-load-run.json.gz)，不作同条件正式结论。雨夜沿用上文有效证据。
 
 复测入口（用独立临时存档；原生 macOS Godot）：`godot --path godot --resolution 1920x1080 --script "$PWD/tools/godot/g21/qa_jitter.gd" -- --world town --weather day --quality medium --g12-space --upsampling fsr2-77 --g20-coast --qa-mode performance --out-dir /tmp/g21qa/retest --g10-qa-slot /tmp/g21qa/retest/slot.json`。自动输入经过真实事件处理；未替代人工感官签收。未改 `godot/` 生产源码。RENDER-JITTER-01 继续 OPEN / INTERMITTENT，历史手动现象归因 UNKNOWN；海洋生物完整历史行为 PARTIAL、人工音画 NOT_RUN、退出 RID/ObjectDB FAIL。无 G22。
+
+## Production First 轻量收口
+
+G21 历史交付 PARTIAL。正式工作树从冻结 b627c774 开 G22；被测生产源码 3243353，公共工具 c577db7，[公开冻结检查点](https://github.com/lancelee2026/tidehaven-coastal-study/commit/ce9816238863349074c5cae7ea6e9bc6995845a2)。R01 两个生产文件按 a6f311f 对 b627c774 的实际差异集成，独立源树保留。本地 refs、工作树和目录定向检查未见 DS-R02。G21 非阻断例外、人工 NOT_RUN 与退出 FAIL 继承。
+
+独立 QA PARTIAL，扇贝定向修复有效。原 2498/2501 更正为双方 2498；足迹覆盖、采样边界及局部原生性能范围见能力台账。原生与合成独立结果在仓内，唯一日志、探针及媒体归档于工程父目录 交接/TE-G21-R01-evidence-20261207.tar.gz（76 项，SHA-256 7e4cdd79646f7c1704b7a7d99fa59a44f0be87e70a7b3dfda807fffd5d8adc58；排除临时存档）。两处临时来源均存在。原综合回归 JSON 为历史留存，A–F 入口不覆盖全套。
+
+本工作树最小 headless PhysicsServer3D A–F 复测 6/6 PASS，原始结果见 evidence/te-g21-ds-r01/integration-smoke.json。

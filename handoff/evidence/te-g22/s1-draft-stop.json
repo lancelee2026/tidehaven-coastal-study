@@ -1,0 +1,46 @@
+{
+	"checks": {
+		"boarded": {
+			"heave": 0.130111519993577,
+			"notice": "",
+			"ok": true,
+			"player": "(17.26, 0.131374, -23.8)",
+			"riding": true,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"cleared_berth": {
+			"heave": 0.054380010622648,
+			"notice": "",
+			"ok": false,
+			"player": "(17.26, 0.003787, -23.8)",
+			"riding": true,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"dock_walk": {
+			"heave": -0.0470000001043081,
+			"notice": "",
+			"ok": true,
+			"player": "(15.58394, 0.146801, -23.80133)",
+			"riding": false,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		}
+	},
+	"inputs": "Godot Input.parse_input_event",
+	"mode": "boat-s1",
+	"pass": false
+}

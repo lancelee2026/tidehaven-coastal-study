@@ -32,6 +32,8 @@ var active_seat: Dictionary = {}
 var _pre_seat_pos: Vector3 = Vector3.ZERO
 var _last_safe_ground_pos: Vector3 = Vector3(-5.03, 2.68, -0.92)
 enum WaterMode { LAND, SURFACE_SWIM, SUBMERGED }
+var boat_riding := false
+var body_shape: CollisionShape3D
 var water_mode: WaterMode = WaterMode.LAND
 var water_notice := ""
 var water_recovery_notice := ""
@@ -59,7 +61,8 @@ func _init() -> void:
 	floor_snap_length = 0.28
 	up_direction = Vector3.UP
 
-	var cs = CollisionShape3D.new()
+	body_shape = CollisionShape3D.new()
+	var cs := body_shape
 	var cap = CapsuleShape3D.new()
 	cap.radius = 0.24
 	cap.height = 1.66
@@ -227,6 +230,31 @@ func get_aim_ray() -> Dictionary:
 		"dir": -camera.global_transform.basis.z,
 	}
 
+func enter_boat(feet: Vector3, heading: float) -> void:
+	boat_riding = true
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector3.ZERO
+	water_mode = WaterMode.LAND
+	water_notice = ""
+	global_position = feet
+	rotation.y = wrapf(heading, -PI, PI)
+	head.position.y = 1.35
+
+func leave_boat(feet: Vector3, swimming: bool) -> void:
+	clear_boat_mode()
+	global_position = feet
+	velocity = Vector3.ZERO
+	water_mode = WaterMode.SURFACE_SWIM if swimming else WaterMode.LAND
+	motion_mode = MOTION_MODE_FLOATING if swimming else MOTION_MODE_GROUNDED
+	head.position.y = 0.66 if swimming else eye_height
+
+func clear_boat_mode() -> void:
+	if boat_riding:
+		collision_layer = 4
+		collision_mask = 1
+		boat_riding = false
+
 func get_pose_dict() -> Dictionary:
 	return {
 		"pos": [snapped(global_position.x, 0.001), snapped(global_position.y, 0.001), snapped(global_position.z, 0.001)],
@@ -290,6 +318,15 @@ func _physics_process(delta: float) -> void:
 		shoreline_notice_timer = max(0.0, shoreline_notice_timer - delta)
 		if shoreline_notice_timer <= 0.0:
 			shoreline_notice_text = ""
+
+	var town = world_loader_ref.town if world_loader_ref != null else null
+	var boat = town.boat if town != null else null
+	if boat != null:
+		if not boat_riding:
+			collision_mask = 1 | boat.HULL_LAYER
+		boat.physics_step(self, delta, ui_input_blocked or benchmark_override)
+		if boat_riding:
+			return
 
 	if (benchmark_override and not auto_walk_active) or ui_input_blocked:
 		velocity = Vector3.ZERO

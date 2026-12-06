@@ -14,6 +14,7 @@ var sample_terrain: Callable
 var transit_materials: Dictionary = {}
 var light_system: Node
 var ocean: ShaderMaterial
+var boat: Node3D
 var port_group: Node3D
 var port_mounts := 0
 var port_releases := 0
@@ -87,24 +88,27 @@ func update_transit(camera_pos: Vector3) -> void:
 	if port_group != null:
 		if distance >= float(sector["releaseRadius"]):
 			for transit in data["transit"]:
-				records.erase(transit["instanceId"])
+				if boat == null or transit["instanceId"] != boat.ID:
+					records.erase(transit["instanceId"])
 			remove_child(port_group)
 			port_group.queue_free()
 			port_group = null
 			port_releases += 1
-			if ocean != null:
+			if ocean != null and boat == null:
 				ocean.set_shader_parameter("dry_hull", Vector4.ZERO)
 		return
 	if distance >= float(sector["activationRadius"]):
 		return
+	if transit_asset_ready():
+		_mount_transit()
+
+func transit_asset_ready() -> bool:
 	if sector_resource == null:
 		var path: String = data["coastPack"]
 		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_LOADED:
-			return
+			return false
 		sector_resource = ResourceLoader.load_threaded_get(path) as PackedScene
-		if sector_resource == null:
-			return
-	_mount_transit()
+	return sector_resource != null
 
 func _mount_transit() -> void:
 	var started := Time.get_ticks_usec()
@@ -113,6 +117,8 @@ func _mount_transit() -> void:
 	add_child(port_group)
 	var pack: Node3D = sector_resource.instantiate()
 	for transit in data["transit"]:
+		if boat != null and transit["instanceId"] == boat.ID:
+			continue
 		var source := pack.find_child(transit["mesh"], true, false) as Node3D
 		if source == null:
 			push_error("Missing T01 transit mesh: " + str(transit["mesh"]))

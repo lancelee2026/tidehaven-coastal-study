@@ -1,0 +1,5026 @@
+{
+  "avgFps": 59.36,
+  "crab0Escapes": 5,
+  "crabBedDeltaMax": 0.0,
+  "crabIds": [
+    "g21_crab:0:1:0",
+    "g21_crab:0:1:1",
+    "g21_crab:0:1:2",
+    "g21_crab:0:1:3",
+    "g21_crab:0:1:4"
+  ],
+  "iconicCrab": "g21_crab:0:1:0",
+  "insidePropFrames": 103,
+  "lifeStats": {
+    "aboveWaterFar": false,
+    "crabEscapes": 6,
+    "crabsMounted": 15,
+    "crabsVisible": 6,
+    "jelliesMounted": 49,
+    "jelliesVisible": 48,
+    "tiles": 35
+  },
+  "minFpsWindow": 48.0,
+  "minPropDistance": 0.003,
+  "minScallopDistance": 0.003,
+  "notes": [],
+  "observationFrames": 2498,
+  "observationFramesViolating": 1412,
+  "props": [
+    {
+      "id": "reef_canyon_scallop_sand_pocket_01",
+      "pos": "(37.6, -3.006, 9.7)"
+    },
+    {
+      "id": "reef_canyon_conch_01",
+      "pos": "(38.5, -2.9747, 10.7)"
+    },
+    {
+      "id": "reef_canyon_cucumber_01",
+      "pos": "(40.3, -3.0255, 8.3)"
+    },
+    {
+      "id": "reef_canyon_scallop_01",
+      "pos": "(42.3, -2.9652, 11.65)"
+    },
+    {
+      "id": "reef_canyon_conch_02",
+      "pos": "(69.0, -25.0347, 12.2)"
+    },
+    {
+      "id": "reef_canyon_cucumber_02",
+      "pos": "(74.5, -25.3246, 12.9)"
+    },
+    {
+      "id": "reef_coast_s2_0_wreck_conch",
+      "pos": "(57.5, -25.67543, 53.5)"
+    },
+    {
+      "id": "reef_coast_s2_0_wreck_scallop",
+      "pos": "(68.0, -26.19709, 51.5)"
+    },
+    {
+      "id": "reef_coast_s2_1_sand_scallop",
+      "pos": "(58.0, -22.72734, 83.0)"
+    }
+  ],
+  "screenshots": [
+    "01_idle_crab_scallop.jpg",
+    "02_flee_near_scallop.jpg"
+  ],
+  "stage": "TE-G21-DS-R01",
+  "tag": "baseline",
+  "timeline": [
+    {
+      "crabs": [
+        {
+          "dScallop": 1.7,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.6,
+            -2.97,
+            11.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.4,
+            -3.06,
+            7.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.7,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.6,
+            -2.97,
+            11.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.4,
+            -3.06,
+            7.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.69,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.61,
+            -2.97,
+            11.6
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.4,
+            -3.06,
+            7.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.46,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.85,
+            -2.97,
+            11.59
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.4,
+            -3.06,
+            7.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.03,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.27,
+            -2.97,
+            11.58
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.4,
+            -3.06,
+            7.6
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.85,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.6,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.51,
+            -3.06,
+            7.52
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.83,
+            -3.07,
+            7.3
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.15,
+            -3.08,
+            7.08
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.8,
+            -2.91,
+            12.6
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.35,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.2,
+            -2.93,
+            13.4
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.24,
+            -3.08,
+            7.01
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.77,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.85,
+            -2.91,
+            12.5
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.29,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.26,
+            -2.93,
+            13.39
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.99,
+            -2.91,
+            12.21
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.01,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.53,
+            -2.92,
+            13.33
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.3,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.6,
+            -3.02,
+            8.9
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.88,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.18,
+            -2.93,
+            11.8
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            36.97,
+            -2.91,
+            13.23
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.32,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.64,
+            -3.02,
+            8.92
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.84,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.46,
+            -2.97,
+            11.57
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.05,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.34,
+            -2.94,
+            11.45
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.18,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.34,
+            -2.91,
+            13.15
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.44,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.89,
+            -3.01,
+            9.05
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.85,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.45,
+            -2.97,
+            11.59
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.15,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.42,
+            -2.94,
+            11.29
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.65,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.28,
+            -3.01,
+            9.24
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.0,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.32,
+            -2.98,
+            11.81
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.87,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.63,
+            -3.01,
+            9.41
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.33,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.08,
+            -2.99,
+            12.19
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.77,
+            -3.01,
+            9.48
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.59,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.92,
+            -3.0,
+            12.45
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.9,
+            -3.0,
+            12.49
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.9,
+            -3.0,
+            12.49
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.9,
+            -3.0,
+            12.49
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.25,
+            -3.08,
+            7.01
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.04,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.48,
+            -2.91,
+            13.12
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.9,
+            -3.0,
+            12.49
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.24,
+            -3.08,
+            7.01
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.43,
+            -2.94,
+            11.27
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.03,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.49,
+            -2.91,
+            13.12
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.9,
+            -3.0,
+            12.49
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.61,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.13,
+            -3.08,
+            7.02
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.15,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.42,
+            -2.94,
+            11.27
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.83,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.71,
+            -2.9,
+            13.15
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.6,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            40.96,
+            -3.0,
+            12.51
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.78,
+            -3.08,
+            7.03
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.03,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.28,
+            -2.94,
+            11.18
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.44,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.15,
+            -2.9,
+            13.21
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.97,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.78,
+            -3.01,
+            9.48
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.45,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.23,
+            -3.0,
+            12.62
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.07,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.33,
+            -3.07,
+            7.06
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.95,
+            -2.95,
+            10.98
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.19,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.43,
+            -2.91,
+            13.25
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.96,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.74,
+            -3.01,
+            9.45
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.32,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.63,
+            -3.0,
+            12.79
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.27,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.02,
+            -3.07,
+            7.08
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.56,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.58,
+            -2.96,
+            10.75
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.87,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.54,
+            -3.01,
+            9.25
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.32,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.98,
+            -2.99,
+            12.93
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.48,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.35,
+            -2.96,
+            10.61
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.77,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            46.22,
+            -3.02,
+            8.94
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.11,
+            -2.99,
+            12.99
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.47,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.31,
+            -2.96,
+            10.58
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.72,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.98,
+            -3.03,
+            8.7
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.11,
+            -2.99,
+            12.99
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.47,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.31,
+            -2.96,
+            10.58
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.11,
+            -2.99,
+            12.99
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.47,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.31,
+            -2.96,
+            10.58
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.11,
+            -2.99,
+            12.99
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.47,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.31,
+            -2.96,
+            10.58
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.11,
+            -2.99,
+            12.99
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            37.93,
+            -3.07,
+            7.08
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.47,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.31,
+            -2.96,
+            10.58
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.38,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.99,
+            13.02
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.04,
+            -3.07,
+            7.01
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.52,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.38,
+            -2.96,
+            10.59
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.59,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.96,
+            -3.0,
+            13.21
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.23,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.35,
+            -3.08,
+            6.83
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.78,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.74,
+            -2.96,
+            10.61
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.0,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.72,
+            -3.0,
+            13.56
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.18,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.73,
+            -3.09,
+            6.6
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.11,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.15,
+            -2.96,
+            10.63
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.45,
+            -2.91,
+            13.26
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.4,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.49,
+            -2.99,
+            13.9
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.94,
+            -3.09,
+            6.48
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.42,
+            -2.91,
+            13.13
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.63,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.35,
+            -2.99,
+            14.11
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.31,
+            -2.91,
+            12.74
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.65
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.22,
+            -2.92,
+            12.41
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.71,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.93,
+            -3.03,
+            8.64
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.76,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.91,
+            -3.04,
+            8.55
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.93,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.85,
+            -3.05,
+            8.23
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.22,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.27,
+            -2.96,
+            10.64
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.19,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.78,
+            -3.08,
+            7.8
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.15,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            44.2,
+            -2.96,
+            10.65
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.43,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.71,
+            -3.1,
+            7.42
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.84,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.86,
+            -2.96,
+            10.69
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.25
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.46,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.44,
+            -2.96,
+            10.74
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.26,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.21,
+            -2.95,
+            10.77
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.47
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.77
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.96,
+            -3.09,
+            6.46
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.77
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.15,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.21,
+            -2.92,
+            12.36
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.33,
+            -2.99,
+            14.14
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.29,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.98,
+            -3.1,
+            6.31
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.77
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.16,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.2,
+            -2.92,
+            12.36
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.67,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.41,
+            -2.99,
+            14.16
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.56,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.04,
+            -3.1,
+            5.95
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.77
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.33,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.03,
+            -2.92,
+            12.35
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.68,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            41.8,
+            -2.98,
+            14.28
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.93,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.1,
+            -3.11,
+            5.5
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.77
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.74,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.61,
+            -2.92,
+            12.34
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.72,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.07,
+            -2.97,
+            14.36
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 7.2,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.15,
+            -3.12,
+            5.17
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.25,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.19,
+            -2.95,
+            10.78
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.12,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.23,
+            -2.93,
+            12.33
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.11,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            43.08,
+            -2.95,
+            10.86
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.77,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            42.81,
+            -2.95,
+            11.07
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.35,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            42.46,
+            -2.96,
+            11.34
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.55,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.16,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            42.16,
+            -2.96,
+            11.58
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.56,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.68,
+            -3.11,
+            7.24
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.31,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            42.0,
+            -2.97,
+            11.7
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.62,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.64,
+            -3.12,
+            7.13
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.24,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.1,
+            -2.93,
+            12.33
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.82,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.51,
+            -3.14,
+            6.79
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.3,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.17,
+            -3.12,
+            5.05
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.23,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.12,
+            -2.93,
+            12.39
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.08,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.36,
+            -3.16,
+            6.39
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.32,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            39.13,
+            -3.12,
+            5.05
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.17,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.23,
+            -2.92,
+            12.71
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.24,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.27,
+            -3.17,
+            6.16
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.46,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.84,
+            -3.11,
+            5.04
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.14,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.38,
+            -2.91,
+            13.11
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.68,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.41,
+            -3.1,
+            5.03
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.45,
+            -2.9,
+            13.33
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.73,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.19,
+            -3.1,
+            5.03
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "wander"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 2.72,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.09,
+            -2.97,
+            14.37
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.9,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.15,
+            -2.98,
+            13.55
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.33,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.97,
+            -2.97,
+            11.72
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.9,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.23,
+            -2.98,
+            12.55
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.36,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.95,
+            -2.97,
+            11.75
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.47,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.26,
+            -2.97,
+            12.11
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.59,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.79,
+            -2.98,
+            11.95
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.44,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.27,
+            -2.97,
+            12.09
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.0,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.52,
+            -2.99,
+            12.27
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.22,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.28,
+            -2.97,
+            11.87
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 0.99,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.41,
+            -2.99,
+            12.08
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.69,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.35,
+            -2.96,
+            10.96
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.39,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.95,
+            -2.96,
+            11.31
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.39,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.41,
+            -2.95,
+            10.26
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 1.95,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.6,
+            -2.96,
+            10.7
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 5.13,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.46,
+            -2.9,
+            13.35
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.25,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.14
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.57,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.42,
+            -2.96,
+            10.08
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 5.06,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.55,
+            -2.9,
+            13.39
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.29,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.26,
+            -3.17,
+            6.1
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.57,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.42,
+            -2.96,
+            10.08
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.83,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            37.85,
+            -2.9,
+            13.53
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.63,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.29,
+            -3.19,
+            5.73
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.06,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.38,
+            -2.96,
+            10.59
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.8,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.18,
+            -3.1,
+            5.03
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.54,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.26,
+            -2.9,
+            13.72
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.96,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.38
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.01,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.3,
+            -2.97,
+            11.64
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 7.85,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.19,
+            -3.1,
+            4.97
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.32,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.59,
+            -2.91,
+            13.88
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.7,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.25,
+            -2.97,
+            12.35
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.17,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.24,
+            -3.1,
+            4.56
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.22,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.77,
+            -2.91,
+            13.96
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.8,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.24,
+            -2.98,
+            12.44
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 8.39,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.29
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.21,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.79,
+            -2.91,
+            13.97
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.8,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.24,
+            -2.98,
+            12.44
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.21,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.79,
+            -2.91,
+            13.97
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.09,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.29,
+            -2.97,
+            11.74
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.21,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.79,
+            -2.91,
+            13.97
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.9,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.37,
+            -2.96,
+            10.76
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.2,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.79,
+            -2.91,
+            13.96
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.42,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.41,
+            -2.95,
+            10.24
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 4.06,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            38.92,
+            -2.91,
+            13.91
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.46,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.41,
+            -2.95,
+            10.19
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 3.71,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            39.25,
+            -2.93,
+            13.76
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 1.44,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.41,
+            -2.95,
+            10.22
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.1,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.51,
+            -2.96,
+            10.55
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 3.28,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            39.65,
+            -2.95,
+            13.58
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.99,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.35
+          ],
+          "state": "idle"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.76,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.36,
+            -2.96,
+            10.89
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.4,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.27,
+            -3.11,
+            4.28
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 2.0,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.6,
+            -2.95,
+            10.6
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.95,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            39.95,
+            -2.97,
+            13.44
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.98,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.32,
+            -3.21,
+            5.36
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "startle"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.02,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.3,
+            -2.97,
+            11.67
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.37,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.28,
+            -3.11,
+            4.31
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.68,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            40.87,
+            -2.96,
+            10.77
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.83,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            40.06,
+            -2.98,
+            13.39
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 6.8,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.34,
+            -3.2,
+            5.56
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.35,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.27,
+            -2.97,
+            12.0
+          ],
+          "state": "flee"
+        },
+        {
+          "dScallop": 8.16,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.28,
+            -3.11,
+            4.55
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 1.24,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.24,
+            -2.96,
+            11.0
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.83,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            40.07,
+            -2.98,
+            13.39
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.45,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.37,
+            -3.18,
+            5.98
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "retreat"
+    },
+    {
+      "crabs": [
+        {
+          "dScallop": 0.37,
+          "id": "g21_crab:0:1:0",
+          "pos": [
+            42.27,
+            -2.97,
+            12.02
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 7.77,
+          "id": "g21_crab:0:1:1",
+          "pos": [
+            38.3,
+            -3.1,
+            4.99
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 0.87,
+          "id": "g21_crab:0:1:2",
+          "pos": [
+            41.56,
+            -2.96,
+            11.2
+          ],
+          "state": "wander"
+        },
+        {
+          "dScallop": 2.83,
+          "id": "g21_crab:0:1:3",
+          "pos": [
+            40.07,
+            -2.98,
+            13.39
+          ],
+          "state": "idle"
+        },
+        {
+          "dScallop": 6.14,
+          "id": "g21_crab:0:1:4",
+          "pos": [
+            45.4,
+            -3.16,
+            6.34
+          ],
+          "state": "wander"
+        }
+      ],
+      "phase": "retreat"
+    }
+  ],
+  "violationSamples": [
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.92,
+        -3.04,
+        8.59
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.92,
+        -3.04,
+        8.58
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.92,
+        -3.04,
+        8.58
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.57
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.57
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.56
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.56
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.55
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.54
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.54
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.53
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.91,
+        -3.04,
+        8.52
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.51
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.51
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.5
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.49
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.48
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.9,
+        -3.04,
+        8.47
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.04,
+        8.46
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.04,
+        8.45
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.04,
+        8.44
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.04,
+        8.43
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.05,
+        8.42
+      ],
+      "state": "wander"
+    },
+    {
+      "hits": [
+        "@StaticBody3D@30",
+        "@StaticBody3D@30"
+      ],
+      "id": "g21_crab:0:1:4",
+      "phase": "wander",
+      "pos": [
+        45.89,
+        -3.05,
+        8.41
+      ],
+      "state": "wander"
+    }
+  ],
+  "violationsByPhase": {
+    "retreat": 388,
+    "startle": 310,
+    "wander": 714
+  }
+}

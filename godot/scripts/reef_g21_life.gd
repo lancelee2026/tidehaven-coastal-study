@@ -26,6 +26,30 @@ const CRAB_REARM_DIST := 2.65
 const CRAB_POSE_DIST := 11.5
 const CRAB_VIS_DIST := 24.0
 
+# --- TE-G21-DS-R01 benthic obstacle clearance ---------------------------------
+# Crab route selection previously validated seabed height and slope only, so a
+# wandering or fleeing crab could walk into forage props (scallop/conch/cucumber)
+# or streamed reef boulders. Clearance reuses the existing physics world instead
+# of a second occupancy registry: seabed tiles and outcrop boulders are layer 3
+# (reached through bit 0) and forage props are layer 16, so a small sphere query
+# lifted above the local bed sees every static obstacle, follows streamed tile
+# life-cycles for free, and stops blocking once a forage prop is collected
+# (its CollisionShape3D is disabled). Probes only run when a crab picks a new
+# route, never per frame.
+const CRAB_FOOT_RADIUS := 0.24    # leg-tip footprint radius at model scale ~0.9
+const CRAB_FOOT_SAMPLES := 8      # footprint ring resolution around the body
+const CRAB_SAMPLES_PER_M := 1.0 / 0.35 # along-route footprint spacing
+const CRAB_STEP_CLEARANCE := 0.16 # vertical gap a crab needs over the bed
+const CRAB_PROBE_RADIUS := 0.06   # sphere radius per footprint sample
+# LAYER_WALLS(1) | LAYER_INTERACT(16). Reef seabed tiles, outcrop boulders and
+# scanned coast rocks are layer 3 (bits 0+1), so bit 0 still reaches them; bit 1
+# is deliberately omitted because the world-wide furniture support slab
+# ("Support_tabletop", layer 2 only) spans the whole seabed and is not an obstacle.
+const CRAB_OBSTACLE_MASK := 1 | 16
+const CRAB_STARTLE_RETRY_S := 0.35
+const CRAB_ESCAPE_SKIP_M := 0.45    # route head ignored only when a crab is wedged
+const CRAB_OBSTACLE_HEADROOM := 2.6 # ray start height above bed (above props/boulders)
+
 # Exact walking-leg joint layout from bluetime@72c124f shore-models.ts (hip, knee, ankle, toe).
 const WALKING_LEGS := [
 	[Vector3(0.090, 0.130, -0.121), Vector3(0.217, 0.151, -0.183), Vector3(0.262, 0.043, -0.221), Vector3(0.286, 0.005, -0.259)],
@@ -119,6 +143,49 @@ static func update_sun(solar_weight: float, sun_direction: Vector3) -> void:
 	if _seagrass_mat != null:
 		_seagrass_mat.set_shader_parameter("solar_weight", solar_weight)
 		_seagrass_mat.set_shader_parameter("sun_direction", sun_direction)
+
+
+static func _make_obstacle_probe() -> PhysicsShapeQueryParameters3D:
+	var sphere := SphereShape3D.new()
+	sphere.radius = CRAB_PROBE_RADIUS
+	var probe := PhysicsShapeQueryParameters3D.new()
+	probe.shape = sphere
+	probe.collision_mask = CRAB_OBSTACLE_MASK
+	probe.collide_with_areas = false
+	return probe
+
+
+## True when no static geometry stands more than CRAB_STEP_CLEARANCE above the
+## local seabed at this spot, i.e. the crab body/legs fit there.
+## A lifted sphere catches obstacles the footprint straddles; the downward ray
+## catches spots buried inside a boulder, where a concave shape has no interior
+## and would otherwise report a false all-clear.
+static func _spot_clear(
+	space: PhysicsDirectSpaceState3D,
+	probe: PhysicsShapeQueryParameters3D,
+	x: float,
+	z: float,
+	bed_y: float
+) -> bool:
+	if space == null:
+		return true
+	probe.transform = Transform3D(
+		Basis.IDENTITY,
+		Vector3(x, bed_y + CRAB_STEP_CLEARANCE + CRAB_PROBE_RADIUS, z)
+	)
+	if not space.intersect_shape(probe, 1).is_empty():
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(
+		Vector3(x, bed_y + CRAB_OBSTACLE_HEADROOM, z),
+		Vector3(x, bed_y - 0.15, z),
+		CRAB_OBSTACLE_MASK
+	)
+	ray.collide_with_areas = false
+	ray.hit_back_faces = true
+	var hit := space.intersect_ray(ray)
+	if hit.is_empty():
+		return true
+	return float(hit["position"].y) <= bed_y + CRAB_STEP_CLEARANCE
 
 
 static func _smoothstep(edge0: float, edge1: float, x: float) -> float:
@@ -546,6 +613,9 @@ class CrabActor extends Node3D:
 	var defense_peak := 0.0
 	var last_defense := 0.0
 	var last_bed_delta := 0.0
+	var next_startle_at := 0.0
+	var blocked_routes := 0
+	var escape_routes := 0
 	var _rng := RandomNumberGenerator.new()
 
 	var _body_pivot: Node3D = null
@@ -671,8 +741,35 @@ class CrabActor extends Node3D:
 			visible = true
 
 	func _choose_target(heading: float, min_dist: float, max_dist: float, waterline: float, height_fn: Callable) -> Dictionary:
+		var space: PhysicsDirectSpaceState3D = null
+		if is_inside_tree() and get_world_3d() != null:
+			space = get_world_3d().direct_space_state
+		var probe: PhysicsShapeQueryParameters3D = null
+		if space != null:
+			probe = ReefG21Life._make_obstacle_probe()
+		var pick := _scan_routes(heading, min_dist, max_dist, waterline, height_fn, space, probe, 0.0)
+		if bool(pick.get("ok", false)) or space == null:
+			return pick
+		# Every direction was refused. When a newly streamed boulder or prop lands
+		# on top of a crab that was standing clear, the sweep keeps colliding with
+		# the obstacle it is already touching. Retry with a longer reach and ignore
+		# the first CRAB_ESCAPE_SKIP_M of the route so the crab steps out instead of
+		# freezing on the spot.
+		return _scan_routes(heading, min_dist, max_dist * 2.2, waterline, height_fn, space, probe, CRAB_ESCAPE_SKIP_M)
+
+	func _scan_routes(
+		heading: float,
+		min_dist: float,
+		max_dist: float,
+		waterline: float,
+		height_fn: Callable,
+		space: PhysicsDirectSpaceState3D,
+		probe: PhysicsShapeQueryParameters3D,
+		near_start_skip: float
+	) -> Dictionary:
 		var offsets := [0.0, 0.46, -0.46, 0.91, -0.91, 1.44, -1.44, 2.15, -2.15]
 		var start_p := position
+		var escaping := near_start_skip > 0.0
 		for off in offsets:
 			var ang := heading + float(off)
 			var dist := lerpf(min_dist, max_dist, _rng.randf())
@@ -684,8 +781,8 @@ class CrabActor extends Node3D:
 				ok = false
 			else:
 				var prev_y := start_p.y
-				for step_i in range(1, 5):
-					var f := float(step_i) / 4.0
+				for step_i in range(1, 6):
+					var f := float(step_i) / 5.0
 					var sx := lerpf(start_p.x, tx, f)
 					var sz := lerpf(start_p.z, tz, f)
 					var sy := float(height_fn.call(sx, sz))
@@ -693,9 +790,39 @@ class CrabActor extends Node3D:
 						ok = false
 						break
 					prev_y = sy
+			if ok and space != null:
+				ok = _footprint_path_clear(space, probe, start_p, Vector3(tx, ty, tz), height_fn, near_start_skip)
 			if ok:
-				return {"ok": true, "to": Vector3(tx, ty, tz), "heading": ang}
-		return {"ok": false}
+				return {"ok": true, "to": Vector3(tx, ty, tz), "heading": ang, "escaping": escaping}
+		return {"ok": false, "escaping": escaping}
+
+	## Sweeps the whole 8-leg footprint along the straight route in short steps, so
+	## neither the body nor a leg can pass through a prop or boulder.
+	func _footprint_path_clear(
+		space: PhysicsDirectSpaceState3D,
+		probe: PhysicsShapeQueryParameters3D,
+		from_p: Vector3,
+		to_p: Vector3,
+		height_fn: Callable,
+		near_start_skip: float = 0.0
+	) -> bool:
+		var dist := Vector2(to_p.x - from_p.x, to_p.z - from_p.z).length()
+		var steps := maxi(3, int(ceil(dist * CRAB_SAMPLES_PER_M)))
+		var first := 1
+		if near_start_skip > 0.0 and dist > 0.01:
+			first = maxi(1, int(ceil(near_start_skip / dist * float(steps))))
+		for step_i in range(first, steps + 1):
+			var f := float(step_i) / float(steps)
+			var cx := lerpf(from_p.x, to_p.x, f)
+			var cz := lerpf(from_p.z, to_p.z, f)
+			for k in CRAB_FOOT_SAMPLES:
+				var ring := TAU * float(k) / float(CRAB_FOOT_SAMPLES)
+				var fx := cx + cos(ring) * CRAB_FOOT_RADIUS
+				var fz := cz + sin(ring) * CRAB_FOOT_RADIUS
+				var fy := float(height_fn.call(fx, fz))
+				if not ReefG21Life._spot_clear(space, probe, fx, fz, fy):
+					return false
+		return true
 
 	func _start_wander(sim_t: float, waterline: float, height_fn: Callable) -> void:
 		var back := origin_w - position
@@ -703,10 +830,13 @@ class CrabActor extends Node3D:
 		var heading := atan2(back.z, back.x) if prefer_home else (_rng.randf() * TAU)
 		var pick := _choose_target(heading, 0.72, 1.55, waterline, height_fn)
 		if not bool(pick.get("ok", false)):
+			blocked_routes += 1
 			leave_at = sim_t + 2.5 + _rng.randf() * 3.0
 			return
 		var target: Vector3 = pick["to"]
 		var ang: float = pick["heading"]
+		if bool(pick.get("escaping", false)):
+			escape_routes += 1
 		state = "wander"
 		from_w = position
 		to_w = target
@@ -728,6 +858,8 @@ class CrabActor extends Node3D:
 			return false
 		var target: Vector3 = pick["to"]
 		var ang: float = pick["heading"]
+		if bool(pick.get("escaping", false)):
+			escape_routes += 1
 		state = "flee"
 		startle_armed = false
 		escapes += 1
@@ -767,8 +899,19 @@ class CrabActor extends Node3D:
 			startle_armed = true
 
 		# Startle trigger when diver gets close underwater or wading.
-		if state != "flee" and startle_armed and dist_3d < CRAB_STARTLE_DIST and (diver_underwater or diver_w.y < waterline + 0.55):
-			trigger_startle(sim_t, diver_w, waterline, height_fn)
+		var can_startle := (
+			state != "flee"
+			and startle_armed
+			and sim_t >= next_startle_at
+			and dist_3d < CRAB_STARTLE_DIST
+			and (diver_underwater or diver_w.y < waterline + 0.55)
+		)
+		if can_startle:
+			if not trigger_startle(sim_t, diver_w, waterline, height_fn):
+				# Every escape direction is blocked: hold still, then re-test later
+				# instead of hammering physics queries every frame.
+				next_startle_at = sim_t + CRAB_STARTLE_RETRY_S
+				blocked_routes += 1
 		elif state == "idle" and sim_t > leave_at and sim_t > state_until:
 			_start_wander(sim_t, waterline, height_fn)
 

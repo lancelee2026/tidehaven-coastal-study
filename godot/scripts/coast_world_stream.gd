@@ -676,10 +676,14 @@ func get_g21_life_stats() -> Dictionary:
 	var vis_crabs := 0
 	var vis_jellies := 0
 	var escapes_total := 0
+	var blocked_routes := 0
+	var escape_routes := 0
 	for c in crabs:
 		if c.visible:
 			vis_crabs += 1
 		escapes_total += int(c.escapes)
+		blocked_routes += int(c.blocked_routes)
+		escape_routes += int(c.escape_routes)
 	for j in jellies:
 		if j.visible:
 			vis_jellies += 1
@@ -688,6 +692,8 @@ func get_g21_life_stats() -> Dictionary:
 		"crabsMounted": crabs.size(),
 		"crabsVisible": vis_crabs,
 		"crabEscapes": escapes_total,
+		"crabBlockedRoutes": blocked_routes,
+		"crabEscapeRoutes": escape_routes,
 		"jelliesMounted": jellies.size(),
 		"jelliesVisible": vis_jellies,
 		"aboveWaterFar": _above_water_far,
@@ -735,6 +741,18 @@ func _mount_outcrop_world(site: Dictionary, parent: Node3D) -> void:
 		cs.shape = shape
 		body.add_child(cs)
 		parent.add_child(body)
+
+func prioritize_passage(world_pos: Vector3) -> void:
+	var id := Coords.world_to_reef_tile(world_pos)
+	# The boat can reorder existing jobs inside the collision ring. The normal
+	# player-centered job, detail and release budgets remain authoritative.
+	if distance_to_center(id) > 2:
+		return
+	var index := pending.find(id)
+	if index > 0:
+		pending.remove_at(index)
+		pending.push_front(id)
+
 
 func ready_at_world(world_pos: Vector3) -> bool:
 	if exclude_cottage_box and world_pos.x < Coords.COTTAGE_SEAM_X - 0.5 and world_pos.z > Coords.COTTAGE_Z_MIN + 0.5 and world_pos.z < Coords.COTTAGE_Z_MAX - 0.5:

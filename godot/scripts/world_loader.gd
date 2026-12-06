@@ -12,6 +12,7 @@ class_name WorldLoader
 #       layered 7-tongue hearth fireplace + embers + flickering light (H toggle, zero residual when OFF),
 #       and seating anchors (window bench, living sofa, porch chair).
 
+const CoastalBoatScript = preload("res://scripts/coastal_boat.gd")
 const ReefWaterScript = preload("res://scripts/reef_water.gd")
 const LightingEnvScript = preload("res://scripts/lighting_env.gd")
 
@@ -26,6 +27,7 @@ var wind_time: float = 0.0
 
 # Cottage E1/E2/E3 live state
 var reef_water = null
+var g22_boating_enabled := false
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -134,6 +136,11 @@ func mount_town() -> Dictionary:
 	town.mount_verge(cottage["node"], sample_bed_height)
 	_apply_town_scenery_cut(cottage["node"], layout.get("legacySceneryCut", {}))
 	town.ocean = cottage_ocean_material
+	if g22_boating_enabled and reef_water != null and reef_water.g20_stream != null:
+		town.boat = CoastalBoatScript.new()
+		town.boat.name = "CoastalBoat"
+		town.add_child(town.boat)
+		town.boat.setup(town, self)
 	for building in layout["buildings"].slice(1):
 		var template_id: String = building["templateId"]
 		var instance_id: String = building["instanceId"]
