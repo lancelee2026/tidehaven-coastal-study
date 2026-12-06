@@ -1,0 +1,58 @@
+{
+  "day-g22": {
+    "camera": "[X: (-0.218799, 0.0, 0.97577), Y: (0.027935, 0.99959, 0.006264), Z: (-0.97537, 0.028629, -0.218709), O: (-5.475101, 4.32, 2.51845)]",
+    "candidate": false,
+    "case": "baseline-day",
+    "g12A": true,
+    "quality": "medium",
+    "renderer": "metal",
+    "scale": 0.769999980926514,
+    "scope": "fixed diagnostic comparison pose",
+    "sdfgi": true,
+    "sunShadow": true,
+    "viewport": "(1920, 1080)",
+    "weather": "day"
+  },
+  "day-g23": {
+    "camera": "[X: (-0.218799, 0.0, 0.97577), Y: (0.027935, 0.99959, 0.006264), Z: (-0.97537, 0.028629, -0.218709), O: (-5.475101, 4.32, 2.51845)]",
+    "candidate": true,
+    "case": "baseline-day",
+    "g12A": true,
+    "quality": "medium",
+    "renderer": "metal",
+    "scale": 0.769999980926514,
+    "scope": "fixed diagnostic comparison pose",
+    "sdfgi": true,
+    "sunShadow": true,
+    "viewport": "(1920, 1080)",
+    "weather": "day"
+  },
+  "rain-g22": {
+    "camera": "[X: (0.821746, 0.0, -0.569854), Y: (-0.05504, 0.995325, -0.07937), Z: (0.56719, 0.096587, 0.817904), O: (-3.49, 4.320094, -1.52)]",
+    "candidate": false,
+    "case": "baseline-rain",
+    "g12A": true,
+    "quality": "medium",
+    "renderer": "metal",
+    "scale": 0.769999980926514,
+    "scope": "fixed diagnostic comparison pose",
+    "sdfgi": true,
+    "sunShadow": true,
+    "viewport": "(1920, 1080)",
+    "weather": "night"
+  },
+  "rain-g23": {
+    "camera": "[X: (0.821746, 0.0, -0.569854), Y: (-0.05504, 0.995325, -0.07937), Z: (0.56719, 0.096587, 0.817904), O: (-3.49, 4.320094, -1.52)]",
+    "candidate": true,
+    "case": "baseline-rain",
+    "g12A": true,
+    "quality": "medium",
+    "renderer": "metal",
+    "scale": 0.769999980926514,
+    "scope": "fixed diagnostic comparison pose",
+    "sdfgi": true,
+    "sunShadow": true,
+    "viewport": "(1920, 1080)",
+    "weather": "night"
+  }
+}

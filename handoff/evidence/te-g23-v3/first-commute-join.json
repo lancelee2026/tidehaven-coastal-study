@@ -1,0 +1,98 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.336816, 2.68, -1.380064)",
+			"stage": "home"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.531172, 2.68, 2.311048)",
+			"stage": "door"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.5959, 2.435378, 3.886412)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.849763, 2.565653, 3.700086)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.452919, 2.549084, 1.526297)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.430907, 2.871625, -5.405027)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.698698, 3.245065, -8.083806)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(1.273808, 2.806315, -8.564098)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-3.5, -9.35)",
+			"ok": true,
+			"position": "(-3.222233, 2.930071, -9.21489)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-7.5, -10.2)",
+			"ok": true,
+			"position": "(-7.372377, 3.329448, -10.17889)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -11.1)",
+			"ok": true,
+			"position": "(-10.62631, 4.255064, -11.01958)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -15.2)",
+			"ok": true,
+			"position": "(-10.92102, 4.143561, -14.92987)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -19.5)",
+			"ok": true,
+			"position": "(-10.89229, 4.140143, -19.32784)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -24.0)",
+			"ok": true,
+			"position": "(-10.91082, 4.630422, -23.71749)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-9.3, -28.9)",
+			"ok": false,
+			"position": "(-10.90732, 4.634293, -23.75784)",
+			"stage": "north_approach"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}

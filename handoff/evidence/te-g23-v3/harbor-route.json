@@ -1,0 +1,136 @@
+{
+	"boat": {
+		"deck_exit": {
+			"heave": -0.0256408403547855,
+			"notice": "",
+			"ok": true,
+			"player": "(15.57, 0.148604, -23.2)",
+			"riding": false,
+			"ship": "(17.35073, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		}
+	},
+	"ok": true,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.31746, 2.68, -1.389113)",
+			"stage": "cottage_spawn"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.531388, 2.68, 2.298385)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.595417, 2.436641, 3.873951)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.846932, 2.565691, 3.698951)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.455268, 2.549142, 1.52469)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.431268, 2.87172, -5.406433)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(4.7, -8.4)",
+			"ok": true,
+			"position": "(4.617559, 3.233518, -8.2412)",
+			"stage": "cottage_to_main"
+		},
+		{
+			"goal": "(5.18, -10.3)",
+			"ok": true,
+			"position": "(5.11501, 3.250282, -10.00477)",
+			"stage": "harbor_shops"
+		},
+		{
+			"goal": "(5.18, -17.7)",
+			"ok": true,
+			"position": "(5.191749, 3.171394, -17.44552)",
+			"stage": "harbor_shops"
+		},
+		{
+			"goal": "(5.18, -23.8)",
+			"ok": true,
+			"position": "(5.171185, 3.027661, -23.63099)",
+			"stage": "harbor_shops"
+		},
+		{
+			"goal": "(5.12, -26.0)",
+			"ok": true,
+			"position": "(5.131778, 3.027441, -25.80548)",
+			"stage": "harbor_shops"
+		},
+		{
+			"goal": "(3.96, -20.9)",
+			"ok": true,
+			"position": "(3.942345, 2.990942, -20.98036)",
+			"stage": "grocery_harbor_front"
+		},
+		{
+			"goal": "(1.83, -20.9)",
+			"ok": true,
+			"position": "(2.061498, 3.000085, -20.90403)",
+			"stage": "grocery_harbor_inside"
+		},
+		{
+			"goal": "(3.96, -20.9)",
+			"ok": true,
+			"position": "(3.696676, 2.990551, -20.83248)",
+			"stage": "grocery_harbor_exit"
+		},
+		{
+			"goal": "(5.18, -23.8)",
+			"ok": true,
+			"position": "(5.123717, 3.028191, -23.60361)",
+			"stage": "harbor_berth"
+		},
+		{
+			"goal": "(6.2, -23.8)",
+			"ok": true,
+			"position": "(6.147098, 3.027097, -23.881)",
+			"stage": "harbor_berth"
+		},
+		{
+			"goal": "(8.3, -23.8)",
+			"ok": true,
+			"position": "(8.079839, 2.50237, -23.79572)",
+			"stage": "harbor_berth"
+		},
+		{
+			"goal": "(13.9, -23.8)",
+			"ok": true,
+			"position": "(13.85129, 0.484675, -23.80318)",
+			"stage": "harbor_berth"
+		},
+		{
+			"goal": "(15.75, -23.8)",
+			"ok": true,
+			"position": "(15.64317, 0.142331, -23.79564)",
+			"stage": "harbor_berth"
+		}
+	],
+	"walk_frame_count": 0,
+	"walk_p95_ms": 0.0
+}

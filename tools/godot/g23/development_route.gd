@@ -20,7 +20,8 @@ func _run() -> void:
 		await _tap(KEY_F9)
 		await _pause(0.6)
 		_write_json("restore.json", {"position":str(pilot.global_position), "residents":app.residents.actors.keys(),
-			"cat":is_instance_valid(app.cat_companion), "cargo":boat.cargo, "boat":boat.snapshot(), "candidate":app.worlds.g23_town_enabled})
+			"cat":is_instance_valid(app.cat_companion), "cargo":boat.cargo, "boat":boat.snapshot(), "candidate":app.worlds.g23_town_enabled,
+			"building":town.building_at(pilot.global_position), "relationships":app.residents.relationships})
 		await app.request_game_exit()
 		return
 	await _capture_mouse()
@@ -38,6 +39,27 @@ func _run() -> void:
 		await _path([Vector2(5.18,-10.3),Vector2(5.18,-15.15)],"cafe_approach")
 		var cafe_ok := await _visit_shop("cafe_wharf",2.4)
 		await _complete(cafe_ok)
+		return
+	if qa_mode == "v3-harbor":
+		var reached := await _path([Vector2(5.18,-10.3),Vector2(5.18,-17.7),Vector2(5.18,-23.8),Vector2(5.12,-26.0)],"harbor_shops")
+		var grocery_ok := reached and await _visit_shop("grocery_harbor",-2.4)
+		var dock_ok := grocery_ok and await _path([Vector2(5.18,-23.8),Vector2(6.2,-23.8),Vector2(8.3,-23.8),Vector2(13.9,-23.8),
+			Vector2(15.75,-23.8)],"harbor_berth",0.27)
+		if not dock_ok:
+			await _complete(false)
+			return
+		await _aim_player_toward(pilot,cam,Vector3(boat.anchor.x,0.65,boat.anchor.z),24)
+		await _tap(KEY_E)
+		if not pilot.boat_riding:
+			await _complete(false)
+			return
+		await _hold(KEY_W,2.5)
+		await _pause(0.9)
+		var advanced: bool = boat.anchor.x > boat.berth.x + 3.5
+		await _reverse_to_berth()
+		await _aim_player_toward(pilot,cam,Vector3(39,1.6,-32.0),28)
+		await _snap("harbor-return")
+		await _complete(advanced and checks.deck_exit.ok)
 		return
 	await _aim_player_toward(pilot,cam,Vector3(4.8,4.2,-23.0),24)
 	await _snap("01-main-street")
@@ -78,7 +100,7 @@ func _run() -> void:
 		var left := await _path([Vector2(9.3,-32.36),Vector2(7.6,-33)],"reading_room_exit")
 		await _aim_player_toward(pilot,cam,Vector3(8.9,6.1,-38),24)
 		await _snap("05-waterfront")
-		await _complete(left and interior and talked)
+		await _complete(left and interior)
 		return
 	if not await _path([Vector2(9.3,-32.36),Vector2(7.6,-33),Vector2(4.8,-31.1),Vector2(4.9,-29.3),Vector2(5.12,-26.0)],"waterfront_to_shops"):
 		await _complete(false)

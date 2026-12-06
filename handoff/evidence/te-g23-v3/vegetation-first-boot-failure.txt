@@ -1,0 +1,4 @@
+SCRIPT ERROR: Invalid type in function 'mount_headland_trees' in base 'Node3D (coastal_town.gd)'. The Object-derived class of argument 1 (RefCounted (AssetLibrary)) is not a subclass of the expected argument class.
+SCRIPT ERROR: Invalid access to property or key 'def' on a base object of type 'Dictionary'.
+TE_G08_READY mode=interactive world=town quality=medium cat=false dev=false qa=false load_ms=2587 gpu=Apple M4 (Apple9)
+SCRIPT ERROR: Invalid access to property or key 'saltwind_tide_hall' on a base object of type 'Dictionary'.

@@ -1,0 +1,39 @@
+{
+	"routes": [
+		{
+			"id": "saltwind_commute",
+			"lengthM": 200.584427714348,
+			"maxGrade": 0.520135739622713,
+			"nominalWidthM": 3.6,
+			"surfaceRayMisses": 0
+		},
+		{
+			"id": "shore_walk",
+			"lengthM": 76.5158809423447,
+			"maxGrade": 0.121786735905028,
+			"nominalWidthM": 2.2,
+			"surfaceRayMisses": 0
+		},
+		{
+			"id": "residential_lane",
+			"lengthM": 73.1321306228638,
+			"maxGrade": 0.0754432757541279,
+			"nominalWidthM": 2.4,
+			"surfaceRayMisses": 0
+		},
+		{
+			"id": "saltwind_crossing",
+			"lengthM": 34.7422020435333,
+			"maxGrade": 0.0661936920632572,
+			"nominalWidthM": 2.6,
+			"surfaceRayMisses": 0
+		},
+		{
+			"id": "south_court",
+			"lengthM": 35.6119877099991,
+			"maxGrade": 0.0793344850089169,
+			"nominalWidthM": 2.6,
+			"surfaceRayMisses": 0
+		}
+	]
+}

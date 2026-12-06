@@ -1,0 +1,62 @@
+{
+	"boat": {},
+	"ok": true,
+	"steps": [
+		{
+			"goal": "(-26.9, -187.0)",
+			"ok": true,
+			"position": "(-26.7754, 7.929244, -186.9477)",
+			"stage": "street_view_from_save"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.78306, 8.233641, -187.0112)",
+			"stage": "street_view_from_save"
+		},
+		{
+			"goal": "(-30.0, -177.6)",
+			"ok": true,
+			"position": "(-30.01804, 8.066159, -177.7872)",
+			"stage": "street_view_from_save"
+		},
+		{
+			"goal": "(-22.0, -178.0)",
+			"ok": true,
+			"position": "(-22.27146, 7.638219, -177.9652)",
+			"stage": "east_junction_from_town_save"
+		},
+		{
+			"goal": "(-14.0, -178.0)",
+			"ok": true,
+			"position": "(-14.20695, 8.124493, -178.0103)",
+			"stage": "east_junction_from_town_save"
+		},
+		{
+			"goal": "(-14.0, -166.0)",
+			"ok": true,
+			"position": "(-13.98237, 8.379884, -166.1954)",
+			"stage": "east_junction_from_town_save"
+		},
+		{
+			"goal": "(-17.0, -159.0)",
+			"ok": true,
+			"position": "(-16.90431, 8.901353, -159.1935)",
+			"stage": "east_junction_from_town_save"
+		},
+		{
+			"goal": "(-24.0, -156.0)",
+			"ok": true,
+			"position": "(-23.74504, 8.884177, -156.094)",
+			"stage": "east_junction_from_town_save"
+		},
+		{
+			"goal": "(-30.0, -156.0)",
+			"ok": true,
+			"position": "(-29.87463, 8.867743, -155.9927)",
+			"stage": "east_junction_from_town_save"
+		}
+	],
+	"walk_frame_count": 1008,
+	"walk_p95_ms": 19.888
+}

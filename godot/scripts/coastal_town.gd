@@ -9,12 +9,15 @@ var production: Dictionary = {}
 var production_buildings: Dictionary = {}
 const PRODUCTION_LAYOUT := "res://assets/data/worlds/coastal_town_g23.json"
 const ProductionBuilding = preload("res://scripts/town_building.gd")
+const Upland = preload("res://scripts/town_upland.gd")
+var upland: Node3D
 var records: Dictionary[String, Dictionary] = {}
 var sector_resource: PackedScene
 var stone: StandardMaterial3D
 var track: ShaderMaterial
 var verge_track: ShaderMaterial
 var sample_terrain: Callable
+var upland_ground: Callable
 var transit_materials: Dictionary = {}
 var light_system: Node
 var ocean: ShaderMaterial
@@ -23,6 +26,8 @@ var port_group: Node3D
 var port_mounts := 0
 var port_releases := 0
 var port_mount_ms := 0.0
+var interior_mounts := 0
+var interior_releases := 0
 
 static func definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
@@ -39,6 +44,7 @@ static func frame(spec: Dictionary) -> Transform3D:
 func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable(), expanded := false) -> void:
 	light_system = lighting
 	sample_terrain = terrain_height
+	upland_ground = terrain_height
 	data = definition()
 	records["cottage"] = cottage
 	stone = _surface("res://assets/town/coast_land_rocks_01.jpg", "res://assets/town/coast_land_rocks_01-n.jpg", 0.91)
@@ -58,11 +64,78 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 		_build_foundation(base)
 	if expanded:
 		production = production_definition()
+		upland = Upland.new()
+		upland.name = "NorthHeadlandUpland"
+		add_child(upland)
+		upland.build(production.upland, terrain_height, verge_track)
+		sample_terrain = supported_height
 		for route in production["roads"]:
 			var road: Dictionary = route.duplicate()
+			if road.get("groundProfile", false):
+				road.points = _ground_profile(road.points, float(road.halfWidth), float(road.get("maxGrade", 1.0)),
+					float(road.get("joinInLength", 0.0)), production.get("gradeJunctions", []))
 			road["raiseRestoredGroundPose"] = true
 			_build_road(road)
 			data["roads"].append(road)
+		data.vergePatches.append_array(production.get("vergePatches", []))
+
+func supported_height(x: float, z: float) -> float:
+	var original: float = upland_ground.call(x, z)
+	return maxf(original, upland.height_at(x, z)) if upland != null and upland.covers(x, z) else original
+
+func _ground_profile(points: Array, width: float, max_grade: float, join_in_length: float, junctions: Array) -> Array:
+	var graded := []
+	var junction_distance := 0.0
+	var junction_height: float = points[0][1]
+	var pads := []
+	for junction in junctions:
+		var at := Vector2(junction[0], junction[1])
+		var height: float = sample_terrain.call(at.x, at.y)
+		for step in 8:
+			var edge := at + Vector2.from_angle(TAU * step / 8.0) * 2.45
+			height = maxf(height, sample_terrain.call(edge.x, edge.y))
+		pads.append({"at": at, "height": height + 0.17})
+	for i in range(1, points.size()):
+		var start := vector(points[i-1])
+		var finish := vector(points[i])
+		var steps := maxi(1, ceili(start.distance_to(finish) / 1.5))
+		var axis := finish - start
+		var across := Vector3(-axis.z, 0, axis.x).normalized() * width
+		for j in range(steps + int(i == points.size() - 1)):
+			var at := start.lerp(finish, float(j) / steps)
+			var left := at - across
+			var right := at + across
+			var high: float = maxf(sample_terrain.call(at.x, at.z),
+				maxf(sample_terrain.call(left.x, left.z), sample_terrain.call(right.x, right.z)))
+			var height := high + 0.15
+			for pad in pads:
+				var distance := Vector2(at.x, at.z).distance_to(pad.at)
+				if distance < 7.0:
+					height = maxf(height, float(pad.height) - maxf(0.0, distance - 2.6) * 0.12)
+			if join_in_length > 0.0:
+				var reach := junction_distance + Vector2(axis.x, axis.z).length() * float(j) / steps
+				var t := smoothstep(0.0, join_in_length, reach)
+				height = lerpf(at.y if i == 1 else height, height, t)
+			graded.append([at.x, height, at.z])
+		junction_distance += Vector2(axis.x, axis.z).length()
+	# Grade from both ends so a terrain crest distributes its approach over
+	# the route instead of leaving a short ledge in the wheel line.
+	for i in range(1, graded.size()):
+		_raise_road_station(graded[i - 1], graded[i], max_grade)
+	for i in range(graded.size() - 2, -1, -1):
+		_raise_road_station(graded[i + 1], graded[i], max_grade)
+	if join_in_length > 0.0:
+		graded[0][1] = junction_height
+		for i in range(1, graded.size()):
+			var from: Array = graded[i - 1]
+			var to: Array = graded[i]
+			var spacing := Vector2(from[0], from[2]).distance_to(Vector2(to[0], to[2]))
+			to[1] = minf(to[1], from[1] + spacing * max_grade)
+	return graded
+
+func _raise_road_station(from: Array, to: Array, max_grade: float) -> void:
+	var spacing := Vector2(from[0], from[2]).distance_to(Vector2(to[0], to[2]))
+	to[1] = maxf(to[1], from[1] - spacing * max_grade)
 
 func mount_production_buildings() -> void:
 	if production.is_empty():
@@ -75,10 +148,32 @@ func mount_production_buildings() -> void:
 			records[spec.id] = record
 			data["buildings"].append({"instanceId":spec.id, "role":"public"})
 			var entry := vector(spec.entry)
+			if spec.get("gradeEntry", false):
+				entry.y = _road_deck_at(entry, spec.entryTieRoad) + 0.012
 			var landing: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 - 0.14))
 			var front: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 + 0.39))
 			_build_road({"id":spec.id + "_entry", "halfWidth":0.70, "terrainShoulders":true,
 				"points":[[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]})
+
+func _road_deck_at(at: Vector3, id: String) -> float:
+	var best := INF
+	var height: float = sample_terrain.call(at.x, at.z)
+	var point := Vector2(at.x, at.z)
+	for road in data.roads:
+		if road.id != id:
+			continue
+		for i in range(1, road.points.size()):
+			var first := vector(road.points[i - 1])
+			var last := vector(road.points[i])
+			var start := Vector2(first.x, first.z)
+			var span := Vector2(last.x, last.z) - start
+			var t := clampf((point - start).dot(span) / span.length_squared(), 0.0, 1.0)
+			var error := point.distance_squared_to(start + span * t)
+			if error < best:
+				best = error
+				height = lerpf(first.y, last.y, t)
+		break
+	return height
 
 func mount_verge(cottage: Node3D, ground_height: Callable) -> void:
 	var prototype := cottage.find_child("A8_MM_grass-mat", true, false) as MultiMeshInstance3D
@@ -110,6 +205,49 @@ func mount_verge(cottage: Node3D, ground_height: Callable) -> void:
 	verge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	verge.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(verge)
+
+func mount_headland_trees(library: AssetLibrary) -> void:
+	if production.is_empty():
+		return
+	for spec: Array in production.get("oliveGroves", []):
+		var ground: float = sample_terrain.call(spec[0], spec[1])
+		if ground < 0.5:
+			continue
+		var tree: Node3D = library.instantiate("shared_cove_olive_mid", true)
+		if tree == null:
+			continue
+		tree.position = Vector3(spec[0], ground - 0.12, spec[1])
+		tree.rotation.y = spec[2]
+		tree.scale = Vector3.ONE * float(spec[3])
+		add_child(tree)
+		_box_collision(tree, Vector3(0, 0.66, 0), Vector3(0.33, 1.36, 0.33), "wall")
+	for spec: Dictionary in production.get("wayfinding", []):
+		var sign := Node3D.new()
+		sign.transform = frame(spec)
+		sign.position.y = sample_terrain.call(sign.position.x, sign.position.z)
+		add_child(sign)
+		for board in [Vector3(0.10, 1.45, 0.10), Vector3(1.16, 0.28, 0.11)]:
+			var mesh := BoxMesh.new()
+			mesh.size = board
+			var wood := MeshInstance3D.new()
+			wood.mesh = mesh
+			wood.material_override = stone
+			wood.position.y = 0.70 if board.y > 1.0 else 1.42
+			sign.add_child(wood)
+		add_building_sign_for_node(sign, spec.label, Vector3(0, 1.42, 0.063))
+
+func update_production_interiors(camera_pos: Vector3) -> void:
+	for record in records.values():
+		var furnishings: MeshInstance3D = record.get("furnishings")
+		if furnishings == null:
+			continue
+		var distance := camera_pos.distance_squared_to(furnishings.global_position)
+		if furnishings.mesh == null and distance < 32.0 * 32.0:
+			furnishings.mesh = record.furnishingsMesh
+			interior_mounts += 1
+		elif furnishings.mesh != null and distance > 40.0 * 40.0:
+			furnishings.mesh = null
+			interior_releases += 1
 
 func update_transit(camera_pos: Vector3) -> void:
 	var sector: Dictionary = data["transitSector"]
@@ -269,6 +407,9 @@ func building_at(point: Vector3) -> String:
 	return ""
 
 func add_building_sign(instance_id: String, label: String, local: Vector3) -> void:
+	add_building_sign_for_node(records[instance_id]["node"], label, local)
+
+func add_building_sign_for_node(parent: Node3D, label: String, local: Vector3) -> void:
 	var sign := Label3D.new()
 	sign.name = "EntranceSign"
 	sign.text = label
@@ -277,7 +418,7 @@ func add_building_sign(instance_id: String, label: String, local: Vector3) -> vo
 	sign.pixel_size = 0.004
 	sign.outline_size = 5
 	sign.position = local
-	records[instance_id]["node"].add_child(sign)
+	parent.add_child(sign)
 
 func _surface(color: String, normal: String, roughness: float) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()

@@ -49,6 +49,10 @@ func _run() -> void:
 	else:
 		checks["layout_and_save_isolation"] = town.production_buildings.is_empty() and not app.worlds.g23_town_enabled and app.session_path == args[slot+1]
 		checks["legacy_world_mode"] = app.worlds.g20_coast_enabled == args.has("--g20-coast") and (town.boat != null) == (args.has("--g20-coast") and args.has("--g22-boating"))
+		var source := args.find("--g23-reject-save")
+		if source >= 0 and source + 1 < args.size():
+			var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[source + 1]))
+			checks["v3_save_rejected"] = candidate is Dictionary and app.validate_save_payload(candidate).get("reason") == "INCOMPATIBLE_TOWN_LAYOUT"
 	print("G23_CONTRACT ",JSON.stringify(checks))
 	var ok := not checks.is_empty() and not checks.values().has(false)
 	await app.audio_env.stop_for_exit()

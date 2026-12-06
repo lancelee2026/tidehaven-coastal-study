@@ -1,0 +1,62 @@
+{
+	"runtime": [
+		{
+			"furnishedRooms": [],
+			"interiorMounts": 0,
+			"interiorReleases": 0,
+			"loads": 63,
+			"lots": 23,
+			"nodes": 3032.0,
+			"position": "(-6.371834, 2.68, -1.308297)",
+			"releases": 0,
+			"resources": 1952.0,
+			"rooms": 8,
+			"stage": "home",
+			"tile": "(-1, 2)",
+			"vram": 2414673920.0,
+			"zoneDistanceM": 186.599472045898
+		},
+		{
+			"furnishedRooms": [],
+			"interiorMounts": 1,
+			"interiorReleases": 1,
+			"loads": 306,
+			"lots": 23,
+			"nodes": 3339.0,
+			"position": "(-32.89226, 10.85452, -98.78149)",
+			"releases": 0,
+			"resources": 1952.0,
+			"rooms": 5,
+			"stage": "wind_chime_slope",
+			"tile": "(-4, 3)",
+			"vram": 2427338752.0,
+			"zoneDistanceM": 88.7148818969727
+		},
+		{
+			"indoors": true,
+			"pass": 1,
+			"secondsIncludingStops": 80.734,
+			"stage": "commute_distance",
+			"straightM": 190.16374206543,
+			"walkM": 230.724694341421
+		},
+		{
+			"furnishedRooms": [
+				"saltwind_tide_hall"
+			],
+			"interiorMounts": 2,
+			"interiorReleases": 1,
+			"loads": 357,
+			"lots": 23,
+			"nodes": 3323.0,
+			"position": "(-23.71477, 7.896282, -187.0047)",
+			"releases": 51,
+			"resources": 1952.0,
+			"rooms": 5,
+			"stage": "town_1",
+			"tile": "(-7, 3)",
+			"vram": 2427338752.0,
+			"zoneDistanceM": 0.285268276929855
+		}
+	]
+}

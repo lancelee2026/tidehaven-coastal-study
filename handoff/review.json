@@ -1,47 +1,89 @@
 {
   "task": "TE-G23-TOWN-PRODUCTION",
-  "status": "READY_FOR_QA",
+  "revision": "v3",
+  "status": "PARTIAL",
   "role": "development",
   "productionGate": "HOLD",
   "branch": "te-g23/town-production",
-  "sourceCommit": "0119b3feea7d5fa9bb905c1eba8311976d4e76a9",
-  "baselineLocal": "09d68fe718538f4ded01ea23b7f212d75f5dc22e",
-  "baselinePublicSnapshot": "05a7ca24ebca1812dab540ec26341452102a4697",
+  "sourceCommit": "5e73adbe8656f98f9e516b62f38258e2af6f9509",
+  "baselineLocal": "a3a379d1424e371242415ece7c3b8fed720cf8df",
+  "baselineProductionSource": "0119b3feea7d5fa9bb905c1eba8311976d4e76a9",
+  "baselinePublicSnapshot": "16bdcc579c90319530c22a94b17ecd14f3e1b521",
   "resume": "handoff/TE-G23_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080",
   "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+  "playtestFallback": {
+    "G22": "remove --g23-town",
+    "G21": "also remove --g22-boating",
+    "G18": "also remove --g20-coast",
+    "slot": "use a new isolated slot for each mode"
+  },
   "buildingCounts": {
-    "effective": 12,
-    "new": 8,
-    "newForms": 5,
-    "accessible": 4,
-    "districts": 3
+    "effective": 26,
+    "new": 23,
+    "townCenter": 15,
+    "newForms": 6,
+    "accessible": 5,
+    "grades": {
+      "A": 5,
+      "B": 10,
+      "C": 11
+    }
+  },
+  "commute": {
+    "walkM": 230.724694341421,
+    "secondsIncludingStops": 80.734,
+    "straightM": 190.16374206543,
+    "newRoadWidthM": 3.6,
+    "completedHomeTownHomeTripsOnFinalSource": 0
   },
   "gates": {
     "TOWN-01": "PASS_DEV",
-    "TOWN-02": "PASS_DEV_SEGMENTED",
-    "TOWN-03": "PASS_DEV",
+    "TOWN-02": "PARTIAL_SCOPED_RETEST_PASS",
+    "TOWN-03": "PASS_DEV_SCOPED",
     "TOWN-04": "PASS_DEV_SCOPED",
     "TOWN-05": "PARTIAL_FORMAL_NOT_RUN",
-    "TOWN-06": "PASS_DEV",
-    "humanAudioVisual": "NOT_RUN"
+    "TOWN-06": "PARTIAL",
+    "humanAudioVisual": "NOT_RUN",
+    "independentQA": "NOT_RUN"
   },
+  "performance": {
+    "status": "DEV_OBSERVATION",
+    "frames": 1008,
+    "seconds": 17.081684000000003,
+    "fps": 59.01057530393373,
+    "p95Ms": 19.888,
+    "p99Ms": 22.972,
+    "maxMs": 56.787
+  },
+  "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
+  "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/screenshots/te-g23/01-main-street.jpg",
-    "handoff/screenshots/te-g23/02-terrace-lane.jpg",
-    "handoff/screenshots/te-g23/03-reading-room.jpg",
-    "handoff/screenshots/te-g23/04-harbor-return.jpg",
-    "handoff/screenshots/te-g23/05-cafe-entry.jpg"
+    "handoff/screenshots/te-g23-v3/01-coastal-commute.jpg",
+    "handoff/screenshots/te-g23-v3/03-market-signs.jpg",
+    "handoff/screenshots/te-g23-v3/04-tide-station.jpg",
+    "handoff/screenshots/te-g23-v3/05-dialogue.jpg",
+    "handoff/screenshots/te-g23-v3/06-g22-g23-fixed-views.jpg"
   ],
   "evidence": {
-    "buildings": "handoff/evidence/te-g23/buildings.json",
-    "mainRoute": "handoff/evidence/te-g23/main-route.json",
-    "roomRoute": "handoff/evidence/te-g23/reading-room-route.json",
-    "cafeRoute": "handoff/evidence/te-g23/cafe-route.json",
-    "frameTimes": "handoff/evidence/te-g23/walk-dev-frames.json.gz",
-    "legacyAndFallback": "handoff/evidence/te-g23/save-isolation.json",
-    "restart": "handoff/evidence/te-g23/isolated-f9-restart.json"
+    "first-commute-join": "handoff/evidence/te-g23-v3/first-commute-join.json",
+    "first-road-profile": "handoff/evidence/te-g23-v3/first-road-profile.json",
+    "first-town-residency": "handoff/evidence/te-g23-v3/first-town-residency.json",
+    "fixed-views": "handoff/evidence/te-g23-v3/fixed-views.json",
+    "harbor-route": "handoff/evidence/te-g23-v3/harbor-route.json",
+    "road-profile": "handoff/evidence/te-g23-v3/road-profile.json",
+    "runtime-buildings": "handoff/evidence/te-g23-v3/runtime-buildings.json",
+    "same-build-f9": "handoff/evidence/te-g23-v3/same-build-f9.json",
+    "second-route-north-return": "handoff/evidence/te-g23-v3/second-route-north-return.json",
+    "shared-junction-observations": "handoff/evidence/te-g23-v3/shared-junction-observations.json",
+    "shared-junction-route": "handoff/evidence/te-g23-v3/shared-junction-route.json",
+    "third-route-east-junction": "handoff/evidence/te-g23-v3/third-route-east-junction.json",
+    "tide-station-exit-and-east-route": "handoff/evidence/te-g23-v3/tide-station-exit-and-east-route.json",
+    "vegetation-first-boot-failure": "handoff/evidence/te-g23-v3/vegetation-first-boot-failure.txt",
+    "walk-dev-frames.json": "handoff/evidence/te-g23-v3/walk-dev-frames.json.gz",
+    "walk-dev-summary": "handoff/evidence/te-g23-v3/walk-dev-summary.json"
   },
-  "publicSnapshotRef": "refs/heads/te-g23/town-production",
-  "localHandoffSource": "21bc97a6ac5f446b0872a7c6dc0fd18074f81046"
+  "finalLocalHead": "b529c75542ab0aec262e017118b27a00b94cf4c3",
+  "finalLocalWorktreeStatus": "clean",
+  "snapshotRef": "refs/heads/te-g23/town-production"
 }

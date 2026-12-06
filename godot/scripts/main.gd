@@ -816,6 +816,8 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 	var w = str(d.get("world", ""))
 	if not (w in VALID_WORLDS):
 		return {"valid": false, "reason": "INVALID_WORLD_ID:" + w}
+	if d.has("townLayout") and (d.townLayout != "g23-v3" or not worlds.g23_town_enabled):
+		return {"valid": false, "reason": "INCOMPATIBLE_TOWN_LAYOUT"}
 	var wt = str(d.get("weather", "day"))
 	if not (wt in VALID_WEATHERS):
 		return {"valid": false, "reason": "INVALID_WEATHER:" + wt}
@@ -971,6 +973,8 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	}
 	if player.boat_riding:
 		payload["player"]["aboard"] = WorldLoaderScript.CoastalBoatScript.ID
+	if worlds.g23_town_enabled:
+		payload["townLayout"] = "g23-v3"
 	var pv = validate_save_payload(payload)
 	if not bool(pv.get("valid", false)):
 		return {"saved": false, "path": sess_path, "reason": "PAYLOAD_INVALID:" + str(pv.get("reason", "")), "message": "存档数据校验失败，未写入磁盘"}

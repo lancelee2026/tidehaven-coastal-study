@@ -62,8 +62,13 @@ func mount(spec: Dictionary) -> Dictionary:
 	var plinth := Vector3(width + 0.08, footing, depth + 0.08)
 	_block("stone", Vector3.DOWN * footing * 0.5, plinth)
 	town._box_collision(shell, Vector3.DOWN * footing * 0.5, plinth, "floor")
+	var furnishings: MeshInstance3D
 	if open:
-		_room(shell, width, depth, height, spec.palette)
+		furnishings = _room(shell, width, depth, height, spec.palette, spec.label)
+		for fixture: Dictionary in spec.get("fixtures", []):
+			var at: Vector3 = town.vector(fixture.at)
+			_block("green", at + Vector3.UP * 0.09, Vector3(0.53, 0.14, 0.53))
+			_block("paper", at + Vector3.UP * 0.017, Vector3(0.43, 0.025, 0.43))
 	else:
 		_block(spec.palette, Vector3.UP * height * 0.5, Vector3(width, height, depth))
 		town._box_collision(shell, Vector3.UP * height * 0.5, Vector3(width, height, depth), "wall")
@@ -76,7 +81,12 @@ func mount(spec: Dictionary) -> Dictionary:
 	shell.set_meta("foundation_bottom_m", shell.position.y - footing)
 	shell.set_meta("form", spec.form)
 	var region := {"min": [-width/2, -0.05, -depth/2], "max": [width/2, height, depth/2], "sampleMin": [-width/2 + 0.25, 0.4, -depth/2 + 0.25], "sampleMax": [width/2 - 0.25, height - 0.3, depth/2 - 0.25], "rainRoofHeight": height + rise, "rainRoofEaves": 0.26}
-	return {"node":shell, "def":{"region":region}, "static_shell":views, "spec":spec}
+	var record := {"node":shell, "def":{"region":region}, "static_shell":views, "spec":spec}
+	if furnishings != null:
+		record["furnishings"] = furnishings
+		record["furnishingsMesh"] = furnishings.mesh
+		furnishings.mesh = null
+	return record
 
 func _batch(key: String, detail: bool) -> SurfaceTool:
 	var target := detail_batches if detail else batches
@@ -131,6 +141,15 @@ func _roof(form: String, width: float, depth: float, eaves: float, rise: float, 
 	var fr := Vector3(w,eaves,d)
 	var bl := Vector3(-w,eaves,-d)
 	var br := Vector3(w,eaves,-d)
+	if form == "saltbox":
+		var ridge_left := Vector3(-w,eaves+rise,-d*0.45)
+		var ridge_right := Vector3(w,eaves+rise,-d*0.45)
+		_plate(roof,[fl,fr,ridge_right,ridge_left],Vector3.UP)
+		_plate(roof,[br,bl,ridge_left,ridge_right],Vector3.UP)
+		_plate(wall,[bl,fl,ridge_left],Vector3.LEFT)
+		_plate(wall,[fr,br,ridge_right],Vector3.RIGHT)
+		_block(roof,Vector3(0,eaves-0.035,d),Vector3(2*w,0.085,0.075))
+		return
 	if form == "shed":
 		bl.y += rise
 		br.y += rise
@@ -171,7 +190,8 @@ func _window(x: float, y: float, z: float, width: float, height: float, yaw := 0
 
 func _facade(spec: Dictionary, w: float, d: float, h: float, open: bool) -> void:
 	var front := d/2
-	var shop: bool = spec.district == "market"
+	var shop: bool = spec.district in ["market", "town_market"]
+	var signed: bool = shop or open or spec.district == "town_public"
 	var doorway := 1.60 if spec.form == "shed" else 1.04
 	if not open:
 		_block("trim",Vector3(0,1.04,front+0.03),Vector3(doorway+0.15,2.1,0.12),true)
@@ -201,7 +221,7 @@ func _facade(spec: Dictionary, w: float, d: float, h: float, open: bool) -> void
 		var size := Vector3(1.42,footing,0.44)
 		_block("stone",step,size)
 		town._box_collision(node,step,size,"floor")
-	if shop or open:
+	if signed:
 		var width := w*0.86
 		_block("green",Vector3(0,2.44,front+0.115),Vector3(width,0.29,0.14),true)
 		if spec.form == "shop":
@@ -217,7 +237,7 @@ func _facade(spec: Dictionary, w: float, d: float, h: float, open: bool) -> void
 		sign.visibility_range_end = 22.0
 		town.get_node(spec.id).add_child(sign)
 
-func _room(shell: Node3D, width: float, depth: float, height: float, paint: String) -> void:
+func _room(shell: Node3D, width: float, depth: float, height: float, paint: String, label: String) -> MeshInstance3D:
 	var jamb := 1.52
 	var side_width := (width-jamb)/2
 	_wall(shell,paint,Vector3(0,height/2,-depth/2),Vector3(width,height,0.23))
@@ -228,6 +248,8 @@ func _room(shell: Node3D, width: float, depth: float, height: float, paint: Stri
 	_wall(shell,paint,Vector3(0,(height+2.24)/2,depth/2),Vector3(jamb,height-2.24,0.23))
 	_block("wood",Vector3(0,0.018,0),Vector3(width-0.16,0.038,depth-0.16))
 	_block("trim",Vector3(0,height-0.08,0),Vector3(width,0.12,depth))
+	var walls := batches
+	batches = {}
 	for side in [-1,1]:
 		_block("green",Vector3(side*(width/2-0.43),0.42,0.08),Vector3(0.55,0.12,1.98))
 		for z in [-0.72,0.86]:
@@ -238,17 +260,22 @@ func _room(shell: Node3D, width: float, depth: float, height: float, paint: Stri
 		var y := 0.34 + level * 0.42
 		_block("wood",Vector3(-0.65,y,shelf_z),Vector3(2.38,0.065,0.32))
 		for book in 12:
-			_block("book" if book%3 else "paper",Vector3(-1.69+book*0.155,y+0.14,shelf_z),Vector3(0.105,0.18+0.02*(book%4),0.19),true)
+			_block("book" if book%3 else "paper",Vector3(-1.69+book*0.155,y+0.14,shelf_z),Vector3(0.105,0.18+0.02*(book%4),0.19))
 	_block("wood",Vector3(1.78,0.62,shelf_z),Vector3(0.74,1.18,0.39))
 	_block("paper",Vector3(0,1.76,-depth/2+0.14),Vector3(2.0,0.42,0.036),true)
 	var notice := Label3D.new()
 	notice.font = town.CJK
-	notice.text = "海岬阅览室　·　潮汐与航路"
+	notice.text = label + "　·　潮汐与航路"
+	notice.visibility_range_end = 29.0
 	notice.font_size = 42
 	notice.pixel_size = 0.00185
 	notice.position = Vector3(0,1.76,-depth/2+0.17)
 	notice.modulate = Color("#443425")
 	shell.add_child(notice)
+	var view: MeshInstance3D = _commit_views(shell, batches)[0]
+	view.name = "InteriorFurnishings"
+	batches = walls
+	return view
 
 func _wall(shell: Node3D, material: String, center: Vector3, size: Vector3) -> void:
 	_block(material,center,size)

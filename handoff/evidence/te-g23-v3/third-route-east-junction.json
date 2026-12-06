@@ -1,0 +1,252 @@
+{
+	"boat": {},
+	"ok": false,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.371834, 2.68, -1.308297)",
+			"stage": "home"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.53214, 2.680827, 2.381139)",
+			"stage": "door"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.58716, 2.468323, 3.763618)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.826712, 2.566546, 3.690813)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.433002, 2.548501, 1.541533)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.432635, 2.873824, -5.435835)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.71252, 3.246663, -8.112193)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(1.125551, 2.787832, -8.554482)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-3.5, -9.35)",
+			"ok": true,
+			"position": "(-3.357077, 2.934369, -9.278476)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-7.5, -10.2)",
+			"ok": true,
+			"position": "(-7.372587, 3.329472, -10.18004)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -11.1)",
+			"ok": true,
+			"position": "(-10.62666, 4.255157, -11.01984)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -15.2)",
+			"ok": true,
+			"position": "(-10.92093, 4.143984, -14.93083)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.9, -19.5)",
+			"ok": true,
+			"position": "(-10.89231, 4.140293, -19.32879)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-10.36, -24.0)",
+			"ok": true,
+			"position": "(-10.40842, 4.799363, -23.69273)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-9.3, -28.9)",
+			"ok": true,
+			"position": "(-9.352828, 5.512304, -28.69983)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-11.8, -33.0)",
+			"ok": true,
+			"position": "(-11.63227, 6.249422, -32.7515)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-17.7, -37.0)",
+			"ok": true,
+			"position": "(-17.45195, 7.346843, -36.84568)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-22.8, -43.0)",
+			"ok": true,
+			"position": "(-22.63846, 7.444058, -42.79183)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-25.8, -51.0)",
+			"ok": true,
+			"position": "(-25.72759, 6.471154, -50.7739)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-26.7, -60.0)",
+			"ok": true,
+			"position": "(-26.68538, 6.124979, -59.71404)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-25.8, -69.0)",
+			"ok": true,
+			"position": "(-25.83098, 6.778735, -68.79549)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-25.6, -78.0)",
+			"ok": true,
+			"position": "(-25.59451, 8.137473, -77.86663)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-28.3, -88.0)",
+			"ok": true,
+			"position": "(-28.24, 9.68451, -87.82024)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-33.0, -99.0)",
+			"ok": true,
+			"position": "(-32.89226, 10.85452, -98.78149)",
+			"stage": "north_approach"
+		},
+		{
+			"goal": "(-36.3, -109.0)",
+			"ok": true,
+			"position": "(-36.21854, 10.56928, -108.8032)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-37.7, -121.0)",
+			"ok": true,
+			"position": "(-37.69197, 9.997412, -120.8483)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-37.1, -133.0)",
+			"ok": true,
+			"position": "(-37.12885, 10.12291, -132.7211)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-34.5, -145.0)",
+			"ok": true,
+			"position": "(-34.56105, 9.667722, -144.7783)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-31.2, -156.0)",
+			"ok": true,
+			"position": "(-31.29986, 8.713552, -155.7195)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-30.0, -165.0)",
+			"ok": true,
+			"position": "(-30.00957, 8.045321, -164.8665)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-30.0, -178.0)",
+			"ok": true,
+			"position": "(-29.99084, 7.992373, -177.8661)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-30.01079, 8.229549, -186.8021)",
+			"stage": "arrival_at_saltwind"
+		},
+		{
+			"goal": "(-28.9, -187.0)",
+			"ok": true,
+			"position": "(-28.92073, 8.234878, -187.0993)",
+			"stage": "tide_station"
+		},
+		{
+			"goal": "(-25.1, -187.0)",
+			"ok": true,
+			"position": "(-25.16467, 7.896282, -186.9945)",
+			"stage": "tide_station"
+		},
+		{
+			"goal": "(-23.6, -187.0)",
+			"ok": true,
+			"position": "(-23.71477, 7.896282, -187.0047)",
+			"stage": "tide_station"
+		},
+		{
+			"ok": true,
+			"stage": "town_service_dialogue"
+		},
+		{
+			"goal": "(-27.3, -187.0)",
+			"ok": true,
+			"position": "(-27.15515, 7.9504, -186.95)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.79615, 8.233662, -187.0096)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"goal": "(-30.0, -178.0)",
+			"ok": true,
+			"position": "(-29.98932, 7.999863, -178.1182)",
+			"stage": "public_shore_walk"
+		},
+		{
+			"goal": "(-22.0, -178.0)",
+			"ok": true,
+			"position": "(-22.20889, 7.637696, -177.9758)",
+			"stage": "public_shore_walk"
+		},
+		{
+			"goal": "(-14.0, -178.0)",
+			"ok": false,
+			"position": "(-15.27374, 7.956319, -178.0301)",
+			"stage": "public_shore_walk"
+		}
+	],
+	"walk_frame_count": 831,
+	"walk_p95_ms": 18.757
+}

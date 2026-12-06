@@ -133,8 +133,9 @@ func mount_town() -> Dictionary:
 	town = TownScript.new()
 	town.name = "CoastalTown"
 	add_child(town)
-	town.setup(cottage, lighting, sample_bed_height, g23_town_enabled)
+	town.setup(cottage, lighting, _sample_existing_bed_height, g23_town_enabled)
 	town.mount_verge(cottage["node"], sample_bed_height)
+	town.mount_headland_trees(library)
 	if g23_town_enabled:
 		for group in town.production["retiredPanoramaGroups"]:
 			for node in cottage["node"].find_children(str(group) + "*", "MeshInstance3D", true, false):
@@ -162,6 +163,9 @@ func mount_town() -> Dictionary:
 		town.add_building_sign(instance_id, "海边咖啡馆" if building["role"] == "cafe" else "海边杂货铺",
 			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
 	town.mount_production_buildings()
+	for id in town.production_buildings:
+		var lot: Dictionary = town.production_buildings[id]
+		_mount_fixed_fixtures(lot.node, lot.spec.get("fixtures", []), id)
 	_configure_town_rain_shelter()
 	if _space_requested():
 		space_budget = SpaceBudget.new()
@@ -463,6 +467,11 @@ func _build_cottage_terrain_and_floor_colliders(bld_root: Node3D, def: Dictionar
 	bld_root.add_child(rbody)
 
 func sample_bed_height(wx: float, wz: float) -> float:
+	if is_instance_valid(town) and town.upland != null:
+		return town.supported_height(wx, wz)
+	return _sample_existing_bed_height(wx, wz)
+
+func _sample_existing_bed_height(wx: float, wz: float) -> float:
 	if g20_coast_enabled and reef_water != null and reef_water.g20_stream != null:
 		if wx > float(reef_water.survey["seamX"]) or wz < -71.0 or wz > 38.0:
 			return reef_water.g20_stream.sample_world_height(wx, wz)
@@ -1008,6 +1017,7 @@ func toggle_hearth() -> bool:
 func update_environment_effects(dt: float, camera_pos: Vector3) -> void:
 	if town != null:
 		town.update_transit(camera_pos)
+		town.update_production_interiors(camera_pos)
 	update_wind(dt)
 	# Follow camera smoothly for GPU 3D rain volume
 	if rain_drops_mat != null and is_instance_valid(rain_drops_mat):

@@ -31,10 +31,23 @@ func setup(scene_host: Node3D) -> void:
 	if residents is Dictionary and graph is Dictionary and verify_definitions(residents, graph):
 		available = true
 		if host.worlds.g23_town_enabled:
-			var extension: Dictionary = host.worlds.TownScript.production_definition()["residentExtension"]
+			var layout: Dictionary = host.worlds.TownScript.production_definition()
+			var extension: Dictionary = layout.residentExtension
 			var spec: Dictionary = specs[extension.id]
 			for at in extension.stops:
 				spec.route.append({"at": at})
+			for at in extension.townJoinPoints:
+				spec.route.append({"at": at})
+			var service: Dictionary = layout.buildings.filter(func(lot): return lot.id == extension.townService).front()
+			for road in layout.roads:
+				if road.id == extension.townRoute:
+					for at in road.points:
+						if float(at[2]) >= float(service.entry[2]):
+							spec.route.append({"at": at})
+					break
+			spec.route.append({"at": service.entry})
+			spec.route.append({"building": service.id, "local": [0.0, 0.06, 1.65]})
+			spec.route.append({"building": service.id, "local": service.residentMarker})
 			spec.activities[1] = extension.activity
 			spec["initialDistrictDwell"] = float(extension.initialDwellSeconds)
 	else:
