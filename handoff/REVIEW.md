@@ -1,7 +1,9 @@
 # G22 海上交通一期
 
-**READY_FOR_QA** · **PRODUCTION_GATE: HOLD**
+**独立 QA PARTIAL** · **PRODUCTION_GATE: READY_TO_ADVANCE**
 
-在 G20 候选海岸恢复原小艇。原生 Godot 输入从小屋走到码头，跨分块出海，停船潜捕，返回同艇并驶回栈桥。货仓 32 件可双向转移。独立进程、旧档、满仓、失败回滚和精确兑换契约已核查。开发跨区观察 59.87 FPS / P95 19.83 ms；两个正式 30 秒采样和人工音画由独立 QA 与负责人验证。
+BOAT-01～05 工程门禁均通过。独立 Godot 事件实跑出海、潜捕、返同艇、替代路线靠岸和两次游离挂卸。货仓、回滚、跨进程、旧档、精确兑换及 G18 隔离通过。晴天连续航行 94.53 m，59.80 FPS / P95 19.295 ms。雨夜带猫和自购投影灯，49.57 FPS / P95 21.801 ms。
 
-G21 保持 PARTIAL，已审泥蟹修复及证据已收口。候选入口使用单独存档，G18 默认隔离已验证。详见 [启动、回退、原始证据与门禁](TE-G22_RESUME.md)。
+人工音画与舒适度待负责人签收。历史抖动本轮未复现，维持 OPEN。退出 7 Texture RID / 23 ObjectDB 仍见于雨夜。等待 ChatGPT 最终技术外审与负责人裁决。[复测、回退、证据与门禁](TE-G22_RESUME.md)
+
+[第一次开发快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/bec35d5cffbfa6051180519a4cbee79b1bbe0079)

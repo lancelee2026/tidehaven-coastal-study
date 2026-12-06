@@ -70,7 +70,7 @@
 | G08-UI-01 | P2 | VERIFIED（G09） | G08 原生弹窗失败保留。G09 改为同 Canvas 的三档互斥按钮，实机鼠标 Low/Medium/High 均通过。保存 High、改到 Low 后 F9 恢复 High |
 | G08-ASSET-01 | P2 | OPEN | G08 资源收口。港区恢复资产约 16 MiB，超过 12 MiB 预登记。保留源材质，量化合图与压缩画质后复测 |
 | NPC-STORY | P1 | OPEN | G09 对话、行为与导航，G10 主线。依赖街区与公共状态 |
-| PLAY-TRANSPORT | P2 | OPEN | G22 候选恢复小艇交通，独立 QA 待核。自行车及后续海运沿用公共通行和输入预算 |
+| PLAY-TRANSPORT | P2 | OPEN | G22 小艇驾驶、挂卸、货仓与存档已通过独立工程门禁，人工驾驶舒适度待签收。自行车及后续海运沿用公共通行和输入预算 |
 | PLAY-MANAGEMENT | P2 | OPEN | 手工、经营与居所。依赖 G07 经济及独立内容授权 |
 | PLAY-COOP | P2 | OPEN | 可选双人陪伴。依赖单人核心验收、状态隔离和网络决策 |
 
@@ -222,3 +222,7 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 | G22-DOCK-HORIZON / WORLD | 开发 M4 Metal，栈桥朝船和远岸。返港两轮 JPEG 左缘可见远岸局部悬岩，根因 UNKNOWN，主路线连续通过。见 [返港截图](../handoff/screenshots/te-g22/04-return.jpg) | P2 / OPEN / 当前远景问题，G22 非阻断 | 世界布局批次。若切入可航区域出现地形破裂或路径受阻，重新分诊 |
 | G22-HULL-WATER-EDGE / ART | 开发 M4 Metal，靠泊时看木横座两侧，有细水线和局部亮边；艇内无整体浸水，含浪的完整动态观感待独立 QA。见 [返港截图](../handoff/screenshots/te-g22/04-return.jpg) | P3 / OPEN / G22 非阻断 | 船资产与水体接合集中打磨 |
 | G22-BOAT-AUDIO / AUDIO | T01 船只输入路径调用公共声音解锁，未发现专用历史合法音轨。G22 使用原公共海岸环境音，人工听感 NOT_RUN。见 [历史回查](../handoff/TE-G22_RESUME.md) | P2 / NOT_RUN（人工） / 基础驾驶反馈已交付 | 音频批次核对速度反馈、配乐及水花 |
+
+独立 M4 Metal QA 复见 `G22-DOCK-HORIZON` 远岸悬空岩块及两栋白色房体，检查的两条临港航线连续可通行。沿用 P2 / OPEN，触发实质通行破坏时重新分诊。 `G22-HULL-WATER-EDGE` 复见艇内细水线及近舷水线，动态样本通过下水及返船，未见持续严重穿模或整艇浸水。沿用 P3 / OPEN。`G22-BOAT-AUDIO` 人工听感继续 NOT_RUN。[返港原片](../handoff/screenshots/te-g22-qa/04-return.jpg) · [独立动态证据](../handoff/evidence/te-g22-qa/native-motion.mp4)
+
+`RENDER-JITTER-01` 代表路线 NOT_REPRODUCED，保留 OPEN / INTERMITTENT 和原暂不阻断例外。 `ENG-12` 雨夜退出复见 7 Texture RID / 23 ObjectDB，历史 FAIL / OPEN；两趟有限挂卸没有第二趟重复增长，长期增长 NOT_RUN。 `G21-RAIN-HEADROOM` G22 正式雨夜 P95 21.801 ms，原风险及历史失败数据保留。[独立 QA 接力](../handoff/TE-G22_RESUME.md)

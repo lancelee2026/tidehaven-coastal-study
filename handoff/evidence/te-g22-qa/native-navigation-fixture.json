@@ -1,0 +1,77 @@
+{
+	"checks": {
+		"clear_water_moves": {
+			"heave": 0.165362052807189,
+			"notice": "",
+			"ok": true,
+			"player": "(53.12067, 0.070867, 12.28229)",
+			"riding": true,
+			"ship": "(53.12067, -0.012, 12.28229)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.248507466616574,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"drive_resumes": {
+			"advanceM": 1.39812076091766,
+			"heave": 0.0199263400499599,
+			"notice": "",
+			"ok": true,
+			"player": "(53.28632, 0.066194, 12.55886)",
+			"riding": true,
+			"ship": "(53.28632, -0.012, 12.55886)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 2.76426225100311,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"missing_tile_blocks_w": {
+			"advanceM": 0.0,
+			"heave": 0.0501099359991349,
+			"notice": "海床尚未就绪 · 可沿已航行方向返回",
+			"ok": true,
+			"player": "(52.56791, -0.006813, 11.35943)",
+			"riding": true,
+			"ship": "(52.56791, -0.012, 11.35943)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"tile": "(0, 0)",
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"native_f9": {
+			"heave": -0.118981819236845,
+			"notice": "",
+			"ok": true,
+			"player": "(52.05919, -0.111135, 10.51006)",
+			"riding": true,
+			"ship": "(52.05919, -0.012, 10.51006)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"physical_bow_blocks_w": {
+			"advanceM": 0.0,
+			"heave": -0.092099067073041,
+			"independentRayHit": true,
+			"notice": "前方有障碍 · 请倒车或转舵",
+			"obstaclePosition": "(53.79084, 0.034, 13.40121)",
+			"ok": true,
+			"player": "(52.56791, -0.100106, 11.35943)",
+			"riding": true,
+			"ship": "(52.56791, -0.012, 11.35943)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		}
+	},
+	"pass": true,
+	"scope": "native input, isolated F9 save copy, synthetic obstacle and tile fault"
+}

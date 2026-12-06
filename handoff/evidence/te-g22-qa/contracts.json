@@ -1,0 +1,81 @@
+{
+  "scope": "isolated headless Godot contract fixtures; locations and inventory may be set by fixtures",
+  "runs": {
+    "restart": {
+      "checks": {
+        "exact_exchange_consumes_retrieved_item_once": true,
+        "full_bag_preserves_cargo_and_file": true,
+        "full_cargo_preserves_bag_and_file": true,
+        "mask_tracks_reloaded_moved_hull": true,
+        "missing_tile_blocks_before_movement": true,
+        "no_spend_from_cargo": true,
+        "physical_bow_obstacle_rejected": true,
+        "reject_bad_cargo_payload": true,
+        "reject_bad_rider_payload": true,
+        "reloaded": true,
+        "remount_same_state_one_instance": true,
+        "retrieved_item_counts_once": true,
+        "safe_neutral_riding_after_restart": true,
+        "same_id_pose_yaw_and_inventory": true,
+        "simulateRenameFail": true,
+        "simulateWriteFail": true,
+        "unmounted_only_instance": true
+      },
+      "mode": "restart",
+      "pass": true,
+      "scope": "headless contracts, fixture movement and inventory seeding"
+    },
+    "obstacle": {
+      "checks": {
+        "physical_bow_obstacle_rejected": true,
+        "reloaded": true
+      },
+      "mode": "obstacle",
+      "pass": true,
+      "scope": "headless contracts, fixture movement and inventory seeding"
+    },
+    "legacy": {
+      "checks": {
+        "legacy_default_berth": true,
+        "legacy_keeps_inventory_and_history": true
+      },
+      "mode": "legacy",
+      "pass": true,
+      "scope": "headless contracts, fixture movement and inventory seeding"
+    },
+    "default": {
+      "checks": {
+        "cannot_apply_g22_to_default": true,
+        "default_g18": true,
+        "default_payload_stays_old": true
+      },
+      "mode": "default",
+      "pass": true,
+      "scope": "headless contracts, fixture movement and inventory seeding"
+    }
+  },
+  "obstaclePhysics": {
+    "restart": [
+      {
+        "blockReason": "前方有障碍 · 请倒车或转舵",
+        "body": "(53.25129, 0.034, 12.50036)",
+        "clearReason": "",
+        "rayHitsObstacle": true
+      }
+    ],
+    "obstacle": [
+      {
+        "blockReason": "前方有障碍 · 请倒车或转舵",
+        "body": "(53.25129, 0.034, 12.50036)",
+        "clearReason": "",
+        "rayHitsObstacle": true
+      }
+    ],
+    "legacy": [],
+    "default": []
+  },
+  "nativeSourceSlotSha256": [
+    "62eb0c13f275b6f49df3c0ff70285f6a0b9cfb4b6d729ac2df23920770dfa1eb",
+    "62eb0c13f275b6f49df3c0ff70285f6a0b9cfb4b6d729ac2df23920770dfa1eb"
+  ]
+}

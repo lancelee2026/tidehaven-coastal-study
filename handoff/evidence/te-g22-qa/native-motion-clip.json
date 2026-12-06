@@ -1,0 +1,46 @@
+{
+	"checks": {
+		"clip_return": {
+			"heave": 0.133057126119489,
+			"notice": "",
+			"ok": true,
+			"player": "(56.31871, 0.132462, 17.62163)",
+			"riding": true,
+			"ship": "(56.31871, -0.012, 17.62163)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"clip_sailing": {
+			"heave": -0.0478319842240054,
+			"notice": "",
+			"ok": true,
+			"player": "(56.2838, -0.06483, 17.56334)",
+			"riding": true,
+			"ship": "(56.2838, -0.012, 17.56334)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.21015872864732,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		},
+		"clip_surface_exit": {
+			"heave": 0.0581444498580369,
+			"notice": "",
+			"ok": true,
+			"player": "(57.42535, -0.396, 17.01709)",
+			"riding": false,
+			"ship": "(56.31871, -0.012, 17.62163)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 1,
+			"windowFocused": true,
+			"yaw": 0.539651463714669
+		}
+	},
+	"frames": 115,
+	"framesPerSecond": 12,
+	"scope": "separate native capture via injected input after F9, no performance sampling"
+}
