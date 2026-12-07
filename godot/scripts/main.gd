@@ -168,6 +168,7 @@ func _ready() -> void:
 	worlds.g23_town_enabled = worlds.g22_boating_enabled and args.has("--g23-town")
 	worlds.g23_r01_enabled = worlds.g23_town_enabled and args.has("--g23-r01")
 	worlds.g24_coast_life_enabled = worlds.g23_r01_enabled and args.has("--g24-coast-life")
+	worlds.g25_sea_life_enabled = worlds.g24_coast_life_enabled and args.has("--g25-sea-life")
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -266,6 +267,8 @@ func request_game_exit() -> void:
 	_exit_requested = true
 	if worlds != null and worlds.coast_life != null and is_instance_valid(worlds.coast_life):
 		worlds.coast_life.stop_for_exit()
+	if worlds != null and worlds.sea_life != null and is_instance_valid(worlds.sea_life):
+		worlds.sea_life.stop_for_exit()
 	if is_instance_valid(audio_env):
 		await audio_env.stop_for_exit()
 	get_tree().quit()
@@ -450,6 +453,8 @@ func _process(delta: float) -> void:
 		)
 		if worlds.coast_life != null and is_instance_valid(worlds.coast_life):
 			worlds.coast_life.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
+		if worlds.sea_life != null and is_instance_valid(worlds.sea_life):
+			worlds.sea_life.update(delta, player.global_position, player.camera.global_position, indoors, water_mix)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -638,6 +643,8 @@ func _setup_life_ui() -> void:
 			cat_companion.set_audio_paused(life_ui.is_pause_menu_open())
 		if worlds != null and worlds.coast_life != null and is_instance_valid(worlds.coast_life):
 			worlds.coast_life.set_paused(life_ui.is_pause_menu_open())
+		if worlds != null and worlds.sea_life != null and is_instance_valid(worlds.sea_life):
+			worlds.sea_life.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)

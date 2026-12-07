@@ -46,6 +46,12 @@
 - **独立 QA 复现脚本**：`tools/godot/g24/{qa_shader_isolation.gd,qa_coast_functional.gd,qa_lifecycle_and_underwater.gd,qa_underwater_audio.gd,qa_fallback_matrix.gd,qa_performance.gd,qa_perf_runner.zsh}`。
 - **停止声明**：独立 QA 完成即停止，等待 ChatGPT 最终外审与负责人批准；不自行启动 G25、不重做公共渲染、不切换默认世界或正式发行。
 
+### QA-5. 最终外审与收口归档（2026-12-08）
+
+- **外审与批准**：ChatGPT 最终技术外审通过（`READY_TO_ADVANCE`，整体 `PARTIAL`），负责人已批准 G24 收口、Production First 2.0（`AGENTS.md` PF2.0）永久制度及启动 `TE-G25-SEA-LIFE-PRODUCTION`。
+- **归档锚点**：最终本地 HEAD `8443e8c87bdccc2d0b501f49b915422c2e9e477b` · 最终生产源码 `a97fb1de3069eb967e625a833cb46024134cae99` · [最终公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/d6bbbb3c623d2f6dce95182b695fd1dbf8794952)。
+- **保留项**：不重测、不启动 G24 修复轮；产品主观音画、Windows 与原生分辨率保持 `NOT_RUN`；`G24-COAST-LIFE-AV`、`ENG-12`、`RENDER-JITTER-01`、`OUT-05` 及全部历史未完成能力原样保留。
+
 ---
 
 ## 开发阶段记录（第一次交接存档）

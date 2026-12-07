@@ -1,3 +1,15 @@
+# TE-G25-SEA-LIFE-PRODUCTION · 海洋生命与水下自然观察一期开发交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**
+
+分支 `te-g25/sea-life-production`，工作树 `HS09-TE-G20`（基于冻结 G24 最终本地检查点 `8443e8c87bdccc2d0b501f49b915422c2e9e477b` / 公开快照 `d6bbbb3c623d2f6dce95182b695fd1dbf8794952`；PF2.0 纯文档检查点 `3547ace7917582c4f11de439a0f12a0cbdc43572`）。最终被测生产源码 `cf67c96282bbc1a12e3ed7907d1a928015a133d4`，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **4 类历史 CC0/原创海洋生命实装（`--g25-sea-life`）**：全部从冻结 `bluetime@72c124f6` 复核并离线提取，复用既有 `reef_optics.gdshaderinc` 透射/焦散与 `CoastWorldStream` 床高/礁岩轮廓，零改写全局海床与存档结构。(1) **2 只海龟**（Grab3D CC0-1.0，GPU 4 鳍完整划水滑行周期 + 床面/水面净空 + 近身轻柔避让）；(2) **2 只普通章鱼**（Innerscene CC0-1.0，`resting→alert→retreating→sheltered→returning` 五态 + 物理探针绕岩寻庇 + 原版 `chromatophores` 伪装变色 + 8 腕呼吸尾流）；(3) **14 株泡尖海葵**（项目原创程序双配色 89 触手，14/14 射线贴岩法线对齐 + Near/Far LOD + GPU 水流摆动）；(4) **3 处斑点花园鳗群落 / 28 只**（项目原创程序鳗体与沙洞口 + CC0 斑点纹理 + 潜水员接近缩洞、远离渐进探出）。[许可与指纹](../godot/assets/reef/g25_sea_life_licenses.json) · [海龟图](screenshots/te-g25/04-sea-turtle-glide.jpg) · [章鱼图](screenshots/te-g25/03-common-octopus-reef.jpg) · [海葵图](screenshots/te-g25/02-sea-anemones-reef.jpg) · [花园鳗图](screenshots/te-g25/01-garden-eels-exposed.jpg) · [12 s 720p 动态短片](evidence/te-g25/sea-life-dynamic.mp4)
+- **L1 最小原生自测与回退隔离全通**：M4 Metal 1080p Medium FSR2 0.77 原生键鼠从小屋走出→沙滩下潜→依次验证四类物种行为→游回上岸全通；15.72 s 浅礁短性能观察 **`58.9 FPS / P95 20.47 ms`**（明确标注非正式 30 s QA 门禁）；室内/离水/盐风街远距自动挂起零绘制，返回水下零重复；移除 `--g25-sea-life` 干净回退 G24 与 G18，零存档污染。[原生自测报告](evidence/te-g25/dev-verify-summary.json) · [短观察帧时](evidence/te-g25/dev-reef-short-frames.json.gz)
+- **未测与继承**：按 PF2.0 `L1` 不默认启动独立 QA（`DEFERRED_TO_MILESTONE`）；继承 G24 3×30 s 正式性能、双趟生命周期、G23-R01 通行与 G22 航行有效证据；负责人主观音画、Windows 及原生分辨率仍 `NOT_RUN`；保留全部历史质量待办与未完成路线，未启动 G26。[完整接力与试玩命令](TE-G25_RESUME.md)
+
+---
+
 # TE-G24-COAST-LIFE · 独立 QA 交接
 
 **独立 QA PARTIAL（工程门禁 COAST-01～05 全部 PASS，建议工程门禁 READY_TO_ADVANCE；产品门禁 HOLD 待负责人实机音画签收）· 等待 ChatGPT 最终外审与负责人批准**

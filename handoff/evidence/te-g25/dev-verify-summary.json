@@ -1,0 +1,368 @@
+{
+  "checks": {
+    "clipFramesCaptured": 180,
+    "indoorStartupSuspended": true,
+    "indoorStatus": {
+      "aboveWaterHidden": true,
+      "anemones": {
+        "mounted": 14,
+        "nearLod": 0,
+        "rayGrounded": 14,
+        "visible": 0
+      },
+      "budgetActive": false,
+      "cameraDistM": 47.9,
+      "enabled": true,
+      "gardenEels": {
+        "everReemerged": 0,
+        "everRetracted": 0,
+        "exposed": 28,
+        "maxExposure": 1.0,
+        "minExposure": 1.0,
+        "mounted": 28,
+        "retracted": 0,
+        "visibleInstances": 0
+      },
+      "octopuses": {
+        "items": [
+          {
+            "camouflage": 0.26,
+            "glide": 0.0,
+            "id": "octopus_east_alcove",
+            "pos": [
+              43.9,
+              -3.1,
+              6.9
+            ],
+            "retreats": 0,
+            "returns": 0,
+            "state": "resting",
+            "statesVisited": [
+              "resting"
+            ],
+            "visible": false
+          },
+          {
+            "camouflage": 0.26,
+            "glide": 0.0,
+            "id": "octopus_south_ledge",
+            "pos": [
+              42.4,
+              -2.92,
+              15.8
+            ],
+            "retreats": 0,
+            "returns": 0,
+            "state": "resting",
+            "statesVisited": [
+              "resting"
+            ],
+            "visible": false
+          }
+        ],
+        "mounted": 2,
+        "visible": 0
+      },
+      "outcropClusters": 3,
+      "paused": false,
+      "simTimeS": 0.0,
+      "turtles": {
+        "items": [
+          {
+            "bedClearanceM": 1.44,
+            "cycle": 0.53,
+            "id": "turtle_shallow_cruiser",
+            "pos": [
+              41.65,
+              -1.52,
+              15.0
+            ],
+            "surfaceClearanceM": 1.56,
+            "visible": false
+          },
+          {
+            "bedClearanceM": 2.28,
+            "cycle": 3.79,
+            "id": "turtle_dropoff_glider",
+            "pos": [
+              51.55,
+              -2.41,
+              4.93
+            ],
+            "surfaceClearanceM": 2.44,
+            "visible": false
+          }
+        ],
+        "mounted": 2,
+        "visible": 0
+      },
+      "visibleInTree": false
+    },
+    "nativeReturnToShore": true,
+    "nativeWalkAndDiveEntry": true,
+    "shoreDrySuspended": true,
+    "underwaterActive": true
+  },
+  "input": "native Godot keyboard/mouse event injection (g20/qa.gd damped aim)",
+  "ok": true,
+  "output": "(1920, 1080)",
+  "qaLevel": "L1",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "development",
+  "scale": 0.769999980926514,
+  "shortPerfObservation": {
+    "avgFps": 58.9,
+    "avgMs": 16.97,
+    "drawnFrames": 926,
+    "durationS": 15.72,
+    "g25StatusAtEnd": {
+      "aboveWaterHidden": false,
+      "anemones": {
+        "mounted": 14,
+        "nearLod": 11,
+        "rayGrounded": 14,
+        "visible": 14
+      },
+      "budgetActive": true,
+      "cameraDistM": 7.2,
+      "enabled": true,
+      "gardenEels": {
+        "everReemerged": 18,
+        "everRetracted": 18,
+        "exposed": 24,
+        "maxExposure": 1.0,
+        "minExposure": 0.0,
+        "mounted": 28,
+        "retracted": 4,
+        "visibleInstances": 24
+      },
+      "octopuses": {
+        "items": [
+          {
+            "camouflage": 0.98,
+            "glide": 0.0,
+            "id": "octopus_east_alcove",
+            "pos": [
+              48.22,
+              -3.01,
+              9.67
+            ],
+            "retreats": 1,
+            "returns": 0,
+            "state": "sheltered",
+            "statesVisited": [
+              "resting",
+              "alert",
+              "retreating",
+              "sheltered",
+              "returning"
+            ],
+            "visible": true
+          },
+          {
+            "camouflage": 0.48,
+            "glide": 0.08,
+            "id": "octopus_south_ledge",
+            "pos": [
+              43.12,
+              -2.91,
+              16.59
+            ],
+            "retreats": 1,
+            "returns": 0,
+            "state": "returning",
+            "statesVisited": [
+              "resting",
+              "alert",
+              "retreating",
+              "sheltered",
+              "returning"
+            ],
+            "visible": true
+          }
+        ],
+        "mounted": 2,
+        "visible": 2
+      },
+      "outcropClusters": 3,
+      "paused": false,
+      "simTimeS": 64.18,
+      "turtles": {
+        "items": [
+          {
+            "bedClearanceM": 1.52,
+            "cycle": 39.68,
+            "id": "turtle_shallow_cruiser",
+            "pos": [
+              37.2,
+              -1.58,
+              3.03
+            ],
+            "surfaceClearanceM": 1.62,
+            "visible": true
+          },
+          {
+            "bedClearanceM": 15.32,
+            "cycle": 42.81,
+            "id": "turtle_dropoff_glider",
+            "pos": [
+              55.69,
+              -6.5,
+              19.89
+            ],
+            "surfaceClearanceM": 6.54,
+            "visible": true
+          }
+        ],
+        "mounted": 2,
+        "visible": 2
+      },
+      "visibleInTree": true
+    },
+    "label": "DEVELOPMENT_SHORT_REEF_OBSERVATION_NOT_FORMAL_30S_QA",
+    "maxMs": 32.74,
+    "p95Ms": 20.47,
+    "p99Ms": 23.12,
+    "samples": 925
+  },
+  "species": {
+    "anemones": {
+      "allRayGrounded": true,
+      "nearLodTriggered": true,
+      "status": {
+        "mounted": 14,
+        "nearLod": 6,
+        "rayGrounded": 14,
+        "visible": 14
+      }
+    },
+    "commonOctopus": {
+      "afterApproach": {
+        "camouflage": 0.44,
+        "glide": 1.0,
+        "id": "octopus_east_alcove",
+        "pos": [
+          44.31,
+          -2.88,
+          9.76
+        ],
+        "retreats": 1,
+        "returns": 0,
+        "state": "retreating",
+        "statesVisited": [
+          "resting",
+          "alert",
+          "retreating"
+        ],
+        "visible": true
+      },
+      "afterRetreat": {
+        "camouflage": 0.98,
+        "glide": 0.0,
+        "id": "octopus_east_alcove",
+        "pos": [
+          48.17,
+          -3.0,
+          9.78
+        ],
+        "retreats": 1,
+        "returns": 0,
+        "state": "returning",
+        "statesVisited": [
+          "resting",
+          "alert",
+          "retreating",
+          "sheltered",
+          "returning"
+        ],
+        "visible": true
+      },
+      "restingSample": {
+        "camouflage": 0.26,
+        "glide": 0.0,
+        "id": "octopus_east_alcove",
+        "pos": [
+          43.9,
+          -3.1,
+          6.9
+        ],
+        "retreats": 0,
+        "returns": 0,
+        "state": "resting",
+        "statesVisited": [
+          "resting"
+        ],
+        "visible": true
+      },
+      "visitedAlert": true,
+      "visitedRetreating": true,
+      "visitedReturning": true,
+      "visitedSheltered": true
+    },
+    "gardenEels": {
+      "afterRetreat": {
+        "everReemerged": 8,
+        "everRetracted": 10,
+        "exposed": 26,
+        "maxExposure": 1.0,
+        "minExposure": 0.0,
+        "mounted": 28,
+        "retracted": 2,
+        "visibleInstances": 26
+      },
+      "beforeApproach": {
+        "everReemerged": 0,
+        "everRetracted": 0,
+        "exposed": 28,
+        "maxExposure": 1.0,
+        "minExposure": 1.0,
+        "mounted": 28,
+        "retracted": 0,
+        "visibleInstances": 28
+      },
+      "duringApproach": {
+        "everReemerged": 0,
+        "everRetracted": 10,
+        "exposed": 18,
+        "maxExposure": 1.0,
+        "minExposure": 0.0,
+        "mounted": 28,
+        "retracted": 10,
+        "visibleInstances": 18
+      },
+      "reemergedAfterRetreat": true,
+      "retractedOnApproach": true
+    },
+    "seaTurtle": {
+      "bedClearanceOk": true,
+      "cycleAdvanced": true,
+      "sample0": {
+        "bedClearanceM": 1.38,
+        "cycle": 21.12,
+        "id": "turtle_shallow_cruiser",
+        "pos": [
+          37.28,
+          -1.53,
+          14.95
+        ],
+        "surfaceClearanceM": 1.56,
+        "visible": true
+      },
+      "sample1": {
+        "bedClearanceM": 1.36,
+        "cycle": 22.84,
+        "id": "turtle_shallow_cruiser",
+        "pos": [
+          35.72,
+          -1.59,
+          13.45
+        ],
+        "surfaceClearanceM": 1.62,
+        "visible": true
+      },
+      "surfaceClearanceOk": true
+    }
+  },
+  "stage": "TE-G25-SEA-LIFE-PRODUCTION"
+}

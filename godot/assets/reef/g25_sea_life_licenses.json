@@ -1,0 +1,140 @@
+{
+  "phase": "TE-G25-SEA-LIFE-PRODUCTION",
+  "sourceRepo": "lancelee2026/bluetime",
+  "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+  "species": {
+    "sea_turtle": {
+      "license": "CC0-1.0",
+      "creator": "Grab3D (https://grab3d.com/models/animals/sea-turtle/)",
+      "sourcePaths": [
+        "apps/blue-hour/studies/reef-canyon/assets.ts (turtleArt)",
+        "apps/blue-hour/public/assets/textures/turtle.jpg",
+        "apps/blue-hour/studies/reef-canyon/turtle-swim.ts"
+      ],
+      "assets": {
+        "glb": {
+          "bytes": 668040,
+          "sha256": "a0c804ecfcb8c750d001fc4c3732697243f5d937cb2209b5f7ed5db23582e45f",
+          "nodes": {
+            "SeaTurtle": {
+              "vertices": 12413,
+              "triangles": 11839,
+              "min": [
+                -1.5957,
+                -0.3107,
+                -1.3453
+              ],
+              "max": [
+                1.5938,
+                0.7371,
+                1.3474
+              ]
+            }
+          },
+          "frontFlipperVerts": 4724,
+          "rearFlipperVerts": 1415
+        },
+        "albedo": {
+          "file": "turtle_albedo_cc0.webp",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 313382,
+          "sha256": "83040b242018ac96c3f6ee4248d27fbdc16a80e0a79f8eec750cc928f343dc0d",
+          "sourceSha256": "c56c374694f0a3e86b573e4e35dfc0cb27dbe4882e8df9c834f8c9c067322706"
+        }
+      }
+    },
+    "common_octopus": {
+      "license": "CC0-1.0",
+      "creator": "Innerscene (Common octopus)",
+      "sourcePaths": [
+        "apps/blue-hour/studies/reef-canyon/octopus-asset.ts",
+        "apps/blue-hour/studies/reef-canyon/OCTOPUS_ASSET.json",
+        "apps/blue-hour/studies/reef-canyon/octopus.ts"
+      ],
+      "assets": {
+        "bytes": 280472,
+        "sha256": "d04c2216557fa977ee83a68aa287cf0b93f7ea83679faf938e4256cca4cad48d",
+        "nodes": {
+          "OctopusSkin": {
+            "vertices": 3852,
+            "triangles": 7700,
+            "min": [
+              -0.6647,
+              0.002,
+              -0.6064
+            ],
+            "max": [
+              0.6647,
+              0.2776,
+              0.7696
+            ]
+          },
+          "OctopusFeatures": {
+            "vertices": 320,
+            "triangles": 620,
+            "min": [
+              -0.1127,
+              0.0736,
+              0.0466
+            ],
+            "max": [
+              0.0923,
+              0.1587,
+              0.0945
+            ]
+          }
+        },
+        "armBoundVerts": 2914,
+        "sourceMeta": {
+          "title": "Common octopus",
+          "creator": "Innerscene",
+          "source": "https://www.innerscene.com/tools/library/3d-parts/common-octopus-4f346789",
+          "download": "https://www.innerscene.com/api/library/common-octopus-4f346789/download",
+          "license": "CC0-1.0",
+          "sha256": "0a47e43bdaecb497075f2a88e024de5a0effc8bb6fd26c0a31a6b73d7d89802d"
+        }
+      }
+    },
+    "bubble_tip_anemone": {
+      "license": "CC0-1.0 (project-original procedural geometry)",
+      "creator": "Blue Hour / Tidehaven project original",
+      "sourcePaths": [
+        "apps/blue-hour/studies/reef-canyon/anemones.ts"
+      ],
+      "notes": "Generated procedurally at runtime in godot/scripts/reef_g25_life.gd (pedal column, folded oral disc, 89 bulb-tipped tentacles, 2 palettes, GPU sway)."
+    },
+    "spotted_garden_eel": {
+      "license": "CC0-1.0 (project-original procedural geometry & texture)",
+      "creator": "Blue Hour / Tidehaven project original",
+      "sourcePaths": [
+        "apps/blue-hour/studies/reef-canyon/reef-discoveries.ts",
+        "apps/blue-hour/studies/reef-canyon/authoring/make-eel-texture.py",
+        "apps/blue-hour/studies/reef-canyon/wildlife-textures/eel-color.jpg",
+        "apps/blue-hour/studies/reef-canyon/wildlife-textures/eel-normal.jpg"
+      ],
+      "assets": {
+        "eel_color_cc0.webp": {
+          "size": [
+            256,
+            1024
+          ],
+          "bytes": 13450,
+          "sha256": "d74659aa1a4e6be8b8fbe8f09653fe551d16c3f3dc5ccb2aff8227d32af83ad9",
+          "sourceSha256": "3d53085bf60cd52e695007c42281523844ecc3732190dd171c47d04d550c9c95"
+        },
+        "eel_normal_cc0.webp": {
+          "size": [
+            256,
+            1024
+          ],
+          "bytes": 4388,
+          "sha256": "018c41afa23fe508ca78499fbb36854c273473debae2103bf88145019cfdb873",
+          "sourceSha256": "d17a0228752e5a2d6b25461163e6d199fb6a89f6fe7f4b0a9a61cbf54630a2f8"
+        }
+      }
+    }
+  }
+}

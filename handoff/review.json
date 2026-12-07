@@ -667,5 +667,64 @@
       "handoff/screenshots/te-g24-qa/04-boat-waterline-coast.jpg"
     ],
     "resume": "handoff/TE-G24_RESUME.md"
+  },
+  "teG25SeaLifeDev": {
+    "task": "TE-G25-SEA-LIFE-PRODUCTION",
+    "governance": "Production First 2.0",
+    "role": "development",
+    "devGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_MILESTONE",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "readyForReview": true,
+    "branch": "te-g25/sea-life-production",
+    "worktree": "HS09-TE-G20",
+    "baselineG24LocalHead": "8443e8c87bdccc2d0b501f49b915422c2e9e477b",
+    "baselineG24PublicSnapshot": "d6bbbb3c623d2f6dce95182b695fd1dbf8794952",
+    "pf20DocsCheckpoint": "3547ace7917582c4f11de439a0f12a0cbdc43572",
+    "productionSourceCommit": "cf67c96282bbc1a12e3ed7907d1a928015a133d4",
+    "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080",
+    "playtestOptIn": "--world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallback": {
+      "G24": "remove --g25-sea-life",
+      "G18": "remove all candidate flags (--g20-coast..--g25-sea-life)"
+    },
+    "speciesImplemented": {
+      "seaTurtles": { "mounted": 2, "license": "CC0-1.0 (Grab3D via bluetime@72c124f6)", "verified": true },
+      "commonOctopuses": { "mounted": 2, "license": "CC0-1.0 (Innerscene via bluetime@72c124f6)", "statesVerified": ["resting", "alert", "retreating", "sheltered", "returning"] },
+      "bubbleTipAnemones": { "mounted": 14, "rayGrounded": 14, "palettes": 2, "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)" },
+      "spottedGardenEels": { "colonies": 3, "mounted": 28, "retractedAndReemerged": true, "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)" }
+    },
+    "shortPerfObservation": {
+      "label": "DEVELOPMENT_SHORT_REEF_OBSERVATION_NOT_FORMAL_30S_QA",
+      "durationS": 15.72,
+      "drawnFrames": 926,
+      "avgFps": 58.9,
+      "avgMs": 16.97,
+      "p95Ms": 20.47,
+      "p99Ms": 23.13,
+      "maxMs": 32.67
+    },
+    "notRun": [
+      "independentQA (PF2.0 L1 DEFERRED_TO_MILESTONE)",
+      "formal3x30sQAPerfMatrix",
+      "humanAudioVisualSignoff",
+      "windowsAndNative100Scale"
+    ],
+    "evidence": {
+      "dev-verify-summary.json": "handoff/evidence/te-g25/dev-verify-summary.json",
+      "dev-reef-short-frames.json.gz": "handoff/evidence/te-g25/dev-reef-short-frames.json.gz",
+      "sea-life-dynamic.mp4": "handoff/evidence/te-g25/sea-life-dynamic.mp4",
+      "g25_sea_life_licenses.json": "godot/assets/reef/g25_sea_life_licenses.json"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g25/01-garden-eels-exposed.jpg",
+      "handoff/screenshots/te-g25/02-sea-anemones-reef.jpg",
+      "handoff/screenshots/te-g25/03-common-octopus-reef.jpg",
+      "handoff/screenshots/te-g25/04-sea-turtle-glide.jpg"
+    ],
+    "resume": "handoff/TE-G25_RESUME.md"
   }
 }
