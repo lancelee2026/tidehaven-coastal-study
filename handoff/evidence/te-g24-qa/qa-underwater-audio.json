@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "surface": {
+    "g24SwellDb": -10.2,
+    "g24SwellPlaying": true,
+    "outdoorBusDb": -0.1,
+    "outdoorLowpassHz": 17781.0,
+    "waterMix": 0.0
+  },
+  "underwater": {
+    "g24GullAudioPlaying": false,
+    "g24SwellDb": -80.0,
+    "g24SwellPlaying": false,
+    "legacyOceanSurfDb": -7.5,
+    "ok": true,
+    "outdoorBusDb": -23.0,
+    "outdoorLowpassHz": 460.0,
+    "peakWaterMix": 1.0,
+    "waterMix": 1.0
+  }
+}

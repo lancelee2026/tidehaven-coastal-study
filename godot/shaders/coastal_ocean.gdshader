@@ -184,11 +184,13 @@ void fragment() {
 	float daylight_crests = wind_crest * 0.045 * smoothstep(0.42, 1.8, depth);
 	float foam = mix(detail * (daylight_break + daylight_wash) + daylight_crests, storm_foam, storm);
 
+	float g24_local_mask = 0.0;
 	if (g24_surf_enabled) {
 		// Bounded home-cove spatial feather: zero effect on far sea or unrelated coastlines.
 		float bx = smoothstep(g24_cove_bounds.x, g24_cove_bounds.x + 6.0, p.x) * (1.0 - smoothstep(g24_cove_bounds.z - 6.0, g24_cove_bounds.z, p.x));
 		float bz = smoothstep(g24_cove_bounds.y, g24_cove_bounds.y + 6.0, p.y) * (1.0 - smoothstep(g24_cove_bounds.w - 6.0, g24_cove_bounds.w, p.y));
 		float cove_mask = bx * bz * detail;
+		g24_local_mask = cove_mask;
 		if (cove_mask > 0.001) {
 			float t_surf = boat_wave_clock_enabled ? boat_wave_clock : TIME;
 			// Natural multi-set swell cadence so surf surges and ebbs organically rather than a static band.
@@ -213,10 +215,13 @@ void fragment() {
 	}
 
 	vec3 foam_col = mix(vec3(0.76, 0.81, 0.80), vec3(0.14, 0.18, 0.21), storm);
-	if (g24_surf_enabled) {
-		foam_col = mix(vec3(0.83, 0.87, 0.86), vec3(0.16, 0.20, 0.23), storm);
+	float foam_cap = 0.82;
+	if (g24_local_mask > 0.0) {
+		vec3 g24_foam_col = mix(vec3(0.83, 0.87, 0.86), vec3(0.16, 0.20, 0.23), storm);
+		foam_col = mix(foam_col, g24_foam_col, g24_local_mask);
+		foam_cap = mix(0.82, 0.86, g24_local_mask);
 	}
-	color = mix(color, foam_col, min(0.86, foam));
+	color = mix(color, foam_col, min(foam_cap, foam));
 
 	float haze = 1.0 - exp(-fog_extinction * dist);
 	color = mix(color, fog_color, clamp(haze, 0.0, 0.92));

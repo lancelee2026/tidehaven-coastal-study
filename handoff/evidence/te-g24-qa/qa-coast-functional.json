@@ -1,0 +1,1051 @@
+{
+  "coast01": {
+    "foragingPickup": {
+      "countAfter": 1,
+      "countBefore": 0,
+      "coveSpotsCount": 12,
+      "itemId": "shell_scallop",
+      "pickupOk": true,
+      "shellValueAfter": 1,
+      "shellValueBefore": 0,
+      "targetId": "cove_scallop_02"
+    },
+    "grassCount": 13,
+    "maxGrassAboveGroundM": 0.0,
+    "maxRockBottomAboveGroundM": 0.0,
+    "rockCollisionsCount": 7,
+    "rocksAudit": [
+      {
+        "aabbMinY": -0.1,
+        "bottomMinusGroundM": -0.29,
+        "groundY": 0.19,
+        "name": "G24Rock_south_cove_ledge_01",
+        "pos": [
+          5.6,
+          -0.09,
+          16.4
+        ]
+      },
+      {
+        "aabbMinY": -0.17,
+        "bottomMinusGroundM": -0.24,
+        "groundY": 0.07,
+        "name": "G24Rock_south_cove_boulder_01",
+        "pos": [
+          7.1,
+          -0.17,
+          18.2
+        ]
+      },
+      {
+        "aabbMinY": 0.69,
+        "bottomMinusGroundM": -0.22,
+        "groundY": 0.91,
+        "name": "G24Rock_south_cove_boulder_02",
+        "pos": [
+          4.4,
+          0.69,
+          18.9
+        ]
+      },
+      {
+        "aabbMinY": -0.22,
+        "bottomMinusGroundM": -0.31,
+        "groundY": 0.08,
+        "name": "G24Rock_south_cove_ledge_02",
+        "pos": [
+          7.9,
+          -0.22,
+          20.6
+        ]
+      },
+      {
+        "aabbMinY": 0.46,
+        "bottomMinusGroundM": -0.36,
+        "groundY": 0.81,
+        "name": "G24Rock_north_berm_boulder_01",
+        "pos": [
+          8.4,
+          0.45,
+          -10.2
+        ]
+      },
+      {
+        "aabbMinY": 0.0,
+        "bottomMinusGroundM": -0.44,
+        "groundY": 0.44,
+        "name": "G24Rock_north_berm_ledge_01",
+        "pos": [
+          8.7,
+          0.0,
+          -14.8
+        ]
+      },
+      {
+        "aabbMinY": 0.02,
+        "bottomMinusGroundM": -0.36,
+        "groundY": 0.38,
+        "name": "G24Rock_north_berm_boulder_02",
+        "pos": [
+          8.9,
+          0.02,
+          -17.4
+        ]
+      }
+    ],
+    "rocksCount": 7,
+    "walkOk": true
+  },
+  "coast02": {
+    "pauseBudget": {
+      "clPaused": true,
+      "gullStreamPaused": false,
+      "ok": true,
+      "resumedClPaused": false,
+      "resumedSwellStreamPaused": false,
+      "swellStreamPaused": true
+    },
+    "perchedLifecycle": {
+      "flushed": true,
+      "landedBack": true,
+      "perchedInit": true,
+      "returned": true,
+      "trace": [
+        {
+          "phase": "init",
+          "state": "perched",
+          "y": 0.9
+        },
+        {
+          "phase": "after_approach",
+          "state": "fleeing",
+          "y": 8.7
+        },
+        {
+          "elapsedS": 5.3,
+          "phase": "returning",
+          "y": 10.68
+        },
+        {
+          "elapsedS": 8.5,
+          "landingErrorM": 0.001,
+          "phase": "landed"
+        }
+      ]
+    },
+    "soaringAudit": {
+      "count": 4,
+      "gullCallsPlayedSoFar": 2,
+      "maxDisplacementM": 35.31,
+      "minCameraDistM": 13.45,
+      "minGroundClearanceM": 9.75,
+      "minRoofClearanceM": "not_over_roof",
+      "wingArticulated": true,
+      "wingInnerRollRangeRad": [
+        -0.63,
+        0.528
+      ],
+      "wingOuterRollRangeRad": [
+        -0.34,
+        0.62
+      ]
+    },
+    "weatherBudget": {
+      "dayResumedBirdsVisible": 5,
+      "nightBirdsVisible": 0,
+      "nightGullAudioPlaying": false,
+      "nightWeather": "night",
+      "ok": true,
+      "overcastBirdsVisible": 5,
+      "overcastWeather": "overcast"
+    }
+  },
+  "coast03": {
+    "audioIndoorClosed": {
+      "frontDoorOpen": false,
+      "g24GullAudioPlaying": true,
+      "g24GullCallsPlayed": 1,
+      "g24SurfAudioPoint": [
+        6.22,
+        0.38,
+        4.3
+      ],
+      "g24SwellDb": -9.7,
+      "g24SwellPlaying": true,
+      "isIndoors": true,
+      "legacyOceanSurfDb": -7.5,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": -11.5,
+      "outdoorLowpassHz": 641.0,
+      "seaWindowOpen": false,
+      "waterMix": 0.0
+    },
+    "audioIndoorSeaWindowOpen": {
+      "frontDoorOpen": false,
+      "g24GullAudioPlaying": true,
+      "g24GullCallsPlayed": 1,
+      "g24SurfAudioPoint": [
+        7.0,
+        0.38,
+        2.5
+      ],
+      "g24SwellDb": -10.2,
+      "g24SwellPlaying": true,
+      "isIndoors": true,
+      "legacyOceanSurfDb": -7.5,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": -6.7,
+      "outdoorLowpassHz": 3697.0,
+      "seaWindowOpen": true,
+      "waterMix": 0.0
+    },
+    "audioOutdoorCove": {
+      "frontDoorOpen": true,
+      "g24GullAudioPlaying": false,
+      "g24GullCallsPlayed": 1,
+      "g24SurfAudioPoint": [
+        4.46,
+        0.38,
+        9.99
+      ],
+      "g24SwellDb": -9.9,
+      "g24SwellPlaying": true,
+      "isIndoors": false,
+      "legacyOceanSurfDb": -7.5,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": 0.0,
+      "outdoorLowpassHz": 18000.0,
+      "seaWindowOpen": false,
+      "waterMix": 0.0
+    },
+    "audioOvercast": {
+      "frontDoorOpen": true,
+      "g24GullAudioPlaying": true,
+      "g24GullCallsPlayed": 3,
+      "g24SurfAudioPoint": [
+        4.45,
+        0.38,
+        9.69
+      ],
+      "g24SwellDb": -8.4,
+      "g24SwellPlaying": true,
+      "isIndoors": false,
+      "legacyOceanSurfDb": -6.0,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": 0.0,
+      "outdoorLowpassHz": 18000.0,
+      "seaWindowOpen": false,
+      "waterMix": 0.0
+    },
+    "audioRainNight": {
+      "frontDoorOpen": true,
+      "g24GullAudioPlaying": false,
+      "g24GullCallsPlayed": 3,
+      "g24SurfAudioPoint": [
+        4.45,
+        0.38,
+        9.69
+      ],
+      "g24SwellDb": -6.2,
+      "g24SwellPlaying": true,
+      "isIndoors": false,
+      "legacyOceanSurfDb": -4.2,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": 0.0,
+      "outdoorLowpassHz": 18000.0,
+      "seaWindowOpen": false,
+      "waterMix": 0.0
+    },
+    "audioUnderwater": {
+      "frontDoorOpen": true,
+      "g24GullAudioPlaying": false,
+      "g24GullCallsPlayed": 6,
+      "g24SurfAudioPoint": [
+        5.96,
+        0.38,
+        4.9
+      ],
+      "g24SwellDb": -10.8,
+      "g24SwellPlaying": true,
+      "isIndoors": false,
+      "legacyOceanSurfDb": -7.5,
+      "legacyOceanSurfPlaying": true,
+      "outdoorBusDb": -5.5,
+      "outdoorLowpassHz": 13833.0,
+      "peakWaterMix": 0.24,
+      "seaWindowOpen": false,
+      "waterMix": 0.24
+    }
+  },
+  "coast04": {
+    "boatCycle": {
+      "boarded": true,
+      "disembarked": true,
+      "driveDistM": 13.11,
+      "mounted": true,
+      "ok": true,
+      "returnBerthErrM": 0.09
+    },
+    "nativeF5F9": {
+      "g24PollutionKeys": [],
+      "noG24Pollution": true,
+      "ok": true,
+      "saveExists": true,
+      "seabirdsAfterF9": 5,
+      "shellValueAfterF9": 1,
+      "townLayout": "g23-r01-v1"
+    }
+  },
+  "input": "native Godot keyboard/mouse event injection (g20/qa.gd damped aim)",
+  "ok": true,
+  "output": "(1920, 1080)",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "independentQA",
+  "routeSteps": [
+    {
+      "goal": [
+        -6.51000022888184,
+        -1.14999997615814
+      ],
+      "grounded": true,
+      "leg": "close_door_setup",
+      "ok": true,
+      "pos": [
+        -6.39,
+        2.68,
+        -1.17
+      ]
+    },
+    {
+      "goal": [
+        -1.64999997615814,
+        -2.15000009536743
+      ],
+      "grounded": true,
+      "leg": "to_sea_window",
+      "ok": true,
+      "pos": [
+        -2.07,
+        2.68,
+        -2.04
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        -1.14999997615814
+      ],
+      "grounded": true,
+      "leg": "to_front_door",
+      "ok": true,
+      "pos": [
+        -6.43,
+        2.68,
+        -1.18
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        1.54999995231628
+      ],
+      "grounded": true,
+      "leg": "cottage_to_cove",
+      "ok": true,
+      "pos": [
+        -6.5,
+        2.68,
+        1.19
+      ]
+    },
+    {
+      "goal": [
+        -6.55000019073486,
+        4.15000009536743
+      ],
+      "grounded": true,
+      "leg": "cottage_to_cove",
+      "ok": true,
+      "pos": [
+        -6.56,
+        2.43,
+        4.02
+      ]
+    },
+    {
+      "goal": [
+        -4.19999980926514,
+        6.40000009536743
+      ],
+      "grounded": true,
+      "leg": "cottage_to_cove",
+      "ok": true,
+      "pos": [
+        -4.5,
+        2.38,
+        6.12
+      ]
+    },
+    {
+      "goal": [
+        -1.20000004768372,
+        8.80000019073486
+      ],
+      "grounded": true,
+      "leg": "cottage_to_cove",
+      "ok": true,
+      "pos": [
+        -1.53,
+        1.6,
+        8.55
+      ]
+    },
+    {
+      "goal": [
+        1.0,
+        10.25
+      ],
+      "grounded": true,
+      "leg": "approach_forage_pickup",
+      "ok": true,
+      "pos": [
+        0.64,
+        0.88,
+        10.02
+      ]
+    },
+    {
+      "goal": [
+        1.5,
+        10.1999998092651
+      ],
+      "grounded": true,
+      "leg": "cove_observe_spot",
+      "ok": true,
+      "pos": [
+        1.12,
+        0.73,
+        10.12
+      ]
+    },
+    {
+      "goal": [
+        3.79999995231628,
+        13.5
+      ],
+      "grounded": true,
+      "leg": "flush_perched_gull",
+      "ok": true,
+      "pos": [
+        3.45,
+        0.31,
+        13.07
+      ]
+    },
+    {
+      "goal": [
+        4.5,
+        14.6000003814697
+      ],
+      "grounded": true,
+      "leg": "flush_perched_gull",
+      "ok": true,
+      "pos": [
+        4.25,
+        0.25,
+        14.21
+      ]
+    },
+    {
+      "goal": [
+        1.5,
+        10.0
+      ],
+      "grounded": true,
+      "leg": "retreat_for_gull_return",
+      "ok": true,
+      "pos": [
+        1.8,
+        0.54,
+        10.35
+      ]
+    },
+    {
+      "goal": [
+        -1.39999997615814,
+        8.5
+      ],
+      "grounded": true,
+      "leg": "retreat_for_gull_return",
+      "ok": true,
+      "pos": [
+        -0.97,
+        1.39,
+        8.73
+      ]
+    },
+    {
+      "goal": [
+        -4.19999980926514,
+        6.40000009536743
+      ],
+      "grounded": true,
+      "leg": "retreat_for_gull_return",
+      "ok": true,
+      "pos": [
+        -3.83,
+        2.37,
+        6.67
+      ]
+    },
+    {
+      "goal": [
+        -1.20000004768372,
+        8.80000019073486
+      ],
+      "grounded": true,
+      "leg": "return_cove_weather",
+      "ok": true,
+      "pos": [
+        -1.5,
+        1.59,
+        8.64
+      ]
+    },
+    {
+      "goal": [
+        1.39999997615814,
+        10.0
+      ],
+      "grounded": true,
+      "leg": "return_cove_weather",
+      "ok": true,
+      "pos": [
+        1.01,
+        0.75,
+        9.83
+      ]
+    },
+    {
+      "goal": [
+        -1.39999997615814,
+        8.5
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        -1.11,
+        1.45,
+        8.74
+      ]
+    },
+    {
+      "goal": [
+        -4.19999980926514,
+        6.40000009536743
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        -3.94,
+        2.37,
+        6.59
+      ]
+    },
+    {
+      "goal": [
+        -5.94999980926514,
+        4.11999988555908
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        -5.74,
+        2.43,
+        4.4
+      ]
+    },
+    {
+      "goal": [
+        -4.90000009536743,
+        4.09999990463257
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        -4.99,
+        2.51,
+        4.1
+      ]
+    },
+    {
+      "goal": [
+        -0.5,
+        3.59999990463257
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        -0.77,
+        2.57,
+        3.62
+      ]
+    },
+    {
+      "goal": [
+        1.89999997615814,
+        1.60000002384186
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        1.9,
+        2.54,
+        1.6
+      ]
+    },
+    {
+      "goal": [
+        3.04999995231628,
+        -2.5
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        3.03,
+        2.65,
+        -2.4
+      ]
+    },
+    {
+      "goal": [
+        3.54999995231628,
+        -6.5
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        3.52,
+        2.93,
+        -6.19
+      ]
+    },
+    {
+      "goal": [
+        4.84999990463257,
+        -8.35000038146973
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        4.81,
+        3.25,
+        -8.3
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -10.3000001907349
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        5.19,
+        3.25,
+        -10.31
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -16.5
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        5.19,
+        3.25,
+        -16.19
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -19.3500003814697
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        5.17,
+        3.02,
+        -19.21
+      ]
+    },
+    {
+      "goal": [
+        5.0,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        5.02,
+        3.03,
+        -23.53
+      ]
+    },
+    {
+      "goal": [
+        6.53999996185303,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        6.39,
+        3.03,
+        -23.78
+      ]
+    },
+    {
+      "goal": [
+        13.8999996185303,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        13.58,
+        0.58,
+        -23.81
+      ]
+    },
+    {
+      "goal": [
+        15.75,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "cove_to_wharf_berth",
+      "ok": true,
+      "pos": [
+        15.54,
+        0.15,
+        -23.79
+      ]
+    },
+    {
+      "goal": [
+        6.53999996185303,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        6.84,
+        2.94,
+        -23.79
+      ]
+    },
+    {
+      "goal": [
+        5.0,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        5.48,
+        3.03,
+        -23.8
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -19.3500003814697
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        5.18,
+        3.01,
+        -19.48
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -16.5
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        5.17,
+        3.21,
+        -16.97
+      ]
+    },
+    {
+      "goal": [
+        5.17999982833862,
+        -10.3000001907349
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        5.19,
+        3.25,
+        -10.68
+      ]
+    },
+    {
+      "goal": [
+        4.84999990463257,
+        -8.35000038146973
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        4.89,
+        3.25,
+        -8.58
+      ]
+    },
+    {
+      "goal": [
+        3.54999995231628,
+        -6.5
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        3.8,
+        3.11,
+        -6.86
+      ]
+    },
+    {
+      "goal": [
+        3.04999995231628,
+        -2.5
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        3.12,
+        2.69,
+        -3.0
+      ]
+    },
+    {
+      "goal": [
+        1.89999997615814,
+        1.60000002384186
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        2.0,
+        2.55,
+        1.27
+      ]
+    },
+    {
+      "goal": [
+        -0.5,
+        3.59999990463257
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        -0.32,
+        2.57,
+        3.45
+      ]
+    },
+    {
+      "goal": [
+        -4.90000009536743,
+        4.09999990463257
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        -4.52,
+        2.52,
+        4.06
+      ]
+    },
+    {
+      "goal": [
+        -6.44999980926514,
+        4.11999988555908
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        -6.15,
+        2.44,
+        4.12
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        1.54999995231628
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        -6.46,
+        2.68,
+        2.03
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        -1.20000004768372
+      ],
+      "grounded": true,
+      "leg": "wharf_return_cottage",
+      "ok": true,
+      "pos": [
+        -6.52,
+        2.68,
+        -0.83
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        1.54999995231628
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        -6.69,
+        2.68,
+        0.52
+      ]
+    },
+    {
+      "goal": [
+        -6.55000019073486,
+        4.15000009536743
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        -6.61,
+        2.73,
+        2.94
+      ]
+    },
+    {
+      "goal": [
+        -4.19999980926514,
+        6.40000009536743
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        -4.95,
+        2.4,
+        5.36
+      ]
+    },
+    {
+      "goal": [
+        -1.20000004768372,
+        8.80000019073486
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        -2.14,
+        1.85,
+        7.97
+      ]
+    },
+    {
+      "goal": [
+        3.0,
+        9.5
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        1.85,
+        0.5,
+        9.18
+      ]
+    },
+    {
+      "goal": [
+        10.0,
+        9.5
+      ],
+      "grounded": true,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        8.71,
+        -0.29,
+        9.48
+      ]
+    },
+    {
+      "goal": [
+        17.5,
+        9.5
+      ],
+      "grounded": false,
+      "leg": "walk_to_dive_audio",
+      "ok": true,
+      "pos": [
+        16.19,
+        -0.4,
+        9.5
+      ]
+    }
+  ],
+  "scale": 0.769999980926514,
+  "stage": "TE-G24-COAST-LIFE"
+}

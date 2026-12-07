@@ -1,3 +1,16 @@
+# TE-G24-COAST-LIFE · 独立 QA 交接
+
+**独立 QA PARTIAL（工程门禁 COAST-01～05 全部 PASS，建议工程门禁 READY_TO_ADVANCE；产品门禁 HOLD 待负责人实机音画签收）· 等待 ChatGPT 最终外审与负责人批准**
+
+分支 `te-g24/coast-life`，工作树 `HS09-TE-G20`。接管开发 HEAD `822098d4cbe818f328fc36ae4052dd37f0145641` / 公开快照 `e971b689bacad1acc3f2165c5a7c0104ad9fd4d5`。经外审授权完成一次 Shader 隔离修复，最终被测生产源码 `a97fb1de3069eb967e625a833cb46024134cae99`，QA 最终本地 HEAD 见第二次公开快照提交说明。
+
+- **Shader 隔离修复**：`coastal_ocean.gdshader` 关闭 G24 时恢复 `min(0.82, foam)` 与旧色值；开启 G24 后色值、上限与增量泡沫均受 `cove_mask` 局部控制并平滑过渡，海湾外像素差 `<= 0.0022`。[差异](evidence/te-g24-qa/shader-diff-g23-vs-qa.patch) · [A/B 图](screenshots/te-g24-qa/01-shader-isolation-ab.jpg)
+- **COAST-01～04 实测全通**：原生键鼠走通小屋→露台→沙滩→礁岸→原泊位→返屋，7 岩/13 草零悬浮，12 赶海点完整且实际 `E` 拾取贝壳 `0→1`；4 盘旋海鸥振翅滑翔无穿模，栖岩海鸥惊飞并 `8.5 s` 完整落回（误差 `1 mm`）；室内闭窗 `641 Hz`→开窗 `3697 Hz`→室外 `18000 Hz`→潜水 `460 Hz`（鸟/涌浪全停）及天气/暂停预算通过；实测登艇驾行 `13.11 m` 返泊离艇、原生 `F5/F9` 零存档污染、5 级回退隔离全通；两次同进程离岸（`>106 m` 挂起隐藏停音、`<92 m` 恢复）节点/对象/资源/分块/显存零增长。[功能报告](evidence/te-g24-qa/qa-coast-functional.json) · [双趟生命周期](evidence/te-g24-qa/qa-lifecycle-2trips.json) · [水下音频](evidence/te-g24-qa/qa-underwater-audio.json) · [回退隔离](evidence/te-g24-qa/qa-fallback-isolation.json) · [海鸥图](screenshots/te-g24-qa/02-cove-player-view-gull.jpg) · [雨夜图](screenshots/te-g24-qa/03-cove-rain-night-qa.jpg) · [船体水线](screenshots/te-g24-qa/04-boat-waterline-coast.jpg)
+- **COAST-05 正式性能全通**：M4 AC/`lowpowermode=0`/1080p FSR2 0.77 单进程独占：近岸步行 `59.70 FPS / P95 21.580 ms`（`82.5 m`）、雨夜带猫自购投影灯 `51.95 FPS / P95 20.588 ms`、晴天驾船跨区 `59.24 FPS / P95 20.296 ms`（`94.4 m`）；盐风街 18 s 短观察 `59.61 FPS / P95 20.145 ms`。
+- **未测与保留**：负责人主观音画（含新旧海浪双层叠加）、Windows 与原生分辨率仍 `NOT_RUN`；保留 `ENG-12`、`RENDER-JITTER-01`、`OUT-05` 及全部历史未完成能力。[完整接力](TE-G24_RESUME.md)
+
+---
+
 # TE-G24-COAST-LIFE · 自然海岸生活一期开发交接
 
 **READY_FOR_QA · PRODUCTION_GATE: HOLD · 等待 ChatGPT 开发预审**

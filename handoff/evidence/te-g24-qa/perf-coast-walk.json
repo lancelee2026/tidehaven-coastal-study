@@ -1,0 +1,635 @@
+{
+	"after": {
+		"active": 71,
+		"boatRiding": false,
+		"catActivity": "sit",
+		"catDistanceM": 6.009,
+		"center": "(-1, 2)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 15,
+			"crabsVisible": 15,
+			"jelliesMounted": 44,
+			"jelliesVisible": 42,
+			"tiles": 30
+		},
+		"g23": true,
+		"g24": {
+			"budgetActive": true,
+			"distanceFromCoastM": 8.85,
+			"enabled": true,
+			"gullAudioPlaying": false,
+			"gullCallsPlayed": 2,
+			"paused": false,
+			"seabirds": [
+				{
+					"id": "gull_cove_01",
+					"mode": "soaring",
+					"xyz": [
+						4.06,
+						10.82,
+						15.48
+					]
+				},
+				{
+					"id": "gull_bay_02",
+					"mode": "soaring",
+					"xyz": [
+						10.19,
+						13.46,
+						-15.83
+					]
+				},
+				{
+					"id": "gull_wharf_03",
+					"mode": "soaring",
+					"xyz": [
+						25.78,
+						12.18,
+						-29.54
+					]
+				},
+				{
+					"id": "gull_outer_04",
+					"mode": "soaring",
+					"xyz": [
+						22.96,
+						18.37,
+						15.46
+					]
+				},
+				{
+					"id": "gull_perch_01",
+					"mode": "perched",
+					"xyz": [
+						5.6,
+						0.91,
+						16.4
+					]
+				}
+			],
+			"seabirdsMounted": 5,
+			"seabirdsVisible": 5,
+			"shoreGrassMounted": 13,
+			"shoreRocksMounted": 7,
+			"surfAudioPoint": [
+				5.83,
+				0.38,
+				5.2
+			],
+			"surfShaderActive": true,
+			"swellAudioPlaying": true,
+			"swellVolumeDb": -11.2,
+			"weather": "day"
+		},
+		"g24Enabled": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 71,
+		"near": 30,
+		"nodes": 3322.0,
+		"pending": 218,
+		"pos": "(0.330898, 2.561502, 2.863096)",
+		"r01": true,
+		"releases": 0,
+		"resources": 1955.0,
+		"room": "",
+		"static_mem_mib": 254.23,
+		"time_ms": 42094,
+		"unloaded_watched": false,
+		"video_mem_mib": 2327.25
+	},
+	"before": {
+		"active": 63,
+		"boatRiding": false,
+		"catActivity": "roam",
+		"catDistanceM": 1.103,
+		"center": "(-1, 2)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 15,
+			"crabsVisible": 15,
+			"jelliesMounted": 33,
+			"jelliesVisible": 31,
+			"tiles": 25
+		},
+		"g23": true,
+		"g24": {
+			"budgetActive": true,
+			"distanceFromCoastM": 14.6,
+			"enabled": true,
+			"gullAudioPlaying": true,
+			"gullCallsPlayed": 1,
+			"paused": false,
+			"seabirds": [
+				{
+					"id": "gull_cove_01",
+					"mode": "soaring",
+					"xyz": [
+						15.2,
+						10.51,
+						20.0
+					]
+				},
+				{
+					"id": "gull_bay_02",
+					"mode": "soaring",
+					"xyz": [
+						6.11,
+						14.23,
+						-7.39
+					]
+				},
+				{
+					"id": "gull_wharf_03",
+					"mode": "soaring",
+					"xyz": [
+						22.16,
+						12.62,
+						-31.17
+					]
+				},
+				{
+					"id": "gull_outer_04",
+					"mode": "soaring",
+					"xyz": [
+						54.95,
+						16.61,
+						-3.68
+					]
+				},
+				{
+					"id": "gull_perch_01",
+					"mode": "perched",
+					"xyz": [
+						5.6,
+						0.91,
+						16.4
+					]
+				}
+			],
+			"seabirdsMounted": 5,
+			"seabirdsVisible": 5,
+			"shoreGrassMounted": 13,
+			"shoreRocksMounted": 7,
+			"surfAudioPoint": [
+				4.4,
+				0.38,
+				8.5
+			],
+			"surfShaderActive": true,
+			"swellAudioPlaying": true,
+			"swellVolumeDb": -10.3,
+			"weather": "day"
+		},
+		"g24Enabled": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 63,
+		"near": 25,
+		"nodes": 3215.0,
+		"pending": 226,
+		"pos": "(-4.335305, 2.379905, 6.316602)",
+		"r01": true,
+		"releases": 0,
+		"resources": 1955.0,
+		"room": "",
+		"static_mem_mib": 245.12,
+		"time_ms": 12079,
+		"unloaded_watched": false,
+		"video_mem_mib": 2285.77
+	},
+	"case": "coast-walk",
+	"course": [
+		{
+			"movedM": 2.96,
+			"nextCorner": 0,
+			"position": [
+				-2.01,
+				8.14
+			],
+			"seconds": 1.014362,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 1,
+			"position": [
+				0.47,
+				9.55
+			],
+			"seconds": 2.015421,
+			"tile": [
+				0,
+				2
+			]
+		},
+		{
+			"movedM": 2.92,
+			"nextCorner": 2,
+			"position": [
+				2.72,
+				11.4
+			],
+			"seconds": 3.014344,
+			"tile": [
+				0,
+				2
+			]
+		},
+		{
+			"movedM": 1.48,
+			"nextCorner": 3,
+			"position": [
+				3.8,
+				10.41
+			],
+			"seconds": 4.013369,
+			"tile": [
+				0,
+				2
+			]
+		},
+		{
+			"movedM": 2.78,
+			"nextCorner": 4,
+			"position": [
+				1.14,
+				9.55
+			],
+			"seconds": 5.013968,
+			"tile": [
+				0,
+				2
+			]
+		},
+		{
+			"movedM": 2.66,
+			"nextCorner": 5,
+			"position": [
+				-1.28,
+				8.48
+			],
+			"seconds": 6.014337,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.58,
+			"nextCorner": 5,
+			"position": [
+				-3.39,
+				6.99
+			],
+			"seconds": 7.003985,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 6,
+			"position": [
+				-5.34,
+				4.89
+			],
+			"seconds": 8.003088,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.08,
+			"nextCorner": 8,
+			"position": [
+				-3.7,
+				3.61
+			],
+			"seconds": 9.013319,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.9,
+			"nextCorner": 9,
+			"position": [
+				-0.81,
+				3.52
+			],
+			"seconds": 10.013552,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.88,
+			"nextCorner": 10,
+			"position": [
+				1.54,
+				1.84
+			],
+			"seconds": 11.014109,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.84,
+			"nextCorner": 10,
+			"position": [
+				2.54,
+				-0.82
+			],
+			"seconds": 12.003983,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.94,
+			"nextCorner": 11,
+			"position": [
+				3.19,
+				-3.68
+			],
+			"seconds": 13.014343,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.78,
+			"nextCorner": 12,
+			"position": [
+				3.68,
+				-6.42
+			],
+			"seconds": 14.00914,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.84,
+			"nextCorner": 13,
+			"position": [
+				4.88,
+				-8.98
+			],
+			"seconds": 15.01466,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.88,
+			"nextCorner": 14,
+			"position": [
+				5.15,
+				-11.86
+			],
+			"seconds": 16.019458,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.9,
+			"nextCorner": 14,
+			"position": [
+				5.19,
+				-14.76
+			],
+			"seconds": 17.013818,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 15,
+			"position": [
+				5.19,
+				-17.61
+			],
+			"seconds": 18.003292,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.96,
+			"nextCorner": 16,
+			"position": [
+				5.14,
+				-20.56
+			],
+			"seconds": 19.013432,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.84,
+			"nextCorner": 17,
+			"position": [
+				4.95,
+				-23.39
+			],
+			"seconds": 20.011944,
+			"tile": [
+				-2,
+				2
+			]
+		},
+		{
+			"movedM": 1.82,
+			"nextCorner": 17,
+			"position": [
+				4.07,
+				-21.8
+			],
+			"seconds": 21.013465,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 18,
+			"position": [
+				5.04,
+				-19.1
+			],
+			"seconds": 22.014151,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.88,
+			"nextCorner": 19,
+			"position": [
+				5.18,
+				-16.22
+			],
+			"seconds": 23.014053,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.9,
+			"nextCorner": 19,
+			"position": [
+				5.21,
+				-13.32
+			],
+			"seconds": 24.014329,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 20,
+			"position": [
+				5.16,
+				-10.47
+			],
+			"seconds": 25.00206,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.86,
+			"nextCorner": 21,
+			"position": [
+				4.32,
+				-7.74
+			],
+			"seconds": 26.003652,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.92,
+			"nextCorner": 22,
+			"position": [
+				3.41,
+				-4.98
+			],
+			"seconds": 27.014069,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.9,
+			"nextCorner": 23,
+			"position": [
+				2.9,
+				-2.12
+			],
+			"seconds": 28.01836,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.9,
+			"nextCorner": 23,
+			"position": [
+				2.17,
+				0.68
+			],
+			"seconds": 29.014289,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"movedM": 2.84,
+			"nextCorner": 24,
+			"position": [
+				0.33,
+				2.86
+			],
+			"seconds": 30.014368,
+			"tile": [
+				-1,
+				2
+			]
+		}
+	],
+	"displacementM": 5.80518341064453,
+	"drawnFrames": 1792,
+	"fps": 59.704738743791,
+	"frameCount": 1792,
+	"inputs": "Godot InputEventKey W plus shared damped relative mouse along natural coastline.",
+	"maxMs": 66.659,
+	"menuOrUnfocusedFrames": 0,
+	"p95Ms": 21.58,
+	"p99Ms": 23.457,
+	"paceMinMPerSecond": 1.47283864021301,
+	"pass": true,
+	"render": {
+		"device": "Apple M4 (Apple9)",
+		"driver": "metal",
+		"engine": "4.7.2-stable (official)",
+		"g12A": true,
+		"g24CoastLife": true,
+		"internal": "(1478, 831)",
+		"mode": 2,
+		"msaa": 0,
+		"output": "(1920, 1080)",
+		"quality": "medium",
+		"renderer": "forward_plus",
+		"scale": 0.769999980926514,
+		"screen_aa": 0,
+		"sdfgi": true,
+		"sunShadow": true,
+		"taa": false,
+		"weather": "day"
+	},
+	"renderValid": true,
+	"sampledPathM": 82.5001001358032,
+	"sceneValid": true,
+	"seconds": 30.014368
+}

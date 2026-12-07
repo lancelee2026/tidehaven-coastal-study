@@ -540,5 +540,132 @@
       "handoff/screenshots/te-g24/04-cove-rain-night.jpg"
     ],
     "resume": "handoff/TE-G24_RESUME.md"
+  },
+  "g24CoastLifeQA": {
+    "task": "TE-G24-COAST-LIFE",
+    "role": "INDEPENDENT_QA",
+    "status": "PARTIAL",
+    "engineeringGate": "PASS_RECOMMEND_READY_TO_ADVANCE",
+    "productGate": "HOLD_PENDING_OWNER_AUDIOVISUAL_PLAYTEST",
+    "productionGateRecommendation": "READY_TO_ADVANCE_ENGINEERING_HOLD_PRODUCT",
+    "next": "CHATGPT_FINAL_EXTERNAL_REVIEW",
+    "branch": "te-g24/coast-life",
+    "worktree": "HS09-TE-G20",
+    "worktreeStatus": "clean at handoff",
+    "developmentProductionSource": "377f4ffb7dd5d0f7277a7dc545f3485be2389a77",
+    "developmentLocalHead": "822098d4cbe818f328fc36ae4052dd37f0145641",
+    "developmentPublicSnapshot": "e971b689bacad1acc3f2165c5a7c0104ad9fd4d5",
+    "sourceCommit": "a97fb1de3069eb967e625a833cb46024134cae99",
+    "productionCodeModifiedByQA": true,
+    "qaBoundedFix": "Isolate G24 surf foam color and blend cap (0.82->0.86) to cove_mask in godot/shaders/coastal_ocean.gdshader",
+    "localHandoffHead": "See the second public snapshot commit message",
+    "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallbackFlagsInOrder": [
+      "--g24-coast-life",
+      "--g23-r01",
+      "--g23-town",
+      "--g22-boating",
+      "--g20-coast"
+    ],
+    "conditions": {
+      "host": "Apple M4 (AC Power, lowpowermode=0)",
+      "engine": "Godot 4.7.2.stable",
+      "renderer": "Metal Forward+",
+      "output": "1920x1080",
+      "internal": "1478x831",
+      "lighting": "G12A",
+      "quality": "medium",
+      "upsampling": "FSR2 0.77",
+      "slot": "fresh isolated /tmp slot per run"
+    },
+    "gates": {
+      "shaderIsolationFix": "PASS",
+      "COAST-01": "PASS",
+      "COAST-02": "PASS_ENGINEERING",
+      "COAST-03": "PASS_ENGINEERING",
+      "COAST-04": "PASS",
+      "COAST-05": "PASS",
+      "lifecycle2Trips": "PASS_HIDE_SUSPEND_ZERO_DELTA",
+      "fallbackIsolation5Modes": "PASS",
+      "humanProductAndAudioVisual": "NOT_RUN",
+      "windowsAndNativeScale": "NOT_RUN",
+      "RENDER-JITTER-01": "OPEN_INTERMITTENT_NOT_REPRODUCED",
+      "ENG-12": "OPEN_REPRODUCED_7_TEXTURE_RID_23_OBJECTDB"
+    },
+    "formalPerformance": {
+      "coast-walk": {
+        "pass": true,
+        "seconds": 30.014,
+        "drawnFrames": 1792,
+        "fps": 59.7,
+        "p95Ms": 21.58,
+        "p99Ms": 23.457,
+        "maxMs": 66.659,
+        "sampledPathM": 82.5,
+        "g24SeabirdsVisible": 5
+      },
+      "rain-cottage": {
+        "pass": true,
+        "seconds": 30.012,
+        "drawnFrames": 1559,
+        "fps": 51.95,
+        "p95Ms": 20.588,
+        "p99Ms": 21.011,
+        "maxMs": 22.543,
+        "catDistanceM": 3.97,
+        "ownedLampLitShadow": true,
+        "g24SeabirdsVisible": 0
+      },
+      "sunny-sailing": {
+        "pass": true,
+        "seconds": 30.015,
+        "drawnFrames": 1778,
+        "fps": 59.24,
+        "p95Ms": 20.296,
+        "p99Ms": 23.639,
+        "maxMs": 54.556,
+        "displacementM": 94.42,
+        "streamLoads": "306->374",
+        "streamReleases": "0->51",
+        "g24SeabirdsVisible": 5
+      },
+      "town-short-observation": {
+        "purpose": "affected-town-short-observation (not a formal 30s gate)",
+        "seconds": 18.0,
+        "drawnFrames": 1073,
+        "fps": 59.61,
+        "p95Ms": 20.145,
+        "p99Ms": 22.309,
+        "maxMs": 51.6,
+        "g24BudgetActive": false
+      }
+    },
+    "evidence": {
+      "shader-isolation.json": "handoff/evidence/te-g24-qa/shader-isolation.json",
+      "shader-diff-g23-vs-qa.patch": "handoff/evidence/te-g24-qa/shader-diff-g23-vs-qa.patch",
+      "qa-coast-functional.json": "handoff/evidence/te-g24-qa/qa-coast-functional.json",
+      "qa-lifecycle-2trips.json": "handoff/evidence/te-g24-qa/qa-lifecycle-2trips.json",
+      "qa-underwater-audio.json": "handoff/evidence/te-g24-qa/qa-underwater-audio.json",
+      "qa-fallback-isolation.json": "handoff/evidence/te-g24-qa/qa-fallback-isolation.json",
+      "perf-coast-walk.json": "handoff/evidence/te-g24-qa/perf-coast-walk.json",
+      "perf-coast-walk-frames.json.gz": "handoff/evidence/te-g24-qa/perf-coast-walk-frames.json.gz",
+      "perf-coast-walk-conditions.txt": "handoff/evidence/te-g24-qa/perf-coast-walk-conditions.txt",
+      "perf-rain-cottage.json": "handoff/evidence/te-g24-qa/perf-rain-cottage.json",
+      "perf-rain-cottage-frames.json.gz": "handoff/evidence/te-g24-qa/perf-rain-cottage-frames.json.gz",
+      "perf-rain-cottage-conditions.txt": "handoff/evidence/te-g24-qa/perf-rain-cottage-conditions.txt",
+      "perf-sunny-sailing.json": "handoff/evidence/te-g24-qa/perf-sunny-sailing.json",
+      "perf-sunny-sailing-frames.json.gz": "handoff/evidence/te-g24-qa/perf-sunny-sailing-frames.json.gz",
+      "perf-sunny-sailing-conditions.txt": "handoff/evidence/te-g24-qa/perf-sunny-sailing-conditions.txt",
+      "perf-town-short.json": "handoff/evidence/te-g24-qa/perf-town-short.json",
+      "perf-town-short-frames.json.gz": "handoff/evidence/te-g24-qa/perf-town-short-frames.json.gz",
+      "perf-town-short-conditions.txt": "handoff/evidence/te-g24-qa/perf-town-short-conditions.txt"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g24-qa/01-shader-isolation-ab.jpg",
+      "handoff/screenshots/te-g24-qa/02-cove-player-view-gull.jpg",
+      "handoff/screenshots/te-g24-qa/03-cove-rain-night-qa.jpg",
+      "handoff/screenshots/te-g24-qa/04-boat-waterline-coast.jpg"
+    ],
+    "resume": "handoff/TE-G24_RESUME.md"
   }
 }

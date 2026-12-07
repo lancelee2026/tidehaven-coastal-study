@@ -1,0 +1,87 @@
+{
+  "frozenG23Source": "b929db8b619287442f7e6bb0f175aa89d54b4e18",
+  "devG24Source": "377f4ffb7dd5d0f7277a7dc545f3485be2389a77",
+  "qaFixedSource": "a97fb1de3069eb967e625a833cb46024134cae99",
+  "g24Off": {
+    "captured": {
+      "cove_nearshore": {
+        "file": "g24_off_cove_nearshore.jpg",
+        "waterMeanRgb": [
+          0.6181,
+          0.6054,
+          0.5324
+        ]
+      },
+      "far_open_sea": {
+        "file": "g24_off_far_open_sea.jpg",
+        "waterMeanRgb": [
+          0.5112,
+          0.6219,
+          0.6446
+        ]
+      },
+      "town_coast_outside": {
+        "file": "g24_off_town_coast_outside.jpg",
+        "waterMeanRgb": [
+          0.3928,
+          0.5403,
+          0.5995
+        ]
+      }
+    },
+    "coveBounds": "<null>",
+    "g24Enabled": false,
+    "surfShaderEnabled": null,
+    "tag": "g24_off"
+  },
+  "g24On": {
+    "captured": {
+      "cove_nearshore": {
+        "file": "g24_on_cove_nearshore.jpg",
+        "waterMeanRgb": [
+          0.6492,
+          0.6282,
+          0.5547
+        ]
+      },
+      "far_open_sea": {
+        "file": "g24_on_far_open_sea.jpg",
+        "waterMeanRgb": [
+          0.5134,
+          0.6226,
+          0.6454
+        ]
+      },
+      "town_coast_outside": {
+        "file": "g24_on_town_coast_outside.jpg",
+        "waterMeanRgb": [
+          0.3922,
+          0.5399,
+          0.5992
+        ]
+      }
+    },
+    "coveBounds": "(-14.0, -32.0, 26.0, 28.0)",
+    "g24Enabled": true,
+    "surfShaderEnabled": true,
+    "tag": "g24_on"
+  },
+  "delta": {
+    "cove_nearshore": [
+      0.0311,
+      0.0228,
+      0.0223
+    ],
+    "far_open_sea": [
+      0.0022,
+      0.0007,
+      0.0008
+    ],
+    "town_coast_outside": [
+      -0.0006,
+      -0.0004,
+      -0.0003
+    ]
+  },
+  "isolationVerified": true
+}

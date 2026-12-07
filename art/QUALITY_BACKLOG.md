@@ -272,8 +272,9 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - **G23-ROAD-JOINS / 潮讯站与北坊局部回归** · **PASS**。潮讯站已修复接驳双向冒烟通过，北坊受影响 9 路点及 20.45 s 短观察（59.80 FPS / P95 19.378 ms）通过。[潮讯站](../handoff/evidence/te-g23-r01-s3-qa/tide-hall-regression.json) · [北坊](../handoff/evidence/te-g23-r01-s3-qa/north-court-regression.json)
 - **G23-HOME-PRIVATE-SPACE / ART-TOWN-SKY-ROAD / G23-TIDE-HALL-LIGHT / G23-CANOPY-RAIN / ENG-12 / RENDER-JITTER-01** · 维持既有状态不变；负责人实际产品签收、人工音画、Windows 及原生分辨率仍 `NOT_RUN`。
 
-### TE-G24-COAST-LIFE · 自然海岸生活一期（开发复核）
+### TE-G24-COAST-LIFE · 自然海岸生活一期（开发复核 + 独立 QA）
 
 - **G23-HOME-PRIVATE-SPACE** · 负责人已批准 G23-R01 现行家镇空间布局并放行进入 G24；空间纠偏阶段目标已获批准，人工音画与整体最终美术签收继续按原口径保留 `NOT_RUN`。
-- **G24-COAST-LIFE-AV / ART、AUDIO** · P2 / 开发工程态 `READY_FOR_QA`，主观音画 `NOT_RUN` / 开发预审前 HOLD。已完成 S1 接地岸岩与草簇、S2 原创 CC0 关节海鸥（盘旋+礁石惊飞+`bluetime@72c124f6` CC0 空间鸣叫）及 S3 局部近岸破浪回流 Shader 与 CC0 涌浪空间音频；正式 3×30 s 性能与双趟离返留待独立 QA，海鸟姿态自然度、浪花观感与海岸听感待负责人实机签收。
-- **历史待办保留**：`OUT-05`（全局浪花品质）、`ART-TOWN-SKY-ROAD`（含远岸绿色边缘及 S3 QA 咖啡馆门廊站姿图可见浅色地形区域，成因未明，正常落座未复现）、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN`、`ENG-12`（开发退出仍复见 7 Texture RID）、`RENDER-JITTER-01`（`OPEN / INTERMITTENT`，沿用已审例外）及全部未迁移海洋/猫咪/小镇历史项均原样保留。
+- **G24-SHADER-ISOLATION / ENG** · 原外审发现 P1 · **CLOSED / VERIFIED（QA 有界修复 `a97fb1de`）**。`coastal_ocean.gdshader` 关闭 G24 时已恢复 `min(0.82, foam)` 与旧版 `foam_col`；开启 G24 后新版色值、上限 `0.82→0.86` 与增量泡沫均严格限制于 `cove_mask` 并平滑过渡，海湾外固定机位差值 `<= 0.0022`。[差异](../handoff/evidence/te-g24-qa/shader-diff-g23-vs-qa.patch) · [A/B 对照](../handoff/screenshots/te-g24-qa/01-shader-isolation-ab.jpg)
+- **G24-COAST-LIFE-AV / ART、ECO、AUDIO** · P2 / 工程门禁 `PASS`，主观音画 `NOT_RUN` / 非工程阻断（产品门禁 HOLD 待负责人试玩签收）。独立 QA 完成 COAST-01～05 工程验证，客观记录可延期集中打磨项：(1) 音频：近岸 58 m 内旧版 `OceanSurf3D`（`-7.5/-6.0/-4.2 dB`）与 G24 `CoastNearshoreSwell3D`（`-9.9/-8.4/-6.2 dB`）同走 `AmbienceOutdoor` 叠加播放，功能/低通/水下停音正常，双层混音平衡与听感归 AUDIO 批次并待负责人签收；(2) 美术与生态：沙滩单调、上滩草簇偏疏、礁石组合、海鸥常规姿态自然度与浪花形态细节归 ART/ECO 集中打磨批次，不开启鸟类 AI 重构专项。[功能证据](../handoff/evidence/te-g24-qa/qa-coast-functional.json) · [实机图](../handoff/screenshots/te-g24-qa/02-cove-player-view-gull.jpg)
+- **历史待办保留**：`OUT-05`（全局浪花品质）、`G22-HULL-WATER-EDGE`（船舷细边复见无新增退化）、`ART-TOWN-SKY-ROAD`（含远岸绿色边缘及 S3 QA 咖啡馆门廊站姿图可见浅色地形区域，成因未明，正常落座未复现）、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN`、`ENG-12`（QA 退出仍复见 7 Texture RID / 23 ObjectDB）、`RENDER-JITTER-01`（`OPEN / INTERMITTENT / NOT_REPRODUCED`，沿用已审例外）及全部未迁移海洋/猫咪/小镇历史项均原样保留。

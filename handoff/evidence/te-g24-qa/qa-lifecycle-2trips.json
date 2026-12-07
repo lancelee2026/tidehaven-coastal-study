@@ -1,0 +1,191 @@
+{
+  "baseline": {
+    "activeStreamTiles": 67,
+    "birdsRootChildren": 5,
+    "birdsRootVisible": true,
+    "budgetActive": true,
+    "distanceFromCoastM": 19.49,
+    "gullAudioPlaying": false,
+    "label": "baseline_near_coast",
+    "nodeCount": 3311,
+    "objectCount": 8432,
+    "playerXZ": [
+      5.0,
+      -23.5
+    ],
+    "resourceCount": 1951,
+    "seabirdsMounted": 5,
+    "seabirdsVisible": 5,
+    "swellAudioPlaying": true,
+    "swellVolumeDb": -10.9,
+    "vramMiB": 2281.86
+  },
+  "budgetSemantics": "hide_and_audio_stop_suspend (G24Seabirds keeps 5 nodes mounted; birds_root.visible toggles false >106m and true <92m; audio stops >58m/106m; true chunk unload happens in CoastWorldStream)",
+  "ok": false,
+  "outboundWaypointCount": 20,
+  "role": "independentQA",
+  "stage": "TE-G24-COAST-LIFE",
+  "trip1ToTrip2Delta": {
+    "activeTilesDelta": 0,
+    "noDuplicateBirds": true,
+    "nodeCountDelta": 0,
+    "objectCountDelta": 0,
+    "resourceCountDelta": 0,
+    "vramMiBDelta": 0.0
+  },
+  "trips": [
+    {
+      "crossed106Suspend": true,
+      "crossed92Resume": true,
+      "ok": true,
+      "returned": {
+        "activeStreamTiles": 272,
+        "birdsRootChildren": 5,
+        "birdsRootVisible": true,
+        "budgetActive": true,
+        "distanceFromCoastM": 4.92,
+        "gullAudioPlaying": false,
+        "label": "trip1_returned_coast",
+        "nodeCount": 3578,
+        "objectCount": 8923,
+        "playerXZ": [
+          3.9,
+          -8.4
+        ],
+        "resourceCount": 1951,
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -9.7,
+        "vramMiB": 2332.44
+      },
+      "samples": [
+        {
+          "activeStreamTiles": 306,
+          "birdsRootChildren": 5,
+          "birdsRootVisible": false,
+          "budgetActive": false,
+          "distanceFromCoastM": 112.1,
+          "gullAudioPlaying": false,
+          "label": "trip1_suspended_gt106m",
+          "nodeCount": 3515,
+          "objectCount": 8877,
+          "playerXZ": [
+            -36.0,
+            -107.9
+          ],
+          "resourceCount": 1951,
+          "seabirdsMounted": 5,
+          "seabirdsVisible": 0,
+          "swellAudioPlaying": false,
+          "swellVolumeDb": -80.0,
+          "vramMiB": 2332.36
+        },
+        {
+          "activeStreamTiles": 306,
+          "birdsRootChildren": 5,
+          "birdsRootVisible": true,
+          "budgetActive": true,
+          "distanceFromCoastM": 91.66,
+          "gullAudioPlaying": false,
+          "label": "trip1_resumed_lt92m",
+          "nodeCount": 3519,
+          "objectCount": 8893,
+          "playerXZ": [
+            -28.7,
+            -88.8
+          ],
+          "resourceCount": 1951,
+          "seabirdsMounted": 5,
+          "seabirdsVisible": 5,
+          "swellAudioPlaying": false,
+          "swellVolumeDb": -80.0,
+          "vramMiB": 2332.36
+        }
+      ],
+      "trip": 1
+    },
+    {
+      "crossed106Suspend": true,
+      "crossed92Resume": true,
+      "ok": true,
+      "returned": {
+        "activeStreamTiles": 272,
+        "birdsRootChildren": 5,
+        "birdsRootVisible": true,
+        "budgetActive": true,
+        "distanceFromCoastM": 4.92,
+        "gullAudioPlaying": false,
+        "label": "trip2_returned_coast",
+        "nodeCount": 3578,
+        "objectCount": 8923,
+        "playerXZ": [
+          3.9,
+          -8.4
+        ],
+        "resourceCount": 1951,
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -9.7,
+        "vramMiB": 2332.44
+      },
+      "samples": [
+        {
+          "activeStreamTiles": 306,
+          "birdsRootChildren": 5,
+          "birdsRootVisible": false,
+          "budgetActive": false,
+          "distanceFromCoastM": 112.24,
+          "gullAudioPlaying": false,
+          "label": "trip2_suspended_gt106m",
+          "nodeCount": 3515,
+          "objectCount": 8882,
+          "playerXZ": [
+            -36.0,
+            -108.1
+          ],
+          "resourceCount": 1951,
+          "seabirdsMounted": 5,
+          "seabirdsVisible": 0,
+          "swellAudioPlaying": false,
+          "swellVolumeDb": -80.0,
+          "vramMiB": 2333.88
+        },
+        {
+          "activeStreamTiles": 306,
+          "birdsRootChildren": 5,
+          "birdsRootVisible": true,
+          "budgetActive": true,
+          "distanceFromCoastM": 91.79,
+          "gullAudioPlaying": true,
+          "label": "trip2_resumed_lt92m",
+          "nodeCount": 3519,
+          "objectCount": 8894,
+          "playerXZ": [
+            -28.7,
+            -89.0
+          ],
+          "resourceCount": 1951,
+          "seabirdsMounted": 5,
+          "seabirdsVisible": 5,
+          "swellAudioPlaying": false,
+          "swellVolumeDb": -80.0,
+          "vramMiB": 2333.88
+        }
+      ],
+      "trip": 2
+    }
+  ],
+  "underwaterAudio": {
+    "g24GullAudioPlaying": false,
+    "g24SwellDb": -10.0,
+    "g24SwellPlaying": true,
+    "legacyOceanSurfDb": -7.5,
+    "ok": false,
+    "outdoorBusDb": 0.0,
+    "outdoorLowpassHz": 18000.0,
+    "peakWaterMix": 0.0,
+    "waterMix": 0.0
+  }
+}
