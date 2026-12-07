@@ -1,0 +1,82 @@
+{
+  "scope": "Independent headless contract with a real R01 S2 seated F5 slot from the earlier QA. Isolated copies only.",
+  "cases": {
+    "r01": {
+      "checks": {
+        "boat": true,
+        "coast": true,
+        "fixtureHash": "6ac492eadfe3735b4f1a285567f80fb247e9832239b519f5f565ea9fed976cd6",
+        "legacyLocal": "(2.398432, -0.021706, 3.675201)",
+        "r01": true,
+        "restoredDirection": -1,
+        "restoredDwell": 20.2000000000002,
+        "restoredLocal": "(3.18, 0.0, 3.849991)",
+        "restoredTarget": 4,
+        "routeSize": 5,
+        "runtimeLastLocal": "(3.18, 0.0, 3.849991)",
+        "savedDirection": -1.0,
+        "savedDwell": 20.2000000000002,
+        "savedTarget": 4.0,
+        "slotUnchanged": true,
+        "town": true
+      },
+      "ok": true
+    },
+    "v3": {
+      "checks": {
+        "boat": true,
+        "coast": true,
+        "fixtureHash": "6ac492eadfe3735b4f1a285567f80fb247e9832239b519f5f565ea9fed976cd6",
+        "r01": false,
+        "reason": "INCOMPATIBLE_TOWN_LAYOUT",
+        "routeSize": 5,
+        "runtimeLastLocal": "(2.400001, 0.0, 3.85)",
+        "slotUnchanged": true,
+        "town": true
+      },
+      "ok": true
+    },
+    "g22": {
+      "checks": {
+        "boat": true,
+        "coast": true,
+        "fixtureHash": "6ac492eadfe3735b4f1a285567f80fb247e9832239b519f5f565ea9fed976cd6",
+        "r01": false,
+        "reason": "INCOMPATIBLE_TOWN_LAYOUT",
+        "routeSize": 5,
+        "runtimeLastLocal": "(2.400001, 0.0, 3.85)",
+        "slotUnchanged": true,
+        "town": false
+      },
+      "ok": true
+    },
+    "g21": {
+      "checks": {
+        "boat": false,
+        "coast": true,
+        "fixtureHash": "6ac492eadfe3735b4f1a285567f80fb247e9832239b519f5f565ea9fed976cd6",
+        "r01": false,
+        "reason": "INCOMPATIBLE_TOWN_LAYOUT",
+        "routeSize": 5,
+        "runtimeLastLocal": "(2.400001, 0.0, 3.85)",
+        "slotUnchanged": true,
+        "town": false
+      },
+      "ok": true
+    },
+    "g18": {
+      "checks": {
+        "boat": false,
+        "coast": false,
+        "fixtureHash": "6ac492eadfe3735b4f1a285567f80fb247e9832239b519f5f565ea9fed976cd6",
+        "r01": false,
+        "reason": "INCOMPATIBLE_TOWN_LAYOUT",
+        "routeSize": 5,
+        "runtimeLastLocal": "(2.400001, 0.0, 3.85)",
+        "slotUnchanged": true,
+        "town": false
+      },
+      "ok": true
+    }
+  }
+}

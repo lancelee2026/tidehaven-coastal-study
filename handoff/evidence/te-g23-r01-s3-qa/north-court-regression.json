@@ -1,0 +1,81 @@
+{
+	"boat": {},
+	"checks": {
+		"north": {
+			"displacementM": 5.52549457550049,
+			"drawn": 1223,
+			"fps": 59.7956290030802,
+			"ok": true,
+			"purpose": "limited observation, not a formal window",
+			"seconds": 20.453
+		}
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "qa-north",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"short_development_observation": {
+		"frames": 1221,
+		"p95Ms": 19.378,
+		"seconds": 20.418781
+	},
+	"steps": [
+		{
+			"goal": "(-30.0, -213.45)",
+			"ok": true,
+			"position": "(-29.77613, 7.291041, -213.3894)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-34.7, -214.7)",
+			"ok": true,
+			"position": "(-34.3988, 7.038176, -214.632)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-38.8, -215.3)",
+			"ok": true,
+			"position": "(-38.55869, 6.651396, -215.2735)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-43.1, -213.9)",
+			"ok": true,
+			"position": "(-42.91083, 6.558286, -213.9667)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-46.05, -208.6)",
+			"ok": true,
+			"position": "(-45.97745, 6.937076, -208.7411)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-47.4, -203.0)",
+			"ok": true,
+			"position": "(-47.35943, 7.335888, -203.2064)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-42.0, -210.0)",
+			"ok": true,
+			"position": "(-42.16772, 6.872819, -209.7626)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-36.0, -210.0)",
+			"ok": true,
+			"position": "(-36.29391, 7.173173, -210.0012)",
+			"stage": "north_court_repeat"
+		},
+		{
+			"goal": "(-30.0, -208.0)",
+			"ok": true,
+			"position": "(-30.21432, 7.62428, -208.0793)",
+			"stage": "north_court_repeat"
+		}
+	]
+}

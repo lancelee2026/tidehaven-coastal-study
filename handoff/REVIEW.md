@@ -1,3 +1,18 @@
+# G23-R01 S3 · 最终定向独立 QA
+
+**定向 QA PASS（整体 PARTIAL）· 建议 PRODUCTION_GATE: READY_TO_ADVANCE（工程门禁通过，产品实机签收待负责人）· 等待 ChatGPT 最终外审**
+
+分支 `te-g23/town-production`，工作树 `HS09-TE-G20`。实际被测生产源码 `b929db8b619287442f7e6bb0f175aa89d54b4e18`（QA 零生产改动），接管开发 HEAD `01da4d18ad0f31dbdc3287a470d77bdbddaab71d` / 公开快照 `ec4bbdd0faac0b837f3d77c6342533ddf817e139`。最终 QA 本地 HEAD 见第二次公开快照提交说明。
+
+- **北坊杂货铺 P1 可关闭**：原生进店、对话、UI 点选兑换（陶杯 0→1 / 贝壳值 8→6 / 货仓不变）及出门回主巷通过；原停点双向水平误差 3.2 / 3.9 mm，偏轴 0.29 m 双向通过；361 物理帧全程着地并命中 `grocery_harbor_entry_collision`。[动作](evidence/te-g23-r01-s3-qa/grocery-native.json) · [物理帧](evidence/te-g23-r01-s3-qa/grocery-physics.json.gz) · [实机图](screenshots/te-g23-r01-s3-qa/01-grocery-north-court.jpg)
+- **咖啡馆门廊 P1 可关闭**：柜台时相双向进出/对话/海窗坐立/离店通过；新门廊休息点 24 s 停留双向进出/对话/F5 通过；新进程 F9 恢复剩余停留与巡逻状态，往返门口让行无卡死，避雨与恢复晴天正常活动通过；旧 R01 S2 档旧门廊停位兼容恢复，v3/G22/G21/G18 拒载且保留原路点。[柜台](evidence/te-g23-r01-s3-qa/cafe-counter.json) · [门廊](evidence/te-g23-r01-s3-qa/cafe-porch-dwell.json) · [跨进程与避雨](evidence/te-g23-r01-s3-qa/cafe-reload-patrol-weather.json) · [隔离合约](evidence/te-g23-r01-s3-qa/save-isolation.json) · [门廊图](screenshots/te-g23-r01-s3-qa/02-cafe-porch.jpg) · [落座图](screenshots/te-g23-r01-s3-qa/04-cafe-seated.jpg)
+- **局部回归与继承**：潮讯站接驳双向通过，北坊 9 路点连续通行及 20.45 s 短观察（59.80 FPS / P95 19.378 ms）通过。继承 R01 三段正式 30 s 性能（含已收口的晴航溯源）、双趟生命周期及历史证据。[潮讯站](evidence/te-g23-r01-s3-qa/tide-hall-regression.json) · [北坊](evidence/te-g23-r01-s3-qa/north-court-regression.json) · [潮讯站图](screenshots/te-g23-r01-s3-qa/03-tide-hall-unchanged-apron.jpg)
+- **未测与保留**：负责人产品实机签收、人工音画、Windows 与原生分辨率仍 `NOT_RUN`；保留全部旧失败证据及 `ART-TOWN-SKY-ROAD`、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN`、`ENG-12`、`RENDER-JITTER-01` 既有状态。
+
+[完整接力](TE-G23_RESUME.md#r01-s3--最终定向独立-qa-交接) · [S3 执行令](../docs/engine/TE-G23-R01-S3-ACCESS-CLOSURE.md) · [本地试玩与回退](../docs/engine/TE-G23-R01-S2.md#本机试玩) · [QA 证据目录](evidence/te-g23-r01-s3-qa/)
+
+---
+
 # G23-R01 S3 · 开发交接
 
 **READY_FOR_QA · 等待 ChatGPT 开发预审 · PRODUCTION_GATE HOLD**

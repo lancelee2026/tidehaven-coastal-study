@@ -407,5 +407,74 @@
     "playtestGuide": "docs/engine/TE-G23-R01-S2.md",
     "evidence": "handoff/evidence/te-g23-r01-s3/",
     "resume": "handoff/TE-G23_RESUME.md"
+  },
+  "r01S3QA": {
+    "role": "INDEPENDENT_QA",
+    "status": "PARTIAL",
+    "targetedQA": "PASS",
+    "engineeringGate": "PASS_RECOMMEND_READY_TO_ADVANCE",
+    "productGate": "HOLD_PENDING_OWNER_PLAYTEST",
+    "productionGateRecommendation": "READY_TO_ADVANCE",
+    "next": "CHATGPT_FINAL_EXTERNAL_REVIEW",
+    "branch": "te-g23/town-production",
+    "worktree": "HS09-TE-G20",
+    "worktreeStatus": "clean at handoff",
+    "sourceCommit": "b929db8b619287442f7e6bb0f175aa89d54b4e18",
+    "productionCodeModifiedByQA": false,
+    "developmentLocalHead": "01da4d18ad0f31dbdc3287a470d77bdbddaab71d",
+    "developmentPublicSnapshot": "ec4bbdd0faac0b837f3d77c6342533ddf817e139",
+    "localHandoffHead": "See the second public snapshot commit message",
+    "conditions": {
+      "host": "Apple M4",
+      "renderer": "Metal",
+      "output": "1920x1080",
+      "lighting": "G12A",
+      "quality": "medium",
+      "upsampling": "FSR2 0.77",
+      "slot": "fresh isolated /tmp slot per run"
+    },
+    "gates": {
+      "groceryLaneTieP1": "PASS_CLOSED",
+      "groceryNativeUITrade": "PASS",
+      "groceryPhysicsGrounding": "PASS",
+      "cafeCounterBidirectionalDialogueSeat": "PASS",
+      "cafePorchDwellBidirectionalP1": "PASS_CLOSED",
+      "cafePatrolDoorYield": "PASS",
+      "cafeLegacyR01DwellMigration": "PASS",
+      "cafeCrossProcessF5F9": "PASS",
+      "cafeRainShelterAndResume": "PASS",
+      "tideHallApronSmoke": "PASS",
+      "northCourtTraversalSmoke": "PASS",
+      "legacyEntryIsolation": "PASS",
+      "inheritedFormalPerfAndLifecycle": "PASS_INHERITED",
+      "humanProductAndAudioVisual": "NOT_RUN",
+      "windowsAndNativeScale": "NOT_RUN"
+    },
+    "limitedNorthObservation": {
+      "seconds": 20.453,
+      "drawnFrames": 1223,
+      "fps": 59.7956290030802,
+      "p95Ms": 19.378,
+      "note": "limited affected-district observation, not a formal 30s window"
+    },
+    "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+    "playtestGuide": "docs/engine/TE-G23-R01-S2.md",
+    "evidence": {
+      "grocery-native.json": "handoff/evidence/te-g23-r01-s3-qa/grocery-native.json",
+      "grocery-physics.json.gz": "handoff/evidence/te-g23-r01-s3-qa/grocery-physics.json.gz",
+      "cafe-counter.json": "handoff/evidence/te-g23-r01-s3-qa/cafe-counter.json",
+      "cafe-porch-dwell.json": "handoff/evidence/te-g23-r01-s3-qa/cafe-porch-dwell.json",
+      "cafe-reload-patrol-weather.json": "handoff/evidence/te-g23-r01-s3-qa/cafe-reload-patrol-weather.json",
+      "tide-hall-regression.json": "handoff/evidence/te-g23-r01-s3-qa/tide-hall-regression.json",
+      "north-court-regression.json": "handoff/evidence/te-g23-r01-s3-qa/north-court-regression.json",
+      "save-isolation.json": "handoff/evidence/te-g23-r01-s3-qa/save-isolation.json"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g23-r01-s3-qa/01-grocery-north-court.jpg",
+      "handoff/screenshots/te-g23-r01-s3-qa/02-cafe-porch.jpg",
+      "handoff/screenshots/te-g23-r01-s3-qa/03-tide-hall-unchanged-apron.jpg",
+      "handoff/screenshots/te-g23-r01-s3-qa/04-cafe-seated.jpg"
+    ],
+    "resume": "handoff/TE-G23_RESUME.md"
   }
 }

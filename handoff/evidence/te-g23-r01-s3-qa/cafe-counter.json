@@ -1,0 +1,104 @@
+{
+	"boat": {},
+	"checks": {
+		"counter_after": {
+			"arrivals": 0,
+			"direction": 1,
+			"dwell": 25.3000000000005,
+			"floor": true,
+			"local": [
+				1.39999961853027,
+				0.000625133514404297,
+				0.800003051757812
+			],
+			"state": "activity",
+			"target": 0
+		},
+		"counter_before": {
+			"arrivals": 0,
+			"direction": 1,
+			"dwell": 33.7,
+			"floor": true,
+			"local": [
+				1.39999961853027,
+				0.000625133514404297,
+				0.800003051757812
+			],
+			"state": "activity",
+			"target": 0
+		},
+		"counter_both_directions": true,
+		"counter_dialogue": true,
+		"sat": true,
+		"stood": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "qa-cafe-counter",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.92178, 6.754516, -221.2422)",
+			"stage": "counter_apron"
+		},
+		{
+			"goal": "(-31.28815, -223.3085)",
+			"ok": true,
+			"position": "(-31.27897, 6.776496, -223.2319)",
+			"stage": "counter_in"
+		},
+		{
+			"goal": "(-30.87909, -223.868)",
+			"ok": true,
+			"position": "(-30.94949, 6.776496, -223.7669)",
+			"stage": "counter_to_seat"
+		},
+		{
+			"goal": "(-31.04406, -224.8036)",
+			"ok": true,
+			"position": "(-31.03889, 6.776496, -224.778)",
+			"stage": "counter_to_seat"
+		},
+		{
+			"goal": "(-31.22701, -225.5532)",
+			"ok": true,
+			"position": "(-31.20664, 6.776496, -225.4833)",
+			"stage": "counter_to_seat"
+		},
+		{
+			"goal": "(-30.98963, -224.6101)",
+			"ok": true,
+			"position": "(-31.0147, 6.776485, -224.709)",
+			"stage": "counter_out"
+		},
+		{
+			"goal": "(-30.87909, -223.868)",
+			"ok": true,
+			"position": "(-30.8952, 6.776485, -223.9939)",
+			"stage": "counter_out"
+		},
+		{
+			"goal": "(-31.28815, -223.3085)",
+			"ok": true,
+			"position": "(-31.27747, 6.776485, -223.3217)",
+			"stage": "counter_out"
+		},
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.92324, 6.754747, -221.2247)",
+			"stage": "counter_out"
+		},
+		{
+			"goal": "(-30.73074, -220.1472)",
+			"ok": true,
+			"position": "(-30.73363, 6.764603, -220.1809)",
+			"stage": "counter_out"
+		}
+	]
+}

@@ -1,0 +1,45 @@
+{
+	"boat": {},
+	"checks": {
+		"tide_hall_both_directions": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "qa-hall",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-27.8, -187.0)",
+			"ok": true,
+			"position": "(-27.97092, 8.335487, -187.0065)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-26.85, -187.0)",
+			"ok": true,
+			"position": "(-27.0033, 8.063924, -186.9964)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-25.6, -187.0)",
+			"ok": true,
+			"position": "(-25.79394, 7.895897, -186.9992)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-26.9, -187.0)",
+			"ok": true,
+			"position": "(-26.76981, 7.977823, -187.0442)",
+			"stage": "tide_hall_apron_out"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.77984, 8.297697, -186.9944)",
+			"stage": "tide_hall_apron_out"
+		}
+	]
+}

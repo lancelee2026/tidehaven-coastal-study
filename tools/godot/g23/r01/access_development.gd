@@ -89,6 +89,8 @@ func _grocery_access() -> bool:
 		if checks_s2.grocery_dialogue:
 			await _tap(KEY_ENTER)
 		checks_s2.grocery_shop_panel = app.life_ui.shop_panel.visible
+		if checks_s2.grocery_shop_panel:
+			await _grocery_shop_opened()
 		if app.life_ui.any_panel_open():
 			await _tap(KEY_ESCAPE)
 			await _capture_mouse()
@@ -106,6 +108,9 @@ func _grocery_access() -> bool:
 		await _aim_player_toward(pilot,cam,door,24)
 		await _snap("01-grocery-north-court")
 	return checks_s2.grocery_oblique_both_directions and checks_s2.get("grocery_shop_panel", false)
+
+func _grocery_shop_opened() -> void:
+	pass
 
 func _keeper_observation(keeper: Node3D) -> Dictionary:
 	var at: Vector3 = town.world_to_local(CAFE,keeper.global_position)

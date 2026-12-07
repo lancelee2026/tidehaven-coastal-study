@@ -1,0 +1,181 @@
+{
+	"boat": {},
+	"checks": {
+		"after_inbound": {
+			"arrivals": 1,
+			"direction": 1,
+			"dwell": 34.0,
+			"floor": true,
+			"local": [
+				1.56840705871582,
+				0.000191211700439453,
+				0.85333251953125
+			],
+			"state": "travel",
+			"target": 0
+		},
+		"day_resumed": {
+			"active": true,
+			"keeper": {
+				"arrivals": 4,
+				"direction": 1,
+				"dwell": 33.5166666666667,
+				"floor": true,
+				"local": [
+					1.55682945251465,
+					0.000261783599853516,
+					0.8505859375
+				],
+				"state": "activity",
+				"target": 0
+			},
+			"weather": "day"
+		},
+		"natural_rest": {
+			"arrivals": 2,
+			"direction": -1,
+			"dwell": 24.0,
+			"floor": true,
+			"local": [
+				3.07929420471191,
+				-0.0216898918151855,
+				3.70191955566406
+			],
+			"state": "travel",
+			"target": 4
+		},
+		"patrol_clear": true,
+		"patrol_inbound": {
+			"keeperAfter": {
+				"arrivals": 0,
+				"direction": -1,
+				"dwell": -0.0166666666665438,
+				"floor": true,
+				"local": [
+					2.28521728515625,
+					0.000191211700439453,
+					1.25534057617188
+				],
+				"state": "travel",
+				"target": 0
+			},
+			"keeperBefore": {
+				"arrivals": 0,
+				"direction": -1,
+				"dwell": -0.0166666666665438,
+				"floor": true,
+				"local": [
+					2.75565528869629,
+					-0.022636890411377,
+					3.29763793945312
+				],
+				"state": "travel",
+				"target": 2
+			},
+			"pressedM": 1.00883996486664,
+			"released": true,
+			"retreatM": 1.30274081230164
+		},
+		"patrol_outbound": {
+			"keeperAfter": {
+				"arrivals": 1,
+				"direction": 1,
+				"dwell": -0.016666666666018,
+				"floor": true,
+				"local": [
+					2.52351951599121,
+					-0.0216898918151855,
+					2.72276306152344
+				],
+				"state": "travel",
+				"target": 3
+			},
+			"keeperBefore": {
+				"arrivals": 1,
+				"direction": 1,
+				"dwell": -0.016666666666018,
+				"floor": true,
+				"local": [
+					2.26648712158203,
+					0.000191211700439453,
+					1.16868591308594
+				],
+				"state": "travel",
+				"target": 2
+			},
+			"pressedM": 1.40183424949646,
+			"released": true,
+			"retreatM": 1.3510354757309
+		},
+		"resume_matches": true,
+		"resumed_keeper": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 17.9500000000004,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"saved_keeper": {
+			"at": [
+				-30.0997676849365,
+				6.75361347198486,
+				-221.060699462891
+			],
+			"direction": -1.0,
+			"dwell": 18.2833333333337,
+			"target": 4.0,
+			"yaw": 0.173736616969109
+		},
+		"shelter": {
+			"active": true,
+			"keeper": {
+				"arrivals": 3,
+				"direction": 1,
+				"dwell": 34.0,
+				"floor": true,
+				"local": [
+					1.55682945251465,
+					0.000261783599853516,
+					0.8505859375
+				],
+				"state": "shelter",
+				"target": 0
+			},
+			"weather": "night"
+		},
+		"weather_ok": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "qa-cafe-reload",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-30.92348, -221.2404)",
+			"ok": true,
+			"position": "(-30.94658, 6.754609, -221.1383)",
+			"stage": "patrol_stage_at_porch"
+		},
+		{
+			"goal": "(-30.73074, -220.1472)",
+			"ok": true,
+			"position": "(-30.78192, 6.764734, -220.2438)",
+			"stage": "patrol_yield_to_apron"
+		},
+		{
+			"goal": "(-30.73074, -220.1472)",
+			"ok": true,
+			"position": "(-30.7759, 6.765147, -220.2943)",
+			"stage": "patrol_yield_to_apron"
+		}
+	]
+}

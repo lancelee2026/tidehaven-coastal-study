@@ -1,0 +1,69 @@
+{
+	"boat": {},
+	"checks": {
+		"cafe_after_walk": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 18.3000000000003,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"cafe_before_walk": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 23.6833333333334,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"cafe_crossed_with_dwell": true,
+		"cafe_dialogue": true,
+		"cafe_native_f5": true,
+		"cafe_old_dwell_migrated": true,
+		"cafe_relationship": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "qa-cafe-rest",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.92178, 6.754516, -221.2422)",
+			"stage": "cafe_porch_with_keeper"
+		},
+		{
+			"goal": "(-31.28815, -223.3085)",
+			"ok": true,
+			"position": "(-31.26556, 6.776348, -223.1852)",
+			"stage": "cafe_door_inbound"
+		},
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.96004, 6.754473, -221.3385)",
+			"stage": "cafe_door_outbound"
+		},
+		{
+			"goal": "(-30.73074, -220.1472)",
+			"ok": true,
+			"position": "(-30.7297, 6.764562, -220.1556)",
+			"stage": "cafe_door_outbound"
+		}
+	]
+}

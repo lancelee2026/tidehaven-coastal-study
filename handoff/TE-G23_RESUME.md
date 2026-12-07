@@ -258,3 +258,19 @@ S1 原生测绘 43,365 个高程点、26 栋装配和既有道路，取得门口
 保留首轮汇总 `ok: false`。该轮杂货铺退出通过，沿用的柜台瞄点触发招牌，未打开兑换界面。后来在同一生产源码单独以店员为目标，定向原生检查全过。真实成交沿用原独立 QA 记录。[首轮原始汇总](evidence/te-g23-r01-s3/first-native-access.json) · [独立 QA 原成交](evidence/te-g23-r01-qa/native-trade.json)
 
 沿用 R01 既有空间、性能、生命周期、存档、航行和历史能力证据及其覆盖边界。生产仅涉及 R01 旧店接驳、咖啡馆路点与旧活动位姿兼容，资产许可沿用现有记录。产品实机签收待负责人。[本地试玩与逐级回退](../docs/engine/TE-G23-R01-S2.md#本机试玩) · [质量台账](../art/QUALITY_BACKLOG.md)
+
+## R01 S3 · 最终定向独立 QA 交接
+
+**定向独立 QA PASS（整体 PARTIAL）· 工程门禁建议 READY_TO_ADVANCE · 产品门禁 HOLD（待负责人实机签收）· 等待 ChatGPT 最终外审。**
+
+分支 `te-g23/town-production`，工作树 `HS09-TE-G20`。实际被测生产源码 `b929db8b619287442f7e6bb0f175aa89d54b4e18`（本轮 QA 零生产源码修改），开发接管本地 HEAD `01da4d18ad0f31dbdc3287a470d77bdbddaab71d`，已匿名核对[第一次开发公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/ec4bbdd0faac0b837f3d77c6342533ddf817e139)生产文件及交接数据。最终 QA 本地 HEAD 记于第二次公开快照提交说明。
+
+原生环境为 Apple M4 Metal Forward+、1920×1080、G12-A、Medium、FSR2 0.77，各用例使用独立 `/tmp` 隔离槽，F9 仅用于初始夹具定位，全部通行、对话、UI 兑换、坐立、天气切换与 F5/F9 均走原生键鼠输入注入。
+
+| 验证项 | 独立 QA 结果 | 原始证据 |
+| --- | --- | --- |
+| 杂货铺北坊接驳（原 P1） | **PASS（建议关闭 P1）**。由北坊主巷进店、与店员原生对话并点选 UI 兑换（陶杯 0→1、贝壳值 8→6、船货仓不变）、正常出门回主巷。原阻断水平点 `(-26.64688, -213.8344)` 双向最近距离 0.0032 m / 0.0039 m，偏轴约 0.29 m 双向通过。原点附近四段 361 个玩家胶囊物理帧全程着地（0 失地），209 帧滑动接触命中 `grocery_harbor_entry_collision`。 | [原生动作](evidence/te-g23-r01-s3-qa/grocery-native.json) · [胶囊物理帧](evidence/te-g23-r01-s3-qa/grocery-physics.json.gz) · [实机 JPEG](screenshots/te-g23-r01-s3-qa/01-grocery-north-court.jpg) |
+| 咖啡馆门廊与店员（原 P1） | **PASS（建议关闭 P1）**。保留原身份、碰撞、对话及 24 秒门廊活动。柜台时相双向进出、对话、海窗长凳落座/起身及离店通过；新门廊休息点 `[3.18, 0, 3.85]` 停留期间双向进出、对话、关系与原生 F5 通过；新进程原生 F9 恢复 `18.28→17.95 s / target 4 / direction -1`，往返门口两次相遇让行无卡死（撤退 1.30 / 1.35 m），自然完成回柜台（34 s）及再回门廊（24 s）巡回；雨夜避雨（`shelter`）与切回晴天恢复正常活动（`activity`）冒烟通过。 | [柜台与坐立](evidence/te-g23-r01-s3-qa/cafe-counter.json) · [门廊停留](evidence/te-g23-r01-s3-qa/cafe-porch-dwell.json) · [跨进程 F9/巡回/避雨](evidence/te-g23-r01-s3-qa/cafe-reload-patrol-weather.json) · [门廊 JPEG](screenshots/te-g23-r01-s3-qa/02-cafe-porch.jpg) · [落座 JPEG](screenshots/te-g23-r01-s3-qa/04-cafe-seated.jpg) |
+| 旧 R01 存档兼容与入口隔离 | **PASS**。以既有 R01 S2 实际落座 F5 档独立副本测试：R01 将原门廊停位 `[2.398, -0.022, 3.675]` 恢复至 `[3.18, 0, 3.85]`，保留 `20.20 s / target 4 / direction -1`；v3/G22/G21/G18 各自新槽均拒载（`INCOMPATIBLE_TOWN_LAYOUT`）、源文件校验值未改且运行末点保留原 `[2.4, 0, 3.85]`。 | [旧档与隔离合约](evidence/te-g23-r01-s3-qa/save-isolation.json) |
+| 局部回归与短观察 | **PASS**。潮讯站已修复接驳原生双向冒烟通过；北坊受影响 9 路点连续通行通过，20.453 s 短观察 1223 实绘帧 / 59.80 FPS / P95 19.378 ms（仅作局部短观察，不替代正式 30 s 窗口）。 | [潮讯站冒烟](evidence/te-g23-r01-s3-qa/tide-hall-regression.json) · [北坊冒烟](evidence/te-g23-r01-s3-qa/north-court-regression.json) · [潮讯站 JPEG](screenshots/te-g23-r01-s3-qa/03-tide-hall-unchanged-apron.jpg) |
+| 继承证据与未测边界 | 生产变更限于原 3 个文件，沿用 R01 既有三段 30 s 正式性能（含已由 ChatGPT 关闭疑点的晴航溯源）、同进程双趟生命周期、完整历史存档及 G22 航行矩阵。负责人产品签收、人工音画、Windows 及原生分辨率仍 **NOT_RUN**；保留全部历史失败记录及非阻断质量待办。 | [本地试玩与回退](../docs/engine/TE-G23-R01-S2.md#本机试玩) · [唯一质量台账](../art/QUALITY_BACKLOG.md) |
