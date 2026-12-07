@@ -1,0 +1,23 @@
+{
+	"boat": {},
+	"checks": {
+		"actualShopPanel": true,
+		"boatCargo": {
+			"reef_scallop": 2
+		},
+		"clickedCupButton": true,
+		"endingCups": 1,
+		"endingValue": 6,
+		"keeperDialogue": true,
+		"startingCups": 0,
+		"startingValue": 8
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-trade",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": []
+}

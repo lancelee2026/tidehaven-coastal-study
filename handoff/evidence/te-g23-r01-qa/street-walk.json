@@ -1,0 +1,496 @@
+{
+	"after": {
+		"active": 323,
+		"boatRiding": false,
+		"catActivity": "sit",
+		"catDistanceM": 0.0,
+		"center": "(-7, 3)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 0,
+			"crabsVisible": 0,
+			"jelliesMounted": 74,
+			"jelliesVisible": 74,
+			"tiles": 35
+		},
+		"g23": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 323,
+		"near": 35,
+		"nodes": 3425.0,
+		"pending": 0,
+		"pos": "(-30.03258, 8.282027, -185.5836)",
+		"r01": true,
+		"releases": 0,
+		"resources": 1952.0,
+		"room": "",
+		"static_mem_mib": 269.04,
+		"time_ms": 42231,
+		"unloaded_watched": false,
+		"video_mem_mib": 2327.84
+	},
+	"before": {
+		"active": 233,
+		"boatRiding": false,
+		"catActivity": "sit",
+		"catDistanceM": 0.0,
+		"center": "(-7, 3)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 0,
+			"crabsVisible": 0,
+			"jelliesMounted": 52,
+			"jelliesVisible": 52,
+			"tiles": 25
+		},
+		"g23": true,
+		"hasCat": true,
+		"lamp": {},
+		"loads": 233,
+		"near": 25,
+		"nodes": 3164.0,
+		"pending": 55,
+		"pos": "(-29.977, 8.293906, -186.84)",
+		"r01": true,
+		"releases": 0,
+		"resources": 1952.0,
+		"room": "",
+		"static_mem_mib": 258.98,
+		"time_ms": 12228,
+		"unloaded_watched": false,
+		"video_mem_mib": 2323.25
+	},
+	"case": "street-walk",
+	"course": [
+		{
+			"movedM": 2.94848275184631,
+			"nextCorner": 0,
+			"position": [
+				-30.0169830322266,
+				-183.891784667969
+			],
+			"seconds": 1.015483,
+			"tile": [
+				-7,
+				3
+			]
+		},
+		{
+			"movedM": 2.90096855163574,
+			"nextCorner": 0,
+			"position": [
+				-30.0354747772217,
+				-180.990875244141
+			],
+			"seconds": 2.016499,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.88063144683838,
+			"nextCorner": 1,
+			"position": [
+				-29.764347076416,
+				-178.123031616211
+			],
+			"seconds": 3.014953,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.91684365272522,
+			"nextCorner": 1,
+			"position": [
+				-26.855712890625,
+				-177.904342651367
+			],
+			"seconds": 4.015058,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.8544545173645,
+			"nextCorner": 1,
+			"position": [
+				-24.0014495849609,
+				-177.937393188477
+			],
+			"seconds": 5.000201,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.94885277748108,
+			"nextCorner": 2,
+			"position": [
+				-21.0532035827637,
+				-177.997207641602
+			],
+			"seconds": 6.016155,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.86772108078003,
+			"nextCorner": 2,
+			"position": [
+				-18.1856422424316,
+				-178.027465820312
+			],
+			"seconds": 7.016147,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.78116893768311,
+			"nextCorner": 2,
+			"position": [
+				-15.4044742584229,
+				-178.029647827148
+			],
+			"seconds": 8.000641,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.3254828453064,
+			"nextCorner": 3,
+			"position": [
+				-13.8522205352783,
+				-176.298065185547
+			],
+			"seconds": 9.003263,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.90068030357361,
+			"nextCorner": 3,
+			"position": [
+				-13.8615560531616,
+				-173.397399902344
+			],
+			"seconds": 10.005469,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.85018610954285,
+			"nextCorner": 3,
+			"position": [
+				-13.8858709335327,
+				-170.547317504883
+			],
+			"seconds": 11.012399,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.89260625839233,
+			"nextCorner": 3,
+			"position": [
+				-13.9363298416138,
+				-167.655151367188
+			],
+			"seconds": 12.001992,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.85303139686584,
+			"nextCorner": 4,
+			"position": [
+				-14.5488052368164,
+				-164.868637084961
+			],
+			"seconds": 13.000807,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.88693737983704,
+			"nextCorner": 4,
+			"position": [
+				-15.6356420516968,
+				-162.194091796875
+			],
+			"seconds": 14.006608,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.87848782539368,
+			"nextCorner": 4,
+			"position": [
+				-16.7528953552246,
+				-159.541275024414
+			],
+			"seconds": 15.000238,
+			"tile": [
+				-6,
+				2
+			]
+		},
+		{
+			"movedM": 2.90211868286133,
+			"nextCorner": 5,
+			"position": [
+				-19.2671775817871,
+				-158.091903686523
+			],
+			"seconds": 16.016558,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90013718605042,
+			"nextCorner": 5,
+			"position": [
+				-21.9096813201904,
+				-156.896926879883
+			],
+			"seconds": 17.015155,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.86870789527893,
+			"nextCorner": 6,
+			"position": [
+				-24.6458606719971,
+				-156.035064697266
+			],
+			"seconds": 18.015979,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.8996787071228,
+			"nextCorner": 6,
+			"position": [
+				-27.5451984405518,
+				-155.990600585938
+			],
+			"seconds": 19.016508,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.61720180511475,
+			"nextCorner": 7,
+			"position": [
+				-30.0750465393066,
+				-156.6611328125
+			],
+			"seconds": 20.01652,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.84945869445801,
+			"nextCorner": 7,
+			"position": [
+				-30.1208534240723,
+				-159.510223388672
+			],
+			"seconds": 21.00045,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.95123434066772,
+			"nextCorner": 7,
+			"position": [
+				-30.0816211700439,
+				-162.461196899414
+			],
+			"seconds": 22.018618,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90245604515076,
+			"nextCorner": 8,
+			"position": [
+				-30.0122375488281,
+				-165.362823486328
+			],
+			"seconds": 23.016033,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.9004979133606,
+			"nextCorner": 8,
+			"position": [
+				-29.9757823944092,
+				-168.263092041016
+			],
+			"seconds": 24.017962,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.90183448791504,
+			"nextCorner": 8,
+			"position": [
+				-29.9515705108643,
+				-171.164825439453
+			],
+			"seconds": 25.016823,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.85198640823364,
+			"nextCorner": 8,
+			"position": [
+				-29.9433612823486,
+				-174.016799926758
+			],
+			"seconds": 26.001871,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.93234133720398,
+			"nextCorner": 8,
+			"position": [
+				-29.9663619995117,
+				-176.94905090332
+			],
+			"seconds": 27.019165,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89981031417847,
+			"nextCorner": 9,
+			"position": [
+				-30.0104598999023,
+				-179.848526000977
+			],
+			"seconds": 28.017866,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.89929413795471,
+			"nextCorner": 9,
+			"position": [
+				-30.0356006622314,
+				-182.747711181641
+			],
+			"seconds": 29.017617,
+			"tile": [
+				-6,
+				3
+			]
+		},
+		{
+			"movedM": 2.83592391014099,
+			"nextCorner": 9,
+			"position": [
+				-30.0325775146484,
+				-185.583633422852
+			],
+			"seconds": 30.000914,
+			"tile": [
+				-7,
+				3
+			]
+		}
+	],
+	"displacementM": 1.25759160518646,
+	"drawnFrames": 1790,
+	"fps": 59.6648488776042,
+	"frameCount": 1790,
+	"inputs": "Godot InputEventKey W plus shared damped relative mouse. F9 before window.",
+	"maxMs": 44.037,
+	"menuOrUnfocusedFrames": 0,
+	"p95Ms": 20.028,
+	"p99Ms": 21.966,
+	"paceMinMPerSecond": 2.3254828453064,
+	"pass": true,
+	"render": {
+		"device": "Apple M4 (Apple9)",
+		"driver": "metal",
+		"engine": "4.7.2-stable (official)",
+		"g12A": true,
+		"internal": "(1478, 831)",
+		"mode": 2,
+		"msaa": 0,
+		"output": "(1920, 1080)",
+		"quality": "medium",
+		"renderer": "forward_plus",
+		"scale": 0.769999980926514,
+		"screen_aa": 0,
+		"sdfgi": true,
+		"sunShadow": true,
+		"taa": false,
+		"weather": "day"
+	},
+	"renderValid": true,
+	"sampledPathM": 85.7992177009583,
+	"sceneValid": true,
+	"seconds": 30.000914
+}

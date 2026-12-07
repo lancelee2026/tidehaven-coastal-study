@@ -1,0 +1,271 @@
+{
+	"boat": {},
+	"checks": {
+		"fisher_dialogue": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-independent",
+	"ok": false,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-6.5, -1.15)",
+			"ok": true,
+			"position": "(-6.412996, 2.68, -1.142812)",
+			"stage": "home_alignment"
+		},
+		{
+			"goal": "(-6.5, -1.15)",
+			"ok": true,
+			"position": "(-6.412996, 2.68, -1.142812)",
+			"stage": "cottage_door_alignment"
+		},
+		{
+			"goal": "(-6.52, 0.8)",
+			"ok": true,
+			"position": "(-6.510157, 2.68, 0.594479)",
+			"stage": "cottage_door_pass"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.526435, 2.68, 2.334357)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.591912, 2.450878, 3.813044)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.801688, 2.565811, 3.665486)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.30907, 2.545221, 1.622482)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.431365, 2.879705, -5.519536)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.734729, 3.238713, -8.144931)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(1.35, -8.63)",
+			"ok": true,
+			"position": "(1.62279, 2.773868, -8.600904)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-2.85, -9.17)",
+			"ok": true,
+			"position": "(-2.574719, 3.257565, -9.126456)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-6.95, -10.52)",
+			"ok": true,
+			"position": "(-6.808919, 3.923367, -10.4669)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-10.4, -13.45)",
+			"ok": true,
+			"position": "(-10.21644, 4.597658, -13.28376)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-11.0, -17.5)",
+			"ok": true,
+			"position": "(-10.96793, 4.266006, -17.27546)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-10.75, -20.5)",
+			"ok": true,
+			"position": "(-10.77504, 4.635139, -20.25934)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-10.36, -24.0)",
+			"ok": true,
+			"position": "(-10.40532, 5.154873, -23.68911)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-9.3, -28.9)",
+			"ok": true,
+			"position": "(-9.375067, 5.861009, -28.60333)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-11.8, -33.0)",
+			"ok": true,
+			"position": "(-11.67607, 6.619963, -32.79676)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-17.7, -37.0)",
+			"ok": true,
+			"position": "(-17.57272, 7.43468, -36.92156)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-22.8, -43.0)",
+			"ok": true,
+			"position": "(-22.64684, 7.443464, -42.8033)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-25.8, -51.0)",
+			"ok": true,
+			"position": "(-25.73244, 6.47015, -50.79278)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-26.7, -60.0)",
+			"ok": true,
+			"position": "(-26.68897, 6.125479, -59.78428)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-25.8, -69.0)",
+			"ok": true,
+			"position": "(-25.82776, 6.782216, -68.81731)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-25.6, -78.0)",
+			"ok": true,
+			"position": "(-25.59354, 8.114822, -77.74876)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-28.3, -88.0)",
+			"ok": true,
+			"position": "(-28.23603, 9.681482, -87.80213)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-33.0, -99.0)",
+			"ok": true,
+			"position": "(-32.88511, 10.85369, -98.76527)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-36.3, -109.0)",
+			"ok": true,
+			"position": "(-36.21771, 10.57483, -108.7052)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-37.7, -121.0)",
+			"ok": true,
+			"position": "(-37.68007, 9.998997, -120.7059)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-37.1, -133.0)",
+			"ok": true,
+			"position": "(-37.12341, 10.12299, -132.7735)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-34.5, -145.0)",
+			"ok": true,
+			"position": "(-34.55962, 9.667042, -144.7828)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-31.2, -156.0)",
+			"ok": true,
+			"position": "(-31.29895, 8.866825, -155.7222)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-30.0, -165.0)",
+			"ok": true,
+			"position": "(-30.00974, 8.154506, -164.8698)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-30.65, -171.5)",
+			"ok": true,
+			"position": "(-30.62922, 7.901431, -171.3677)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-30.0, -178.0)",
+			"ok": true,
+			"position": "(-30.02904, 8.066534, -177.7999)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-29.55, -182.8)",
+			"ok": true,
+			"position": "(-29.55926, 8.107574, -182.6096)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.96175, 8.292192, -186.7304)",
+			"stage": "lap_1_outbound"
+		},
+		{
+			"goal": "(-27.1, -187.0)",
+			"ok": true,
+			"position": "(-27.31271, 7.991818, -186.9879)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-26.6, -187.0)",
+			"ok": true,
+			"position": "(-26.73224, 7.926194, -187.0013)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-24.8, -187.0)",
+			"ok": true,
+			"position": "(-24.94363, 7.896115, -187.0059)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-26.9, -187.0)",
+			"ok": true,
+			"position": "(-26.7709, 7.931042, -187.008)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": false,
+			"position": "(-28.01582, 8.210028, -186.9931)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"collider": "/root/Main/WorldLoader/CoastalTown/saltwind_commute/GradedVerge/@StaticBody3D@166",
+			"normal": "(0.676601, 0.732771, -0.072513)",
+			"point": "(-28.1794, 8.274113, -186.9757)",
+			"position": "(-28.01582, 8.210028, -186.9931)",
+			"stage": "tide_station_exit_controller_probe",
+			"target": "(-30.0, -187.0)",
+			"testMoveHit": true,
+			"windowFocused": true
+		}
+	]
+}

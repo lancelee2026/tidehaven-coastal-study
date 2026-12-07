@@ -1,0 +1,35 @@
+{
+	"boat": {},
+	"checks": {
+		"f5WroteNewLayout": true,
+		"f9Imported": true,
+		"localPosition": "(0.419994, 0.000391, 0.800018)",
+		"sourceUnchanged": true,
+		"yawErrorRad": 0.000203686952590931
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-player-import",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-30.87909, -223.868)",
+			"ok": false,
+			"position": "(-32.82245, 6.776641, -223.6607)",
+			"stage": "imported_cafe_seat"
+		},
+		{
+			"collider": "/root/Main/@Node3D@4/cafe_keeper",
+			"normal": "(-0.977642, 0.0, 0.210275)",
+			"point": "(-32.58765, 8.186875, -223.7111)",
+			"position": "(-32.82245, 6.776641, -223.6607)",
+			"stage": "imported_cafe_seat_controller_probe",
+			"target": "(-30.87909, -223.868)",
+			"testMoveHit": true,
+			"windowFocused": true
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"boat": {},
+	"checks": {
+		"building": "cafe_wharf",
+		"layout": "g23-r01-v1",
+		"onFloor": true,
+		"positionErrorM": 0.0497655868530273,
+		"savedSeat": false,
+		"seatedAfterReload": false,
+		"yawErrorRad": 0.0000000171661376224819
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-seat-restart",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": []
+}

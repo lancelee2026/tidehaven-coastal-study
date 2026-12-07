@@ -31,7 +31,11 @@ func _run() -> void:
 		"savedPosition":saved.player.pos,"positionErrorM":expected.distance_to(pilot.global_position),
 		"residents":app.residents.actors.keys(),"relationships":app.residents.relationships,
 		"cat":is_instance_valid(app.cat_companion),"boat":boat.snapshot()})
-	for at: Vector2 in [Vector2(-26.9,-187), Vector2(-30,-187)]:
+	var departure: Array = [Vector2(-26.9,-187), Vector2(-30,-187)]
+	if app.worlds.g23_r01_enabled and saved.get("townLayout") == "g23-r01-v1":
+		reached = Vector2(pilot.global_position.x,pilot.global_position.z).distance_to(Vector2(-30,-187)) < 1.0
+		departure.clear()
+	for at: Vector2 in departure:
 		if reached:
 			reached = await _move_toward_xz(pilot, cam, Vector3(at.x, 0, at.y), 0.30, 8.0, false)
 	if not reached:
@@ -45,6 +49,7 @@ func _run() -> void:
 func _context(stream: Node) -> Dictionary:
 	var result := super._context(stream)
 	result["g23"] = app.worlds.g23_town_enabled
+	result["r01"] = app.worlds.g23_r01_enabled
 	result["boatRiding"] = pilot.boat_riding
 	return result
 

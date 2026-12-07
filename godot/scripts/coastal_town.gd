@@ -302,8 +302,13 @@ func mount_production_buildings() -> void:
 				entry.y = _road_deck_at(entry, spec.entryTieRoad) + 0.012
 			var landing: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 - 0.14))
 			var front: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 + 0.39))
+			var points := [[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]
+			var shoulder: Array = correction.get("entryShoulders", {}).get(spec.id, [])
+			if not shoulder.is_empty():
+				# Keep the connected deck above the street verge until the apron clears it.
+				points.insert(1, [shoulder[0], entry.y + 0.045, shoulder[2]])
 			_build_road({"id":spec.id + "_entry", "halfWidth":0.70, "terrainShoulders":true,
-				"points":[[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]})
+				"points":points})
 
 func _road_deck_at(at: Vector3, id: String, within_width := false) -> float:
 	for road in data.roads:

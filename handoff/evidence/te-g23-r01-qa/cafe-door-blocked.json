@@ -1,0 +1,35 @@
+{
+	"boat": {},
+	"checks": {},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-cafe-door",
+	"ok": false,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-30.729, -220.1374)",
+			"ok": true,
+			"position": "(-30.73363, 6.773842, -220.0322)",
+			"stage": "cafe_wharf_outside"
+		},
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": false,
+			"position": "(-30.82502, 6.764408, -220.6534)",
+			"stage": "cafe_wharf_outside"
+		},
+		{
+			"collider": "/root/Main/@Node3D@4/cafe_keeper",
+			"normal": "(0.166209, 0.0, 0.98609)",
+			"point": "(-30.86491, 8.164544, -220.8901)",
+			"position": "(-30.82502, 6.764408, -220.6534)",
+			"stage": "cafe_wharf_outside_controller_probe",
+			"target": "(-30.92001, -221.2207)",
+			"testMoveHit": true,
+			"windowFocused": true
+		}
+	]
+}

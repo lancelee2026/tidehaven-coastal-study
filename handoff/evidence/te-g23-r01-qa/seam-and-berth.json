@@ -1,0 +1,184 @@
+{
+	"boat": {
+		"boarded": {
+			"heave": -0.012917922852837,
+			"notice": "",
+			"ok": true,
+			"player": "(17.26, -0.021917, -23.8)",
+			"riding": true,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"deck_exit": {
+			"heave": -0.0470000001043081,
+			"notice": "",
+			"ok": true,
+			"player": "(15.57, 0.148604, -23.2)",
+			"riding": false,
+			"ship": "(17.34821, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"short_sailing": {
+			"heave": 0.0909434047374325,
+			"notice": "",
+			"ok": true,
+			"player": "(25.72911, 0.072731, -23.8)",
+			"riding": true,
+			"ship": "(25.72911, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.253321765741863,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		}
+	},
+	"checks": {
+		"old_seam_two_directions": {
+			"outbound": true,
+			"reverse": true
+		}
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-boat",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.412812, 2.68, -1.143934)",
+			"stage": "cottage_door_alignment"
+		},
+		{
+			"goal": "(-6.52, 0.8)",
+			"ok": true,
+			"position": "(-6.510076, 2.68, 0.593352)",
+			"stage": "cottage_door_pass"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.526432, 2.68, 2.33323)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.591849, 2.451632, 3.811568)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.801596, 2.565813, 3.665454)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.309146, 2.54523, 1.622425)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.431379, 2.879708, -5.519585)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.734755, 3.238753, -8.144943)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(1.176918, 2.75391, -8.538921)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(-2.4262, -9.1516)",
+			"ok": true,
+			"position": "(-2.192698, 3.206851, -9.102941)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(-4.6, -9.74)",
+			"ok": true,
+			"position": "(-4.344428, 3.531482, -9.663722)",
+			"stage": "old_seam_outbound"
+		},
+		{
+			"goal": "(-2.4262, -9.1516)",
+			"ok": true,
+			"position": "(-2.618678, 3.266248, -9.227259)",
+			"stage": "old_seam_reverse"
+		},
+		{
+			"goal": "(1.0, -8.55)",
+			"ok": true,
+			"position": "(0.947595, 2.775701, -8.555293)",
+			"stage": "old_seam_reverse"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.660346, 3.24314, -8.349895)",
+			"stage": "old_seam_reverse"
+		},
+		{
+			"goal": "(5.18, -10.3)",
+			"ok": true,
+			"position": "(5.173691, 3.250191, -10.26292)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(5.18, -17.7)",
+			"ok": true,
+			"position": "(5.184355, 3.153393, -17.65856)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(5.15, -23.8)",
+			"ok": true,
+			"position": "(5.147477, 3.027951, -23.79602)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(6.1, -23.8)",
+			"ok": true,
+			"position": "(5.920739, 3.026857, -23.80412)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(8.3, -23.8)",
+			"ok": true,
+			"position": "(8.149384, 2.478067, -23.80052)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(13.9, -23.8)",
+			"ok": true,
+			"position": "(13.77548, 0.511231, -23.7954)",
+			"stage": "original_berth"
+		},
+		{
+			"goal": "(15.75, -23.8)",
+			"ok": true,
+			"position": "(15.56743, 0.14838, -23.8043)",
+			"stage": "original_berth"
+		}
+	]
+}

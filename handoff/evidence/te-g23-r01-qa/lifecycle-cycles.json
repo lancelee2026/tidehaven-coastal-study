@@ -1,0 +1,417 @@
+{
+	"cycles": [
+		{
+			"lap": 1,
+			"reached": true,
+			"returned": true,
+			"seconds": 87.151,
+			"walkM": 223.087737157941
+		},
+		{
+			"lap": 2,
+			"reached": true,
+			"returned": true,
+			"seconds": 87.019,
+			"walkM": 222.991620708257
+		}
+	],
+	"ok": true,
+	"residency": [
+		{
+			"active": 63,
+			"building": "cottage",
+			"center": "(-1, 2)",
+			"furnishings": {
+				"harbor_reading_room": {
+					"cached": true,
+					"mounted": false
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"mounted": false
+				}
+			},
+			"interiorReleases": 0,
+			"loads": 63,
+			"mounts": 0,
+			"near": 25,
+			"nodes": 3063.0,
+			"onFloor": true,
+			"pending": 226,
+			"portMounted": true,
+			"pos": "(-6.412996, 2.68, -1.142812)",
+			"releases": 0,
+			"residents": {
+				"bay_fisher": {
+					"position": "(-23.7, 7.896018, -188.12)",
+					"routePoints": 6,
+					"state": {
+						"at": [
+							-23.7000007629395,
+							7.89601802825928,
+							-188.119995117188
+						],
+						"direction": -1,
+						"dwell": 246.083333333329,
+						"target": 5,
+						"yaw": 1.57000005245209
+					}
+				},
+				"cafe_keeper": {
+					"position": "(-32.38235, 6.776329, -223.7553)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-32.3823509216309,
+							6.77632856369019,
+							-223.755264282227
+						],
+						"direction": 1,
+						"dwell": 20.0833333333341,
+						"target": 0,
+						"yaw": 0.173736557364464
+					}
+				},
+				"grocery_keeper": {
+					"position": "(-24.0409, 6.923626, -219.5283)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-24.0409030914307,
+							6.92362594604492,
+							-219.528305053711
+						],
+						"direction": 1,
+						"dwell": 26.0833333333341,
+						"target": 0,
+						"yaw": -0.210235804319382
+					}
+				}
+			},
+			"resources": 1954.0,
+			"shells": 23,
+			"stage": "initial_home",
+			"static_mem_mib": 241.46,
+			"time_ms": 14105,
+			"unloaded_watched": false,
+			"video_mem_mib": 2320.86
+		},
+		{
+			"active": 306,
+			"building": "saltwind_tide_hall",
+			"center": "(-7, 3)",
+			"furnishings": {
+				"harbor_reading_room": {
+					"cached": true,
+					"mounted": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"mounted": true
+				}
+			},
+			"interiorReleases": 0,
+			"loads": 357,
+			"mounts": 2,
+			"near": 31,
+			"nodes": 3354.0,
+			"onFloor": true,
+			"pending": 0,
+			"portMounted": false,
+			"pos": "(-25.81801, 7.896112, -187.0041)",
+			"releases": 51,
+			"residents": {
+				"bay_fisher": {
+					"position": "(-23.7, 7.896018, -188.12)",
+					"routePoints": 6,
+					"state": {
+						"at": [
+							-23.7000007629395,
+							7.89601802825928,
+							-188.119995117188
+						],
+						"direction": -1,
+						"dwell": 144.966666666582,
+						"target": 5,
+						"yaw": 1.57000005245209
+					}
+				},
+				"cafe_keeper": {
+					"position": "(-30.89982, 6.754544, -221.0971)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-30.8998184204102,
+							6.75454425811768,
+							-221.097137451172
+						],
+						"direction": -1,
+						"dwell": 10.4666666666668,
+						"target": 4,
+						"yaw": 0.173736408352852
+					}
+				},
+				"grocery_keeper": {
+					"position": "(-25.27812, 6.901947, -216.7853)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-25.2781238555908,
+							6.90194702148438,
+							-216.785308837891
+						],
+						"direction": -1,
+						"dwell": 20.4500000000001,
+						"target": 4,
+						"yaw": -0.210222586989403
+					}
+				}
+			},
+			"resources": 1954.0,
+			"shells": 23,
+			"stage": "town_1",
+			"static_mem_mib": 265.93,
+			"time_ms": 115204,
+			"unloaded_watched": false,
+			"video_mem_mib": 2333.06
+		},
+		{
+			"active": 272,
+			"building": "cottage",
+			"center": "(-1, 2)",
+			"furnishings": {
+				"harbor_reading_room": {
+					"cached": true,
+					"mounted": false
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"mounted": false
+				}
+			},
+			"interiorReleases": 2,
+			"loads": 408,
+			"mounts": 2,
+			"near": 35,
+			"nodes": 3433.0,
+			"onFloor": true,
+			"pending": 49,
+			"portMounted": true,
+			"pos": "(-6.502064, 2.680088, -0.932901)",
+			"releases": 136,
+			"residents": {
+				"bay_fisher": {
+					"position": "(-23.7, 7.896018, -188.12)",
+					"routePoints": 6,
+					"state": {
+						"at": [
+							-23.7000007629395,
+							7.89601802825928,
+							-188.119995117188
+						],
+						"direction": -1,
+						"dwell": 42.08333333324,
+						"target": 5,
+						"yaw": 1.57000005245209
+					}
+				},
+				"cafe_keeper": {
+					"position": "(-32.21548, 6.776676, -223.733)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-32.2154808044434,
+							6.77667617797852,
+							-223.732971191406
+						],
+						"direction": 1,
+						"dwell": 8.93333333333401,
+						"target": 0,
+						"yaw": 0.173736393451691
+					}
+				},
+				"grocery_keeper": {
+					"position": "(-25.27807, 6.902103, -216.7852)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-25.2780704498291,
+							6.90210294723511,
+							-216.785186767578
+						],
+						"direction": -1,
+						"dwell": 21.4666666666667,
+						"target": 4,
+						"yaw": -0.184445187449455
+					}
+				}
+			},
+			"resources": 1954.0,
+			"shells": 23,
+			"stage": "returned_home_1",
+			"static_mem_mib": 259.78,
+			"time_ms": 218104,
+			"unloaded_watched": false,
+			"video_mem_mib": 2333.39
+		},
+		{
+			"active": 306,
+			"building": "saltwind_tide_hall",
+			"center": "(-7, 3)",
+			"furnishings": {
+				"harbor_reading_room": {
+					"cached": true,
+					"mounted": true
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"mounted": true
+				}
+			},
+			"interiorReleases": 2,
+			"loads": 493,
+			"mounts": 4,
+			"near": 31,
+			"nodes": 3354.0,
+			"onFloor": true,
+			"pending": 0,
+			"portMounted": false,
+			"pos": "(-25.81524, 7.895929, -187.0036)",
+			"releases": 187,
+			"residents": {
+				"bay_fisher": {
+					"position": "(-26.62528, 7.92242, -186.9641)",
+					"routePoints": 6,
+					"state": {
+						"at": [
+							-26.6252841949463,
+							7.92242002487183,
+							-186.964050292969
+						],
+						"direction": 1,
+						"dwell": 0.0,
+						"target": 4,
+						"yaw": 1.60764360427856
+					}
+				},
+				"cafe_keeper": {
+					"position": "(-31.07639, 6.754848, -222.0493)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-31.0763874053955,
+							6.75484800338745,
+							-222.049270629883
+						],
+						"direction": -1,
+						"dwell": 0.0,
+						"target": 2,
+						"yaw": -2.90735507011414
+					}
+				},
+				"grocery_keeper": {
+					"position": "(-25.69119, 6.924489, -218.4692)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-25.6911869049072,
+							6.92448854446411,
+							-218.469207763672
+						],
+						"direction": 1,
+						"dwell": 0.0,
+						"target": 2,
+						"yaw": -0.369515031576157
+					}
+				}
+			},
+			"resources": 1954.0,
+			"shells": 23,
+			"stage": "town_2",
+			"static_mem_mib": 266.22,
+			"time_ms": 319287,
+			"unloaded_watched": false,
+			"video_mem_mib": 2334.58
+		},
+		{
+			"active": 272,
+			"building": "cottage",
+			"center": "(-1, 2)",
+			"furnishings": {
+				"harbor_reading_room": {
+					"cached": true,
+					"mounted": false
+				},
+				"saltwind_tide_hall": {
+					"cached": true,
+					"mounted": false
+				}
+			},
+			"interiorReleases": 4,
+			"loads": 544,
+			"mounts": 4,
+			"near": 35,
+			"nodes": 3433.0,
+			"onFloor": true,
+			"pending": 49,
+			"portMounted": true,
+			"pos": "(-6.501405, 2.680089, -0.982875)",
+			"releases": 272,
+			"residents": {
+				"bay_fisher": {
+					"position": "(-23.85399, 7.896221, -188.0381)",
+					"routePoints": 6,
+					"state": {
+						"at": [
+							-23.8539867401123,
+							7.89622068405151,
+							-188.038055419922
+						],
+						"direction": -1,
+						"dwell": 17.2500000000006,
+						"target": 5,
+						"yaw": 1.57000041007996
+					}
+				},
+				"cafe_keeper": {
+					"position": "(-30.91756, 6.754826, -221.1996)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-30.9175643920898,
+							6.75482606887817,
+							-221.199615478516
+						],
+						"direction": 1,
+						"dwell": 0.0,
+						"target": 4,
+						"yaw": 0.181005135178566
+					}
+				},
+				"grocery_keeper": {
+					"position": "(-25.51882, 6.924489, -218.9328)",
+					"routePoints": 5,
+					"state": {
+						"at": [
+							-25.5188179016113,
+							6.92448854446411,
+							-218.932769775391
+						],
+						"direction": 1,
+						"dwell": 0.0,
+						"target": 2,
+						"yaw": -0.79130232334137
+					}
+				}
+			},
+			"resources": 1954.0,
+			"shells": 23,
+			"stage": "returned_home_2",
+			"static_mem_mib": 259.87,
+			"time_ms": 422744,
+			"unloaded_watched": false,
+			"video_mem_mib": 2333.27
+		}
+	],
+	"sceneChecks": {}
+}

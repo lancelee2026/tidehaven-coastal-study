@@ -230,5 +230,141 @@
     "layout": "docs/engine/TE-G23-R01-S2.md",
     "relocation": "docs/engine/g23-r01/ACTUAL-RELOCATION.md",
     "evidence": "handoff/evidence/te-g23-r01-s2"
+  },
+  "r01QA": {
+    "status": "PARTIAL",
+    "role": "independentQA",
+    "engineeringGate": "HOLD",
+    "productGate": "HOLD_PENDING_OWNER_PLAYTEST",
+    "productionGate": "HOLD",
+    "worktree": "HS09-TE-G20",
+    "branch": "te-g23/town-production",
+    "worktreeStatus": "clean at handoff",
+    "developmentLocalHead": "fd5dfeaae2579e34162a7a80ed14f964fd019b89",
+    "developmentPublicSnapshot": "e92fb50a740ff4a92f48e0942dcb58956d58eeca",
+    "sourceCommit": "d57ad9466321662e5af53de5cab52d8b682b6801",
+    "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallbackFlagsInOrder": [
+      "--g23-r01",
+      "--g23-town",
+      "--g22-boating",
+      "--g20-coast"
+    ],
+    "layout": "docs/engine/TE-G23-R01-S2.md",
+    "buildingCounts": {
+      "effective": 26,
+      "previousG23New": 23,
+      "forms": 6,
+      "home": 1,
+      "town": 25,
+      "inheritedTownPositions": 15,
+      "relocated": 10,
+      "enterable": 5
+    },
+    "gates": {
+      "spatialLayout": "PASS",
+      "continuousCommute": "PASS",
+      "northCourtLoop": "PASS",
+      "originalReverseSeam": "PASS",
+      "tideHallExit": "PASS_AFTER_BOUNDED_FIX",
+      "groceryLaneTie": "FAIL",
+      "cafePorch": "FAIL",
+      "cafeSeatAndSaveRecovery": "PASS",
+      "nativeTrade": "PASS",
+      "lifecycle": "PASS_SCOPED_2_TRIPS",
+      "nativePerformance": "PASS",
+      "saveAndIsolation": "PASS",
+      "berth": "PASS",
+      "humanProductAndAudioVisual": "NOT_RUN",
+      "windowsAndNativeScale": "NOT_RUN"
+    },
+    "cycles": [
+      {
+        "lap": 1,
+        "reached": true,
+        "returned": true,
+        "seconds": 87.151,
+        "walkM": 223.087737157941
+      },
+      {
+        "lap": 2,
+        "reached": true,
+        "returned": true,
+        "seconds": 87.019,
+        "walkM": 222.991620708257
+      }
+    ],
+    "formalPerformance": {
+      "street-walk": {
+        "pass": true,
+        "seconds": 30.000914,
+        "drawnFrames": 1790,
+        "fps": 59.6648488776042,
+        "p95Ms": 20.028,
+        "p99Ms": 21.966,
+        "maxMs": 44.037,
+        "displacementM": 1.25759160518646,
+        "sampledPathM": 85.7992177009583
+      },
+      "rain-cottage": {
+        "pass": true,
+        "seconds": 30.003321,
+        "drawnFrames": 1491,
+        "fps": 49.6944988189807,
+        "p95Ms": 21.664,
+        "p99Ms": 22.279,
+        "maxMs": 23.833,
+        "displacementM": 0.0
+      },
+      "sunny-sailing": {
+        "pass": true,
+        "seconds": 30.017035,
+        "drawnFrames": 1794,
+        "fps": 59.7660628373189,
+        "p95Ms": 19.31,
+        "p99Ms": 21.835,
+        "maxMs": 63.856,
+        "displacementM": 94.5276412963867
+      }
+    },
+    "evidence": {
+      "cafe-door-blocked.json": "handoff/evidence/te-g23-r01-qa/cafe-door-blocked.json",
+      "first-hall-exit-failure.jpg": "handoff/evidence/te-g23-r01-qa/first-hall-exit-failure.jpg",
+      "first-hall-exit-failure.json": "handoff/evidence/te-g23-r01-qa/first-hall-exit-failure.json",
+      "grocery-verge-failure.jpg": "handoff/evidence/te-g23-r01-qa/grocery-verge-failure.jpg",
+      "lifecycle-comparison.json": "handoff/evidence/te-g23-r01-qa/lifecycle-comparison.json",
+      "lifecycle-cycles.json": "handoff/evidence/te-g23-r01-qa/lifecycle-cycles.json",
+      "lifecycle-route.json": "handoff/evidence/te-g23-r01-qa/lifecycle-route.json",
+      "native-cafe.json": "handoff/evidence/te-g23-r01-qa/native-cafe.json",
+      "native-reload.json": "handoff/evidence/te-g23-r01-qa/native-reload.json",
+      "native-survey.json": "handoff/evidence/te-g23-r01-qa/native-survey.json",
+      "native-trade.json": "handoff/evidence/te-g23-r01-qa/native-trade.json",
+      "native-v3-import-f9-f5.json": "handoff/evidence/te-g23-r01-qa/native-v3-import-f9-f5.json",
+      "north-loop.json": "handoff/evidence/te-g23-r01-qa/north-loop.json",
+      "rain-cottage-conditions.txt": "handoff/evidence/te-g23-r01-qa/rain-cottage-conditions.txt",
+      "rain-cottage-exit-warnings.txt": "handoff/evidence/te-g23-r01-qa/rain-cottage-exit-warnings.txt",
+      "rain-cottage-frames.json.gz": "handoff/evidence/te-g23-r01-qa/rain-cottage-frames.json.gz",
+      "rain-cottage.json": "handoff/evidence/te-g23-r01-qa/rain-cottage.json",
+      "save-contracts.json": "handoff/evidence/te-g23-r01-qa/save-contracts.json",
+      "seam-and-berth.json": "handoff/evidence/te-g23-r01-qa/seam-and-berth.json",
+      "second-integrated-route.json": "handoff/evidence/te-g23-r01-qa/second-integrated-route.json",
+      "street-walk-conditions.txt": "handoff/evidence/te-g23-r01-qa/street-walk-conditions.txt",
+      "street-walk-exit-warnings.txt": "handoff/evidence/te-g23-r01-qa/street-walk-exit-warnings.txt",
+      "street-walk-frames.json.gz": "handoff/evidence/te-g23-r01-qa/street-walk-frames.json.gz",
+      "street-walk.json": "handoff/evidence/te-g23-r01-qa/street-walk.json",
+      "sunny-sailing-conditions.txt": "handoff/evidence/te-g23-r01-qa/sunny-sailing-conditions.txt",
+      "sunny-sailing-exit-warnings.txt": "handoff/evidence/te-g23-r01-qa/sunny-sailing-exit-warnings.txt",
+      "sunny-sailing-frames.json.gz": "handoff/evidence/te-g23-r01-qa/sunny-sailing-frames.json.gz",
+      "sunny-sailing.json": "handoff/evidence/te-g23-r01-qa/sunny-sailing.json",
+      "tide-entry-ground-rays.json": "handoff/evidence/te-g23-r01-qa/tide-entry-ground-rays.json",
+      "trade-counter-attempt.json": "handoff/evidence/te-g23-r01-qa/trade-counter-attempt.json"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g23-r01-qa/01-home-and-berth.jpg",
+      "handoff/screenshots/te-g23-r01-qa/02-saltwind-views.jpg",
+      "handoff/screenshots/te-g23-r01-qa/03-cafe-seat.jpg",
+      "handoff/screenshots/te-g23-r01-qa/04-rain-cottage.jpg",
+      "handoff/screenshots/te-g23-r01-qa/05-street-walk.jpg"
+    ]
   }
 }

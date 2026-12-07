@@ -1,0 +1,419 @@
+{
+  "source": "d57ad9466321662e5af53de5cab52d8b682b6801",
+  "counts": {
+    "effective": 26,
+    "town": 25,
+    "home": 1,
+    "relocated": 10,
+    "forms": 6
+  },
+  "transitIdenticalToDevelopment": true,
+  "surveyGridIdenticalToDevelopment": true,
+  "transit": [
+    {
+      "at": [
+        4.7,
+        3.64,
+        -33.7
+      ],
+      "instanceId": "headland_beacon",
+      "mesh": "Lighthouse",
+      "role": "lighthouse",
+      "supportRadius": 2.18,
+      "yaw": 0.0
+    },
+    {
+      "at": [
+        8.0,
+        -1.0,
+        -23.8
+      ],
+      "instanceId": "east_wharf",
+      "mesh": "Quay",
+      "navigation": [
+        [
+          14.55,
+          0.226,
+          -23.8
+        ],
+        [
+          16.05,
+          0.11,
+          -23.8
+        ]
+      ],
+      "role": "port",
+      "yaw": -2.622446539
+    },
+    {
+      "at": [
+        17.26,
+        -0.012,
+        -23.8
+      ],
+      "instanceId": "east_wharf_dinghy",
+      "mesh": "Dinghy",
+      "role": "moored_open_boat",
+      "walkingDeck": [
+        0.0,
+        0.055,
+        0.24,
+        0.92,
+        0.13,
+        3.0
+      ],
+      "yaw": 1.570796327
+    }
+  ],
+  "residents": [
+    "cafe_keeper",
+    "grocery_keeper",
+    "bay_fisher"
+  ],
+  "views": {
+    "01-doorstep": [
+      [
+        -6.51,
+        4.32,
+        0.75
+      ],
+      [
+        26.0,
+        2.6,
+        4.0
+      ]
+    ],
+    "02-window": [
+      [
+        -1.28,
+        4.16,
+        -2.62
+      ],
+      [
+        1.8,
+        3.82,
+        -2.42
+      ]
+    ],
+    "03-terrace": [
+      [
+        -3.6,
+        4.45,
+        7.6
+      ],
+      [
+        9.5,
+        0.55,
+        -14.0
+      ]
+    ],
+    "04-return-approach": [
+      [
+        29.0,
+        1.64,
+        -20.0
+      ],
+      [
+        -2.5,
+        3.3,
+        -13.2
+      ]
+    ],
+    "05-town-overlook": [
+      [
+        -60.5,
+        38.0,
+        -223.0
+      ],
+      [
+        -28.8,
+        6.5,
+        -186.0
+      ]
+    ],
+    "06-saltwind-main": [
+      [
+        -30.0,
+        9.8,
+        -173.0
+      ],
+      [
+        -29.6,
+        8.85,
+        -188.5
+      ]
+    ],
+    "07-north-terrace": [
+      [
+        -39.8,
+        8.1,
+        -215.0
+      ],
+      [
+        -28.7,
+        8.3,
+        -219.0
+      ]
+    ],
+    "08-shore-and-reading-room": [
+      [
+        -16.5,
+        9.32,
+        -201.0
+      ],
+      [
+        -22.4,
+        8.9,
+        -205.4
+      ]
+    ],
+    "09-cafe-sea-seat": [
+      [
+        -31.0606842041016,
+        7.94625043869019,
+        -226.049621582031
+      ],
+      [
+        -22.4556522369385,
+        7.80625057220459,
+        -228.501113891602
+      ]
+    ]
+  },
+  "buildingLocations": {
+    "cafe_wharf": {
+      "origin": [
+        -33.9000015258789,
+        6.77625036239624,
+        -224.300003051758
+      ],
+      "yaw": 0.174532920122147,
+      "collisionBoxes": 71
+    },
+    "coast_workshop": {
+      "origin": [
+        -35.9000015258789,
+        7.96328353881836,
+        -201.0
+      ],
+      "yaw": 3.00196623802185,
+      "collisionBoxes": 3
+    },
+    "cottage": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "collisionBoxes": 79
+    },
+    "garden_duplex": {
+      "origin": [
+        -42.7000007629395,
+        6.27090883255005,
+        -221.600006103516
+      ],
+      "yaw": 0.349065870046616,
+      "collisionBoxes": 3
+    },
+    "grocery_harbor": {
+      "origin": [
+        -23.0,
+        6.92354774475098,
+        -219.899993896484
+      ],
+      "yaw": -0.209439501166344,
+      "collisionBoxes": 83
+    },
+    "harbor_noodle_house": {
+      "origin": [
+        -40.0,
+        8.95062065124512,
+        -160.699996948242
+      ],
+      "yaw": 0.0,
+      "collisionBoxes": 3
+    },
+    "harbor_reading_room": {
+      "origin": [
+        -22.6000003814697,
+        7.5407338142395,
+        -204.100006103516
+      ],
+      "yaw": 2.79252672195435,
+      "collisionBoxes": 9
+    },
+    "hill_cottage": {
+      "origin": [
+        -15.8000001907349,
+        6.57055568695068,
+        -216.0
+      ],
+      "yaw": -0.261799424886703,
+      "collisionBoxes": 3
+    },
+    "lane_bakery": {
+      "origin": [
+        -10.1000003814697,
+        8.15677356719971,
+        -173.800003051758
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "lantern_house": {
+      "origin": [
+        -42.0,
+        8.19450569152832,
+        -175.0
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "market_storehouse": {
+      "origin": [
+        -25.6000003814697,
+        8.32181167602539,
+        -161.800003051758
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "market_weaver": {
+      "origin": [
+        -10.1000003814697,
+        8.12825107574463,
+        -181.199996948242
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "net_mender_house": {
+      "origin": [
+        -52.0,
+        7.66202878952026,
+        -193.0
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "olive_house": {
+      "origin": [
+        -43.0,
+        8.20137214660645,
+        -187.0
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "porch_corner_house": {
+      "origin": [
+        -42.0,
+        7.7197413444519,
+        -202.0
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "post_lane_provisions": {
+      "origin": [
+        -36.0,
+        8.29545497894287,
+        -191.0
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "rain_chain_house": {
+      "origin": [
+        -53.0,
+        7.69154977798462,
+        -183.0
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "saltstone_house": {
+      "origin": [
+        -50.0,
+        8.45587062835693,
+        -166.100006103516
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "saltwind_fish_shop": {
+      "origin": [
+        -24.0,
+        7.85845232009888,
+        -169.0
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 3
+    },
+    "saltwind_tide_hall": {
+      "origin": [
+        -24.0,
+        7.89586114883423,
+        -187.0
+      ],
+      "yaw": -1.570796251297,
+      "collisionBoxes": 9
+    },
+    "sea_glass_studio": {
+      "origin": [
+        -19.0,
+        7.72947454452515,
+        -182.199996948242
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "shore_house": {
+      "origin": [
+        -18.7000007629395,
+        7.85051441192627,
+        -173.800003051758
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "shore_rest_house": {
+      "origin": [
+        -18.5,
+        7.683837890625,
+        -193.199996948242
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "stone_steps_repair": {
+      "origin": [
+        -36.0,
+        8.17938137054443,
+        -172.0
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    },
+    "terrace_house": {
+      "origin": [
+        -48.7000007629395,
+        6.55731725692749,
+        -215.399993896484
+      ],
+      "yaw": 0.750491619110107,
+      "collisionBoxes": 3
+    },
+    "two_courts_house": {
+      "origin": [
+        -53.0,
+        7.77869844436646,
+        -174.0
+      ],
+      "yaw": 1.570796251297,
+      "collisionBoxes": 3
+    }
+  }
+}

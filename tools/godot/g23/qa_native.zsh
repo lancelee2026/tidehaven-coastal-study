@@ -4,6 +4,10 @@ unsetopt BG_NICE
 cd "${0:A:h}/../../.."
 
 mode=${1:?Provide street-walk, rain-cottage, or sunny-sailing}
+layout_flag=()
+if [[ ${3:-} == r01 ]]; then
+  layout_flag=(--g23-r01)
+fi
 case "$mode" in
   street-walk|rain-cottage|sunny-sailing) ;;
   *) exit 2 ;;
@@ -33,7 +37,7 @@ fi
 
 "$godot_bin" --path godot --log-file "$run_dir/engine.log" --resolution 1920x1080 \
   --script "$PWD/tools/godot/g23/qa_performance.gd" -- --world town --g20-coast \
-  --g22-boating --g23-town --g12-space --quality medium --upsampling fsr2-77 \
+  --g22-boating --g23-town "${layout_flag[@]}" --g12-space --quality medium --upsampling fsr2-77 \
   --g10-qa-slot "$run_dir/slot.json" --qa-mode "$mode" --out-dir "$run_dir" \
   > "$run_dir/stdout.log" 2>&1 &
 godot_pid=$!

@@ -248,3 +248,12 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - **G23-HOME-PRIVATE-SPACE** · 迁出十栋，实际小屋、原泊位和灯塔原地。产品 P1 已施工，等待负责人实际试玩及产品外审，产品门禁 HOLD。[最终原生近家视域](../handoff/evidence/te-g23-r01-s2/home-and-berth.jpg)
 - **G23-ROAD-JOINS** · 开发 M4 原生完成一次同进程家镇家及最终版历史卡点定向双向。首趟新增潮讯站广场东缘边坡抵住角色，公共留白西移后复测通过。历史 v3 失败与 R01 首样保留。状态为开发定向通过，待独立 QA。[往返](../handoff/evidence/te-g23-r01-s2/roundtrip.json) · [最终旧点双向](../handoff/evidence/te-g23-r01-s2/berth-development.json) · [首样失败](../handoff/evidence/te-g23-r01-s2/first-tide-court-join.json)
 - **ART-TOWN-SKY-ROAD** · 远岸绿色边界在北坊高位俯瞰仍可见。P2 / OBSERVED，沿用环境与岸线集中打磨。ENG-12 开发退出复见 7 Texture RID，历史开放状态保留。[镇区机位](../handoff/evidence/te-g23-r01-s2/saltwind-and-north-court.jpg)
+
+### G23-R01 · 独立 QA
+
+- **G23-ROAD-JOINS** · 历史近家咖啡馆基脚卡点在 R01 原生输入双向通过，对应该原始问题可关闭，保留旧失败。潮讯站独立复现主街路肩卡点，R01 局部提高接驳带后连续进出通过。工程通行门禁仍受另一个北坊接驳点影响。[旧点与私用泊位](../handoff/evidence/te-g23-r01-qa/seam-and-berth.json) · [潮讯站失败](../handoff/evidence/te-g23-r01-qa/first-hall-exit-failure.json) · [修复后实跑](../handoff/evidence/te-g23-r01-qa/second-integrated-route.json)
+- **G23-ROAD-JOINS / 北坊杂货铺** · WORLD / P1 / OPEN / 阻断。独立原生进店、打开兑换界面、出门后沿铺前路线回北坊巷道，在 (-26.647, 7.215, -213.834) 停住；前向胶囊查询命中 `north_court/GradedVerge`。单向入店证据有效，旧开发同路点曾出店成功，当前不稳定。保留物理证据，等外审裁决；R01 已用一次有界生产修复。[实机停点](../handoff/evidence/te-g23-r01-qa/grocery-verge-failure.jpg)
+- **G23-HOME-PRIVATE-SPACE** · 产品 P1 保留产品门禁 HOLD，等负责人实际签收。候选已实现近家独立小屋、原泊位、灯塔和自然通勤。
+- **ART-TOWN-SKY-ROAD** · R01 继续 P2 / OBSERVED。咖啡馆海窗正常落座朝向可见海面、临近带纹理坡地及侧面建筑，旧交互图的大块均匀浅色在最终窗景两次视角核查均未复现。北坊高位绿色远缘仍可见，玩家高度支巷视野下未见与道路缺块相关的异常。材质、LOD 或远岸网格成因仍待环境美术阶段核查。北坊原十五栋规整及街道生活细节在同一批次延期。
+- **ENG-12** · 雨夜原样复见 7 Texture RID / 23 ObjectDB 退出告警。历史 FAIL / OPEN 与暂不阻断例外沿用。**RENDER-JITTER-01** · 历史 OPEN / INTERMITTENT 保留，当前代表性输入与窗口未捕捉该现象，负责人实机仍待签收。
+- **G23-ROAD-JOINS / 咖啡馆门廊** · WORLD / P1 / OPEN / 阻断复核。分别从室内和北坊以正常输入走向门廊时，自动输入在两侧碰到正在活动的 `cafe_keeper`；胶囊查询方向相反，均命中角色。室内落座、站起和保存恢复通过。按止损规则保留结果，独立门廊双向未通过，店员是否能在人工操作下绕开待复核。[内向外](../handoff/evidence/te-g23-r01-qa/native-cafe.json) · [外向内](../handoff/evidence/te-g23-r01-qa/cafe-door-blocked.json)

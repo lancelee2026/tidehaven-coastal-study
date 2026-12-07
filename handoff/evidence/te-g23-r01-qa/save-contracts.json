@@ -1,0 +1,131 @@
+{
+  "write": {
+    "checks": {
+      "anchor_forms": true,
+      "wrote_real_v3_slot": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "migrate": {
+    "checks": {
+      "bag": true,
+      "cat_restored": true,
+      "expected_source_layout": true,
+      "independent_versioned_write": true,
+      "inside_item_id_and_position": true,
+      "loaded": true,
+      "player_local_position": true,
+      "player_local_yaw": true,
+      "porch_item_id_position_and_state": true,
+      "read_did_not_mutate_source": true,
+      "resident_relationship_quest_and_actors": true,
+      "resident_shop_local": true,
+      "resident_tide_anchor": true,
+      "same_boat_and_cargo": true,
+      "stable_door_keys": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reload": {
+    "checks": {
+      "bag": true,
+      "cat_restored": true,
+      "expected_source_layout": true,
+      "inside_item_id_and_position": true,
+      "loaded": true,
+      "player_local_position": true,
+      "player_local_yaw": true,
+      "porch_item_id_position_and_state": true,
+      "read_did_not_mutate_source": true,
+      "resident_relationship_quest_and_actors": true,
+      "resident_shop_local": true,
+      "resident_tide_anchor": true,
+      "same_boat_and_cargo": true,
+      "stable_door_keys": true,
+      "trade_and_ownership_contract": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reject-v3": {
+    "checks": {
+      "refused_incompatible_slot": true,
+      "refused_slot_untouched": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reject-g22": {
+    "checks": {
+      "refused_incompatible_slot": true,
+      "refused_slot_untouched": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reject-g21": {
+    "checks": {
+      "refused_incompatible_slot": true,
+      "refused_slot_untouched": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reject-g18": {
+    "checks": {
+      "refused_incompatible_slot": true,
+      "refused_slot_untouched": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "delayed-first-fixture": {
+    "checks": {
+      "boatAndCargo": false,
+      "bothAnchorsMigrated": true,
+      "finalMarkerCleared": true,
+      "fisherAndQuest": true,
+      "loadedOutsideTown": true,
+      "pendingCleared": true,
+      "pendingReloaded": true,
+      "pendingSaved": true,
+      "placedPending": true,
+      "residentPosePending": true,
+      "sourceUnchanged": true
+    },
+    "ok": false,
+    "scope": "QA initially called load_world with preserve_current_items=false, which skips the normal travel state restore. The production travel flag was used in the second sample."
+  },
+  "delayed-game-transition": {
+    "checks": {
+      "boatAndCargo": true,
+      "bothAnchorsMigrated": true,
+      "finalMarkerCleared": true,
+      "fisherAndQuest": true,
+      "loadedOutsideTown": true,
+      "pendingCleared": true,
+      "pendingReloaded": true,
+      "pendingSaved": true,
+      "placedPending": true,
+      "residentPosePending": true,
+      "sourceUnchanged": true
+    },
+    "ok": true,
+    "scope": "isolated non-town contract fixture"
+  },
+  "retired-outdoor": {
+    "ok": true,
+    "onRestoredGround": true,
+    "restored": "(-15.3, 5.239623, -12.8)",
+    "sameXZ": true,
+    "settled": "(-15.3, 5.181289, -12.8)",
+    "sourceUnchanged": true
+  },
+  "fixtureSHA256": {
+    "v3.json": "73871fe1a389130a104fcf1d8713e9e6ef78aff64de8d19983a0fb803447a8bc",
+    "r01-new.json": "557b7e5e6fb225c4bf0cc03ba0d4cf58d650fb9d9041f0484349f8a7baa3ae01",
+    "v3-cottage.json": "38d1226eb54f573e8fc73e005ce5a841fb5490be408fa5d921d85f7acaaa074d"
+  }
+}
