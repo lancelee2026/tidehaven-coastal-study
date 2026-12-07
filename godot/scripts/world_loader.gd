@@ -29,6 +29,7 @@ var wind_time: float = 0.0
 var reef_water = null
 var g22_boating_enabled := false
 var g23_town_enabled := false
+var g23_r01_enabled := false
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -133,7 +134,7 @@ func mount_town() -> Dictionary:
 	town = TownScript.new()
 	town.name = "CoastalTown"
 	add_child(town)
-	town.setup(cottage, lighting, _sample_existing_bed_height, g23_town_enabled)
+	town.setup(cottage, lighting, _sample_existing_bed_height, g23_town_enabled, g23_r01_enabled)
 	town.mount_verge(cottage["node"], sample_bed_height)
 	town.mount_headland_trees(library)
 	if g23_town_enabled:
@@ -148,10 +149,13 @@ func mount_town() -> Dictionary:
 		town.boat.name = "CoastalBoat"
 		town.add_child(town.boat)
 		town.boat.setup(town, self)
-	for building in layout["buildings"].slice(1):
-		var template_id: String = building["templateId"]
-		var instance_id: String = building["instanceId"]
+	for original in layout["buildings"].slice(1):
+		var template_id: String = original["templateId"]
+		var instance_id: String = original["instanceId"]
 		var def := load_world_def(template_id)
+		if g23_r01_enabled and original.has("siteRelocations"):
+			_retain_cottage_site_planting(original, def)
+		var building: Dictionary = town.place_relocated_shop(original, def)
 		for relocation in building.get("siteRelocations", []):
 			for item in def["instances"]:
 				if item["asset"] == relocation["asset"] and TownScript.vector(item["at"]).is_equal_approx(TownScript.vector(relocation["from"])):
@@ -160,9 +164,16 @@ func mount_town() -> Dictionary:
 		var record := _mount_modular_world(template_id, def, TownScript.vector(building["at"]),
 			float(building["yaw"]), 1.0, true, "default", instance_id)
 		town.records[instance_id] = record
+		town.build_relocated_shop_access(building, record)
 		town.add_building_sign(instance_id, "海边咖啡馆" if building["role"] == "cafe" else "海边杂货铺",
 			Vector3(float(def["region"]["portal"][0]),2.60,2.57))
 	town.mount_production_buildings()
+	for spec in town.correction.get("seats", []):
+		var seat: Dictionary = spec.duplicate()
+		for key in ["anchor", "sitEye", "lookAt", "standPos"]:
+			var at: Vector3 = town.local_to_world(seat.building, TownScript.vector(seat[key]))
+			seat[key] = [at.x, at.y, at.z]
+		seating_spots.append(seat)
 	for id in town.production_buildings:
 		var lot: Dictionary = town.production_buildings[id]
 		_mount_fixed_fixtures(lot.node, lot.spec.get("fixtures", []), id)
@@ -175,6 +186,26 @@ func mount_town() -> Dictionary:
 			space_budget.install_space(instance_id, rec.node, rec.def.region, rec.static_shell)
 		space_budget.set_active(true)
 	return cottage
+
+func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:
+	# These late v3 relocations belong to the cottage view, outside the shop shell.
+	var old_frame := TownScript.frame(original)
+	for placement in original.siteRelocations:
+		for item in definition.instances:
+			if item.asset != placement.asset or not TownScript.vector(item.at).is_equal_approx(TownScript.vector(placement.from)):
+				continue
+			var node: Node3D = library.instantiate(item.asset, false, item.get("uvRepeat"))
+			if node == null:
+				break
+			var at := old_frame * TownScript.vector(placement.to)
+			at.y = sample_bed_height(at.x, at.z) - float(placement.terrainSeating.embedM)
+			node.position = at
+			node.rotation.y = float(original.yaw) + float(item.get("yaw", 0.0))
+			node.scale = Vector3.ONE * float(item.get("scale", 1.0))
+			town.add_child(node)
+			_set_asset_lod(node, item.get("lod", {}), false, item.get("uvRepeat"))
+			_collect_foliage(node, at.x * 1.45 + at.z * 0.29)
+			break
 
 func _apply_town_scenery_cut(cottage: Node3D, spec: Dictionary) -> void:
 	if spec.is_empty():
@@ -1540,6 +1571,8 @@ func find_nearest_seat(player_pos: Vector3, max_dist: float = 2.8) -> Dictionary
 	var best = {}
 	var best_d = max_dist
 	for s in seating_spots:
+		if s.has("building") and (town == null or town.building_at(player_pos) != s.building):
+			continue
 		var a = s["anchor"]
 		var ap = Vector3(float(a[0]), float(a[1]), float(a[2]))
 		var dist = Vector2(player_pos.x - ap.x, player_pos.z - ap.z).length()

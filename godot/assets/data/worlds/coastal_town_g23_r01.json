@@ -1,0 +1,52 @@
+{
+  "version": "g23-r01-v1",
+  "moves": {
+    "terrace_house": {"at":[-48.7,0,-215.4],"yaw":0.7504916,"district":"town_terrace"},
+    "garden_duplex": {"at":[-42.7,0,-221.6],"yaw":0.3490659,"district":"town_terrace"},
+    "hill_cottage": {"at":[-15.8,0,-216],"yaw":-0.2617994,"district":"town_terrace"},
+    "lane_bakery": {"at":[-10.1,0,-173.8],"yaw":-1.5707963,"district":"town_market"},
+    "market_weaver": {"at":[-10.1,0,-181.2],"yaw":-1.5707963,"district":"town_market"},
+    "market_storehouse": {"at":[-25.6,0,-161.8],"yaw":-1.5707963,"district":"town_market"},
+    "harbor_reading_room": {"at":[-22.6,0,-204.1],"yaw":2.7925268,"district":"town_public","approach":{"road":"shore_walk","at":[-23.1,0,-208]}},
+    "coast_workshop": {"at":[-35.9,0,-201.0],"yaw":3.0019663,"district":"town_market"},
+    "cafe_wharf": {"at":[-33.9,0,-224.3],"yaw":0.1745329,"district":"town_market","approach":{"road":"north_court","at":[-30.6,0,-213.6]},"pad":{"width":7.62,"front":4.2,"back":-2.6}},
+    "grocery_harbor": {"at":[-23.0,0,-219.9],"yaw":-0.2094395,"district":"town_market","approach":{"road":"north_court","at":[-26.85,0,-212.45]},"pad":{"width":7.62,"front":4.2,"back":-2.6}}
+  },
+  "retiredRoads": ["terrace_lane","tide_reading_pullout"],
+  "retiredFoundations": ["cafe_terrace","grocery_terrace"],
+  "retiredSemanticPoints": ["street.future_residence"],
+  "roads": [
+    {"id":"saltwind_commute","halfWidth":1.8,"terrainShoulders":true,"points":[[4.85,3.25,-8.35],[1.35,0,-8.63],[-2.85,0,-9.17],[-6.95,0,-10.52],[-10.4,0,-13.45],[-11.0,0,-17.5],[-10.75,0,-20.5],[-10.36,0,-24.0],[-9.3,0,-28.9],[-11.8,0,-33],[-17.7,0,-37],[-22.8,0,-43],[-25.8,0,-51],[-26.7,0,-60],[-25.8,0,-69],[-25.6,0,-78],[-28.3,0,-88],[-33.0,0,-99],[-36.3,0,-109],[-37.7,0,-121],[-37.1,0,-133],[-34.5,0,-145],[-31.2,0,-156],[-30.0,0,-165],[-30.65,0,-171.5],[-30,0,-178],[-29.55,0,-182.8],[-30,0,-187],[-30.6,0,-193],[-30,0,-198],[-29.45,0,-203],[-30,0,-208],[-30,0,-213.45]],"groundProfile":true,"maxGrade":0.15,"joinInLength":5.5},
+    {"id":"headland_promenade","halfWidth":0.92,"terrainShoulders":true,"points":[[4.8,3.66,-31.1],[7.6,4.11,-33],[9.6,4.13,-32.5],[11.9,3.96,-33.8],[13.1,4.08,-36.3],[12.9,4.39,-38.1]]},
+    {"id":"overlook_path","halfWidth":0.88,"terrainShoulders":true,"points":[[12.9,4.39,-38.1],[12.6,4.6,-40.0],[10.8,4.87,-41.4]]},
+    {"id":"north_court","halfWidth":1.2,"terrainShoulders":true,"points":[[-47.4,0,-203],[-46.05,0,-208.6],[-43.1,0,-213.9],[-38.8,0,-215.3],[-34.7,0,-214.7],[-30,0,-213.45],[-25.7,0,-212.1],[-21.5,0,-212.35],[-17.9,0,-211.25],[-16.7,0,-209.35],[-18,0,-208]],"groundProfile":true,"maxGrade":0.12},
+    {"id":"tide_court","halfWidth":2.20,"terrainShoulders":true,"points":[[-31.05,0,-188.8],[-31.25,0,-187.0],[-31.05,0,-185.4]],"groundProfile":true,"maxGrade":0.12}
+  ],
+  "junctions": [[-47.4,-203],[-18,-208],[-30,-213.45],[-30,-187]],
+  "seats": [
+    {"id":"cafe_wharf.sea_bench","building":"cafe_wharf","label":"咖啡馆海窗长凳","anchor":[3.24,0.45,-1.20],"sitEye":[3.10,1.17,-1.23],"lookAt":[12.0,1.03,-2.15],"standPos":[2.70,0.05,-1.58]},
+    {"id":"harbor_reading_room.bench","building":"harbor_reading_room","label":"阅览室长凳","anchor":[-2.32,0.49,0.08],"sitEye":[-2.20,1.18,0.08],"lookAt":[0.4,1.20,-1.7],"standPos":[-1.55,0.05,0.08]}
+  ],
+  "storyArrival": {"XZ":[-30,-166],"endZ":-232.0,"halfWidth":32.0},
+  "residentLoop": {"id":"bay_fisher","service":"saltwind_tide_hall","stops":[{"road":"saltwind_commute","at":[-29.9,0,-188.4]},{"road":"tide_court","at":[-29.8,0,-187.0]},{"road":"saltwind_commute","at":[-29.9,0,-185.8]}]},
+  "retiredLots": {
+    "cafe_wharf": {"at":[0.4,3.25,-12.7],"yaw":1.57079637050629,"bounds":[[-3.85,-0.42,-2.65],[3.85,4.13,4.693]]},
+    "coast_workshop": {"at":[6.5,4.759902,-43.349998],"yaw":0.0,"bounds":[[-2.32,-4.374,-1.98],[2.32,4.19,2.2]]},
+    "garden_duplex": {"at":[-15.4,5.119718,-20.200001],"yaw":1.570796251297,"bounds":[[-3.07,-1.232,-2.63],[3.07,5.31,2.85]]},
+    "grocery_harbor": {"at":[0.4,3.0,-23.299999],"yaw":1.57079637050629,"bounds":[[-3.85,-0.42,-2.65],[3.85,4.13,4.693]]},
+    "harbor_reading_room": {"at":[9.3,5.108963,-35.5],"yaw":0.0,"bounds":[[-3.02,-1.766,-2.38],[3.02,4.77,2.6]]},
+    "hill_cottage": {"at":[-15.0,5.367444,-26.4],"yaw":1.28999996185303,"bounds":[[-2.52,-1.334,-2.28],[2.52,4.48,2.5]]},
+    "lane_bakery": {"at":[-6.6,3.63028,-14.8],"yaw":-1.570796251297,"bounds":[[-2.42,-1.093,-2.13],[2.42,4.46,2.35]]},
+    "market_storehouse": {"at":[-4.6,4.847676,-26.549999],"yaw":-3.14159250259399,"bounds":[[-2.47,-2.113,-1.93],[2.47,4.11,2.15]]},
+    "market_weaver": {"at":[-6.5,4.149014,-22.200001],"yaw":-1.570796251297,"bounds":[[-2.395,-1.801,-1.955],[2.395,4.82,2.175]]},
+    "terrace_house": {"at":[-15.3,5.369427,-12.8],"yaw":1.570796251297,"bounds":[[-2.67,-1.04,-2.28],[2.67,4.76,2.5]]}
+  },
+  "vergePatches": [
+    {"center":[-14.8,0,-18],"spread":[2.0,2.4],"count":36},
+    {"center":[-6.8,0,-24],"spread":[3.3,3.5],"count":50},
+    {"center":[10.0,0,-36.8],"spread":[2.2,1.8],"count":32},
+    {"center":[-38.3,0,-218.8],"spread":[1.15,1.9],"count":25},
+    {"center":[-21.7,0,-215.5],"spread":[1.5,0.8],"count":20}
+  ],
+  "oliveGroves": [[-15.0,-22.1,1.07,0.77],[-7.1,-26.25,-0.5,0.87],[7.0,-37.4,1.3,0.89],[-41.9,-216.1,0.87,0.8],[-37.9,-222.5,2.0,0.86],[-27.95,-222.0,1.75,0.76],[-11.4,-201.5,-1.3,0.73]]
+}

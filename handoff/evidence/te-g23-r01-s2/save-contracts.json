@@ -1,0 +1,60 @@
+{
+  "write-v3": {
+    "checks": {
+      "anchor_forms": true,
+      "wrote_real_v3_slot": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "read-v3": {
+    "checks": {
+      "bag": true,
+      "cat_restored": true,
+      "expected_source_layout": true,
+      "independent_versioned_write": true,
+      "inside_item_id_and_position": true,
+      "loaded": true,
+      "player_local_position": true,
+      "player_local_yaw": true,
+      "porch_item_id_position_and_state": true,
+      "read_did_not_mutate_source": true,
+      "resident_relationship_quest_and_actors": true,
+      "resident_shop_local": true,
+      "resident_tide_anchor": true,
+      "same_boat_and_cargo": true,
+      "stable_door_keys": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reload-r01": {
+    "checks": {
+      "bag": true,
+      "cat_restored": true,
+      "expected_source_layout": true,
+      "inside_item_id_and_position": true,
+      "loaded": true,
+      "player_local_position": true,
+      "player_local_yaw": true,
+      "porch_item_id_position_and_state": true,
+      "read_did_not_mutate_source": true,
+      "resident_relationship_quest_and_actors": true,
+      "resident_shop_local": true,
+      "resident_tide_anchor": true,
+      "same_boat_and_cargo": true,
+      "stable_door_keys": true,
+      "trade_and_ownership_contract": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  },
+  "reject-r01": {
+    "checks": {
+      "refused_incompatible_slot": true,
+      "refused_slot_untouched": true
+    },
+    "ok": true,
+    "scope": "isolated Godot process fixture"
+  }
+}

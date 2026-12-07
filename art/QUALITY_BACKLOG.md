@@ -242,3 +242,9 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 
 - **G23-HOME-PRIVATE-SPACE / WORLD / 产品 P1 / OPEN / HOLD** · 负责人确认 G23 v3 的近家 11 栋建筑聚落破坏独居体验。S1 已提交保留小屋与泊位、迁出十栋、集中独立盐风街的米制方案。待负责人确认私人边界、港务保留和固定视域后进入 S2；产品门禁须由负责人确认实际体验。[S1 方案与原始视域](../docs/engine/TE-G23-R01-S1.md)
 - **G23-ROAD-JOINS** · 既有工程 P1 保留开放及原始失败。旧版单独修路令停用，待总平面批准后在 S2 与受影响道路一并处理。[原生阻断](../handoff/evidence/te-g23-v3-qa/seam-original.json) · [撤回前复测](../handoff/evidence/te-g23-v3-qa/seam-p1-attempt.json)
+
+### G23-R01 S2 · 开发复核
+
+- **G23-HOME-PRIVATE-SPACE** · 迁出十栋，实际小屋、原泊位和灯塔原地。产品 P1 已施工，等待负责人实际试玩及产品外审，产品门禁 HOLD。[最终原生近家视域](../handoff/evidence/te-g23-r01-s2/home-and-berth.jpg)
+- **G23-ROAD-JOINS** · 开发 M4 原生完成一次同进程家镇家及最终版历史卡点定向双向。首趟新增潮讯站广场东缘边坡抵住角色，公共留白西移后复测通过。历史 v3 失败与 R01 首样保留。状态为开发定向通过，待独立 QA。[往返](../handoff/evidence/te-g23-r01-s2/roundtrip.json) · [最终旧点双向](../handoff/evidence/te-g23-r01-s2/berth-development.json) · [首样失败](../handoff/evidence/te-g23-r01-s2/first-tide-court-join.json)
+- **ART-TOWN-SKY-ROAD** · 远岸绿色边界在北坊高位俯瞰仍可见。P2 / OBSERVED，沿用环境与岸线集中打磨。ENG-12 开发退出复见 7 Texture RID，历史开放状态保留。[镇区机位](../handoff/evidence/te-g23-r01-s2/saltwind-and-north-court.jpg)

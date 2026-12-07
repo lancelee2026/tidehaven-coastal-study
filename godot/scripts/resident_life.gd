@@ -15,6 +15,8 @@ var actors: Dictionary = {}
 var relationships: Dictionary = {}
 var progress: Dictionary = {}
 var poses: Dictionary = {}
+var r01_legacy_poses_pending := false
+var r01_fisher_route_size := 0
 var active_id := ""
 var active_node := ""
 var known_before := false
@@ -30,6 +32,9 @@ func setup(scene_host: Node3D) -> void:
 	var graph: Variant = _read(GRAPH_PATH)
 	if residents is Dictionary and graph is Dictionary and verify_definitions(residents, graph):
 		available = true
+		if host.worlds.g23_r01_enabled:
+			var correction: Dictionary = host.worlds.TownScript.correction_definition()
+			r01_fisher_route_size = correction.residentLoop.stops.size() + 3
 		if host.worlds.g23_town_enabled:
 			var layout: Dictionary = host.worlds.TownScript.production_definition()
 			var extension: Dictionary = layout.residentExtension
@@ -191,6 +196,16 @@ func mount(town: Node3D) -> void:
 				points.append(town.local_to_world(waypoint["building"], _point(waypoint["local"])))
 			else:
 				points.append(_point(waypoint["at"]))
+		var corrected: bool = not town.correction.is_empty()
+		var is_fisher: bool = id == "bay_fisher"
+		if corrected:
+			if is_fisher:
+				points = town.corrected_resident_route()
+			else:
+				var store_id: String = spec.route[0].building
+				var yaw_delta: float = town.records[store_id].node.global_rotation.y - float(town.correction.retiredLots[store_id].yaw)
+				spec = spec.duplicate()
+				spec.lookYaw = spec.lookYaw.map(func(yaw): return yaw + yaw_delta)
 		var asset := load("res://assets/residents/%s.glb" % spec["asset"]) as PackedScene
 		if asset == null:
 			continue
@@ -198,16 +213,35 @@ func mount(town: Node3D) -> void:
 		if not actor.setup(spec, points, host.worlds, host.player, asset):
 			actor.free()
 			continue
-		if spec.has("shelterPoint"):
+		if corrected and is_fisher:
+			actor.shelter_point = points.back()
+		elif spec.has("shelterPoint"):
 			var point: Dictionary = spec.shelterPoint
 			actor.shelter_point = town.local_to_world(point.building, _point(point.local))
 		add_child(actor)
 		if poses.has(id):
-			actor.restore(poses[id])
+			actor.restore(_migrated_r01_pose(town, id, poses[id], points) if r01_legacy_poses_pending else poses[id])
 		elif spec.has("initialDistrictDwell"):
 			var at: Vector3 = points.back() + Vector3.UP * 0.06
 			actor.restore({"at":[at.x,at.y,at.z], "yaw":spec.lookYaw[1], "target":points.size()-1, "direction":-1, "dwell":spec.initialDistrictDwell})
 		actors[id] = actor
+		if r01_legacy_poses_pending and poses.has(id):
+			poses[id] = actor.snapshot()
+	r01_legacy_poses_pending = false
+
+func _migrated_r01_pose(town: Node3D, id: String, old: Dictionary, route: Array[Vector3]) -> Dictionary:
+	var pose := old.duplicate()
+	if id == "bay_fisher":
+		var at := _point(old.at)
+		if town.building_at(at) != "saltwind_tide_hall":
+			at = route.back() + Vector3.UP * 0.05
+		pose.merge({"at":[at.x,at.y,at.z], "target":route.size() - 1, "direction":-1}, true)
+	else:
+		var store_id: String = specs[id].route[0].building
+		var moved: Dictionary = town.migrate_legacy_town_position(_point(old.at), float(old.yaw), store_id)
+		if not moved.is_empty():
+			pose.merge({"at":moved.at,"yaw":moved.yaw}, true)
+	return pose
 
 func _point(arr: Array) -> Vector3:
 	return Vector3(float(arr[0]),float(arr[1]),float(arr[2]))
@@ -327,6 +361,7 @@ func reset() -> void:
 	relationships.clear()
 	progress.clear()
 	poses.clear()
+	r01_legacy_poses_pending = false
 	story.reset()
 
 func serialize() -> Dictionary:
@@ -335,7 +370,7 @@ func serialize() -> Dictionary:
 		latest[id] = actors[id].snapshot()
 	return {"version":2,"relationships":relationships.duplicate(true),"quests":progress.duplicate(true),"poses":latest,"story":story.serialize()}
 
-func validate(value: Variant) -> bool:
+func validate(value: Variant, corrected_layout := false) -> bool:
 	if not value is Dictionary or float(value.get("version", 0)) not in [1.0, 2.0]:
 		return false
 	for section in ["relationships", "quests", "poses"]:
@@ -366,11 +401,12 @@ func validate(value: Variant) -> bool:
 		for key in ["target", "direction", "yaw", "dwell"]:
 			if typeof(record.get(key)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(record[key])):
 				return false
-		if record.target < 0 or record.target >= specs[id].route.size() or record.target != int(record.target) or absf(float(record.direction)) != 1.0 or record.dwell < 0 or record.dwell > 600:
+		var point_count: int = r01_fisher_route_size if corrected_layout and id == "bay_fisher" else specs[id].route.size()
+		if record.target < 0 or record.target >= point_count or record.target != int(record.target) or absf(float(record.direction)) != 1.0 or record.dwell < 0 or record.dwell > 600:
 			return false
 	return true
 
-func restore(saved: Dictionary) -> void:
+func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 	reset()
 	relationships = saved.get("relationships", {}).duplicate(true)
 	for id in relationships:
@@ -379,10 +415,13 @@ func restore(saved: Dictionary) -> void:
 	story.restore(saved.get("story", {}))
 	progress = saved.get("quests", {}).duplicate(true)
 	poses = saved.get("poses", {}).duplicate(true)
+	r01_legacy_poses_pending = migrate_r01_poses and host.worlds.town == null and not poses.is_empty()
 	for id in actors:
 		var actor = actors[id]
 		if poses.has(id):
-			actor.restore(poses[id])
+			actor.restore(_migrated_r01_pose(host.worlds.town, id, poses[id], actor.route) if migrate_r01_poses else poses[id])
+			poses[id] = actor.snapshot()
 		else:
-			var at: Vector3 = actor.route[0] + Vector3.UP * 0.06
-			actor.restore({"at":[at.x,at.y,at.z],"target":0,"direction":1,"yaw":specs[id].lookYaw[0],"dwell":specs[id].stopsSeconds[0]})
+			var anchor: int = actor.route.size() - 1 if migrate_r01_poses and id == "bay_fisher" else 0
+			var at: Vector3 = actor.route[anchor] + Vector3.UP * 0.06
+			actor.restore({"at":[at.x,at.y,at.z],"target":anchor,"direction":-1 if anchor else 1,"yaw":specs[id].lookYaw[0],"dwell":specs[id].stopsSeconds[0]})

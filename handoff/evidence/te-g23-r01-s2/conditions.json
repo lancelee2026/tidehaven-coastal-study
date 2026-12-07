@@ -1,0 +1,29 @@
+{
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "macOS Apple M4 Metal Forward+",
+  "fullInputSource": "bc7f2f3ebbfa6ba414b04615eddee688af8f96cf",
+  "finalProductionSource": "0f92768114a33e947d4e80316cc68742901e4297",
+  "sourceDifferenceAfterFullRoundtrip": "Only retained cottage planting with no added colliders and the local cafe window seat look direction in the production directory.",
+  "finalDevelopmentChecks": [
+    "historical reverse seam coordinates, both directions",
+    "original berth board, short sail, reverse dock, exit",
+    "headland and private-cottage fixed native views",
+    "final cafe seat camera direction"
+  ],
+  "readyDecisionScope": "Development minimum only. Product HOLD, independent QA pending.",
+  "nativeInputRender": {
+    "method": "Metal Forward+",
+    "g12A": true,
+    "quality": "medium",
+    "fsr2Scale": 0.769999980926514,
+    "output": "(1920, 1080)"
+  },
+  "nativeViewRender": {
+    "output": [
+      1440,
+      810
+    ],
+    "scope": "reproducible diagnostic native viewport camera positions"
+  },
+  "isolatedFixtureOnly": true
+}

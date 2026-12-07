@@ -8,6 +8,13 @@ const VIEWS := {
 	"04-return-approach": [[29.0, 1.64, -20.0], [-2.5, 3.3, -13.2]],
 }
 
+const TOWN_VIEWS := {
+	"05-town-overlook": [[-60.5, 38.0, -223.0], [-28.8, 6.5, -186.0]],
+	"06-saltwind-main": [[-30.0, 9.8, -173.0], [-29.6, 8.85, -188.5]],
+	"07-north-terrace": [[-39.8, 8.1, -215.0], [-28.7, 8.3, -219.0]],
+	"08-shore-and-reading-room": [[-16.5, 9.32, -201.0], [-22.4, 8.9, -205.4]],
+}
+
 func _initialize() -> void:
 	call_deferred("_survey")
 
@@ -78,12 +85,20 @@ func _survey() -> void:
 		for x in range(-74, 73):
 			strip.append(snappedf(town.supported_height(x, z), 0.001))
 		heights.append(strip)
+	var views := VIEWS.duplicate()
+	if app.worlds.g23_r01_enabled:
+		views.merge(TOWN_VIEWS)
+		for seat in app.worlds.seating_spots:
+			if seat.id == "cafe_wharf.sea_bench":
+				views["09-cafe-sea-seat"] = [seat.sitEye, seat.lookAt]
+				break
 	var output := {
 		"axis": "X east, Y elevation, -Z north, metres",
 		"grid": {"x_min": -74, "z_min": -246, "step_m": 1, "values_z_then_x": heights},
 		"buildings": rows, "semantic_points": town.data.semanticPoints, "foundations": town.data.foundations,
 		"transit": town.data.transit, "waterline_y": town.data.waterline, "roads": town.data.roads,
-		"views": VIEWS, "engine": Engine.get_version_info().string, "fov_vertical_deg": 75,
+		"views": views, "actual_doors": app.worlds.get_doors_state_dict(),
+		"resident_ids":app.residents.actors.keys(), "engine": Engine.get_version_info().string, "fov_vertical_deg": 75,
 	}
 	var handle := FileAccess.open(out + "/survey.json", FileAccess.WRITE)
 	handle.store_string(JSON.stringify(output))
@@ -97,12 +112,13 @@ func _survey() -> void:
 		if child is CanvasLayer:
 			child.hide()
 	camera.fov = 75
-	for id: String in VIEWS:
-		var pose: Array = VIEWS[id]
+	for id: String in views:
+		var pose: Array = views[id]
 		camera.global_position = Vector3(pose[0][0], pose[0][1], pose[0][2])
 		camera.look_at(Vector3(pose[1][0], pose[1][1], pose[1][2]))
 		app.player.set_physics_process(false)
 		await create_timer(2.5).timeout
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_jpg(out + "/" + id + ".jpg", 0.88)
+	await app.audio_env.stop_for_exit()
 	quit()

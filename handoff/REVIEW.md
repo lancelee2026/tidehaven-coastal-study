@@ -1,3 +1,9 @@
+# G23-R01 S2 · 正式开发交接
+
+**READY_FOR_QA · PRODUCTION_GATE: HOLD**。保留原小屋、栈桥泊位和灯塔，十栋近家建筑迁入盐风街。原十五栋原址保留。一次家镇家原生输入、三处迁移室内、渔人、最终旧卡点双向和泊位短航通过。v3 到 R01 的旧档夹具、所有权及重新读取通过。16.17 秒街区观察 59.94 FPS / P95 19.37 ms。等待 ChatGPT 技术与产品预审，后续独立 QA、三段正式性能和产品实机签收尚待处理。
+
+[实际总平面、试运行及证据](../docs/engine/TE-G23-R01-S2.md) · [接力](TE-G23_RESUME.md) · [机器可读门禁](review.json)
+
 # G23 v3 · 独立 QA
 
 **PARTIAL · PRODUCTION_GATE: HOLD**
@@ -9,7 +15,3 @@
 ## G23-R01 S1 · 负责人空间决策
 
 **等待负责人确认 · 产品 HOLD · 技术 QA PARTIAL / HOLD**。请评审私人小屋白虚线范围、近家泊位与灯塔的保留清单、十栋迁入后的盐风街平面及四组视域。施工授权从负责人确认后生效。上方独立 QA 门禁仍属现行工程。[S1 总平面与原始证据](../docs/engine/TE-G23-R01-S1.md) · [26 栋清单](../docs/engine/g23-r01/RELOCATION.md) · [视角预览](../docs/engine/g23-r01/view-comparison.jpg) · [此前独立 QA 固定公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/696ec9c492645570619616480877254f7c6da800)
-
-### S1 公开规划审查
-
-负责人初步认可规划方向，产品审批仍待 ChatGPT 产品空间外审及负责人确认。本快照来自本地 S1 检查点 ddfe0c16e26f5ff3f11e29312f68f797ed326f16，仅交接规划书、米制总平面、关键视域、迁移清单及其测绘依据。S1 挂起在 AWAITING_OWNER_APPROVAL，产品门禁仍为 HOLD。正式开发完成和独立 QA 仍各自按原流程交接。

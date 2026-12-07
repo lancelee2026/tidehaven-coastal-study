@@ -1,0 +1,276 @@
+{
+	"boat": {},
+	"checks": {
+		"fisher_dialogue": true,
+		"home_town": {
+			"distanceM": 223.18731912598,
+			"ok": true,
+			"straightM": 188.860946655273
+		}
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "r01-main",
+	"ok": false,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-6.49, -1.15)",
+			"ok": true,
+			"position": "(-6.412812, 2.68, -1.143934)",
+			"stage": "cottage_door_alignment"
+		},
+		{
+			"goal": "(-6.52, 0.8)",
+			"ok": true,
+			"position": "(-6.510076, 2.68, 0.593352)",
+			"stage": "cottage_door_pass"
+		},
+		{
+			"goal": "(-6.52, 0.8)",
+			"ok": true,
+			"position": "(-6.510076, 2.68, 0.593352)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-6.52, 2.6)",
+			"ok": true,
+			"position": "(-6.526432, 2.68, 2.33323)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-6.61, 4.05)",
+			"ok": true,
+			"position": "(-6.591849, 2.451632, 3.811568)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-0.6, 3.65)",
+			"ok": true,
+			"position": "(-0.80159, 2.565813, 3.665438)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(2.55, 1.45)",
+			"ok": true,
+			"position": "(2.309164, 2.545231, 1.622415)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(3.45, -5.7)",
+			"ok": true,
+			"position": "(3.431378, 2.879711, -5.519627)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(4.85, -8.35)",
+			"ok": true,
+			"position": "(4.780042, 3.244508, -8.230024)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(1.35, -8.63)",
+			"ok": true,
+			"position": "(1.512174, 2.759975, -8.61856)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-2.85, -9.17)",
+			"ok": true,
+			"position": "(-2.54292, 3.253205, -9.119823)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-6.95, -10.52)",
+			"ok": true,
+			"position": "(-6.823102, 3.925233, -10.47193)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-10.4, -13.45)",
+			"ok": true,
+			"position": "(-10.19149, 4.594656, -13.26195)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-11.0, -17.5)",
+			"ok": true,
+			"position": "(-10.96236, 4.26771, -17.24961)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-10.75, -20.5)",
+			"ok": true,
+			"position": "(-10.77654, 4.631512, -20.23442)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-10.36, -24.0)",
+			"ok": true,
+			"position": "(-10.40219, 5.158034, -23.71161)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-9.3, -28.9)",
+			"ok": true,
+			"position": "(-9.339023, 5.911877, -28.74986)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-11.8, -33.0)",
+			"ok": true,
+			"position": "(-11.64036, 6.605613, -32.74774)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-17.7, -37.0)",
+			"ok": true,
+			"position": "(-17.48139, 7.429598, -36.86129)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-22.8, -43.0)",
+			"ok": true,
+			"position": "(-22.61018, 7.446516, -42.75932)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-25.8, -51.0)",
+			"ok": true,
+			"position": "(-25.73, 6.470467, -50.78706)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-26.7, -60.0)",
+			"ok": true,
+			"position": "(-26.68842, 6.124701, -59.77786)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-25.8, -69.0)",
+			"ok": true,
+			"position": "(-25.82852, 6.781277, -68.81115)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-25.6, -78.0)",
+			"ok": true,
+			"position": "(-25.59361, 8.113642, -77.74259)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-28.3, -88.0)",
+			"ok": true,
+			"position": "(-28.20723, 9.66507, -87.70647)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-33.0, -99.0)",
+			"ok": true,
+			"position": "(-32.92381, 10.85789, -98.84713)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-36.3, -109.0)",
+			"ok": true,
+			"position": "(-36.21621, 10.57507, -108.699)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-37.7, -121.0)",
+			"ok": true,
+			"position": "(-37.67946, 9.998963, -120.6995)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-37.1, -133.0)",
+			"ok": true,
+			"position": "(-37.12399, 10.12244, -132.767)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-34.5, -145.0)",
+			"ok": true,
+			"position": "(-34.56111, 9.667593, -144.7766)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-31.2, -156.0)",
+			"ok": true,
+			"position": "(-31.27004, 8.866968, -155.8072)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-30.0, -165.0)",
+			"ok": true,
+			"position": "(-30.01038, 8.155194, -164.8611)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-30.65, -171.5)",
+			"ok": true,
+			"position": "(-30.62823, 7.901498, -171.359)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-30.0, -178.0)",
+			"ok": true,
+			"position": "(-30.03005, 8.066525, -177.7914)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-29.55, -182.8)",
+			"ok": true,
+			"position": "(-29.56655, 8.104845, -182.5046)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.96161, 8.291144, -186.7219)",
+			"stage": "home_to_tide_court"
+		},
+		{
+			"goal": "(-27.1, -187.0)",
+			"ok": true,
+			"position": "(-27.31643, 8.24179, -186.9872)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-26.6, -187.0)",
+			"ok": true,
+			"position": "(-26.83085, 7.937316, -186.9991)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-24.8, -187.0)",
+			"ok": true,
+			"position": "(-24.9938, 7.896437, -187.0047)",
+			"stage": "tide_station_public_core"
+		},
+		{
+			"goal": "(-26.9, -187.0)",
+			"ok": true,
+			"position": "(-26.77282, 7.931258, -187.008)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": false,
+			"position": "(-27.27059, 8.202248, -187.0015)",
+			"stage": "tide_station_exit"
+		},
+		{
+			"collider": "/root/Main/WorldLoader/CoastalTown/tide_court/GradedVerge/@StaticBody3D@184",
+			"normal": "(0.678544, 0.734533, -0.006169)",
+			"point": "(-27.43412, 8.266532, -187.0)",
+			"position": "(-27.27059, 8.202248, -187.0015)",
+			"stage": "tide_station_exit_controller_probe",
+			"target": "(-30.0, -187.0)",
+			"testMoveHit": true,
+			"windowFocused": true
+		}
+	]
+}

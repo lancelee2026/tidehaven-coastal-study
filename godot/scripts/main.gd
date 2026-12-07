@@ -58,6 +58,8 @@ var placed_items_by_world: Dictionary = {} # Persists placed items cleanly acros
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
 
 var session_path := SAVE_V2_PATH
+var r01_import_path := ""
+var r01_placed_items_pending := false
 var current_world: String = "cottage"
 var latest_world_mount_ms := 0.0
 var current_world_def: Dictionary = {}
@@ -164,6 +166,10 @@ func _ready() -> void:
 
 	worlds.g22_boating_enabled = worlds.g20_coast_enabled and args.has("--g22-boating")
 	worlds.g23_town_enabled = worlds.g22_boating_enabled and args.has("--g23-town")
+	worlds.g23_r01_enabled = worlds.g23_town_enabled and args.has("--g23-r01")
+	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
+		session_path = "user://tidehaven_g23_r01_candidate_save.json"
+		r01_import_path = "user://tidehaven_g23_candidate_save.json"
 	if worlds.g23_town_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_candidate_save.json"
 	if worlds.g22_boating_enabled and session_path == SAVE_V2_PATH:
@@ -242,7 +248,7 @@ func _ready() -> void:
 			_build_hud()
 		_setup_life_ui()
 		_refresh_hud_lists()
-		if play_story and (FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")):
+		if play_story and _has_session_save():
 			residents.story.intro = "legacy"
 		if OS.has_feature("web") and qa_bridge_enabled:
 			_setup_web_bridge()
@@ -380,7 +386,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	luminaires.town_layout = worlds.town
 	if placed_items_by_world.has(world_name):
-		luminaires.apply_serialized_items(placed_items_by_world[world_name])
+		_apply_world_placements(world_name)
 	elif with_samples:
 		luminaires.spawn_sample_set(world_name, current_world_def)
 		var default_lamp_on = (lighting.current_weather != "day")
@@ -484,14 +490,15 @@ func _tick_story(delta: float) -> void:
 	if Engine.get_process_frames() % 12 == 0 and player.water_mode == player.WaterMode.LAND:
 		var location: String = worlds.town.building_at(player.global_position)
 		if location == "":
-			location = "town_street"
+			location = "town_street" if worlds.town.story_street_at(player.global_position) else ""
 			for point in worlds.town.data.semanticPoints:
 				if point.has("at") and str(point.id) in story.data.locations and player.global_position.distance_to(worlds.town.vector(point.at)) < 1.6:
 					location = point.id
 					break
 		if location != last_story_location:
 			last_story_location = location
-			story.record("arrive", location)
+			if location != "":
+				story.record("arrive", location)
 	if story.change_title != "":
 		life_ui.show_toast(story.change_title, 3.5)
 		story.change_title = ""
@@ -555,7 +562,7 @@ func _setup_life_ui() -> void:
 		return
 	life_ui = LifeLoopUIScript.new()
 	add_child(life_ui)
-	var has_s = FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak")
+	var has_s := _has_session_save()
 	life_ui.setup(inventory, lighting.quality_tier, audio_env.master_volume, audio_env.muted, has_s)
 	life_ui.journal_requested.connect(_toggle_journal)
 	if lighting.supports_upsampling():
@@ -572,7 +579,7 @@ func _setup_life_ui() -> void:
 		var result := transfer_boat_resource(item, stow)
 		_refresh_boat_cargo()
 		life_ui.refresh_inventory_ui()
-		life_ui.set_has_save(FileAccess.file_exists(session_path))
+		life_ui.set_has_save(_has_session_save())
 		life_ui.show_toast(str(result.message))
 	)
 	life_ui.trade_offer_requested.connect(func(oid: String):
@@ -597,6 +604,7 @@ func _setup_life_ui() -> void:
 		residents.reset()
 		inventory.reset_new_game()
 		placed_items_by_world.clear()
+		r01_placed_items_pending = false
 		world_states.clear()
 		active_place_item_id = ""
 		load_world("town" if current_world == "town" else "cottage", true, "default", false)
@@ -816,8 +824,11 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 	var w = str(d.get("world", ""))
 	if not (w in VALID_WORLDS):
 		return {"valid": false, "reason": "INVALID_WORLD_ID:" + w}
-	if d.has("townLayout") and (d.townLayout != "g23-v3" or not worlds.g23_town_enabled):
-		return {"valid": false, "reason": "INCOMPATIBLE_TOWN_LAYOUT"}
+	if d.has("townLayout"):
+		var compatible: bool = worlds.g23_town_enabled and (d.townLayout == "g23-v3"
+			or (worlds.g23_r01_enabled and d.townLayout == WorldLoaderScript.TownScript.R01_SAVE_LAYOUT))
+		if not compatible:
+			return {"valid": false, "reason": "INCOMPATIBLE_TOWN_LAYOUT"}
 	var wt = str(d.get("weather", "day"))
 	if not (wt in VALID_WEATHERS):
 		return {"valid": false, "reason": "INVALID_WEATHER:" + wt}
@@ -829,7 +840,11 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 		var iv = inventory.validate_serialized_dict(d["inventory"])
 		if not bool(iv.get("valid", false)):
 			return iv
-	if d.has("residentLife") and not residents.validate(d["residentLife"]):
+	if d.has("legacyR01TownState") and (d.get("townLayout") != WorldLoaderScript.TownScript.R01_SAVE_LAYOUT
+		or not d.legacyR01TownState is bool or w == "town"):
+		return {"valid": false, "reason": "INVALID_R01_MIGRATION_STATE"}
+	var corrected_actors: bool = d.get("townLayout") == WorldLoaderScript.TownScript.R01_SAVE_LAYOUT and not d.get("legacyR01TownState", false)
+	if d.has("residentLife") and not residents.validate(d["residentLife"], corrected_actors):
 		return {"valid": false, "reason": "INVALID_RESIDENT_LIFE"}
 	if d.has("placedByWorld"):
 		var pbw = d["placedByWorld"]
@@ -971,10 +986,15 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"worldStates": world_states.duplicate(true),
 		"luminaireCount": luminaires.entries.size(),
 	}
+	if worlds.g23_r01_enabled and player.is_seated and player.active_seat.has("building"):
+		payload.player.pos = player.active_seat.standPos
+		payload.player.isSeated = false
 	if player.boat_riding:
 		payload["player"]["aboard"] = WorldLoaderScript.CoastalBoatScript.ID
 	if worlds.g23_town_enabled:
-		payload["townLayout"] = "g23-v3"
+		payload["townLayout"] = WorldLoaderScript.TownScript.R01_SAVE_LAYOUT if worlds.g23_r01_enabled else "g23-v3"
+		if current_world != "town" and (r01_placed_items_pending or residents.r01_legacy_poses_pending):
+			payload["legacyR01TownState"] = true
 	var pv = validate_save_payload(payload)
 	if not bool(pv.get("valid", false)):
 		return {"saved": false, "path": sess_path, "reason": "PAYLOAD_INVALID:" + str(pv.get("reason", "")), "message": "存档数据校验失败，未写入磁盘"}
@@ -1009,12 +1029,30 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"message": "已安全保存进度（含备份校验、背包、布置与猫咪状态）",
 	}
 
+func _has_session_save() -> bool:
+	return FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak") \
+		or (r01_import_path != "" and (FileAccess.file_exists(r01_import_path) or FileAccess.file_exists(r01_import_path + ".bak")))
+
+func _apply_world_placements(world_name: String) -> void:
+	if world_name == "town" and r01_placed_items_pending and worlds.town != null:
+		for item in placed_items_by_world[world_name]:
+			worlds.town.migrate_legacy_placed_item(item)
+		r01_placed_items_pending = false
+	luminaires.apply_serialized_items(placed_items_by_world[world_name])
+
 func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 	var target_world = str(d.get("world", current_world))
+	var legacy_town_layout: bool = worlds.g23_r01_enabled and (d.get("townLayout") != WorldLoaderScript.TownScript.R01_SAVE_LAYOUT
+		or d.get("legacyR01TownState", false))
 	if d.has("inventory") and d["inventory"] is Dictionary:
 		inventory.deserialize(d["inventory"])
 	if d.has("placedByWorld") and d["placedByWorld"] is Dictionary:
 		placed_items_by_world = d["placedByWorld"].duplicate(true)
+	if legacy_town_layout:
+		# Preserve the source file and defer conversion until the target town is mounted.
+		r01_placed_items_pending = true
+	else:
+		r01_placed_items_pending = false
 	if d.has("worldStates") and d["worldStates"] is Dictionary:
 		world_states = d["worldStates"].duplicate(true)
 	else:
@@ -1031,14 +1069,14 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 	if target_world != current_world:
 		load_world(target_world, false, "default", false)
 	elif placed_items_by_world.has(current_world):
-		luminaires.apply_serialized_items(placed_items_by_world[current_world])
+		_apply_world_placements(current_world)
 	if foraging != null:
 		foraging.refresh_forage_visibility()
 	if life_ui != null and life_ui.is_dialogue_open():
 		life_ui.close_all_panels()
 	last_story_location = ""
 	ending_still_seconds = 0.0
-	residents.restore(d.get("residentLife", {}))
+	residents.restore(d.get("residentLife", {}), legacy_town_layout)
 	if d.has("qualityTier"):
 		lighting.set_quality_tier(str(d["qualityTier"]))
 		if life_ui != null: life_ui.set_quality_display(lighting.quality_tier)
@@ -1061,6 +1099,13 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		var kept_pose: Dictionary = d["player"]
 		if worlds.town != null:
 			var original: Vector3 = WorldLoaderScript.TownScript.vector(kept_pose.get("pos", [safe_fb.x, safe_fb.y, safe_fb.z]))
+			if legacy_town_layout and not kept_pose.has("aboard"):
+				var moved: Dictionary = worlds.town.migrate_legacy_town_position(original, float(kept_pose.get("yaw", 0.0)))
+				if not moved.is_empty():
+					kept_pose = kept_pose.duplicate()
+					kept_pose["pos"] = moved.at
+					kept_pose["yaw"] = moved.yaw
+					original = WorldLoaderScript.TownScript.vector(moved.at)
 			var supported: Vector3 = worlds.town.restore_ground_pose(original)
 			if not original.is_equal_approx(supported):
 				kept_pose = kept_pose.duplicate()
@@ -1088,6 +1133,14 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var migrated_v1 = false
+	if custom_path == "" and r01_import_path != "" and not FileAccess.file_exists(sess_path) and not FileAccess.file_exists(bak_path):
+		for from in [r01_import_path, r01_import_path + ".bak"]:
+			var checked := _read_and_validate_save_file(from)
+			if checked.get("ok", false):
+				var imported := _apply_validated_save_dict(checked.data)
+				imported.merge({"loaded":true, "migratedTownLayout":true, "state":checked.data,
+					"message":"已载入旧盐风街进度。下次保存将写入 R01 独立存档。"}, true)
+				return imported
 
 	# Case 1: Primary missing -> check legacy G04 v1 migration (preserving original + .v1.bak) or .bak recovery
 	if not FileAccess.file_exists(sess_path):

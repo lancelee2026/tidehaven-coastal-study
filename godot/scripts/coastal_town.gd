@@ -7,6 +7,10 @@ const CJK := preload("res://assets/fonts/NotoSansSC-Regular.otf")
 var data: Dictionary
 var production: Dictionary = {}
 var production_buildings: Dictionary = {}
+const R01_LAYOUT := "res://assets/data/worlds/coastal_town_g23_r01.json"
+const R01_SAVE_LAYOUT := "g23-r01-v1"
+var correction: Dictionary = {}
+var retired_roads: Array = []
 const PRODUCTION_LAYOUT := "res://assets/data/worlds/coastal_town_g23.json"
 const ProductionBuilding = preload("res://scripts/town_building.gd")
 const Upland = preload("res://scripts/town_upland.gd")
@@ -32,6 +36,9 @@ var interior_releases := 0
 static func definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 
+static func correction_definition() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(R01_LAYOUT))
+
 static func production_definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(PRODUCTION_LAYOUT))
 
@@ -41,11 +48,16 @@ static func vector(v: Array) -> Vector3:
 static func frame(spec: Dictionary) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, float(spec.get("yaw", 0.0))), vector(spec["at"]))
 
-func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable(), expanded := false) -> void:
+func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Callable(), expanded := false, corrected := false) -> void:
 	light_system = lighting
 	sample_terrain = terrain_height
 	upland_ground = terrain_height
 	data = definition()
+	if corrected:
+		correction = correction_definition()
+		data.foundations = data.foundations.filter(func(base): return base.id not in correction.retiredFoundations)
+		data.semanticPoints = data.semanticPoints.filter(func(point): return point.id not in correction.retiredSemanticPoints)
+		data.vergePatches.append_array(correction.vergePatches)
 	records["cottage"] = cottage
 	stone = _surface("res://assets/town/coast_land_rocks_01.jpg", "res://assets/town/coast_land_rocks_01-n.jpg", 0.91)
 	track = ShaderMaterial.new()
@@ -64,6 +76,8 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 		_build_foundation(base)
 	if expanded:
 		production = production_definition()
+		if corrected:
+			_apply_correction()
 		upland = Upland.new()
 		upland.name = "NorthHeadlandUpland"
 		add_child(upland)
@@ -78,6 +92,142 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 			_build_road(road)
 			data["roads"].append(road)
 		data.vergePatches.append_array(production.get("vergePatches", []))
+
+func _apply_correction() -> void:
+	var replacements := {}
+	for road in correction.roads:
+		replacements[road.id] = road
+	var active := []
+	for road in production.roads:
+		if road.id in correction.retiredRoads:
+			retired_roads.append(road)
+			continue
+		active.append(replacements.get(road.id, road))
+		replacements.erase(road.id)
+	active.append_array(replacements.values())
+	production.roads = active
+	production.gradeJunctions.append_array(correction.junctions)
+	for lot in production.buildings:
+		if correction.moves.has(lot.id):
+			var move: Dictionary = correction.moves[lot.id]
+			lot.merge(move, true)
+			if move.has("approach"):
+				lot.entry = move.approach.at
+				lot.entryTieRoad = move.approach.road
+				lot.gradeEntry = true
+	production.oliveGroves = production.oliveGroves.filter(func(tree): return tree[1] != -211)
+	production.oliveGroves.append_array(correction.oliveGroves)
+
+func place_relocated_shop(spec: Dictionary, definition: Dictionary) -> Dictionary:
+	var move: Dictionary = correction.get("moves", {}).get(spec.instanceId, {})
+	if not move.has("pad"):
+		return spec
+	var lot := spec.duplicate(true)
+	lot.merge(move, true)
+	lot.siteRelocations = []
+	definition.instances = definition.instances.filter(func(item):
+		return item.asset not in ["shared_cove_olive_near", "shared_coastal_rock", "shared_cove_grass"])
+	var pose := frame(lot)
+	var pad: Dictionary = move.pad
+	var top := -INF
+	var bottom := INF
+	for x in 9:
+		for z in 9:
+			var point := pose * Vector3(lerpf(-pad.width / 2, pad.width / 2, x / 8.0), 0,
+				lerpf(pad.back, pad.front, z / 8.0))
+			var bed: float = sample_terrain.call(point.x, point.z)
+			top = maxf(top, bed)
+			bottom = minf(bottom, bed)
+	lot.at[1] = top + 0.105
+	lot.padBaseY = bottom - 0.22 - lot.at[1]
+	return lot
+
+func build_relocated_shop_access(spec: Dictionary, record: Dictionary) -> void:
+	if not spec.has("padBaseY"):
+		return
+	var pad: Dictionary = spec.pad
+	_build_foundation({"id":spec.instanceId + "_foundation", "at":[0, -0.022, (pad.front + pad.back) / 2],
+		"size":[pad.width, pad.front - pad.back], "baseY":spec.padBaseY}, record.node)
+	var door_x := float(record.def.region.portal[0])
+	var entry := vector(spec.approach.at)
+	entry.y = _road_deck_at(entry, spec.approach.road) + 0.012
+	var front: Vector3 = record.node.to_global(Vector3(door_x, -0.012, pad.front + 0.45))
+	var landing: Vector3 = record.node.to_global(Vector3(door_x, -0.012, pad.front - 0.28))
+	_build_road({"id":spec.instanceId + "_entry", "halfWidth":0.88, "terrainShoulders":true,
+		"points":[[entry.x,entry.y,entry.z],[front.x,front.y,front.z],[landing.x,landing.y,landing.z]]})
+
+func r01_street_point(at: Vector3, road: String) -> Vector3:
+	at.y = _road_deck_at(at, road) + 0.055
+	return at
+
+func corrected_resident_route() -> Array[Vector3]:
+	var loop: Dictionary = correction.residentLoop
+	var target: Dictionary = production_buildings[loop.service]
+	var points: Array[Vector3] = []
+	for stop in loop.stops:
+		points.append(r01_street_point(vector(stop.at), stop.road))
+	points.append(r01_street_point(vector(target.spec.entry), target.spec.entryTieRoad))
+	points.append(target.node.to_global(Vector3(0, 0.06, 1.65)))
+	points.append(target.node.to_global(vector(target.spec.residentMarker)))
+	return points
+
+func migrate_legacy_town_position(point: Vector3, yaw: float, owner := "") -> Dictionary:
+	for id in correction.get("retiredLots", {}):
+		if not records.has(id) or (owner != "" and id != owner):
+			continue
+		var lot: Dictionary = correction.retiredLots[id]
+		var local := frame(lot).affine_inverse() * point
+		var lower := vector(lot.bounds[0])
+		var upper := vector(lot.bounds[1])
+		# Old colliders include deep foundations. Only migrate positions on the room or porch floor.
+		lower.y = maxf(lower.y, -0.12)
+		if owner == "" and not AABB(lower, upper - lower).has_point(local):
+			continue
+		var transformed := local_to_world(id, local)
+		return {"at": [transformed.x,transformed.y,transformed.z], "local": local, "building":id,
+			"yaw": yaw + records[id].node.global_rotation.y - float(lot.yaw)}
+	if point.y > 0.12 and _on_retired_ground(point):
+		var y := float(sample_terrain.call(point.x, point.z)) + 0.06
+		# The inherited shoreline walkway still crosses part of the retired terrace lane.
+		var coast := _road_deck_at(point, "coast_walk", true)
+		if is_finite(coast):
+			y = maxf(y, coast + 0.04)
+		return {"at": [point.x,y,point.z], "yaw":yaw}
+	return {}
+
+func _on_retired_ground(at: Vector3) -> bool:
+	for id in correction.get("retiredLots", {}):
+		var lot: Dictionary = correction.retiredLots[id]
+		var local := frame(lot).affine_inverse() * at
+		if local.x >= lot.bounds[0][0] and local.x <= lot.bounds[1][0] and local.z >= lot.bounds[0][2] and local.z <= lot.bounds[1][2]:
+			return true
+	for road in retired_roads:
+		if is_finite(_sample_road_deck(at, road, true)):
+			return true
+	return false
+
+func migrate_legacy_placed_item(item: Dictionary) -> void:
+	if item.has("buildingInstanceId") and item.has("localAt"):
+		return # The existing luminaire contract restores these in the new local frame.
+	var moved := migrate_legacy_town_position(vector(item.at), float(item.yaw))
+	if moved.is_empty():
+		return
+	item.at = moved.at
+	item.yaw = moved.yaw
+	if moved.has("building"):
+		item.buildingInstanceId = moved.building
+		item.localAt = [moved.local.x,moved.local.y,moved.local.z]
+		item.localYaw = moved.yaw - records[moved.building].node.global_rotation.y
+
+
+func story_street_at(at: Vector3) -> bool:
+	if correction.is_empty():
+		return true
+	var arrival: Dictionary = correction.storyArrival
+	var center := Vector2(arrival.XZ[0], arrival.XZ[1])
+	# The town entrance and connected interior streets share the existing event ID.
+	return at.z <= center.y + 2.0 and at.z >= float(arrival.endZ) and absf(at.x - center.x) <= float(arrival.halfWidth)
+
 
 func supported_height(x: float, z: float) -> float:
 	var original: float = upland_ground.call(x, z)
@@ -155,24 +305,34 @@ func mount_production_buildings() -> void:
 			_build_road({"id":spec.id + "_entry", "halfWidth":0.70, "terrainShoulders":true,
 				"points":[[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]})
 
-func _road_deck_at(at: Vector3, id: String) -> float:
-	var best := INF
-	var height: float = sample_terrain.call(at.x, at.z)
-	var point := Vector2(at.x, at.z)
+func _road_deck_at(at: Vector3, id: String, within_width := false) -> float:
 	for road in data.roads:
-		if road.id != id:
+		if road.id == id:
+			var result := _sample_road_deck(at, road, within_width)
+			if not within_width and not is_finite(result):
+				return float(sample_terrain.call(at.x, at.z))
+			return result
+	return INF if within_width else float(sample_terrain.call(at.x, at.z))
+
+func _sample_road_deck(at: Vector3, road: Dictionary, within_width: bool) -> float:
+	var best := INF
+	var height := INF
+	var point := Vector2(at.x, at.z)
+	for i in range(1, road.points.size()):
+		var first := vector(road.points[i - 1])
+		var last := vector(road.points[i])
+		var start := Vector2(first.x, first.z)
+		var span := Vector2(last.x - first.x, last.z - first.z)
+		var length_sq := span.length_squared()
+		if length_sq < 0.0001:
 			continue
-		for i in range(1, road.points.size()):
-			var first := vector(road.points[i - 1])
-			var last := vector(road.points[i])
-			var start := Vector2(first.x, first.z)
-			var span := Vector2(last.x, last.z) - start
-			var t := clampf((point - start).dot(span) / span.length_squared(), 0.0, 1.0)
-			var error := point.distance_squared_to(start + span * t)
-			if error < best:
-				best = error
-				height = lerpf(first.y, last.y, t)
-		break
+		var t := clampf((point - start).dot(span) / length_sq, 0.0, 1.0)
+		var error := point.distance_squared_to(start + span * t)
+		if error < best:
+			best = error
+			height = lerpf(first.y, last.y, t)
+	if within_width and best > float(road.halfWidth) * float(road.halfWidth):
+		return INF
 	return height
 
 func mount_verge(cottage: Node3D, ground_height: Callable) -> void:
@@ -428,7 +588,7 @@ func _surface(color: String, normal: String, roughness: float) -> StandardMateri
 	mat.roughness = roughness
 	return mat
 
-func _build_foundation(spec: Dictionary) -> void:
+func _build_foundation(spec: Dictionary, parent: Node3D = null) -> void:
 	var at := vector(spec["at"])
 	var size: Array = spec["size"]
 	var height := at.y - float(spec["baseY"])
@@ -441,7 +601,7 @@ func _build_foundation(spec: Dictionary) -> void:
 	view.name = spec["id"]
 	view.material_override = stone
 	view.position = center
-	add_child(view)
+	(self if parent == null else parent).add_child(view)
 	_box_collision(view, Vector3.ZERO, dims, "floor")
 
 func _tower_base(parent: Node3D, radius: float) -> void:

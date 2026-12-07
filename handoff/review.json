@@ -151,7 +151,7 @@
     "sunny-sailing.json": "handoff/evidence/te-g23-v3-qa/sunny-sailing.json"
   },
   "r01S1": {
-    "state": "AWAITING_OWNER_APPROVAL",
+    "state": "CORE_LAYOUT_APPROVED_FOR_S2",
     "productGate": "HOLD",
     "technicalQA": "PARTIAL",
     "technicalProductionGate": "HOLD",
@@ -159,7 +159,7 @@
     "qaLocalCheckpoint": "2ee641be747f8bf7348fd1fdc3c34cd70076cb48",
     "qaSourceCommit": "5e73adbe8656f98f9e516b62f38258e2af6f9509",
     "qaPublicCheckpoint": "https://github.com/lancelee2026/tidehaven-coastal-study/commit/696ec9c492645570619616480877254f7c6da800",
-    "r01PublicSnapshot": "This commit is the S1 planning review snapshot",
+    "r01PublicSnapshot": "194aa6871ed920cd6344298e87c3b1df62a1deb7",
     "proposed": {
       "buildings": 26,
       "previousG23New": 23,
@@ -177,9 +177,58 @@
     "relocationCsv": "docs/engine/g23-r01/relocation.csv",
     "fixedViews": "docs/engine/g23-r01/view-comparison.jpg",
     "nativeSurvey": "handoff/evidence/te-g23-r01-s1/native-survey.json.gz",
-    "analysis": "handoff/evidence/te-g23-r01-s1/layout-analysis.json",
-    "planningReviewBranch": "te-g23/r01-s1-planning-review",
-    "planningSourceCheckpoint": "ddfe0c16e26f5ff3f11e29312f68f797ed326f16",
-    "formalHandoffs": "Development and independent QA pending their usual gates"
+    "analysis": "handoff/evidence/te-g23-r01-s1/layout-analysis.json"
+  },
+  "r01S2": {
+    "status": "READY_FOR_QA",
+    "role": "development",
+    "productionGate": "HOLD",
+    "productAcceptance": "PENDING_PRODUCT_REVIEW_AND_OWNER_PLAYTEST",
+    "priorLocalQa": "2ee641be747f8bf7348fd1fdc3c34cd70076cb48",
+    "planningLocal": "ddfe0c16e26f5ff3f11e29312f68f797ed326f16",
+    "planningPublic": "194aa6871ed920cd6344298e87c3b1df62a1deb7",
+    "sourceCommit": "0f92768114a33e947d4e80316cc68742901e4297",
+    "roundtripSource": "bc7f2f3ebbfa6ba414b04615eddee688af8f96cf",
+    "activeOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g12-space --quality medium --upsampling fsr2-77",
+    "fallbackFlagsInOrder": [
+      "--g23-r01",
+      "--g23-town",
+      "--g22-boating",
+      "--g20-coast"
+    ],
+    "buildings": {
+      "effective": 26,
+      "previousG23New": 23,
+      "forms": 6,
+      "home": 1,
+      "town": 25,
+      "inheritedTownPositions": 15,
+      "relocated": 10,
+      "enterable": 5
+    },
+    "development": {
+      "dryRoundtripCount": 1,
+      "homeToTideCourtM": 223.138,
+      "oldSeamBothDirections": true,
+      "threeRelocatedInteriors": true,
+      "originalBerthShortSailM": 8.469,
+      "saveFixture": "PASS"
+    },
+    "shortStreetObservation": {
+      "fps": 59.9372,
+      "p95Ms": 19.368,
+      "seconds": 16.1669,
+      "frames": 969
+    },
+    "unrun": [
+      "independentQA",
+      "twoRoundtripLifecycle",
+      "threeFormalThirtySecondPerformanceWindows",
+      "humanProductAcceptance",
+      "Windows"
+    ],
+    "layout": "docs/engine/TE-G23-R01-S2.md",
+    "relocation": "docs/engine/g23-r01/ACTUAL-RELOCATION.md",
+    "evidence": "handoff/evidence/te-g23-r01-s2"
   }
 }
