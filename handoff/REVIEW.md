@@ -1,3 +1,17 @@
+# G23-R01 S3 · 开发交接
+
+**READY_FOR_QA · 等待 ChatGPT 开发预审 · PRODUCTION_GATE HOLD**
+
+分支 `te-g23/town-production`，本地工作树 `HS09-TE-G20`。实际受测生产源码 `b929db8b619287442f7e6bb0f175aa89d54b4e18`。最终本地 HEAD 见本次公开快照提交说明。
+
+- 北坊杂货铺原路肩卡点、偏轴接驳均原生双向通过，实际对话和兑换界面通过。[原始输入](evidence/te-g23-r01-s3/grocery-access.json) · [实机 JPEG](evidence/te-g23-r01-s3/01-grocery-north-court.jpg)
+- 咖啡馆保留 24 秒门廊停留。店员停留期间原生双向通过，旧停留位姿与剩余时间跨进程恢复，店员随后正常返回柜台。潮讯站原接驳双向复查通过。[原始输入](evidence/te-g23-r01-s3/first-native-access.json) · [原生 F9](evidence/te-g23-r01-s3/cafe-reload-and-patrol.json) · [咖啡馆](evidence/te-g23-r01-s3/02-cafe-porch.jpg) · [潮讯站](evidence/te-g23-r01-s3/03-tide-hall-unchanged-apron.jpg)
+- 原航行日志的 `39ba5a0b` 与报告 `d57ad946` 同一生产树、同一采样链。继承原 30 秒晴航窗口及历史有效证据。[Git 溯源](evidence/te-g23-r01-s3/sunny-sailing-provenance.txt)
+
+[完整接力](TE-G23_RESUME.md#r01-s3--局部施工与原生交接) · [S3 执行令](../docs/engine/TE-G23-R01-S3-ACCESS-CLOSURE.md) · [本地试玩与回退](../docs/engine/TE-G23-R01-S2.md#本机试玩) · [原始证据目录](evidence/te-g23-r01-s3/)
+
+---
+
 # G23-R01 · 独立 QA
 
 **工程 PARTIAL · 产品实机签收待负责人 · PRODUCTION_GATE: HOLD**

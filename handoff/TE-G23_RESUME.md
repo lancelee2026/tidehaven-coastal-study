@@ -229,3 +229,32 @@ S1 原生测绘 43,365 个高程点、26 栋装配和既有道路，取得门口
 北坊杂货铺和咖啡馆门廊的原始失败供外审。保留 `ART-TOWN-SKY-ROAD`、`RENDER-JITTER-01`、`ENG-12` 历史状态及适用例外。实际生产源码 `d57ad9466321662e5af53de5cab52d8b682b6801` 的两处文件改动限于 R01 潮讯站接驳，无新增资产。最终本地 HEAD 在第二次公开快照提交说明中。试玩与回退见 [R01 S2](../docs/engine/TE-G23-R01-S2.md)，各入口均使用全新隔离槽。
 
 [咖啡馆外向内碰撞](evidence/te-g23-r01-qa/cafe-door-blocked.json) · [全部原始数据](evidence/te-g23-r01-qa/) · [五份实机 JPEG](screenshots/te-g23-r01-qa/)
+
+## R01 S3 · 接管与测绘检查点
+
+从干净的 R01 独立 QA 本地 HEAD 37c80f3630f808a921a6c2a72b0a246f18e1cf07 接管，生产 d57ad9466321662e5af53de5cab52d8b682b6801，公开基线 86564b2483fb0a4f93a4c5d246504be1ed9ba4f0。[S3 执行令](../docs/engine/TE-G23-R01-S3-ACCESS-CLOSURE.md)
+
+杂货铺接驳过早降至主巷路肩下方，测得原中心线接驳带 Y 7.165 m 时主巷路面 Y 7.284 m，邻近平行采样命中原路肩。咖啡馆旧停点与门同轴。玩家和店员胶囊半径分别为 0.24 m 与 0.21 m，门廊候选站位已检查真实支撑及静态净空。[修前测绘](evidence/te-g23-r01-s3/access-survey-before.json.gz)
+
+晴航条件日志的 39ba5a0b 与报告 d57ad946 的生产树、资产树及实际采样链一致。归档正式汇总及解压帧与本机原件逐字节一致，条件归档仅去掉两行尾空格。保留原条件与历史样本。[溯源命令与输出](evidence/te-g23-r01-s3/sunny-sailing-provenance.txt)
+
+### S3 局部施工
+
+北坊杂货铺原接驳线的半程设控制点，局部高程比起接标高高 0.032 m，到门廊回落，沿用原渲染、物理及导航同源带。咖啡馆仅在 R01 将门廊过渡和休息移至 local [2.65,0,3.16] 与 [3.18,0,3.85]，保留五点索引、门 ID、停留时长、活动和服务。重新加载处在原轴线的旧休息位姿时，保留状态索引、方向和剩余时间，把站位恢复到新休息点。
+
+## R01 S3 · 局部施工与原生交接
+
+**READY_FOR_QA · PRODUCTION_GATE HOLD · 等待 ChatGPT 开发预审。** 本地工作树 `HS09-TE-G20`，分支 `te-g23/town-production`，实际受测生产源码 `b929db8b619287442f7e6bb0f175aa89d54b4e18`。最终本地 HEAD 随第一次许可过滤快照的提交说明交接。
+
+原生验证采用 Apple M4 Metal，1920×1080、G12A、Medium、FSR 0.77。每个进程使用独立临时档。门前和旧停留状态用夹具单独定位，实际过门、互动和读写档走键鼠输入。并未覆盖整镇、各天气、长程性能或独立 QA 矩阵。
+
+| 项目 | 开发验证 | 原始记录 |
+| --- | --- | --- |
+| 杂货铺至北坊主巷 | 原停点双向，出店返回时水平误差约 0.004 m；偏轴 0.29 m 双向通过。半程控制点抬起本地接驳带，修后原卡点邻段接驳和主巷顶面为 7.313 和 7.284 m。与店员对话并打开兑换界面。 | [原生定向结果](evidence/te-g23-r01-s3/grocery-access.json) · [修后测绘](evidence/te-g23-r01-s3/access-survey-after.json.gz) · [实机 JPEG](evidence/te-g23-r01-s3/01-grocery-north-court.jpg) |
+| 咖啡馆门廊与存档 | 原 [2.4,0,3.85] 和 24 秒夹具在 R01 恢复至新休息点，保留 target 4、direction -1 与剩余停留。店员实际在廊上休息时，从门内到门外再从门外入内。对话、关系和真实 F5 通过。新进程 F9 恢复约 18.05 秒剩余停留，随后自行走回柜台，回到 target 0 的 34 秒停留。 | [原生双向与 F5](evidence/te-g23-r01-s3/first-native-access.json) · [新进程 F9 与巡回](evidence/te-g23-r01-s3/cafe-reload-and-patrol.json) · [门廊实机 JPEG](evidence/te-g23-r01-s3/02-cafe-porch.jpg) |
+| 潮讯站原接驳 | 同版本原生双向通过。 | [原生输入](evidence/te-g23-r01-s3/first-native-access.json) · [实机 JPEG](evidence/te-g23-r01-s3/03-tide-hall-unchanged-apron.jpg) |
+| 晴天航行 SHA 溯源 | 日志 `39ba5a0b` 和报告 `d57ad946` 的完整 `godot/` 树、资产树和采样链逐项相同。原 1794 帧、59.766063 FPS、P95 19.310 ms 作为既有证据继承。 | [原始命令和输出](evidence/te-g23-r01-s3/sunny-sailing-provenance.txt) · [原始条件](evidence/te-g23-r01-qa/sunny-sailing-conditions.txt) · [原始帧](evidence/te-g23-r01-qa/sunny-sailing-frames.json.gz) |
+
+保留首轮汇总 `ok: false`。该轮杂货铺退出通过，沿用的柜台瞄点触发招牌，未打开兑换界面。后来在同一生产源码单独以店员为目标，定向原生检查全过。真实成交沿用原独立 QA 记录。[首轮原始汇总](evidence/te-g23-r01-s3/first-native-access.json) · [独立 QA 原成交](evidence/te-g23-r01-qa/native-trade.json)
+
+沿用 R01 既有空间、性能、生命周期、存档、航行和历史能力证据及其覆盖边界。生产仅涉及 R01 旧店接驳、咖啡馆路点与旧活动位姿兼容，资产许可沿用现有记录。产品实机签收待负责人。[本地试玩与逐级回退](../docs/engine/TE-G23-R01-S2.md#本机试玩) · [质量台账](../art/QUALITY_BACKLOG.md)

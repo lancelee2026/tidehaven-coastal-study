@@ -206,6 +206,10 @@ func mount(town: Node3D) -> void:
 				var yaw_delta: float = town.records[store_id].node.global_rotation.y - float(town.correction.retiredLots[store_id].yaw)
 				spec = spec.duplicate()
 				spec.lookYaw = spec.lookYaw.map(func(yaw): return yaw + yaw_delta)
+				if id == "cafe_keeper" and town.correction.has("cafePorchRoute"):
+					var porch: Array = town.correction.cafePorchRoute
+					for index in porch.size():
+						points[points.size() - porch.size() + index] = town.local_to_world(store_id, _point(porch[index]))
 		var asset := load("res://assets/residents/%s.glb" % spec["asset"]) as PackedScene
 		if asset == null:
 			continue
@@ -220,7 +224,7 @@ func mount(town: Node3D) -> void:
 			actor.shelter_point = town.local_to_world(point.building, _point(point.local))
 		add_child(actor)
 		if poses.has(id):
-			actor.restore(_migrated_r01_pose(town, id, poses[id], points) if r01_legacy_poses_pending else poses[id])
+			_restore_mounted_pose(town, id, actor, poses[id], r01_legacy_poses_pending)
 		elif spec.has("initialDistrictDwell"):
 			var at: Vector3 = points.back() + Vector3.UP * 0.06
 			actor.restore({"at":[at.x,at.y,at.z], "yaw":spec.lookYaw[1], "target":points.size()-1, "direction":-1, "dwell":spec.initialDistrictDwell})
@@ -228,6 +232,20 @@ func mount(town: Node3D) -> void:
 		if r01_legacy_poses_pending and poses.has(id):
 			poses[id] = actor.snapshot()
 	r01_legacy_poses_pending = false
+
+func _restore_mounted_pose(town: Node3D, id: String, actor: CharacterBody3D, saved: Dictionary, migrate_layout: bool) -> void:
+	var pose := _migrated_r01_pose(town, id, saved, actor.route) if migrate_layout else saved
+	if id == "cafe_keeper" and town.correction.has("cafePorchRoute") and pose.target == actor.route.size() - 1 and pose.dwell > 0.0:
+		# A previous R01 save can restore a full porch dwell on the old door axis.
+		# Keep the patrol indices and remaining dwell. Remap only the retired resting position.
+		var former: Dictionary = specs[id].route.back()
+		var local: Vector3 = town.world_to_local(former.building, _point(pose.at))
+		var old_stop := _point(former.local)
+		if Vector2(local.x - old_stop.x, local.z - old_stop.z).length() < 0.30:
+			var rest: Vector3 = actor.route.back()
+			pose = pose.duplicate()
+			pose.at = [rest.x, rest.y, rest.z]
+	actor.restore(pose)
 
 func _migrated_r01_pose(town: Node3D, id: String, old: Dictionary, route: Array[Vector3]) -> Dictionary:
 	var pose := old.duplicate()
@@ -419,7 +437,7 @@ func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 	for id in actors:
 		var actor = actors[id]
 		if poses.has(id):
-			actor.restore(_migrated_r01_pose(host.worlds.town, id, poses[id], actor.route) if migrate_r01_poses else poses[id])
+			_restore_mounted_pose(host.worlds.town, id, actor, poses[id], migrate_r01_poses)
 			poses[id] = actor.snapshot()
 		else:
 			var anchor: int = actor.route.size() - 1 if migrate_r01_poses and id == "bay_fisher" else 0

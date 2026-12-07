@@ -153,8 +153,13 @@ func build_relocated_shop_access(spec: Dictionary, record: Dictionary) -> void:
 	entry.y = _road_deck_at(entry, spec.approach.road) + 0.012
 	var front: Vector3 = record.node.to_global(Vector3(door_x, -0.012, pad.front + 0.45))
 	var landing: Vector3 = record.node.to_global(Vector3(door_x, -0.012, pad.front - 0.28))
-	_build_road({"id":spec.instanceId + "_entry", "halfWidth":0.88, "terrainShoulders":true,
-		"points":[[entry.x,entry.y,entry.z],[front.x,front.y,front.z],[landing.x,landing.y,landing.z]]})
+	var points := [[entry.x,entry.y,entry.z], [front.x,front.y,front.z], [landing.x,landing.y,landing.z]]
+	var shoulder: Dictionary = spec.approach.get("shoulder", {})
+	if not shoulder.is_empty():
+		# Carry the apron across the measured street verge before grading to the porch.
+		var edge := entry.lerp(front, float(shoulder.fraction))
+		points.insert(1, [edge.x, entry.y + float(shoulder.rise), edge.z])
+	_build_road({"id":spec.instanceId + "_entry", "halfWidth":0.88, "terrainShoulders":true, "points":points})
 
 func r01_street_point(at: Vector3, road: String) -> Vector3:
 	at.y = _road_deck_at(at, road) + 0.055

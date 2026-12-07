@@ -1,0 +1,96 @@
+{
+	"boat": {},
+	"checks": {
+		"grocery_dialogue": true,
+		"grocery_door_and_historical_return": true,
+		"grocery_oblique_both_directions": true,
+		"grocery_shop_panel": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "access-grocery",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-26.64688, -213.8344)",
+			"ok": true,
+			"position": "(-26.64424, 7.318411, -213.8362)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-26.31434, -215.8506)",
+			"ok": true,
+			"position": "(-26.3269, 6.931551, -215.7962)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-26.08564, -216.9266)",
+			"ok": true,
+			"position": "(-26.11963, 6.902155, -216.7902)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-25.64487, -219.0002)",
+			"ok": true,
+			"position": "(-25.65095, 6.923842, -218.9552)",
+			"stage": "grocery_enter"
+		},
+		{
+			"goal": "(-26.08564, -216.9266)",
+			"ok": true,
+			"position": "(-26.03812, 6.901726, -217.1095)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.31434, -215.8506)",
+			"ok": true,
+			"position": "(-26.30048, 6.911798, -215.9331)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.64688, -213.8344)",
+			"ok": true,
+			"position": "(-26.64875, 7.318836, -213.8378)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.85, -212.45)",
+			"ok": true,
+			"position": "(-26.82599, 7.294499, -212.5936)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-27.13647, -212.4951)",
+			"ok": true,
+			"position": "(-27.10163, 7.292312, -212.5035)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.93335, -213.8795)",
+			"ok": true,
+			"position": "(-26.93349, 7.318787, -213.8945)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.60081, -215.8957)",
+			"ok": true,
+			"position": "(-26.61125, 6.929666, -215.8534)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.36041, -213.7893)",
+			"ok": true,
+			"position": "(-26.36079, 7.318955, -213.8371)",
+			"stage": "grocery_oblique_outbound"
+		},
+		{
+			"goal": "(-26.56353, -212.4049)",
+			"ok": true,
+			"position": "(-26.54596, 7.293935, -212.4966)",
+			"stage": "grocery_oblique_outbound"
+		}
+	]
+}

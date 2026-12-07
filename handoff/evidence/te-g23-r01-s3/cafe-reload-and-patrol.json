@@ -1,0 +1,41 @@
+{
+	"boat": {},
+	"checks": {
+		"after_patrol": {
+			"arrivals": 1,
+			"direction": 1,
+			"dwell": 34.0,
+			"floor": true,
+			"local": [
+				1.56760787963867,
+				0.000776290893554688,
+				0.854034423828125
+			],
+			"state": "travel",
+			"target": 0
+		},
+		"reloaded": true,
+		"reloaded_keeper": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 18.0500000000003,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"returned_to_counter_naturally": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "access-reload",
+	"ok": true,
+	"output": "(1920, 1080)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": []
+}

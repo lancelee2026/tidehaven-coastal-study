@@ -1,6 +1,7 @@
 {
   "version": "g23-r01-v1",
   "entryShoulders": {"saltwind_tide_hall":[-27.8,0,-187]},
+  "cafePorchRoute": [[2.65,0,3.16],[3.18,0,3.85]],
   "moves": {
     "terrace_house": {"at":[-48.7,0,-215.4],"yaw":0.7504916,"district":"town_terrace"},
     "garden_duplex": {"at":[-42.7,0,-221.6],"yaw":0.3490659,"district":"town_terrace"},
@@ -11,7 +12,7 @@
     "harbor_reading_room": {"at":[-22.6,0,-204.1],"yaw":2.7925268,"district":"town_public","approach":{"road":"shore_walk","at":[-23.1,0,-208]}},
     "coast_workshop": {"at":[-35.9,0,-201.0],"yaw":3.0019663,"district":"town_market"},
     "cafe_wharf": {"at":[-33.9,0,-224.3],"yaw":0.1745329,"district":"town_market","approach":{"road":"north_court","at":[-30.6,0,-213.6]},"pad":{"width":7.62,"front":4.2,"back":-2.6}},
-    "grocery_harbor": {"at":[-23.0,0,-219.9],"yaw":-0.2094395,"district":"town_market","approach":{"road":"north_court","at":[-26.85,0,-212.45]},"pad":{"width":7.62,"front":4.2,"back":-2.6}}
+    "grocery_harbor": {"at":[-23.0,0,-219.9],"yaw":-0.2094395,"district":"town_market","approach":{"road":"north_court","at":[-26.85,0,-212.45],"shoulder":{"fraction":0.5,"rise":0.032}},"pad":{"width":7.62,"front":4.2,"back":-2.6}}
   },
   "retiredRoads": ["terrace_lane","tide_reading_pullout"],
   "retiredFoundations": ["cafe_terrace","grocery_terrace"],

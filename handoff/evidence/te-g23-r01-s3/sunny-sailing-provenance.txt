@@ -1,0 +1,73 @@
+Reported production d57ad9466321662e5af53de5cab52d8b682b6801
+Recorded session HEAD 39ba5a0b3d17f659bffc95cc247efc540045fa4f
+
+$ git cat-file -t d57ad9466321662e5af53de5cab52d8b682b6801
+commit
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:godot d57ad9466321662e5af53de5cab52d8b682b6801:godot/assets
+7aa5d4864ea8e5a393033f7943ff95e2a2ff2662
+c3d1886aaa8f775ff8fbf9818af125771ab9862c
+$ git cat-file -t 39ba5a0b3d17f659bffc95cc247efc540045fa4f
+commit
+$ git rev-parse 39ba5a0b3d17f659bffc95cc247efc540045fa4f:godot 39ba5a0b3d17f659bffc95cc247efc540045fa4f:godot/assets
+7aa5d4864ea8e5a393033f7943ff95e2a2ff2662
+c3d1886aaa8f775ff8fbf9818af125771ab9862c
+
+$ git diff --stat d57ad9466321662e5af53de5cab52d8b682b6801 39ba5a0b3d17f659bffc95cc247efc540045fa4f -- godot/
+exit = 0
+
+$ git diff --exit-code d57ad9466321662e5af53de5cab52d8b682b6801 39ba5a0b3d17f659bffc95cc247efc540045fa4f -- godot/
+exit = 0
+
+$ git diff --name-status d57ad9466321662e5af53de5cab52d8b682b6801 39ba5a0b3d17f659bffc95cc247efc540045fa4f
+M	handoff/TE-G23_RESUME.md
+A	handoff/evidence/te-g23-r01-qa/grocery-verge-failure.jpg
+A	handoff/evidence/te-g23-r01-qa/second-integrated-route.json
+A	handoff/evidence/te-g23-r01-qa/tide-entry-ground-rays.json
+M	tools/godot/g23/r01/independent.gd
+
+Sampling dependency blobs at the two commits (launcher -> perf -> formal -> route -> QA -> buffer probe)
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/g23/qa_native.zsh 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/g23/qa_native.zsh
+f070570dc1a2a98aa51604f275c59ee4b9a1c5ed
+f070570dc1a2a98aa51604f275c59ee4b9a1c5ed
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/g23/qa_performance.gd 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/g23/qa_performance.gd
+4613624381a4cfa6deaa919852a64572fe8baa5a
+4613624381a4cfa6deaa919852a64572fe8baa5a
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/g22/formal_performance.gd 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/g22/formal_performance.gd
+e04dfdf63a52086eeec4b77930a8a57fd833b946
+e04dfdf63a52086eeec4b77930a8a57fd833b946
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/g22/route.gd 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/g22/route.gd
+c1f5f6789abcdfe8e7313c816004c6b7139d9188
+c1f5f6789abcdfe8e7313c816004c6b7139d9188
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/g20/qa.gd 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/g20/qa.gd
+2e5b4a9cc92acf59bae077ab417df52a102b5141
+2e5b4a9cc92acf59bae077ab417df52a102b5141
+$ git rev-parse d57ad9466321662e5af53de5cab52d8b682b6801:tools/godot/verify_g13_quality.gd 39ba5a0b3d17f659bffc95cc247efc540045fa4f:tools/godot/verify_g13_quality.gd
+f13197ee3cd3c0f8c0902517be4411fcf3be5a6e
+f13197ee3cd3c0f8c0902517be4411fcf3be5a6e
+
+Historical launcher: /bin/zsh tools/godot/g23/qa_native.zsh sunny-sailing "" r01
+Expanded flags: --path godot --resolution 1920x1080 --script tools/godot/g23/qa_performance.gd -- --world town --g20-coast --g22-boating --g23-town --g23-r01 --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <isolated empty slot> --qa-mode sunny-sailing --out-dir <fresh directory>
+A single Godot PID is attested in the unchanged conditions file. The native sample context has g23=true, r01=true and day weather.
+
+Archived conditions and metrics match the original local QA output byte-for-byte.
+Conditions diff from original process log to archive (trailing spaces only):
+--- raw-conditions
++++ archived-conditions
+@@ -1,10 +1,10 @@
+-before:<SP>
++before:
+ Now drawing from 'AC Power'
+  -InternalBattery-0 (id=35717219)	100%; charged; 0:00 remaining present: true
+  lowpowermode         0
+ 4.7.2.stable.official.ed1daf0bf
+ 39ba5a0b3d17f659bffc95cc247efc540045fa4f
+ launch: 22243 (expected 22243)
+-after:<SP>
++after:
+ Now drawing from 'AC Power'
+  -InternalBattery-0 (id=35717219)	100%; charged; 0:00 remaining present: true
+Archived formal and decompressed frame files match the native originals byte-for-byte. Gzip validated, 1794 samples, 59.766063 FPS, P95 19.310 ms.
+3b81549692b688b95fdfc90481590e5a149d1710e038b03c3f9b253cc71061f1 sunny-sailing-conditions.txt
+c7db94182accc40fb60bb72f2dfcc87c97e1ae5255806901defe91ca4a202dad sunny-sailing-frames.json.gz
+
+The two commits contain the same Godot tree, asset tree and executable sampling chain. The recorded HEAD is an evidence checkpoint; this does not require a new sailing run.

@@ -257,3 +257,10 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - **ART-TOWN-SKY-ROAD** · R01 继续 P2 / OBSERVED。咖啡馆海窗正常落座朝向可见海面、临近带纹理坡地及侧面建筑，旧交互图的大块均匀浅色在最终窗景两次视角核查均未复现。北坊高位绿色远缘仍可见，玩家高度支巷视野下未见与道路缺块相关的异常。材质、LOD 或远岸网格成因仍待环境美术阶段核查。北坊原十五栋规整及街道生活细节在同一批次延期。
 - **ENG-12** · 雨夜原样复见 7 Texture RID / 23 ObjectDB 退出告警。历史 FAIL / OPEN 与暂不阻断例外沿用。**RENDER-JITTER-01** · 历史 OPEN / INTERMITTENT 保留，当前代表性输入与窗口未捕捉该现象，负责人实机仍待签收。
 - **G23-ROAD-JOINS / 咖啡馆门廊** · WORLD / P1 / OPEN / 阻断复核。分别从室内和北坊以正常输入走向门廊时，自动输入在两侧碰到正在活动的 `cafe_keeper`；胶囊查询方向相反，均命中角色。室内落座、站起和保存恢复通过。按止损规则保留结果，独立门廊双向未通过，店员是否能在人工操作下绕开待复核。[内向外](../handoff/evidence/te-g23-r01-qa/native-cafe.json) · [外向内](../handoff/evidence/te-g23-r01-qa/cafe-door-blocked.json)
+
+### G23-R01 S3 · 局部通行开发复核
+
+- **G23-ROAD-JOINS / 历史近家卡点** · 已关闭，沿用独立 QA 原生双向证据及历史失败记录。[旧点与泊位](../handoff/evidence/te-g23-r01-qa/seam-and-berth.json)
+- **G23-ROAD-JOINS / 潮讯站** · 独立 QA 已修复，S3 在相同接驳原生双向通过。[S3 复查](../handoff/evidence/te-g23-r01-s3/first-native-access.json) · [独立 QA 原失败](../handoff/evidence/te-g23-r01-qa/first-hall-exit-failure.json)
+- **G23-ROAD-JOINS / 北坊杂货铺** · P1，局部接驳已修，开发定向通过，待预审及独立 QA。原停点双向、偏轴进出、店员对话和兑换界面通过。[S3 原生输入](../handoff/evidence/te-g23-r01-s3/grocery-access.json) · [独立 QA 原失败](../handoff/evidence/te-g23-r01-qa/grocery-verge-failure.jpg)
+- **G23-ROAD-JOINS / 咖啡馆门廊** · P1，R01 路线和旧休息位姿兼容已修，开发定向通过，待预审及独立 QA。24 秒活动期间双向通过，保留店员服务与跨进程存档后的正常巡回。[门廊通行](../handoff/evidence/te-g23-r01-s3/first-native-access.json) · [重新读取与巡回](../handoff/evidence/te-g23-r01-s3/cafe-reload-and-patrol.json) · [独立 QA 原失败](../handoff/evidence/te-g23-r01-qa/cafe-door-blocked.json)

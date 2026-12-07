@@ -366,5 +366,46 @@
       "handoff/screenshots/te-g23-r01-qa/04-rain-cottage.jpg",
       "handoff/screenshots/te-g23-r01-qa/05-street-walk.jpg"
     ]
+  },
+  "r01S3": {
+    "role": "DEVELOPMENT",
+    "status": "READY_FOR_QA",
+    "next": "CHATGPT_DEVELOPMENT_PRE_REVIEW",
+    "productionGate": "HOLD",
+    "branch": "te-g23/town-production",
+    "worktree": "HS09-TE-G20",
+    "sourceCommit": "b929db8b619287442f7e6bb0f175aa89d54b4e18",
+    "localHandoffHead": "See the public snapshot commit message",
+    "baselineLocal": "37c80f3630f808a921a6c2a72b0a246f18e1cf07",
+    "baselineProductionSource": "d57ad9466321662e5af53de5cab52d8b682b6801",
+    "baselinePublicSnapshot": "86564b2483fb0a4f93a4c5d246504be1ed9ba4f0",
+    "conditions": {
+      "host": "Apple M4",
+      "renderer": "Metal",
+      "output": "1920x1080",
+      "lighting": "G12A",
+      "quality": "medium",
+      "upsampling": "FSR2 0.77",
+      "slot": "fresh isolated file"
+    },
+    "gates": {
+      "groceryLaneTie": "PASS_NATIVE_DEVELOPMENT",
+      "cafePorchDuringDwell": "PASS_NATIVE_DEVELOPMENT",
+      "cafeOldDwellF5F9AndPatrol": "PASS_NATIVE_DEVELOPMENT",
+      "tideHallTie": "PASS_NATIVE_DEVELOPMENT",
+      "sunnySailingProvenance": "PASS_INHERITED_IDENTICAL_PRODUCTION_TREE_AND_SAMPLER",
+      "independentQA": "PENDING_PRE_REVIEW",
+      "productSignoff": "PENDING"
+    },
+    "sunnySailing": {
+      "recordedSessionHead": "39ba5a0b3d17f659bffc95cc247efc540045fa4f",
+      "fps": 59.766063,
+      "p95Ms": 19.31,
+      "frames": 1794
+    },
+    "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+    "playtestGuide": "docs/engine/TE-G23-R01-S2.md",
+    "evidence": "handoff/evidence/te-g23-r01-s3/",
+    "resume": "handoff/TE-G23_RESUME.md"
   }
 }
