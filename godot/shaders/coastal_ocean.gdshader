@@ -29,6 +29,10 @@ uniform vec3 sky_horizon = vec3(0.62, 0.74, 0.80);
 uniform vec3 sun_color = vec3(1.0, 0.90, 0.76);
 uniform vec3 fog_color = vec3(0.56, 0.69, 0.76);
 
+// TE-G24-COAST-LIFE opt-in localized nearshore surf & swash rhythm (OFF by default for full fallback compatibility)
+uniform bool g24_surf_enabled = false;
+uniform vec4 g24_cove_bounds = vec4(-14.0, -32.0, 26.0, 28.0);
+
 varying vec3 v_world;
 varying vec2 v_slope;
 
@@ -180,8 +184,39 @@ void fragment() {
 	float daylight_crests = wind_crest * 0.045 * smoothstep(0.42, 1.8, depth);
 	float foam = mix(detail * (daylight_break + daylight_wash) + daylight_crests, storm_foam, storm);
 
+	if (g24_surf_enabled) {
+		// Bounded home-cove spatial feather: zero effect on far sea or unrelated coastlines.
+		float bx = smoothstep(g24_cove_bounds.x, g24_cove_bounds.x + 6.0, p.x) * (1.0 - smoothstep(g24_cove_bounds.z - 6.0, g24_cove_bounds.z, p.x));
+		float bz = smoothstep(g24_cove_bounds.y, g24_cove_bounds.y + 6.0, p.y) * (1.0 - smoothstep(g24_cove_bounds.w - 6.0, g24_cove_bounds.w, p.y));
+		float cove_mask = bx * bz * detail;
+		if (cove_mask > 0.001) {
+			float t_surf = boat_wave_clock_enabled ? boat_wave_clock : TIME;
+			// Natural multi-set swell cadence so surf surges and ebbs organically rather than a static band.
+			float set_env = 0.35 + 0.65 * (0.5 + 0.5 * sin(t_surf * 0.46 + p.y * 0.075 + bands.b * 2.4)) * (0.55 + 0.45 * sin(t_surf * 0.27 - p.y * 0.055 + bands.a * 1.8));
+			float surge_shift = 0.065 * sin(t_surf * 0.92 + p.y * 0.13 + front * 0.65) * set_env;
+			float d_swash = max(depth + surge_shift, 0.0);
+
+			// Rolling shallow breaker train advancing toward shore
+			float roll_phase = depth * 18.5 + t_surf * 2.10 + front * 1.15 + p.y * 0.19;
+			float crest_train = smoothstep(0.54, 0.96, cos(roll_phase)) * smoothstep(0.055, 0.16, depth) * (1.0 - smoothstep(0.28, 0.68, depth));
+			float breaker_lace = smoothstep(0.26, 0.72, 0.52 * riffle.b + 0.48 * lace.a + 0.22 * (bands.a - 0.5));
+			float g24_breaker = crest_train * breaker_lace * (0.34 + 0.58 * set_env);
+
+			// Advancing & retreating lacy swash sheet over shallow sand/reef edge
+			float swash_band = smoothstep(0.008, 0.055, d_swash) * (1.0 - smoothstep(0.09, 0.30, d_swash));
+			float swash_pulse = 0.30 + 0.70 * smoothstep(-0.35, 0.85, sin(t_surf * 0.92 + p.y * 0.13 + front * 0.70));
+			float g24_swash = swash_band * tendrils * breaker_lace * swash_pulse * (0.28 + 0.38 * set_env);
+
+			float g24_extra = cove_mask * (g24_breaker + g24_swash) * mix(1.0, 0.82, storm);
+			foam = clamp(foam + g24_extra, 0.0, 0.92);
+		}
+	}
+
 	vec3 foam_col = mix(vec3(0.76, 0.81, 0.80), vec3(0.14, 0.18, 0.21), storm);
-	color = mix(color, foam_col, min(0.82, foam));
+	if (g24_surf_enabled) {
+		foam_col = mix(vec3(0.83, 0.87, 0.86), vec3(0.16, 0.20, 0.23), storm);
+	}
+	color = mix(color, foam_col, min(0.86, foam));
 
 	float haze = 1.0 - exp(-fog_extinction * dist);
 	color = mix(color, fog_color, clamp(haze, 0.0, 0.92));

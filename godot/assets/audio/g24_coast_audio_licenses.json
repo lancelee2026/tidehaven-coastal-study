@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "TE-G24-COAST-LIFE",
+  "historicalFactSource": {
+    "repo": "https://github.com/lancelee2026/bluetime",
+    "commit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+    "file": "apps/blue-hour/studies/reef-canyon/surface-recordings.ts",
+    "fileSha256": "77cd7cefb5abdb8aebf099aaef1b2a2413e08cb30d55eb1c35357d713863ba14",
+    "creditsReference": "apps/blue-hour/studies/reef-canyon/REPORT.md"
+  },
+  "extractor": "tools/godot/g24/extract_bluetime_coast_audio.py",
+  "files": {
+    "coast_swell_cc0.mp3": {
+      "title": "Coastal ocean swell field recording (edited)",
+      "creator": "SamsterBirdies",
+      "source": "https://freesound.org/people/SamsterBirdies/sounds/578524/",
+      "license": "CC0-1.0",
+      "use": "Localized G24 nearshore surf & swash ambience along the home coastline",
+      "exportSymbol": "recordedSwell",
+      "bytes": 106785,
+      "sha256": "bb0d6eade7dc14cc2a0b8a6556fda8f83e47642d8fc183931d89c8df743f9785",
+      "codec": "mp3",
+      "sampleRateHz": 32000,
+      "channels": 1,
+      "durationSec": 26.6
+    },
+    "coast_gulls_cc0.mp3": {
+      "title": "Coastal seagull calls field recording (edited)",
+      "creator": "AlienXXX",
+      "source": "https://freesound.org/people/AlienXXX/sounds/798340/",
+      "license": "CC0-1.0",
+      "use": "Spatialized 3D gull calls emitted from active G24 coastal seabirds",
+      "exportSymbol": "recordedGulls",
+      "bytes": 40401,
+      "sha256": "1e3597c43d0f93c62584d31448432ff2a598c42be01e4705ffb46543e16460b8",
+      "codec": "mp3",
+      "sampleRateHz": 32000,
+      "channels": 1,
+      "durationSec": 10.0
+    }
+  }
+}

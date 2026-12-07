@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "TE-G24-COAST-LIFE",
+  "anchorXZ": [6.0, -4.0],
+  "budget": {
+    "activeRadiusM": 92.0,
+    "suspendRadiusM": 106.0,
+    "surfAudioMaxRadiusM": 58.0
+  },
+  "shoreAccents": {
+    "rocks": [
+      {"id": "south_cove_ledge_01", "mesh": "Ledge",   "x": 5.6,  "z": 16.4, "yaw": 0.48,  "scale": [0.95, 0.72, 0.85], "embed": 0.28, "perchOffset": [0.0, 0.56, 0.0]},
+      {"id": "south_cove_boulder_01","mesh": "Boulder","x": 7.1,  "z": 18.2, "yaw": 1.35,  "scale": [0.82, 0.66, 0.78], "embed": 0.24, "perchOffset": [0.0, 0.50, 0.0]},
+      {"id": "south_cove_boulder_02","mesh": "Boulder","x": 4.4,  "z": 18.9, "yaw": -0.62, "scale": [0.68, 0.52, 0.64], "embed": 0.22},
+      {"id": "south_cove_ledge_02", "mesh": "Ledge",   "x": 7.9,  "z": 20.6, "yaw": 2.15,  "scale": [1.05, 0.78, 0.90], "embed": 0.30},
+      {"id": "north_berm_boulder_01","mesh": "Boulder","x": 8.4,  "z": -10.2,"yaw": 0.92,  "scale": [0.72, 0.46, 0.68], "embed": 0.36},
+      {"id": "north_berm_ledge_01", "mesh": "Ledge",   "x": 8.7,  "z": -14.8,"yaw": 1.72,  "scale": [0.76, 0.42, 0.64], "embed": 0.44},
+      {"id": "north_berm_boulder_02","mesh": "Boulder","x": 8.9,  "z": -17.4,"yaw": -1.10, "scale": [0.60, 0.40, 0.56], "embed": 0.36}
+    ],
+    "grassTufts": [
+      {"x": -1.8, "z": 14.2, "yaw": 0.3, "scale": 1.05},
+      {"x": -0.4, "z": 15.1, "yaw": 1.4, "scale": 0.95},
+      {"x":  1.2, "z": 15.6, "yaw": 2.1, "scale": 1.12},
+      {"x":  2.6, "z": 16.5, "yaw": 0.8, "scale": 0.92},
+      {"x":  3.2, "z": 17.8, "yaw": 2.8, "scale": 1.00},
+      {"x": -2.9, "z": 15.4, "yaw": 1.9, "scale": 1.08},
+      {"x": -1.1, "z": 16.8, "yaw": 0.5, "scale": 0.96},
+      {"x":  0.8, "z": 17.4, "yaw": 2.4, "scale": 1.04},
+      {"x":  7.6, "z": -9.0, "yaw": 0.7, "scale": 0.90},
+      {"x":  7.4, "z": -11.4,"yaw": 1.8, "scale": 0.98},
+      {"x":  7.6, "z": -13.6,"yaw": 2.6, "scale": 0.92},
+      {"x":  7.8, "z": -16.1,"yaw": 0.4, "scale": 0.96},
+      {"x":  8.2, "z": -18.5,"yaw": 1.3, "scale": 0.88}
+    ]
+  },
+  "seabirds": {
+    "modelPath": "res://assets/glb/seabird_gull.glb",
+    "callAudioPath": "res://assets/audio/coast_gulls_cc0.mp3",
+    "minGroundClearanceM": 4.2,
+    "minCameraAvoidM": 4.0,
+    "flushDistanceM": 5.5,
+    "soaringLoops": [
+      {"id": "gull_cove_01",  "center": [15.0, 10.5,  8.0], "rx": 14.0, "rz": 12.0, "speed": 0.24, "phase": 0.0,  "bobAmp": 0.95, "figure8": false, "scale": 1.04},
+      {"id": "gull_bay_02",   "center": [24.0, 14.0, -5.0], "rx": 18.0, "rz": 20.0, "speed": 0.19, "phase": 1.8,  "bobAmp": 1.25, "figure8": true,  "scale": 1.10},
+      {"id": "gull_wharf_03", "center": [19.5, 11.8, -17.0],"rx": 12.5, "rz": 14.5, "speed": 0.22, "phase": 3.5,  "bobAmp": 0.85, "figure8": false, "scale": 0.98},
+      {"id": "gull_outer_04", "center": [34.0, 17.5,  4.0], "rx": 22.0, "rz": 24.0, "speed": 0.15, "phase": 5.0,  "bobAmp": 1.40, "figure8": true,  "scale": 1.14}
+    ],
+    "perched": [
+      {"id": "gull_perch_01", "rockId": "south_cove_ledge_01", "yaw": 1.85, "scale": 0.96, "escapeCenter": [18.0, 11.5, 14.0], "escapeRadius": 11.0}
+    ]
+  },
+  "surfZone": {
+    "coveBounds": [-14.0, -32.0, 26.0, 28.0],
+    "swellAudioPath": "res://assets/audio/coast_swell_cc0.mp3",
+    "shorelineSpline": [
+      [15.0, -25.0],
+      [11.6, -18.0],
+      [11.0, -10.0],
+      [10.2,  -3.0],
+      [ 7.0,   2.5],
+      [ 4.4,   8.5],
+      [ 4.6,  13.5],
+      [ 7.0,  18.5],
+      [ 8.5,  23.0]
+    ]
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "birdSamples": [
+    {
+      "at": "t0_indoor",
+      "status": {
+        "budgetActive": true,
+        "distanceFromCoastM": 11.45,
+        "enabled": true,
+        "gullAudioPlaying": false,
+        "gullCallsPlayed": 0,
+        "paused": false,
+        "seabirds": [
+          {
+            "id": "gull_cove_01",
+            "mode": "soaring",
+            "xyz": [
+              28.67,
+              11.22,
+              10.57
+            ]
+          },
+          {
+            "id": "gull_bay_02",
+            "mode": "soaring",
+            "xyz": [
+              16.99,
+              12.75,
+              -12.89
+            ]
+          },
+          {
+            "id": "gull_wharf_03",
+            "mode": "soaring",
+            "xyz": [
+              8.89,
+              11.57,
+              -24.66
+            ]
+          },
+          {
+            "id": "gull_outer_04",
+            "mode": "soaring",
+            "xyz": [
+              43.02,
+              16.3,
+              -5.88
+            ]
+          },
+          {
+            "id": "gull_perch_01",
+            "mode": "perched",
+            "xyz": [
+              5.6,
+              0.92,
+              16.4
+            ]
+          }
+        ],
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "shoreGrassMounted": 13,
+        "shoreRocksMounted": 7,
+        "surfAudioPoint": [
+          6.35,
+          0.38,
+          4.01
+        ],
+        "surfShaderActive": true,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -11.1,
+        "weather": "day"
+      }
+    },
+    {
+      "at": "t1_porch",
+      "status": {
+        "budgetActive": true,
+        "distanceFromCoastM": 13.61,
+        "enabled": true,
+        "gullAudioPlaying": false,
+        "gullCallsPlayed": 0,
+        "paused": false,
+        "seabirds": [
+          {
+            "id": "gull_cove_01",
+            "mode": "soaring",
+            "xyz": [
+              26.39,
+              11.45,
+              14.98
+            ]
+          },
+          {
+            "id": "gull_bay_02",
+            "mode": "soaring",
+            "xyz": [
+              12.12,
+              12.9,
+              -15.91
+            ]
+          },
+          {
+            "id": "gull_wharf_03",
+            "mode": "soaring",
+            "xyz": [
+              12.0,
+              12.1,
+              -28.6
+            ]
+          },
+          {
+            "id": "gull_outer_04",
+            "mode": "soaring",
+            "xyz": [
+              47.76,
+              16.11,
+              -8.88
+            ]
+          },
+          {
+            "id": "gull_perch_01",
+            "mode": "perched",
+            "xyz": [
+              5.6,
+              0.91,
+              16.4
+            ]
+          }
+        ],
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "shoreGrassMounted": 13,
+        "shoreRocksMounted": 7,
+        "surfAudioPoint": [
+          5.3,
+          0.38,
+          6.43
+        ],
+        "surfShaderActive": true,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -9.7,
+        "weather": "day"
+      }
+    },
+    {
+      "at": "t2_cove_a",
+      "status": {
+        "budgetActive": true,
+        "distanceFromCoastM": 14.78,
+        "enabled": true,
+        "gullAudioPlaying": true,
+        "gullCallsPlayed": 1,
+        "paused": false,
+        "seabirds": [
+          {
+            "id": "gull_cove_01",
+            "mode": "soaring",
+            "xyz": [
+              17.96,
+              10.82,
+              19.73
+            ]
+          },
+          {
+            "id": "gull_bay_02",
+            "mode": "soaring",
+            "xyz": [
+              6.64,
+              13.9,
+              -10.59
+            ]
+          },
+          {
+            "id": "gull_wharf_03",
+            "mode": "soaring",
+            "xyz": [
+              19.9,
+              12.65,
+              -31.49
+            ]
+          },
+          {
+            "id": "gull_outer_04",
+            "mode": "soaring",
+            "xyz": [
+              53.96,
+              16.4,
+              -6.08
+            ]
+          },
+          {
+            "id": "gull_perch_01",
+            "mode": "perched",
+            "xyz": [
+              5.6,
+              0.91,
+              16.4
+            ]
+          }
+        ],
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "shoreGrassMounted": 13,
+        "shoreRocksMounted": 7,
+        "surfAudioPoint": [
+          4.46,
+          0.38,
+          9.98
+        ],
+        "surfShaderActive": true,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -10.0,
+        "weather": "day"
+      }
+    },
+    {
+      "at": "t3_cove_b",
+      "status": {
+        "budgetActive": true,
+        "distanceFromCoastM": 14.78,
+        "enabled": true,
+        "gullAudioPlaying": false,
+        "gullCallsPlayed": 1,
+        "paused": false,
+        "seabirds": [
+          {
+            "id": "gull_cove_01",
+            "mode": "soaring",
+            "xyz": [
+              1.16,
+              9.88,
+              9.82
+            ]
+          },
+          {
+            "id": "gull_bay_02",
+            "mode": "soaring",
+            "xyz": [
+              14.65,
+              15.07,
+              4.76
+            ]
+          },
+          {
+            "id": "gull_wharf_03",
+            "mode": "soaring",
+            "xyz": [
+              31.99,
+              11.13,
+              -17.63
+            ]
+          },
+          {
+            "id": "gull_outer_04",
+            "mode": "soaring",
+            "xyz": [
+              52.34,
+              18.54,
+              16.15
+            ]
+          },
+          {
+            "id": "gull_perch_01",
+            "mode": "perched",
+            "xyz": [
+              5.6,
+              0.91,
+              16.4
+            ]
+          }
+        ],
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "shoreGrassMounted": 13,
+        "shoreRocksMounted": 7,
+        "surfAudioPoint": [
+          4.46,
+          0.38,
+          9.98
+        ],
+        "surfShaderActive": true,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -11.0,
+        "weather": "day"
+      }
+    }
+  ],
+  "checks": {
+    "berthReached": {
+      "boatMounted": true,
+      "distanceToBoatM": 23.74,
+      "ok": false,
+      "surfAudioPoint": [
+        12.59,
+        0.38,
+        -20.04
+      ]
+    },
+    "coveForageSpotsIntact": 12,
+    "indoorInitial": {
+      "indoors": true,
+      "outdoorLowpassHz": 2712.0,
+      "seabirdsMounted": 5,
+      "seabirdsVisible": 5,
+      "shoreGrassMounted": 13,
+      "shoreRocksMounted": 7,
+      "surfShaderActive": true,
+      "swellAudioPlaying": true
+    },
+    "liveDynamicSurfAndBirds": {
+      "dynamicChanged": true,
+      "gullCallsPlayed": 1,
+      "meanPixelDelta": 0.0727,
+      "outdoorLowpassHz": 18000.0,
+      "swellAudioPlaying": true,
+      "swellVolumeDb": -11.0
+    },
+    "pauseBudget": {
+      "ok": true,
+      "paused": true,
+      "resumed": true
+    },
+    "perchedGullFlush": {
+      "flushed": true,
+      "status": {
+        "budgetActive": true,
+        "distanceFromCoastM": 18.15,
+        "enabled": true,
+        "gullAudioPlaying": false,
+        "gullCallsPlayed": 1,
+        "paused": false,
+        "seabirds": [
+          {
+            "id": "gull_cove_01",
+            "mode": "soaring",
+            "xyz": [
+              1.21,
+              10.35,
+              5.92
+            ]
+          },
+          {
+            "id": "gull_bay_02",
+            "mode": "soaring",
+            "xyz": [
+              18.9,
+              14.7,
+              0.98
+            ]
+          },
+          {
+            "id": "gull_wharf_03",
+            "mode": "soaring",
+            "xyz": [
+              31.59,
+              10.96,
+              -13.32
+            ]
+          },
+          {
+            "id": "gull_outer_04",
+            "mode": "soaring",
+            "xyz": [
+              49.5,
+              18.8,
+              17.2
+            ]
+          },
+          {
+            "id": "gull_perch_01",
+            "mode": "fleeing",
+            "xyz": [
+              13.94,
+              4.95,
+              16.8
+            ]
+          }
+        ],
+        "seabirdsMounted": 5,
+        "seabirdsVisible": 5,
+        "shoreGrassMounted": 13,
+        "shoreRocksMounted": 7,
+        "surfAudioPoint": [
+          4.77,
+          0.38,
+          13.86
+        ],
+        "surfShaderActive": true,
+        "swellAudioPlaying": true,
+        "swellVolumeDb": -10.5,
+        "weather": "day"
+      }
+    },
+    "routeWalkOk": false,
+    "shortDevCoastObservation": {
+      "drawnFrames": 5069,
+      "fps": 61.19,
+      "p95Ms": 65.33,
+      "purpose": "development short observation, not a formal 30s QA window",
+      "seconds": 82.841
+    },
+    "soaringDisplacementM": 27.55,
+    "weatherBudget": {
+      "dayResumedBirdsVisible": 5,
+      "nightBirdsVisible": 0,
+      "nightGullAudioPlaying": false,
+      "nightWeather": "night",
+      "ok": true,
+      "overcastBirdsVisible": 5,
+      "overcastWeather": "overcast"
+    }
+  },
+  "input": "native Godot keyboard/mouse event injection (g20/qa.gd damped aim)",
+  "ok": false,
+  "output": "(1920, 1080)",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "development",
+  "routeSteps": [
+    {
+      "goal": [
+        -6.51000022888184,
+        -1.14999997615814
+      ],
+      "grounded": true,
+      "leg": "to_door_inside",
+      "ok": true,
+      "pos": [
+        -6.62,
+        2.68,
+        -1.23
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        1.54999995231628
+      ],
+      "grounded": true,
+      "leg": "out_to_porch",
+      "ok": true,
+      "pos": [
+        -6.53,
+        2.68,
+        1.3
+      ]
+    },
+    {
+      "goal": [
+        -6.55000019073486,
+        4.15000009536743
+      ],
+      "grounded": true,
+      "leg": "down_steps",
+      "ok": true,
+      "pos": [
+        -6.54,
+        2.44,
+        3.89
+      ]
+    },
+    {
+      "goal": [
+        -4.19999980926514,
+        6.40000009536743
+      ],
+      "grounded": true,
+      "leg": "down_steps",
+      "ok": true,
+      "pos": [
+        -4.4,
+        2.38,
+        6.26
+      ]
+    },
+    {
+      "goal": [
+        -1.20000004768372,
+        8.80000019073486
+      ],
+      "grounded": true,
+      "leg": "foraging_cove",
+      "ok": true,
+      "pos": [
+        -1.51,
+        1.6,
+        8.54
+      ]
+    },
+    {
+      "goal": [
+        1.79999995231628,
+        10.1999998092651
+      ],
+      "grounded": true,
+      "leg": "foraging_cove",
+      "ok": true,
+      "pos": [
+        1.55,
+        0.61,
+        10.09
+      ]
+    },
+    {
+      "goal": [
+        3.59999990463257,
+        12.8000001907349
+      ],
+      "grounded": true,
+      "leg": "approach_perch",
+      "ok": true,
+      "pos": [
+        3.4,
+        0.26,
+        12.44
+      ]
+    },
+    {
+      "goal": [
+        2.79999995231628,
+        8.19999980926514
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": true,
+      "pos": [
+        3.06,
+        0.19,
+        8.51
+      ]
+    },
+    {
+      "goal": [
+        3.40000009536743,
+        3.59999990463257
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": true,
+      "pos": [
+        3.32,
+        0.56,
+        4.04
+      ]
+    },
+    {
+      "goal": [
+        2.79999995231628,
+        -2.5
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": false,
+      "pos": [
+        4.81,
+        1.39,
+        -1.42
+      ]
+    },
+    {
+      "goal": [
+        4.59999990463257,
+        -12.0
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": false,
+      "pos": [
+        7.67,
+        1.04,
+        -11.55
+      ]
+    },
+    {
+      "goal": [
+        5.19999980926514,
+        -22.2000007629395
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": false,
+      "pos": [
+        7.65,
+        1.14,
+        -21.39
+      ]
+    },
+    {
+      "goal": [
+        6.59999990463257,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        14.3999996185303,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "shore_to_wharf",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        6.59999990463257,
+        -23.7999992370605
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        5.0,
+        -14.0
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        3.40000009536743,
+        -2.0
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        2.0,
+        1.79999995231628
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        -1.20000004768372,
+        3.79999995231628
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        -5.80000019073486,
+        4.15000009536743
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        1.54999995231628
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    },
+    {
+      "goal": [
+        -6.51000022888184,
+        -1.20000004768372
+      ],
+      "grounded": true,
+      "leg": "return_to_home",
+      "ok": false,
+      "pos": [
+        7.64,
+        1.36,
+        -22.44
+      ]
+    }
+  ],
+  "scale": 0.769999980926514,
+  "stage": "TE-G24-COAST-LIFE"
+}

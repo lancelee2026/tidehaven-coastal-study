@@ -30,6 +30,9 @@ var reef_water = null
 var g22_boating_enabled := false
 var g23_town_enabled := false
 var g23_r01_enabled := false
+var g24_coast_life_enabled := false
+const CoastLifeScript = preload("res://scripts/coast_life.gd")
+var coast_life: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -66,6 +69,9 @@ func setup(p_library, p_lighting) -> void:
 	lighting = p_lighting
 
 func clear_all() -> void:
+	if coast_life != null and is_instance_valid(coast_life):
+		coast_life.stop_for_exit()
+	coast_life = null
 	space_budget = null
 	town = null
 	cottage_ocean_material = null
@@ -185,6 +191,11 @@ func mount_town() -> Dictionary:
 			var rec: Dictionary = town.records[instance_id]
 			space_budget.install_space(instance_id, rec.node, rec.def.region, rec.static_shell)
 		space_budget.set_active(true)
+	if g24_coast_life_enabled:
+		coast_life = CoastLifeScript.new()
+		coast_life.name = "G24CoastLife"
+		add_child(coast_life)
+		coast_life.setup(self, library, cottage_ocean_material)
 	return cottage
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:

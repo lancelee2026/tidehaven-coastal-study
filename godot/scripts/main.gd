@@ -167,6 +167,7 @@ func _ready() -> void:
 	worlds.g22_boating_enabled = worlds.g20_coast_enabled and args.has("--g22-boating")
 	worlds.g23_town_enabled = worlds.g22_boating_enabled and args.has("--g23-town")
 	worlds.g23_r01_enabled = worlds.g23_town_enabled and args.has("--g23-r01")
+	worlds.g24_coast_life_enabled = worlds.g23_r01_enabled and args.has("--g24-coast-life")
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -263,6 +264,8 @@ func request_game_exit() -> void:
 	if _exit_requested:
 		return
 	_exit_requested = true
+	if worlds != null and worlds.coast_life != null and is_instance_valid(worlds.coast_life):
+		worlds.coast_life.stop_for_exit()
 	if is_instance_valid(audio_env):
 		await audio_env.stop_for_exit()
 	get_tree().quit()
@@ -445,6 +448,8 @@ func _process(delta: float) -> void:
 			water_mix,
 			swim_effort
 		)
+		if worlds.coast_life != null and is_instance_valid(worlds.coast_life):
+			worlds.coast_life.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -631,6 +636,8 @@ func _setup_life_ui() -> void:
 		audio_env.set_paused(life_ui.is_pause_menu_open())
 		if is_instance_valid(cat_companion):
 			cat_companion.set_audio_paused(life_ui.is_pause_menu_open())
+		if worlds != null and worlds.coast_life != null and is_instance_valid(worlds.coast_life):
+			worlds.coast_life.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)

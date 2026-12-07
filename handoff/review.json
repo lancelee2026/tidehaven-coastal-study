@@ -476,5 +476,69 @@
       "handoff/screenshots/te-g23-r01-s3-qa/04-cafe-seated.jpg"
     ],
     "resume": "handoff/TE-G23_RESUME.md"
+  },
+  "g24CoastLifeDev": {
+    "task": "TE-G24-COAST-LIFE",
+    "role": "DEVELOPMENT",
+    "status": "READY_FOR_QA",
+    "next": "CHATGPT_DEVELOPMENT_PRE_REVIEW",
+    "productionGate": "HOLD",
+    "branch": "te-g24/coast-life",
+    "worktree": "HS09-TE-G20",
+    "worktreeStatus": "clean at handoff",
+    "sourceCommit": "377f4ffb7dd5d0f7277a7dc545f3485be2389a77",
+    "localHandoffHead": "See the first public snapshot commit message",
+    "baselineG23Local": "fd8416a63152e620b67f4a2df575083903ff356c",
+    "baselineG23ProductionSource": "b929db8b619287442f7e6bb0f175aa89d54b4e18",
+    "baselineG23PublicSnapshot": "fa52b8549d4854ed6977207356b6b42cb44fa722",
+    "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallbackFlagsInOrder": [
+      "--g24-coast-life",
+      "--g23-r01",
+      "--g23-town",
+      "--g22-boating",
+      "--g20-coast"
+    ],
+    "conditions": {
+      "host": "Apple M4",
+      "renderer": "Metal",
+      "output": "1920x1080",
+      "lighting": "G12A",
+      "quality": "medium",
+      "upsampling": "FSR2 0.77",
+      "slot": "fresh isolated /tmp slot per run"
+    },
+    "gates": {
+      "COAST-01": "PASS_DEVELOPMENT",
+      "COAST-02": "PASS_DEVELOPMENT_ENGINEERING",
+      "COAST-03": "PASS_DEVELOPMENT_ENGINEERING",
+      "COAST-04": "PASS_DEVELOPMENT",
+      "COAST-05": "SHORT_DEV_OBSERVATION_ONLY_FORMAL_NOT_RUN",
+      "independentQA": "PENDING_PRE_REVIEW",
+      "humanProductAndAudioVisual": "NOT_RUN",
+      "windowsAndNativeScale": "NOT_RUN"
+    },
+    "shortDevCoastObservation": {
+      "seconds": 13.046,
+      "drawnFrames": 777,
+      "fps": 59.56,
+      "p95Ms": 21.9,
+      "note": "development short observation only; formal 3x30s windows reserved for independent QA"
+    },
+    "evidence": {
+      "s1-shore-survey.json": "handoff/evidence/te-g24/s1-shore-survey.json",
+      "first-route-cliff-attempt.json": "handoff/evidence/te-g24/first-route-cliff-attempt.json",
+      "dev-native-route.json": "handoff/evidence/te-g24/dev-native-route.json",
+      "dev-coast-short-frames.json.gz": "handoff/evidence/te-g24/dev-coast-short-frames.json.gz",
+      "fallback-and-budget.json": "handoff/evidence/te-g24/fallback-and-budget.json",
+      "coast-dynamic.mp4": "handoff/evidence/te-g24/coast-dynamic.mp4"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g24/01-cottage-window-seabirds.jpg",
+      "handoff/screenshots/te-g24/02-porch-to-cove.jpg",
+      "handoff/screenshots/te-g24/03-cove-surf-and-gulls.jpg",
+      "handoff/screenshots/te-g24/04-cove-rain-night.jpg"
+    ],
+    "resume": "handoff/TE-G24_RESUME.md"
   }
 }

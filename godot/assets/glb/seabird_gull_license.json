@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "TE-G24-COAST-LIFE",
+  "asset": "godot/assets/glb/seabird_gull.glb",
+  "generator": "tools/godot/g24/build_seabird_gull_glb.py",
+  "license": "CC0-1.0",
+  "origin": "Project-original procedural Blender mesh (no third-party source asset)",
+  "wingspanM": 1.36,
+  "bodyLengthM": 0.52,
+  "triangles": 1056,
+  "bytes": 47368,
+  "sha256": "6c9e2e257a08ca9263844533ca401272d59b9231eedd3cb9f387eae25b185667",
+  "articulatedPivots": [
+    "HeadPivot",
+    "TailPivot",
+    "LeftInnerWing",
+    "LeftOuterWing",
+    "RightInnerWing",
+    "RightOuterWing"
+  ]
+}

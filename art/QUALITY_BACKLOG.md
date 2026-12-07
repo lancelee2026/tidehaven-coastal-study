@@ -271,3 +271,9 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - **G23-ROAD-JOINS / 咖啡馆门廊** · 原 P1 · **CLOSED / VERIFIED（独立 QA 原生实测通过，保留原失败证据）**。店员保持原身份、碰撞、对话及 24 秒门廊活动。独立验证柜台时相双向进出/对话/海窗落座起身/离店、新门廊休息点 `[3.18, 0, 3.85]` 停留期间双向进出/对话/F5、跨进程 F9 恢复剩余停留与索引方向、往返门口让行无卡死及完整巡回、雨夜避雨与晴天恢复正常活动、旧 R01 S2 档旧停位兼容恢复及 v3/G22/G21/G18 入口隔离。[柜台](../handoff/evidence/te-g23-r01-s3-qa/cafe-counter.json) · [门廊](../handoff/evidence/te-g23-r01-s3-qa/cafe-porch-dwell.json) · [跨进程与避雨](../handoff/evidence/te-g23-r01-s3-qa/cafe-reload-patrol-weather.json) · [旧档隔离](../handoff/evidence/te-g23-r01-s3-qa/save-isolation.json) · [保留原失败](../handoff/evidence/te-g23-r01-qa/cafe-door-blocked.json)
 - **G23-ROAD-JOINS / 潮讯站与北坊局部回归** · **PASS**。潮讯站已修复接驳双向冒烟通过，北坊受影响 9 路点及 20.45 s 短观察（59.80 FPS / P95 19.378 ms）通过。[潮讯站](../handoff/evidence/te-g23-r01-s3-qa/tide-hall-regression.json) · [北坊](../handoff/evidence/te-g23-r01-s3-qa/north-court-regression.json)
 - **G23-HOME-PRIVATE-SPACE / ART-TOWN-SKY-ROAD / G23-TIDE-HALL-LIGHT / G23-CANOPY-RAIN / ENG-12 / RENDER-JITTER-01** · 维持既有状态不变；负责人实际产品签收、人工音画、Windows 及原生分辨率仍 `NOT_RUN`。
+
+### TE-G24-COAST-LIFE · 自然海岸生活一期（开发复核）
+
+- **G23-HOME-PRIVATE-SPACE** · 负责人已批准 G23-R01 现行家镇空间布局并放行进入 G24；空间纠偏阶段目标已获批准，人工音画与整体最终美术签收继续按原口径保留 `NOT_RUN`。
+- **G24-COAST-LIFE-AV / ART、AUDIO** · P2 / 开发工程态 `READY_FOR_QA`，主观音画 `NOT_RUN` / 开发预审前 HOLD。已完成 S1 接地岸岩与草簇、S2 原创 CC0 关节海鸥（盘旋+礁石惊飞+`bluetime@72c124f6` CC0 空间鸣叫）及 S3 局部近岸破浪回流 Shader 与 CC0 涌浪空间音频；正式 3×30 s 性能与双趟离返留待独立 QA，海鸟姿态自然度、浪花观感与海岸听感待负责人实机签收。
+- **历史待办保留**：`OUT-05`（全局浪花品质）、`ART-TOWN-SKY-ROAD`（含远岸绿色边缘及 S3 QA 咖啡馆门廊站姿图可见浅色地形区域，成因未明，正常落座未复现）、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN`、`ENG-12`（开发退出仍复见 7 Texture RID）、`RENDER-JITTER-01`（`OPEN / INTERMITTENT`，沿用已审例外）及全部未迁移海洋/猫咪/小镇历史项均原样保留。

@@ -1,3 +1,16 @@
+# TE-G24-COAST-LIFE · 自然海岸生活一期开发交接
+
+**READY_FOR_QA · PRODUCTION_GATE: HOLD · 等待 ChatGPT 开发预审**
+
+分支 `te-g24/coast-life`，工作树 `HS09-TE-G20`（基于冻结 G23 最终检查点 `fd8416a63152e620b67f4a2df575083903ff356c`）。实际开发生产源码 `377f4ffb7dd5d0f7277a7dc545f3485be2389a77`，最终本地 HEAD 见第一次公开快照提交说明。
+
+- **S1 局部自然岸线**：新增显式候选开关 `--g24-coast-life`，基于实测高程复用 7 处 Poly Haven CC0 扫描岸岩（带碰撞、贴地埋深）与 13 处 A8 上滩草簇；保留小屋海窗、12 处赶海与原栈桥泊位。[S1 测绘](evidence/te-g24/s1-shore-survey.json) · [窗景](screenshots/te-g24/01-cottage-window-seabirds.jpg) · [露台](screenshots/te-g24/02-porch-to-cove.jpg)
+- **S2 海鸟一期**：Blender 制作原创 CC0 关节海鸥（1,056 面 / 46 KiB），装配 4 只盘旋海鸥 + 1 只南湾礁石栖息海鸥（走近惊飞、远离回落），提取 `bluetime@72c124f6` CC0 海鸥实录做 3D 低频空间鸣叫；雨夜归巢静音、离岸进镇自动挂起、暂停同步。[沙滩与海鸥](screenshots/te-g24/03-cove-surf-and-gulls.jpg) · [许可清单](../godot/assets/glb/seabird_gull_license.json)
+- **S3 局部浪花与海岸声**：`coastal_ocean.gdshader` 增加默认关闭的近岸波组破浪与回流丝网（零改全局海床与远海色彩），提取 `bluetime@72c124f6` CC0 海浪实录沿近岸样条动态追踪玩家。[720p 动态短片](evidence/te-g24/coast-dynamic.mp4) · [雨夜](screenshots/te-g24/04-cove-rain-night.jpg)
+- **最小开发验证与边界**：原生键鼠完成小屋→露台→赶海滩→惊飞点→东栈桥泊位→返屋全路点通过（0 告警，近岸短观察 59.56 FPS / P95 21.9 ms，保留首轮越坡失败记录）；G24 零存档污染，移除开关干净回退 G23-R01 与 G18。正式 3×30 s 性能、两次离返生命周期留待独立 QA；人工音画与 Windows 仍 `NOT_RUN`。[原生报告](evidence/te-g24/dev-native-route.json) · [回退合约](evidence/te-g24/fallback-and-budget.json) · [完整接力](TE-G24_RESUME.md)
+
+---
+
 # G23-R01 S3 · 最终定向独立 QA
 
 **定向 QA PASS（整体 PARTIAL）· 建议 PRODUCTION_GATE: READY_TO_ADVANCE（工程门禁通过，产品实机签收待负责人）· 等待 ChatGPT 最终外审**

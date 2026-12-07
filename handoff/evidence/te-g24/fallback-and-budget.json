@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "377f4ffb7dd5d0f7277a7dc545f3485be2389a77",
+  "cases": {
+    "g24": {
+      "info": {
+        "farBirdsVisible": 0,
+        "farBudgetActive": false,
+        "farSwellPlaying": false,
+        "g24Enabled": true,
+        "mode": "g24-save",
+        "nearBirdsVisible": 5,
+        "nearBudgetActive": true,
+        "noG24SavePollution": true,
+        "r01Enabled": true,
+        "saved": true,
+        "townLayout": "g23-r01-v1"
+      },
+      "ok": true
+    },
+    "r01": {
+      "info": {
+        "coastLifeNull": true,
+        "g24Enabled": false,
+        "loadedG24SaveCleanly": true,
+        "mode": "r01-fallback",
+        "r01Enabled": true,
+        "surfShaderParam": null
+      },
+      "ok": true
+    },
+    "g18": {
+      "info": {
+        "coastLifeNull": true,
+        "g20Coast": false,
+        "g24Enabled": false,
+        "mode": "g18-default",
+        "r01Enabled": false,
+        "surfShaderParam": null
+      },
+      "ok": true
+    }
+  }
+}
