@@ -149,5 +149,37 @@
     "sunny-sailing-frames.json.gz": "handoff/evidence/te-g23-v3-qa/sunny-sailing-frames.json.gz",
     "sunny-sailing-input.txt": "handoff/evidence/te-g23-v3-qa/sunny-sailing-input.txt",
     "sunny-sailing.json": "handoff/evidence/te-g23-v3-qa/sunny-sailing.json"
+  },
+  "r01S1": {
+    "state": "AWAITING_OWNER_APPROVAL",
+    "productGate": "HOLD",
+    "technicalQA": "PARTIAL",
+    "technicalProductionGate": "HOLD",
+    "approvalScope": "S1 planning and measurement",
+    "qaLocalCheckpoint": "2ee641be747f8bf7348fd1fdc3c34cd70076cb48",
+    "qaSourceCommit": "5e73adbe8656f98f9e516b62f38258e2af6f9509",
+    "qaPublicCheckpoint": "https://github.com/lancelee2026/tidehaven-coastal-study/commit/696ec9c492645570619616480877254f7c6da800",
+    "r01PublicSnapshot": "This commit is the S1 planning review snapshot",
+    "proposed": {
+      "buildings": 26,
+      "previousG23New": 23,
+      "stayInTown": 15,
+      "moveFromHome": 10,
+      "homeBuildings": 1,
+      "townBuildings": 25,
+      "forms": 6,
+      "interiors": 5,
+      "homeDoorToTideHallXZMetres": 231.73
+    },
+    "productNorthStar": "docs/PRODUCT_NORTH_STAR.md",
+    "order": "docs/engine/TE-G23-R01-HOME-TOWN-CORRECTION.md",
+    "sitePlan": "docs/engine/TE-G23-R01-S1.md",
+    "relocationCsv": "docs/engine/g23-r01/relocation.csv",
+    "fixedViews": "docs/engine/g23-r01/view-comparison.jpg",
+    "nativeSurvey": "handoff/evidence/te-g23-r01-s1/native-survey.json.gz",
+    "analysis": "handoff/evidence/te-g23-r01-s1/layout-analysis.json",
+    "planningReviewBranch": "te-g23/r01-s1-planning-review",
+    "planningSourceCheckpoint": "ddfe0c16e26f5ff3f11e29312f68f797ed326f16",
+    "formalHandoffs": "Development and independent QA pending their usual gates"
   }
 }

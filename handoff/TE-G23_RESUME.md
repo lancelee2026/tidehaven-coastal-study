@@ -127,3 +127,15 @@ v3 首次完整路线在潮讯站、滨坡步道通过，实际行走 230.77 m�
 | TOWN-06 | **PASS**。当轮原生 F5 与独立新进程 F9，G22 实际档与合约夹具迁入，G22/G21/G18 使用各自隔离槽拒载 G23 数据。默认 G18 入口保留。 |
 
 [独立实机图](screenshots/te-g23-v3-qa/) · [近家分段](evidence/te-g23-v3-qa/near-home-route.json) · [两家旧店定向进出](evidence/te-g23-v3-qa/old-doors.json) · [退出日志](evidence/te-g23-v3-qa/exit-warnings.json) · [机器可读门禁](review.json)
+
+## G23-R01 S1 · 等待负责人确认
+
+**S1 已交付 · AWAITING_OWNER_APPROVAL · 产品 HOLD · 技术 QA PARTIAL / HOLD**。旧版道路单修令停止。接管时 te-g23/town-production 干净，本地冻结点 2ee641be747f8bf7348fd1fdc3c34cd70076cb48，现行生产源码 5e73adbe8656f98f9e516b62f38258e2af6f9509。[G23 独立 QA 固定公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/696ec9c492645570619616480877254f7c6da800)
+
+S1 原生测绘 43,365 个高程点、26 栋装配和既有道路，取得门口、海窗、露台、返港四张 JPEG。提案保留小屋、原泊位及原远端十五栋，十栋迁入盐风街。家至潮讯站规划平面线 231.7 m。现有工程照常试玩，S1 体块对照为规划验证。旧道路反向 P1、独立 QA 一趟完整往返及产品布局 P1 维持原门禁。负责人确认边界、港务清单、镇区布置后方可开始 S2，首次 R01 GitHub 开发快照在 S2 最小开发验证后生成。[总平面与复现](../docs/engine/TE-G23-R01-S1.md) · [迁移清单](../docs/engine/g23-r01/RELOCATION.md) · [四组关键视域](../docs/engine/g23-r01/view-comparison.jpg)
+
+跨窗口必读 [产品纲领](../docs/PRODUCT_NORTH_STAR.md) · [世界场景总蓝图](../docs/WORLD_SCENE_BLUEPRINT.md) · [产品路线](../docs/PRODUCT_ROADMAP.md) · [能力台账](../docs/engine/CAPABILITY_REGISTER.md) · [唯一质量待办](../art/QUALITY_BACKLOG.md) · [当前执行令](../docs/engine/TE-G23-R01-HOME-TOWN-CORRECTION.md)。
+
+### S1 公开规划审查
+
+负责人初步认可规划方向，产品审批仍待 ChatGPT 产品空间外审及负责人确认。本快照来自本地 S1 检查点 ddfe0c16e26f5ff3f11e29312f68f797ed326f16，仅交接规划书、米制总平面、关键视域、迁移清单及其测绘依据。S1 挂起在 AWAITING_OWNER_APPROVAL，产品门禁仍为 HOLD。正式开发完成和独立 QA 仍各自按原流程交接。

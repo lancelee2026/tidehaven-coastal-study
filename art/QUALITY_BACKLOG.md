@@ -237,3 +237,8 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - 独立 QA 更新 `G23-ROAD-JOINS`，住宅支路反向为 **P1 / FAIL / 阻断**。原方向与固定朝向实按 W 均复现，后者位移 0 m，命中临港咖啡馆凸窗基脚立面。仅试一次支路局部绕行，原生前向复测在另一位置受阻后撤回。近家港街仍可作为返家通路。[QA 原始复现](../handoff/evidence/te-g23-v3-qa/seam-original.json) · [失败绕行](../handoff/evidence/te-g23-v3-qa/seam-p1-attempt.json)
 - `G23-TIDE-HALL-LIGHT` · ART · P2 / OBSERVED / 非阻断。晴天潮讯站内角及家具偏暗，仍可进出及触发渔人对话。判断来自 M4 原生截图，负责人照明观感待签收。集中环境美术时复看。[实机图](../handoff/screenshots/te-g23-v3-qa/04-tide-station.jpg)
 - 独立 QA 复见 `ENG-12`。雨夜退出仍有 7 个 Texture RID 和 23 个 ObjectDB 实例告警，保留历史 FAIL / OPEN。代表路线未观察到历史人工连续抖动，`RENDER-JITTER-01` 仍为 OPEN / INTERMITTENT，根因 UNKNOWN，沿用已批准例外。
+
+### G23-R01 S1 · 私人小屋布局纠偏
+
+- **G23-HOME-PRIVATE-SPACE / WORLD / 产品 P1 / OPEN / HOLD** · 负责人确认 G23 v3 的近家 11 栋建筑聚落破坏独居体验。S1 已提交保留小屋与泊位、迁出十栋、集中独立盐风街的米制方案。待负责人确认私人边界、港务保留和固定视域后进入 S2；产品门禁须由负责人确认实际体验。[S1 方案与原始视域](../docs/engine/TE-G23-R01-S1.md)
+- **G23-ROAD-JOINS** · 既有工程 P1 保留开放及原始失败。旧版单独修路令停用，待总平面批准后在 S2 与受影响道路一并处理。[原生阻断](../handoff/evidence/te-g23-v3-qa/seam-original.json) · [撤回前复测](../handoff/evidence/te-g23-v3-qa/seam-p1-attempt.json)
