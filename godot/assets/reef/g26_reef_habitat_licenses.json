@@ -1,0 +1,167 @@
+{
+  "phase": "TE-G26-REEF-HABITAT-PRODUCTION",
+  "sourceRepo": "lancelee2026/bluetime",
+  "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+  "totalNewBinaryBytes": 1559114,
+  "reusedLocalAssets": {
+    "branching_coral": {
+      "file": "reef-canyon-ecology.glb (branching) + branching-color.webp",
+      "license": "CC0-1.0 (Smithsonian Open Access NMNH Acropora secale USNM 268)",
+      "status": "EXISTING_LOCAL_REUSED"
+    },
+    "massive_coral": {
+      "file": "reef-canyon-ecology.glb (massive) + massive-color.webp",
+      "license": "CC0-1.0 (Smithsonian Open Access NMNH Goniastrea favulus USNM 91201)",
+      "status": "EXISTING_LOCAL_REUSED"
+    },
+    "kelp_and_seagrass": {
+      "file": "reef-canyon-ecology.glb (kelp, seagrass) + living-tissue-atlas.jpg",
+      "license": "CC0-1.0 (project-original procedural geometry + atlas)",
+      "status": "EXISTING_LOCAL_REUSED"
+    },
+    "pacific_herring": {
+      "file": "pacific-herring.glb + herring-color.jpg",
+      "license": "CC0-1.0 (ffish.asia / floraZia.com Clupea pallasii)",
+      "status": "EXISTING_LOCAL_REUSED"
+    },
+    "reef_rock_profiles": {
+      "file": "experiments/g19/reef-profiles.bin + reef-stone-color/relief.webp",
+      "license": "CC0-1.0 (Poly Haven Coast Land Rocks 02)",
+      "status": "EXISTING_LOCAL_REUSED"
+    }
+  },
+  "extractedAssets": {
+    "blue_tang": {
+      "license": "CC0-1.0",
+      "creator": "World Fish by CodePawl (fish-kit method by @nachat_dayo) - Paracanthurus hepatus",
+      "sourceRepo": "lancelee2026/bluetime",
+      "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+      "mesh": {
+        "file": "blue_tang_cc0.glb",
+        "bytes": 129608,
+        "sha256": "073165483262de80205eb8df70e7a5c6648ce7a31af0881f3ed9194a60593f50",
+        "vertices": 2968,
+        "triangles": 5599,
+        "min": [
+          -0.54,
+          -0.2767,
+          -0.1119
+        ],
+        "max": [
+          0.54,
+          0.2767,
+          0.1119
+        ]
+      },
+      "albedo": {
+        "file": "tang_albedo_cc0.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 39592,
+        "sha256": "dc484cb364c142fc3d7759072aa00ec9043132f337550f089bc7d3daac230872",
+        "sourceSha256": "a45de47db9a4caef1ef906c85753f55f318e798aaebd0e1422e8b77a970815c2"
+      }
+    },
+    "clownfish": {
+      "license": "CC0-1.0",
+      "creator": "Grab3D Clownfish (https://grab3d.com/models/animals/clownfish/)",
+      "sourceRepo": "lancelee2026/bluetime",
+      "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+      "mesh": {
+        "file": "clownfish_cc0.glb",
+        "bytes": 451736,
+        "sha256": "cf6898ae75542f6d6008b11f23c2fa646b091c9e6c6f66b322278e2d6f03fde0",
+        "vertices": 11975,
+        "triangles": 11248,
+        "min": [
+          -0.5471,
+          -0.3156,
+          -0.3242
+        ],
+        "max": [
+          0.5489,
+          0.317,
+          0.322
+        ]
+      },
+      "albedo": {
+        "file": "clownfish_albedo_cc0.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 53534,
+        "sha256": "6883ccda8e50b70629b441436a8063644f21492ac8218f2a0f0b1f8160ee9a48",
+        "sourceSha256": "f2439c53f4dc37856d793c35fddb6f20662e0cd0ce8c250c5ac713332b4eb595"
+      }
+    },
+    "sand_star": {
+      "license": "CC0-1.0",
+      "creator": "ffish.asia / floraZia.com - Sand Sea Star (Astropecten scoparius)",
+      "sourceRepo": "lancelee2026/bluetime",
+      "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+      "mesh": {
+        "file": "sand_star_cc0.glb",
+        "bytes": 332416,
+        "sha256": "0fe375e487c3045429397e7162a4f2e2adc1cecdaca24dd65bf24b34b4506506",
+        "vertices": 8826,
+        "triangles": 8156,
+        "min": [
+          -0.3797,
+          0.0002,
+          -0.3531
+        ],
+        "max": [
+          0.38,
+          0.0762,
+          0.353
+        ]
+      },
+      "albedo": {
+        "file": "star_albedo_cc0.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 75796,
+        "sha256": "651bf83facec4886f8d4ec7c8edead73eb8aeb04389ddd1adf9f747f1f81785f",
+        "sourceSha256": "e9b415d7b5c9b9bfb278649ca668184db65061b7083f5fc7fe21898f5a22aa0e"
+      }
+    },
+    "pencil_urchin": {
+      "license": "CC0-1.0",
+      "creator": "Emily Hauf, Paleontological Research Institution - Heterocentrotus mamillatus",
+      "sourceRepo": "lancelee2026/bluetime",
+      "sourceCommit": "72c124f6d396ff4caee53944c37db42bcc63d807",
+      "mesh": {
+        "file": "pencil_urchin_cc0.glb",
+        "bytes": 403272,
+        "sha256": "0a767e2aca40f89b2019a574c1d77ad4977c8e6ec3dc91361fdff35239f901b4",
+        "vertices": 10601,
+        "triangles": 10500,
+        "min": [
+          -0.1347,
+          0.0,
+          -0.1005
+        ],
+        "max": [
+          0.135,
+          0.1577,
+          0.1
+        ]
+      },
+      "albedo": {
+        "file": "urchin_albedo_cc0.webp",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 73160,
+        "sha256": "10f6024b011a41f7fe977005494ee2cc8c14ec3d520fb8ab95a2ad96912d748a",
+        "sourceSha256": "8fdda30eb3a8726aebfa51601ecb6c2215dcf50b76c77df87efb87af8f18e6fd"
+      }
+    }
+  }
+}

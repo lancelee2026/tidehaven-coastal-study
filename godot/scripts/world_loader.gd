@@ -36,6 +36,9 @@ var coast_life: Node3D = null
 var g25_sea_life_enabled := false
 const SeaLifeScript = preload("res://scripts/reef_g25_life.gd")
 var sea_life: Node3D = null
+var g26_reef_habitat_enabled := false
+const ReefHabitatScript = preload("res://scripts/reef_g26_habitat.gd")
+var reef_habitat: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -78,6 +81,9 @@ func clear_all() -> void:
 	if sea_life != null and is_instance_valid(sea_life):
 		sea_life.stop_for_exit()
 	sea_life = null
+	if reef_habitat != null and is_instance_valid(reef_habitat):
+		reef_habitat.stop_for_exit()
+	reef_habitat = null
 	space_budget = null
 	town = null
 	cottage_ocean_material = null
@@ -207,6 +213,11 @@ func mount_town() -> Dictionary:
 		sea_life.name = "G25SeaLife"
 		add_child(sea_life)
 		sea_life.setup(self)
+	if g26_reef_habitat_enabled:
+		reef_habitat = ReefHabitatScript.new()
+		reef_habitat.name = "G26ReefHabitat"
+		add_child(reef_habitat)
+		reef_habitat.setup(self)
 	return cottage
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:

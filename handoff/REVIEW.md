@@ -1,3 +1,15 @@
+# TE-G26-REEF-HABITAT-PRODUCTION · 浅礁生态栖息地与海底景观一期开发交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**
+
+分支 `te-g26/reef-habitat`，工作树 `HS09-TE-G20`（基于负责人批准收口的 G25 最终本地 HEAD `24372820c8d5ab52db785f756386d06987ed7da4` / 公开快照 `543190c34e1b3897954732232c91d9681dcbe557`）。最终被测生产源码 `85fc7d4cc9e116c650955c571fb98c7047443303`，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **Reuse First 浅礁五分带栖息地（`--g26-reef-habitat`）**：0 字节复用本地 CC0-1.0 Smithsonian 鹿角/脑珊瑚（22 株射线贴岩）、边界过渡海草（14 处）、断崖海带（9 株）、`pacific-herring.glb` 礁缘诱饵鱼群（12 条）与 12 块阶梯礁岩；从冻结 `bluetime@72c124f6` 提取 4 类 CC0-1.0 资产并离线核验指纹——21 条蓝吊热带鱼（2 群 GPU 摆尾 + 轻柔避让潜水员）、6 条海葵共生小丑鱼、4 只沙床海星、8 只岩缝铅笔海胆；并在 G26 开关态启用海葵局部哑光有机质感改善（关闭即零改动）。[许可清单](../godot/assets/reef/g26_reef_habitat_licenses.json) · [入口全景](screenshots/te-g26/01-reef-entry-overview.jpg) · [北台珊瑚海葵](screenshots/te-g26/02-north-coral-anemone-clownfish.jpg) · [中央采摘与蓝吊](screenshots/te-g26/03-central-lagoon-foraging-tangs.jpg) · [礁缘断崖深渊](screenshots/te-g26/04-reef-dropoff-overlook.jpg) · [南北层次](screenshots/te-g26/05-reef-sanctuary-layers.jpg)
+- **L1 最小原生自测、真实第一人称画面与回退隔离全通**：M4 Metal 1080p Medium FSR2 0.77 原生键鼠从小屋走出→沙滩下潜→连续游历 5 个浅礁分带→原生 `E` 键实采既有 `reef_canyon_conch_01`（`0→1`）→游回上岸全通；5 张实拍均使用挂接 `underwater_env` 的真实 `player.camera`（澄清了 G25 临时相机缺雾导致远景发白的根因）；15 s 浅礁满载短观察 **`56.7 FPS / P95 21.43 ms`**（非正式 30 s QA 门禁）；室内/离水/盐风街远距自动挂起，移除 `--g26-reef-habitat` 干净回退 G25 与 G18，零存档污染。[原生自测报告](evidence/te-g26/dev-verify-summary.json) · [短观察帧时](evidence/te-g26/dev-reef-habitat-short-frames.json.gz)
+- **未测与继承**：按 PF2.0 `L1` 不默认启动独立 QA（与 G25 章鱼回栖复核一并延期至 `SEA-01` 里程碑）；继承 G25/G24/G23-R01/G22 既有有效证据；负责人主观音画、Windows 及原生分辨率仍 `NOT_RUN`；保留全部历史待办与未完成路线，未启动 G27。[完整接力与试玩命令](TE-G26_RESUME.md)
+
+---
+
 # TE-G25-SEA-LIFE-PRODUCTION · 海洋生命与水下自然观察一期开发交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**

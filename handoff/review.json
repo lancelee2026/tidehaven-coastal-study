@@ -726,5 +726,64 @@
       "handoff/screenshots/te-g25/04-sea-turtle-glide.jpg"
     ],
     "resume": "handoff/TE-G25_RESUME.md"
+  },
+  "teG26ReefHabitatDev": {
+    "task": "TE-G26-REEF-HABITAT-PRODUCTION",
+    "governance": "Production First 2.0",
+    "role": "development",
+    "devGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_MILESTONE",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "readyForReview": true,
+    "branch": "te-g26/reef-habitat",
+    "worktree": "HS09-TE-G20",
+    "baselineG25LocalHead": "24372820c8d5ab52db785f756386d06987ed7da4",
+    "baselineG25PublicSnapshot": "543190c34e1b3897954732232c91d9681dcbe557",
+    "productionSourceCommit": "85fc7d4cc9e116c650955c571fb98c7047443303",
+    "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (real first-person player.camera with underwater_env)",
+    "playtestOptIn": "--world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallback": {
+      "G25": "remove --g26-reef-habitat",
+      "G18": "remove all candidate flags (--g20-coast..--g26-reef-habitat)"
+    },
+    "habitatSummary": {
+      "zones": 5,
+      "terraceRocks": 12,
+      "coralsReusedLocal": { "mounted": 22, "rayGrounded": 22, "license": "CC0-1.0 (Smithsonian NMNH Acropora & Goniastrea)" },
+      "seagrassBorders": 14,
+      "dropoffKelp": 9,
+      "sandStars": 4,
+      "pencilUrchins": { "mounted": 8, "rayGrounded": 8 },
+      "fish": { "blueTangs": 21, "clownfish": 6, "herringRim": 12, "total": 39 },
+      "existingForagePickupVerified": { "target": "reef_canyon_conch_01", "conch": "0->1" }
+    },
+    "shortPerfObservation": {
+      "label": "DEVELOPMENT_SHORT_REEF_HABITAT_OBSERVATION_NOT_FORMAL_30S_QA",
+      "durationS": 15.72,
+      "avgFps": 56.7,
+      "p95Ms": 21.43
+    },
+    "notRun": [
+      "independentQA (PF2.0 L1 DEFERRED_TO_MILESTONE -> SEA-01)",
+      "formal3x30sQAPerfMatrix",
+      "humanAudioVisualSignoff",
+      "windowsAndNative100Scale"
+    ],
+    "evidence": {
+      "dev-verify-summary.json": "handoff/evidence/te-g26/dev-verify-summary.json",
+      "dev-reef-habitat-short-frames.json.gz": "handoff/evidence/te-g26/dev-reef-habitat-short-frames.json.gz",
+      "g26_reef_habitat_licenses.json": "godot/assets/reef/g26_reef_habitat_licenses.json"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g26/01-reef-entry-overview.jpg",
+      "handoff/screenshots/te-g26/02-north-coral-anemone-clownfish.jpg",
+      "handoff/screenshots/te-g26/03-central-lagoon-foraging-tangs.jpg",
+      "handoff/screenshots/te-g26/04-reef-dropoff-overlook.jpg",
+      "handoff/screenshots/te-g26/05-reef-sanctuary-layers.jpg"
+    ],
+    "resume": "handoff/TE-G26_RESUME.md"
   }
 }

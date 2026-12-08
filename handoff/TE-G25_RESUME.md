@@ -8,6 +8,8 @@
 > - `PRODUCT_GATE`: **HOLD**（负责人主观音画与水下观感签收 `NOT_RUN`）
 > - `PRODUCTION_GATE`: **HOLD**（等待 ChatGPT 精简外审与负责人最终裁决，禁止自动启动 G26 或切换默认世界）
 > - `READY_FOR_REVIEW`: **true**
+>
+> **收口归档（2026-12-08）**：ChatGPT 精简外审建议推进，负责人已正式批准 G25 技术收口并授权从 `24372820c8d5ab52db785f756386d06987ed7da4`（公开快照 `543190c34e1b3897954732232c91d9681dcbe557`）进入 `TE-G26-REEF-HABITAT-PRODUCTION`。G25 独立 QA（含章鱼回栖完整循环复核）按 PF2.0 延期至 `SEA-01` 里程碑统一验收；负责人主观音画签收保持 `NOT_RUN`。
 
 ---
 

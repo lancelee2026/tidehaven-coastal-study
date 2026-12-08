@@ -283,3 +283,8 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 
 - **G25-SEA-LIFE-AV / ART、ECO、AUDIO** · P2 / `DEV_GATE: PASS`，主观音画与独立 QA `NOT_RUN`（PF2.0 `L1` `DEFERRED_TO_MILESTONE`）/ 非工程阻断（产品门禁 HOLD 待负责人试玩签收）。最终生产源码 `cf67c962` 已通过 4 物种原生行为实测与首轮视觉修色（修复泡尖海葵 sRGB→Linear 偏白、章鱼静止腕卷曲、花园鳗沙洞口轮廓及断崖海龟深度上限）。客观记录可延期至后续集中打磨/里程碑验收项：(1) 章鱼腕部当前采用 GPU 轻量参数化波纹与喷射尾流，未移植原 Web 版 24 节逐顶点物理地面吸附与 192 个独立吸盘，观感自然度归 ECO 集中打磨；(2) 水下纯观察物种未新增独立水下生物音效，归 AUDIO 后续评估；(3) 正式 3×30 s QA 性能矩阵与双趟离返内存压测按 PF2.0 L1 留待里程碑集成。[开发接力](../handoff/TE-G25_RESUME.md) · [实机短片](../handoff/evidence/te-g25/sea-life-dynamic.mp4)
 - **历史待办与未迁移海洋能力保留**：`G24-COAST-LIFE-AV`、`OUT-05`、`ENG-12`、`RENDER-JITTER-01`、`ART-TOWN-SKY-ROAD`、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN` 及剩余历史海洋能力（海豚、鲸鱼、热带鱼群、水肺装备、沉船舱内、原渔获日志等）均原样保留。
+
+### TE-G26-REEF-HABITAT-PRODUCTION · 浅礁生态栖息地一期（PF2.0 / L1 开发复核）
+
+- **G26-REEF-HABITAT-AV / ART、ECO、PERF** · P2 / `DEV_GATE: PASS`，独立 QA `DEFERRED_TO_MILESTONE`（并入 `SEA-01`），主观音画 `NOT_RUN` / 非工程阻断（产品门禁 HOLD 待负责人试玩签收）。最终生产源码 `85fc7d4c` 通过 5 张真实第一人称实拍核验，已修复脑珊瑚 UV 方向初检问题、蓝吊透明鳍通道、海葵塑料感及潜水员避让。客观记录延期至后续 ART/ECO/SEA-01 批次项：(1) 断崖近景中复用 `reef-canyon-ecology.glb` 的脑珊瑚（`massive-color.webp`）表面仍可见原 xatlas 图集接缝；(2) 近景海草局部仍略显条状片感；(3) G25 章鱼从 `returning` 回到 `resting` 的完整循环及多物种正式 3×30 s QA 性能矩阵与双趟内存压测统一留待 `SEA-01` 里程碑 L3 集成验收。[G26 开发接力](../handoff/TE-G26_RESUME.md) · [断崖实拍](../handoff/screenshots/te-g26/04-reef-dropoff-overlook.jpg)
+- **历史待办与路线保留**：`G25-SEA-LIFE-AV`、`G24-COAST-LIFE-AV`、`OUT-05`、`ENG-12`、`RENDER-JITTER-01`、`ART-TOWN-SKY-ROAD`、`G23-TIDE-HALL-LIGHT`、`G23-CANOPY-RAIN`、水肺/沉船舱内/海豚/鲸鱼/泥蟹钻沙/原渔获日志、猫真睡、自然海岸、船体、自行车及镇区环境美术均原样保留。

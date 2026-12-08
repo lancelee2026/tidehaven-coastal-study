@@ -1,0 +1,210 @@
+{
+  "checks": {
+    "existingForagePickup": {
+      "conchAfter": 1,
+      "conchBefore": 0,
+      "invAfter": 0,
+      "invBefore": 0,
+      "pickedUp": true,
+      "target": "reef_canyon_conch_01"
+    },
+    "indoorStartupSuspended": true,
+    "indoorStatus": {
+      "aboveWaterHidden": true,
+      "budgetActive": false,
+      "cameraDistM": 48.9,
+      "corals": {
+        "mounted": 22,
+        "rayGrounded": 22
+      },
+      "dropoffKelp": 9,
+      "enabled": true,
+      "fish": {
+        "blueTangs": 21,
+        "clownfish": 6,
+        "herringRim": 12,
+        "total": 39
+      },
+      "paused": false,
+      "pencilUrchins": {
+        "mounted": 8,
+        "rayGrounded": 8
+      },
+      "sandStars": 4,
+      "seagrassBorders": 14,
+      "simTimeS": 0.0,
+      "terraceRocks": 12,
+      "visibleInTree": false,
+      "zones": [
+        "entry_sand_apron_and_seagrass_border",
+        "north_coral_and_anemone_terrace",
+        "central_foraging_clearing_protected",
+        "east_octopus_alcove_and_south_coral_garden",
+        "reef_dropoff_overlook_and_kelp_wall"
+      ]
+    },
+    "nativeReturnToShore": true,
+    "nativeWalkAndDiveEntry": true,
+    "shoreDrySuspended": true,
+    "underwaterActive": true,
+    "underwaterEnvActive": true
+  },
+  "input": "native Godot keyboard/mouse event injection (real first-person player.camera captures)",
+  "ok": true,
+  "output": "(1920, 1080)",
+  "qaLevel": "L1",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "development",
+  "scale": 0.769999980926514,
+  "shortPerfObservation": {
+    "avgFps": 56.7,
+    "avgMs": 17.63,
+    "drawnFrames": 889,
+    "durationS": 15.67,
+    "g25StatusAtEnd": {
+      "aboveWaterHidden": false,
+      "anemones": {
+        "mounted": 14,
+        "nearLod": 8,
+        "rayGrounded": 14,
+        "visible": 14
+      },
+      "budgetActive": true,
+      "cameraDistM": 5.2,
+      "enabled": true,
+      "gardenEels": {
+        "everReemerged": 10,
+        "everRetracted": 10,
+        "exposed": 22,
+        "maxExposure": 1.0,
+        "minExposure": 0.0,
+        "mounted": 28,
+        "retracted": 3,
+        "visibleInstances": 26
+      },
+      "octopuses": {
+        "items": [
+          {
+            "camouflage": 0.46,
+            "glide": 0.08,
+            "id": "octopus_east_alcove",
+            "pos": [
+              43.88,
+              -3.21,
+              4.7
+            ],
+            "retreats": 1,
+            "returns": 0,
+            "state": "returning",
+            "statesVisited": [
+              "resting",
+              "alert",
+              "retreating",
+              "sheltered",
+              "returning"
+            ],
+            "visible": true
+          },
+          {
+            "camouflage": 0.98,
+            "glide": 0.0,
+            "id": "octopus_south_ledge",
+            "pos": [
+              43.8,
+              -2.91,
+              17.48
+            ],
+            "retreats": 1,
+            "returns": 0,
+            "state": "returning",
+            "statesVisited": [
+              "resting",
+              "alert",
+              "retreating",
+              "sheltered",
+              "returning"
+            ],
+            "visible": true
+          }
+        ],
+        "mounted": 2,
+        "visible": 2
+      },
+      "outcropClusters": 3,
+      "paused": false,
+      "simTimeS": 34.02,
+      "turtles": {
+        "items": [
+          {
+            "bedClearanceM": 1.32,
+            "cycle": 21.32,
+            "id": "turtle_shallow_cruiser",
+            "pos": [
+              37.05,
+              -1.61,
+              14.79
+            ],
+            "surfaceClearanceM": 1.64,
+            "visible": true
+          },
+          {
+            "bedClearanceM": 1.98,
+            "cycle": 24.45,
+            "id": "turtle_dropoff_glider",
+            "pos": [
+              45.54,
+              -1.17,
+              6.6
+            ],
+            "surfaceClearanceM": 1.2,
+            "visible": true
+          }
+        ],
+        "mounted": 2,
+        "visible": 2
+      },
+      "visibleInTree": true
+    },
+    "g26StatusAtEnd": {
+      "aboveWaterHidden": false,
+      "budgetActive": true,
+      "cameraDistM": 4.2,
+      "corals": {
+        "mounted": 22,
+        "rayGrounded": 22
+      },
+      "dropoffKelp": 9,
+      "enabled": true,
+      "fish": {
+        "blueTangs": 21,
+        "clownfish": 6,
+        "herringRim": 12,
+        "total": 39
+      },
+      "paused": false,
+      "pencilUrchins": {
+        "mounted": 8,
+        "rayGrounded": 8
+      },
+      "sandStars": 4,
+      "seagrassBorders": 14,
+      "simTimeS": 34.02,
+      "terraceRocks": 12,
+      "visibleInTree": true,
+      "zones": [
+        "entry_sand_apron_and_seagrass_border",
+        "north_coral_and_anemone_terrace",
+        "central_foraging_clearing_protected",
+        "east_octopus_alcove_and_south_coral_garden",
+        "reef_dropoff_overlook_and_kelp_wall"
+      ]
+    },
+    "label": "DEVELOPMENT_SHORT_REEF_HABITAT_OBSERVATION_NOT_FORMAL_30S_QA",
+    "maxMs": 53.55,
+    "p95Ms": 21.43,
+    "p99Ms": 24.35,
+    "samples": 888
+  },
+  "stage": "TE-G26-REEF-HABITAT-PRODUCTION"
+}
