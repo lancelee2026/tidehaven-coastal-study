@@ -1,0 +1,915 @@
+{
+	"after": {
+		"active": 63,
+		"boatRiding": false,
+		"catActivity": "stand_up",
+		"catDistanceM": 3.97,
+		"center": "(-1, 2)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 15,
+			"crabsVisible": 15,
+			"jelliesMounted": 33,
+			"jelliesVisible": 31,
+			"tiles": 25
+		},
+		"g23": true,
+		"g24": {
+			"budgetActive": true,
+			"distanceFromCoastM": 9.81,
+			"enabled": true,
+			"gullAudioPlaying": false,
+			"gullCallsPlayed": 0,
+			"paused": false,
+			"seabirds": [],
+			"seabirdsMounted": 5,
+			"seabirdsVisible": 0,
+			"shoreGrassMounted": 13,
+			"shoreRocksMounted": 7,
+			"surfAudioPoint": [
+				6.81,
+				0.38,
+				2.94
+			],
+			"surfShaderActive": true,
+			"swellAudioPlaying": true,
+			"swellVolumeDb": -7.6,
+			"weather": "night"
+		},
+		"g24Enabled": true,
+		"g25": {
+			"aboveWaterHidden": true,
+			"anemones": {
+				"mounted": 14,
+				"nearLod": 0,
+				"rayGrounded": 14,
+				"visible": 0
+			},
+			"budgetActive": false,
+			"cameraDistM": 46.6,
+			"enabled": true,
+			"gardenEels": {
+				"everReemerged": 0,
+				"everRetracted": 0,
+				"exposed": 28,
+				"maxExposure": 1.0,
+				"minExposure": 1.0,
+				"mounted": 28,
+				"retracted": 0,
+				"visibleInstances": 0
+			},
+			"octopuses": {
+				"items": [
+					{
+						"camouflage": 0.26,
+						"glide": 0.0,
+						"id": "octopus_east_alcove",
+						"pos": [
+							43.9,
+							-3.1,
+							6.9
+						],
+						"retreats": 0,
+						"returns": 0,
+						"state": "resting",
+						"statesVisited": [
+							"resting"
+						],
+						"visible": false
+					},
+					{
+						"camouflage": 0.26,
+						"glide": 0.0,
+						"id": "octopus_south_ledge",
+						"pos": [
+							42.4,
+							-2.92,
+							15.8
+						],
+						"retreats": 0,
+						"returns": 0,
+						"state": "resting",
+						"statesVisited": [
+							"resting"
+						],
+						"visible": false
+					}
+				],
+				"mounted": 2,
+				"visible": 0
+			},
+			"outcropClusters": 3,
+			"paused": false,
+			"simTimeS": 0.0,
+			"turtles": {
+				"items": [
+					{
+						"bedClearanceM": 1.44,
+						"cycle": 0.53,
+						"id": "turtle_shallow_cruiser",
+						"pos": [
+							41.65,
+							-1.52,
+							15.0
+						],
+						"surfaceClearanceM": 1.56,
+						"visible": false
+					},
+					{
+						"bedClearanceM": 2.28,
+						"cycle": 3.79,
+						"id": "turtle_dropoff_glider",
+						"pos": [
+							51.55,
+							-2.41,
+							4.93
+						],
+						"surfaceClearanceM": 2.44,
+						"visible": false
+					}
+				],
+				"mounted": 2,
+				"visible": 0
+			},
+			"visibleInTree": false
+		},
+		"g25Enabled": true,
+		"g26": {
+			"aboveWaterHidden": true,
+			"budgetActive": false,
+			"cameraDistM": 47.5,
+			"corals": {
+				"mounted": 22,
+				"rayGrounded": 22
+			},
+			"dropoffKelp": 9,
+			"enabled": true,
+			"fish": {
+				"blueTangs": 21,
+				"clownfish": 6,
+				"herringRim": 12,
+				"total": 39
+			},
+			"paused": false,
+			"pencilUrchins": {
+				"mounted": 8,
+				"rayGrounded": 8
+			},
+			"sandStars": 4,
+			"seagrassBorders": 14,
+			"simTimeS": 0.0,
+			"terraceRocks": 12,
+			"visibleInTree": false,
+			"zones": [
+				"entry_sand_apron_and_seagrass_border",
+				"north_coral_and_anemone_terrace",
+				"central_foraging_clearing_protected",
+				"east_octopus_alcove_and_south_coral_garden",
+				"reef_dropoff_overlook_and_kelp_wall"
+			]
+		},
+		"g26Enabled": true,
+		"g27": {
+			"activeBubbles": 0,
+			"breathsSynced": 0,
+			"bubblesVisible": false,
+			"enabled": true,
+			"maskAlpha": 0.0,
+			"maskRimEnabled": true,
+			"maskVisible": false,
+			"paused": false,
+			"poolCapacity": 420,
+			"queuedBubbles": 0,
+			"scubaMode": false,
+			"simTimeS": 0.0,
+			"submerged": false,
+			"totalBubblesSpawned": 0
+		},
+		"g27Enabled": true,
+		"g28": {
+			"activeVisuals": false,
+			"barnacleCount": 137,
+			"clueObserved": false,
+			"enabled": true,
+			"enteredHoldEver": false,
+			"holdOrigin": [
+				67.75,
+				-27.2800006866455,
+				60.060001373291
+			],
+			"marineCount": 12,
+			"observationPointWorld": [
+				67.1,
+				-26.43,
+				60.13
+			],
+			"paused": false,
+			"playerInsideHold": false,
+			"propCount": 10,
+			"starboardBreachWorld": [
+				68.53,
+				-26.33,
+				58.08
+			],
+			"sternEntryWorld": [
+				70.1,
+				-26.33,
+				59.98
+			]
+		},
+		"g28Enabled": true,
+		"hasCat": true,
+		"lamp": {
+			"enabled": true,
+			"energy": 0.828000009059906,
+			"shadow": true,
+			"visible": true
+		},
+		"loads": 63,
+		"near": 25,
+		"nodes": 3453.0,
+		"pending": 226,
+		"pos": "(-3.49, 2.680094, -1.52)",
+		"r01": true,
+		"releases": 0,
+		"resources": 2028.0,
+		"room": "cottage",
+		"static_mem_mib": 269.03,
+		"time_ms": 43548,
+		"unloaded_watched": false,
+		"video_mem_mib": 2343.13
+	},
+	"before": {
+		"active": 63,
+		"boatRiding": false,
+		"catActivity": "idle",
+		"catDistanceM": 0.0,
+		"center": "(-1, 2)",
+		"g21": {
+			"aboveWaterFar": true,
+			"crabBlockedRoutes": 0,
+			"crabEscapeRoutes": 0,
+			"crabEscapes": 0,
+			"crabsMounted": 15,
+			"crabsVisible": 15,
+			"jelliesMounted": 33,
+			"jelliesVisible": 31,
+			"tiles": 25
+		},
+		"g23": true,
+		"g24": {
+			"budgetActive": true,
+			"distanceFromCoastM": 9.81,
+			"enabled": true,
+			"gullAudioPlaying": false,
+			"gullCallsPlayed": 0,
+			"paused": false,
+			"seabirds": [],
+			"seabirdsMounted": 5,
+			"seabirdsVisible": 0,
+			"shoreGrassMounted": 13,
+			"shoreRocksMounted": 7,
+			"surfAudioPoint": [
+				6.81,
+				0.38,
+				2.94
+			],
+			"surfShaderActive": true,
+			"swellAudioPlaying": true,
+			"swellVolumeDb": -6.9,
+			"weather": "night"
+		},
+		"g24Enabled": true,
+		"g25": {
+			"aboveWaterHidden": true,
+			"anemones": {
+				"mounted": 14,
+				"nearLod": 0,
+				"rayGrounded": 14,
+				"visible": 0
+			},
+			"budgetActive": false,
+			"cameraDistM": 46.6,
+			"enabled": true,
+			"gardenEels": {
+				"everReemerged": 0,
+				"everRetracted": 0,
+				"exposed": 28,
+				"maxExposure": 1.0,
+				"minExposure": 1.0,
+				"mounted": 28,
+				"retracted": 0,
+				"visibleInstances": 0
+			},
+			"octopuses": {
+				"items": [
+					{
+						"camouflage": 0.26,
+						"glide": 0.0,
+						"id": "octopus_east_alcove",
+						"pos": [
+							43.9,
+							-3.1,
+							6.9
+						],
+						"retreats": 0,
+						"returns": 0,
+						"state": "resting",
+						"statesVisited": [
+							"resting"
+						],
+						"visible": false
+					},
+					{
+						"camouflage": 0.26,
+						"glide": 0.0,
+						"id": "octopus_south_ledge",
+						"pos": [
+							42.4,
+							-2.92,
+							15.8
+						],
+						"retreats": 0,
+						"returns": 0,
+						"state": "resting",
+						"statesVisited": [
+							"resting"
+						],
+						"visible": false
+					}
+				],
+				"mounted": 2,
+				"visible": 0
+			},
+			"outcropClusters": 3,
+			"paused": false,
+			"simTimeS": 0.0,
+			"turtles": {
+				"items": [
+					{
+						"bedClearanceM": 1.44,
+						"cycle": 0.53,
+						"id": "turtle_shallow_cruiser",
+						"pos": [
+							41.65,
+							-1.52,
+							15.0
+						],
+						"surfaceClearanceM": 1.56,
+						"visible": false
+					},
+					{
+						"bedClearanceM": 2.28,
+						"cycle": 3.79,
+						"id": "turtle_dropoff_glider",
+						"pos": [
+							51.55,
+							-2.41,
+							4.93
+						],
+						"surfaceClearanceM": 2.44,
+						"visible": false
+					}
+				],
+				"mounted": 2,
+				"visible": 0
+			},
+			"visibleInTree": false
+		},
+		"g25Enabled": true,
+		"g26": {
+			"aboveWaterHidden": true,
+			"budgetActive": false,
+			"cameraDistM": 47.5,
+			"corals": {
+				"mounted": 22,
+				"rayGrounded": 22
+			},
+			"dropoffKelp": 9,
+			"enabled": true,
+			"fish": {
+				"blueTangs": 21,
+				"clownfish": 6,
+				"herringRim": 12,
+				"total": 39
+			},
+			"paused": false,
+			"pencilUrchins": {
+				"mounted": 8,
+				"rayGrounded": 8
+			},
+			"sandStars": 4,
+			"seagrassBorders": 14,
+			"simTimeS": 0.0,
+			"terraceRocks": 12,
+			"visibleInTree": false,
+			"zones": [
+				"entry_sand_apron_and_seagrass_border",
+				"north_coral_and_anemone_terrace",
+				"central_foraging_clearing_protected",
+				"east_octopus_alcove_and_south_coral_garden",
+				"reef_dropoff_overlook_and_kelp_wall"
+			]
+		},
+		"g26Enabled": true,
+		"g27": {
+			"activeBubbles": 0,
+			"breathsSynced": 0,
+			"bubblesVisible": false,
+			"enabled": true,
+			"maskAlpha": 0.0,
+			"maskRimEnabled": true,
+			"maskVisible": false,
+			"paused": false,
+			"poolCapacity": 420,
+			"queuedBubbles": 0,
+			"scubaMode": false,
+			"simTimeS": 0.0,
+			"submerged": false,
+			"totalBubblesSpawned": 0
+		},
+		"g27Enabled": true,
+		"g28": {
+			"activeVisuals": false,
+			"barnacleCount": 137,
+			"clueObserved": false,
+			"enabled": true,
+			"enteredHoldEver": false,
+			"holdOrigin": [
+				67.75,
+				-27.2800006866455,
+				60.060001373291
+			],
+			"marineCount": 12,
+			"observationPointWorld": [
+				67.1,
+				-26.43,
+				60.13
+			],
+			"paused": false,
+			"playerInsideHold": false,
+			"propCount": 10,
+			"starboardBreachWorld": [
+				68.53,
+				-26.33,
+				58.08
+			],
+			"sternEntryWorld": [
+				70.1,
+				-26.33,
+				59.98
+			]
+		},
+		"g28Enabled": true,
+		"hasCat": true,
+		"lamp": {
+			"enabled": true,
+			"energy": 0.828000009059906,
+			"shadow": true,
+			"visible": true
+		},
+		"loads": 63,
+		"near": 25,
+		"nodes": 3453.0,
+		"pending": 226,
+		"pos": "(-3.49, 2.680094, -1.52)",
+		"r01": true,
+		"releases": 0,
+		"resources": 2028.0,
+		"room": "cottage",
+		"static_mem_mib": 268.88,
+		"time_ms": 13542,
+		"unloaded_watched": false,
+		"video_mem_mib": 2343.13
+	},
+	"case": "rain-cottage",
+	"course": [
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 1.013112,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 2.007531,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 3.002623,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 4.013527,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 5.007912,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 6.018475,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 7.008579,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 8.011586,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 9.017091,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 10.019824,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 11.002694,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 12.010424,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 13.002356,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 14.008298,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 15.01633,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 16.003274,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 17.006885,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 18.011465,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 19.014134,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 20.003195,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 21.015722,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 22.019388,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 23.002358,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 24.005281,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 25.011084,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 26.011689,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 27.01724,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 28.003129,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 29.012061,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		},
+		{
+			"notice": "",
+			"position": [
+				-3.49000000953674,
+				-1.51999998092651
+			],
+			"seconds": 30.005049,
+			"speed": 0.0,
+			"tile": [
+				-1,
+				2
+			]
+		}
+	],
+	"displacementM": 0.0,
+	"drawnFrames": 1554,
+	"fps": 51.7912835269824,
+	"frameCount": 1554,
+	"inputs": "isolated F9 fixture, fixed comparison camera",
+	"maxMs": 24.313,
+	"menuOrUnfocusedFrames": 0,
+	"minDriveSpeed": 0.0,
+	"minIntervalDisplacementM": 0.0,
+	"p95Ms": 20.743,
+	"p99Ms": 21.399,
+	"pass": true,
+	"render": {
+		"candidate": true,
+		"device": "Apple M4 (Apple9)",
+		"driver": "metal",
+		"engine": "4.7.2-stable (official)",
+		"g12A": true,
+		"internal": "(1478, 831)",
+		"mode": 2,
+		"msaa": 0,
+		"output": "(1920, 1080)",
+		"quality": "medium",
+		"renderer": "forward_plus",
+		"scale": 0.769999980926514,
+		"screen_aa": 0,
+		"sdfgi": true,
+		"sunShadow": true,
+		"taa": false,
+		"weather": "night"
+	},
+	"renderValid": true,
+	"sceneValid": true,
+	"seconds": 30.005049
+}

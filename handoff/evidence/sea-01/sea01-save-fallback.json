@@ -1,0 +1,48 @@
+{
+  "stage": "SEA-01",
+  "gate": "SEA-01-D",
+  "f5SaveProc1": {
+    "clueObservedBeforeSave": true,
+    "conch": 1,
+    "discoveryRecorded": true,
+    "mode": "f5-save-g28",
+    "ok": true,
+    "saved": true,
+    "scallop": 1
+  },
+  "f9ReloadG28Proc2": {
+    "boatAnchorXZ": [
+      17.26,
+      -23.8
+    ],
+    "boatCargo": {},
+    "boatId": "east_wharf_dinghy",
+    "conch": 1,
+    "discoveryPreserved": true,
+    "g28ClueNonPersistentByDesign": true,
+    "mode": "f9-reload-g28",
+    "noG25ToG28SavePollution": true,
+    "ok": true,
+    "scallop": 1
+  },
+  "g24CompatibilityProc3": {
+    "allG25ToG28Off": true,
+    "conch": 1,
+    "discoveryPreserved": true,
+    "g24Enabled": true,
+    "loadMessage": "已恢复存档进度",
+    "loaded": true,
+    "mode": "g24-compat",
+    "ok": true,
+    "scallop": 1
+  },
+  "g18DefaultIsolationProc4": {
+    "allCandidatesOff": true,
+    "incompatibleSaveLoaded": false,
+    "incompatibleSaveMessage": "存档已损坏且无可用备份（INCOMPATIBLE_TOWN_LAYOUT），未覆盖原文件",
+    "mode": "g18-isolation",
+    "ok": true,
+    "rejectedIncompatibleLayout": true
+  },
+  "pass": true
+}

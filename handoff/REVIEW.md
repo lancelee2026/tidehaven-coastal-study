@@ -1,3 +1,17 @@
+# SEA-01 · 海洋体验阶段集成验收交接（G25–G28 里程碑 L3 独立 QA）
+
+**`QA_LEVEL: L3` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决**
+
+分支 `qa/sea-01`，工作树 `HS09-TE-G20`（从 G28 最终本地 HEAD `1a89202499cd548977a703e7f5546cd7b7402366` / 公开快照 `5b1ba5bbf4c0e9c979479505f848a0a7f50d9999` 接管；归档与 G28 收口检查点 `c6200c0fcb63d931d2d21e0abeecc40c74040d8e`）。本次 L3 集成验收**零生产源码修改**，实际受测生产源码保持 `a2363b72a8983e95b9ca6d763bfda80725325e67`，最终本地 HEAD 见本次唯一许可过滤 SEA-01 QA 公开快照提交说明。
+
+- **SEA-01-A 真实海洋大闭环 + 杂货铺兑换（PASS）**：单进程从原生小屋出生点起走通出门下潜 → 浅礁冠螺实采（`0→1`）→ 返泊登艇 `east_wharf_dinghy`（`hullInstanceId 337071051255`）→ 驾船 `95.9 m` 跨区抵沉木湾 → 下潜发现旧船 → 东尾入舱/航海箱线索/`J` 手记/`N` 水肺呼吸脉冲切回自由潜/右舷破口游出 → 实采既有扇贝（`0→1`）→ 上浮回**同一艘艇**（同实例 ID、漂移 `0.08 m`）→ 返泊离船 → 原生 `F5` 保存；另经独立短切片（使用该真实 `F5` 存档）在北坊杂货铺原生 UI 完成 `"兑换 (2值)"`（贝壳值 `3→1`，获陶杯碟 `1`，保留扇贝 `1`）。[浅礁共存](screenshots/sea-01/01-sea01-shallow-reef-coexistence.jpg) · [驾船抵沉木湾](screenshots/sea-01/02-sea01-boat-wreck-bay.jpg) · [残舱水肺气泡](screenshots/sea-01/03-sea01-wreck-interior-scuba.jpg) · [上浮回同艇](screenshots/sea-01/04-sea01-return-same-boat.jpg) · [杂货铺原生兑换](screenshots/sea-01/05-sea01-grocery-trade-ui.jpg)
+- **SEA-01-B 累计生态与感官（PARTIAL，非阻断）**：浅礁 G25（海龟/章鱼/海葵/花园鳗）与 G26（珊瑚/热带鱼/海胆/海星/海草/海带）同场共存、水肺切换/气泡脉冲/水面清理与沉船双通道/舱外不误触均通过；`octopus_east_alcove` 在 14 s 零干预自然观察窗内走通 `resting→alert→retreating→sheltered→returning` 但尚未完成落回 `resting`（如实标 `PARTIAL`，留待 `SEA-ART`/后续行为调优）。[大闭环证据](evidence/sea-01/sea01-ocean-loop.json) · [杂货铺证据](evidence/sea-01/sea01-grocery-trade.json)
+- **SEA-01-C 三段 30 s 独占正式性能（3/3 PASS）与有限资源稳定**：Apple M4 AC/`lowpowermode=0`/Godot `4.7.2.stable`/Forward+ Metal/G12-A/Medium/FSR2 0.77/1920×1080 单进程独占、完整 G12–G28 全栈：(1) **浅礁全生态+水肺气泡潜游**：**`58.57 FPS` / `P95 20.333 ms`**（`30.000 s` / `1,757` 帧，`96.4 m`，`4` 呼气，峰 `154` 泡）；(2) **晴天连续驾船跨区**：**`59.72 FPS` / `P95 19.124 ms`**（`30.004 s` / `1,792` 帧，`94.47 m`，分块释放 `51`）；(3) **雨夜带猫自购投影灯小屋**：**`51.79 FPS` / `P95 20.743 ms`**（`30.005 s` / `1,554` 帧，零关闭生态）。有限离返样本 `resourceCount` 恒定 `2020→2020`，流式释放 `119` 块回落至稳态 `255` 块，G25–G28 返家全挂起（附冷态基线与不外推长期泄漏声明）；历史 `ENG-12` 退出告警无恶化。[性能与生命周期数据](evidence/sea-01/)
+- **SEA-01-D 跨进程 `F5/F9` 与回退边界（PASS）**：四独立 OS 进程验证原生 `F5/F9` 准确恢复冠螺/扇贝/沉船发现/原艇位姿、G28 线索按设计非持久、零 G25–G28 存档污染；`G28→G24` 干净可读；默认 `G18` 完全隔离并如实拒载 `INCOMPATIBLE_TOWN_LAYOUT`。[存档与回退证据](evidence/sea-01/sea01-save-fallback.json)
+- **未测项与边界**：负责人实机主观音画与听感、Windows、Native 100%、长期压测及 `SEA-ART` 美术打磨均如实保留 `NOT_RUN` / `OPEN`；不自动启动 `SEA-ART` 或 G29。[完整 SEA-01 交接](SEA-01_RESUME.md)
+
+---
+
 # TE-G28-WRECK-INTERIOR-PRODUCTION · 沉船内部探索一期开发交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**

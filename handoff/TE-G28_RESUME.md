@@ -1,12 +1,12 @@
 # TE-G28-WRECK-INTERIOR-PRODUCTION · 沉船内部探索一期交接（PF2.0 / L1）
 
-> **PF2.0 状态总览**
+> **PF2.0 状态总览（2026-12-08 负责人批准 G28 技术 PARTIAL 收口并放行 SEA-01 里程碑集成验收）**
 > - `DEV_GATE`: **PASS**（基于实测 Point Reyes 扫描真实东尾破口构筑半敞开可游残舱、零改动原船壳/碰撞/三处采集点/海床/胶囊/存档、恢复 `bluetime@72c124f6` 137 枚橡实藤壶与合法 CC0 航海生活痕迹及非持久 `J` 手记线索、真实 `player.camera` 东尾游入→舱内观察→水肺气泡→右舷破口可逆游出→既有扇贝实采→安全上浮全通、15.22 s 短观察 `60.0 FPS / P95 18.42 ms`、三项回退隔离与 9/9 胶囊净空合约全通）
-> - `QA_LEVEL`: **L1**（内容生产默认档：不默认启动独立 QA，仅推一次许可过滤开发快照，待 ChatGPT 精简外审与负责人裁决）
-> - `QA_STATUS`: **DEFERRED_TO_MILESTONE**（未运行独立 QA，与 G25/G26/G27 一并延期至 `SEA-01` 里程碑集成验收）
-> - `ENGINEERING_GATE`: **READY_FOR_REVIEW**（等待 ChatGPT 精简外审）
+> - `QA_LEVEL`: **L1**（已收口；独立 QA 合并进入 `SEA-01` 里程碑 L3 集成验收）
+> - `QA_STATUS`: **MERGED_INTO_SEA_01**（由 `SEA-01` 统一执行 G25–G28 组合集成验收）
+> - `ENGINEERING_GATE`: **PARTIAL_CLOSED**（负责人已批准 G28 技术 PARTIAL 收口，开发快照 `5b1ba5bbf4c0e9c979479505f848a0a7f50d9999`）
 > - `PRODUCT_GATE`: **HOLD**（负责人实机主观音画与沉船探索观感签收 `NOT_RUN`）
-> - `PRODUCTION_GATE`: **HOLD**（等待精简外审与负责人裁决；禁止自动启动独立 QA 或 `SEA-01`）
+> - `PRODUCTION_GATE`: **HOLD**
 > - `READY_FOR_REVIEW`: **true**
 
 ---

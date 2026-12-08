@@ -1,0 +1,1290 @@
+{
+	"camera": "REAL_PLAYER_CAMERA_ONLY",
+	"checks": {
+		"berth_board_boat": {
+			"berthAnchor": [
+				17.26,
+				-23.8
+			],
+			"boatId": "east_wharf_dinghy",
+			"boatRiding": true,
+			"dockOk": true,
+			"heave": -0.038678956712126,
+			"hullInstanceId": 337071051255,
+			"notice": "",
+			"ok": true,
+			"player": "(17.26, -0.046572, -23.8)",
+			"riding": true,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"cottage_to_shore": {
+			"heave": 0.0261791288291576,
+			"notice": "",
+			"ok": true,
+			"player": "(14.24178, -0.39555, 9.460685)",
+			"pos": "(14.24178, -0.39555, 9.460685)",
+			"riding": false,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 1,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"init_full_stack": {
+			"boatId": "east_wharf_dinghy",
+			"g25": true,
+			"g26": true,
+			"g27": true,
+			"g28": true,
+			"heave": -0.0470000001043081,
+			"notice": "",
+			"ok": true,
+			"player": "(-5.03, 2.68, -0.92)",
+			"riding": false,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"native_f5_save": {
+			"conch": 1,
+			"heave": -0.0470000001043081,
+			"notice": "",
+			"ok": true,
+			"player": "(15.57, 0.148786, -23.2)",
+			"riding": false,
+			"scallop": 1,
+			"sessionPath": "/tmp/sea01_slot.kvMYVY/voyage_save.json",
+			"ship": "(17.92139, -0.012, -23.8125)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.41078305379728
+		},
+		"octopus_natural_return_observation": {
+			"disturbed": true,
+			"heave": -0.0470000001043081,
+			"lastSample": {
+				"states": [
+					{
+						"distToDiver": 11.8,
+						"id": "octopus_east_alcove",
+						"retreats": 1,
+						"returns": 0,
+						"state": "returning",
+						"statesVisited": [
+							"resting",
+							"alert",
+							"retreating",
+							"sheltered",
+							"returning"
+						]
+					},
+					{
+						"distToDiver": 11.0,
+						"id": "octopus_south_ledge",
+						"retreats": 0,
+						"returns": 0,
+						"state": "resting",
+						"statesVisited": [
+							"resting"
+						]
+					}
+				],
+				"tS": 45.6,
+				"tag": "return_watch"
+			},
+			"notice": "",
+			"ok": false,
+			"player": "(33.56207, -2.50446, 9.200234)",
+			"returnedToResting": false,
+			"riding": false,
+			"samples": 26,
+			"sawReturning": true,
+			"sawSheltered": true,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 2,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"return_to_berth_and_disembark": {
+			"aligned": true,
+			"boatRiding": false,
+			"bubblesAtDock": 0,
+			"finalBoatAnchor": [
+				17.92,
+				-23.81
+			],
+			"heave": 0.00102866795936878,
+			"notice": "",
+			"ok": true,
+			"player": "(15.57, 0.148786, -23.2)",
+			"r1": true,
+			"r2": true,
+			"r3": true,
+			"revIn": true,
+			"riding": false,
+			"ship": "(17.92139, -0.012, -23.8125)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 0,
+			"windowFocused": true,
+			"wreckSuspendedAtDock": true,
+			"yaw": 1.41078305379728
+		},
+		"sail_to_wreck_bay_and_disembark": {
+			"boatAnchorAtWreckBay": [
+				73.81,
+				53.67
+			],
+			"heave": -0.0320630458414721,
+			"notice": "",
+			"ok": true,
+			"player": "(74.98867, -0.396, 53.2134)",
+			"riding": false,
+			"s1": true,
+			"s2": true,
+			"s3": true,
+			"sailDisplacementM": 95.9,
+			"ship": "(73.83932, -0.012, 53.73214)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"tileAtWreckBay": "(1, 0)",
+			"tileLoadsDelta": 68,
+			"tileReleasesDelta": 52,
+			"tileStart": "(-2, 1)",
+			"waterMode": 1,
+			"windowFocused": true,
+			"yaw": 0.463626706194297
+		},
+		"shallow_reef_coexistence_and_harvest": {
+			"conchAfter": 1,
+			"conchBefore": 0,
+			"g25Status": {
+				"aboveWaterHidden": false,
+				"anemones": {
+					"mounted": 14,
+					"nearLod": 14,
+					"rayGrounded": 14,
+					"visible": 14
+				},
+				"budgetActive": true,
+				"cameraDistM": 2.9,
+				"enabled": true,
+				"gardenEels": {
+					"everReemerged": 0,
+					"everRetracted": 5,
+					"exposed": 23,
+					"maxExposure": 1.0,
+					"minExposure": 0.0,
+					"mounted": 28,
+					"retracted": 5,
+					"visibleInstances": 23
+				},
+				"octopuses": {
+					"items": [
+						{
+							"camouflage": 0.44,
+							"glide": 1.0,
+							"id": "octopus_east_alcove",
+							"pos": [
+								43.24,
+								-2.84,
+								9.03
+							],
+							"retreats": 1,
+							"returns": 0,
+							"state": "retreating",
+							"statesVisited": [
+								"resting",
+								"alert",
+								"retreating"
+							],
+							"visible": true
+						},
+						{
+							"camouflage": 0.26,
+							"glide": 0.0,
+							"id": "octopus_south_ledge",
+							"pos": [
+								42.4,
+								-2.92,
+								15.8
+							],
+							"retreats": 0,
+							"returns": 0,
+							"state": "resting",
+							"statesVisited": [
+								"resting"
+							],
+							"visible": true
+						}
+					],
+					"mounted": 2,
+					"visible": 2
+				},
+				"outcropClusters": 3,
+				"paused": false,
+				"simTimeS": 12.96,
+				"turtles": {
+					"items": [
+						{
+							"bedClearanceM": 1.3,
+							"cycle": 8.4,
+							"id": "turtle_shallow_cruiser",
+							"pos": [
+								46.0,
+								-1.84,
+								18.58
+							],
+							"surfaceClearanceM": 1.88,
+							"visible": true
+						},
+						{
+							"bedClearanceM": 2.1,
+							"cycle": 11.55,
+							"id": "turtle_dropoff_glider",
+							"pos": [
+								46.47,
+								-1.17,
+								2.44
+							],
+							"surfaceClearanceM": 1.2,
+							"visible": true
+						}
+					],
+					"mounted": 2,
+					"visible": 2
+				},
+				"visibleInTree": true
+			},
+			"g26Status": {
+				"aboveWaterHidden": false,
+				"budgetActive": true,
+				"cameraDistM": 3.9,
+				"corals": {
+					"mounted": 22,
+					"rayGrounded": 22
+				},
+				"dropoffKelp": 9,
+				"enabled": true,
+				"fish": {
+					"blueTangs": 21,
+					"clownfish": 6,
+					"herringRim": 12,
+					"total": 39
+				},
+				"paused": false,
+				"pencilUrchins": {
+					"mounted": 8,
+					"rayGrounded": 8
+				},
+				"sandStars": 4,
+				"seagrassBorders": 14,
+				"simTimeS": 12.96,
+				"terraceRocks": 12,
+				"visibleInTree": true,
+				"zones": [
+					"entry_sand_apron_and_seagrass_border",
+					"north_coral_and_anemone_terrace",
+					"central_foraging_clearing_protected",
+					"east_octopus_alcove_and_south_coral_garden",
+					"reef_dropoff_overlook_and_kelp_wall"
+				]
+			},
+			"heave": -0.018399416139309,
+			"legConch": {
+				"elapsedS": 0.96,
+				"finalDist": 0.71,
+				"minDist": 0.9,
+				"ok": true,
+				"pos": [
+					39.02,
+					-2.55,
+					9.06
+				]
+			},
+			"legOcto": {
+				"elapsedS": 7.5,
+				"finalDist": 1.14,
+				"minDist": 1.32,
+				"ok": true,
+				"pos": [
+					40.66,
+					-2.05,
+					7.31
+				]
+			},
+			"notice": "",
+			"ok": true,
+			"player": "(38.86436, -2.546531, 9.202449)",
+			"riding": false,
+			"ship": "(17.26, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"waterMode": 2,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"surface_and_reboard_same_boat": {
+			"boatAnchorDriftM": 0.08,
+			"boatId": "east_wharf_dinghy",
+			"boatRiding": true,
+			"bubblesAtSurface": 0,
+			"heave": 0.0951678464524847,
+			"hullIdInitial": 337071051255,
+			"hullIdReboard": 337071051255,
+			"notice": "",
+			"ok": true,
+			"player": "(73.83932, 0.014898, 53.73214)",
+			"riding": true,
+			"sameHullInstance": true,
+			"ship": "(73.83932, -0.012, 53.73214)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"swimToBoat": false,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.463626706194297
+		},
+		"waypoint_(18.01, -23.8)": {
+			"heave": -0.0382098256181172,
+			"notice": "",
+			"ok": true,
+			"player": "(18.47201, -0.073092, -23.74853)",
+			"riding": true,
+			"ship": "(18.47201, -0.012, -23.74853)",
+			"shipId": "east_wharf_dinghy",
+			"speed": -1.64999999227818,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.52439639551778
+		},
+		"waypoint_(29.0, -23.8)": {
+			"heave": -0.176456255940817,
+			"notice": "",
+			"ok": true,
+			"player": "(27.873, -0.075132, -23.8)",
+			"riding": true,
+			"ship": "(27.873, -0.012, -23.8)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 2.98668451546862,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 1.570796327
+		},
+		"waypoint_(29.4, -23.8)": {
+			"heave": 0.0345091450741531,
+			"notice": "",
+			"ok": true,
+			"player": "(29.9407, 0.001386, -23.46969)",
+			"riding": true,
+			"ship": "(29.9407, -0.012, -23.46969)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 3.09075358582107,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": -2.14139611901566
+		},
+		"waypoint_(32.3, -22.4)": {
+			"heave": -0.108056175613167,
+			"notice": "",
+			"ok": true,
+			"player": "(32.91942, -0.120224, -21.5859)",
+			"riding": true,
+			"ship": "(32.91942, -0.012, -21.5859)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 3.15,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": -2.52036907897401
+		},
+		"waypoint_(52.0, 10.5)": {
+			"heave": -0.0991992117716956,
+			"notice": "",
+			"ok": true,
+			"player": "(52.76544, -0.066543, 12.05296)",
+			"riding": true,
+			"ship": "(52.76544, -0.012, 12.05296)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 3.15,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": -2.68280234912369
+		},
+		"waypoint_(54.0, 14.0)": {
+			"heave": 0.0513041996502395,
+			"notice": "",
+			"ok": true,
+			"player": "(53.18257, 0.047496, 12.55029)",
+			"riding": true,
+			"ship": "(53.18257, -0.012, 12.55029)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 3.15,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.538293373880713
+		},
+		"waypoint_(74.2, 54.5)": {
+			"heave": 0.0940334846058803,
+			"notice": "",
+			"ok": true,
+			"player": "(73.33247, 0.068433, 52.71843)",
+			"riding": true,
+			"ship": "(73.33247, -0.012, 52.71843)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 3.15,
+			"waterMode": 0,
+			"windowFocused": true,
+			"yaw": 0.463626706194297
+		},
+		"wreck_interior_scuba_and_harvest": {
+			"approach": {
+				"elapsedS": 9.78,
+				"finalDist": 0.91,
+				"minDist": 1.06,
+				"ok": true,
+				"pos": [
+					71.06,
+					-24.97,
+					57.45
+				]
+			},
+			"breathsDelta": 1,
+			"clueObserved": true,
+			"discoveryRecorded": true,
+			"heave": -0.0656085302171422,
+			"journalOpened": true,
+			"journalSites": [
+				"沉木湾的旧船",
+				"沉木湾旧船残舱 · 褪色航行板：「雾季前在沉木湾抛锚避风」（本次下潜观察）"
+			],
+			"notice": "",
+			"obs": {
+				"elapsedS": 0.6,
+				"finalDist": 0.34,
+				"minDist": 0.52,
+				"ok": true,
+				"pos": [
+					67.64,
+					-26.65,
+					60.14
+				]
+			},
+			"ok": true,
+			"outsideNoClueInterference": true,
+			"peakBubbles": 152,
+			"player": "(68.06856, -25.82051, 53.16107)",
+			"riding": false,
+			"scallopAfter": 1,
+			"scallopBefore": 0,
+			"scubaOffBack": true,
+			"scubaOn": true,
+			"ship": "(73.83932, -0.012, 53.73214)",
+			"shipId": "east_wharf_dinghy",
+			"speed": 0.0,
+			"starboardExit": {
+				"elapsedS": 1.32,
+				"finalDist": 0.58,
+				"minDist": 0.77,
+				"ok": true,
+				"pos": [
+					68.52,
+					-26.41,
+					56.21
+				]
+			},
+			"sternIn": {
+				"elapsedS": 0.44,
+				"finalDist": 0.4,
+				"minDist": 0.58,
+				"ok": true,
+				"pos": [
+					69.25,
+					-26.65,
+					59.97
+				]
+			},
+			"waterMode": 2,
+			"windowFocused": true,
+			"yaw": 0.463626706194297
+		}
+	},
+	"gate": "SEA-01-A+B",
+	"octopusLog": [
+		{
+			"states": [
+				{
+					"distToDiver": 2.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 8.7,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 26.1,
+			"tag": "near_octopus_approach"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 2.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 8.7,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 26.5,
+			"tag": "alert_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 11.2,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 31.7,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.1,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 32.3,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.7,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 32.9,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 13.5,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 33.5,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.1,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "retreating",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 34.1,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 34.7,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 35.3,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 35.9,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 36.5,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 37.1,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 37.7,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "sheltered",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 38.3,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.6,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 38.9,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.5,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 39.5,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.3,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 40.1,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 14.0,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 40.7,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 13.8,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 41.3,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 13.5,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 41.9,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 13.2,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 42.5,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.9,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 43.1,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.7,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 43.7,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.4,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 44.4,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 12.1,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 45.0,
+			"tag": "return_watch"
+		},
+		{
+			"states": [
+				{
+					"distToDiver": 11.8,
+					"id": "octopus_east_alcove",
+					"retreats": 1,
+					"returns": 0,
+					"state": "returning",
+					"statesVisited": [
+						"resting",
+						"alert",
+						"retreating",
+						"sheltered",
+						"returning"
+					]
+				},
+				{
+					"distToDiver": 11.0,
+					"id": "octopus_south_ledge",
+					"retreats": 0,
+					"returns": 0,
+					"state": "resting",
+					"statesVisited": [
+						"resting"
+					]
+				}
+			],
+			"tS": 45.6,
+			"tag": "return_watch"
+		}
+	],
+	"pass": true,
+	"singleContinuousProcess": true,
+	"stage": "SEA-01",
+	"startFixture": "NONE (native cottage spawn)"
+}

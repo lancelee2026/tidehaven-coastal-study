@@ -1,17 +1,17 @@
 {
-  "task": "TE-G28-WRECK-INTERIOR-PRODUCTION",
-  "revision": "TE-G28-PF2.0-L1-DEV",
-  "status": "READY_FOR_REVIEW",
-  "role": "development",
+  "task": "SEA-01-INTEGRATION-QA",
+  "revision": "SEA-01-PF2.0-L3-QA",
+  "status": "PARTIAL_PASS",
+  "role": "independent_qa",
   "productionGate": "HOLD",
-  "branch": "te-g28/wreck-interior",
+  "branch": "qa/sea-01",
   "sourceCommit": "a2363b72a8983e95b9ca6d763bfda80725325e67",
-  "baselineLocal": "fc28885854a1c72c43a56b6edd7e0a77b923b855",
-  "baselineProductionSource": "5e2171c93ccd04126398f04df9ed1e702c28edfb",
-  "baselinePublicSnapshot": "7fd9086c5f958d70a3a8e82136edf55beded9e73",
-  "resume": "handoff/TE-G28_RESUME.md",
+  "baselineLocal": "1a89202499cd548977a703e7f5546cd7b7402366",
+  "baselineProductionSource": "a2363b72a8983e95b9ca6d763bfda80725325e67",
+  "baselinePublicSnapshot": "5b1ba5bbf4c0e9c979479505f848a0a7f50d9999",
+  "resume": "handoff/SEA-01_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080",
-  "playtestOptIn": "D=$(mktemp -d /tmp/g28.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --g10-qa-slot \"$D/slot.json\"",
+  "playtestOptIn": "D=$(mktemp -d /tmp/sea01.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --g10-qa-slot \"$D/slot.json\"",
   "playtestFallback": "D=$(mktemp -d /tmp/g27.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g10-qa-slot \"$D/slot.json\"",
   "buildingCounts": {
     "effective": 26,
@@ -899,8 +899,8 @@
     "pf2Gates": {
       "DEV_GATE": "PASS",
       "QA_LEVEL": "L1",
-      "QA_STATUS": "DEFERRED_TO_MILESTONE",
-      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "QA_STATUS": "MERGED_INTO_SEA_01",
+      "ENGINEERING_GATE": "PARTIAL_CLOSED",
       "PRODUCT_GATE": "HOLD",
       "PRODUCTION_GATE": "HOLD",
       "deferredTo": "SEA-01"
@@ -989,6 +989,176 @@
       "Formal 3x30s QA performance matrix & 2-trip lifecycle stress",
       "Human subjective audio-visual & wreck atmosphere sign-off",
       "Windows runtime & native 100% render scale"
+    ],
+    "ownerApprovedPartialClose": true,
+    "finalLocalHead": "1a89202499cd548977a703e7f5546cd7b7402366",
+    "publicSnapshot": "5b1ba5bbf4c0e9c979479505f848a0a7f50d9999"
+  },
+  "sea01IntegrationQa": {
+    "stage": "SEA-01-INTEGRATION-QA",
+    "scope": "G25-G28 Ocean Experience Milestone L3 Integration QA",
+    "branch": "qa/sea-01",
+    "docsCheckpoint": "c6200c0fcb63d931d2d21e0abeecc40c74040d8e",
+    "testedProductionSourceSha": "a2363b72a8983e95b9ca6d763bfda80725325e67",
+    "productionCodeChangesDuringQa": 0,
+    "baselineG28Local": "1a89202499cd548977a703e7f5546cd7b7402366",
+    "baselineG28Public": "5b1ba5bbf4c0e9c979479505f848a0a7f50d9999",
+    "hardwareAndEngine": {
+      "cpuGpu": "Apple M4 (Apple9)",
+      "os": "macOS 27.2.1 (26B131)",
+      "power": "AC Power 100% charged, lowpowermode=0",
+      "godot": "4.7.2.stable.official.ed1daf0bf",
+      "render": "Forward+ Metal, G12-A, medium, FSR2 0.77 (1478x831 -> 1920x1080)"
+    },
+    "pf2Gates": {
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "PARTIAL_PASS",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD"
+    },
+    "gates": {
+      "SEA-01-A": {
+        "status": "PASS",
+        "oceanLoopSingleProcess": true,
+        "startFixture": "NONE (native cottage spawn)",
+        "conchHarvest": "0 -> 1",
+        "boatId": "east_wharf_dinghy",
+        "hullInstanceId": 337071051255,
+        "sameHullInstanceOnReturn": true,
+        "sailDisplacementM": 95.9,
+        "wreckDiscovery": true,
+        "wreckSternEntryAndStarboardExit": true,
+        "wreckJournalVerified": true,
+        "wreckScubaBreathsDelta": 1,
+        "wreckScallopHarvest": "0 -> 1",
+        "returnedToBerthAndDisembarked": true,
+        "groceryShortSliceDisclosed": true,
+        "groceryTrade": {
+          "clicked": "兑换 (2值)",
+          "shells": "3 -> 1",
+          "itemGained": "decor_stoneware_cup: 1",
+          "trades": "0 -> 1"
+        }
+      },
+      "SEA-01-B": {
+        "status": "PARTIAL",
+        "shallowReefCoexistence": true,
+        "scubaTogglePulseAndSurfaceCleanup": true,
+        "wreckBothChannelsAndNoExteriorClueInterference": true,
+        "octopusNaturalReturn14s": {
+          "status": "PARTIAL",
+          "statesVisited": [
+            "resting",
+            "alert",
+            "retreating",
+            "sheltered",
+            "returning"
+          ],
+          "returnsCompletedWithin14s": 0,
+          "blocking": false
+        }
+      },
+      "SEA-01-C": {
+        "status": "PASS",
+        "formal3x30s": {
+          "reefDive": {
+            "pass": true,
+            "seconds": 30.0,
+            "drawnFrames": 1757,
+            "fps": 58.57,
+            "p95Ms": 20.333,
+            "p99Ms": 22.738,
+            "maxMs": 114.385,
+            "sampledPathM": 96.4,
+            "breathsDelta": 4,
+            "peakBubbles": 154
+          },
+          "sunnySailing": {
+            "pass": true,
+            "seconds": 30.004,
+            "drawnFrames": 1792,
+            "fps": 59.72,
+            "p95Ms": 19.124,
+            "p99Ms": 21.001,
+            "maxMs": 58.715,
+            "displacementM": 94.47,
+            "tileReleases": 51
+          },
+          "rainCottage": {
+            "pass": true,
+            "seconds": 30.005,
+            "drawnFrames": 1554,
+            "fps": 51.79,
+            "p95Ms": 20.743,
+            "p99Ms": 21.399,
+            "maxMs": 24.313
+          }
+        },
+        "finiteLifecycle": {
+          "resourceCountDelta": 0,
+          "streamReleases": 119,
+          "peakTilesToReturn": "310 -> 255",
+          "peakNodesToReturn": "3774 -> 3737",
+          "peakVramMbToReturn": "2309.6 -> 2307.9",
+          "coldBaselineTiles": 63,
+          "allG25ToG28SuspendedOnReturn": true,
+          "caveat": "Short single depart-and-return sample; does not prove absence of long-term leaks; cold 63-tile spawn vs 255-tile steady ring noted."
+        }
+      },
+      "SEA-01-D": {
+        "status": "PASS",
+        "f5SaveProc1": true,
+        "f9ReloadG28Proc2": {
+          "ok": true,
+          "conch": 1,
+          "scallop": 1,
+          "discoveryPreserved": true,
+          "boatId": "east_wharf_dinghy",
+          "g28ClueNonPersistentByDesign": true,
+          "noG25ToG28SavePollution": true
+        },
+        "g24CompatProc3": {
+          "ok": true,
+          "allG25ToG28Off": true,
+          "loaded": true,
+          "conch": 1,
+          "scallop": 1
+        },
+        "g18IsolationProc4": {
+          "ok": true,
+          "allCandidatesOff": true,
+          "rejectedIncompatibleLayout": true
+        }
+      }
+    },
+    "screenshots": [
+      "handoff/screenshots/sea-01/01-sea01-shallow-reef-coexistence.jpg",
+      "handoff/screenshots/sea-01/02-sea01-boat-wreck-bay.jpg",
+      "handoff/screenshots/sea-01/03-sea01-wreck-interior-scuba.jpg",
+      "handoff/screenshots/sea-01/04-sea01-return-same-boat.jpg",
+      "handoff/screenshots/sea-01/05-sea01-grocery-trade-ui.jpg"
+    ],
+    "evidence": [
+      "handoff/evidence/sea-01/sea01-ocean-loop.json",
+      "handoff/evidence/sea-01/sea01-grocery-trade.json",
+      "handoff/evidence/sea-01/sea01-lifecycle.json",
+      "handoff/evidence/sea-01/sea01-save-fallback.json",
+      "handoff/evidence/sea-01/perf-reef-dive/formal.json",
+      "handoff/evidence/sea-01/perf-reef-dive/frames.json.gz",
+      "handoff/evidence/sea-01/perf-reef-dive/conditions.txt",
+      "handoff/evidence/sea-01/perf-sunny-sailing/formal.json",
+      "handoff/evidence/sea-01/perf-sunny-sailing/frames.json.gz",
+      "handoff/evidence/sea-01/perf-sunny-sailing/conditions.txt",
+      "handoff/evidence/sea-01/perf-rain-cottage/formal.json",
+      "handoff/evidence/sea-01/perf-rain-cottage/frames.json.gz",
+      "handoff/evidence/sea-01/perf-rain-cottage/conditions.txt"
+    ],
+    "notRun": [
+      "Owner subjective audio-visual, scuba listening, wreck atmosphere & voyage home sign-off",
+      "Windows runtime & native 100% render scale",
+      "Long-duration multi-trip memory soak & exhaustive species state matrix",
+      "SEA-ART visual quality production (deferred until external review & owner approval)"
     ]
   }
 }
