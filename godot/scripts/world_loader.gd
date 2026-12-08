@@ -51,6 +51,9 @@ var sea_art_a01: Node3D = null
 var sea_art_a02_enabled := false
 const SeaArtA02Script = preload("res://scripts/sea_art_a02.gd")
 var sea_art_a02: Node3D = null
+var sea_art_a03_enabled := false
+const SeaArtA03Script = preload("res://scripts/sea_art_a03.gd")
+var sea_art_a03: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -102,6 +105,9 @@ func clear_all() -> void:
 	if wreck_interior != null and is_instance_valid(wreck_interior):
 		wreck_interior.stop_for_exit()
 	wreck_interior = null
+	if sea_art_a03 != null and is_instance_valid(sea_art_a03):
+		sea_art_a03.stop_for_exit()
+	sea_art_a03 = null
 	if sea_art_a02 != null and is_instance_valid(sea_art_a02):
 		sea_art_a02.stop_for_exit()
 	sea_art_a02 = null

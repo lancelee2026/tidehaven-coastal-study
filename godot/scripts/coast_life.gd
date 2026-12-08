@@ -51,6 +51,12 @@ var _swell_stream: AudioStream = null
 var _shore_spline: Array[Vector2] = []
 var _last_swell_db := -80.0
 var _last_surf_point := Vector3(5.0, 0.25, 10.0)
+var sea_art_a03_enabled := false
+
+func set_sea_art_a03_enabled(val: bool) -> void:
+	sea_art_a03_enabled = val
+	if not val and swell_audio_player != null and is_instance_valid(swell_audio_player):
+		swell_audio_player.pitch_scale = 1.0
 
 
 func setup(p_world_loader, p_library, p_ocean_mat: ShaderMaterial = null) -> void:
@@ -410,11 +416,14 @@ func _eval_soaring_pos(b: Dictionary, t: float, weather_alt_boost: float) -> Vec
 
 func _animate_flying_wings(rig: Dictionary, t: float, flap_offset: float, bank: float, force_flap := false) -> void:
 	# Realistic coastal gull cadence: ~2.6s rhythmic flapping burst -> ~4.8s smooth M-arch glide
-	var cycle := fmod(t + flap_offset, 7.4)
-	var flap_weight := 1.0 if force_flap else (1.0 - smoothstep(2.2, 3.0, cycle)) * smoothstep(0.0, 0.35, cycle)
-	var stroke := sin((t + flap_offset) * 18.5)
-	var outer_lag := sin((t + flap_offset) * 18.5 - 0.85)
-	var glide_breath := sin((t + flap_offset) * 1.6) * 0.045
+	var cycle_len := 8.6 if sea_art_a03_enabled else 7.4
+	var flap_end := 2.45 if sea_art_a03_enabled else 3.0
+	var flap_rate := 16.2 if sea_art_a03_enabled else 18.5
+	var cycle := fmod(t + flap_offset, cycle_len)
+	var flap_weight := 1.0 if force_flap else (1.0 - smoothstep(flap_end - 0.75, flap_end, cycle)) * smoothstep(0.0, 0.42, cycle)
+	var stroke := sin((t + flap_offset) * flap_rate)
+	var outer_lag := sin((t + flap_offset) * flap_rate - 0.92)
+	var glide_breath := sin((t + flap_offset) * 1.45) * 0.055
 
 	# Dihedral / M-arch in glide (inner slightly up, outer slightly drooped) + full flapping sweep
 	var inner_roll := lerpf(0.16 + glide_breath, stroke * 0.58 + 0.05, flap_weight)
@@ -489,8 +498,8 @@ func _update_s2_seabirds(dt: float, player_pos: Vector3, camera_pos: Vector3, we
 			dir = Vector3(0.0, 0.0, -1.0)
 		var prev_dir: Vector3 = b.prev_dir
 		var turn_rate := prev_dir.cross(dir).y / maxf(dt, 0.016)
-		var target_bank := clampf(turn_rate * 0.9, -0.46, 0.46)
-		b.bank = lerpf(float(b.bank), target_bank, clampf(dt * 4.0, 0.0, 1.0))
+		var target_bank := clampf(turn_rate * (1.05 if sea_art_a03_enabled else 0.9), -0.48, 0.48)
+		b.bank = lerpf(float(b.bank), target_bank, clampf(dt * (2.6 if sea_art_a03_enabled else 4.0), 0.0, 1.0))
 
 		node.position = pos
 		node.look_at(pos + dir * 2.0, Vector3.UP)
@@ -570,7 +579,7 @@ func _update_s2_seabirds(dt: float, player_pos: Vector3, camera_pos: Vector3, we
 			if is_instance_valid(caller) and caller.visible:
 				gull_audio_player.global_position = caller.global_position
 				gull_audio_player.pitch_scale = _rng.randf_range(0.95, 1.05)
-				_gull_base_db = -12.0 if weather == "day" else -15.0
+				_gull_base_db = (-13.5 if weather == "day" else -16.5) if sea_art_a03_enabled else (-12.0 if weather == "day" else -15.0)
 				gull_audio_player.volume_db = _gull_base_db
 				# Start from varied offset inside the 10s CC0 clip and play a brief 3.2-4.6s phrase
 				var start_sec := _rng.randf_range(0.0, 5.0)
@@ -578,7 +587,7 @@ func _update_s2_seabirds(dt: float, player_pos: Vector3, camera_pos: Vector3, we
 				gull_audio_player.play(start_sec)
 				_gull_call_end_at = _sim_time + dur_sec
 				gull_calls_played += 1
-				var gap := _rng.randf_range(13.0, 23.0) if weather == "day" else _rng.randf_range(22.0, 34.0)
+				var gap := (_rng.randf_range(15.0, 26.0) if weather == "day" else _rng.randf_range(24.0, 36.0)) if sea_art_a03_enabled else (_rng.randf_range(13.0, 23.0) if weather == "day" else _rng.randf_range(22.0, 34.0))
 				_next_gull_call_at = _sim_time + dur_sec + gap
 
 
@@ -619,6 +628,20 @@ func _update_s3_surf(dt: float, player_pos: Vector3, weather: String, water_mix:
 		# Subtle gentle surge rhythm synced with coastal surf pace + smooth fade near outer range
 		var edge_fade := 1.0 - smoothstep(surf_audio_max_m * 0.65, surf_audio_max_m, dist_to_shore)
 		var surge_mod := 0.85 * sin(_sim_time * 0.46)
+		if sea_art_a03_enabled:
+			# SEA-ART-A03 (G24-COAST-LIFE-AV): Organic wave-set surf dynamics + clear day/storm/indoor contrast
+			if weather == "day":
+				base_db = -8.8
+			elif weather == "overcast":
+				base_db = -7.4
+			elif weather == "night":
+				base_db = -5.2
+			var set_pulse := 0.5 + 0.5 * sin(_sim_time * 0.27)
+			var wave_crest := sin(_sim_time * 0.72 + 0.4 * sin(_sim_time * 0.19))
+			surge_mod = (1.65 if weather == "day" else 2.45) * wave_crest * (0.55 + 0.45 * set_pulse)
+			if _last_indoors:
+				base_db -= 3.2
+			swell_audio_player.pitch_scale = (0.985 if weather == "day" else 0.945) + 0.022 * wave_crest
 		target_db = lerpf(-38.0, base_db + surge_mod, edge_fade)
 		if not swell_audio_player.playing:
 			swell_audio_player.play()

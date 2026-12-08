@@ -45,6 +45,18 @@ var current_outdoor_db: float = 0.0
 var loaded_streams: Dictionary = {}
 var last_state: Dictionary = {}
 var _stopping := false
+# SEA-ART-A03 opt-in spatial mix polish (strictly OFF by default -> zero legacy impact!)
+var sea_art_a03_enabled: bool = false
+var _a03_swell_t: float = 0.0
+var _a03_cove_duck: float = 0.0
+
+func set_sea_art_a03_enabled(enabled: bool) -> void:
+	sea_art_a03_enabled = enabled
+	if not enabled and ocean_player != null:
+		ocean_player.pitch_scale = 1.0
+
+func set_a03_cove_duck(duck_weight: float) -> void:
+	_a03_cove_duck = clampf(duck_weight, 0.0, 1.0)
 
 func setup() -> void:
 	_ensure_buses()
@@ -303,6 +315,15 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 
 	var target_cutoff = lerpf(lerpf(640.0, 18000.0, openness * openness), 460.0, water_mix)
 	var target_out_db = lerpf(lerpf(-11.5, 0.0, openness), -23.0, water_mix)
+	if sea_art_a03_enabled:
+		# SEA-ART-A03 (G24-COAST-LIFE-AV): Deeper cozy indoor acoustic shelter & richer storm contrast
+		# Closed cottage: warm deep surf rumble (~480 Hz / -14.5 dB); front door open: ~1550 Hz / -9.2 dB
+		var indoor_closed_hz := 480.0 if weather == "night" else 540.0
+		var indoor_closed_db := -14.5 if weather == "night" else -13.0
+		var a03_open_curve: float = pow(float(openness), 2.25)
+		var out_gain_t: float = 1.0 if not is_indoors else float(openness) * 0.85
+		target_cutoff = lerpf(lerpf(indoor_closed_hz, 18000.0, a03_open_curve), 460.0, water_mix)
+		target_out_db = lerpf(lerpf(indoor_closed_db, 0.0, out_gain_t), -23.0, water_mix)
 	var k = clamp(delta * 5.0, 0.0, 1.0)
 	current_cutoff_hz = lerpf(current_cutoff_hz, target_cutoff, k)
 	current_outdoor_db = lerpf(current_outdoor_db, target_out_db, k)
@@ -331,6 +352,30 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 	var hearth_db = -80.0
 	if active_cottage and hearth_on:
 		hearth_db = -8.5 if is_indoors else -22.0
+
+	if sea_art_a03_enabled:
+		_a03_swell_t += minf(delta, 0.05)
+		# Duck distant open-sea OceanSurf3D smoothly when near the private cove so it acts as a
+		# warm low-frequency sea-bed beneath CoastNearshoreSwell3D instead of muddy double-layering!
+		var swell_breath := sin(_a03_swell_t * 0.34) * 1.15 + sin(_a03_swell_t * 0.19 + 1.1) * 0.65
+		if weather == "day":
+			ocean_db = lerpf(-9.2, -14.2, _a03_cove_duck) + swell_breath * 0.6
+			wind_db = -23.5 + sin(_a03_swell_t * 0.23) * 1.2
+		elif weather == "overcast":
+			ocean_db = lerpf(-7.2, -11.8, _a03_cove_duck) + swell_breath * 0.8
+			wind_db = -14.8 + sin(_a03_swell_t * 0.29) * 1.5
+			rain_ext_db = -15.5
+			rain_glass_db = -14.5 if is_indoors else -26.0
+		elif weather == "night":
+			# Powerful roaring storm surf & coastal wind outdoors; warm muffled storm + intimate rain-on-glass & hearth indoors
+			ocean_db = lerpf(-4.6, -7.8, _a03_cove_duck) + swell_breath * 1.1
+			wind_db = -9.2 + sin(_a03_swell_t * 0.37) * 1.8
+			rain_ext_db = -8.4
+			rain_glass_db = -8.2 if is_indoors else -23.5
+		if active_cottage and hearth_on:
+			hearth_db = (-6.6 if weather == "night" else -7.8) if is_indoors else -24.0
+		if ocean_player != null:
+			ocean_player.pitch_scale = 0.97 + 0.025 * sin(_a03_swell_t * 0.17)
 
 	ocean_player.volume_db = lerpf(ocean_player.volume_db, ocean_db, k)
 	wind_player.volume_db = lerpf(wind_player.volume_db, wind_db, k)

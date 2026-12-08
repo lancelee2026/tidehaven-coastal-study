@@ -1,19 +1,94 @@
 {
-  "task": "SEA-ART-A02-L2-ROAD-SCOPE-CLOSURE",
-  "revision": "SEA-ART-A02-PF2.0-L2-QA",
-  "status": "PARTIAL_PASS",
-  "role": "independent_l2_qa",
+  "task": "SEA-ART-A03-MARINE-MOTION-AND-WRECK",
+  "revision": "SEA-ART-A03-PF2.0-L1-DEV",
+  "status": "READY_FOR_REVIEW",
+  "role": "development_l1",
   "productionGate": "HOLD",
-  "branch": "sea-art/a02-environment-geometry",
-  "sourceCommit": "940cf9af8cc03dcd7babfbba0afddb4d829bfeb6",
-  "baselineLocal": "516411d3d7a6760cb57581ae3616fbe4d3ec7eab",
-  "baselineProductionSource": "4aa8c4aceb900f55151c2ee8b7c5ad06e5917935",
-  "baselinePublicSnapshot": "adf8f247f41503161fc3fe9c77f64b38ec17d653",
-  "frozenA01L2PublicSnapshot": "6397f304fde35f6abb42b5ca3d412b8ea453ae56",
-  "resume": "handoff/SEA-ART-A02_RESUME.md",
-  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (S3 town entrance smoke at 1280x720)",
-  "playtestOptIn": "D=$(mktemp -d /tmp/a02.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --g10-qa-slot \"$D/slot.json\"",
-  "playtestFallback": "D=$(mktemp -d /tmp/a01.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --g10-qa-slot \"$D/slot.json\"",
+  "branch": "sea-art/a03-marine-motion-and-wreck",
+  "sourceCommit": "55fcbc4a255b88f503def2c3a3e0d8f5f2e708fe",
+  "baselineLocal": "723c07f65937a9a55671459b92542c5568c46a55",
+  "baselineProductionSource": "940cf9af8cc03dcd7babfbba0afddb4d829bfeb6",
+  "baselinePublicSnapshot": "4a997cac623aa444105bddd4f334a744e6c7a73a",
+  "resume": "handoff/SEA-ART-A03_RESUME.md",
+  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
+  "playtestOptIn": "D=$(mktemp -d /tmp/a03.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g10-qa-slot \"$D/slot.json\"",
+  "playtestFallback": "D=$(mktemp -d /tmp/a02.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --g10-qa-slot \"$D/slot.json\"",
+  "seaArtA03": {
+    "optInFlag": "--sea-art-a03",
+    "devGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "sharedModulesGatedAndDisclosed": [
+      "godot/shaders/coastal_ocean.gdshader (a03_surf_weight=0.0, strictly bounded by g24_cove_bounds, localized dry_hull outer collar, underwater Snell TIR)",
+      "godot/scripts/audio_environment.gd (sea_art_a03_enabled=false)",
+      "godot/scripts/coast_life.gd (sea_art_a03_enabled=false)",
+      "godot/shaders/wreck_interior_timber_g28.gdshader (a03_art_weight=0.0)",
+      "godot/shaders/dive_mask_rim_g27.gdshader (a03_art_weight=0.0)",
+      "godot/shaders/reef_bubble_g27.gdshader (a03_art_weight=0.0)"
+    ],
+    "newBlenderCc0Packs": [
+      "godot/assets/reef/wreck_assets_a03_cc0.glb"
+    ],
+    "cameraEvidenceContract": "REAL_PLAYER_CAMERA_FIXED_POSE_AND_SCRIPTED_PATH_WITH_REAL_MASTER_AUDIO_NOT_MANUAL_PLAYTEST",
+    "audioSpatialContrast": {
+      "dayCoveOutdoor": {"coastSwellDb": -7.7, "oceanSurfDb": -13.5, "windDb": -23.1, "outdoorBusDb": -0.2, "outdoorLowpassHz": 17733.0},
+      "rainNightOutdoor": {"coastSwellDb": -3.2, "oceanSurfDb": -6.4, "windDb": -8.2, "rainExtDb": -9.7, "outdoorBusDb": 0.0, "outdoorLowpassHz": 17995.0},
+      "rainNightIndoorClosed": {"outdoorLowpassHz": 533.0, "outdoorBusDb": -14.5, "hearthDb": -6.6, "rainGlassDb": -8.2},
+      "submergedWreck": {"outdoorLowpassHz": 468.0, "outdoorBusDb": -23.0, "coastSwellPlaying": false},
+      "pass": true
+    },
+    "wreckHoldVerification": {
+      "enteredHoldViaSternBreach": true,
+      "exitedHoldViaStarboardBreach": true,
+      "clueObserved": true,
+      "depthM": 26.4,
+      "curvedRibs": 12,
+      "brokenStrakes": 11,
+      "barnaclesOpticsUpgraded": true,
+      "propsOpticsUpgraded": 48,
+      "pass": true
+    },
+    "boatWaterlineVerification": {
+      "hullMounted": true,
+      "dryHullActive": true,
+      "waterlineUpgraded": true,
+      "bowTrimMounted": true,
+      "cargoCapacity": 32,
+      "cargoCount": 0,
+      "pass": true
+    },
+    "realContinuousShortPerfObservationsNotFormal30sQA": {
+      "benchmarkOverride": false,
+      "resolution": "1920x1080",
+      "power": "AC Power, lowpowermode=0",
+      "rawPerFrameArraysSavedInGz": true,
+      "coveSurfWalk": {"seconds": 13.0, "samples": 780, "fps": 60.0, "avgMs": 16.66, "p95Ms": 19.56, "p99Ms": 23.56, "maxMs": 28.4, "cpuP95Ms": 1.24, "avgDrawCalls": 303, "pass": true},
+      "wreckHoldSwim": {"seconds": 12.0, "samples": 720, "fps": 60.0, "avgMs": 16.68, "p95Ms": 19.06, "p99Ms": 21.58, "maxMs": 26.22, "cpuP95Ms": 0.96, "avgDrawCalls": 238, "pass": true}
+    },
+    "saveSchemaClean": true,
+    "fallbackIsolation": {"a02FallbackPass": true, "g18DefaultPass": true},
+    "screenshots": [
+      "handoff/screenshots/sea-art-a03/ab_01_cove_surf_day.jpg",
+      "handoff/screenshots/sea-art-a03/ab_02_cove_rocks_surf_closeup.jpg",
+      "handoff/screenshots/sea-art-a03/ab_03_cove_rain_night_outdoor.jpg",
+      "handoff/screenshots/sea-art-a03/ab_04_cottage_rain_night_indoor.jpg",
+      "handoff/screenshots/sea-art-a03/ab_05_wreck_aft_hold.jpg",
+      "handoff/screenshots/sea-art-a03/ab_06_boat_waterline_berth.jpg",
+      "handoff/screenshots/sea-art-a03/ab_07_scuba_bubbles_mask.jpg"
+    ],
+    "dynamicAudioVideoClips": [
+      "handoff/evidence/sea-art-a03/a03_coast_surf_day_to_rain_night_audio.mp4",
+      "handoff/evidence/sea-art-a03/a03_wreck_and_boat_dynamic_audio.mp4"
+    ],
+    "evidence": {
+      "l1NativeVerifyRawGz": "handoff/evidence/sea-art-a03/a03_l1_native_verify_raw.json.gz"
+    },
+    "humanAudioVisual": "NOT_RUN",
+    "windowsAndNativeScale": "NOT_RUN"
+  },
   "seaArtA02L2": {
     "qaLevel": "L2",
     "qaStatus": "PARTIAL_PASS",

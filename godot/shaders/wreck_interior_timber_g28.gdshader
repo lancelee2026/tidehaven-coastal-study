@@ -12,6 +12,7 @@ uniform sampler2D detail_color : source_color, filter_linear_mipmap_anisotropic,
 uniform sampler2D detail_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float floor_y = -27.25;
 uniform vec3 wood_tint : source_color = vec3(0.92, 0.85, 0.78);
+uniform float a03_art_weight : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 world_point;
 varying vec3 world_normal;
@@ -58,11 +59,24 @@ void fragment() {
 	}
 
 	vec3 base = wood * wood_tint * v_color.rgb;
+	if (a03_art_weight > 0.001) {
+		// SEA-ART-A03 (G28-WRECK-INTERIOR-AV): Preserve rich waterlogged oak timber grain while
+		// taming stark white peeling-paint peaks into dark sunken oak matching the Point Reyes hull.
+		vec3 tamed = min(wood, vec3(0.46, 0.43, 0.37));
+		vec3 oak_grain = pow(max(tamed, vec3(0.02)), vec3(1.16)) * vec3(1.08, 1.00, 0.88);
+		float crevice_ao = mix(0.62, 1.08, smoothstep(0.18, 0.82, relief.r));
+		vec3 a03_base = oak_grain * crevice_ao * v_color.rgb * 0.82;
+		// Olive marine biofilm & fine seabed silt harmonization on upward & lower faces
+		float bio_patina = clamp(n_world.y * 0.55 + 0.30, 0.0, 1.0) * smoothstep(0.06, 0.80, h_above_floor);
+		a03_base = mix(a03_base, vec3(0.10, 0.15, 0.12), bio_patina * 0.36);
+		a03_base = mix(a03_base, vec3(0.24, 0.25, 0.20), silt_mix * 0.48);
+		base = mix(base, a03_base, a03_art_weight);
+	}
 	base = mix(base, vec3(0.11, 0.16, 0.12), moss_mix);
 	base = mix(base, vec3(0.32, 0.31, 0.25), silt_mix * 0.38);
-	base += vec3(0.025, 0.024, 0.018);
+	base += vec3(0.025, 0.024, 0.018) * (1.0 - 0.80 * a03_art_weight);
 
 	ALBEDO = base * reef_water_transmission(world_point) * (0.94 + 0.76 * reef_sunlight(world_point, n_world));
-	ROUGHNESS = mix(0.56, 0.95, relief.g);
-	SPECULAR = 0.20;
+	ROUGHNESS = mix(mix(0.56, 0.95, relief.g), mix(0.74, 0.96, relief.g), a03_art_weight);
+	SPECULAR = mix(0.20, 0.14, a03_art_weight);
 }

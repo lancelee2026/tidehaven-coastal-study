@@ -6,6 +6,7 @@ uniform float waterline = 0.034;
 uniform float solar_weight = 1.0;
 uniform vec3 sun_direction = vec3(0.49, 0.59, 0.63);
 uniform vec3 eye_pos = vec3(0.0);
+uniform float a03_art_weight : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 quad_uv;
 varying float bubble_alpha;
@@ -114,15 +115,15 @@ void fragment() {
 	float rim = smoothstep(0.70, 0.96, radius) * (1.0 - smoothstep(0.96, 1.0, radius));
 	float dark_band = exp(-pow((radius - 0.79) * 14.0, 2.0)) * (1.0 - overhead);
 
-	vec3 silver = vec3(0.62, 0.88, 0.92);
-	vec3 bounced = mix(vec3(0.012, 0.068, 0.088), silver, overhead);
+	vec3 silver = mix(vec3(0.62, 0.88, 0.92), vec3(0.46, 0.76, 0.82), a03_art_weight);
+	vec3 bounced = mix(vec3(0.012, 0.068, 0.088), silver, overhead * mix(1.0, 0.78, a03_art_weight));
 	bounced = mix(bounced, vec3(0.020, 0.105, 0.120), dark_band * 0.65);
-	bounced += vec3(0.86, 0.98, 1.0) * shard;
+	bounced += vec3(0.86, 0.98, 1.0) * shard * mix(1.0, 0.56, a03_art_weight);
 
-	float alpha = 0.024 + internally_reflected * (0.11 + 0.49 * overhead)
-		+ fresnel * 0.15 + rim * 0.20 * edge_flicker + shard * 0.52
-		+ dark_band * 0.16 + (1.0 - shape_v) * overhead * 0.13;
+	float alpha = 0.024 + internally_reflected * (0.11 + mix(0.49, 0.32, a03_art_weight) * overhead)
+		+ fresnel * 0.15 + rim * mix(0.20, 0.16, a03_art_weight) * edge_flicker + shard * mix(0.52, 0.34, a03_art_weight)
+		+ dark_band * 0.16 + (1.0 - shape_v) * overhead * 0.11;
 
 	ALBEDO = bounced;
-	ALPHA = bubble_alpha * min(0.90, alpha) * (1.0 - smoothstep(0.91, 1.0, radius));
+	ALPHA = bubble_alpha * min(mix(0.90, 0.72, a03_art_weight), alpha) * (1.0 - smoothstep(0.91, 1.0, radius));
 }

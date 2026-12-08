@@ -34,6 +34,10 @@ uniform bool g24_surf_enabled = false;
 uniform vec4 g24_cove_bounds = vec4(-14.0, -32.0, 26.0, 28.0);
 // SEA-ART-A01 opt-in jewel-like coastal optical polish (0.0 when OFF or rain-night!)
 uniform float a01_art_weight = 0.0;
+// SEA-ART-A03 opt-in nearshore rock-impact surf, cellular swash, dinghy meniscus & underwater TIR (0.0 when OFF!)
+uniform float a03_surf_weight = 0.0;
+uniform vec4 a03_cove_rocks[10];
+uniform int a03_cove_rock_count = 0;
 
 varying vec3 v_world;
 varying vec2 v_slope;
@@ -102,6 +106,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = v_world.xz;
+	float a03_hull_collar = 0.0;
 	if (dry_hull.w > 0.5) {
 		if (boat_wave_clock_enabled) {
 			vec3 local = boat_hull_inverse * (v_world - vec3(dry_hull.x, boat_hull_y, dry_hull.y));
@@ -110,6 +115,13 @@ void fragment() {
 			float height = clamp((section_y + 0.24) / 0.73, 0.0, 1.0);
 			float rib = (0.16 + 0.79 * pow(max(0.0, 1.0 - span * span), 0.68)) * (0.49 + 0.51 * height);
 			if (span < 0.995 && section_y > -0.24 && section_y < 0.49 && abs(local.x) < rib - 0.006) { discard; }
+			if (a03_surf_weight > 0.001 && span < 1.18 && section_y > -0.30 && section_y < 0.45) {
+				float rib_edge = (0.16 + 0.79 * pow(max(0.0, 1.0 - min(span, 1.0) * min(span, 1.0)), 0.68)) * (0.49 + 0.51 * height);
+				float dx_h = max(0.0, abs(local.x) - rib_edge);
+				float dz_h = max(0.0, abs(local.z) - 2.34);
+				float h_gap = length(vec2(dx_h, dz_h));
+				a03_hull_collar = (1.0 - smoothstep(0.02, 0.46, h_gap)) * a03_surf_weight;
+			}
 		} else {
 			vec2 delta = p - dry_hull.xy;
 			float c = cos(dry_hull.z);
@@ -229,16 +241,75 @@ void fragment() {
 			float g24_swash = swash_band * tendrils * breaker_lace * swash_pulse * (0.28 + 0.38 * set_env);
 
 			float g24_extra = cove_mask * (g24_breaker + g24_swash) * mix(1.0, 0.82, storm);
-			foam = clamp(foam + g24_extra, 0.0, 0.92);
+			if (a03_surf_weight > 0.001) {
+				// SEA-ART-A03 (OUT-05): Real dynamic nearshore surf inside bounded cove_mask:
+				// 1) Multi-scale cellular foam lace web (airy bubble cells & filaments, not flat white fill)
+				vec2 adv_uv1 = p * 0.58 + vec2(t_surf * 0.11, -t_surf * 0.05) + (bands.rg - 0.5) * 0.35;
+				vec2 adv_uv2 = mat2(vec2(0.84, -0.54), vec2(0.54, 0.84)) * p * 1.18 - vec2(t_surf * 0.07, t_surf * 0.09);
+				vec4 cell_a = texture(ripples, adv_uv1);
+				vec4 cell_b = texture(ripples, adv_uv2);
+				float cell_net = 1.0 - smoothstep(0.06, 0.28, abs(cell_a.b * 0.62 + cell_b.a * 0.38 - 0.52));
+				float fine_bubbles = smoothstep(0.38, 0.80, cell_a.a * 0.55 + cell_b.b * 0.45);
+				float airy_lace = clamp(cell_net * 0.72 + fine_bubbles * 0.42, 0.0, 1.0);
+
+				// 2) Asymmetric advancing shorebreak surge lip + slow-draining lacy backwash dissipation
+				float swash_cycle = fract(t_surf * 0.165 + p.y * 0.022 + bands.b * 0.28);
+				float runup = smoothstep(0.0, 0.34, swash_cycle) * (1.0 - smoothstep(0.46, 0.96, swash_cycle));
+				float drain_decay = smoothstep(0.24, 0.42, swash_cycle) * (1.0 - smoothstep(0.48, 0.98, swash_cycle));
+				float d_edge = max(depth + 0.085 * runup * set_env - 0.025, 0.0);
+				// Break shoreline lip organically into natural irregular wave-tongue patches (not a continuous stripe)
+				float shore_breakup = smoothstep(0.20, 0.80, bands.a * 0.58 + cell_a.b * 0.42);
+				float leading_lip = exp(-pow((d_edge - 0.024) / 0.020, 2.0)) * smoothstep(0.06, 0.36, runup) * (0.28 + 0.72 * shore_breakup) * (0.45 + 0.55 * fine_bubbles);
+				float trailing_sheet = smoothstep(0.018, 0.072, d_edge) * (1.0 - smoothstep(0.11, 0.42, d_edge)) * drain_decay * airy_lace * (0.35 + 0.65 * shore_breakup) * (0.45 + 0.45 * set_env);
+
+				// 3) Rolling nearshore wave-crest foam curl (sunlit translucent day / energetic storm night)
+				float crest_height = smoothstep(0.022, 0.095, v_world.y - waterline_y + 0.03 * storm);
+				float rolling_lip = smoothstep(0.58, 0.95, cos(roll_phase)) * smoothstep(0.09, 0.26, depth) * (1.0 - smoothstep(0.45, 1.35, depth));
+				float crest_curl = (rolling_lip * (0.42 + 0.58 * crest_height) + crest_height * 0.45 * storm) * airy_lace * (0.38 + 0.62 * set_env);
+
+				// 4) Real rock-contact impact foam collars & radial splash aprons around live waterline cove boulders
+				float rock_foam = 0.0;
+				int r_count = min(a03_cove_rock_count, 10);
+				for (int ri = 0; ri < 10; ri++) {
+					if (ri >= r_count) { break; }
+					vec4 rk = a03_cove_rocks[ri];
+					float rd = length(p - rk.xy) - rk.z;
+					if (rd > -0.40 && rd < 2.35) {
+						float impact_wave = 0.5 + 0.5 * sin(t_surf * 1.48 - rk.x * 0.36 + rk.w + front * 0.55);
+						float impact_pulse = pow(impact_wave, 1.5);
+						float tight_collar = exp(-pow(max(rd + 0.04, 0.0) / mix(0.24, 0.36, storm), 2.0)) * (0.56 + 0.44 * impact_pulse);
+						float ring_r = 0.14 + impact_wave * mix(0.88, 1.32, storm);
+						float radial_ring = exp(-pow((rd - ring_r) / 0.25, 2.0)) * (1.0 - smoothstep(0.60, 1.75, rd)) * airy_lace * (0.45 + 0.55 * impact_pulse);
+						float rock_apron = (1.0 - smoothstep(0.06, 1.30, max(rd, 0.0))) * airy_lace * 0.38;
+						rock_foam = max(rock_foam, (tight_collar * (0.68 + 0.32 * fine_bubbles) + radial_ring + rock_apron) * smoothstep(0.005, 0.075, depth));
+					}
+				}
+
+				float a03_surf = (leading_lip * 0.66 + trailing_sheet * 0.60 + crest_curl * 0.52 + rock_foam * mix(0.95, 1.15, storm)) * mix(1.0, 1.18, storm);
+				float aerated_halo = cove_mask * clamp(crest_curl * 0.55 + rock_foam * 0.45 + trailing_sheet * 0.35, 0.0, 1.0) * (1.0 - storm) * a03_surf_weight;
+				color = mix(color, vec3(0.22, 0.62, 0.60) * mix(0.6, 1.0, sunlight), aerated_halo * 0.28);
+				g24_extra = mix(g24_extra, cove_mask * a03_surf, a03_surf_weight);
+			}
+			foam = clamp(foam + g24_extra, 0.0, 0.94);
 		}
+	}
+
+	// SEA-ART-A03 (G22-HULL-WATER-EDGE): Localized dinghy waterline contact meniscus & lap foam
+	if (a03_hull_collar > 0.001) {
+		float t_hull = boat_wave_clock_enabled ? boat_wave_clock : TIME;
+		float hull_lap = 0.55 + 0.45 * sin(t_hull * 2.3 + p.x * 2.1 + p.y * 1.9 + riffle.b * 3.0);
+		float hull_foam = a03_hull_collar * (0.34 + 0.44 * hull_lap) * smoothstep(0.24, 0.78, riffle.b * 0.6 + lace.a * 0.4);
+		color *= mix(1.0, 0.78, a03_hull_collar * (1.0 - hull_foam));
+		foam = clamp(foam + hull_foam * 0.58, 0.0, 0.94);
 	}
 
 	vec3 foam_col = mix(mix(vec3(0.76, 0.81, 0.80), vec3(0.92, 0.96, 0.97), a01_day), vec3(0.14, 0.18, 0.21), storm);
 	float foam_cap = 0.82;
 	if (g24_local_mask > 0.0) {
-		vec3 g24_foam_col = mix(mix(vec3(0.83, 0.87, 0.86), vec3(0.95, 0.98, 0.99), a01_day), vec3(0.16, 0.20, 0.23), storm);
+		vec3 a03_storm_foam = mix(vec3(0.16, 0.20, 0.23), vec3(0.26, 0.33, 0.38), a03_surf_weight);
+		vec3 g24_foam_col = mix(mix(vec3(0.83, 0.87, 0.86), vec3(0.96, 0.985, 0.995), a01_day), a03_storm_foam, storm);
 		foam_col = mix(foam_col, g24_foam_col, g24_local_mask);
-		foam_cap = mix(0.82, mix(0.86, 0.88, a01_day), g24_local_mask);
+		foam_cap = mix(0.82, mix(0.86, 0.90, a01_day), g24_local_mask);
 	}
 	color = mix(color, foam_col, min(foam_cap, foam));
 
@@ -263,6 +334,9 @@ void fragment() {
 		shore_alpha = mix(shore_alpha, clear_shallow, a01_day);
 	}
 	float reef_transparency = mix(1.0, mix(0.77, 0.74, a01_day), smoothstep(reef_seam_x, reef_seam_x + 12.0, v_world.x));
-	ALPHA = clamp(max(shore_alpha * reef_transparency, foam * 0.90), 0.0, 0.97);
+	float base_alpha = clamp(max(shore_alpha * reef_transparency, foam * 0.90), 0.0, 0.97);
+	// SEA-ART-A03: Physically accurate total internal reflection outside Snell's window when submerged
+	float tir_alpha = mix(0.988, 0.78, sky_aperture);
+	ALPHA = mix(base_alpha, tir_alpha, below * a03_surf_weight * step(5.0, cam_w.x));
 	ALBEDO = color;
 }

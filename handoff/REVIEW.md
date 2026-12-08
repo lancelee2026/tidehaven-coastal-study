@@ -1,3 +1,16 @@
+# SEA-ART-A03 · 海洋动态品质、空间海岸音频与沉船/船只视觉生产交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1`（已透明披露门控共享着色器/音频改动与精确空间边界供外审裁决，不自动启动 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人裁决（未启动独立 QA 或 G29）**
+
+分支 `sea-art/a03-marine-motion-and-wreck`，工作树 `HS09-TE-G20`（从负责人批准技术 PARTIAL 收口的 A02 最终本地 HEAD `723c07f65937a9a55671459b92542c5568c46a55` / 实际生产源码 `940cf9af8cc03dcd7babfbba0afddb4d829bfeb6` / 最终公开快照 `4a997cac623aa444105bddd4f334a744e6c7a73a` 接管）。本轮锁定实际被测生产源码 **`55fcbc4a255b88f503def2c3a3e0d8f5f2e708fe`**（`SRC_DIFF_LINES=0`），最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **Slice A · 近岸动态浪花、水下 Snell 光学修正与海岸空间混音（`--sea-art-a03`，叠加 `--sea-art-a02`）**：`coastal_ocean.gdshader`（`a03_surf_weight = 0.0` 默认，严格围栏于 `g24_cove_bounds`）实装蜂窝镂空气泡网、非对称波舌推进与慢回流消散、动态绑定 10 处真实交水岸岩的脉冲白沫环 + 单次绘制 `MultiMesh` 海雾喷溅（28 簇 `A03CoveRockSpray`），以及水下非 Snell 窗全反射不透明度修正（彻底消除水下仰视帆船穿帮）；`audio_environment.gd` + `coast_life.gd`（默认 `sea_art_a03_enabled = false`）在近岸自动退让 `OceanSurf3D` 消除双层海浪糊叠，形成晴天舒缓（`coastSwell -7.7 dB` vs `oceanSurf -13.5 dB`）、雨夜室外呼啸（`-3.2 / -8.2 / -9.7 dB`）、雨夜闭门室内温暖（**`533 Hz / -14.5 dB` 室外低通 + 炉火 `-6.6 dB` + 雨窗 `-8.2 dB`**）与水下低通（`468 Hz / -23.0 dB`）鲜明层次，并润色海鸥滑翔转弯。
+- **Slice B · 沉船曲面木构、26 m 深水光学藤壶、小艇水线与水肺润色**：Blender 5.3.0 原创 CC0-1.0 `wreck_assets_a03_cc0.glb`（`119.3 KiB`）为 Point Reyes 东尾破口残舱替换 12 根曲面橡木肋骨、11 块风暴锯齿断板、3 根弧拱顶梁、2 处舱底泥沙坡与精雕舵轮（100% 保留原扫描外壳、碰撞体、`>=2.50 m` 净空与双破口），`wreck_barnacle_prop_a03.gdshader` 将全部 `WreckAcornBarnacles` 与 48 处道具纳入共享 `reef_optics` 消除发白藤壶点；`boat_hull_a03.gdshader`（双面 `cull_disabled`）+ `DinghyBowStemTrim` + `coastal_ocean.gdshader` 局部船体接触波沫改善小艇湿润水线与船首细缝（零改 `dry_hull` 挖空/碰撞/舵控/32 货仓）；`dive_mask_rim_g27`/`reef_bubble_g27` 轻度收窄面镜边（>95% 中心视野）并柔化气泡高光。[01 晴天浪花](screenshots/sea-art-a03/ab_01_cove_surf_day.jpg) · [02 岸岩白沫](screenshots/sea-art-a03/ab_02_cove_rocks_surf_closeup.jpg) · [03 雨夜浪花](screenshots/sea-art-a03/ab_03_cove_rain_night_outdoor.jpg) · [04 雨夜暖屋](screenshots/sea-art-a03/ab_04_cottage_rain_night_indoor.jpg) · [05 沉船曲面残舱](screenshots/sea-art-a03/ab_05_wreck_aft_hold.jpg) · [06 小艇水线](screenshots/sea-art-a03/ab_06_boat_waterline_berth.jpg) · [07 水下光学与面镜](screenshots/sea-art-a03/ab_07_scuba_bubbles_mask.jpg) · [15 s 晴→雨夜室内外真音轨短片](evidence/sea-art-a03/a03_coast_surf_day_to_rain_night_audio.mp4) · [13 s 小艇+沉船真音轨短片](evidence/sea-art-a03/a03_wreck_and_boat_dynamic_audio.mp4)
+- **L1 最小原生自测、真实连续短性能（含原始逐帧数组）与回退隔离全通**：M4 AC `lowpowermode=0` 1080p Medium FSR2 0.77、`benchmark_override = false`（非正式 30 s QA）：私湾岸线步行 `13.0 s / 780 帧` **`60.0 FPS / P95 19.56 ms`**（Avg `303` DC）；沉船残舱双破口真实物理进出与线索潜游 `12.0 s / 720 帧` **`60.0 FPS / P95 19.06 ms`**（Avg `238` DC）；4 态空间音频对照、小艇水线与 32 货仓、A02 回退（全权重 `0.0/false`）、默认 G18 隔离与零存档污染全通。[L1 原始逐帧证据包](evidence/sea-art-a03/a03_l1_native_verify_raw.json.gz) · [完整 A03 交接与试玩命令](SEA-ART-A03_RESUME.md)
+- **口径与边界**：A/B 图为 1280×720 真实 `player.camera` 固定位姿夹具，2 段 MP4 为脚本轨 `player.camera` + Godot `AudioEffectRecord` 真实 `Master` 混音录屏（非人工键鼠试玩）；3D 实体水肺装备仍 `MISSING`；负责人主观音画、正式 3×30 s QA、Windows 与原生分辨率保持 `NOT_RUN`；不自动启动独立 QA、G29 或切换默认世界。
+
+---
+
 # SEA-ART-A02 · 道路作用域有限 L2 定向收口交接（PF2.0 / L2）
 
 **`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 外审与负责人裁决（未启动 A03）**
