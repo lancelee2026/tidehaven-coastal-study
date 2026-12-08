@@ -1,0 +1,163 @@
+{
+  "camera": "REAL_PLAYER_CAMERA_ONLY (player.camera with live underwater_env)",
+  "checks": {
+    "existingWreckHarvestSmoke": {
+      "after": 1,
+      "before": 0,
+      "harvested": true,
+      "swim": {
+        "elapsedS": 1.02,
+        "finalDist": 0.62,
+        "minDist": 0.85,
+        "pos": [
+          68.1,
+          -25.83,
+          53.36
+        ],
+        "reached": true
+      },
+      "targetId": "reef_coast_s2_0_wreck_scallop"
+    },
+    "exteriorApproach": {
+      "elapsedS": 9.56,
+      "finalDist": 0.89,
+      "minDist": 1.06,
+      "pos": [
+        71.15,
+        -24.39,
+        54.13
+      ],
+      "reached": true
+    },
+    "interiorObservation": {
+      "clueObserved": true,
+      "enteredHoldEver": true,
+      "existingDiscoveryRecorded": true,
+      "journalHasClue": true,
+      "playerInsideHold": true,
+      "swim": {
+        "elapsedS": 0.6,
+        "finalDist": 0.29,
+        "minDist": 0.49,
+        "pos": [
+          67.59,
+          -26.65,
+          60.14
+        ],
+        "reached": true
+      }
+    },
+    "interiorScuba": {
+      "peakBubblesInsideWreck": 152,
+      "returnedToFreedive": true,
+      "scubaEnabledInsideWreck": true
+    },
+    "safeSurfaceReturn": {
+      "elapsedS": 9.72,
+      "finalY": -0.72,
+      "surfaced": true
+    },
+    "starboardBreachExit": {
+      "exitOut": {
+        "elapsedS": 1.28,
+        "finalDist": 0.48,
+        "minDist": 0.71,
+        "pos": [
+          68.53,
+          -26.4,
+          56.31
+        ],
+        "reached": true
+      },
+      "outsideHoldNow": true,
+      "turn": {
+        "elapsedS": 0.44,
+        "finalDist": 0.35,
+        "minDist": 0.54,
+        "pos": [
+          68.17,
+          -26.59,
+          59.82
+        ],
+        "reached": true
+      }
+    },
+    "sternBreachEntry": {
+      "inner": {
+        "elapsedS": 0.42,
+        "finalDist": 0.35,
+        "minDist": 0.54,
+        "pos": [
+          69.25,
+          -26.6,
+          59.99
+        ],
+        "reached": true
+      },
+      "insideHold": true,
+      "outer": {
+        "elapsedS": 1.88,
+        "finalDist": 0.41,
+        "minDist": 0.62,
+        "pos": [
+          70.08,
+          -26.62,
+          59.58
+        ],
+        "reached": true
+      }
+    },
+    "underwaterEnvActive": true
+  },
+  "ok": true,
+  "output": "(1920, 1080)",
+  "qaLevel": "L1",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "development",
+  "scale": 0.77,
+  "shortPerfObservation": {
+    "avgFps": 60.0,
+    "avgMs": 16.66,
+    "drawnFrames": 913,
+    "durationS": 15.22,
+    "label": "DEVELOPMENT_SHORT_WRECK_OBSERVATION_NOT_FORMAL_30S_QA",
+    "maxMs": 20.56,
+    "p95Ms": 18.42,
+    "p99Ms": 19.02,
+    "samples": 912,
+    "wreckStatus": {
+      "activeVisuals": true,
+      "barnacleCount": 137,
+      "clueObserved": true,
+      "enabled": true,
+      "enteredHoldEver": true,
+      "holdOrigin": [
+        67.75,
+        -27.2800006866455,
+        60.060001373291
+      ],
+      "marineCount": 12,
+      "observationPointWorld": [
+        67.1,
+        -26.43,
+        60.13
+      ],
+      "paused": false,
+      "playerInsideHold": true,
+      "propCount": 10,
+      "starboardBreachWorld": [
+        68.53,
+        -26.33,
+        58.08
+      ],
+      "sternEntryWorld": [
+        70.1,
+        -26.33,
+        59.98
+      ]
+    }
+  },
+  "stage": "TE-G28-WRECK-INTERIOR-PRODUCTION",
+  "startFixtureDisclosed": "Surface swim start fixture at (74.8, -0.45, 58.2) offshore above Wreck Bay (explicitly not claiming full cottage-to-wreck commute); all diving, wreck entry, observation, scuba check, reversible exit, scallop harvest, and surfacing use real unmodified player capsule physics & native input."
+}

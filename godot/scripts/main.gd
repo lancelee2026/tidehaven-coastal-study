@@ -171,6 +171,7 @@ func _ready() -> void:
 	worlds.g25_sea_life_enabled = worlds.g24_coast_life_enabled and args.has("--g25-sea-life")
 	worlds.g26_reef_habitat_enabled = worlds.g25_sea_life_enabled and args.has("--g26-reef-habitat")
 	worlds.g27_dive_experience_enabled = worlds.g26_reef_habitat_enabled and args.has("--g27-dive-experience")
+	worlds.g28_wreck_interior_enabled = worlds.g27_dive_experience_enabled and args.has("--g28-wreck-interior")
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -275,6 +276,8 @@ func request_game_exit() -> void:
 		worlds.reef_habitat.stop_for_exit()
 	if worlds != null and worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
 		worlds.dive_experience.stop_for_exit()
+	if worlds != null and worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior):
+		worlds.wreck_interior.stop_for_exit()
 	if is_instance_valid(audio_env):
 		await audio_env.stop_for_exit()
 	get_tree().quit()
@@ -470,6 +473,11 @@ func _process(delta: float) -> void:
 			worlds.reef_habitat.update(delta, player.global_position, player.camera.global_position, indoors, water_mix)
 		if worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
 			worlds.dive_experience.update(delta, player.camera, indoors, water_mix)
+		if worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior):
+			worlds.wreck_interior.update(delta, player.global_position, player.camera.global_position, indoors, water_mix)
+			var wtoast: String = worlds.wreck_interior.consume_pending_toast()
+			if wtoast != "" and life_ui != null:
+				life_ui.show_toast(wtoast, 4.2)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -576,6 +584,8 @@ func dive_journal() -> Dictionary:
 				var n := int(inventory.renewable.get(fid_s, {}).get("generation", 1))
 				counts["reef_crab"] = int(counts.get("reef_crab", 0)) + n
 				total += n
+		if worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior) and worlds.wreck_interior.clue_observed:
+			sites.append(worlds.wreck_interior.JOURNAL_NOTE)
 	return {"sites":sites, "counts":counts, "total":total}
 
 func _toggle_journal() -> void:
@@ -664,6 +674,8 @@ func _setup_life_ui() -> void:
 			worlds.reef_habitat.set_paused(life_ui.is_pause_menu_open())
 		if worlds != null and worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
 			worlds.dive_experience.set_paused(life_ui.is_pause_menu_open())
+		if worlds != null and worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior):
+			worlds.wreck_interior.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)
@@ -1526,6 +1538,13 @@ func _action_contextual_interact() -> void:
 				residents.story.record("cat", "companion")
 			_set_status(str(pres.get("message", "")))
 			if life_ui != null: life_ui.show_toast(str(pres.get("message", "")))
+			return
+	# 5b. Optional non-persistent G28 wreck interior observation clue (underwater inside aft hold)
+	if worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior) and player.water_mode == player.WaterMode.SUBMERGED:
+		var clue_msg: String = worlds.wreck_interior.inspect_clue_if_near(player.camera.global_position)
+		if clue_msg != "":
+			_set_status(clue_msg)
+			if life_ui != null: life_ui.show_toast(clue_msg, 4.2)
 			return
 	# 6. Nearest door or sea window
 	var dmsg = worlds.toggle_nearest_door_or_window(player.global_position)

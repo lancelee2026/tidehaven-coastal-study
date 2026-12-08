@@ -1,12 +1,12 @@
 # TE-G27-DIVE-EXPERIENCE-PRODUCTION · 可选潜水体验、呼吸同步气泡与第一人称沉浸反馈交接（PF2.0 / L1）
 
-> **PF2.0 状态总览**
-> - `DEV_GATE`: **PASS**（可选水肺体验 `N` 与低遮挡可关闭面镜边 `Y`、共享 G21 真实呼吸音频信号触发 `bluetime@72c124f6` 物理气泡池、2 轮完整呼吸脉冲同步 + 呼气间歇回零 + 暂停冻结 + 返岸清理全通、15 s 满载短性能观察 `56.8 FPS / P95 21.76 ms`、三项回退与零存档污染合约全通）
-> - `QA_LEVEL`: **L1**（内容生产默认档：不默认启动独立 QA，仅推一次许可过滤开发快照，待 ChatGPT 精简外审与负责人裁决）
+> **PF2.0 状态总览（2026-12-08 负责人批准 G27 技术 PARTIAL 收口）**
+> - `DEV_GATE`: **PASS**（可选水肺体验 `N` 与低遮挡可关闭面镜边 `Y`、共享 G21 真实呼吸音频信号触发 `bluetime@72c124f6` 物理气泡池、2 轮完整呼吸脉冲同步 + 呼气间歇回零 + 暂停冻结 + 返岸清理全通、短性能观察 `16.79 s / 953 实绘帧 / 56.8 FPS / P95 21.76 ms`、三项回退与零存档污染合约全通）
+> - `QA_LEVEL`: **L1**（内容生产默认档：不默认启动独立 QA，仅推一次许可过滤开发快照）
 > - `QA_STATUS`: **DEFERRED_TO_MILESTONE**（未运行独立 QA，与 G25/G26 一并延期至 `SEA-01` 里程碑 L3 集成验收）
-> - `ENGINEERING_GATE`: **READY_FOR_REVIEW**（等待 ChatGPT 精简外审）
+> - `ENGINEERING_GATE`: **PARTIAL_CLOSED**（精简外审建议推进，负责人已批准 G27 技术 PARTIAL 收口并放行 G28）
 > - `PRODUCT_GATE`: **HOLD**（负责人实机主观音画与水肺听感签收 `NOT_RUN`）
-> - `PRODUCTION_GATE`: **HOLD**（等待精简外审与负责人最终裁决；禁止自动启动独立 QA 或 G28）
+> - `PRODUCTION_GATE`: **HOLD**
 > - `READY_FOR_REVIEW`: **true**
 
 ---
@@ -17,7 +17,7 @@
 - **分支**：`te-g27/dive-experience`（基于负责人批准 PARTIAL 收口的 G26 最终本地 HEAD `c490a1040e1158cf6480a575f646bec6f1e4a70e` / 公开快照 `2658237da54a43dd3196710286edcd1b20377131`）
 - **文档与永久规范检查点**：`e74abfdac1c6298ada32bbf4a5746db7f6885096`（将**真实玩家相机视觉证据规则**增量写入 `AGENTS.md` PF2.0 节、归档 G27 执行令、记录 G26 PARTIAL 收口及外审 4 项 ART/ECO 观察项）
 - **最终被测生产源码 SHA**：`5e2171c93ccd04126398f04df9ed1e702c28edfb`
-- **最终本地 HEAD / 唯一公开快照 SHA**：见本次提交说明与交付摘要
+- **最终本地 HEAD / 唯一公开快照 SHA**：本地 HEAD `fc28885854a1c72c43a56b6edd7e0a77b923b855` / 公开快照 `7fd9086c5f958d70a3a8e82136edf55beded9e73`（https://github.com/lancelee2026/tidehaven-coastal-study/commit/7fd9086c5f958d70a3a8e82136edf55beded9e73）
 - **历史海洋事实源**：`lancelee2026/bluetime@72c124f6d396ff4caee53944c37db42bcc63d807`
 
 ---
@@ -42,7 +42,7 @@
 - **核心新增与最小接线**：
   - 新增 [`godot/scripts/dive_experience_g27.gd`](../godot/scripts/dive_experience_g27.gd)、[`godot/shaders/reef_bubble_g27.gdshader`](../godot/shaders/reef_bubble_g27.gdshader)、[`godot/shaders/dive_mask_rim_g27.gdshader`](../godot/shaders/dive_mask_rim_g27.gdshader)。
   - 最小接线：`audio_environment.gd`（+3 行只读信号）、`world_loader.gd`（+6 行成员与退出清理）、`main.gd`（+22 行开关挂载、更新、暂停与 `N`/`Y` 提示）。
-- **固定池与全生命周期预算**：固定 `420` 实例池（1 次绘制调用，零无上限节点）；陆地/水面、切回自由潜、暂停（`Esc` 冻结模拟时钟）、离区及退出立即停发并清理或冻结，零残留。
+- **固定池与全生命周期预算**：固定 `420` 实例池（1 次绘制调用，零无上限节点）；切回自由潜立即停止生成新气泡，存量气泡在水中自然上浮消散；出水/陆地、离区及退出时立即清理，暂停（`Esc`）冻结模拟时钟，零残留。
 
 ---
 
@@ -62,8 +62,8 @@
    - **原生 `N` 切回自由潜并上浮返岸**：`scubaOffAfterToggle = true`、`nativeReturnToShore = true`、`shoreZeroBubbles = true`、`shoreMaskHidden = true`（[`04-surfaced-return-shore.jpg`](screenshots/te-g27/04-surfaced-return-shore.jpg)）。
 3. **12 s 真实 `player.camera` 720p H.264 动态实录**：
    - [`dive-scuba-bubbles-dynamic.mp4`](evidence/te-g27/dive-scuba-bubbles-dynamic.mp4)（1280×720, 15 fps, 180 frames, 12.00 s, `1.08 MiB`）——纯画面实录（未录制/后期伪混音轨；人工听感保持 `NOT_RUN`）。
-4. **开发期 15 s 水下全生态+水肺气泡短性能观察（非正式 30 s QA 门禁）**：
-   - 含 G24+G25+G26+G27 活跃气泡游览 `15.49 s`（纯 `process_frame` 回调，采样期零截屏读回）：**`56.8 FPS` / `P95 21.76 ms`**（位于 `>= 45 FPS` 与 `<= 23.012 ms` 警戒参考内）。
+4. **开发期水下全生态+水肺气泡短性能观察（非正式 30 s QA 门禁）**：
+   - 含 G24+G25+G26+G27 活跃气泡游览，按原始 [`dev-verify-summary.json`](evidence/te-g27/dev-verify-summary.json) 统计为 **`16.79 s / 953 实绘帧`（952 帧间隔样本；纯 `process_frame` 回调，采样期零截屏读回）**：**`56.8 FPS` / `P95 21.76 ms`**（位于 `>= 45 FPS` 与 `<= 23.012 ms` 警戒参考内；注：此处直接据 `dev-verify-summary.json` 纠正原摘要 `15.49 s` 笔误，未重新解包复算 gzip）。
    - 原始帧时已压缩归档：[`dev-dive-short-frames.json.gz`](evidence/te-g27/dev-dive-short-frames.json.gz)。
 
 ---
@@ -83,32 +83,35 @@
 
 ### 启用 G27 可选水肺体验与呼吸同步气泡（含 G26 浅礁 + G25 海洋生命 + G24 海岸 + G23-R01 + G22）
 ```bash
+D=$(mktemp -d /tmp/g27.XXXXXX)
 /Applications/Godot.app/Contents/MacOS/Godot \
   --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" \
   --resolution 1920x1080 -- \
   --world town --quality medium --upsampling fsr2-77 --weather day \
   --g12-space --g20-coast --g22-boating --g23-town --g23-r01 \
   --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience \
-  --g10-qa-slot /tmp/playtest_g27.json
+  --g10-qa-slot "$D/slot.json"
 ```
-*(下海潜入浅礁后默认安静自由潜；按 `N` 开启/关闭水肺呼吸音与同步气泡，按 `Y` 开关低遮挡潜水镜边框，按 `Esc` 暂停同步冻结。)*
+*(下海潜入浅礁后默认安静自由潜；按 `N` 开启/关闭水肺呼吸音与同步气泡——切回自由潜停止新气泡并令存量自然消散，出水立即清理；按 `Y` 开关低遮挡潜水镜边框，按 `Esc` 暂停同步冻结。)*
 
 ### 干净回退至 G26（移除 `--g27-dive-experience`）
 ```bash
+D=$(mktemp -d /tmp/g26.XXXXXX)
 /Applications/Godot.app/Contents/MacOS/Godot \
   --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" \
   --resolution 1920x1080 -- \
   --world town --quality medium --upsampling fsr2-77 --weather day \
   --g12-space --g20-coast --g22-boating --g23-town --g23-r01 \
   --g24-coast-life --g25-sea-life --g26-reef-habitat \
-  --g10-qa-slot /tmp/playtest_g26.json
+  --g10-qa-slot "$D/slot.json"
 ```
 
 ### 干净回退至默认 G18（不传候选开关）
 ```bash
+D=$(mktemp -d /tmp/g18.XXXXXX)
 /Applications/Godot.app/Contents/MacOS/Godot \
   --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" \
   --resolution 1920x1080 -- \
   --world town --quality medium --upsampling fsr2-77 --weather day \
-  --g10-qa-slot /tmp/playtest_g18.json
+  --g10-qa-slot "$D/slot.json"
 ```

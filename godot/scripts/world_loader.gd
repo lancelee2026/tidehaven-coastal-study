@@ -42,6 +42,9 @@ var reef_habitat: Node3D = null
 var g27_dive_experience_enabled := false
 const DiveExperienceScript = preload("res://scripts/dive_experience_g27.gd")
 var dive_experience: Node3D = null
+var g28_wreck_interior_enabled := false
+const WreckInteriorScript = preload("res://scripts/wreck_interior_g28.gd")
+var wreck_interior: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -90,6 +93,9 @@ func clear_all() -> void:
 	if dive_experience != null and is_instance_valid(dive_experience):
 		dive_experience.stop_for_exit()
 	dive_experience = null
+	if wreck_interior != null and is_instance_valid(wreck_interior):
+		wreck_interior.stop_for_exit()
+	wreck_interior = null
 	space_budget = null
 	town = null
 	cottage_ocean_material = null
@@ -224,6 +230,11 @@ func mount_town() -> Dictionary:
 		reef_habitat.name = "G26ReefHabitat"
 		add_child(reef_habitat)
 		reef_habitat.setup(self)
+	if g28_wreck_interior_enabled:
+		wreck_interior = WreckInteriorScript.new()
+		wreck_interior.name = "G28WreckInterior"
+		add_child(wreck_interior)
+		wreck_interior.setup(self)
 	return cottage
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:

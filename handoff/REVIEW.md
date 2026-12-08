@@ -1,3 +1,15 @@
+# TE-G28-WRECK-INTERIOR-PRODUCTION · 沉船内部探索一期开发交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**
+
+分支 `te-g28/wreck-interior`，工作树 `HS09-TE-G20`（基于负责人批准技术 PARTIAL 收口的 G27 最终本地 HEAD `fc28885854a1c72c43a56b6edd7e0a77b923b855` / 生产源码 `5e2171c93ccd04126398f04df9ed1e702c28edfb` / 公开快照 `7fd9086c5f958d70a3a8e82136edf55beded9e73`；G28 归档与 G27 治理补正纯文档检查点 `fd9e1cf968892e10654809ec11296c5a15e67644`）。最终被测生产源码 `a2363b72a8983e95b9ca6d763bfda80725325e67`，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **实测测绘与 Reuse First 残舱生产（`--g28-wreck-interior`）**：实测现行 G20 连续世界 `HistoricalPointReyesWreck`（AABB `X=[57.53..70.34], Z=[58.29..61.88]`，与 `CoastWorldStream` 海床及三处采集点高程误差 `0.00 m`），确认前中段内部净高不足 `1.66 m` 胶囊而东尾（`X=65.35..70.34`）天然大破口敞开。100% 保留既有船壳网格/碰撞/发现 ID 与三处资源，在真实船尾破口内构筑半敞开可游木构残舱（垂向净高 `>= 2.50 m`，东尾主破口 + 右舷 `2.4 m` 宽破口 + 露天顶口多向可逆通行），复用 Poly Haven CC0 木纹与 `reef_optics.gdshaderinc`、移植 `bluetime@72c124f6` `hullBarnacles`（137 枚单绘制池）、复用本地合法 CC0 `coastal_forage_props.glb` 与海胆/海星/6 条栖息鲱鱼，并接入非持久 `J` 手记线索，零新增存档字段、零氧气/恐怖压力。[接近外壳与破口](screenshots/te-g28/01-wreck-approach-exterior.jpg) · [东尾游入残舱](screenshots/te-g28/02-breach-entry-ribs.jpg) · [航海箱观察与线索](screenshots/te-g28/03-interior-observation-clue.jpg) · [舱内水肺气泡](screenshots/te-g28/04-interior-scuba-bubbles.jpg) · [右舷破口可逆退出](screenshots/te-g28/05-exit-breach-open-water.jpg)
+- **L1 最小原生自测、真实玩家相机与回退隔离全通**：M4 Metal 1080p Medium FSR2 0.77（披露沉船湾海面起点夹具 `(74.8, -0.45, 58.2)`，此后全程未修改胶囊真实物理与原生键鼠），真实 `player.camera` 走通下潜发现 `coast_wreck_point_reyes` → 东尾破口游入 → 观察点触发非持久线索与 `J` 手记 → 舱内 `N` 键水肺气泡（峰值 `152`）并切回自由潜 → 右舷宽破口可逆游出 → 原生 `E` 实采既有 `reef_coast_s2_0_wreck_scallop`（`0→1`）→ 空格安全上浮；15.22 s（`913` 实绘帧）全栈沉船短观察 **`60.0 FPS / P95 18.42 ms`**（非正式 30 s QA）；9/9 胶囊净空路点与三项隔离回退（移除 `--g28-wreck-interior` 回退 G27、默认 G18 隔离、零存档污染）全通。[原生自测报告](evidence/te-g28/dev-verify-summary.json) · [短观察帧时](evidence/te-g28/dev-wreck-short-frames.json.gz)
+- **G27 治理补正与未测项**：已顺带完成 G27 文档补正（`16.79 s / 953` 实绘帧、自由潜气泡消散/出水清理、实测 CLI 参数与 `mktemp` 槽、登记 G27 AV 欠账），未重开 G27；G25/G26/G27/G28 独立 QA 均延期至 `SEA-01` 里程碑，负责人主观音画/听感、完整长程通勤、Windows 与原生分辨率保持 `NOT_RUN`；禁止自动启动独立 QA 或 `SEA-01`。[完整接力与试玩命令](TE-G28_RESUME.md)
+
+---
+
 # TE-G27-DIVE-EXPERIENCE-PRODUCTION · 可选潜水体验与呼吸同步气泡一期开发交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**

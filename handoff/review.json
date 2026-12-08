@@ -1,23 +1,18 @@
 {
-  "task": "TE-G23-TOWN-PRODUCTION",
-  "revision": "v3",
-  "status": "PARTIAL",
-  "role": "independentQA",
+  "task": "TE-G28-WRECK-INTERIOR-PRODUCTION",
+  "revision": "TE-G28-PF2.0-L1-DEV",
+  "status": "READY_FOR_REVIEW",
+  "role": "development",
   "productionGate": "HOLD",
-  "branch": "te-g23/town-production",
-  "sourceCommit": "5e73adbe8656f98f9e516b62f38258e2af6f9509",
-  "baselineLocal": "a3a379d1424e371242415ece7c3b8fed720cf8df",
-  "baselineProductionSource": "0119b3feea7d5fa9bb905c1eba8311976d4e76a9",
-  "baselinePublicSnapshot": "16bdcc579c90319530c22a94b17ecd14f3e1b521",
-  "resume": "handoff/TE-G23_RESUME.md",
+  "branch": "te-g28/wreck-interior",
+  "sourceCommit": "a2363b72a8983e95b9ca6d763bfda80725325e67",
+  "baselineLocal": "fc28885854a1c72c43a56b6edd7e0a77b923b855",
+  "baselineProductionSource": "5e2171c93ccd04126398f04df9ed1e702c28edfb",
+  "baselinePublicSnapshot": "7fd9086c5f958d70a3a8e82136edf55beded9e73",
+  "resume": "handoff/TE-G28_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080",
-  "playtestOptIn": "--world town --g20-coast --g22-boating --g23-town --g12-space --quality medium --upsampling fsr2-77 --g10-qa-slot <fresh /tmp slot>",
-  "playtestFallback": {
-    "G22": "remove --g23-town",
-    "G21": "also remove --g22-boating",
-    "G18": "also remove --g20-coast",
-    "slot": "use a new isolated slot for each mode"
-  },
+  "playtestOptIn": "D=$(mktemp -d /tmp/g28.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --g10-qa-slot \"$D/slot.json\"",
+  "playtestFallback": "D=$(mktemp -d /tmp/g27.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g10-qa-slot \"$D/slot.json\"",
   "buildingCounts": {
     "effective": 26,
     "new": 23,
@@ -692,10 +687,34 @@
       "G18": "remove all candidate flags (--g20-coast..--g25-sea-life)"
     },
     "speciesImplemented": {
-      "seaTurtles": { "mounted": 2, "license": "CC0-1.0 (Grab3D via bluetime@72c124f6)", "verified": true },
-      "commonOctopuses": { "mounted": 2, "license": "CC0-1.0 (Innerscene via bluetime@72c124f6)", "statesVerified": ["resting", "alert", "retreating", "sheltered", "returning"] },
-      "bubbleTipAnemones": { "mounted": 14, "rayGrounded": 14, "palettes": 2, "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)" },
-      "spottedGardenEels": { "colonies": 3, "mounted": 28, "retractedAndReemerged": true, "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)" }
+      "seaTurtles": {
+        "mounted": 2,
+        "license": "CC0-1.0 (Grab3D via bluetime@72c124f6)",
+        "verified": true
+      },
+      "commonOctopuses": {
+        "mounted": 2,
+        "license": "CC0-1.0 (Innerscene via bluetime@72c124f6)",
+        "statesVerified": [
+          "resting",
+          "alert",
+          "retreating",
+          "sheltered",
+          "returning"
+        ]
+      },
+      "bubbleTipAnemones": {
+        "mounted": 14,
+        "rayGrounded": 14,
+        "palettes": 2,
+        "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)"
+      },
+      "spottedGardenEels": {
+        "colonies": 3,
+        "mounted": 28,
+        "retractedAndReemerged": true,
+        "license": "CC0-1.0 (project-original procedural via bluetime@72c124f6)"
+      }
     },
     "shortPerfObservation": {
       "label": "DEVELOPMENT_SHORT_REEF_OBSERVATION_NOT_FORMAL_30S_QA",
@@ -752,13 +771,28 @@
     "habitatSummary": {
       "zones": 5,
       "terraceRocks": 12,
-      "coralsReusedLocal": { "mounted": 22, "rayGrounded": 22, "license": "CC0-1.0 (Smithsonian NMNH Acropora & Goniastrea)" },
+      "coralsReusedLocal": {
+        "mounted": 22,
+        "rayGrounded": 22,
+        "license": "CC0-1.0 (Smithsonian NMNH Acropora & Goniastrea)"
+      },
       "seagrassBorders": 14,
       "dropoffKelp": 9,
       "sandStars": 4,
-      "pencilUrchins": { "mounted": 8, "rayGrounded": 8 },
-      "fish": { "blueTangs": 21, "clownfish": 6, "herringRim": 12, "total": 39 },
-      "existingForagePickupVerified": { "target": "reef_canyon_conch_01", "conch": "0->1" }
+      "pencilUrchins": {
+        "mounted": 8,
+        "rayGrounded": 8
+      },
+      "fish": {
+        "blueTangs": 21,
+        "clownfish": 6,
+        "herringRim": 12,
+        "total": 39
+      },
+      "existingForagePickupVerified": {
+        "target": "reef_canyon_conch_01",
+        "conch": "0->1"
+      }
     },
     "shortPerfObservation": {
       "label": "DEVELOPMENT_SHORT_REEF_HABITAT_OBSERVATION_NOT_FORMAL_30S_QA",
@@ -793,7 +827,7 @@
     "devGate": "PASS",
     "qaLevel": "L1",
     "qaStatus": "DEFERRED_TO_MILESTONE",
-    "engineeringGate": "READY_FOR_REVIEW",
+    "engineeringGate": "PARTIAL_CLOSED",
     "productGate": "HOLD",
     "productionGate": "HOLD",
     "readyForReview": true,
@@ -813,7 +847,13 @@
       "scubaAudioReused": "G21 CC0-1.0 scuba_breath_01..04.mp3 (timsc / Freesound 274491)",
       "bubblesPorted": "bluetime@72c124f6 DiverBubbles (fixed 420-instance MultiMesh pool, Snell TIR shader)",
       "equipment3dMeshes": "MISSING (disclosed; optional low-occlusion toggleable KEY_Y mask rim provided)",
-      "twoBreathsVerified": { "breathsSynced": 2, "breath1Peak": 152, "interBreathMin": 0, "breath2Peak": 137, "pulsedNotContinuous": true },
+      "twoBreathsVerified": {
+        "breathsSynced": 2,
+        "breath1Peak": 152,
+        "interBreathMin": 0,
+        "breath2Peak": 137,
+        "pulsedNotContinuous": true
+      },
       "pauseFreezeVerified": true,
       "maskToggleKeyYVerified": true,
       "noOxygenOrSurvivalPenalty": true,
@@ -842,6 +882,113 @@
       "handoff/screenshots/te-g27/03-scuba-bubbles-mask-off.jpg",
       "handoff/screenshots/te-g27/04-surfaced-return-shore.jpg"
     ],
-    "resume": "handoff/TE-G27_RESUME.md"
+    "resume": "handoff/TE-G27_RESUME.md",
+    "ownerApprovedPartialClose": true,
+    "finalLocalHead": "fc28885854a1c72c43a56b6edd7e0a77b923b855",
+    "publicSnapshot": "7fd9086c5f958d70a3a8e82136edf55beded9e73",
+    "docCorrectionNote": "Corrected summary duration to match raw dev-verify-summary.json (16.79s / 953 drawnFrames / 56.8 FPS / P95 21.76ms; gzip not recomputed), clarified freedive stops new bubbles while existing dissipate naturally and surfacing clears immediately, and enforced verified CLI flags + mktemp slots."
+  },
+  "teG28WreckInteriorDev": {
+    "stage": "TE-G28-WRECK-INTERIOR-PRODUCTION",
+    "branch": "te-g28/wreck-interior",
+    "baselineG27Local": "fc28885854a1c72c43a56b6edd7e0a77b923b855",
+    "baselineG27Prod": "5e2171c93ccd04126398f04df9ed1e702c28edfb",
+    "baselineG27Public": "7fd9086c5f958d70a3a8e82136edf55beded9e73",
+    "docsCheckpoint": "fd9e1cf968892e10654809ec11296c5a15e67644",
+    "productionSourceSha": "a2363b72a8983e95b9ca6d763bfda80725325e67",
+    "pf2Gates": {
+      "DEV_GATE": "PASS",
+      "QA_LEVEL": "L1",
+      "QA_STATUS": "DEFERRED_TO_MILESTONE",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "deferredTo": "SEA-01"
+    },
+    "survey": {
+      "hullWorldAabbMin": [
+        57.527,
+        -27.996,
+        58.291
+      ],
+      "hullWorldAabbMax": [
+        70.339,
+        -23.596,
+        61.878
+      ],
+      "seabedDeltaM": 0.0,
+      "forwardMidshipClearance": "1.25-1.60m (too tight for unmodified 1.66m capsule without changing hull contract)",
+      "aftBreachFootprint": "X=65.35..70.34, Z=58.29..61.88 (naturally open stern breach; built >=2.50m headroom semi-open hold with stern & 2.4m starboard breaches)"
+    },
+    "contracts": {
+      "g28Save": {
+        "ok": true,
+        "cottageSuspended": true,
+        "wreckActivated": true,
+        "barnacleCount": 137,
+        "propCount": 10,
+        "marineCount": 12,
+        "capsuleWaypointsClear": 9,
+        "capsuleWaypointsTotal": 9,
+        "clueObserved": true,
+        "journalHasClue": true,
+        "townLayout": "g23-r01-v1",
+        "noG28SavePollution": true
+      },
+      "g27Fallback": {
+        "ok": true,
+        "g28Enabled": false,
+        "wreckInteriorNull": true,
+        "diveExperiencePresent": true,
+        "loadedG28SaveCleanly": true
+      },
+      "g18Default": {
+        "ok": true,
+        "g20Coast": false,
+        "g27Enabled": false,
+        "g28Enabled": false,
+        "wreckInteriorNull": true
+      }
+    },
+    "nativeL1Verify": {
+      "ok": true,
+      "camera": "REAL_PLAYER_CAMERA_ONLY",
+      "startFixtureDisclosed": "Offshore surface swim start at (74.8, -0.45, 58.2) above Wreck Bay; all diving, stern entry, observation, scuba bubbles, starboard breach exit, existing scallop harvest (0->1), and surfacing use real unmodified player capsule physics & native input.",
+      "existingDiscoveryRecorded": true,
+      "clueObserved": true,
+      "journalHasClue": true,
+      "interiorScubaPeakBubbles": 152,
+      "existingWreckHarvestScallop": "0 -> 1",
+      "safeSurfaceReturnY": -0.72,
+      "shortPerfObservation": {
+        "label": "DEVELOPMENT_SHORT_WRECK_OBSERVATION_NOT_FORMAL_30S_QA",
+        "durationS": 15.22,
+        "drawnFrames": 913,
+        "samples": 912,
+        "avgFps": 60.0,
+        "avgMs": 16.66,
+        "p95Ms": 18.42,
+        "p99Ms": 19.02,
+        "maxMs": 20.56
+      }
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g28/01-wreck-approach-exterior.jpg",
+      "handoff/screenshots/te-g28/02-breach-entry-ribs.jpg",
+      "handoff/screenshots/te-g28/03-interior-observation-clue.jpg",
+      "handoff/screenshots/te-g28/04-interior-scuba-bubbles.jpg",
+      "handoff/screenshots/te-g28/05-exit-breach-open-water.jpg"
+    ],
+    "evidence": [
+      "handoff/evidence/te-g28/dev-verify-summary.json",
+      "handoff/evidence/te-g28/dev-wreck-short-frames.json.gz"
+    ],
+    "notRun": [
+      "Independent QA (deferred to SEA-01 milestone alongside G25/G26/G27)",
+      "Full cottage-to-wreck boat/swim commute",
+      "Formal 3x30s QA performance matrix & 2-trip lifecycle stress",
+      "Human subjective audio-visual & wreck atmosphere sign-off",
+      "Windows runtime & native 100% render scale"
+    ]
   }
 }
