@@ -392,28 +392,39 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 				underwater_env.ambient_light_color = Color(0.10, 0.20, 0.25)
 				underwater_env.ambient_light_sky_contribution = 0.0
 				underwater_env.ambient_light_energy = 0.28
-			elif sea_art_a01_enabled and weather == "day":
-				# Soft aquamarine water-column ambient bounce so shaded rock & coral sides integrate naturally into shallow water
-				underwater_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-				underwater_env.ambient_light_color = Color(0.16, 0.44, 0.54)
-				underwater_env.ambient_light_sky_contribution = 0.42
-				underwater_env.ambient_light_energy = 0.96
 			_fog_weather = weather
 		if camera.environment != underwater_env:
 			camera.environment = underwater_env
 		var clear := weather == "day"
 		var night := weather == "night"
 		var column := 1.0 - exp(-maxf(depth, 0.0) * 0.082)
-		var shallow_scatter := Color(0.068, 0.35, 0.43) if (sea_art_a01_enabled and clear) else Color(0.052, 0.23, 0.26)
-		var deep_scatter := Color(0.018, 0.095, 0.155) if (sea_art_a01_enabled and clear) else Color(0.026, 0.112, 0.145)
-		var scatter := shallow_scatter.lerp(deep_scatter, column)
+		# L2 bounded fix: gate ALL A01 underwater optics by shallow depth (0..11m -> fades out by 22m)
+		# and clear daytime weather ONLY, restoring the exact legacy G28 contract at ~26m wreck & night/overcast!
+		var a01_shallow := (1.0 - smoothstep(11.0, 22.0, maxf(depth, 0.0))) if (sea_art_a01_enabled and clear) else 0.0
+		if clear:
+			if a01_shallow > 0.001:
+				underwater_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+				underwater_env.ambient_light_color = lighting.env_res.ambient_light_color.lerp(Color(0.16, 0.44, 0.54), a01_shallow)
+				underwater_env.ambient_light_sky_contribution = lerpf(lighting.env_res.ambient_light_sky_contribution, 0.42, a01_shallow)
+				underwater_env.ambient_light_energy = lerpf(lighting.env_res.ambient_light_energy, 0.96, a01_shallow)
+			else:
+				underwater_env.ambient_light_source = lighting.env_res.ambient_light_source
+				underwater_env.ambient_light_color = lighting.env_res.ambient_light_color
+				underwater_env.ambient_light_sky_contribution = lighting.env_res.ambient_light_sky_contribution
+				underwater_env.ambient_light_energy = lighting.env_res.ambient_light_energy
+		var legacy_scatter := Color(0.052, 0.23, 0.26).lerp(Color(0.026, 0.112, 0.145), column)
+		var a01_scatter := Color(0.068, 0.35, 0.43).lerp(Color(0.018, 0.095, 0.155), column)
+		var scatter := legacy_scatter.lerp(a01_scatter, a01_shallow)
 		if night:
 			scatter = Color(0.022, 0.060, 0.079)
 		elif not clear:
-			scatter = Color(0.036, 0.143, 0.176).lerp(scatter, column * 0.52)
-		var base_density := (0.041 if sea_art_a01_enabled else 0.033) if clear else (0.058 if night else 0.047)
-		var density := base_density + column * (0.014 if sea_art_a01_enabled else 0.012)
-		var uw_energy := 0.46 if night else (lerpf(0.92, 0.58, column) if (sea_art_a01_enabled and clear) else 0.70)
+			scatter = Color(0.036, 0.143, 0.176).lerp(legacy_scatter, column * 0.52)
+		var legacy_density := (0.033 if clear else (0.058 if night else 0.047)) + column * 0.012
+		var a01_density := 0.041 + column * 0.014
+		var density := lerpf(legacy_density, a01_density, a01_shallow)
+		var legacy_energy := 0.46 if night else 0.70
+		var a01_energy := lerpf(0.92, 0.58, column)
+		var uw_energy := lerpf(legacy_energy, a01_energy, a01_shallow)
 		underwater_env.fog_light_color = lighting.env_res.fog_light_color.lerp(scatter, water_blend)
 		underwater_env.fog_light_energy = lerpf(lighting.env_res.fog_light_energy, uw_energy, water_blend)
 		underwater_env.fog_density = lerpf(lighting.env_res.fog_density, density, water_blend)

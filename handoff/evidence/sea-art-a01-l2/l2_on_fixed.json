@@ -1,0 +1,260 @@
+{
+  "a01Enabled": true,
+  "deepWreckWeatherEnv": {
+    "day": {
+      "cameraY": -25.4,
+      "hasUnderwaterEnv": true,
+      "oceanA01Weight": 1.0,
+      "skyA01Weight": 1.0,
+      "stoneA01Weight": 1.0,
+      "surfaceA01Weight": 1.0,
+      "uwAmbientColor": [
+        0.08,
+        0.13,
+        0.21
+      ],
+      "uwAmbientEnergy": 1.24,
+      "uwAmbientSkyContrib": 0.88,
+      "uwAmbientSource": 3,
+      "uwFogColor": [
+        0.029,
+        0.127,
+        0.159
+      ],
+      "uwFogDensity": 0.0435,
+      "uwFogEnergy": 0.7,
+      "waterBlend": 1.0,
+      "weather": "day",
+      "worldFogColor": [
+        0.68,
+        0.84,
+        0.92
+      ],
+      "worldFogDensity": 0.0014
+    },
+    "night": {
+      "cameraY": -25.4,
+      "hasUnderwaterEnv": true,
+      "oceanA01Weight": 0.0,
+      "skyA01Weight": 0.0,
+      "stoneA01Weight": 0.0,
+      "surfaceA01Weight": 0.0,
+      "uwAmbientColor": [
+        0.1,
+        0.2,
+        0.25
+      ],
+      "uwAmbientEnergy": 0.28,
+      "uwAmbientSkyContrib": 0.0,
+      "uwAmbientSource": 2,
+      "uwFogColor": [
+        0.022,
+        0.06,
+        0.079
+      ],
+      "uwFogDensity": 0.0685,
+      "uwFogEnergy": 0.46,
+      "waterBlend": 1.0,
+      "weather": "night",
+      "worldFogColor": [
+        0.035,
+        0.062,
+        0.105
+      ],
+      "worldFogDensity": 0.0085
+    },
+    "overcast": {
+      "cameraY": -25.4,
+      "hasUnderwaterEnv": true,
+      "oceanA01Weight": 0.3,
+      "skyA01Weight": 0.0,
+      "stoneA01Weight": 1.0,
+      "surfaceA01Weight": 1.0,
+      "uwAmbientColor": [
+        0.08,
+        0.13,
+        0.21
+      ],
+      "uwAmbientEnergy": 0.62,
+      "uwAmbientSkyContrib": 0.68,
+      "uwAmbientSource": 3,
+      "uwFogColor": [
+        0.033,
+        0.136,
+        0.168
+      ],
+      "uwFogDensity": 0.0575,
+      "uwFogEnergy": 0.7,
+      "waterBlend": 1.0,
+      "weather": "overcast",
+      "worldFogColor": [
+        0.46,
+        0.53,
+        0.58
+      ],
+      "worldFogDensity": 0.0052
+    }
+  },
+  "fov": 59.0,
+  "output": "(1280, 720)",
+  "quality": "medium",
+  "shots": [
+    {
+      "env": {
+        "cameraY": 2.25,
+        "hasUnderwaterEnv": false,
+        "oceanA01Weight": 1.0,
+        "skyA01Weight": 1.0,
+        "stoneA01Weight": 1.0,
+        "surfaceA01Weight": 1.0,
+        "waterBlend": 0.0,
+        "weather": "day",
+        "worldFogColor": [
+          0.68,
+          0.84,
+          0.92
+        ],
+        "worldFogDensity": 0.0014
+      },
+      "file": "on_fixed_02_shore_water_foam.jpg",
+      "flashlightOn": false,
+      "id": "02_shore_water_foam",
+      "ok": true
+    },
+    {
+      "env": {
+        "cameraY": -2.55,
+        "hasUnderwaterEnv": true,
+        "oceanA01Weight": 1.0,
+        "skyA01Weight": 1.0,
+        "stoneA01Weight": 1.0,
+        "surfaceA01Weight": 1.0,
+        "uwAmbientColor": [
+          0.16,
+          0.44,
+          0.54
+        ],
+        "uwAmbientEnergy": 0.96,
+        "uwAmbientSkyContrib": 0.42,
+        "uwAmbientSource": 2,
+        "uwFogColor": [
+          0.058,
+          0.301,
+          0.377
+        ],
+        "uwFogDensity": 0.0437,
+        "uwFogEnergy": 0.855,
+        "waterBlend": 1.0,
+        "weather": "day",
+        "worldFogColor": [
+          0.68,
+          0.84,
+          0.92
+        ],
+        "worldFogDensity": 0.0014
+      },
+      "file": "on_fixed_03_shallow_reef_closeup.jpg",
+      "flashlightOn": false,
+      "id": "03_shallow_reef_closeup",
+      "ok": true
+    },
+    {
+      "env": {
+        "cameraY": 4.25,
+        "hasUnderwaterEnv": false,
+        "oceanA01Weight": 0.0,
+        "skyA01Weight": 0.0,
+        "stoneA01Weight": 0.0,
+        "surfaceA01Weight": 0.0,
+        "waterBlend": 0.0,
+        "weather": "night",
+        "worldFogColor": [
+          0.035,
+          0.062,
+          0.105
+        ],
+        "worldFogDensity": 0.0085
+      },
+      "file": "on_fixed_05_rain_night_cottage_protect.jpg",
+      "flashlightOn": false,
+      "id": "05_rain_night_cottage_protect",
+      "ok": true
+    },
+    {
+      "env": {
+        "cameraY": -25.4,
+        "hasUnderwaterEnv": true,
+        "oceanA01Weight": 1.0,
+        "skyA01Weight": 1.0,
+        "stoneA01Weight": 1.0,
+        "surfaceA01Weight": 1.0,
+        "uwAmbientColor": [
+          0.08,
+          0.13,
+          0.21
+        ],
+        "uwAmbientEnergy": 1.24,
+        "uwAmbientSkyContrib": 0.88,
+        "uwAmbientSource": 3,
+        "uwFogColor": [
+          0.029,
+          0.127,
+          0.159
+        ],
+        "uwFogDensity": 0.0435,
+        "uwFogEnergy": 0.7,
+        "waterBlend": 1.0,
+        "weather": "day",
+        "worldFogColor": [
+          0.68,
+          0.84,
+          0.92
+        ],
+        "worldFogDensity": 0.0014
+      },
+      "file": "on_fixed_06_deep_wreck_26m_day.jpg",
+      "flashlightOn": false,
+      "id": "06_deep_wreck_26m_day",
+      "ok": true
+    },
+    {
+      "env": {
+        "cameraY": -25.4,
+        "hasUnderwaterEnv": true,
+        "oceanA01Weight": 1.0,
+        "skyA01Weight": 1.0,
+        "stoneA01Weight": 1.0,
+        "surfaceA01Weight": 1.0,
+        "uwAmbientColor": [
+          0.08,
+          0.13,
+          0.21
+        ],
+        "uwAmbientEnergy": 1.24,
+        "uwAmbientSkyContrib": 0.88,
+        "uwAmbientSource": 3,
+        "uwFogColor": [
+          0.029,
+          0.127,
+          0.159
+        ],
+        "uwFogDensity": 0.0435,
+        "uwFogEnergy": 0.7,
+        "waterBlend": 1.0,
+        "weather": "day",
+        "worldFogColor": [
+          0.68,
+          0.84,
+          0.92
+        ],
+        "worldFogDensity": 0.0014
+      },
+      "file": "on_fixed_07_deep_wreck_26m_flashlight.jpg",
+      "flashlightOn": true,
+      "id": "07_deep_wreck_26m_flashlight",
+      "ok": true
+    }
+  ],
+  "tag": "on_fixed",
+  "upsamplingScale": 0.77
+}

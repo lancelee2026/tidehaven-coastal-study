@@ -1,3 +1,16 @@
+# SEA-ART-A01 · 有限 L2 定向独立确认交接（PF2.0 / L2）
+
+**`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决（未启动 A02）**
+
+分支 `sea-art/a01-visual-quality`，工作树 `HS09-TE-G20`（从 A01 开发最终本地 HEAD `ce60eb48a2c513786328fd1c6731b7fbac506372` / 原生产源码 `d1d88ef7` / 公开快照 `ea375913` 接管）。经 L2 实测发现 26 m 深水与夜/阴天水下雾/环境光泄漏后执行一次有界局部修复，最终被测生产源码 **`355206f4503b6fcb62944eb3b6cf9569ef4bd1be`**（仅改 `reef_water.gd`、`coast_surface.gdshader`、`reef_substrate.gdshader`），最终本地 HEAD 见本次唯一许可过滤 QA 快照提交说明。
+
+- **旧版隔离与雨夜保护（PASS）**：关闭 `--sea-art-a01` 在近岸 `02_shore`、浅礁 `03_reef` 与雨夜小屋参数与实拍均吻合冻结 G28 基线；开启 A01 切回雨夜保持暖灯/雨窗/夜海反差且相关权重 `0.0`（如实注明已挂几何不撤，不宣称全图逐像素零变化）。[旧版隔离对照](screenshots/sea-art-a01-l2/01_legacy_isolation_off_vs_frozen_g28.jpg) · [雨夜保护对照](screenshots/sea-art-a01-l2/03_rain_night_cottage_off_vs_on_fixed.jpg)
+- **26 m 深水沉船光学有界修复（PASS）**：修复前实测 `y=-25.4 m` 处 A01 泄漏至深水与夜/阴天（`uwAmbientSource` 变 `COLOR`、`uwFogDensity` 晴/阴/夜分别升至 `0.0533/0.0593/0.0703`）。修复 `355206f4` 为水下环境光、雾与海底着色补齐 `1 - smoothstep(11, 22, depth)` 与仅晴天门控后，26 m 晴/阴/夜雾密度（`0.0435/0.0575/0.0685`）及环境参数 100% 回归旧 G28 契约，手电照明层次恢复（晴天 `SKY` 反射保留候选晴空色温）。[26m 沉船三列对照](screenshots/sea-art-a01-l2/02_deep_wreck_26m_off_vs_on_fixed.jpg) · [修复前后 JSON](evidence/sea-art-a01-l2/)
+- **近岸到私用泊位真实原生短通行 & 修复后浅礁真实连续短游（PASS，附 P2 登记）**：`benchmark_override=false` 原生 `KEY_W` 走完既有 `coast_walk` → `east_wharf` 16 路点（`49.88 m`，`1044/1044` 着地，距艇 `1.98 m`，距新增岸岩最小净距 `1.20 m`，`0` 穿模/路障）；另偏离步道沿北湾潮线检出 19 处纯视觉岸岩无碰撞（`A01CoastBoulderClusters_13` 可穿透 `0.50 m`），登记 P2 `SEA-ART-A01-ROCK-COLLIDER` 交 A02-1。修复后 1080p Medium FSR2 0.77 原生 `KEY_W` 连续浅礁实游 12.01 s（`37.08 m` / `693` 帧）录得 **`57.68 FPS / P95 21.282 ms`**（短观察，非正式 30 s QA）。[短游摘要](evidence/sea-art-a01-l2/l2_swim_short_summary.json)
+- **证据口径补正与边界**：已按第 2 节更正 A01 原 1280×720 夹具图、原 `benchmark_override` 夹具短观察、原 `berthReachable` 与夹具+真实 `E` 采集口径；保留硬折坡坎/稀疏植被/海草/脑珊瑚拼贴未关闭状态及负责人音画/Windows/原生分辨率 `NOT_RUN`；不启动 A02。[完整 L2 交接](SEA-ART-A01_RESUME.md)
+
+---
+
 # SEA-ART-A01 · 海岸与浅礁视觉品质样板开发交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1`（共享着色器变更已如实披露供外审决定是否升 L2，不自动启动 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 外审与负责人签收**
