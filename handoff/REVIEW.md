@@ -1,3 +1,15 @@
+# SEA-ART-A02 · 道路作用域有限 L2 定向收口交接（PF2.0 / L2）
+
+**`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 外审与负责人裁决（未启动 A03）**
+
+分支 `sea-art/a02-environment-geometry`，工作树 `HS09-TE-G20`（从 A02 开发本地 HEAD `516411d3d7a6760cb57581ae3616fbe4d3ec7eab` / 原开发源码 `4aa8c4aceb900f55151c2ee8b7c5ad06e5917935` / 原公开快照 `adf8f247f41503161fc3fe9c77f64b38ec17d653` 接管）。经一次有界作用域收敛修复后，最终实际被测生产源码 **`940cf9af8cc03dcd7babfbba0afddb4d829bfeb6`**（仅改 `godot/scripts/coastal_town.gd` `+19/-10` 行），最终本地 HEAD 见本次唯一许可过滤 L2 QA 快照提交说明。
+
+- **道路与材质作用域精准收敛至 `coast_walk`（PASS）**：在 `coastal_town.gd` 引入明确白名单 `A02_COAST_ROAD_IDS := ["coast_walk"]` 与局部参数 `a02_coast_profile`，将 Catmull-Rom 样条、6 阶路肩与独立副本材质 `a02_coast_track` / `a02_coast_verge_track`（`a02_art_weight = 1.0`）严格限定于私人海岸 `coast_walk`；共享 `track` / `verge_track` 保持 `a02_art_weight = 0.0`。实测结构对比证实全图 15 条道路中 **14/15 远端镇区道路与店铺入口**及 `NorthHeadlandUpland` 顶面/路肩面数、AABB、碰撞、导航与材质参数 **100% 一致于冻结 A01**；`coast_walk` 几何语义不变，按规范继承既有近岸步行（`44.76 m / 12/12`、`59.0 FPS / P95 22.16 ms`）与浅礁（`60.0 FPS / P95 19.00 ms`）短观察证据。[作用域审计 JSON](evidence/sea-art-a02-l2/l2_road_scope_diff.json) · [修复补丁](evidence/sea-art-a02-l2/l2_road_scope_fix.patch)
+- **复用历史 G23-R01-S3 驱动验证代表性镇区入口（PASS）**：复用 `tools/godot/g23/r01/access_development.gd`（F9 位置夹具进入各区域，全部计分通行与交互采用原生 Godot 键鼠输入）在完整 `--sea-art-a01 --sea-art-a02` 栈下 22/22 路点全通：北坊杂货铺原卡点 `(-26.64688, -213.8344)` 双向（误差 `3.2 / 3.9 mm`）与偏轴 `±0.29 m` 双向通过并打开商店面板；咖啡馆门廊接驳与停留态（`cafe_crossed_with_dwell=true`）通过；潮讯站入口双向（`tide_hall_both_directions=true`）通过。[入口实测 JSON](evidence/sea-art-a02-l2/l2_s3_town_entrances.json) · [杂货铺](screenshots/sea-art-a02-l2/01-grocery-north-court.jpg) · [咖啡馆](screenshots/sea-art-a02-l2/02-cafe-porch.jpg) · [潮讯站](screenshots/sea-art-a02-l2/03-tide-hall-unchanged-apron.jpg)
+- **外审口径补正与边界**：已按第 2 节如实收口 `SEA-ART-A01-BERM-MESH`（仅代表视角硬折关闭，地貌自然度待签收）、`SEA-ART-A01-ROCK-COLLIDER`（按 13/13 配置 + 代表岩石撞击与主路通过关闭，不宣称逐岩实测）、79/99 射线贴坡、L1 无逐帧序列、定位夹具+原生 `E` 采集、回退为合约校验、珊瑚程序沟纹/海草软质感/水下望帆船/雨夜单图边界，以及负责人主观音画/Windows/原生分辨率 `NOT_RUN`；禁止自动启动 A03。[完整 L2 交接](SEA-ART-A02_RESUME.md)
+
+---
+
 # SEA-ART-A02 · 场景实体、自然岸线与生态资产品质生产交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1`（已透明报备 `coastal_town.gd` / `coastal_track.gdshader` / `reef_foliage.gdshader` 门控改动供外审裁决，不自动启动 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人签收（未启动独立 QA 或 A03）**

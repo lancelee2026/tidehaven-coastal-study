@@ -1,0 +1,182 @@
+{
+	"boat": {},
+	"checks": {
+		"cafe_after_walk": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 18.3333333333337,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"cafe_before_walk": {
+			"arrivals": 0,
+			"direction": -1,
+			"dwell": 23.6833333333334,
+			"floor": true,
+			"local": [
+				3.18000030517578,
+				-0.022636890411377,
+				3.84999084472656
+			],
+			"state": "activity",
+			"target": 4
+		},
+		"cafe_crossed_with_dwell": true,
+		"cafe_dialogue": true,
+		"cafe_native_f5": true,
+		"cafe_old_dwell_migrated": true,
+		"cafe_relationship": true,
+		"grocery_dialogue": true,
+		"grocery_door_and_historical_return": true,
+		"grocery_oblique_both_directions": true,
+		"grocery_shop_panel": true,
+		"tide_hall_both_directions": true
+	},
+	"input": "native Godot keyboard/mouse event injection",
+	"mode": "access-all",
+	"ok": true,
+	"output": "(1280, 720)",
+	"quality": "medium",
+	"renderer": "metal",
+	"scale": 0.769999980926514,
+	"steps": [
+		{
+			"goal": "(-26.64688, -213.8344)",
+			"ok": true,
+			"position": "(-26.64424, 7.318411, -213.8362)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-26.31434, -215.8506)",
+			"ok": true,
+			"position": "(-26.3269, 6.931551, -215.7962)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-26.08564, -216.9266)",
+			"ok": true,
+			"position": "(-26.11963, 6.902155, -216.7902)",
+			"stage": "grocery_historical_outside_to_door"
+		},
+		{
+			"goal": "(-25.64487, -219.0002)",
+			"ok": true,
+			"position": "(-25.65095, 6.923842, -218.9552)",
+			"stage": "grocery_enter"
+		},
+		{
+			"goal": "(-26.08564, -216.9266)",
+			"ok": true,
+			"position": "(-26.03812, 6.901726, -217.1095)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.31434, -215.8506)",
+			"ok": true,
+			"position": "(-26.30048, 6.911798, -215.9331)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.64688, -213.8344)",
+			"ok": true,
+			"position": "(-26.64875, 7.318836, -213.8378)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-26.85, -212.45)",
+			"ok": true,
+			"position": "(-26.82599, 7.294499, -212.5936)",
+			"stage": "grocery_door_to_historical_lane"
+		},
+		{
+			"goal": "(-27.13647, -212.4951)",
+			"ok": true,
+			"position": "(-27.10163, 7.292312, -212.5035)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.93335, -213.8795)",
+			"ok": true,
+			"position": "(-26.93349, 7.318787, -213.8945)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.60081, -215.8957)",
+			"ok": true,
+			"position": "(-26.61125, 6.929666, -215.8534)",
+			"stage": "grocery_oblique_inbound"
+		},
+		{
+			"goal": "(-26.36041, -213.7893)",
+			"ok": true,
+			"position": "(-26.36084, 7.318969, -213.8368)",
+			"stage": "grocery_oblique_outbound"
+		},
+		{
+			"goal": "(-26.56353, -212.4049)",
+			"ok": true,
+			"position": "(-26.54601, 7.294495, -212.4963)",
+			"stage": "grocery_oblique_outbound"
+		},
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.92178, 6.754516, -221.2422)",
+			"stage": "cafe_porch_with_keeper"
+		},
+		{
+			"goal": "(-31.28815, -223.3085)",
+			"ok": true,
+			"position": "(-31.26575, 6.776832, -223.1862)",
+			"stage": "cafe_door_inbound"
+		},
+		{
+			"goal": "(-30.92001, -221.2207)",
+			"ok": true,
+			"position": "(-30.96006, 6.754957, -221.3392)",
+			"stage": "cafe_door_outbound"
+		},
+		{
+			"goal": "(-30.73074, -220.1472)",
+			"ok": true,
+			"position": "(-30.72985, 6.764487, -220.1562)",
+			"stage": "cafe_door_outbound"
+		},
+		{
+			"goal": "(-27.8, -187.0)",
+			"ok": true,
+			"position": "(-27.97092, 8.335487, -187.0065)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-26.85, -187.0)",
+			"ok": true,
+			"position": "(-27.0033, 8.063924, -186.9963)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-25.6, -187.0)",
+			"ok": true,
+			"position": "(-25.79415, 7.895897, -186.9991)",
+			"stage": "tide_hall_apron_in"
+		},
+		{
+			"goal": "(-26.9, -187.0)",
+			"ok": true,
+			"position": "(-26.76999, 7.977881, -187.0442)",
+			"stage": "tide_hall_apron_out"
+		},
+		{
+			"goal": "(-30.0, -187.0)",
+			"ok": true,
+			"position": "(-29.78006, 8.298735, -186.9944)",
+			"stage": "tide_hall_apron_out"
+		}
+	]
+}

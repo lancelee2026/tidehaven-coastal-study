@@ -1,14 +1,39 @@
-# SEA-ART-A02 · 场景实体、自然岸线与生态资产品质生产交接（PF2.0 / L1）
+# SEA-ART-A02 · 场景实体、自然岸线与生态资产品质生产交接（PF2.0 / 有限 L2 道路作用域收口）
 
-- **状态**：`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD`
-- **治理制度**：Production First 2.0（默认 `QA_LEVEL = L1`，不自动启动独立 QA、A03、G29 或切换默认世界）
+- **状态**：`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD`
+- **治理制度**：Production First 2.0（仅执行第 1–3 节有限 L2 道路作用域收口，停止等待 ChatGPT 外审与负责人裁决；未启动 A03、G29 或切换默认世界）
 - **分支与工作树**：`sea-art/a02-environment-geometry` · `HS09-TE-G20`
-- **接管基线（A01 有限 L2 批准收口）**：
-  - 本地 HEAD：`b014bcfd9a3a369b0070699fcbd81a7cae9ba8aa`
-  - 实际生产源码：`355206f4503b6fcb62944eb3b6cf9569ef4bd1be`
-  - 公开 L2 QA 快照：`6397f304fde35f6abb42b5ca3d412b8ea453ae56`
-- **本轮实际被测生产源码 SHA**：`4aa8c4aceb900f55151c2ee8b7c5ad06e5917935`
-- **最终本地 HEAD 与唯一许可过滤开发快照 SHA**：见本次 GitHub 开发快照提交说明与终端交付汇总。
+- **开发接管基线（A02 L1 开发交接）**：
+  - 开发本地 HEAD：`516411d3d7a6760cb57581ae3616fbe4d3ec7eab`
+  - 原开发生产源码：`4aa8c4aceb900f55151c2ee8b7c5ad06e5917935`
+  - 原公开开发快照：`adf8f247f41503161fc3fe9c77f64b38ec17d653`
+  - 冻结 A01 L2 对照：`6397f304fde35f6abb42b5ca3d412b8ea453ae56`（源码 `355206f4503b6fcb62944eb3b6cf9569ef4bd1be`）
+- **L2 有界修复后最终实际被测生产源码 SHA**：`940cf9af8cc03dcd7babfbba0afddb4d829bfeb6`（仅改 `godot/scripts/coastal_town.gd` `+19/-10` 行）
+- **L2 最终本地 HEAD 与唯一许可过滤 QA 快照 SHA**：见本次 GitHub L2 QA 快照提交说明与交付汇总。
+
+---
+
+## 0. 有限 L2 道路作用域收口与外审口径补正（本次新增）
+
+### 0.1 道路与材质作用域有界收敛（`940cf9af8cc03dcd7babfbba0afddb4d829bfeb6`）
+- **外审识别风险**：原 `4aa8c4ac` 中 `coastal_town.gd` 在 `_walkable_strip` 与 `_build_shoulders` 全局判断 `sea_art_a02_enabled`，且对共享 `track` / `verge_track` 全局写入 `a02_art_weight = 1.0`，导致 A02 道路样条、6 阶路肩与材质越界作用于盐风通勤路、北坊、潮讯站、咖啡馆及杂货铺入口（曾由 G23-R01-S3 专项验收）。
+- **有界收敛修复**（[差异补丁](evidence/sea-art-a02-l2/l2_road_scope_fix.patch)）：
+  - 在 `coastal_town.gd` 定义明确白名单 `const A02_COAST_ROAD_IDS := ["coast_walk"]`，将局部布尔参数 `a02_coast_profile` 传入 `_walkable_strip` 与 `_build_shoulders`。
+  - 保持共享 `track` / `verge_track` 维持 A01/G23 原值（`a02_art_weight = 0.0`），仅为 `coast_walk` 分配独立副本 `a02_coast_track` / `a02_coast_verge_track`（`a02_art_weight = 1.0` 并注册雨湿响应）。
+- **结构对比验证（A02 OFF vs A02 ON）**（[结构审计 JSON](evidence/sea-art-a02-l2/l2_road_scope_diff.json)）：
+  - 全图 15 条道路/店铺入口中，**14/15 远端镇区道路与入口**（`cafe_wharf_entry`、`grocery_harbor_entry`、`harbor_reading_room_entry`、`headland_promenade`、`north_court`、`overlook_path`、`residential_lane`、`saltwind_commute`、`saltwind_crossing`、`saltwind_tide_hall_entry`、`shore_walk`、`south_court`、`tide_court`、`wharf_ramp`）以及共享 `track`、`verge_track`、`NorthHeadlandUpland` 的顶面/路肩面数、AABB、碰撞面数、导航多边形数与 `a02_art_weight = 0.0` **100% 逐项一致于冻结 A01**。
+  - **仅 1/15（`coast_walk`）** 启用 A02 样条（`204` 面）、6 阶路肩（`6,876` 面）与 `a02_art_weight = 1.0`，且近岸几何语义与 `4aa8c4ac` 完全一致；按第 3 节规范**继承既有近岸步行 `44.76 m / 12/12` 与 1080p 短观察性能证据**（近岸 `59.0 FPS / P95 22.16 ms`，浅礁 `60.0 FPS / P95 19.00 ms`），不重跑 G23/SEA-01 或做美术返工。
+
+### 0.2 复用历史 S3 驱动验证代表性镇区入口（PASS）
+- 直接复用历史驱动 `tools/godot/g23/r01/access_development.gd`（经 `seed-access` 定位夹具 F9 切入各入口区域，所有计分移动与交互使用 Godot 原生键鼠注入，如实标注）在完整 `--sea-art-a01 --sea-art-a02` 栈下实测 `940cf9af`（[S3 入口实测 JSON](evidence/sea-art-a02-l2/l2_s3_town_entrances.json)）：
+  - **北坊杂货铺原卡点 `(-26.64688, -213.8344)` 双向 + 偏轴通达（PASS）**：进店实过 `(-26.64424, 7.318411, -213.8362)`（误差 `3.2 mm`）、进店对话与商店面板开启（`grocery_dialogue=true, grocery_shop_panel=true`）、返巷再过 `(-26.64875, 7.318836, -213.8378)`（误差 `3.9 mm`）、偏轴 `±0.29 m` 双向全通（`grocery_oblique_both_directions=true`）。[杂货铺北坊实拍](screenshots/sea-art-a02-l2/01-grocery-north-court.jpg)
+  - **咖啡馆门廊接驳与停留态（PASS）**：`cafe_crossed_with_dwell=true`、`cafe_dialogue=true`、`cafe_old_dwell_migrated=true`、`cafe_native_f5=true`。[咖啡馆门廊实拍](screenshots/sea-art-a02-l2/02-cafe-porch.jpg)
+  - **潮讯站入口接驳双向（PASS）**：`tide_hall_both_directions=true`（5/5 进出路点全通）。[潮讯站接驳实拍](screenshots/sea-art-a02-l2/03-tide-hall-unchanged-apron.jpg)
+
+### 0.3 A02 外审证据口径补正（按第 2 节如实收口）
+- `SEA-ART-A01-BERM-MESH`：按代表视角的硬折坡坎问题关闭，整体地貌自然度仍待负责人实机签收。
+- `SEA-ART-A01-ROCK-COLLIDER`：按 A02 候选中 13/13 碰撞体配置、代表岩石（`south_cove_main`）原生撞击及主路线通过关闭，不宣称全部岩石已逐个实测零穿透。
+- A02 L1 证据 `a02_l1_dev_verify.json.gz` 仅含汇总统计（无逐帧原始序列，不独立复算 P95）；冠螺采集为定位夹具后的独立原生 `E` 输入；三档回退为运行时开关合约校验（非完整旧版画面对照）；99 处海滨植簇中 79 处有射线贴坡记录（不泛称全部贴地）；新珊瑚避免旧 UV 拼贴但仍见程序化沟纹、海草根部/密度/软质感仍需后续打磨、水下仰视帆船待核实光学与视角关系、雨夜单图保留暖光（不宣称 100% 零影响）；负责人主观音画签收保持 `NOT_RUN`。
 
 ---
 

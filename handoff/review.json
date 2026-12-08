@@ -1,18 +1,64 @@
 {
-  "task": "SEA-ART-A02-ENVIRONMENT-GEOMETRY",
-  "revision": "SEA-ART-A02-PF2.0-L1-DEV",
-  "status": "READY_FOR_REVIEW",
-  "role": "development",
+  "task": "SEA-ART-A02-L2-ROAD-SCOPE-CLOSURE",
+  "revision": "SEA-ART-A02-PF2.0-L2-QA",
+  "status": "PARTIAL_PASS",
+  "role": "independent_l2_qa",
   "productionGate": "HOLD",
   "branch": "sea-art/a02-environment-geometry",
-  "sourceCommit": "4aa8c4aceb900f55151c2ee8b7c5ad06e5917935",
-  "baselineLocal": "b014bcfd9a3a369b0070699fcbd81a7cae9ba8aa",
-  "baselineProductionSource": "355206f4503b6fcb62944eb3b6cf9569ef4bd1be",
-  "baselinePublicSnapshot": "6397f304fde35f6abb42b5ca3d412b8ea453ae56",
+  "sourceCommit": "940cf9af8cc03dcd7babfbba0afddb4d829bfeb6",
+  "baselineLocal": "516411d3d7a6760cb57581ae3616fbe4d3ec7eab",
+  "baselineProductionSource": "4aa8c4aceb900f55151c2ee8b7c5ad06e5917935",
+  "baselinePublicSnapshot": "adf8f247f41503161fc3fe9c77f64b38ec17d653",
+  "frozenA01L2PublicSnapshot": "6397f304fde35f6abb42b5ca3d412b8ea453ae56",
   "resume": "handoff/SEA-ART-A02_RESUME.md",
-  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (A/B fixed-pose shots at 1280x720)",
+  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (S3 town entrance smoke at 1280x720)",
   "playtestOptIn": "D=$(mktemp -d /tmp/a02.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --g10-qa-slot \"$D/slot.json\"",
   "playtestFallback": "D=$(mktemp -d /tmp/a01.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --g10-qa-slot \"$D/slot.json\"",
+  "seaArtA02L2": {
+    "qaLevel": "L2",
+    "qaStatus": "PARTIAL_PASS",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "boundedFixCommit": "940cf9af8cc03dcd7babfbba0afddb4d829bfeb6",
+    "boundedFixFiles": [
+      "godot/scripts/coastal_town.gd"
+    ],
+    "roadScopeAudit": {
+      "totalRoads": 15,
+      "identicalToFrozenA01TownRoadsCount": 14,
+      "a02ScopedRoads": ["coast_walk"],
+      "sharedTrackA02Weight": 0.0,
+      "sharedVergeTrackA02Weight": 0.0,
+      "coastWalkSemanticsUnchangedFrom4aa8c4ac": true,
+      "pass": true
+    },
+    "reusedHistoricalS3Driver": "tools/godot/g23/r01/access_development.gd",
+    "s3TownEntrancesMethod": "F9_POSITION_FIXTURE_PER_ENTRANCE_THEN_NATIVE_GODOT_INPUT",
+    "s3TownEntrances": {
+      "ok": true,
+      "stepsPassed": "22/22",
+      "groceryHistoricalStopBidirectional": true,
+      "groceryObliqueBothDirections": true,
+      "groceryShopPanel": true,
+      "cafeCrossedWithDwell": true,
+      "tideHallBothDirections": true
+    },
+    "nearshoreEvidenceInherited": true,
+    "section2CalibrationsRecorded": true,
+    "screenshots": [
+      "handoff/screenshots/sea-art-a02-l2/01-grocery-north-court.jpg",
+      "handoff/screenshots/sea-art-a02-l2/02-cafe-porch.jpg",
+      "handoff/screenshots/sea-art-a02-l2/03-tide-hall-unchanged-apron.jpg"
+    ],
+    "evidence": {
+      "roadScopeDiff": "handoff/evidence/sea-art-a02-l2/l2_road_scope_diff.json",
+      "roadScopeFixPatch": "handoff/evidence/sea-art-a02-l2/l2_road_scope_fix.patch",
+      "s3TownEntrances": "handoff/evidence/sea-art-a02-l2/l2_s3_town_entrances.json"
+    },
+    "humanAudioVisual": "NOT_RUN",
+    "windowsAndNativeScale": "NOT_RUN"
+  },
   "seaArtA02": {
     "optInFlag": "--sea-art-a02",
     "devGate": "PASS",

@@ -1,0 +1,87 @@
+{
+  "phase": "SEA-ART-A02-L2-ROAD-SCOPE-CLOSURE",
+  "prodSourceSha": "940cf9af8cc03dcd7babfbba0afddb4d829bfeb6",
+  "comparedAgainst": "same_build_with_sea_art_a02_OFF_matches_frozen_A01_355206f4",
+  "roadCountOff": 15,
+  "roadCountOn": 15,
+  "sharedTrackA02WeightOff": 0.0,
+  "sharedTrackA02WeightOn": 0.0,
+  "sharedVergeTrackA02WeightOff": 0.0,
+  "sharedVergeTrackA02WeightOn": 0.0,
+  "uplandA02WeightOff": -1.0,
+  "uplandA02WeightOn": -1.0,
+  "identicalTownRoadsCount": 14,
+  "identicalTownRoads": [
+    "cafe_wharf_entry",
+    "grocery_harbor_entry",
+    "harbor_reading_room_entry",
+    "headland_promenade",
+    "north_court",
+    "overlook_path",
+    "residential_lane",
+    "saltwind_commute",
+    "saltwind_crossing",
+    "saltwind_tide_hall_entry",
+    "shore_walk",
+    "south_court",
+    "tide_court",
+    "wharf_ramp"
+  ],
+  "a02ScopedRoadsCount": 1,
+  "a02ScopedRoads": [
+    "coast_walk"
+  ],
+  "coastWalkOff": {
+    "collisionFaces": 72,
+    "hasVerge": true,
+    "navPolys": 24,
+    "topA02Weight": 0.0,
+    "topAabb": [
+      -5.9681,
+      2.41,
+      -31.1527,
+      12.0981,
+      1.24,
+      36.2225
+    ],
+    "topFaces": 72,
+    "vergeA02Weight": 0.0,
+    "vergeAabb": [
+      -5.9748,
+      0.5802,
+      -31.1721,
+      13.5048,
+      3.1678,
+      36.7854
+    ],
+    "vergeCollisionFaces": 774,
+    "vergeFaces": 774
+  },
+  "coastWalkOn": {
+    "collisionFaces": 204,
+    "hasVerge": true,
+    "navPolys": 68,
+    "topA02Weight": 1.0,
+    "topAabb": [
+      -5.9681,
+      2.41,
+      -31.1415,
+      12.1225,
+      1.24,
+      36.2113
+    ],
+    "topFaces": 204,
+    "vergeA02Weight": 1.0,
+    "vergeAabb": [
+      -5.9843,
+      0.115,
+      -31.1786,
+      14.9863,
+      3.6121,
+      38.2092
+    ],
+    "vergeCollisionFaces": 6876,
+    "vergeFaces": 6876
+  },
+  "pass": true
+}
