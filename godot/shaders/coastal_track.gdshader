@@ -6,6 +6,7 @@ uniform sampler2D gravel_normal : hint_normal, filter_linear_mipmap_anisotropic,
 uniform sampler2D verge_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float rain_wetness = 0.0;
 uniform bool shoulder = false;
+uniform float a02_art_weight = 0.0;
 
 varying vec3 world_position;
 
@@ -26,7 +27,28 @@ void fragment() {
 	}
 	vec3 grass_tint = mix(vec3(0.38, 0.48, 0.27), vec3(0.62, 0.59, 0.39),
 		0.5 + 0.5 * sin(p.x * 0.37 + p.y * 0.19) * cos(p.y * 0.28));
-	ALBEDO = mix(gravel * vec3(0.66, 0.62, 0.54), verge * grass_tint, verge_weight);
+	vec3 gravel_col = gravel * vec3(0.66, 0.62, 0.54);
+	if (a02_art_weight > 0.001) {
+		// Organic multi-octave edge feather breaking up polygonal footpath lines into natural coastal turf/sand
+		float macro = sin(p.x * 0.85 + p.y * 0.62) * 0.14 + cos(p.x * 1.9 - p.y * 1.45) * 0.08;
+		float a02_vw = verge_weight;
+		if (shoulder) {
+			// Shoulder transitions quickly into lush coastal grass so the embankment reads as hillside, not gravel wall
+			a02_vw = smoothstep(0.02, 0.46, UV.x + macro + (rough_edge - 0.24) * 0.58);
+			a02_vw = mix(0.58, 1.0, a02_vw);
+		} else {
+			// Footpath edges feather softly with irregular grass encroachments
+			a02_vw = smoothstep(0.46, 0.96, abs(UV.x * 2.0 - 1.0) + macro + (rough_edge - 0.26) * 0.62);
+		}
+		verge_weight = mix(verge_weight, a02_vw, a02_art_weight);
+		// Warmer sunlit sandy-shell coastal footpath gravel + richer coastal turf tint
+		vec3 warm_gravel = gravel * vec3(0.76, 0.71, 0.60);
+		gravel_col = mix(gravel_col, warm_gravel, a02_art_weight);
+		vec3 lush_tint = mix(vec3(0.40, 0.51, 0.26), vec3(0.64, 0.60, 0.38),
+			0.5 + 0.5 * sin(p.x * 0.37 + p.y * 0.19) * cos(p.y * 0.28));
+		grass_tint = mix(grass_tint, lush_tint, a02_art_weight);
+	}
+	ALBEDO = mix(gravel_col, verge * grass_tint, verge_weight);
 	ALBEDO *= mix(1.0, 0.68, rain_wetness);
 	NORMAL_MAP = texture(gravel_normal, p * 0.78).rgb;
 	NORMAL_MAP_DEPTH = 0.53 * (1.0 - verge_weight * 0.62);

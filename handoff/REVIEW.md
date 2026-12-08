@@ -1,3 +1,16 @@
+# SEA-ART-A02 · 场景实体、自然岸线与生态资产品质生产交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1`（已透明报备 `coastal_town.gd` / `coastal_track.gdshader` / `reef_foliage.gdshader` 门控改动供外审裁决，不自动启动 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人签收（未启动独立 QA 或 A03）**
+
+分支 `sea-art/a02-environment-geometry`，工作树 `HS09-TE-G20`（从负责人批准技术 PARTIAL 收口的 A01 有限 L2 最终本地 HEAD `b014bcfd9a3a369b0070699fcbd81a7cae9ba8aa` / 实际生产源码 `355206f4503b6fcb62944eb3b6cf9569ef4bd1be` / 最终公开快照 `6397f304fde35f6abb42b5ca3d412b8ea453ae56` 接管）。本轮实际被测生产源码 **`4aa8c4aceb900f55151c2ee8b7c5ad06e5917935`**，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **A02-1 私人海湾地形、植被与岸岩物理碰撞（`--sea-art-a02`，叠加 `--sea-art-a01`）**：定位并根治 A01 门廊/海窗中多边形梯形路基源自 `coastal_town.gd` 粗段路带与单段斜面 `GradedVerge`（而非冻结小屋主模型），在 `--sea-art-a02` 下实施 Catmull-Rom 路带平滑 + 6 阶零斜率路肩五次曲线起伏土坡与同步碰撞，叠加 Blender 5.3.0 原创 CC0-1.0 资产包 `coast_assets_a02_cc0.glb`（`149.2 KiB`：沙滩草、羊茅、木质迷迭香、海滨石竹、层理灰岩露头、潮间鹅卵石、漂流木），`79/99` 植被经 `collision_mask = 2` 射线贴合 `GradedVerge` 坡面并消除踏步石旁薰衣草蓝底；全部 13 处大体积岸岩挂接简化 `StaticBody3D` 碰撞体，关闭 `SEA-ART-A01-ROCK-COLLIDER` 且保留道路/泊位/12 赶海点畅通。[私人海岸 A/B 对照](screenshots/sea-art-a02/a02_ab_private_coast.jpg) · [门口望海](screenshots/sea-art-a02/a02_after_01_cottage_doorway.jpg) · [海湾岸线](screenshots/sea-art-a02/a02_after_04_cove_shoreline.jpg)
+- **A02-2 浅礁海草草甸、无缝脑珊瑚与自然礁岩群落**：Blender 5.3.0 原创 CC0-1.0 `reef_assets_a02_cc0.glb`（`145.0 KiB`）提供 3 档 V 截面带根鞘海草簇（206 簇有机聚散草甸，保留中央采摘通道与花园鳗）、真实海带飘带（替换历史芭蕉/玉米秆海带，重贴 40 处历史生态与 16 个流式分块）、雕塑脑珊瑚半球 + 无缝 3D 迷宫着色器 `reef_brain_coral_a02.gdshader`（升级 35 株，彻底消除 `massive-color.webp` 拼贴缝），以及 10 处层状盘珊瑚、10 处层理海蚀微岩架与 46 处岩脚碎石扇，保留雨夜小屋与 26 m 深水沉船光学隔离。[浅礁 A/B 对照](screenshots/sea-art-a02/a02_ab_shallow_reef.jpg) · [海草草甸](screenshots/sea-art-a02/a02_after_05_reef_seagrass_meadow.jpg) · [北礁台脑珊瑚](screenshots/sea-art-a02/a02_after_06_reef_coral_colony.jpg) · [雨夜小屋保护](screenshots/sea-art-a02/a02_after_07_rain_night_protect.jpg)
+- **L1 最小原生自测、真实连续短观察与回退隔离全通**：M4 AC `lowpowermode=0` 1080p Medium FSR2 0.77、`benchmark_override = false` 真实 `KEY_W`/`KEY_E`（非正式 30 s QA）：近岸 `coast_walk` → `east_wharf` 泊位 `12/12` 路点（`15.53 s / 44.76 m`）**`59.0 FPS / P95 22.16 ms`**；原生撞击 `south_cove_main` 实证 `slideHitA02Rock = true` / `rayHitA02Rock = true` 零穿体；浅礁连续潜游 `13.00 s`（`13.22 m`）**`60.0 FPS / P95 19.00 ms`**；同源码独立 `foraging_only` 原生 `KEY_E` 实采 `reef_canyon_conch_01`（`0→1`）；存档零 `a02` 字段；`a01_only` / `g28_only` / `default_g18` 三档隔离回退全通（`trackA02Weight = 0.0`、`a02NodeNull = true`）。[L1 证据包](evidence/sea-art-a02/a02_l1_dev_verify.json.gz) · [完整 A02 交接与试玩命令](SEA-ART-A02_RESUME.md)
+- **未测项与边界**：A/B 图显式标注 1280×720 真实 `player.camera` 固定位姿夹具；负责人主观音画、正式 3×30 s QA、Windows 与原生分辨率保持 `NOT_RUN`；不自动启动独立 QA、A03、G29 或切换默认世界。
+
+---
+
 # SEA-ART-A01 · 有限 L2 定向独立确认交接（PF2.0 / L2）
 
 **`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决（未启动 A02）**

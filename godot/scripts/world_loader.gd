@@ -48,6 +48,9 @@ var wreck_interior: Node3D = null
 var sea_art_a01_enabled := false
 const SeaArtA01Script = preload("res://scripts/sea_art_a01.gd")
 var sea_art_a01: Node3D = null
+var sea_art_a02_enabled := false
+const SeaArtA02Script = preload("res://scripts/sea_art_a02.gd")
+var sea_art_a02: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -99,6 +102,9 @@ func clear_all() -> void:
 	if wreck_interior != null and is_instance_valid(wreck_interior):
 		wreck_interior.stop_for_exit()
 	wreck_interior = null
+	if sea_art_a02 != null and is_instance_valid(sea_art_a02):
+		sea_art_a02.stop_for_exit()
+	sea_art_a02 = null
 	if sea_art_a01 != null and is_instance_valid(sea_art_a01):
 		sea_art_a01.stop_for_exit()
 	sea_art_a01 = null
@@ -169,6 +175,7 @@ func mount_town() -> Dictionary:
 	var cottage := mount_world(home["templateId"])
 	town = TownScript.new()
 	town.name = "CoastalTown"
+	town.sea_art_a02_enabled = sea_art_a02_enabled
 	add_child(town)
 	town.setup(cottage, lighting, _sample_existing_bed_height, g23_town_enabled, g23_r01_enabled)
 	town.mount_verge(cottage["node"], sample_bed_height)
@@ -246,6 +253,11 @@ func mount_town() -> Dictionary:
 		sea_art_a01.name = "SeaArtA01"
 		add_child(sea_art_a01)
 		sea_art_a01.setup(self)
+	if sea_art_a02_enabled:
+		sea_art_a02 = SeaArtA02Script.new()
+		sea_art_a02.name = "SeaArtA02"
+		add_child(sea_art_a02)
+		sea_art_a02.setup(self)
 	return cottage
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:

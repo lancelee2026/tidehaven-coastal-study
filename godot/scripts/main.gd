@@ -173,6 +173,7 @@ func _ready() -> void:
 	worlds.g27_dive_experience_enabled = worlds.g26_reef_habitat_enabled and args.has("--g27-dive-experience")
 	worlds.g28_wreck_interior_enabled = worlds.g27_dive_experience_enabled and args.has("--g28-wreck-interior")
 	worlds.sea_art_a01_enabled = worlds.g28_wreck_interior_enabled and args.has("--sea-art-a01")
+	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
@@ -280,6 +281,8 @@ func request_game_exit() -> void:
 		worlds.dive_experience.stop_for_exit()
 	if worlds != null and worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior):
 		worlds.wreck_interior.stop_for_exit()
+	if worlds != null and worlds.sea_art_a02 != null and is_instance_valid(worlds.sea_art_a02):
+		worlds.sea_art_a02.stop_for_exit()
 	if worlds != null and worlds.sea_art_a01 != null and is_instance_valid(worlds.sea_art_a01):
 		worlds.sea_art_a01.stop_for_exit()
 	if is_instance_valid(audio_env):
@@ -484,6 +487,8 @@ func _process(delta: float) -> void:
 				life_ui.show_toast(wtoast, 4.2)
 		if worlds.sea_art_a01 != null and is_instance_valid(worlds.sea_art_a01):
 			worlds.sea_art_a01.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
+		if worlds.sea_art_a02 != null and is_instance_valid(worlds.sea_art_a02):
+			worlds.sea_art_a02.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -684,6 +689,8 @@ func _setup_life_ui() -> void:
 			worlds.wreck_interior.set_paused(life_ui.is_pause_menu_open())
 		if worlds != null and worlds.sea_art_a01 != null and is_instance_valid(worlds.sea_art_a01):
 			worlds.sea_art_a01.set_paused(life_ui.is_pause_menu_open())
+		if worlds != null and worlds.sea_art_a02 != null and is_instance_valid(worlds.sea_art_a02):
+			worlds.sea_art_a02.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)

@@ -32,6 +32,7 @@ var port_releases := 0
 var port_mount_ms := 0.0
 var interior_mounts := 0
 var interior_releases := 0
+var sea_art_a02_enabled := false
 
 static func definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
@@ -65,9 +66,13 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 	track.set_shader_parameter("gravel_map", preload("res://assets/town/rocky_trail.jpg"))
 	track.set_shader_parameter("gravel_normal", preload("res://assets/town/rocky_trail-n.jpg"))
 	track.set_shader_parameter("verge_map", preload("res://assets/textures/grass.jpg"))
+	if sea_art_a02_enabled:
+		track.set_shader_parameter("a02_art_weight", 1.0)
 	light_system.register_terrain_material(track)
 	verge_track = track.duplicate()
 	verge_track.set_shader_parameter("shoulder", true)
+	if sea_art_a02_enabled:
+		verge_track.set_shader_parameter("a02_art_weight", 1.0)
 	light_system.register_terrain_material(verge_track)
 	ResourceLoader.load_threaded_request(data["coastPack"], "PackedScene")
 	for road in data["roads"]:
@@ -652,26 +657,56 @@ func _box_collision(parent: Node3D, at: Vector3, dims: Vector3, surface: String)
 func _build_road(road: Dictionary) -> void:
 	_walkable_strip(road["id"], road["points"], float(road["halfWidth"]), true, null, float(road.get("retainingDepth", 1.4)), bool(road.get("terrainShoulders", false)))
 
+func _smooth_road_points(raw: Array) -> Array:
+	## Opt-in SEA-ART-A02 Catmull-Rom road spline smoothing erasing coarse polygonal road bends
+	## while preserving exact start/end anchors and road elevation profile.
+	if raw.size() < 3:
+		return raw
+	var out: Array = []
+	var subdiv := 3
+	for i in range(raw.size() - 1):
+		var p0 := vector(raw[maxi(0, i - 1)])
+		var p1 := vector(raw[i])
+		var p2 := vector(raw[i + 1])
+		var p3 := vector(raw[mini(raw.size() - 1, i + 2)])
+		var steps := subdiv if p1.distance_to(p2) > 1.8 else 1
+		for s in steps:
+			var t := float(s) / float(steps)
+			var t2 := t * t
+			var t3 := t2 * t
+			var pos := 0.5 * (
+				(2.0 * p1)
+				+ (-p0 + p2) * t
+				+ (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2
+				+ (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3
+			)
+			# Keep elevation gently interpolated between p1 and p2 to prevent overshoot humps
+			pos.y = lerpf(p1.y, p2.y, t)
+			out.append([pos.x, pos.y, pos.z])
+	out.append(raw[raw.size() - 1])
+	return out
+
 func _walkable_strip(id: String, points: Array, half_width: float, render_surface: bool, parent: Node3D = null, retaining_depth := 1.4, earth_shoulders := false) -> void:
 	if parent == null:
 		parent = self
+	var active_points: Array = _smooth_road_points(points) if (sea_art_a02_enabled and render_surface and earth_shoulders and points.size() >= 3) else points
 	var top := SurfaceTool.new()
 	top.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var cross_sections: Array = []
-	for i in points.size():
-		var at := vector(points[i])
-		var before := vector(points[maxi(0,i-1)])
-		var after := vector(points[mini(points.size()-1,i+1)])
+	for i in active_points.size():
+		var at := vector(active_points[i])
+		var before := vector(active_points[maxi(0,i-1)])
+		var after := vector(active_points[mini(active_points.size()-1,i+1)])
 		var direction := after - before
 		var side := Vector3(-direction.z,0,direction.x).normalized() * half_width
 		cross_sections.append([at-side,at+side])
 	var length := 0.0
 	var skirt := SurfaceTool.new()
 	skirt.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in range(1, points.size()):
+	for i in range(1, active_points.size()):
 		var a: Array = cross_sections[i-1]
 		var b: Array = cross_sections[i]
-		var end_length := length + vector(points[i]).distance_to(vector(points[i-1]))
+		var end_length := length + vector(active_points[i]).distance_to(vector(active_points[i-1]))
 		var uv := [Vector2(0,length),Vector2(0,end_length),Vector2(1,end_length),Vector2(1,length)]
 		_strip_quad(top, [a[0],b[0],b[1],a[1]], uv)
 		if render_surface and not earth_shoulders:
@@ -721,27 +756,61 @@ func _walkable_strip(id: String, points: Array, half_width: float, render_surfac
 func _build_shoulders(parent: Node3D, sections: Array) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for side in range(2):
-		for i in range(1, sections.size()):
-			var first: Vector3 = sections[i-1][side]
-			var last: Vector3 = sections[i][side]
-			var side_start: Vector3 = (first - sections[i-1][1-side]).normalized()
-			var side_end: Vector3 = (last - sections[i][1-side]).normalized()
-			var steps := maxi(1, ceili(first.distance_to(last) / 0.72))
-			for tick in steps:
-				var blend_a := float(tick) / steps
-				var blend_b := float(tick+1) / steps
-				var inner_a := first.lerp(last, blend_a)
-				var inner_b := first.lerp(last, blend_b)
-				var outer_a := _shoulder_foot(inner_a, side_start.lerp(side_end, blend_a).normalized())
-				var outer_b := _shoulder_foot(inner_b, side_start.lerp(side_end, blend_b).normalized())
-				var uv := [Vector2(1,0),Vector2(1,1),Vector2(0,1),Vector2(0,0)]
-				if side == 0:
-					_strip_quad(surface, [outer_a,outer_b,inner_b,inner_a], uv)
-				else:
-					_strip_quad(surface, [inner_a,inner_b,outer_b,outer_a], [uv[3],uv[2],uv[1],uv[0]])
-	surface.generate_normals()
-	surface.generate_tangents()
+	if sea_art_a02_enabled:
+		# Opt-in SEA-ART-A02: 6-band zero-slope-crown organic hillside embankment erasing angular berm creases!
+		var bands := [0.0, 0.14, 0.30, 0.50, 0.70, 0.88, 1.0]
+		for side in range(2):
+			for i in range(1, sections.size()):
+				var first: Vector3 = sections[i-1][side]
+				var last: Vector3 = sections[i][side]
+				var side_start: Vector3 = (first - sections[i-1][1-side]).normalized()
+				var side_end: Vector3 = (last - sections[i][1-side]).normalized()
+				var steps := maxi(1, ceili(first.distance_to(last) / 0.55))
+				for tick in steps:
+					var blend_a := float(tick) / steps
+					var blend_b := float(tick+1) / steps
+					var inner_a := first.lerp(last, blend_a)
+					var inner_b := first.lerp(last, blend_b)
+					var out_a := side_start.lerp(side_end, blend_a).normalized()
+					var out_b := side_start.lerp(side_end, blend_b).normalized()
+					var ext_a := _shoulder_extent_a02(inner_a)
+					var ext_b := _shoulder_extent_a02(inner_b)
+					for bi in range(bands.size() - 1):
+						var u0 := float(bands[bi])
+						var u1 := float(bands[bi + 1])
+						var pa0 := _shoulder_profile_a02(inner_a, out_a, ext_a, u0)
+						var pa1 := _shoulder_profile_a02(inner_a, out_a, ext_a, u1)
+						var pb0 := _shoulder_profile_a02(inner_b, out_b, ext_b, u0)
+						var pb1 := _shoulder_profile_a02(inner_b, out_b, ext_b, u1)
+						if side == 0:
+							_strip_quad(surface, [pa1, pb1, pb0, pa0], [Vector2(u1, 0), Vector2(u1, 1), Vector2(u0, 1), Vector2(u0, 0)])
+						else:
+							_strip_quad(surface, [pa0, pb0, pb1, pa1], [Vector2(u0, 0), Vector2(u0, 1), Vector2(u1, 1), Vector2(u1, 0)])
+		surface.index()
+		surface.generate_normals()
+		surface.generate_tangents()
+	else:
+		for side in range(2):
+			for i in range(1, sections.size()):
+				var first: Vector3 = sections[i-1][side]
+				var last: Vector3 = sections[i][side]
+				var side_start: Vector3 = (first - sections[i-1][1-side]).normalized()
+				var side_end: Vector3 = (last - sections[i][1-side]).normalized()
+				var steps := maxi(1, ceili(first.distance_to(last) / 0.72))
+				for tick in steps:
+					var blend_a := float(tick) / steps
+					var blend_b := float(tick+1) / steps
+					var inner_a := first.lerp(last, blend_a)
+					var inner_b := first.lerp(last, blend_b)
+					var outer_a := _shoulder_foot(inner_a, side_start.lerp(side_end, blend_a).normalized())
+					var outer_b := _shoulder_foot(inner_b, side_start.lerp(side_end, blend_b).normalized())
+					var uv := [Vector2(1,0),Vector2(1,1),Vector2(0,1),Vector2(0,0)]
+					if side == 0:
+						_strip_quad(surface, [outer_a,outer_b,inner_b,inner_a], uv)
+					else:
+						_strip_quad(surface, [inner_a,inner_b,outer_b,outer_a], [uv[3],uv[2],uv[1],uv[0]])
+		surface.generate_normals()
+		surface.generate_tangents()
 	var mesh := surface.commit()
 	var shoulder := MeshInstance3D.new()
 	shoulder.name = "GradedVerge"
@@ -757,6 +826,22 @@ func _build_shoulders(parent: Node3D, sections: Array) -> void:
 	shape.shape = mesh.create_trimesh_shape()
 	support.add_child(shape)
 	shoulder.add_child(support)
+
+func _shoulder_extent_a02(inner: Vector3) -> float:
+	var bed := float(sample_terrain.call(inner.x, inner.z))
+	var organic := 1.0 + 0.18 * sin(inner.x * 0.68 + inner.z * 0.52) + 0.08 * cos(inner.x * 1.4 - inner.z * 1.1)
+	return clampf(maxf(0.0, inner.y - bed) * 2.25 * organic, 0.85, 2.85)
+
+func _shoulder_profile_a02(inner: Vector3, outward: Vector3, extent: float, u: float) -> Vector3:
+	var p := inner + outward * (extent * u)
+	if u <= 0.001:
+		return inner
+	var bed := float(sample_terrain.call(p.x, p.z)) - 0.036 * u
+	# Quintic smootherstep gives zero-slope tangent at road edge (no hard crease!) and gentle hillside roll
+	var s := u * u * u * (u * (u * 6.0 - 15.0) + 10.0)
+	var undul := (0.065 * sin(p.x * 0.92 + p.z * 0.78) + 0.035 * cos(p.x * 1.85 - p.z * 1.35)) * sin(u * PI)
+	p.y = lerpf(inner.y, bed, s) + undul
+	return p
 
 func _shoulder_foot(inner: Vector3, outward: Vector3) -> Vector3:
 	var bed := float(sample_terrain.call(inner.x, inner.z))

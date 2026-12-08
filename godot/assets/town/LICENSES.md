@@ -14,3 +14,8 @@ The lighthouse, quay, clinker dinghy and original dimensions come from the owner
 - The verge grass and track maps reuse the existing A8 and G08 assets. The town layout limits the inherited Pelican Light tower removal to the playable town. The G10 standalone and source remain the frozen historical references.
 
 - G11-B.1 的 `scenes/assets/coastal_roof_boarding.tscn` 为项目自制的屋顶木铺板。材质复用同一模块 GLB 内的 Northlight `Dark roof oak` 色图与法线，不另行打包纹理。
+
+## SEA-ART-A02 · Scene Entity & Coastal Flora/Rock Assets (CC0-1.0)
+
+- `coast_assets_a02_cc0.glb` (149.2 KiB, SHA-256 `7e3e2f95c58a2a9c5db7bf044de5afd8dcc9c6b6c0becef72c1616ac8af26744`): 100% project-original procedural/sculpted CC0-1.0 Blender 5.3.0 meshes (`CoastMarramGrass_Tall`, `CoastFescue_Tuft`, `CoastRosemaryScrub`, `CoastSeaThrift`, `CoastLimestone_OutcropA`, `CoastLimestone_OutcropB`, `CoastCobble_Cluster`, `CoastDriftwood_Log`), deterministically reproducible via `/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/build_sea_art_a02_assets.py` (script SHA-256 `e657a3b4f477d89a9c27f31bde6b4a838bfeb3e79967cce5e15bbd3c60e7e7e3`).
+- Rock and driftwood surfaces reuse the already-audited CC0 Poly Haven `coast_land_rocks_01.jpg` / `-n.jpg`, `floor-c.webp` / `-n.webp`, and `g11a-coast-scans.glb` boulders documented above; vegetation uses pure vertex-color metadata (`coast_flora_a02.gdshader`, zero restricted textures).
