@@ -53,7 +53,12 @@ void fragment() {
 		vec2 sediment_uv = vec2(dot(world_point.xz, vec2(0.42, 0.21)),
 			dot(world_point.xz, vec2(-0.21, 0.42)));
 		float sediment = stone ? physical.r : texture(relief, sediment_uv).r;
-		float height = (mix(physical.r, sediment, 0.27) - 0.5) * (stone ? 0.115 : 0.048);
+		float sand_ripple = 0.0;
+		if (!stone && a01_art_weight > 0.001) {
+			float r_coord = world_point.x * 3.8 + world_point.z * 1.65 + sin(world_point.z * 0.55) * 1.4;
+			sand_ripple = (sin(r_coord) * 0.65 + sin(r_coord * 2.1 + 1.2) * 0.25) * 0.022 * a01_art_weight;
+		}
+		float height = (mix(physical.r, sediment, 0.27) - 0.5) * (stone ? 0.115 : 0.048) + sand_ripple;
 		vec3 dpdx = dFdx(VERTEX);
 		vec3 dpdy = dFdy(VERTEX);
 		vec3 n = normalize(NORMAL);
@@ -70,10 +75,18 @@ void fragment() {
 			* cos(world_point.z * 0.63 - world_point.x * 0.11);
 		base *= mix(vec3(0.78, 0.81, 0.80), vec3(1.08, 1.05, 1.00),
 			smoothstep(-0.70, 0.75, sorting + (sediment - 0.5) * 0.7));
+		if (a01_art_weight > 0.001) {
+			// Ground reef limestone with subtle marine olive-ochre biofilm & upward sunlit warmth vs crevice shadow
+			vec3 bio = stone
+				? mix(vec3(0.68, 0.74, 0.67), vec3(0.95, 0.91, 0.82), smoothstep(-0.15, 0.85, wn.y))
+				: mix(vec3(0.84, 0.90, 0.90), vec3(0.96, 0.94, 0.88), smoothstep(-0.4, 0.6, sorting));
+			base *= mix(vec3(1.0), bio, a01_art_weight);
+		}
 	}
 	// Native lights still supply the light energy and cast the rock shadows.
-	float contrast = recovered_optics ? (stone ? 0.73 : 0.86) : 0.0;
-	ALBEDO = base * reef_water_transmission(world_point) * (0.96 + focus * contrast);
+	float base_light = mix(0.96, stone ? 0.84 : 0.80, a01_art_weight);
+	float contrast = recovered_optics ? (stone ? mix(0.73, 1.05, a01_art_weight) : mix(0.86, 1.32, a01_art_weight)) : 0.0;
+	ALBEDO = base * reef_water_transmission(world_point) * (base_light + focus * contrast);
 	ROUGHNESS = roughness;
 	SPECULAR = 0.24;
 }

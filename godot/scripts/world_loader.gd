@@ -45,6 +45,9 @@ var dive_experience: Node3D = null
 var g28_wreck_interior_enabled := false
 const WreckInteriorScript = preload("res://scripts/wreck_interior_g28.gd")
 var wreck_interior: Node3D = null
+var sea_art_a01_enabled := false
+const SeaArtA01Script = preload("res://scripts/sea_art_a01.gd")
+var sea_art_a01: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -96,6 +99,9 @@ func clear_all() -> void:
 	if wreck_interior != null and is_instance_valid(wreck_interior):
 		wreck_interior.stop_for_exit()
 	wreck_interior = null
+	if sea_art_a01 != null and is_instance_valid(sea_art_a01):
+		sea_art_a01.stop_for_exit()
+	sea_art_a01 = null
 	space_budget = null
 	town = null
 	cottage_ocean_material = null
@@ -235,6 +241,11 @@ func mount_town() -> Dictionary:
 		wreck_interior.name = "G28WreckInterior"
 		add_child(wreck_interior)
 		wreck_interior.setup(self)
+	if sea_art_a01_enabled:
+		sea_art_a01 = SeaArtA01Script.new()
+		sea_art_a01.name = "SeaArtA01"
+		add_child(sea_art_a01)
+		sea_art_a01.setup(self)
 	return cottage
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:

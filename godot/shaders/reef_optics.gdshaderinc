@@ -4,6 +4,8 @@ uniform sampler2D focus_atlas : filter_linear, repeat_disable;
 uniform float waterline = 0.034;
 uniform float solar_weight = 1.0;
 uniform vec3 sun_direction = vec3(0.49, 0.59, 0.63);
+// SEA-ART-A01 opt-in shallow-reef optical depth & caustic richness (0.0 when OFF; deep 26m wreck preserved!)
+uniform float a01_art_weight = 0.0;
 
 float reef_focus_frame(vec2 footprint, float frame) {
 	vec2 tile = vec2(mod(frame, 8.0), floor(frame / 8.0));
@@ -34,12 +36,33 @@ float reef_sunlight(vec3 point, vec3 normal) {
 	// Defocus with depth; distant and steep surfaces receive the wider,
 	// lower-contrast part of the footprint instead of a full-bright grid.
 	float defocus = exp(-depth * 0.081);
-	return smoothstep(0.34, 0.79, focus) * resolved * defocus * angular * solar_weight;
+	float base_caustic = smoothstep(0.34, 0.79, focus) * resolved * defocus * angular * solar_weight;
+	if (a01_art_weight > 0.001) {
+		// Richer dual-scale sunlit caustics in shallow water (0..10m), fading cleanly into 26m deep wreck darkness
+		vec2 uv2 = mat2(vec2(0.74, -0.67), vec2(0.67, 0.74)) * footprint * 0.165;
+		float frame2 = mod(TIME * (48.0 / 6.3) + 17.0, 48.0);
+		float a2 = floor(frame2);
+		float focus2 = mix(reef_focus_frame(uv2, a2), reef_focus_frame(uv2, mod(a2 + 1.0, 48.0)), fract(frame2));
+		float combined = clamp(focus * 0.72 + focus2 * 0.46, 0.0, 1.0);
+		float shallow_defocus = exp(-depth * 0.095);
+		float rich_caustic = smoothstep(0.24, 0.72, combined) * resolved * shallow_defocus * angular * solar_weight;
+		float shallow_band = 1.0 - smoothstep(10.0, 21.0, depth);
+		return mix(base_caustic, max(base_caustic, rich_caustic * 1.65), a01_art_weight * shallow_band);
+	}
+	return base_caustic;
 }
 
 vec3 reef_water_transmission(vec3 point) {
-	float downwelling_path = max(waterline - point.y, 0.0) / max(reef_refracted_sun().y, 0.75);
+	float depth = max(waterline - point.y, 0.0);
+	float downwelling_path = depth / max(reef_refracted_sun().y, 0.75);
 	vec3 daylight = exp(-downwelling_path * vec3(0.032, 0.017, 0.010));
+	if (a01_art_weight > 0.001) {
+		// Realistic shallow-water red attenuation so 2..9m sand & rocks sit naturally INSIDE aquamarine water
+		// instead of looking like dry beach props, while converging smoothly by 22..26m deep wreck water!
+		float shallow_band = 1.0 - smoothstep(11.0, 22.0, depth);
+		vec3 a01_daylight = exp(-downwelling_path * vec3(0.185, 0.052, 0.025)) * vec3(0.78, 0.96, 1.04);
+		daylight = mix(daylight, a01_daylight, a01_art_weight * shallow_band);
+	}
 	// The headlamp is already below the surface. Its direct light must
 	// not be attenuated by the full depth of the target a second time.
 	return mix(vec3(1.0), daylight, smoothstep(0.0, 0.25, solar_weight));

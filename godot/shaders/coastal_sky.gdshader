@@ -12,6 +12,8 @@ uniform vec3 cloud_shadow_color = vec3(0.56, 0.65, 0.76);
 uniform vec3 horizon_haze_color = vec3(0.76, 0.83, 0.88);
 uniform float horizon_haze_strength = 0.34;
 uniform float sky_energy = 1.0;
+// SEA-ART-A01 opt-in daytime coastal azure clarity (0.0 when OFF or overcast/night)
+uniform float a01_art_weight = 0.0;
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -49,6 +51,22 @@ void sky() {
 	// Soft horizon atmospheric mist for sea-sky cohesion
 	float up = clamp(dir.y, 0.0, 1.0);
 	float horiz = pow(1.0 - up, 5.0);
+	if (a01_art_weight > 0.001) {
+		// Lift muted steel-grey daytime EXR toward crisp sunlit Pacific/Mediterranean coastal azure
+		vec3 sdir_a = normalize(sun_direction);
+		float sun_dot = max(dot(dir, sdir_a), 0.0);
+		vec3 azure_zenith = vec3(0.038, 0.24, 0.68);
+		vec3 azure_mid = vec3(0.14, 0.48, 0.86);
+		vec3 azure_horiz = vec3(0.56, 0.82, 0.94);
+		vec3 ideal_sky = mix(azure_mid, azure_zenith, smoothstep(0.06, 0.58, up));
+		ideal_sky = mix(ideal_sky, azure_horiz, pow(1.0 - up, 3.6));
+		// Warm sunlit atmospheric Mie glow around sun azimuth
+		ideal_sky += vec3(1.0, 0.93, 0.78) * pow(sun_dot, 8.0) * 0.26;
+		ideal_sky += vec3(1.0, 0.97, 0.88) * pow(sun_dot, 64.0) * 0.52;
+		float lum = max(dot(base_col, vec3(0.299, 0.587, 0.114)), 0.12);
+		vec3 lifted = mix(base_col, ideal_sky * clamp(lum * 1.42, 0.78, 1.38), 0.88 * a01_art_weight);
+		base_col = mix(base_col, lifted, smoothstep(-0.04, 0.05, dir.y));
+	}
 	vec3 col = mix(base_col, horizon_haze_color, horiz * horizon_haze_strength);
 
 	// Layered drifting coastal clouds above horizon

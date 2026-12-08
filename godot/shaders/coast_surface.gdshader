@@ -105,6 +105,9 @@ void fragment() {
 		turf = mix(turf, turf * 0.59 + warm_loam * 0.055, smoothstep(0.54, 0.78, macro_n + (micro_n - 0.5) * 0.18));
 
 		vec3 beach_sand = texture(sand_tile, p * 0.63).rgb * mix(vec3(0.95, 0.89, 0.78), vec3(0.88, 0.82, 0.72), micro_n * 0.45);
+		if (a01_art_weight > 0.001) {
+			beach_sand *= mix(vec3(1.0), vec3(1.07, 1.04, 0.96), a01_art_weight * (1.0 - rain_wetness));
+		}
 		vec3 gravel = texture(trail_tile, turn * 0.92).rgb * vec3(0.86, 0.82, 0.75);
 		vec3 rock_soil = texture(trail_tile, turn * 0.58 + vec2(3.1, 1.9)).rgb * vec3(0.66, 0.61, 0.54);
 
@@ -140,8 +143,9 @@ void fragment() {
 		float wet_edge = 0.12 + 0.072 * sin(p.y * 0.85 + TIME * 1.44);
 		float shore_wet = 1.0 - smoothstep(wet_edge, wet_edge + 0.56, h_above);
 		wet = clamp(max(shore_wet, rain_wetness * 0.78), 0.0, 1.0);
-		dry_col *= mix(1.0, 0.54, wet);
-		dry_rough = mix(mix(0.93, 0.84, beach_band), 0.43, wet);
+		dry_col *= mix(1.0, mix(0.54, 0.50, a01_art_weight * shore_wet), wet);
+		float swash_gloss = shore_wet * a01_art_weight * (1.0 - rain_wetness * 0.5);
+		dry_rough = mix(mix(mix(0.93, 0.84, beach_band), 0.43, wet), 0.19, swash_gloss);
 	}
 
 	// --- 2. Underwater Reef Canyon materials (skipped on fully dry land where sub_w <= 0.001) ---
@@ -171,7 +175,18 @@ void fragment() {
 		uw_base *= mix(vec3(0.78, 0.81, 0.80), vec3(1.08, 1.05, 1.00),
 			smoothstep(-0.70, 0.75, sorting + (uw_sed - 0.5) * 0.7));
 
-		uw_h = mix((mix(uw_sand_rel.r, uw_sed, 0.27) - 0.5) * 0.048, (uw_stone_rel.r - 0.5) * 0.115, uw_rock_w);
+		float sand_ripple = 0.0;
+		if (a01_art_weight > 0.001) {
+			// Gentle current-sculpted shallow sand ripples + subtle calcareous reef sediment variety
+			float r_coord = world_point.x * 3.8 + world_point.z * 1.65 + sin(world_point.z * 0.55) * 1.4;
+			sand_ripple = (sin(r_coord) * 0.65 + sin(r_coord * 2.1 + 1.2) * 0.25) * 0.022 * (1.0 - uw_rock_w) * a01_art_weight;
+			// Soften dry-sand brightness slightly & tint limestone ledges with natural marine olive-ochre biofilm
+			vec3 sand_tone = mix(vec3(0.84, 0.90, 0.90), vec3(0.96, 0.94, 0.88), smoothstep(-0.4, 0.6, sorting));
+			vec3 rock_bio = mix(vec3(0.74, 0.78, 0.70), vec3(0.92, 0.88, 0.80), clamp(wn.y, 0.0, 1.0));
+			uw_base *= mix(vec3(1.0), mix(sand_tone, rock_bio, uw_rock_w), a01_art_weight);
+		}
+
+		uw_h = mix((mix(uw_sand_rel.r, uw_sed, 0.27) - 0.5) * 0.048 + sand_ripple, (uw_stone_rel.r - 0.5) * 0.115, uw_rock_w);
 		uw_rough = mix(mix(0.71, 0.94, uw_sand_rel.g), mix(0.54, 0.92, uw_stone_rel.g), uw_rock_w);
 	}
 
@@ -191,9 +206,10 @@ void fragment() {
 	vec3 base_albedo = mix(dry_col, uw_base, sub_w);
 	float focus = sub_w > 0.001 ? reef_sunlight(world_point, wn) : 0.0;
 	vec3 trans = mix(vec3(1.0), reef_water_transmission(world_point), sub_w);
-	float contrast = mix(0.0, mix(0.86, 0.73, uw_rock_w), sub_w);
+	float base_light = mix(0.96, mix(0.80, 0.84, uw_rock_w), a01_art_weight * sub_w);
+	float contrast = mix(0.0, mix(mix(0.86, 1.32, a01_art_weight), mix(0.73, 1.05, a01_art_weight), uw_rock_w), sub_w);
 
-	ALBEDO = base_albedo * trans * (0.96 + focus * contrast);
+	ALBEDO = base_albedo * trans * (base_light + focus * contrast);
 	ROUGHNESS = mix(dry_rough, uw_rough, sub_w);
-	SPECULAR = mix(mix(0.30, 0.45, wet), 0.24, sub_w);
+	SPECULAR = mix(mix(0.30, mix(0.45, 0.64, a01_art_weight), wet), 0.24, sub_w);
 }

@@ -1,18 +1,60 @@
 {
-  "task": "SEA-01-INTEGRATION-QA",
-  "revision": "SEA-01-PF2.0-L3-QA",
-  "status": "PARTIAL_PASS",
-  "role": "independent_qa",
+  "task": "SEA-ART-A01-VISUAL-QUALITY-PRODUCTION",
+  "revision": "SEA-ART-A01-PF2.0-L1-DEV",
+  "status": "READY_FOR_REVIEW",
+  "role": "development",
   "productionGate": "HOLD",
-  "branch": "qa/sea-01",
-  "sourceCommit": "a2363b72a8983e95b9ca6d763bfda80725325e67",
-  "baselineLocal": "1a89202499cd548977a703e7f5546cd7b7402366",
+  "branch": "sea-art/a01-visual-quality",
+  "sourceCommit": "d1d88ef76fdfa3faeda40d1f07e0881d09fba9d1",
+  "baselineLocal": "c4cfc6be70ff2057501dc5c542a439369180f251",
   "baselineProductionSource": "a2363b72a8983e95b9ca6d763bfda80725325e67",
-  "baselinePublicSnapshot": "5b1ba5bbf4c0e9c979479505f848a0a7f50d9999",
-  "resume": "handoff/SEA-01_RESUME.md",
+  "baselinePublicSnapshot": "18400ae011428c71879fe1066561a203523d5afd",
+  "docsCalibrationCheckpoint": "5fefe65396d433f2f37b5bf718a466e8298d4867",
+  "resume": "handoff/SEA-ART-A01_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080",
-  "playtestOptIn": "D=$(mktemp -d /tmp/sea01.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --g10-qa-slot \"$D/slot.json\"",
-  "playtestFallback": "D=$(mktemp -d /tmp/g27.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g10-qa-slot \"$D/slot.json\"",
+  "playtestOptIn": "D=$(mktemp -d /tmp/a01.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --g10-qa-slot \"$D/slot.json\"",
+  "playtestFallback": "D=$(mktemp -d /tmp/g28.XXXXXX); /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --g10-qa-slot \"$D/slot.json\"",
+  "seaArtA01": {
+    "optInFlag": "--sea-art-a01",
+    "devGate": "PASS",
+    "qaLevel": "L1",
+    "sharedShaderRiskFlaggedForL2Review": true,
+    "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "newExternalBinaryAssets": 0,
+    "cameraEvidenceContract": "REAL_PLAYER_CAMERA_ONLY",
+    "nativeConchHarvestPass": true,
+    "berthReachablePass": true,
+    "nightProtectionZeroWeightPass": true,
+    "g28FallbackPass": true,
+    "g18DefaultIsolationPass": true,
+    "shortPerfObservationsNotFormal30sQA": {
+      "a01_coast_cove_walk": {"seconds": 12.02, "frames": 716, "fps": 59.59, "p95Ms": 19.538, "p99Ms": 24.645, "maxMs": 39.186, "avgDrawCalls": 199.1, "oceanA01Weight": 1.0, "pass": true},
+      "a01_shallow_reef_dive": {"seconds": 12.0, "frames": 720, "fps": 59.99, "p95Ms": 18.261, "p99Ms": 20.34, "maxMs": 23.983, "avgDrawCalls": 417.5, "oceanA01Weight": 1.0, "pass": true},
+      "a01_rain_night_cottage": {"seconds": 12.02, "frames": 663, "fps": 55.18, "p95Ms": 20.136, "p99Ms": 21.319, "maxMs": 22.779, "avgDrawCalls": 753.0, "oceanA01Weight": 0.0, "pass": true}
+    },
+    "screenshots": [
+      "handoff/screenshots/sea-art-a01/ab_01_private_coast_before_after.jpg",
+      "handoff/screenshots/sea-art-a01/ab_02_shallow_reef_before_after.jpg",
+      "handoff/screenshots/sea-art-a01/after_01_coast_cove_native.jpg",
+      "handoff/screenshots/sea-art-a01/after_02_shallow_reef_native.jpg",
+      "handoff/screenshots/sea-art-a01/after_03_rain_night_cottage_protect_native.jpg"
+    ],
+    "evidence": {
+      "devVerify": "handoff/evidence/sea-art-a01/dev_verify_summary.json",
+      "fallbackG28": "handoff/evidence/sea-art-a01/fallback_g28.json",
+      "isolationG18": "handoff/evidence/sea-art-a01/isolation_g18.json",
+      "abBeforeMeta": "handoff/evidence/sea-art-a01/ab_before_meta.json",
+      "abAfterMeta": "handoff/evidence/sea-art-a01/ab_after_meta.json",
+      "coastFramesGz": "handoff/evidence/sea-art-a01/a01_coast_cove_walk.json.gz",
+      "reefFramesGz": "handoff/evidence/sea-art-a01/a01_shallow_reef_dive.json.gz",
+      "nightFramesGz": "handoff/evidence/sea-art-a01/a01_rain_night_cottage.json.gz"
+    },
+    "humanAudioVisual": "NOT_RUN",
+    "windowsAndNativeScale": "NOT_RUN"
+  },
   "buildingCounts": {
     "effective": 26,
     "new": 23,
@@ -1013,7 +1055,7 @@
     "pf2Gates": {
       "QA_LEVEL": "L3",
       "QA_STATUS": "PARTIAL_PASS",
-      "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+      "ENGINEERING_GATE": "PARTIAL_CLOSED",
       "PRODUCT_GATE": "HOLD",
       "PRODUCTION_GATE": "HOLD"
     },
@@ -1057,10 +1099,11 @@
           ],
           "returnsCompletedWithin14s": 0,
           "blocking": false
-        }
+        },
+        "gardenEelsReemergedInFormalPerf": true
       },
       "SEA-01-C": {
-        "status": "PASS",
+        "status": "PARTIAL (Formal 3x30s PASS; Finite Lifecycle PARTIAL)",
         "formal3x30s": {
           "reefDive": {
             "pass": true,
@@ -1103,11 +1146,22 @@
           "peakVramMbToReturn": "2309.6 -> 2307.9",
           "coldBaselineTiles": 63,
           "allG25ToG28SuspendedOnReturn": true,
-          "caveat": "Short single depart-and-return sample; does not prove absence of long-term leaks; cold 63-tile spawn vs 255-tile steady ring noted."
+          "caveat": "Short single depart-and-return sample; does not prove absence of long-term leaks; cold 63-tile spawn vs 255-tile steady ring noted.",
+          "status": "PARTIAL",
+          "rawJsonPass": false,
+          "coldVsReturnedNonEquivalent": true,
+          "fixturePositionDriven": true,
+          "deltasColdToReturned": {
+            "nodes": 289,
+            "staticMemMb": 16.92,
+            "vramMb": 11.3,
+            "resourceCount": 0,
+            "streamReleases": 119
+          }
         }
       },
       "SEA-01-D": {
-        "status": "PASS",
+        "status": "PARTIAL (Representative Fixture Contracts PASS; Real Voyage F5 Exact Reload NOT_RUN)",
         "f5SaveProc1": true,
         "f9ReloadG28Proc2": {
           "ok": true,
@@ -1129,7 +1183,8 @@
           "ok": true,
           "allCandidatesOff": true,
           "rejectedIncompatibleLayout": true
-        }
+        },
+        "fixtureCaveat": "qa_save_and_fallback.gd f5-save-g28 used direct position/water/collect_renewable fixture rather than SEA-01-A voyage F5 file; F9 recorded boat [17.26,-23.8] empty cargo vs A returned [17.92,-23.81]; real voyage F5 exact cross-process reload deferred to next save-touching change."
       }
     },
     "screenshots": [
@@ -1159,6 +1214,9 @@
       "Windows runtime & native 100% render scale",
       "Long-duration multi-trip memory soak & exhaustive species state matrix",
       "SEA-ART visual quality production (deferred until external review & owner approval)"
-    ]
+    ],
+    "ownerApprovedPartialClose": true,
+    "finalLocalHead": "c4cfc6be70ff2057501dc5c542a439369180f251",
+    "publicSnapshot": "18400ae011428c71879fe1066561a203523d5afd"
   }
 }

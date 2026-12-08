@@ -1,0 +1,101 @@
+{
+  "a01Enabled": true,
+  "camera": "REAL_PLAYER_CAMERA_ONLY (player.camera with live WorldEnvironment & underwater_env)",
+  "fov": 59.0,
+  "output": "(1280, 720)",
+  "quality": "medium",
+  "scale": 0.77,
+  "shots": [
+    {
+      "eye": [
+        -3.59999990463257,
+        4.15000009536743,
+        3.79999995231628
+      ],
+      "file": "after_final_01_cottage_sea_view.jpg",
+      "id": "01_cottage_sea_view",
+      "look": [
+        24.0,
+        0.25,
+        7.19999980926514
+      ],
+      "ok": true,
+      "submerged": false,
+      "underwaterEnvActive": false,
+      "weather": "day"
+    },
+    {
+      "eye": [
+        0.400000005960464,
+        2.25,
+        9.80000019073486
+      ],
+      "file": "after_final_02_shore_water_foam.jpg",
+      "id": "02_shore_water_foam",
+      "look": [
+        21.0,
+        -0.150000005960464,
+        -1.79999995231628
+      ],
+      "ok": true,
+      "submerged": false,
+      "underwaterEnvActive": false,
+      "weather": "day"
+    },
+    {
+      "eye": [
+        36.4000015258789,
+        -2.54999995231628,
+        8.19999980926514
+      ],
+      "file": "after_final_03_shallow_reef_closeup.jpg",
+      "id": "03_shallow_reef_closeup",
+      "look": [
+        41.7999992370605,
+        -3.54999995231628,
+        6.59999990463257
+      ],
+      "ok": true,
+      "submerged": true,
+      "underwaterEnvActive": true,
+      "weather": "day"
+    },
+    {
+      "eye": [
+        37.5999984741211,
+        -2.15000009536743,
+        11.3999996185303
+      ],
+      "file": "after_final_04_reef_depth_overview.jpg",
+      "id": "04_reef_depth_overview",
+      "look": [
+        48.7999992370605,
+        -4.09999990463257,
+        14.0
+      ],
+      "ok": true,
+      "submerged": true,
+      "underwaterEnvActive": true,
+      "weather": "day"
+    },
+    {
+      "eye": [
+        -5.05000019073486,
+        4.25,
+        -0.850000023841858
+      ],
+      "file": "after_final_05_rain_night_cottage_protect.jpg",
+      "id": "05_rain_night_cottage_protect",
+      "look": [
+        6.5,
+        3.45000004768372,
+        2.20000004768372
+      ],
+      "ok": true,
+      "submerged": false,
+      "underwaterEnvActive": false,
+      "weather": "night"
+    }
+  ],
+  "tag": "after_final"
+}

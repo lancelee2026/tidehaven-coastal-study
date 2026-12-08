@@ -38,7 +38,14 @@ void fragment() {
 	vec3 trans = mix(vec3(1.0), reef_water_transmission(world_point), sub);
 	vec3 n = normalize(world_normal);
 	float caustic = reef_sunlight(world_point, n) * sub;
-	ALBEDO = base * trans * (1.0 + caustic * 0.48);
-	ROUGHNESS = roughness_val;
-	SPECULAR = specular_val;
+	if (a01_art_weight > 0.001) {
+		// Living fish counter-shading + wet iridescent scale Fresnel sheen
+		float up_shade = mix(0.76, 1.05, clamp(n.y * 0.5 + 0.5, 0.0, 1.0));
+		vec3 view_dir = normalize((INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz - world_point);
+		float rim = pow(1.0 - max(dot(n, view_dir), 0.0), 3.0);
+		base = base * up_shade + vec3(0.08, 0.22, 0.28) * rim * 0.35 * a01_art_weight;
+	}
+	ALBEDO = base * trans * (1.0 + caustic * mix(0.48, 0.66, a01_art_weight));
+	ROUGHNESS = mix(roughness_val, 0.28, a01_art_weight);
+	SPECULAR = mix(specular_val, 0.60, a01_art_weight);
 }

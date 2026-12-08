@@ -50,6 +50,7 @@ var fixture_emissive_mats: Array = [] # [{mat: StandardMaterial3D, nightEnergy: 
 var refl_probes: Array = []  # [ReflectionProbe]
 var voxel_gis: Array = []    # [VoxelGI]
 var fixtures_enabled: bool = true
+var sea_art_a01_enabled: bool = false
 var _probe_refresh_frames: int = 0
 var _base_sun_dir: Vector3 = Vector3(0.49, 0.59, 0.63).normalized()
 
@@ -349,6 +350,29 @@ func _sync_fixed_lights() -> void:
 			mat.emission_enabled = lamps_on
 			mat.emission_energy_multiplier = float(em["nightEnergy"]) * fix_scale if lamps_on else 0.0
 
+func set_sea_art_a01_enabled(enabled: bool) -> void:
+	sea_art_a01_enabled = enabled
+	if sky_mats.has("day"):
+		var day_sky: Sky = sky_mats["day"]
+		var sm: ShaderMaterial = day_sky.sky_material as ShaderMaterial
+		if sm != null:
+			if sea_art_a01_enabled:
+				sm.set_shader_parameter("a01_art_weight", 1.0)
+				sm.set_shader_parameter("cloud_coverage", 0.32)
+				sm.set_shader_parameter("cloud_density", 0.82)
+				sm.set_shader_parameter("cloud_lit_color", Color(1.38, 1.35, 1.28))
+				sm.set_shader_parameter("cloud_shadow_color", Color(0.46, 0.68, 0.88))
+				sm.set_shader_parameter("horizon_haze_color", Color(0.56, 0.82, 0.94))
+				sm.set_shader_parameter("horizon_haze_strength", 0.15)
+			else:
+				sm.set_shader_parameter("a01_art_weight", 0.0)
+				sm.set_shader_parameter("cloud_coverage", 0.53)
+				sm.set_shader_parameter("cloud_density", 0.91)
+				sm.set_shader_parameter("cloud_lit_color", Color(1.28, 1.23, 1.16))
+				sm.set_shader_parameter("cloud_shadow_color", Color(0.52, 0.61, 0.73))
+				sm.set_shader_parameter("horizon_haze_color", Color(0.75, 0.83, 0.89))
+				sm.set_shader_parameter("horizon_haze_strength", 0.30)
+
 func set_weather(mode_id: String) -> void:
 	assert(env_presets["modes"].has(mode_id), "Unknown weather: " + mode_id)
 	current_weather = mode_id
@@ -360,18 +384,18 @@ func set_weather(mode_id: String) -> void:
 	env_res.sky = sky_mats[mode_id]
 	cam_attrs.auto_exposure_max_sensitivity = 270.0 if mode_id == "day" else 325.0
 	if mode_id == "day":
-		env_res.background_energy_multiplier = 0.83
+		env_res.background_energy_multiplier = 0.88 if sea_art_a01_enabled else 0.83
 		env_res.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 		env_res.ambient_light_sky_contribution = 0.88
 		env_res.ambient_light_energy = 1.24
 		env_res.sdfgi_read_sky_light = true
 		env_res.sdfgi_energy = 1.65
-		env_res.fog_density = 0.0018
+		env_res.fog_density = 0.0014 if sea_art_a01_enabled else 0.0018
 		env_res.fog_sky_affect = 0.12
-		env_res.fog_light_color = Color(0.64, 0.75, 0.82)
-		env_res.fog_light_energy = 0.75
+		env_res.fog_light_color = Color(0.68, 0.84, 0.92) if sea_art_a01_enabled else Color(0.64, 0.75, 0.82)
+		env_res.fog_light_energy = 0.82 if sea_art_a01_enabled else 0.75
 		sun_light.light_energy = max(0.05, sun_mag * SUN_ENERGY_SCALE)
-		sun_light.light_color = Color(1.0, 0.95, 0.88)
+		sun_light.light_color = Color(1.0, 0.955, 0.865) if sea_art_a01_enabled else Color(1.0, 0.95, 0.88)
 		sun_light.light_angular_distance = 0.65
 		sun_light.shadow_enabled = true
 	elif mode_id == "overcast":
@@ -423,13 +447,14 @@ func set_weather(mode_id: String) -> void:
 				sm.set_shader_parameter("swell", 0.92)
 				sm.set_shader_parameter("storm", 0.0)
 				sm.set_shader_parameter("sunlight", 1.0)
-				sm.set_shader_parameter("sea_roughness", 0.075)
+				sm.set_shader_parameter("sea_roughness", 0.070 if sea_art_a01_enabled else 0.075)
 				sm.set_shader_parameter("wind", Vector2(-0.55, 0.22))
-				sm.set_shader_parameter("sky_zenith", Vector3(0.18, 0.39, 0.64))
-				sm.set_shader_parameter("sky_horizon", Vector3(0.64, 0.76, 0.82))
-				sm.set_shader_parameter("sun_color", Vector3(1.0, 0.92, 0.78))
-				sm.set_shader_parameter("fog_color", Vector3(0.58, 0.71, 0.78))
-				sm.set_shader_parameter("fog_extinction", 0.0038)
+				sm.set_shader_parameter("sky_zenith", Vector3(0.045, 0.28, 0.72) if sea_art_a01_enabled else Vector3(0.18, 0.39, 0.64))
+				sm.set_shader_parameter("sky_horizon", Vector3(0.46, 0.76, 0.90) if sea_art_a01_enabled else Vector3(0.64, 0.76, 0.82))
+				sm.set_shader_parameter("sun_color", Vector3(1.0, 0.93, 0.78) if sea_art_a01_enabled else Vector3(1.0, 0.92, 0.78))
+				sm.set_shader_parameter("fog_color", Vector3(0.42, 0.72, 0.86) if sea_art_a01_enabled else Vector3(0.58, 0.71, 0.78))
+				sm.set_shader_parameter("fog_extinction", 0.0019 if sea_art_a01_enabled else 0.0038)
+				sm.set_shader_parameter("a01_art_weight", 1.0 if sea_art_a01_enabled else 0.0)
 			elif mode_id == "overcast":
 				sm.set_shader_parameter("swell", 1.18)
 				sm.set_shader_parameter("storm", 0.48)
@@ -441,6 +466,7 @@ func set_weather(mode_id: String) -> void:
 				sm.set_shader_parameter("sun_color", Vector3(0.82, 0.88, 0.92))
 				sm.set_shader_parameter("fog_color", Vector3(0.43, 0.50, 0.55))
 				sm.set_shader_parameter("fog_extinction", 0.0072)
+				sm.set_shader_parameter("a01_art_weight", 0.30 if sea_art_a01_enabled else 0.0)
 			else:
 				sm.set_shader_parameter("swell", 1.48)
 				sm.set_shader_parameter("storm", 1.0)
@@ -452,6 +478,7 @@ func set_weather(mode_id: String) -> void:
 				sm.set_shader_parameter("sun_color", Vector3(0.28, 0.42, 0.64))
 				sm.set_shader_parameter("fog_color", Vector3(0.008, 0.016, 0.028))
 				sm.set_shader_parameter("fog_extinction", 0.016)
+				sm.set_shader_parameter("a01_art_weight", 0.0)
 		elif ocean_mat is StandardMaterial3D:
 			var std: StandardMaterial3D = ocean_mat
 			if mode_id == "day":
@@ -463,9 +490,11 @@ func set_weather(mode_id: String) -> void:
 
 	# Couple coastal terrain wetness
 	var ground_wetness := 0.0 if mode_id == "day" else (0.42 if mode_id == "overcast" else 0.90)
+	var a01_terrain_w := 1.0 if (sea_art_a01_enabled and mode_id != "night") else 0.0
 	for material in terrain_mats:
 		if is_instance_valid(material):
 			material.set_shader_parameter("rain_wetness", ground_wetness)
+			material.set_shader_parameter("a01_art_weight", a01_terrain_w)
 
 	# Couple rain windows (ZERO streaks in day; subtle mist/drips in overcast; full storm beads+trails at night)
 	var rw_rain = 0.0 if mode_id == "day" else (0.38 if mode_id == "overcast" else 1.0)

@@ -1,3 +1,15 @@
+# SEA-ART-A01 · 海岸与浅礁视觉品质样板开发交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1`（共享着色器变更已如实披露供外审决定是否升 L2，不自动启动 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 外审与负责人签收**
+
+分支 `sea-art/a01-visual-quality`，工作树 `HS09-TE-G20`（从负责人批准技术 PARTIAL 收口的 `SEA-01` 冻结检查点 `c4cfc6be70ff2057501dc5c542a439369180f251` / 生产源码 `a2363b72` / 公开快照 `18400ae0` 接管；先行完成 SEA-01 口径补正纯文档检查点 `5fefe65396d433f2f37b5bf718a466e8298d4867`，未重跑 SEA-01 QA）。本轮实际生产源码提交 `d1d88ef76fdfa3faeda40d1f07e0881d09fba9d1`，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **两处实机品质样板（`--sea-art-a01`，零新增外部二进制资产）**：(1) **私人小屋自然海岸**：晴天天空提亮为清澈蔚蓝与暖白流云，海水升级近岸清澈浅滩透底（`0.06..1.55 m` 透见鹅卵石与沙床）→ 祖母绿/宝石蓝渐变、浪峰次表面散射与细锐波光，湿沙镜面反光，复用本地 `g11a-coast-scans.glb`（19 处嵌套岸岩与鹅卵石）及 `outdoors_a8.glb`（高潮线以上 40 处海边草、低灌、雏菊与薰衣草），保留小屋/泊位/赶海无阻挡与雨夜温暖小屋零变动（`a01_art_weight=0.0`）；(2) **浅礁生态与水下纵深**：增强 `0..11 m` 浅水红光吸收与双频动态焦散网并平滑收敛回 26 m 深水暗度，程序生成 6 段光滑弯曲海草替换硬折片状海草（+17 处岩脚海草与 30 处钙质碎石），为 24 处鲱鱼接入 `reef_optics` 银蓝着色消除泛白鱼体，升级珊瑚钙质微浮雕、热带鱼湿润光泽、海龟腹面落地着色及软圆形水下浮游微粒。[海岸 A/B 对照](screenshots/sea-art-a01/ab_01_private_coast_before_after.jpg) · [浅礁 A/B 对照](screenshots/sea-art-a01/ab_02_shallow_reef_before_after.jpg) · [阳光海湾单张](screenshots/sea-art-a01/after_01_coast_cove_native.jpg) · [浅礁单张](screenshots/sea-art-a01/after_02_shallow_reef_native.jpg) · [雨夜小屋保护](screenshots/sea-art-a01/after_03_rain_night_cottage_protect_native.jpg)
+- **L1 最小原生自测、短性能观察与回退隔离全通**：M4 Metal 1080p Medium FSR2 0.77（AC / `lowpowermode=0`）原生 `KEY_E` 实采 `reef_canyon_conch_01`（`0→1`）与私人泊位可达全通；三段 12 s 受影响短观察（明确非正式 30 s QA）：阳光海岸 **`59.59 FPS / P95 19.538 ms`**、浅礁全生态潜游 **`59.99 FPS / P95 18.261 ms`**、雨夜小屋保护 **`55.18 FPS / P95 20.136 ms`**（`oceanA01Weight=0.0`）；移除 `--sea-art-a01` 干净回退 G28（全权重 `0.000`），默认 G18 完全隔离，零存档污染。[开发验证报告](evidence/sea-art-a01/dev_verify_summary.json) · [G28 回退](evidence/sea-art-a01/fallback_g28.json) · [G18 隔离](evidence/sea-art-a01/isolation_g18.json)
+- **风险披露与未测项**：本轮改动共享着色器均受默认 `0.0` 开关门控，按 PF2.0 如实向外部评审披露供决定是否升 L2 定向 QA；冻结 `cottage_a87_phase1.glb` 前景坡坎折棱登记 `SEA-ART-A01-BERM-MESH`；负责人主观音画、正式 3×30 s QA、Windows 与原生分辨率保持 `NOT_RUN`；不自动启动独立 QA、A02、G29 或切换默认世界。[完整 A01 交接与试玩命令](SEA-ART-A01_RESUME.md)
+
+---
+
 # SEA-01 · 海洋体验阶段集成验收交接（G25–G28 里程碑 L3 独立 QA）
 
 **`QA_LEVEL: L3` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决**

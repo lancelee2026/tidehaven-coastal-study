@@ -79,8 +79,15 @@ void fragment() {
 	vec3 base = texture(albedo_tex, UV).rgb;
 	float sub = smoothstep(waterline + 0.06, waterline - 0.06, world_point.y);
 	vec3 trans = mix(vec3(1.0), reef_water_transmission(world_point), sub);
-	float caustic = reef_sunlight(world_point, normalize(world_normal)) * sub;
-	ALBEDO = base * trans * (1.0 + caustic * 0.46);
-	ROUGHNESS = roughness_val;
-	SPECULAR = specular_val;
+	vec3 n = normalize(world_normal);
+	float caustic = reef_sunlight(world_point, n) * sub;
+	if (a01_art_weight > 0.001) {
+		// Ground pale turtle belly with natural marine ambient tint & wet carapace depth
+		float up_ao = mix(0.46, 1.04, clamp(n.y * 0.5 + 0.5, 0.0, 1.0));
+		vec3 belly_tint = mix(vec3(0.62, 0.84, 0.90), vec3(1.0), smoothstep(-0.35, 0.25, n.y));
+		base *= mix(vec3(1.0), belly_tint * up_ao, a01_art_weight);
+	}
+	ALBEDO = base * trans * (1.0 + caustic * mix(0.46, 0.62, a01_art_weight));
+	ROUGHNESS = mix(roughness_val, 0.42, a01_art_weight);
+	SPECULAR = mix(specular_val, 0.44, a01_art_weight);
 }

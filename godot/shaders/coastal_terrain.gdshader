@@ -16,6 +16,8 @@ uniform sampler2D ground_light : filter_linear_mipmap, repeat_disable;
 uniform float rain_wetness = 0.0;
 uniform float has_base_map = 1.0;
 uniform float reef_seam_x = 10000.0;
+// SEA-ART-A01 opt-in warm coastal sand & glossy wet-sand swash sheen (0.0 when OFF)
+uniform float a01_art_weight = 0.0;
 
 varying vec3 v_world;
 varying vec3 v_wnormal;
@@ -75,6 +77,9 @@ void fragment() {
 	grass = mix(grass, grass * 0.59 + warm_loam * 0.055, smoothstep(0.54, 0.78, macro_n + (micro_n - 0.5) * 0.18));
 
 	vec3 sand = texture(sand_tile, p * 0.63).rgb * mix(vec3(0.95, 0.89, 0.78), vec3(0.88, 0.82, 0.72), micro_n * 0.45);
+	if (a01_art_weight > 0.001) {
+		sand *= mix(vec3(1.0), vec3(1.07, 1.04, 0.96), a01_art_weight * (1.0 - rain_wetness));
+	}
 	vec3 gravel = texture(trail_tile, turn * 0.92).rgb * vec3(0.86, 0.82, 0.75);
 	vec3 rock_soil = texture(trail_tile, turn * 0.58 + vec2(3.1, 1.9)).rgb * vec3(0.66, 0.61, 0.54);
 
@@ -94,7 +99,7 @@ void fragment() {
 	float wet_edge = 0.12 + 0.072 * sin(p.y * 0.85 + TIME * 1.44);
 	float shore_wet = 1.0 - smoothstep(wet_edge, wet_edge + 0.56, v_world.y);
 	float wet = clamp(max(shore_wet, rain_wetness * 0.78), 0.0, 1.0);
-	albedo *= mix(1.0, 0.54, wet);
+	albedo *= mix(1.0, mix(0.54, 0.50, a01_art_weight * shore_wet), wet);
 
 	// Contact AO from A8.7 ground-light.png
 	vec2 light_uv = clamp(vec2((v_world.x + 34.0) / 68.0, (-v_world.z + 38.0) / 109.0), vec2(0.0), vec2(1.0));
@@ -103,8 +108,9 @@ void fragment() {
 	ALBEDO = albedo;
 	AO = contact_ao;
 	AO_LIGHT_AFFECT = 0.48;
-	ROUGHNESS = mix(mix(0.93, 0.84, coast), 0.43, wet);
-	SPECULAR = mix(0.30, 0.45, wet);
+	float swash_gloss = shore_wet * a01_art_weight * (1.0 - rain_wetness * 0.5);
+	ROUGHNESS = mix(mix(mix(0.93, 0.84, coast), 0.43, wet), 0.19, swash_gloss);
+	SPECULAR = mix(mix(0.30, 0.45, wet), 0.68, swash_gloss);
 	NORMAL_MAP = texture(sand_normal, p * mix(1.05, 0.85, coast)).rgb;
 	NORMAL_MAP_DEPTH = mix(0.36, 0.62, max(coast, slope_rock)) * near;
 }

@@ -32,6 +32,8 @@ uniform vec3 fog_color = vec3(0.56, 0.69, 0.76);
 // TE-G24-COAST-LIFE opt-in localized nearshore surf & swash rhythm (OFF by default for full fallback compatibility)
 uniform bool g24_surf_enabled = false;
 uniform vec4 g24_cove_bounds = vec4(-14.0, -32.0, 26.0, 28.0);
+// SEA-ART-A01 opt-in jewel-like coastal optical polish (0.0 when OFF or rain-night!)
+uniform float a01_art_weight = 0.0;
 
 varying vec3 v_world;
 varying vec2 v_slope;
@@ -153,17 +155,34 @@ void fragment() {
 
 	// Beer-Lambert shallow turquoise to deep coastal teal absorption
 	float optical_path = max(depth, 0.0) / max(0.38, NoV);
-	vec3 shallow_col = mix(vec3(0.085, 0.245, 0.205), vec3(0.006, 0.016, 0.024), storm);
-	vec3 deep_col = mix(vec3(0.014, 0.095, 0.132), vec3(0.002, 0.007, 0.013), storm);
-	vec3 body = mix(deep_col, shallow_col, exp(-vec3(0.90, 0.59, 0.43) * optical_path));
+	float a01_day = a01_art_weight * (1.0 - storm);
+	vec3 shallow_base = mix(vec3(0.085, 0.245, 0.205), vec3(0.050, 0.44, 0.42), a01_day);
+	vec3 deep_base = mix(vec3(0.014, 0.095, 0.132), vec3(0.005, 0.092, 0.255), a01_day);
+	vec3 shallow_col = mix(shallow_base, vec3(0.006, 0.016, 0.024), storm);
+	vec3 deep_col = mix(deep_base, vec3(0.002, 0.007, 0.013), storm);
+	vec3 absorb = mix(vec3(0.90, 0.59, 0.43), vec3(0.70, 0.30, 0.21), a01_day);
+	vec3 body = mix(deep_col, shallow_col, exp(-absorb * optical_path));
 	body *= mix(0.90, 1.07, bands.b);
-	vec3 color = mix(body, reflection, clamp(fresnel * 1.05, 0.0, 0.95));
+	vec3 sdir = normalize(sun_direction);
+	if (a01_day > 0.001) {
+		// Sunlit jewel emerald/aquamarine subsurface scatter through sunlit nearshore & swell crests
+		float crest_sss = smoothstep(-0.02, 0.11, v_world.y - waterline_y) * (0.45 + 0.55 * pow(max(dot(view_dir, -sdir), 0.0), 3.0));
+		float shallow_glow = exp(-depth * 0.42) * max(sdir.y, 0.25);
+		body += vec3(0.03, 0.26, 0.24) * (crest_sss * 0.52 + shallow_glow * 0.22) * sunlight * a01_day;
+	}
+	float refl_mix = clamp(fresnel * mix(1.05, 0.74, a01_day), 0.0, mix(0.95, 0.84, a01_day));
+	vec3 color = mix(body, reflection, refl_mix);
 
 	// Bounded sun/moon glint lobe
-	vec3 sdir = normalize(sun_direction);
 	vec3 half_v = normalize(view_dir + sdir);
 	float lobe = pow(max(dot(nrm, half_v), 0.0), mix(132.0, 38.0, rough));
-	color += sun_color * sunlight * 0.58 * lobe * band_fade * max(0.0, dot(nrm, sdir));
+	float sun_ndotl = max(0.0, dot(nrm, sdir));
+	color += sun_color * sunlight * mix(0.58, 0.72, a01_day) * lobe * band_fade * sun_ndotl;
+	if (a01_day > 0.001) {
+		// Crisp sparkling sunlight facets dancing on nearshore ripples
+		float sparkle = pow(max(dot(nrm, half_v), 0.0), 260.0);
+		color += vec3(1.0, 0.96, 0.86) * sunlight * sparkle * 1.15 * detail * sun_ndotl * a01_day;
+	}
 
 	// Organic noise-broken shorebreak & swash lace foam (A7 + A8 shore refinement)
 	// Broader swell opens and closes patches of breaking water across the graded shore.
@@ -214,12 +233,12 @@ void fragment() {
 		}
 	}
 
-	vec3 foam_col = mix(vec3(0.76, 0.81, 0.80), vec3(0.14, 0.18, 0.21), storm);
+	vec3 foam_col = mix(mix(vec3(0.76, 0.81, 0.80), vec3(0.92, 0.96, 0.97), a01_day), vec3(0.14, 0.18, 0.21), storm);
 	float foam_cap = 0.82;
 	if (g24_local_mask > 0.0) {
-		vec3 g24_foam_col = mix(vec3(0.83, 0.87, 0.86), vec3(0.16, 0.20, 0.23), storm);
+		vec3 g24_foam_col = mix(mix(vec3(0.83, 0.87, 0.86), vec3(0.95, 0.98, 0.99), a01_day), vec3(0.16, 0.20, 0.23), storm);
 		foam_col = mix(foam_col, g24_foam_col, g24_local_mask);
-		foam_cap = mix(0.82, 0.86, g24_local_mask);
+		foam_cap = mix(0.82, mix(0.86, 0.88, a01_day), g24_local_mask);
 	}
 	color = mix(color, foam_col, min(foam_cap, foam));
 
@@ -232,10 +251,18 @@ void fragment() {
 	float sky_aperture = smoothstep(0.62, 0.73, opening);
 	vec3 aperture_ray = normalize(vec3(-view_dir.x, abs(view_dir.y), -view_dir.z));
 	vec3 internal_reflection = mix(vec3(0.014, 0.076, 0.095), vec3(0.049, 0.25, 0.28), bands.b * 0.65 + 0.20);
+	if (a01_day > 0.001) {
+		internal_reflection = mix(internal_reflection, mix(vec3(0.022, 0.14, 0.21), vec3(0.08, 0.42, 0.48), bands.b * 0.65 + 0.22), a01_day);
+	}
 	vec3 under_color = mix(internal_reflection, eval_sky_radiance(aperture_ray, 4.2), sky_aperture * 0.80);
 	color = mix(color, under_color * mix(0.85, 0.29, storm), below * step(5.0, cam_w.x));
 	float shore_alpha = smoothstep(0.004, 0.14, depth);
-	float reef_transparency = mix(1.0, 0.77, smoothstep(reef_seam_x, reef_seam_x + 12.0, v_world.x));
+	if (a01_day > 0.001) {
+		// Crystal-clear shallow edge letting sunlit sand & tidal pebbles show clearly through ankle-to-waist water
+		float clear_shallow = smoothstep(0.004, 0.07, depth) * mix(0.36, 0.96, smoothstep(0.06, 1.55, depth));
+		shore_alpha = mix(shore_alpha, clear_shallow, a01_day);
+	}
+	float reef_transparency = mix(1.0, mix(0.77, 0.74, a01_day), smoothstep(reef_seam_x, reef_seam_x + 12.0, v_world.x));
 	ALPHA = clamp(max(shore_alpha * reef_transparency, foam * 0.90), 0.0, 0.97);
 	ALBEDO = color;
 }

@@ -1,0 +1,82 @@
+{
+  "allPass": true,
+  "checks": {
+    "a01Mounted": true,
+    "a01Summary": {
+      "coastFoliage": 40,
+      "coastRocks": 19,
+      "herringMaterialsUpgraded": 24,
+      "motesActive": false,
+      "reefRubble": 30,
+      "seagrassEdgeTufts": 17,
+      "seagrassSwapped": true
+    },
+    "berthReachable": {
+      "berth": [
+        17.2600002288818,
+        -0.0120000001043081,
+        -23.7999992370605
+      ],
+      "pass": true
+    },
+    "conchHarvest": {
+      "after": 1,
+      "before": 0,
+      "id": "reef_canyon_conch_01",
+      "pass": true
+    },
+    "dayOceanWeight": 1.0,
+    "reefWaterA01": true
+  },
+  "gpu": "Apple M4 (Apple9)",
+  "nightProtectionZeroWeight": true,
+  "output": "(1920, 1080)",
+  "qaLevel": "L1_DEV_SELF_TEST_AND_SHORT_OBSERVATION_ONLY",
+  "quality": "medium",
+  "shortPerfObservations": [
+    {
+      "avgDrawCalls": 199.1,
+      "durationSec": 12.02,
+      "fps": 59.59,
+      "frames": 716,
+      "gzipFile": "a01_coast_cove_walk.json.gz",
+      "maxMs": 39.186,
+      "oceanA01Weight": 1.0,
+      "p95Ms": 19.538,
+      "p99Ms": 24.645,
+      "pass": true,
+      "slice": "a01_coast_cove_walk",
+      "weather": "day"
+    },
+    {
+      "avgDrawCalls": 417.5,
+      "durationSec": 12.0,
+      "fps": 59.99,
+      "frames": 720,
+      "gzipFile": "a01_shallow_reef_dive.json.gz",
+      "maxMs": 23.983,
+      "oceanA01Weight": 1.0,
+      "p95Ms": 18.261,
+      "p99Ms": 20.34,
+      "pass": true,
+      "slice": "a01_shallow_reef_dive",
+      "weather": "day"
+    },
+    {
+      "avgDrawCalls": 753.0,
+      "durationSec": 12.02,
+      "fps": 55.18,
+      "frames": 663,
+      "gzipFile": "a01_rain_night_cottage.json.gz",
+      "maxMs": 22.779,
+      "oceanA01Weight": 0.0,
+      "p95Ms": 20.136,
+      "p99Ms": 21.319,
+      "pass": true,
+      "slice": "a01_rain_night_cottage",
+      "weather": "night"
+    }
+  ],
+  "stage": "SEA-ART-A01",
+  "upsamplingScale": 0.77
+}

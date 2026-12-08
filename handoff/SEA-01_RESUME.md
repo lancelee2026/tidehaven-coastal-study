@@ -1,11 +1,11 @@
 # SEA-01 · 海洋体验阶段集成验收交接（G25–G28 里程碑 L3 独立 QA）
 
-> **PF2.0 / L3 里程碑裁决总览**
+> **PF2.0 / L3 里程碑裁决总览（2026-12-08 负责人批准 SEA-01 技术 PARTIAL 收口并放行 SEA-ART-A01）**
 > - `QA_LEVEL`: **L3**（G25–G28 四个连续 L1 内容切片的首次海洋里程碑组合集成验收）
-> - `QA_STATUS`: **PARTIAL_PASS**（A 真实海洋大闭环 + 杂货铺兑换 **PASS**；B 生态/水肺/沉船共存 **PARTIAL**——章鱼 14 s 自然窗观察到全部 5 态至 `returning` 未完成落回 `resting`、不阻断；C 三段 30 s 独占正式性能 **3/3 PASS** + 有限离返资源稳定；D 跨进程 `F5/F9` 与 `G28→G24`/`G18` 隔离 **PASS**）
-> - `ENGINEERING_GATE`: **READY_TO_ADVANCE（建议）**（零生产源码修改、无 P0/阻断 P1，建议技术收口并由外审与负责人决定进入 `SEA-ART`）
+> - `QA_STATUS`: **PARTIAL_PASS**（A 真实海洋大闭环 PASS + 杂货铺为真实航行存档派生的北坊位置夹具独立短切片；B 生态/水肺/沉船共存 **PARTIAL**——章鱼 14 s 自然窗达 `returning` 未完成 `returns=0`，花园鳗在正式浅礁性能记录已有 `reemerged` 证据；C 三段 30 s 正式性能 **3/3 PASS**，有限资源检查口径补正为 **PARTIAL**——原始 `sea01-lifecycle.json` `pass=false`；D 按代表契约 **PASS / 汇总 PARTIAL**——`f5-save-g28` 为夹具存档，实际航行 `F5` 档精确跨进程恢复 `NOT_RUN`）
+> - `ENGINEERING_GATE`: **PARTIAL_CLOSED**（负责人已批准 SEA-01 技术 PARTIAL 收口并进入 `SEA-ART-A01`；公开快照 `18400ae011428c71879fe1066561a203523d5afd`）
 > - `PRODUCT_GATE`: **HOLD**（负责人实机主观音画、自由潜/水肺听感、沉船氛围与海上归家体验 `NOT_RUN`）
-> - `PRODUCTION_GATE`: **HOLD**（待 ChatGPT 最终外审与负责人裁决；禁止自动启动 `SEA-ART`、G29、切默认世界或发行）
+> - `PRODUCTION_GATE`: **HOLD**
 
 ---
 
@@ -36,26 +36,23 @@
 - **章鱼自然回栖有界观察 PARTIAL（不阻断）**：零强写状态/时钟下，`octopus_east_alcove` 自然经历全部 5 态 `resting → alert → retreating → sheltered → returning`（潜水员退至 `11.8 m > returnDist 7.0 m`），但在 14 s 有界观察窗结束时仍处于 `returning` 途中（`returns: 0`，尚未落回 `resting`）。如实记为 `PARTIAL / NOT_REPRODUCED_COMPLETION` 并留待 `SEA-ART` / 后续行为调优。
 - **水肺与残舱双通道 PASS**：自由潜/水肺切换、呼吸信号与气泡脉冲、水面清理、残舱东尾+右舷双可逆通道与碰撞、舱外不误触线索干扰采集（`outsideNoClueInterference = true`）均实测通过。全部 5 张代表性 JPEG 均使用真实 `player.camera`。
 
-### 2.3 SEA-01-C · 三段 30 秒独占正式性能与有限资源稳定性 — **PASS（正式性能 3/3 PASS；有限资源稳定、附冷基线说明）**
+### 2.3 SEA-01-C · 三段 30 秒独占正式性能与有限资源稳定性 — **正式性能 3/3 PASS / 资源检查 PARTIAL**
 
 全部三段均由 [`qa_perf_runner.zsh`](../tools/godot/sea01/qa_perf_runner.zsh) 在单 Godot 进程独占、采样期零截屏/录像/文件 I/O 条件下运行（完整条件日志与原始 `frames.json.gz` 已归档）：
 
 | 正式 30 s 窗口 | 时长 / 实绘帧 | 实测 FPS（门槛 `>=45`） | 实测 P95（门槛） | P99 / Max | 业务覆盖与校验 | 结论 |
 |---|---|---|---|---|---|---|
-| **1. 浅礁全生态 + 水肺气泡连续潜游** ([`perf-reef-dive`](evidence/sea-01/perf-reef-dive/)) | `30.000 s` / `1,757` | **`58.57 FPS`** | **`20.333 ms`** (`<=23.012 ms`) | `22.738 / 114.385 ms` | 游距 `96.4 m`、G25+G26 激活、`4` 轮呼气同步（峰 `154` 泡）、`0` 失焦帧 | **PASS** |
+| **1. 浅礁全生态 + 水肺气泡连续潜游** ([`perf-reef-dive`](evidence/sea-01/perf-reef-dive/)) | `30.000 s` / `1,757` | **`58.57 FPS`** | **`20.333 ms`** (`<=23.012 ms`) | `22.738 / 114.385 ms`（单次长帧已登记台账、未归因） | 游距 `96.4 m`、G25+G26 激活（花园鳗已有 `reemerged` 记录）、`4` 轮呼气同步（峰 `154` 泡）、`0` 失焦帧 | **PASS** |
 | **2. 晴天连续驾船动态跨区** ([`perf-sunny-sailing`](evidence/sea-01/perf-sunny-sailing/)) | `30.004 s` / `1,792` | **`59.72 FPS`** | **`19.124 ms`** (`<=33.3 ms`) | `21.001 / 58.715 ms` | 位移 `94.47 m`、流式分块 `306→374` 载入 / `0→51` 释放、`0` 失焦帧 | **PASS** |
 | **3. 雨夜带猫自购投影灯小屋** ([`perf-rain-cottage`](evidence/sea-01/perf-rain-cottage/)) | `30.005 s` / `1,554` | **`51.79 FPS`** | **`20.743 ms`** (`<=23.012 ms`) | `21.399 / 24.313 ms` | 猫自主活动 + 自购陶瓷灯亮且投动态阴影、未关任何生态、`0` 失焦帧 | **PASS** |
 
-- **有限资源离返稳定性**（[`qa_lifecycle.gd`](../tools/godot/sea01/qa_lifecycle.gd)，[`sea01-lifecycle.json`](evidence/sea-01/sea01-lifecycle.json)）：
-  - **挂起与释放清晰区分**：流式海床分块（`dynamic_mount_and_free_release`）在近岸→浅礁（`262` 块）→沉木湾（峰值 `310` 块）→离岸→返家后实际释放 **`119` 块**回落至稳态 `255` 块；G25/G26（`hide_suspend_far_distance_and_above_water`）与 G28（`hide_suspend_far_distance`）及 G27 气泡池在返家后全部恢复挂起/清零（`g25Suspended=true`, `g26Suspended=true`, `g28ActiveVisuals=false`, `g27ActiveBubbles=0`）。
-  - **指标对比**：`resourceCount` 全程恒定 **`2020 → 2020`**（差 `0`）；相对浅礁/沉木湾峰值，返家后节点从 `3774 → 3737` 回落，VRAM 从 `2309.6 → 2307.9 MB` 回落；注：初始 `homeBaseline` 采于出生未完全铺满流式环的 `63` 块冷态，故冷态相对稳态 `255` 块呈 `+192` 块 / `+289` 节点 / `+16.92 MB` 静态内存 / `+11.3 MB` VRAM（脚本自带严格冷态阈值标 `pass:false` 已如实保留原 JSON）；历史 `ENG-12` 退出告警仍为原样 `7 Texture RID / 23 ObjectDB` 无新增恶化。**声明**：单次短离返样本不证明不存在长期内存泄漏。
+- **有限资源离返检查 — `PARTIAL`（保留原始 `sea01-lifecycle.json` `pass=false`）**（[`qa_lifecycle.gd`](../tools/godot/sea01/qa_lifecycle.gd)，[`sea01-lifecycle.json`](evidence/sea-01/sea01-lifecycle.json)）：
+  - **口径补正**：该脚本通过位置夹具触发近岸/浅礁/沉木湾/远海区域，初始 `homeBaseline` 仅 `63` 块冷态与返家 `255` 块稳态**非等价**，原始 `pass=false`（节点 `+289`、静态内存 `+16.92 MiB`、VRAM `+11.3 MiB`）；同时实测确认 `resourceCount = 2020` 全程不变、流式分块实际释放 `119` 块、G25/G26/G27/G28 返家全部挂起。**严禁宣称真实路线稳态无增长或长期无泄漏**；保留原始失败记录，未来资源相关变更或集成时在同机位等价热稳态复核（非本轮阻断）。历史 `ENG-12` 退出告警保持 `7 Texture RID / 23 ObjectDB` 无恶化。
 
-### 2.4 SEA-01-D · 跨进程真实存档恢复与回退边界 — **PASS**
+### 2.4 SEA-01-D · 跨进程存档恢复与回退边界 — **PASS（代表夹具契约）/ 汇总 PARTIAL（实际航行 `F5` 档跨进程恢复 `NOT_RUN`）**
 由四个独立 Godot OS 进程依次核验（[`qa_save_and_fallback.gd`](../tools/godot/sea01/qa_save_and_fallback.gd)，[`sea01-save-fallback.json`](evidence/sea-01/sea01-save-fallback.json)）：
-1. **Proc 1 (`f5-save-g28`)**：沉船发现 + 残舱线索观察 + 冠螺/扇贝采集后按原生 `F5` 保存成功（`saved=true`）。
-2. **Proc 2 (`f9-reload-g28`)**：全新进程按原生 `F9` 恢复，冠螺 `1`、扇贝 `1`、`arrive:coast_wreck_point_reyes=true`、`east_wharf_dinghy` 位姿 `[17.26, -23.80]` 与货仓准确恢复；G28 线索按设计非持久（`g28ClueNonPersistentByDesign=true`），存档 JSON 零 G25–G28 污染。
-3. **Proc 3 (`g24-compat`)**：隔离副本在关闭 G25–G28（仅保留 `--g24-coast-life`）下无损读取（`loaded=true`、`conch=1, scallop=1, discovery=true`、G25–G28 模块全为 `null`）。
-4. **Proc 4 (`g18-isolation`)**：默认 G18 入口零候选模块激活，对不兼容的 `g23-r01-v1` 候选档如实拒载（`INCOMPATIBLE_TOWN_LAYOUT`，未覆盖原文件）。
+1. **口径补正**：`f5-save-g28`（Proc 1）为直接置位/设水态并调用 `inventory.collect_renewable` 的**代表夹具存档**，并非 SEA-01-A 真实航行实采 `F5` 档；Proc 2 `F9` 恢复记录艇位 `[17.26, -23.80]`、空货仓（而 A 实际返泊艇位为 `[17.92, -23.81]`），且脚本 `ok` 未逐字段断言艇位/货仓一致。
+2. **实际通过范围**：代表夹具 `F5` / 跨进程 `F9` 恢复（冠螺/扇贝/沉船发现/G28 线索按设计非持久/零 G25–G28 污染）、`G28→G24` 关闭 G25–G28 兼容可读、`G18` 默认隔离并拒载 `INCOMPATIBLE_TOWN_LAYOUT` 四项契约均通过；**实际航行 `F5` 档的精确跨进程恢复标为 `NOT_RUN`**（沿用 G22/G23 既有有效证据，留待下次存档相关变更顺带核验，不补跑 SEA-01）。
 
 ---
 
