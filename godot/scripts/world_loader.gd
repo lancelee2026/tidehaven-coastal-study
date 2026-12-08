@@ -39,6 +39,9 @@ var sea_life: Node3D = null
 var g26_reef_habitat_enabled := false
 const ReefHabitatScript = preload("res://scripts/reef_g26_habitat.gd")
 var reef_habitat: Node3D = null
+var g27_dive_experience_enabled := false
+const DiveExperienceScript = preload("res://scripts/dive_experience_g27.gd")
+var dive_experience: Node3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -84,6 +87,9 @@ func clear_all() -> void:
 	if reef_habitat != null and is_instance_valid(reef_habitat):
 		reef_habitat.stop_for_exit()
 	reef_habitat = null
+	if dive_experience != null and is_instance_valid(dive_experience):
+		dive_experience.stop_for_exit()
+	dive_experience = null
 	space_budget = null
 	town = null
 	cottage_ocean_material = null

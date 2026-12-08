@@ -29,6 +29,7 @@ const SCUBA_CLIP_PATHS := [
 	"res://assets/audio/scuba_breath_03.mp3",
 	"res://assets/audio/scuba_breath_04.mp3",
 ]
+signal scuba_breath_started(breath_index: int, clip_duration: float, dominant_side: float)
 var scuba_gear_mode: bool = false
 var scuba_player: AudioStreamPlayer = null
 var _scuba_clips: Array[AudioStream] = []
@@ -286,6 +287,8 @@ func update_environment(delta: float, weather: String, is_indoors: bool, front_d
 				scuba_player.pitch_scale = randf_range(0.97, 1.03)
 				scuba_player.play()
 				scuba_breaths_played += 1
+				var clip_len := clip.get_length() if clip.has_method("get_length") else 3.9
+				scuba_breath_started.emit(scuba_breaths_played, clip_len, -1.0 if (scuba_breaths_played % 2 == 0) else 1.0)
 				var period := 8.0 - 2.0 * clampf(swim_effort, 0.0, 1.0)
 				_scuba_next_at = _scuba_sim_time + period + randf_range(-0.35, 0.45)
 	else:

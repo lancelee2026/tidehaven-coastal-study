@@ -1,3 +1,15 @@
+# TE-G27-DIVE-EXPERIENCE-PRODUCTION · 可选潜水体验与呼吸同步气泡一期开发交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**
+
+分支 `te-g27/dive-experience`，工作树 `HS09-TE-G20`（基于负责人批准 PARTIAL 收口的 G26 最终本地 HEAD `c490a1040e1158cf6480a575f646bec6f1e4a70e` / 公开快照 `2658237da54a43dd3196710286edcd1b20377131`；真实玩家相机永久规范检查点 `e74abfdac1c6298ada32bbf4a5746db7f6885096`）。最终被测生产源码 `5e2171c93ccd04126398f04df9ed1e702c28edfb`，最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **可选水肺体验与呼吸同步气泡（`--g27-dive-experience`）**：100% 复用本地 G21 `scuba_breath_01..04.mp3`（CC0-1.0）与 `N` / `--scuba-audio` 节奏，在 `audio_environment.gd` 增加只读 `scuba_breath_started` 信号（+3 行），零氧气倒计时、零生存惩罚、零存档契约改动。完整移植 `bluetime@72c124f6` 项目原创 `DiverBubbles`（固定 `420` 实例 `MultiMesh` 单绘制池 + `reef_bubble_g27.gdshader` Snell 全反射与扁球形摆动气泡）；缺失 3D 气瓶/面镜网格如实标 `MISSING`，提供轻量低遮挡可关闭第一人称面镜边（按无冲突 `Y` 键随时开关，>92% 中心视野无遮挡）。[自由潜基线](screenshots/te-g27/01-freedive-calm-reef.jpg) · [水肺气泡+面镜边](screenshots/te-g27/02-scuba-exhale-bubbles-mask.jpg) · [水肺气泡关面镜边](screenshots/te-g27/03-scuba-bubbles-mask-off.jpg) · [返岸清理](screenshots/te-g27/04-surfaced-return-shore.jpg) · [12 s 真实玩家相机动态短片](evidence/te-g27/dive-scuba-bubbles-dynamic.mp4)
+- **L1 最小原生自测、真实玩家相机与回退隔离全通**：M4 Metal 1080p Medium FSR2 0.77 原生键鼠走通下海自由潜（0 气泡）→ 按 `N` 开启水肺并观察 2 轮完整呼吸脉冲（`152 → 0 → 137` 活跃气泡，非连续烟柱）→ 按 `Y` 关闭面镜边 → `Esc` 暂停冻结与恢复 → 按 `N` 切回自由潜并上浮返岸清零；15 s 满载浅礁+气泡短观察 **`56.8 FPS / P95 21.76 ms`**（非正式 30 s QA 门禁）；移除 `--g27-dive-experience` 干净回退 G26 与旧版 `N` 音频，零存档污染。[原生自测报告](evidence/te-g27/dev-verify-summary.json) · [短观察帧时](evidence/te-g27/dev-dive-short-frames.json.gz)
+- **规范固化与未测项**：已将**真实玩家相机视觉证据规则**增量固化至 `AGENTS.md`；G25/G26/G27 独立 QA 均延期至 `SEA-01` 里程碑；动态 MP4 仅含实机画面，负责人主观音画/水肺听感、Windows 与原生分辨率仍 `NOT_RUN`；保留全部历史待办与路线，未启动 G28。[完整接力与试玩命令](TE-G27_RESUME.md)
+
+---
+
 # TE-G26-REEF-HABITAT-PRODUCTION · 浅礁生态栖息地与海底景观一期开发交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: DEFERRED_TO_MILESTONE` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审**

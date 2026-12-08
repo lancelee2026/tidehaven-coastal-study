@@ -8,6 +8,8 @@
 > - `PRODUCT_GATE`: **HOLD**（负责人实机主观音画与海底景观签收 `NOT_RUN`）
 > - `PRODUCTION_GATE`: **HOLD**（等待精简外审与负责人最终裁决；禁止自动启动独立 QA 或 G27）
 > - `READY_FOR_REVIEW`: **true**
+>
+> **收口归档（2026-12-08）**：ChatGPT 精简外审通过并记录 4 项后续 ART/ECO 观察项（脑珊瑚近景图集拼贴、海草片感、鱼群偏白与水下仰视水面帆船可见效果），负责人正式批准 **G26 技术 PARTIAL 收口**并授权从 `c490a1040e1158cf6480a575f646bec6f1e4a70e`（公开快照 `2658237da54a43dd3196710286edcd1b20377131`）进入 `TE-G27-DIVE-EXPERIENCE-PRODUCTION`。G25/G26 独立 QA 继续延期至 `SEA-01` 里程碑，负责人主观音画签收保持 `NOT_RUN`。
 
 ---
 

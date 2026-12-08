@@ -1,0 +1,67 @@
+{
+  "camera": "REAL_PLAYER_CAMERA_ONLY (player.camera with live underwater_env)",
+  "checks": {
+    "freediveQuietBaseline": true,
+    "nativeWalkAndDive": true,
+    "pauseFreezeResume": {
+      "pausedFlag": true,
+      "resumedFlag": true,
+      "simTimeFrozen": true,
+      "simTimeResumed": true
+    },
+    "scubaOffAndReturnShore": {
+      "nativeReturnToShore": true,
+      "scubaOffAfterToggle": true,
+      "shoreMaskHidden": true,
+      "shoreZeroBubbles": true
+    },
+    "scubaTwoBreathsObserved": {
+      "audioBreathsPlayed": 2,
+      "breath1PeakActive": 152,
+      "breath2PeakActive": 137,
+      "breathsSynced": 2,
+      "clipFramesCaptured": 180,
+      "interBreathMinActive": 0,
+      "maskToggleOffVerified": true,
+      "pulsedNotContinuous": true,
+      "totalBubblesSpawned": 289
+    },
+    "underwaterEnvActive": true
+  },
+  "input": "native Godot keyboard/mouse event injection (KEY_N, KEY_Y, KEY_ESCAPE, WASD/Ctrl/Space)",
+  "ok": true,
+  "output": "(1920, 1080)",
+  "qaLevel": "L1",
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "role": "development",
+  "scale": 0.769999980926514,
+  "shortPerfObservation": {
+    "avgFps": 56.8,
+    "avgMs": 17.62,
+    "drawnFrames": 953,
+    "durationS": 16.79,
+    "g27StatusAtEnd": {
+      "activeBubbles": 0,
+      "breathsSynced": 4,
+      "bubblesVisible": false,
+      "enabled": true,
+      "maskAlpha": 1.0,
+      "maskRimEnabled": true,
+      "maskVisible": true,
+      "paused": false,
+      "poolCapacity": 420,
+      "queuedBubbles": 0,
+      "scubaMode": true,
+      "simTimeS": 35.32,
+      "submerged": true,
+      "totalBubblesSpawned": 585
+    },
+    "label": "DEVELOPMENT_SHORT_DIVE_SCUBA_OBSERVATION_NOT_FORMAL_30S_QA",
+    "maxMs": 45.3,
+    "p95Ms": 21.76,
+    "p99Ms": 24.65,
+    "samples": 952
+  },
+  "stage": "TE-G27-DIVE-EXPERIENCE-PRODUCTION"
+}

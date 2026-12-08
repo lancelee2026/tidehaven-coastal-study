@@ -785,5 +785,63 @@
       "handoff/screenshots/te-g26/05-reef-sanctuary-layers.jpg"
     ],
     "resume": "handoff/TE-G26_RESUME.md"
+  },
+  "teG27DiveExperienceDev": {
+    "task": "TE-G27-DIVE-EXPERIENCE-PRODUCTION",
+    "governance": "Production First 2.0",
+    "role": "development",
+    "devGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_MILESTONE",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "readyForReview": true,
+    "branch": "te-g27/dive-experience",
+    "worktree": "HS09-TE-G20",
+    "baselineG26LocalHead": "c490a1040e1158cf6480a575f646bec6f1e4a70e",
+    "baselineG26PublicSnapshot": "2658237da54a43dd3196710286edcd1b20377131",
+    "cameraRuleDocsCheckpoint": "e74abfdac1c6298ada32bbf4a5746db7f6885096",
+    "productionSourceCommit": "5e2171c93ccd04126398f04df9ed1e702c28edfb",
+    "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (REAL_PLAYER_CAMERA_ONLY with live underwater_env)",
+    "playtestOptIn": "--world town --quality medium --upsampling fsr2-77 --weather day --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g10-qa-slot <fresh /tmp slot>",
+    "playtestFallback": {
+      "G26": "remove --g27-dive-experience",
+      "G18": "remove all candidate flags (--g20-coast..--g27-dive-experience)"
+    },
+    "diveExperienceSummary": {
+      "scubaAudioReused": "G21 CC0-1.0 scuba_breath_01..04.mp3 (timsc / Freesound 274491)",
+      "bubblesPorted": "bluetime@72c124f6 DiverBubbles (fixed 420-instance MultiMesh pool, Snell TIR shader)",
+      "equipment3dMeshes": "MISSING (disclosed; optional low-occlusion toggleable KEY_Y mask rim provided)",
+      "twoBreathsVerified": { "breathsSynced": 2, "breath1Peak": 152, "interBreathMin": 0, "breath2Peak": 137, "pulsedNotContinuous": true },
+      "pauseFreezeVerified": true,
+      "maskToggleKeyYVerified": true,
+      "noOxygenOrSurvivalPenalty": true,
+      "noSaveSchemaChange": true
+    },
+    "shortPerfObservation": {
+      "label": "DEVELOPMENT_SHORT_DIVE_SCUBA_OBSERVATION_NOT_FORMAL_30S_QA",
+      "durationS": 15.49,
+      "avgFps": 56.8,
+      "p95Ms": 21.76
+    },
+    "notRun": [
+      "independentQA (PF2.0 L1 DEFERRED_TO_MILESTONE -> SEA-01)",
+      "formal3x30sQAPerfMatrix",
+      "humanAudioVisualAndScubaListeningSignoff (MP4 is visual-only capture)",
+      "windowsAndNative100Scale"
+    ],
+    "evidence": {
+      "dev-verify-summary.json": "handoff/evidence/te-g27/dev-verify-summary.json",
+      "dev-dive-short-frames.json.gz": "handoff/evidence/te-g27/dev-dive-short-frames.json.gz",
+      "dive-scuba-bubbles-dynamic.mp4": "handoff/evidence/te-g27/dive-scuba-bubbles-dynamic.mp4"
+    },
+    "screenshots": [
+      "handoff/screenshots/te-g27/01-freedive-calm-reef.jpg",
+      "handoff/screenshots/te-g27/02-scuba-exhale-bubbles-mask.jpg",
+      "handoff/screenshots/te-g27/03-scuba-bubbles-mask-off.jpg",
+      "handoff/screenshots/te-g27/04-surfaced-return-shore.jpg"
+    ],
+    "resume": "handoff/TE-G27_RESUME.md"
   }
 }

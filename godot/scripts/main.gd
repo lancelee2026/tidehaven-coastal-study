@@ -170,6 +170,7 @@ func _ready() -> void:
 	worlds.g24_coast_life_enabled = worlds.g23_r01_enabled and args.has("--g24-coast-life")
 	worlds.g25_sea_life_enabled = worlds.g24_coast_life_enabled and args.has("--g25-sea-life")
 	worlds.g26_reef_habitat_enabled = worlds.g25_sea_life_enabled and args.has("--g26-reef-habitat")
+	worlds.g27_dive_experience_enabled = worlds.g26_reef_habitat_enabled and args.has("--g27-dive-experience")
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -272,6 +273,8 @@ func request_game_exit() -> void:
 		worlds.sea_life.stop_for_exit()
 	if worlds != null and worlds.reef_habitat != null and is_instance_valid(worlds.reef_habitat):
 		worlds.reef_habitat.stop_for_exit()
+	if worlds != null and worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
+		worlds.dive_experience.stop_for_exit()
 	if is_instance_valid(audio_env):
 		await audio_env.stop_for_exit()
 	get_tree().quit()
@@ -367,6 +370,11 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	if world_name in ["cottage", "town"]:
 		var rec: Dictionary = worlds.mount_town() if world_name == "town" else worlds.mount_world("cottage_a87_phase1")
+		if worlds.g27_dive_experience_enabled and world_name == "town":
+			worlds.dive_experience = worlds.DiveExperienceScript.new()
+			worlds.dive_experience.name = "G27DiveExperience"
+			worlds.add_child(worlds.dive_experience)
+			worlds.dive_experience.setup(worlds, audio_env)
 		current_world_def = rec["def"]
 		var sp = current_world_def["spawnPose"]
 		var eye = sp["eye"]; var look = sp["look"]
@@ -460,6 +468,8 @@ func _process(delta: float) -> void:
 			worlds.sea_life.update(delta, player.global_position, player.camera.global_position, indoors, water_mix)
 		if worlds.reef_habitat != null and is_instance_valid(worlds.reef_habitat):
 			worlds.reef_habitat.update(delta, player.global_position, player.camera.global_position, indoors, water_mix)
+		if worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
+			worlds.dive_experience.update(delta, player.camera, indoors, water_mix)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -652,6 +662,8 @@ func _setup_life_ui() -> void:
 			worlds.sea_life.set_paused(life_ui.is_pause_menu_open())
 		if worlds != null and worlds.reef_habitat != null and is_instance_valid(worlds.reef_habitat):
 			worlds.reef_habitat.set_paused(life_ui.is_pause_menu_open())
+		if worlds != null and worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
+			worlds.dive_experience.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)
@@ -1338,7 +1350,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				if life_ui != null: life_ui.show_toast("音频已静音" if m_on else "音频已恢复")
 			KEY_N:
 				var scuba_on = audio_env.toggle_scuba_mode()
-				if life_ui != null: life_ui.show_toast("水肺呼吸音效：开启（可选装备体验）" if scuba_on else "水肺呼吸音效：关闭（自由潜模式）")
+				if life_ui != null:
+					if worlds.g27_dive_experience_enabled:
+						life_ui.show_toast("水肺潜水模式：呼吸与气泡已开启（按 N 切回自由潜 · 按 Y 开关面镜边）" if scuba_on else "自由潜模式：安静自然潜游（按 N 开启水肺体验）")
+					else:
+						life_ui.show_toast("水肺呼吸音效：开启（可选装备体验）" if scuba_on else "水肺呼吸音效：关闭（自由潜模式）")
+			KEY_Y:
+				if worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
+					var mask_on: bool = worlds.dive_experience.toggle_mask_rim()
+					if life_ui != null:
+						life_ui.show_toast("潜水镜边框：开启（低遮挡）" if mask_on else "潜水镜边框：关闭")
 			KEY_MINUS:
 				audio_env.set_master_volume(audio_env.master_volume - 0.1)
 				if life_ui != null: life_ui.show_toast("主音量：%d%%" % int(round(audio_env.master_volume * 100.0)))
