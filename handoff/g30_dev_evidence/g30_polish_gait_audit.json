@@ -1,0 +1,34 @@
+{
+	"bedSleepAndPostWakeStretchPass": true,
+	"bedSleepState": "sleep",
+	"gaitAfter": {
+		"estDriftCmPerStep": 8.1,
+		"label": "AFTER_0.52_physics_cb",
+		"meanBodySpeedMps": 0.436,
+		"meanStancePawSlipMps": 0.183,
+		"p50StancePawSlipMps": 0.061,
+		"p95StancePawSlipMps": 0.851,
+		"slipToBodyRatio": 0.419,
+		"stanceSamples": 559
+	},
+	"gaitBefore": {
+		"estDriftCmPerStep": 20.5,
+		"label": "BEFORE_0.36_idle_cb",
+		"meanBodySpeedMps": 0.359,
+		"meanStancePawSlipMps": 0.466,
+		"p50StancePawSlipMps": 0.392,
+		"p95StancePawSlipMps": 0.816,
+		"slipToBodyRatio": 1.299,
+		"stanceSamples": 542
+	},
+	"meanSlipReductionPct": 60.7,
+	"pass": true,
+	"slipRatioAfter": 0.419,
+	"slipRatioBefore": 1.299,
+	"stretchesPlayed": 1,
+	"wakeAnims": [
+		"CatSimple_Lie_side_sleep_end",
+		"CatSimple_Lie_side_end",
+		"CatSimple_Idle_4"
+	]
+}

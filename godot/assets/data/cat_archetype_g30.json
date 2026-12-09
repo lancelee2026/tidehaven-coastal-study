@@ -43,7 +43,10 @@
       "groundOffsetM": 0.0
     },
     "locomotion": {
-      "walkCycleSpeedMps": 0.36,
+      "walkSpeedMps": 0.44,
+      "approachSpeedMps": 0.50,
+      "walkCycleSpeedMps": 0.52,
+      "turnCycleRadPerSec": 3.81,
       "turn180ThresholdRad": 2.35
     },
     "materials": {
@@ -101,7 +104,15 @@
       "pet_sit": ["CatSimple_Caress_sit", "Caress_sit", "pet_reaction"],
       "pet_lie": ["CatSimple_Caress_lie", "Caress_lie"],
       "pet_reaction": ["CatSimple_Caress_idle", "Caress_idle", "pet_reaction"],
-      "groom": ["CatSimple_Lick", "CatSimple_Scratching", "Lick"],
+      "stretch": ["CatSimple_Idle_4", "Idle_4"],
+      "wash": ["CatSimple_Sit_loop_4", "CatSimple_Lick"],
+      "groom": ["CatSimple_Lick", "CatSimple_Scratching", "CatSimple_Sit_loop_4", "Lick"],
+      "eat_start": ["CatSimple_EatDrink_start", "EatDrink_start"],
+      "eat": ["CatSimple_Eating", "Eating"],
+      "drink": ["CatSimple_Drinking", "Drinking"],
+      "eat_end": ["CatSimple_EatDrink_end", "EatDrink_end"],
+      "scratch_vert": ["CatSimple_SharpenClaws_Vert", "SharpenClaws_Vert"],
+      "scratch_horiz": ["CatSimple_SharpenClaws_Horiz", "SharpenClaws_Horiz"],
       "lie_down": ["CatSimple_Lie_side_start", "Lie_side_start", "g30_lie_down", "lie_down"],
       "side_sleep": ["CatSimple_Lie_side_sleep", "Lie_side_sleep", "g30_side_sleep", "side_sleep"],
       "rise": ["CatSimple_Lie_side_end", "Lie_side_end", "g30_rise", "rise"]
@@ -119,6 +130,9 @@
     "chirpCooldownSec": 24.0,
     "homecomingCooldownSec": 45.0,
     "groomCooldownSec": 28.0,
+    "eatDrinkCooldownSec": 55.0,
+    "scratchCooldownSec": 65.0,
+    "postWakeStretchProb": 0.65,
     "homecomingInterestProb": 0.65,
     "companionInterestProb": 0.68,
     "ignoreWhenDeepSleepProb": 0.35,

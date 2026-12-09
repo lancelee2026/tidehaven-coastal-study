@@ -13,11 +13,13 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-TMP = Path("/tmp/g30_cat_simple_work")
+TMP = Path("/tmp/g30_polish_work")
 OUT_GLB = Path("/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot/assets/glb/cat_g30_sleep_local.glb")
-OUT_AUDIT = Path("/tmp/g30_cat_simple_work/blender_export_audit.json")
+OUT_PROPS_GLB = Path("/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot/assets/glb/cat_g30_props_local.glb")
+OUT_AUDIT = Path("/tmp/g30_polish_work/blender_export_audit.json")
 
-# 36 curated In-Place clips matching cat_archetype_g30.json matureBody contract
+# 49 curated In-Place clips matching cat_archetype_g30.json matureBody contract
+# (adds EatDrink_start/Eating/Drinking/EatDrink_end + SharpenClaws_Horiz/Vert for G30-CAT-LIVING-POLISH)
 KEEP_CLIPS = {
     "CatSimple_Idle_1", "CatSimple_Idle_2", "CatSimple_Idle_3", "CatSimple_Idle_4",
     "CatSimple_Idle_5", "CatSimple_Idle_6", "CatSimple_Idle_7", "CatSimple_Idle_8",
@@ -36,6 +38,8 @@ KEEP_CLIPS = {
     "CatSimple_Trans_Sit_LieBelly", "CatSimple_Trans_LieBelly_Sit",
     "CatSimple_Caress_idle", "CatSimple_Caress_sit", "CatSimple_Caress_lie",
     "CatSimple_Lick", "CatSimple_Scratching",
+    "CatSimple_SharpenClaws_Horiz", "CatSimple_SharpenClaws_Vert",
+    "CatSimple_EatDrink_start", "CatSimple_Eating", "CatSimple_Drinking", "CatSimple_EatDrink_end",
 }
 
 def clear_scene():
@@ -217,6 +221,58 @@ def main():
     }
     OUT_AUDIT.write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(f"EXPORTED GLB: {OUT_GLB} ({audit['outGlbMiB']} MiB, {len(kept_actions)} clips)")
+
+    # 6. Export lean cozy cat props GLB (Bowls, CatBed, ScratchingPost) into separate named roots
+    clear_scene()
+    prop_specs = [
+        ("CatBowls", "Bowls.fbx", "prop_bowl_albedo.png", "prop_bowl_orm.png", "prop_bowl_normal.png"),
+        ("CatBed", "CatBed.fbx", "prop_bed_albedo.png", "prop_bed_orm.png", "prop_bed_normal.png"),
+        ("CatScratchingPost", "ScratchingPost.fbx", "prop_scratch_albedo.png", "prop_scratch_orm.png", "prop_scratch_normal.png"),
+    ]
+    for root_name, fbx_name, a_fn, orm_fn, n_fn in prop_specs:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=str(TMP / fbx_name))
+        imported = [o for o in bpy.data.objects if o not in before]
+        holder = bpy.data.objects.new(root_name, None)
+        bpy.context.collection.objects.link(holder)
+        pmat = bpy.data.materials.new(name=root_name + "_PBR")
+        pmat.use_nodes = True
+        pnt = pmat.node_tree
+        pnt.nodes.clear()
+        pout = pnt.nodes.new("ShaderNodeOutputMaterial")
+        pbsdf = pnt.nodes.new("ShaderNodeBsdfPrincipled")
+        pnt.links.new(pbsdf.outputs["BSDF"], pout.inputs["Surface"])
+        pa = pnt.nodes.new("ShaderNodeTexImage")
+        pa.image = bpy.data.images.load(str(TMP / a_fn))
+        pa.image.colorspace_settings.name = "sRGB"
+        pnt.links.new(pa.outputs["Color"], pbsdf.inputs["Base Color"])
+        porm = pnt.nodes.new("ShaderNodeTexImage")
+        porm.image = bpy.data.images.load(str(TMP / orm_fn))
+        porm.image.colorspace_settings.name = "Non-Color"
+        psep = pnt.nodes.new("ShaderNodeSeparateColor")
+        pnt.links.new(porm.outputs["Color"], psep.inputs["Color"])
+        pnt.links.new(psep.outputs["Green"], pbsdf.inputs["Roughness"])
+        pnt.links.new(psep.outputs["Blue"], pbsdf.inputs["Metallic"])
+        pn = pnt.nodes.new("ShaderNodeTexImage")
+        pn.image = bpy.data.images.load(str(TMP / n_fn))
+        pn.image.colorspace_settings.name = "Non-Color"
+        pnmap = pnt.nodes.new("ShaderNodeNormalMap")
+        pnt.links.new(pn.outputs["Color"], pnmap.inputs["Color"])
+        pnt.links.new(pnmap.outputs["Normal"], pbsdf.inputs["Normal"])
+        for obj in imported:
+            if obj.parent is None:
+                obj.parent = holder
+            if obj.type == "MESH":
+                obj.data.materials.clear()
+                obj.data.materials.append(pmat)
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUT_PROPS_GLB),
+        export_format="GLB",
+        export_yup=True,
+        export_animations=False,
+        export_image_format="AUTO",
+    )
+    print(f"EXPORTED PROPS GLB: {OUT_PROPS_GLB} ({OUT_PROPS_GLB.stat().st_size/1024/1024:.2f} MiB)")
 
 if __name__ == "__main__":
     main()

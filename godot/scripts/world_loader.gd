@@ -1840,9 +1840,48 @@ func _build_cottage_navigation(bld_root: Node3D, def: Dictionary) -> void:
 		{"id": "porch_sunspot", "pos": [-5.45, fy, 1.85], "yaw": 2.65, "tags": ["porch", "sunspot"]},
 		{"id": "courtyard_lawn", "pos": [-6.40, sample_bed_height(-6.40, 5.10), 5.10], "yaw": 2.90, "tags": ["outdoor", "sunspot"]},
 	]
+	if g30_cat_enabled:
+		active_cat_anchors.append({"id": "cat_bowl_spot", "pos": [-7.45, fy, -1.42], "yaw": PI, "tags": ["indoor", "bowl"]})
+		active_cat_anchors.append({"id": "cat_scratch_spot", "pos": [-2.05, fy, -1.42], "yaw": PI, "tags": ["indoor", "scratch_post"]})
+		active_cat_anchors.append({"id": "cat_bed_spot", "pos": [-5.85, fy, -3.15], "yaw": -0.65, "tags": ["indoor", "hearth", "bed"]})
+		_mount_g30_cat_props(nav_root, fy)
 	active_cat_hazards = [
 		{"center": Vector3(-8.81, fy, -5.83), "radius": 0.72, "label": "hearth_firebox"},
 	]
+
+func _mount_g30_cat_props(parent_node: Node3D, fy: float) -> void:
+	var props_path := "res://assets/glb/cat_g30_props_local.glb"
+	if not (ResourceLoader.exists(props_path) or FileAccess.file_exists(props_path)):
+		return
+	var props_scene: Node3D = null
+	if ResourceLoader.exists(props_path):
+		var packed = ResourceLoader.load(props_path)
+		if packed is PackedScene:
+			props_scene = packed.instantiate()
+	if props_scene == null and FileAccess.file_exists(props_path):
+		var doc := GLTFDocument.new()
+		var st := GLTFState.new()
+		if doc.append_from_buffer(FileAccess.get_file_as_bytes(props_path), "", st) == OK:
+			props_scene = doc.generate_scene(st)
+	if props_scene == null:
+		return
+	var holder := Node3D.new()
+	holder.name = "G30CatCozyProps"
+	parent_node.add_child(holder)
+	var placements := {
+		"CatBowls": {"pos": Vector3(-7.45, fy, -1.05), "yaw": 0.0},
+		"CatScratchingPost": {"pos": Vector3(-2.05, fy, -0.95), "yaw": 0.0},
+		"CatBed": {"pos": Vector3(-5.85, fy, -3.15), "yaw": -0.65},
+	}
+	for cname in placements.keys():
+		var src_n := props_scene.find_child(cname, true, false)
+		if src_n is Node3D:
+			src_n.get_parent().remove_child(src_n)
+			src_n.owner = null
+			src_n.position = placements[cname]["pos"]
+			src_n.rotation = Vector3(0.0, float(placements[cname]["yaw"]), 0.0)
+			holder.add_child(src_n)
+	props_scene.queue_free()
 
 func _build_town_building_navigation(root: Node3D, def: Dictionary, instance_id: String) -> void:
 	var portal_x: float = def["region"]["portal"][0]

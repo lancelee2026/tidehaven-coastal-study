@@ -45,6 +45,12 @@ var _transition_origin_state: String = ""
 var _posture_pet_playing := false
 var _groom_playing := false
 var _groom_cooldown := 14.0
+var _eat_drink_cooldown := 20.0
+var _scratch_cooldown := 25.0
+var _living_action: String = "" # "", "eat_start", "eat_loop", "eat_end", "scratch", "stretch"
+var _living_loop_timer := 0.0
+var _living_loop_duration := 0.0
+var _pending_post_wake_stretch := false
 var _missing_required_clips: Array[String] = []
 var _resolved_anim_cache: Dictionary = {}
 var test_mature_body_scene_override: Node3D = null
@@ -85,6 +91,9 @@ var stats := {
 	"homecomingsTriggered": 0,
 	"turnsInPlace": 0,
 	"groomsPlayed": 0,
+	"stretchesPlayed": 0,
+	"eatDrinksPlayed": 0,
+	"scratchesPlayed": 0,
 	"distanceWalkedM": 0.0,
 	"visitedStates": {},
 	"visitedAnchors": {},
@@ -288,6 +297,8 @@ func _load_visual_and_audio() -> void:
 	_sanitize_cat_materials(glb_instance)
 	anim_player = _find_animation_player(glb_instance)
 	assert(anim_player != null, "Cat GLB missing AnimationPlayer!")
+	if _mature_body_active:
+		anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	_rebuild_anim_cache()
 
 	# Set seamless loop mode on cyclic animations & verify real lying capability
@@ -303,12 +314,12 @@ func _load_visual_and_audio() -> void:
 		)
 	else:
 		_lying_available = not _resolve_anim_name("lie_down").is_empty() and not _resolve_anim_name("side_sleep").is_empty() and not _resolve_anim_name("rise").is_empty()
-	var loops = ["idle", "walk", "trot", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep", "lie_side_loop", "lie_side_sleep", "lie_belly_loop", "lie_belly_sleep"]
+	var loops = ["idle", "walk", "trot", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep", "lie_side_loop", "lie_side_sleep", "lie_belly_loop", "lie_belly_sleep", "eat", "drink"]
 	for lname in loops:
 		for an in _resolved_anim_cache.get(lname, []):
 			if anim_player.has_animation(an):
 				anim_player.get_animation(an).loop_mode = Animation.LOOP_LINEAR
-	var oneshots = ["stand_up", "pet_reaction", "pet_idle", "pet_sit", "pet_lie", "lie_down", "rise", "sit_start", "sit_end", "turn_180_left", "turn_180_right", "lie_side_start", "lie_side_sleep_start", "lie_side_sleep_end", "lie_side_end", "lie_belly_start", "lie_belly_sleep_start", "lie_belly_sleep_end", "lie_belly_end", "trans_sit_lie_side", "trans_lie_side_sit", "trans_sit_lie_belly", "trans_lie_belly_sit", "groom"]
+	var oneshots = ["stand_up", "pet_reaction", "pet_idle", "pet_sit", "pet_lie", "lie_down", "rise", "sit_start", "sit_end", "turn_180_left", "turn_180_right", "lie_side_start", "lie_side_sleep_start", "lie_side_sleep_end", "lie_side_end", "lie_belly_start", "lie_belly_sleep_start", "lie_belly_sleep_end", "lie_belly_end", "trans_sit_lie_side", "trans_lie_side_sit", "trans_sit_lie_belly", "trans_lie_belly_sit", "groom", "stretch", "wash", "eat_start", "eat_end", "scratch_vert", "scratch_horiz"]
 	for oneshot in oneshots:
 		for an in _resolved_anim_cache.get(oneshot, []):
 			if anim_player.has_animation(an):
@@ -535,6 +546,9 @@ func _set_state(next: String) -> void:
 	_g30_turning_in_place = false
 	_posture_pet_playing = false
 	_groom_playing = false
+	_living_action = ""
+	_living_loop_timer = 0.0
+	_living_loop_duration = 0.0
 	_last_progress_pos = global_position
 	stats["stateTransitions"] += 1
 	stats["visitedStates"][next] = int(stats["visitedStates"].get(next, 0)) + 1
@@ -550,6 +564,8 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 			_pending_duration = duration_override
 			return
 		if _mature_body_active:
+			if state == "sleep" and next == "idle" and rng.randf() < float(archetype.get("behavior", {}).get("postWakeStretchProb", 0.65)):
+				_pending_post_wake_stretch = true
 			var plan := _build_mature_transition_clips(state, next)
 			if not plan.is_empty():
 				_start_clip_chain(str(plan["state"]), plan["clips"], next, duration_override, state)
@@ -574,8 +590,19 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 	var limits: Array = archetype.get("behavior", {}).get(range_key, [4.0, 9.0])
 	state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(limits[0]), float(limits[1]))
 	match next:
-		"idle", "sit":
-			_play_anim(next, 1.0, 0.26, _mature_body_active)
+		"idle":
+			if _mature_body_active and _pending_post_wake_stretch and not _resolve_anim_name("stretch").is_empty():
+				_pending_post_wake_stretch = false
+				_living_action = "stretch"
+				stats["stretchesPlayed"] = int(stats.get("stretchesPlayed", 0)) + 1
+				var st_anim := anim_player.get_animation(_resolve_anim_name("stretch")) if anim_player != null else null
+				state_duration = maxf(state_duration, (st_anim.length if st_anim != null else 5.2) + 2.0)
+				_play_anim("stretch", 1.0, 0.22, false, true)
+			else:
+				_pending_post_wake_stretch = false
+				_play_anim("idle", 1.0, 0.26, _mature_body_active)
+		"sit":
+			_play_anim("sit", 1.0, 0.26, _mature_body_active)
 		"rest":
 			if _mature_body_active:
 				_play_anim(_lie_key("loop"), 1.0, 0.24, true)
@@ -794,6 +821,8 @@ func _physics_process(delta: float) -> void:
 	chirp_cooldown = max(0.0, chirp_cooldown - delta)
 	_homecoming_cooldown = max(0.0, _homecoming_cooldown - delta)
 	_groom_cooldown = max(0.0, _groom_cooldown - delta)
+	_eat_drink_cooldown = max(0.0, _eat_drink_cooldown - delta)
+	_scratch_cooldown = max(0.0, _scratch_cooldown - delta)
 	state_timer += delta
 
 	# Distance LOD throttling for non-moving AI decisions
@@ -834,6 +863,28 @@ func _physics_process(delta: float) -> void:
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
 	_apply_gravity_and_slide(delta)
+	# Contextual living action state progression (eat/drink at bowl, claw-sharpening at post, post-wake stretch)
+	if not _living_action.is_empty():
+		if _living_action == "eat_start":
+			if anim_player == null or not anim_player.is_playing():
+				_living_action = "eat_loop"
+				_living_loop_timer = 0.0
+				_living_loop_duration = rng.randf_range(5.0, 8.5)
+				var eat_clip := "eat" if rng.randf() < 0.55 else "drink"
+				_play_anim(eat_clip, 1.0, 0.18, false, true)
+			return
+		elif _living_action == "eat_loop":
+			_living_loop_timer += delta
+			if _living_loop_timer >= _living_loop_duration:
+				_living_action = "eat_end"
+				_play_anim("eat_end", 1.0, 0.18, false, true)
+			return
+		elif _living_action in ["eat_end", "scratch", "stretch"]:
+			if anim_player == null or not anim_player.is_playing():
+				_living_action = ""
+				_play_anim("idle", 1.0, 0.24, _mature_body_active)
+			return
+
 	if (_posture_pet_playing or _groom_playing) and anim_player != null and not anim_player.is_playing():
 		_posture_pet_playing = false
 		_groom_playing = false
@@ -843,13 +894,14 @@ func _physics_process(delta: float) -> void:
 			_play_anim("idle", 1.0, 0.22, _mature_body_active)
 		elif state == "rest" and _mature_body_active:
 			_play_anim(_lie_key("loop"), 1.0, 0.22, true)
-	# Restrained autonomous grooming (Lick / Scratching) on mature body while comfortably seated or standing.
-	if _mature_body_active and not _posture_pet_playing and not _groom_playing and _groom_cooldown <= 0.0 and state in ["idle", "sit"] and state_timer > 1.8 and state_duration - state_timer > 4.0:
-		if not _resolve_anim_name("groom").is_empty() and rng.randf() < 0.35:
+	# Restrained autonomous grooming (Lick / Scratching / seated face-wash) on mature body while seated or standing.
+	if _mature_body_active and _living_action.is_empty() and not _posture_pet_playing and not _groom_playing and _groom_cooldown <= 0.0 and state in ["idle", "sit"] and state_timer > 1.8 and state_duration - state_timer > 4.0:
+		var groom_key := "wash" if (state == "sit" and rng.randf() < 0.45 and not _resolve_anim_name("wash").is_empty()) else "groom"
+		if not _resolve_anim_name(groom_key).is_empty() and rng.randf() < 0.35:
 			_groom_playing = true
 			_groom_cooldown = float(archetype.get("behavior", {}).get("groomCooldownSec", 28.0))
 			stats["groomsPlayed"] = int(stats.get("groomsPlayed", 0)) + 1
-			_play_anim("groom", 1.0, 0.22, true, true)
+			_play_anim(groom_key, 1.0, 0.22, true, true)
 		else:
 			_groom_cooldown = 10.0
 
@@ -901,9 +953,10 @@ func _physics_process(delta: float) -> void:
 func _tick_locomotion(delta: float) -> void:
 	var loc_cfg: Dictionary = archetype.get("locomotion", {})
 	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {}) if _mature_body_active else {}
-	var walk_spd = float(loc_cfg.get("approachSpeedMps", 0.44) if state == "approach" else loc_cfg.get("walkSpeedMps", 0.36))
+	var walk_spd = float(mb_loc.get("approachSpeedMps", loc_cfg.get("approachSpeedMps", 0.44)) if state == "approach" else mb_loc.get("walkSpeedMps", loc_cfg.get("walkSpeedMps", 0.36)))
 	var turn_spd = float(loc_cfg.get("turnSpeedRadPerSec", 2.4))
 	var cycle_speed := float(mb_loc.get("walkCycleSpeedMps", loc_cfg.get("walkCycleSpeedMps", 0.223)))
+	var turn_cycle_rad_s := float(mb_loc.get("turnCycleRadPerSec", 1.65))
 
 	# Verify path is still reachable (if a door just closed, abort & replan immediately!)
 	if nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable():
@@ -915,10 +968,33 @@ func _tick_locomotion(delta: float) -> void:
 			_enter_state("sit", rng.randf_range(4.0, 8.0))
 			return
 		# Arrived cleanly at anchor!
+		var arrived_tags: Array = []
 		if not target_anchor.is_empty():
 			last_anchor_id = str(target_anchor.get("id", ""))
+			arrived_tags = target_anchor.get("tags", [])
 			stats["visitedAnchors"][last_anchor_id] = int(stats["visitedAnchors"].get(last_anchor_id, 0)) + 1
 		roam_cooldown = float(archetype.get("behavior", {}).get("roamCooldownSec", 6.0))
+		# Contextual living actions matched to cottage props (bowl / scratching post / cozy bed)
+		if _mature_body_active and ("bowl" in arrived_tags) and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
+			rotation.y = float(target_anchor.get("yaw", rotation.y))
+			_enter_state("idle", 14.0)
+			_living_action = "eat_start"
+			_eat_drink_cooldown = float(archetype.get("behavior", {}).get("eatDrinkCooldownSec", 55.0))
+			stats["eatDrinksPlayed"] = int(stats.get("eatDrinksPlayed", 0)) + 1
+			_play_anim("eat_start", 1.0, 0.20, false, true)
+			return
+		if _mature_body_active and ("scratch_post" in arrived_tags) and _scratch_cooldown <= 0.0 and not _resolve_anim_name("scratch_vert").is_empty():
+			rotation.y = float(target_anchor.get("yaw", rotation.y))
+			_enter_state("idle", 8.0)
+			_living_action = "scratch"
+			_scratch_cooldown = float(archetype.get("behavior", {}).get("scratchCooldownSec", 65.0))
+			stats["scratchesPlayed"] = int(stats.get("scratchesPlayed", 0)) + 1
+			_play_anim("scratch_vert", 1.0, 0.20, false, true)
+			return
+		if _mature_body_active and ("bed" in arrived_tags):
+			rotation.y = float(target_anchor.get("yaw", rotation.y))
+			_enter_state("sleep" if rng.randf() < 0.65 else "rest")
+			return
 		var post_roll = rng.randf()
 		if state == "approach":
 			if is_instance_valid(player_ref) and global_position.distance_to(player_ref.global_position) < 2.5 and rng.randf() < 0.55:
@@ -976,7 +1052,7 @@ func _tick_locomotion(delta: float) -> void:
 			var turn_180_thresh := float(mb_loc.get("turn180ThresholdRad", 2.35))
 			var use_180 := _mature_body_active and absf(yaw_diff) >= turn_180_thresh
 			var turn_clip := ("turn_180_left" if use_180 else "turn_left") if yaw_diff > 0.0 else ("turn_180_right" if use_180 else "turn_right")
-			var turn_rate := clampf(absf(rot_step) / maxf(delta * 1.65, 0.001), 0.72, 1.32)
+			var turn_rate := clampf(absf(rot_step) / maxf(delta * turn_cycle_rad_s, 0.001), 0.35 if _mature_body_active else 0.72, 1.35)
 			_play_anim(turn_clip, turn_rate, 0.22)
 			return
 
@@ -1023,7 +1099,9 @@ func _tick_locomotion(delta: float) -> void:
 	var forward_speed := displacement.dot(forward) / delta
 	if forward_speed > 0.025:
 		rotation.y += step_angle * clampf(forward_speed / step_speed, 0.0, 1.0)
-		_play_anim("walk", clampf(forward_speed / cycle_speed, 0.0, 2.25), 0.16)
+		var min_walk_rate := 0.22 if _mature_body_active else 0.0
+		var max_walk_rate := 1.65 if _mature_body_active else 2.25
+		_play_anim("walk", clampf(forward_speed / cycle_speed, min_walk_rate, max_walk_rate), 0.16)
 	else:
 		_play_anim("idle", 1.0, 0.14)
 
@@ -1058,7 +1136,17 @@ func _choose_next_autonomous_state() -> void:
 		return
 	if roam_cooldown <= 0.0 and roll < 0.58:
 		var weather = world_loader_ref.lighting.current_weather if (world_loader_ref != null and world_loader_ref.lighting != null) else "day"
-		var pref = "hearth" if (weather != "day" and rng.randf() < 0.45) else ("sunspot" if (weather == "day" and rng.randf() < 0.35) else "")
+		var pref = ""
+		if _mature_body_active and _eat_drink_cooldown <= 0.0 and rng.randf() < 0.22:
+			pref = "bowl"
+		elif _mature_body_active and _scratch_cooldown <= 0.0 and rng.randf() < 0.18:
+			pref = "scratch_post"
+		elif _mature_body_active and rng.randf() < 0.22:
+			pref = "bed"
+		elif weather != "day" and rng.randf() < 0.45:
+			pref = "hearth"
+		elif weather == "day" and rng.randf() < 0.35:
+			pref = "sunspot"
 		var nxt_a = _pick_next_anchor(pref)
 		if not nxt_a.is_empty():
 			_begin_nav_to_anchor(nxt_a, "roam")
@@ -1114,6 +1202,10 @@ func deserialize(d: Dictionary) -> bool:
 	_transition_origin_state = ""
 	_posture_pet_playing = false
 	_groom_playing = false
+	_living_action = ""
+	_living_loop_timer = 0.0
+	_living_loop_duration = 0.0
+	_pending_post_wake_stretch = false
 	_lie_style = "side"
 	pending_next_state = ""
 	target_anchor = {}

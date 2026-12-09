@@ -9,18 +9,18 @@
 - **本轮检查点谱系**：
   - Pre-G30 小屋客厅橄榄树穿模独立修复 + G29 PARTIAL 收口登记：`e13df20a7072fe7111d08f42a53ac7720f80e365`
   - 猫咪动作资产审计/决策简报 + Public Domain 轻柔猫叫素材：`bedd7a641f6c05c6266c0c4019b7d205304f935a`
-  - **锁定实际被测 G30 生产源码**：`122cf4a1`（一期）→ `ac3fbd81`（Track A 适配）→ **`0c4d2f005d22b3288d5590597b3dc5b2a1e789bc`（Track B 成熟 `Cat_Simple` 本地试用集成 + 自主梳理 + PBR 校准，验证与交接后 `SRC_DIFF_LINES = 0`）**
-  - WSL1.0 独立文档提交：`7d76d9144bb0125b69312abcb2bcbea237c173be`（公开快照 `f35cf02f`）；Track A 快照：`c9058efe`
+  - **锁定实际被测 G30 生产源码**：`122cf4a1`（一期）→ `ac3fbd81`（Track A）→ `0c4d2f00`（Track B）→ **`820bff121e98367a102d1cf7db0b09bdc9a43847`（G30-CAT-LIVING-POLISH：RM 步幅/转向标定 + 物理帧锁步治滑步 + 猫碗/猫抓板/猫窝/睡醒伸懒腰生活动作，验证与交接后 `SRC_DIFF_LINES = 0`）**
+  - 历史公开快照：`f35cf02f`（WSL1.0）→ `c9058efe`（Track A）→ `d68e0d91`（Track B）
   - 最终本地 HEAD & 公开快照 SHA：见本轮最终提交与外部回复
 
 ## 六项核心门禁与 Track A/B 状态（诚实口径）
 
-- **`ADAPTER_STATUS`**：`COMPLETE_TRACK_A_AND_B_TRIAL_INTEGRATED`
-- **`LICENSE_STATUS`**：**`AUTHORIZED_TRIAL`**（负责人已取得原作者本地开发试用许可，**严禁标为正式商业授权**；**GTM 不可跳过发行门禁：发行前必须购买官方正式许可、从官方渠道重新下载、核对兼容性并重新导入回归**）
-- **`DYNAMIC_PREVIEW`**：`PASS_LOCAL_TRIAL_PLAYER_CAMERA`（真实 `player.camera` 5 张本地静帧 + `12.55 s` 真实 Master 音轨短片，仅留本地 `handoff/g30_trial_evidence/`，已 `.gitignore` 绝不公开推送）
-- **`TRUE_SLEEP`**：`DEV_VERIFIED_TRIAL_LOCAL`（实机验证站→坐→侧卧/伏卧→闭眼安睡 `-52.1°/-56.4°`→真实睡眠 `F5/F9` 跨进程恢复→自然苏醒起身→G29 OFF 安全降级 `sit` 全通；商业发行前受 GTM 正式许可门禁约束，负责人人工审美签收仍 `NOT_RUN`）
+- **`ADAPTER_STATUS`**：`COMPLETE_TRACK_A_AND_B_LIVING_POLISH`
+- **`LICENSE_STATUS`**：**`AUTHORIZED_TRIAL`**（负责人已取得原作者本地开发试用许可，**严禁标为正式商业授权**；**GTM 不可跳过发行门禁 `G30-GTM-COMMERCIAL-CAT-LICENSE`：发行前必须购买官方正式许可、从官方渠道重新下载、核对兼容性并重新导入回归**）
+- **`DYNAMIC_PREVIEW`**：`PASS_LOCAL_TRIAL_PLAYER_CAMERA`（真实 `player.camera` 本地静帧与 Master 音轨短片，仅留本地 `handoff/g30_trial_evidence/`，已 `.gitignore` 绝不公开推送）
+- **`TRUE_SLEEP`**：`DEV_VERIFIED_TRIAL_LOCAL`（实机验证站→坐→侧卧/伏卧→闭眼安睡 `-52.1°/-56.4°`→真实睡眠 `F5/F9` 跨进程恢复→醒后自然伸懒腰→G29 OFF 安全降级 `sit` 全通；`CAT-SLEEP-RESTORE-01` 伏卧恢复为侧卧已登记 P2；商业发行前受 GTM 正式许可门禁约束，负责人人工最终签收仍 `NOT_RUN`）
 
-- **`DEV_GATE`**：`PASS`（**明确限定于已交付的非阻塞 G30 陪伴/步态转向/轻柔猫叫/安全回退与前置客厅树冠修复切片；真实睡眠因无免费成熟同骨架资产保持 `BLOCKED`，绝不冒充通过**）
+- **`DEV_GATE`**：`PASS`（Track A + Track B + G30-CAT-LIVING-POLISH 本地试用实机闭环通过）
 - **`QA_LEVEL`**：`L1`（默认级别；已透明报备共享模块 `cat_companion.gd` 与 `world_loader.gd` 改动，供 ChatGPT 精简外审决定是否需要有限 L2，**未提前启动独立 QA**）
 - **`QA_STATUS`**：`DEFERRED_TO_EXTERNAL_REVIEW`
 - **`ENGINEERING_GATE`**：`READY_FOR_REVIEW`（附 `TRUE_SLEEP: BLOCKED_WAITING_OWNER_ASSET_DECISION`）
@@ -131,4 +131,8 @@ D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot -
      - 实机验证 4/4 PASS（[tb-showcase](g30_dev_evidence/g30_track_b_showcase.json) 12/12 PASS 含闭眼安睡/三态抚摸/自主 `Scratching`/过渡打断/原生 `F5` 真实睡眠落盘；[tb-sleep-restore](g30_dev_evidence/g30_track_b_sleep_restore.json) 跨进程 `F9` 恢复闭眼安睡 `-56.4°` PASS；[tb-g29-fallback](g30_dev_evidence/g30_track_b_g29_fallback.json) G29 OFF 加载真实睡眠档安全降级 `sit` PASS；[tb-rain-night-perf](g30_dev_evidence/g30_track_b_rain_night_perf_summary.json) + [786 帧原表](g30_dev_evidence/g30_track_b_rain_night_perf_raw.json.gz) `--weather night` `15.30 s / 786 帧 / 51.36 FPS / P95 21.001 ms / Max 22.772 ms` PASS）。
      - 本地试用实拍（仅存本地 `handoff/g30_trial_evidence/`，已 `.gitignore` 绝不推送公开仓或上传 AI）：`tb_01_day_idle_standing.jpg`、`tb_02_sit_caress.jpg`、`tb_03_true_sleep_closeup.jpg`、`tb_04_woke_and_risen.jpg`、`tb_05_rain_night_hearth_cat.jpg` 与 `12.55 s` 真实 Master 音轨短片 `g30_track_b_cat_simple_demo.mp4`（`952 KiB`，`-30.1 dB / -12.5 dB`）。
      - **不可跳过 GTM 发行门禁**：GTM/公开分发前必须购买官方正式商业许可、从官方渠道重新下载、核对兼容性、重新导入并回归验证。
+   - **G30-CAT-LIVING-POLISH 定向增量（2026-12-10，锁定源码 `820bff12`）**：
+     - **A. 滑步定向修复（`CAT-GAIT-01`）**：在 Blender 实测 `Cat_Simple_anim_RM.fbx` 完整周期位移（`Walk_F_RM = 0.4715 m / 0.800 s = 0.5894 m/s`、`Turn_L/R_RM = 87.2° / 0.400 s = 3.806 rad/s`）与 `Walk_F_IP` 支撑期脚掌后移速度（`0.494 m/s`），将 `matureBody.locomotion` 精确标定为 `walkSpeedMps = 0.44`、`approachSpeedMps = 0.50`、`walkCycleSpeedMps = 0.52`、`turnCycleRadPerSec = 3.81`，并在 `cat_companion.gd` 将 `AnimationPlayer` 设为 `ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS` 与 `CharacterBody3D` 物理帧锁步。实机前后同路实测（[g30_polish_gait_audit.json](g30_dev_evidence/g30_polish_gait_audit.json)）：中位支撑期脚掌滑移由 **`0.392 m/s` 降至 `0.061 m/s`（下降 84.4%）**，平均滑移由 **`0.466 m/s` 降至 `0.183 m/s`（下降 60.7%）**，滑移/步速比由 `1.299` 降至 **`0.419`**，单步漂移由 `20.5 cm` 降至 `8.1 cm`（中位 `2.7 cm`）。
+     - **B. 场景化生活动作与 3 件克制道具**：扩展 `cat_g30_sleep_local.glb` 至 **49 条精选 `_IP` 动作**（`8.03 MiB`）并选择性导出本地私有 `cat_g30_props_local.glb`（`2.28 MiB`：`CatBowls`、`CatScratchingPost`、`CatBed`，均 `.gitignore` 隔离）；`--g30-cat-companion` 下挂载 3 处无阻挡室内锚点（`cat_bowl_spot`、`cat_scratch_spot`、`cat_bed_spot`），接入睡醒自然伸懒腰（`CatSimple_Idle_4`）、多样化舔毛/挠痒/坐姿洗脸（`Lick`/`Scratching`/`Sit_loop_4`）、走至猫碗自主进食/饮水（`EatDrink_start→Eating/Drinking→EatDrink_end`）及猫抓板磨爪（`SharpenClaws_Vert`），零饥饿惩罚/养成数值。实机验证（[g30_polish_verify.json](g30_dev_evidence/g30_polish_verify.json) + [g30_polish_gait_audit.json](g30_dev_evidence/g30_polish_gait_audit.json)）：3/3 道具挂载、猫碗进食、猫抓板磨爪、猫窝睡眠→醒后伸懒腰（`CatSimple_Idle_4`, `stretchesPlayed=1`）全通；本地动态证据 `handoff/g30_trial_evidence/g30_polish_gait_and_living.mp4` 及 `polish_01..05_*.jpg` 仅留本地不公开推送。
+     - **C. 遗留项与口径**：`CAT-SLEEP-RESTORE-01`（伏卧恢复为侧卧）已登记 P2（不重构存档）；清理本文过时的 `BLOCKED` 旧表述；保留 `G30-GTM-COMMERCIAL-CAT-LICENSE` 发行门禁。
 

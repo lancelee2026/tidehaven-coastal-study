@@ -1,28 +1,84 @@
 {
-  "task": "TE-G30-CAT-COMPANION-PRODUCTION",
-  "revision": "TE-G30-PF2.0-L1-DEV",
+  "task": "G30-CAT-LIVING-POLISH",
+  "revision": "TE-G30-CAT-LIVING-POLISH-PF2.0-L1-DEV",
   "status": "READY_FOR_REVIEW",
   "role": "development_l1",
   "productionGate": "HOLD",
   "branch": "te-g30/cat-companion",
-  "sourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
+  "sourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
+  "trackBSourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
-  "baselineLocal": "45f50678f11267ee5fb3aae232b745703b49aa9b",
-  "baselineProductionSource": "0c9dd53766f25c58ec7f4beecd8615494bf7bd9f",
-  "baselinePublicSnapshot": "3739672bb5f4f588bd73a2b2e98f5a75ba18bf24",
+  "baselineLocal": "165e616feae3fd0fd79df2cdc90742883c5b03a2",
+  "baselineProductionSource": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
+  "baselinePublicSnapshot": "d68e0d91a4ec8535c0fbe8c04ef9f5d768a4a9a8",
   "resume": "handoff/TE-G30_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
   "playtestOptIn": "D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot \"$D/slot.json\"",
   "playtestFallback": "D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot \"$D/slot.json\"",
   "teG30CatCompanion": {
-    "devGate": "PASS_NON_BLOCKED_SLICE_TRUE_SLEEP_BLOCKED",
-    "trueSleepStatus": "BLOCKED_WAITING_OWNER_ASSET_DECISION",
+    "devGate": "PASS",
+    "licenseStatus": "AUTHORIZED_TRIAL",
+    "gtmReleaseBlocker": "G30-GTM-COMMERCIAL-CAT-LICENSE (P0: official purchase + redownload + reimport regression before commercial release)",
+    "trueSleepStatus": "DEV_VERIFIED_TRIAL_LOCAL",
     "qaLevel": "L1",
     "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
     "engineeringGate": "READY_FOR_REVIEW",
     "productGate": "HOLD",
     "productionGate": "HOLD",
+    "g30CatLivingPolish": {
+      "sourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
+      "priorPolishCommit": "9f17a9e813f1c31e3c7406fd67e0651863feeef6",
+      "gaitCalibration": {
+        "rmWalkSpeedMps": 0.5894,
+        "ipStancePawSpeedMps": 0.494,
+        "rmTurnRateRadPerSec": 3.806,
+        "walkCycleSpeedMpsBefore": 0.36,
+        "walkCycleSpeedMpsAfter": 0.52,
+        "turnCycleRadPerSecBefore": 1.65,
+        "turnCycleRadPerSecAfter": 3.81,
+        "animProcessModeAfter": "ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS",
+        "auditReport": "handoff/g30_dev_evidence/g30_polish_gait_audit.json",
+        "beforeP50StancePawSlipMps": 0.392,
+        "afterP50StancePawSlipMps": 0.061,
+        "p50ReductionPct": 84.4,
+        "beforeMeanStancePawSlipMps": 0.466,
+        "afterMeanStancePawSlipMps": 0.183,
+        "meanReductionPct": 60.7,
+        "beforeSlipToBodyRatio": 1.299,
+        "afterSlipToBodyRatio": 0.419,
+        "beforeEstDriftCmPerStep": 20.5,
+        "afterEstDriftCmPerStep": 8.1,
+        "pass": true
+      },
+      "livingActionsAndProps": {
+        "curatedIpClipCount": 49,
+        "localOnlyCatGlbSizeMiB": 8.03,
+        "localOnlyPropsGlbSizeMiB": 2.28,
+        "propsMountedUnderG30Flag": [
+          "CatBowls",
+          "CatScratchingPost",
+          "CatBed"
+        ],
+        "semanticAnchorsAdded": [
+          "cat_bowl_spot",
+          "cat_scratch_spot",
+          "cat_bed_spot"
+        ],
+        "bowlEatDrinkObserved": true,
+        "scratchPostObserved": true,
+        "bedSleepAndPostWakeStretchPass": true,
+        "wakeAnimsObserved": [
+          "CatSimple_Lie_side_sleep_end",
+          "CatSimple_Lie_side_end",
+          "CatSimple_Idle_4"
+        ],
+        "verifyReport": "handoff/g30_dev_evidence/g30_polish_verify.json",
+        "localOnlyVideo": "handoff/g30_trial_evidence/g30_polish_gait_and_living.mp4",
+        "saveSchemaChanged": false,
+        "p2Deferred": "CAT-SLEEP-RESTORE-01 (belly sleep restores as side sleep)"
+      }
+    },
     "sharedModulesTouchedDisclosed": [
       "godot/scripts/world_loader.gd (+8/-1)",
       "godot/scripts/cat_companion.gd (+99/-4)",
@@ -157,8 +213,8 @@
       }
     },
     "untested": [
-      "TRUE_SLEEP (BLOCKED_WAITING_OWNER_ASSET_DECISION)",
-      "MANUAL_PLAYTEST",
+      "COMMERCIAL_LICENSE_REPLACEMENT_REGRESSION (G30-GTM-COMMERCIAL-CAT-LICENSE P0)",
+      "POST_POLISH_MANUAL_PLAYTEST_SIGNOFF",
       "SUBJECTIVE_MOTION_AND_AUDIO_SIGNOFF",
       "INDEPENDENT_QA_AND_FORMAL_3x30S_PERF",
       "WINDOWS_AND_NATIVE_100PCT"
