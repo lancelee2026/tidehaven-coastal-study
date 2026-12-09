@@ -13,17 +13,17 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-TMP = Path("/tmp/g30_polish_work")
+TMP = Path(os.environ.get("G30_BLENDER_WORK", "/tmp/g30_ml_inspect"))
 OUT_GLB = Path("/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot/assets/glb/cat_g30_sleep_local.glb")
 OUT_PROPS_GLB = Path("/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot/assets/glb/cat_g30_props_local.glb")
-OUT_AUDIT = Path("/tmp/g30_polish_work/blender_export_audit.json")
+OUT_AUDIT = TMP / "blender_export_audit.json"
 
-# 49 curated In-Place clips matching cat_archetype_g30.json matureBody contract
-# (adds EatDrink_start/Eating/Drinking/EatDrink_end + SharpenClaws_Horiz/Vert for G30-CAT-LIVING-POLISH)
+# 51 curated In-Place clips matching cat_archetype_g30.json matureBody contract
+# (adds Walk_L_IP / Walk_R_IP arc walks for G30-CAT-MOTION-LIGHT-CLOSURE while keeping all 49 prior clips)
 KEEP_CLIPS = {
     "CatSimple_Idle_1", "CatSimple_Idle_2", "CatSimple_Idle_3", "CatSimple_Idle_4",
     "CatSimple_Idle_5", "CatSimple_Idle_6", "CatSimple_Idle_7", "CatSimple_Idle_8",
-    "CatSimple_Walk_F_IP", "CatSimple_Trot_F_IP",
+    "CatSimple_Walk_F_IP", "CatSimple_Walk_L_IP", "CatSimple_Walk_R_IP", "CatSimple_Trot_F_IP",
     "CatSimple_Turn_L_IP", "CatSimple_Turn_R_IP",
     "CatSimple_Turn180_L_IP", "CatSimple_Turn180_R_IP",
     "CatSimple_Sit_start", "CatSimple_Sit_loop_1", "CatSimple_Sit_loop_2",
@@ -146,7 +146,8 @@ def main():
         if hasattr(st, "action_slot") and hasattr(act, "slots") and len(act.slots) > 0:
             st.action_slot = act.slots[0]
 
-    # 4. Build clean Principled BSDF PBR material with Tabby Albedo_6 + ORM + Normal + Alpha Clip (0.2)
+    # 4. Build clean OPAQUE Principled BSDF PBR material with Tabby Albedo_6 (RGB) + ORM + Normal
+    # (Do NOT link Alpha on opaque RGB tabby texture; alphaMode: BLEND breaks opaque SDFGI/SSAO occlusion!)
     mat = bpy.data.materials.new(name="CatSimple_Tabby_PBR")
     mat.use_nodes = True
     nt = mat.node_tree
@@ -160,7 +161,6 @@ def main():
     tex_a.image = bpy.data.images.load(str(albedo_png))
     tex_a.image.colorspace_settings.name = "sRGB"
     nt.links.new(tex_a.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex_a.outputs["Alpha"], bsdf.inputs["Alpha"])
 
     tex_orm = nt.nodes.new("ShaderNodeTexImage")
     tex_orm.image = bpy.data.images.load(str(orm_png))
@@ -176,12 +176,6 @@ def main():
     nmap = nt.nodes.new("ShaderNodeNormalMap")
     nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
     nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
-
-    # Alpha clip threshold 0.2 matching CatSim_color_*.mat (_Cutoff: 0.2)
-    if hasattr(mat, "blend_method"):
-        mat.blend_method = "CLIP"
-    if hasattr(mat, "alpha_threshold"):
-        mat.alpha_threshold = 0.2
 
     mesh.data.materials.clear()
     mesh.data.materials.append(mat)
@@ -222,7 +216,10 @@ def main():
     OUT_AUDIT.write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(f"EXPORTED GLB: {OUT_GLB} ({audit['outGlbMiB']} MiB, {len(kept_actions)} clips)")
 
-    # 6. Export lean cozy cat props GLB (Bowls, CatBed, ScratchingPost) into separate named roots
+    # 6. Export lean cozy cat props GLB only when prop FBXs are present in TMP
+    if not (TMP / "Bowls.fbx").exists():
+        print("Props FBXs not in TMP; preserving existing", OUT_PROPS_GLB)
+        return
     clear_scene()
     prop_specs = [
         ("CatBowls", "Bowls.fbx", "prop_bowl_albedo.png", "prop_bowl_orm.png", "prop_bowl_normal.png"),

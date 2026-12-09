@@ -1,0 +1,487 @@
+{
+	"avoidance": {
+		"furnitureCorner": {
+			"avoidanceTriggers": 0,
+			"blockedPathReplans": 1,
+			"finalState": "lie_down",
+			"label": "AVOID_furniture_corner",
+			"lateralSlideRejects": 0,
+			"maxContinuousLateralSlideM": 0.0,
+			"minPlayerDistM": 2.66,
+			"pass": true,
+			"statesSeen": [
+				"lie_down"
+			]
+		},
+		"playerBlock": {
+			"avoidanceTriggers": 2,
+			"blockedPathReplans": 0,
+			"finalState": "roam",
+			"label": "AVOID_player_blocking",
+			"lateralSlideRejects": 0,
+			"maxContinuousLateralSlideM": 0.0,
+			"minPlayerDistM": 0.48,
+			"pass": true,
+			"statesSeen": [
+				"roam"
+			]
+		},
+		"sofaEdge": {
+			"avoidanceTriggers": 1,
+			"blockedPathReplans": 0,
+			"finalState": "roam",
+			"label": "AVOID_sofa_edge",
+			"lateralSlideRejects": 0,
+			"maxContinuousLateralSlideM": 0.0,
+			"minPlayerDistM": 4.2,
+			"pass": true,
+			"statesSeen": [
+				"roam"
+			]
+		}
+	},
+	"catStats": {
+		"anchorYawSnaps": 0,
+		"avoidanceTriggers": 3,
+		"blockedPathReplans": 1,
+		"chirpsPlayed": 0,
+		"distanceWalkedM": 9.349,
+		"eatDrinksPlayed": 1,
+		"groomsPlayed": 1,
+		"homecomingsTriggered": 0,
+		"lateralSlideRejects": 0,
+		"pathRequests": 13,
+		"petAccepted": 0,
+		"petAttempts": 0,
+		"petRejected": 0,
+		"scratchesPlayed": 1,
+		"stateTransitions": 31,
+		"stretchesPlayed": 0,
+		"stuckRecoveries": 0,
+		"turnMidClipSwitches": 0,
+		"turnsInPlace": 16,
+		"visitedAnchors": {
+			"cat_bed_spot": 1,
+			"cat_bowl_spot": 2,
+			"cat_scratch_spot": 1,
+			"living_rug_center": 1
+		},
+		"visitedStates": {
+			"idle": 15,
+			"lie_down": 2,
+			"roam": 13,
+			"sit": 1
+		}
+	},
+	"gaitArc": {
+		"animsSeen": {
+			"CatSimple_Walk_F_IP": 193,
+			"CatSimple_Walk_R_IP": 27
+		},
+		"bodySpeedMps": {
+			"max": 0.48,
+			"mean": 0.459,
+			"n": 215,
+			"p50": 0.48,
+			"p95": 0.48
+		},
+		"estTrueStanceCoreDriftCmPerStep": 2.2,
+		"estTrueStanceDriftCmPerStep": 3.8,
+		"estTrueStanceP50DriftCmPerStep": 0.2,
+		"estTrueStanceP95DriftCmPerStep": 17.8,
+		"label": "AFTER_arc_walk",
+		"legacy32mmThresholdMps": {
+			"max": 3.204,
+			"mean": 0.164,
+			"n": 524,
+			"p50": 0.006,
+			"p95": 0.847
+		},
+		"swingPhaseMps": {
+			"max": 1.478,
+			"mean": 1.08,
+			"n": 160,
+			"p50": 1.18,
+			"p95": 1.448
+		},
+		"trueStanceAllMps": {
+			"max": 1.726,
+			"mean": 0.086,
+			"n": 443,
+			"p50": 0.005,
+			"p95": 0.405
+		},
+		"trueStanceCoreMps": {
+			"max": 0.5,
+			"mean": 0.051,
+			"n": 408,
+			"p50": 0.004,
+			"p95": 0.341
+		},
+		"trueStanceStartStopMps": {
+			"max": 0.358,
+			"mean": 0.178,
+			"n": 54,
+			"p50": 0.18,
+			"p95": 0.315
+		},
+		"trueStanceSteadyMps": {
+			"max": 1.726,
+			"mean": 0.073,
+			"n": 389,
+			"p50": 0.004,
+			"p95": 0.48
+		}
+	},
+	"gaitStraight": {
+		"animsSeen": {
+			"CatSimple_Walk_F_IP": 260
+		},
+		"bodySpeedMps": {
+			"max": 0.48,
+			"mean": 0.463,
+			"n": 255,
+			"p50": 0.48,
+			"p95": 0.48
+		},
+		"estTrueStanceCoreDriftCmPerStep": 2.2,
+		"estTrueStanceDriftCmPerStep": 2.4,
+		"estTrueStanceP50DriftCmPerStep": 0.2,
+		"estTrueStanceP95DriftCmPerStep": 21.2,
+		"label": "AFTER_straight_lockstep_0.5893",
+		"legacy32mmThresholdMps": {
+			"max": 1.154,
+			"mean": 0.14,
+			"n": 642,
+			"p50": 0.006,
+			"p95": 0.663
+		},
+		"swingPhaseMps": {
+			"max": 1.508,
+			"mean": 1.072,
+			"n": 342,
+			"p50": 1.14,
+			"p95": 1.472
+		},
+		"trueStanceAllMps": {
+			"max": 0.627,
+			"mean": 0.055,
+			"n": 510,
+			"p50": 0.004,
+			"p95": 0.48
+		},
+		"trueStanceCoreMps": {
+			"max": 0.627,
+			"mean": 0.048,
+			"n": 495,
+			"p50": 0.004,
+			"p95": 0.463
+		},
+		"trueStanceStartStopMps": {
+			"max": 0.627,
+			"mean": 0.203,
+			"n": 52,
+			"p50": 0.08,
+			"p95": 0.545
+		},
+		"trueStanceSteadyMps": {
+			"max": 0.6,
+			"mean": 0.038,
+			"n": 458,
+			"p50": 0.004,
+			"p95": 0.464
+		}
+	},
+	"gates": {
+		"catAvoid01Pass": true,
+		"catGait01Pass": false,
+		"catLight01Pass": false,
+		"catTurn01Pass": true
+	},
+	"lighting": {
+		"catMaterials": [
+			{
+				"albedoColor": [
+					1.0,
+					1.0,
+					1.0
+				],
+				"castShadow": 1,
+				"clearcoatEnabled": false,
+				"cullMode": 0,
+				"emissionEnabled": false,
+				"emissionEnergy": 0.0,
+				"giMode": 2,
+				"hasAlbedoTex": true,
+				"hasNormalTex": true,
+				"hasRoughTex": true,
+				"matName": "CatSimple_Tabby_PBR",
+				"mesh": "Cat_1",
+				"metallic": 0.0,
+				"metallicSpecular": 0.18,
+				"rim": 0.0,
+				"rimEnabled": false,
+				"roughness": 1.0,
+				"surface": 0,
+				"transparency": 0
+			}
+		],
+		"darkRoomActiveLights": [
+			{
+				"distM": 29.0,
+				"energy": 0.09,
+				"name": "WorldSun",
+				"pos": [
+					12.38,
+					14.86,
+					15.84
+				],
+				"type": "DirectionalLight3D"
+			},
+			{
+				"distM": 2.68,
+				"energy": 0.0,
+				"name": "cottage_table",
+				"pos": [
+					-3.42,
+					3.4,
+					-4.04
+				],
+				"type": "OmniLight3D"
+			},
+			{
+				"distM": 2.86,
+				"energy": 0.0,
+				"name": "cottage_dining",
+				"pos": [
+					-6.3,
+					5.08,
+					-4.64
+				],
+				"type": "SpotLight3D"
+			},
+			{
+				"distM": 5.24,
+				"energy": 0.0,
+				"name": "cottage_porch",
+				"pos": [
+					-5.0,
+					4.84,
+					1.54
+				],
+				"type": "SpotLight3D"
+			},
+			{
+				"distM": 7.28,
+				"energy": 0.0,
+				"name": "cottage_bedside",
+				"pos": [
+					-12.34,
+					3.7,
+					-6.28
+				],
+				"type": "OmniLight3D"
+			},
+			{
+				"distM": 5.24,
+				"energy": 0.0,
+				"name": "cottage_hall",
+				"pos": [
+					-10.22,
+					3.9,
+					-0.5
+				],
+				"type": "OmniLight3D"
+			},
+			{
+				"distM": 5.96,
+				"energy": 0.0,
+				"name": "cottage_floor",
+				"pos": [
+					-0.7,
+					4.12,
+					-5.8
+				],
+				"type": "OmniLight3D"
+			},
+			{
+				"distM": 5.14,
+				"energy": 0.0,
+				"name": "cottage_reading",
+				"pos": [
+					-1.6,
+					4.02,
+					-0.62
+				],
+				"type": "SpotLight3D"
+			},
+			{
+				"distM": 4.6,
+				"energy": 0.0,
+				"name": "cottage_sink-task",
+				"pos": [
+					-5.18,
+					5.04,
+					-7.04
+				],
+				"type": "SpotLight3D"
+			},
+			{
+				"distM": 5.84,
+				"energy": 0.0,
+				"name": "cottage_prep-task",
+				"pos": [
+					-1.66,
+					4.08,
+					-6.96
+				],
+				"type": "SpotLight3D"
+			}
+		],
+		"dayBgLuma": {
+			"max": 0.668,
+			"mean": 0.117,
+			"n": 18684,
+			"p50": 0.109,
+			"p95": 0.155
+		},
+		"dayCatLuma": {
+			"max": 0.546,
+			"mean": 0.146,
+			"n": 16522,
+			"p50": 0.101,
+			"p95": 0.355
+		},
+		"materialContractPass": true,
+		"nightDarkAfterBgLuma": {
+			"max": 0.43,
+			"mean": 0.161,
+			"n": 18684,
+			"p50": 0.16,
+			"p95": 0.196
+		},
+		"nightDarkAfterCatLuma": {
+			"max": 1.0,
+			"mean": 0.173,
+			"n": 16522,
+			"p50": 0.174,
+			"p95": 0.381
+		},
+		"nightDarkAfterNoGiCatLuma": {
+			"max": 1.0,
+			"mean": 0.173,
+			"n": 16522,
+			"p50": 0.174,
+			"p95": 0.381
+		},
+		"nightDarkBeforeCatLuma": {
+			"max": 0.418,
+			"mean": 0.041,
+			"n": 16522,
+			"p50": 0.023,
+			"p95": 0.129
+		},
+		"nightHearthOnBgLuma": {
+			"max": 0.43,
+			"mean": 0.161,
+			"n": 18684,
+			"p50": 0.16,
+			"p95": 0.196
+		},
+		"nightHearthOnCatLuma": {
+			"max": 1.0,
+			"mean": 0.173,
+			"n": 16522,
+			"p50": 0.174,
+			"p95": 0.381
+		}
+	},
+	"pass": false,
+	"turns": {
+		"alignBed": {
+			"anchorId": "cat_bed_spot",
+			"animsTimeline": [
+				"CatSimple_Turn_R_IP",
+				"CatSimple_Walk_F_IP",
+				"CatSimple_Turn_R_IP",
+				"CatSimple_Lie_side_start"
+			],
+			"maxSingleTickYawRad": 0.056,
+			"pass": true,
+			"sawAlignTurn": true,
+			"targetLivingActionTriggered": true,
+			"zeroInstantSnap": true
+		},
+		"alignBowl": {
+			"anchorId": "cat_bowl_spot",
+			"animsTimeline": [
+				"CatSimple_Turn_L_IP",
+				"CatSimple_Walk_F_IP",
+				"CatSimple_Turn_L_IP",
+				"CatSimple_EatDrink_start"
+			],
+			"maxSingleTickYawRad": 0.056,
+			"pass": true,
+			"sawAlignTurn": true,
+			"targetLivingActionTriggered": true,
+			"zeroInstantSnap": true
+		},
+		"alignScratch": {
+			"anchorId": "cat_scratch_spot",
+			"animsTimeline": [
+				"CatSimple_Turn_R_IP",
+				"CatSimple_Walk_R_IP",
+				"CatSimple_Walk_F_IP",
+				"CatSimple_Turn_R_IP",
+				"CatSimple_SharpenClaws_Vert"
+			],
+			"maxSingleTickYawRad": 0.056,
+			"pass": true,
+			"sawAlignTurn": true,
+			"targetLivingActionTriggered": true,
+			"zeroInstantSnap": true
+		},
+		"turn180": {
+			"endedCleanly": true,
+			"expect180": true,
+			"label": "TURN_180_back",
+			"maxSingleTickYawRad": 0.064,
+			"midTurn180To90Switch": false,
+			"nonUniformRmCurveObserved": true,
+			"omegaRadPerSec": {
+				"max": 3.925,
+				"mean": 3.09,
+				"n": 61,
+				"p50": 3.199,
+				"p95": 3.925
+			},
+			"pass": true,
+			"sawTurn": true,
+			"turnClips": [
+				"CatSimple_Turn180_R_IP"
+			],
+			"used180": true
+		},
+		"turn90": {
+			"endedCleanly": true,
+			"expect180": false,
+			"label": "TURN_90_left",
+			"maxSingleTickYawRad": 0.052,
+			"midTurn180To90Switch": false,
+			"nonUniformRmCurveObserved": true,
+			"omegaRadPerSec": {
+				"max": 3.121,
+				"mean": 2.945,
+				"n": 32,
+				"p50": 3.022,
+				"p95": 3.121
+			},
+			"pass": true,
+			"sawTurn": true,
+			"turnClips": [
+				"CatSimple_Turn_L_IP"
+			],
+			"used180": false
+		}
+	}
+}

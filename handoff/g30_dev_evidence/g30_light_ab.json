@@ -1,0 +1,53 @@
+{
+	"dayBgLuma": {
+		"max": 0.655,
+		"mean": 0.084,
+		"n": 18684,
+		"p50": 0.075,
+		"p95": 0.114
+	},
+	"dayCatLuma": {
+		"max": 0.513,
+		"mean": 0.121,
+		"n": 16522,
+		"p50": 0.076,
+		"p95": 0.322
+	},
+	"nightDarkAfterBgLuma": {
+		"max": 0.034,
+		"mean": 0.003,
+		"n": 18684,
+		"p50": 0.003,
+		"p95": 0.003
+	},
+	"nightDarkAfterCatLuma": {
+		"max": 0.165,
+		"mean": 0.002,
+		"n": 16522,
+		"p50": 0.002,
+		"p95": 0.004
+	},
+	"nightDarkBeforeCatLuma": {
+		"max": 0.104,
+		"mean": 0.0,
+		"n": 16522,
+		"p50": 0.0,
+		"p95": 0.001
+	},
+	"nightHearthOnBgLuma": {
+		"max": 0.265,
+		"mean": 0.153,
+		"n": 18684,
+		"p50": 0.152,
+		"p95": 0.185
+	},
+	"nightHearthOnCatLuma": {
+		"max": 1.0,
+		"mean": 0.163,
+		"n": 16522,
+		"p50": 0.167,
+		"p95": 0.356
+	},
+	"pass": true,
+	"sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c"
+}

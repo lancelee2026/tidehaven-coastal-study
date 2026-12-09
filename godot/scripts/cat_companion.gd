@@ -56,6 +56,23 @@ var _resolved_anim_cache: Dictionary = {}
 var test_mature_body_scene_override: Node3D = null
 var _g30_turning_in_place := false
 var _g30_move_speed := 0.0
+var _turn_phase: String = "" # "", "braking", "turning"
+var _turn_dir: float = 0.0
+var _turn_target_yaw: float = 0.0
+var _turn_clip_key: String = ""
+var _turn_clip_len: float = 0.40
+var _turn_elapsed: float = 0.0
+var _turn_total_planned_rad: float = 0.0
+var _turn_applied_rad: float = 0.0
+var _turn_curve: Array = []
+var _pending_anchor_action: String = "" # "", "bowl", "scratch", "bed", "arrive_post"
+var _walk_arc_mode: String = "walk" # "walk", "walk_left", "walk_right"
+var _walk_blend_timer := 0.0
+var _avoid_detour_active := false
+var _avoid_detour_pos: Vector3 = Vector3.ZERO
+var _avoid_detour_count := 0
+var _avoid_block_timer := 0.0
+var _avoid_replan_count := 0
 var _player_was_outside := false
 var _homecoming_cooldown := 0.0
 const LYING_SIZE := Vector3(.30, .14, .62)
@@ -90,6 +107,10 @@ var stats := {
 	"chirpsPlayed": 0,
 	"homecomingsTriggered": 0,
 	"turnsInPlace": 0,
+	"turnMidClipSwitches": 0,
+	"anchorYawSnaps": 0,
+	"avoidanceTriggers": 0,
+	"lateralSlideRejects": 0,
 	"groomsPlayed": 0,
 	"stretchesPlayed": 0,
 	"eatDrinksPlayed": 0,
@@ -298,7 +319,7 @@ func _load_visual_and_audio() -> void:
 	anim_player = _find_animation_player(glb_instance)
 	assert(anim_player != null, "Cat GLB missing AnimationPlayer!")
 	if _mature_body_active:
-		anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+		anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_rebuild_anim_cache()
 
 	# Set seamless loop mode on cyclic animations & verify real lying capability
@@ -314,12 +335,18 @@ func _load_visual_and_audio() -> void:
 		)
 	else:
 		_lying_available = not _resolve_anim_name("lie_down").is_empty() and not _resolve_anim_name("side_sleep").is_empty() and not _resolve_anim_name("rise").is_empty()
-	var loops = ["idle", "walk", "trot", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep", "lie_side_loop", "lie_side_sleep", "lie_belly_loop", "lie_belly_sleep", "eat", "drink"]
+	var loops = ["idle", "walk", "walk_left", "walk_right", "trot", "sit", "rest", "sleep", "side_sleep", "lie_side_loop", "lie_side_sleep", "lie_belly_loop", "lie_belly_sleep", "eat", "drink"]
+	if not _mature_body_active:
+		loops.append("turn_left")
+		loops.append("turn_right")
 	for lname in loops:
 		for an in _resolved_anim_cache.get(lname, []):
 			if anim_player.has_animation(an):
 				anim_player.get_animation(an).loop_mode = Animation.LOOP_LINEAR
 	var oneshots = ["stand_up", "pet_reaction", "pet_idle", "pet_sit", "pet_lie", "lie_down", "rise", "sit_start", "sit_end", "turn_180_left", "turn_180_right", "lie_side_start", "lie_side_sleep_start", "lie_side_sleep_end", "lie_side_end", "lie_belly_start", "lie_belly_sleep_start", "lie_belly_sleep_end", "lie_belly_end", "trans_sit_lie_side", "trans_lie_side_sit", "trans_sit_lie_belly", "trans_lie_belly_sit", "groom", "stretch", "wash", "eat_start", "eat_end", "scratch_vert", "scratch_horiz"]
+	if _mature_body_active:
+		oneshots.append("turn_left")
+		oneshots.append("turn_right")
 	for oneshot in oneshots:
 		for an in _resolved_anim_cache.get(oneshot, []):
 			if anim_player.has_animation(an):
@@ -361,9 +388,16 @@ func set_audio_paused(paused: bool) -> void:
 func _sanitize_cat_materials(node: Node) -> void:
 	var mat_cfg: Dictionary = archetype.get("matureBody", {}).get("materials", {}) if _mature_body_active else {}
 	var eye_hints: Array = mat_cfg.get("eyeNameHints", ["eye"])
-	var fur_rough := float(mat_cfg.get("furRoughness", 0.80))
-	var fur_rim := float(mat_cfg.get("furRim", 0.30))
-	var alpha_cut := float(mat_cfg.get("alphaScissorThreshold", 0.2))
+	var fur_rough := float(mat_cfg.get("furRoughness", 1.0 if _mature_body_active else 0.80))
+	var fur_spec := float(mat_cfg.get("furMetallicSpecular", 0.18))
+	var fur_rim := float(mat_cfg.get("furRim", 0.0 if _mature_body_active else 0.30))
+	var tint_arr: Array = mat_cfg.get("albedoTint", [1.0, 1.0, 1.0])
+	var mature_tint := Color(
+		clampf(float(tint_arr[0]) if tint_arr.size() > 0 else 1.0, 0.0, 1.0),
+		clampf(float(tint_arr[1]) if tint_arr.size() > 1 else 1.0, 0.0, 1.0),
+		clampf(float(tint_arr[2]) if tint_arr.size() > 2 else 1.0, 0.0, 1.0),
+		1.0
+	)
 	if node is MeshInstance3D and node.mesh != null:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -382,7 +416,22 @@ func _sanitize_cat_materials(node: Node) -> void:
 					if h_lc in n_lc or h_lc in m_lc:
 						is_eye = true
 						break
-				if is_eye:
+				if _mature_body_active:
+					# CAT-LIGHT-01: Mature single-atlas PBR must stay strictly opaque (never alphaMode: BLEND,
+					# which bypasses opaque SDFGI/SSAO occlusion in Forward+), with zero artificial rim,
+					# zero >1 albedo boost, zero clearcoat bleed onto fur, and ORM roughness intact
+					# (ORM green channel already encodes ~0.93 matte fur and ~0.06 glossy eyes).
+					dup.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+					dup.cull_mode = BaseMaterial3D.CULL_BACK
+					dup.roughness = fur_rough
+					dup.metallic = 0.0
+					dup.metallic_specular = fur_spec
+					dup.clearcoat_enabled = false
+					dup.clearcoat = 0.0
+					dup.rim_enabled = fur_rim > 0.001
+					dup.rim = maxf(0.0, fur_rim)
+					dup.albedo_color = mature_tint
+				elif is_eye:
 					dup.roughness = 0.08
 					dup.clearcoat_enabled = true
 					dup.clearcoat = 0.90
@@ -391,9 +440,6 @@ func _sanitize_cat_materials(node: Node) -> void:
 				else:
 					dup.roughness = fur_rough
 					dup.metallic = 0.0
-					if _mature_body_active and dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
-						dup.alpha_scissor_threshold = alpha_cut
-					# Soft physical fur sheen (rim lighting only; zero emission!) so backlit hearth silhouette stays readable
 					dup.rim_enabled = true
 					dup.rim = fur_rim
 					dup.rim_tint = 0.55
@@ -426,18 +472,26 @@ func _resolve_anim_name(logical_key: String, pick_variant: bool = false) -> Stri
 	_resolved_anim_cache[logical_key] = fallback
 	return fallback[0]
 
+func _advance_manual_anim(dt: float) -> void:
+	if _mature_body_active and anim_player != null and anim_player.callback_mode_process == AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+		if dt > 0.0:
+			anim_player.advance(dt)
+
 func _play_anim(logical_key: String, speed_scale: float = 1.0, blend: float = 0.26, pick_variant: bool = false, force_restart: bool = false) -> void:
 	if anim_player == null:
 		return
 	var an = _resolve_anim_name(logical_key, pick_variant)
 	if an == "":
 		return
+	var eff_speed := 1.0 if (_mature_body_active and anim_player.callback_mode_process == AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL) else speed_scale
 	if force_restart or current_anim != an or not anim_player.is_playing():
-		anim_player.speed_scale = speed_scale
+		anim_player.speed_scale = eff_speed
 		anim_player.play(an, blend)
 		current_anim = an
+		if _mature_body_active and anim_player.callback_mode_process == AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+			anim_player.advance(0.0)
 	else:
-		anim_player.speed_scale = speed_scale
+		anim_player.speed_scale = eff_speed
 
 func get_animation_list_names() -> Array:
 	if anim_player == null:
@@ -538,12 +592,29 @@ func _start_posture_transition(transition: String, clip: String, next: String, d
 	_start_clip_chain(transition, [clip], next, duration_override, state)
 
 
+func _reset_motion_helpers() -> void:
+	_g30_move_speed = 0.0
+	_g30_turning_in_place = false
+	_turn_phase = ""
+	_turn_dir = 0.0
+	_turn_clip_key = ""
+	_turn_elapsed = 0.0
+	_turn_total_planned_rad = 0.0
+	_turn_applied_rad = 0.0
+	_turn_curve = []
+	_pending_anchor_action = ""
+	_walk_arc_mode = "walk"
+	_walk_blend_timer = 0.0
+	_avoid_detour_active = false
+	_avoid_detour_count = 0
+	_avoid_block_timer = 0.0
+	_avoid_replan_count = 0
+
 func _set_state(next: String) -> void:
 	state = next
 	state_timer = 0.0
 	stuck_timer = 0.0
-	_g30_move_speed = 0.0
-	_g30_turning_in_place = false
+	_reset_motion_helpers()
 	_posture_pet_playing = false
 	_groom_playing = false
 	_living_action = ""
@@ -835,6 +906,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		_apply_gravity_and_slide(delta)
+		_advance_manual_anim(delta)
 		if not anim_player.is_playing() or state_timer >= state_duration + 0.35:
 			if _advance_transition_queue():
 				return
@@ -863,6 +935,7 @@ func _physics_process(delta: float) -> void:
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
 	_apply_gravity_and_slide(delta)
+	_advance_manual_anim(delta)
 	# Contextual living action state progression (eat/drink at bowl, claw-sharpening at post, post-wake stretch)
 	if not _living_action.is_empty():
 		if _living_action == "eat_start":
@@ -950,7 +1023,475 @@ func _physics_process(delta: float) -> void:
 	if state_timer >= state_duration:
 		_choose_next_autonomous_state()
 
+func _sample_normalized_curve(curve: Array, u: float) -> float:
+	if curve.is_empty():
+		return clampf(u, 0.0, 1.0)
+	var uc := clampf(u, 0.0, 1.0)
+	var n := curve.size() - 1
+	if n <= 0:
+		return uc
+	var idx_f := uc * float(n)
+	var i0 := int(floor(idx_f))
+	var i1 := mini(i0 + 1, n)
+	var frac := idx_f - float(i0)
+	return lerpf(float(curve[i0]), float(curve[i1]), frac)
+
+func _begin_mature_turn(target_yaw: float, pending_action: String = "") -> void:
+	_turn_target_yaw = wrapf(target_yaw, -PI, PI)
+	_pending_anchor_action = pending_action
+	var yaw_diff := wrapf(_turn_target_yaw - rotation.y, -PI, PI)
+	if absf(yaw_diff) < 0.14:
+		_turn_phase = ""
+		_g30_turning_in_place = false
+		if not pending_action.is_empty():
+			_complete_anchor_arrival(pending_action)
+		return
+	if _g30_move_speed > 0.05:
+		_turn_phase = "braking"
+		_g30_turning_in_place = true
+		return
+	_lock_mature_turn_clip()
+
+func _lock_mature_turn_clip() -> void:
+	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {})
+	var yaw_diff := wrapf(_turn_target_yaw - rotation.y, -PI, PI)
+	var abs_diff := absf(yaw_diff)
+	if abs_diff < 0.10:
+		_turn_phase = ""
+		_g30_turning_in_place = false
+		var pact := _pending_anchor_action
+		_pending_anchor_action = ""
+		if not pact.is_empty():
+			_complete_anchor_arrival(pact)
+		return
+	_turn_dir = 1.0 if yaw_diff >= 0.0 else -1.0
+	var thresh_180 := float(mb_loc.get("turn180ThresholdRad", 2.20))
+	var use_180 := abs_diff >= thresh_180
+	_turn_clip_key = ("turn_180_left" if use_180 else "turn_left") if _turn_dir > 0.0 else ("turn_180_right" if use_180 else "turn_right")
+	var an := _resolve_anim_name(_turn_clip_key)
+	var anim_res := anim_player.get_animation(an) if (anim_player != null and not an.is_empty()) else null
+	_turn_clip_len = anim_res.length if (anim_res != null and anim_res.length > 0.05) else (0.80 if use_180 else 0.40)
+	_turn_curve = mb_loc.get("turn180YawCurve" if use_180 else "turn90YawCurve", [])
+	# Keep planned yaw close to natural RM clip rotation so paws plant accurately (max 1.18x of natural clip)
+	var natural_max := float(mb_loc.get("turn180TotalRad", PI)) if use_180 else float(mb_loc.get("turn90TotalRad", 1.5226)) * 1.15
+	_turn_total_planned_rad = minf(abs_diff, natural_max)
+	_turn_elapsed = 0.0
+	_turn_applied_rad = 0.0
+	_turn_phase = "turning"
+	_g30_turning_in_place = true
+	_g30_move_speed = 0.0
+	stats["turnsInPlace"] = int(stats.get("turnsInPlace", 0)) + 1
+	_play_anim(_turn_clip_key, 1.0, 0.10, false, true)
+
+func _is_wall_ahead(dir_vec: Vector3, dist_m: float) -> bool:
+	var h := Vector3(dir_vec.x, 0.0, dir_vec.z)
+	if h.length_squared() < 0.0001:
+		return false
+	var probe_xform := global_transform.translated(Vector3.UP * 0.06)
+	var col := KinematicCollision3D.new()
+	if test_move(probe_xform, h.normalized() * dist_m, col):
+		return absf(col.get_normal().y) < 0.55
+	return false
+
+func _tick_mature_turn(delta: float) -> void:
+	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {})
+	var cycle_speed := float(mb_loc.get("walkCycleSpeedMps", 0.5893))
+	if _turn_phase == "braking":
+		# Decelerate cleanly to stop while keeping lockstep foot sync before pivoting!
+		_g30_move_speed = move_toward(_g30_move_speed, 0.0, delta * 2.4)
+		var forward := -Basis(Vector3.UP, rotation.y).z
+		if _g30_move_speed > 0.04 and not _is_wall_ahead(forward, 0.14):
+			velocity.x = forward.x * _g30_move_speed
+			velocity.z = forward.z * _g30_move_speed
+			var prev := global_position
+			_apply_gravity_and_slide(delta)
+			if _is_hazard_pos(global_position):
+				global_position = prev
+				velocity = Vector3.ZERO
+				_g30_move_speed = 0.0
+			else:
+				var fdisp := maxf(0.0, (global_position - prev).dot(forward))
+				if fdisp > 0.0004:
+					_play_anim("walk", 1.0, 0.10)
+					_advance_manual_anim(fdisp / cycle_speed)
+				else:
+					_g30_move_speed = 0.0
+		else:
+			_g30_move_speed = 0.0
+			velocity.x = 0.0
+			velocity.z = 0.0
+			_apply_gravity_and_slide(delta)
+		if _g30_move_speed <= 0.04:
+			_g30_move_speed = 0.0
+			_lock_mature_turn_clip()
+		return
+
+	# Locked turning lifecycle: never switches clip mid-turn, driven by RM angular curve!
+	var playback_rate := float(mb_loc.get("turnPlaybackRate", 0.82))
+	# Slight cadence scaling when turning less than the full RM angle so small turns feel natural
+	var natural_ref := float(mb_loc.get("turn180TotalRad", PI)) if ("180" in _turn_clip_key) else float(mb_loc.get("turn90TotalRad", 1.5226))
+	var angle_ratio := clampf(_turn_total_planned_rad / maxf(natural_ref, 0.1), 0.35, 1.0)
+	var eff_clip_dur := _turn_clip_len * lerpf(0.65, 1.0, angle_ratio)
+	var step_dt := delta * playback_rate
+	_turn_elapsed += step_dt
+	var u := clampf(_turn_elapsed / maxf(eff_clip_dur, 0.05), 0.0, 1.0)
+	var target_applied := _turn_total_planned_rad * _sample_normalized_curve(_turn_curve, u)
+	var dyaw := _turn_dir * (target_applied - _turn_applied_rad)
+	var prev_pos := global_position
+	rotation.y = wrapf(rotation.y + dyaw, -PI, PI)
+	_turn_applied_rad = target_applied
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_apply_gravity_and_slide(delta)
+	if _is_hazard_pos(global_position):
+		global_position = prev_pos
+	_advance_manual_anim(step_dt)
+
+	if u >= 1.0 or (anim_player != null and not anim_player.is_playing()):
+		var rem := absf(wrapf(_turn_target_yaw - rotation.y, -PI, PI))
+		if rem > 0.32:
+			# Needs one clean follow-up step (e.g., ~115 deg turned via 90 deg clip + small step)
+			_lock_mature_turn_clip()
+			return
+		_turn_phase = ""
+		_g30_turning_in_place = false
+		_walk_arc_mode = "walk"
+		var pact := _pending_anchor_action
+		_pending_anchor_action = ""
+		if not pact.is_empty():
+			_complete_anchor_arrival(pact)
+
+func _complete_anchor_arrival(action_kind: String) -> void:
+	if action_kind == "bowl" and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
+		_enter_state("idle", 14.0)
+		_living_action = "eat_start"
+		_eat_drink_cooldown = float(archetype.get("behavior", {}).get("eatDrinkCooldownSec", 55.0))
+		stats["eatDrinksPlayed"] = int(stats.get("eatDrinksPlayed", 0)) + 1
+		_play_anim("eat_start", 1.0, 0.20, false, true)
+		return
+	if action_kind == "scratch" and _scratch_cooldown <= 0.0 and not _resolve_anim_name("scratch_vert").is_empty():
+		_enter_state("idle", 8.0)
+		_living_action = "scratch"
+		_scratch_cooldown = float(archetype.get("behavior", {}).get("scratchCooldownSec", 65.0))
+		stats["scratchesPlayed"] = int(stats.get("scratchesPlayed", 0)) + 1
+		_play_anim("scratch_vert", 1.0, 0.20, false, true)
+		return
+	if action_kind == "bed":
+		_enter_state("sleep" if rng.randf() < 0.65 else "rest")
+		return
+	var post_roll := rng.randf()
+	if state == "approach":
+		if is_instance_valid(player_ref) and global_position.distance_to(player_ref.global_position) < 2.5 and rng.randf() < 0.55:
+			_play_chirp_if_ready()
+		_enter_state("rest" if post_roll < 0.65 else "sit")
+	elif post_roll < 0.35:
+		_enter_state("sit")
+	elif post_roll < 0.72:
+		_enter_state("rest")
+	elif post_roll < 0.88:
+		_enter_state("sleep")
+	else:
+		_enter_state("idle")
+
+func _try_mature_avoidance(blocked_dir: Vector3, player_blocking: bool) -> bool:
+	stats["avoidanceTriggers"] = int(stats.get("avoidanceTriggers", 0)) + 1
+	_g30_move_speed = 0.0
+	var nav_map := nav_agent.get_navigation_map()
+	if _avoid_detour_count < 2 and nav_map.is_valid():
+		var base_yaw := atan2(-blocked_dir.x, -blocked_dir.z)
+		var probe_angles: Array[float] = [0.85, -0.85, 1.35, -1.35, 1.95, -1.95]
+		var goal_tp := nav_agent.target_position
+		var best_pt := Vector3.ZERO
+		var best_score := 9999.0
+		var found := false
+		for ang in probe_angles:
+			var cand_dir := -Basis(Vector3.UP, base_yaw + ang).z
+			var probe_dist := 0.78 if player_blocking else 0.68
+			var cand := global_position + cand_dir * probe_dist
+			var nav_pt := NavigationServer3D.map_get_closest_point(nav_map, cand)
+			if Vector2(nav_pt.x - cand.x, nav_pt.z - cand.z).length() > 0.16 or absf(nav_pt.y - global_position.y) > 0.22:
+				continue
+			if _is_hazard_pos(nav_pt):
+				continue
+			if _is_wall_ahead(cand_dir, 0.26):
+				continue
+			if is_instance_valid(player_ref):
+				var pdist := Vector2(nav_pt.x - player_ref.global_position.x, nav_pt.z - player_ref.global_position.z).length()
+				if pdist < 0.62:
+					continue
+			if not can_reach_position(nav_pt):
+				continue
+			var sc := Vector2(nav_pt.x - goal_tp.x, nav_pt.z - goal_tp.z).length() + absf(ang) * 0.25
+			if sc < best_score:
+				best_score = sc
+				best_pt = nav_pt
+				found = true
+		if found:
+			_avoid_detour_active = true
+			_avoid_detour_pos = best_pt
+			_avoid_detour_count += 1
+			_avoid_block_timer = 0.0
+			var to_det := Vector3(best_pt.x - global_position.x, 0.0, best_pt.z - global_position.z)
+			if to_det.length() > 0.05:
+				var det_yaw := atan2(-to_det.x, -to_det.z)
+				if absf(wrapf(det_yaw - rotation.y, -PI, PI)) >= 0.60:
+					_begin_mature_turn(det_yaw)
+			return true
+	# Cannot safely detour: never push or slide sideways — replan once or sit peacefully!
+	_avoid_detour_active = false
+	stats["blockedPathReplans"] += 1
+	if state == "roam" and _avoid_replan_count < 1:
+		var alt := _pick_next_anchor("")
+		if not alt.is_empty() and str(alt.get("id", "")) != str(target_anchor.get("id", "")):
+			_avoid_replan_count += 1
+			target_anchor = alt
+			var ap = alt["pos"]
+			nav_agent.target_position = Vector3(float(ap[0]), float(ap[1]), float(ap[2]))
+			stats["pathRequests"] += 1
+			_avoid_detour_count = 0
+			_avoid_block_timer = 0.0
+			var to_alt := nav_agent.target_position - global_position
+			to_alt.y = 0.0
+			if to_alt.length() > 0.1:
+				_begin_mature_turn(atan2(-to_alt.x, -to_alt.z))
+			return true
+	roam_cooldown = 3.0
+	_enter_state("sit", rng.randf_range(4.0, 8.0))
+	return false
+
+func _tick_mature_locomotion(delta: float) -> void:
+	var loc_cfg: Dictionary = archetype.get("locomotion", {})
+	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {})
+	var walk_spd := float(mb_loc.get("approachSpeedMps", 0.54) if state == "approach" else mb_loc.get("walkSpeedMps", 0.48))
+	var cycle_speed := float(mb_loc.get("walkCycleSpeedMps", 0.5893))
+	var arc_cycle_speed := float(mb_loc.get("walkArcCycleSpeedMps", 0.640))
+	var arc_turn_rate := float(mb_loc.get("walkArcTurnRadPerSec", 1.9635))
+	var arc_enter := float(mb_loc.get("arcWalkEnterRad", 0.24))
+	var arc_exit := float(mb_loc.get("arcWalkExitRad", 0.12))
+	var turn_enter := float(mb_loc.get("turnEnterRad", 1.05))
+	var ramp_a := float(mb_loc.get("startRampAccelMps2", loc_cfg.get("startRampAccelMps2", 1.35)))
+	var decel_d := float(mb_loc.get("arrivalDecelDistM", loc_cfg.get("arrivalDecelDistM", 0.62)))
+
+	# 1. Locked turn-in-place or anchor alignment lifecycle takes exclusive control until finished
+	if not _turn_phase.is_empty():
+		_tick_mature_turn(delta)
+		return
+
+	# 2. Check navigation completion / arrival
+	if not _avoid_detour_active and (nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable()):
+		var tp := nav_agent.target_position
+		var dist_goal := Vector2(tp.x - global_position.x, tp.z - global_position.z).length()
+		if dist_goal > 0.65:
+			stats["blockedPathReplans"] += 1
+			roam_cooldown = 2.5
+			_enter_state("sit", rng.randf_range(4.0, 8.0))
+			return
+		var arrived_tags: Array = []
+		if not target_anchor.is_empty():
+			last_anchor_id = str(target_anchor.get("id", ""))
+			arrived_tags = target_anchor.get("tags", [])
+			stats["visitedAnchors"][last_anchor_id] = int(stats["visitedAnchors"].get(last_anchor_id, 0)) + 1
+		roam_cooldown = float(archetype.get("behavior", {}).get("roamCooldownSec", 6.0))
+		var action_kind := "arrive_post"
+		if ("bowl" in arrived_tags) and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
+			action_kind = "bowl"
+		elif ("scratch_post" in arrived_tags) and _scratch_cooldown <= 0.0 and not _resolve_anim_name("scratch_vert").is_empty():
+			action_kind = "scratch"
+		elif "bed" in arrived_tags:
+			action_kind = "bed"
+		# Natural orientation alignment before prop interaction (ZERO direct rotation.y snap!)
+		if action_kind in ["bowl", "scratch", "bed"] and target_anchor.has("yaw"):
+			var desired_yaw := float(target_anchor.get("yaw", rotation.y))
+			if absf(wrapf(desired_yaw - rotation.y, -PI, PI)) > 0.20:
+				_begin_mature_turn(desired_yaw, action_kind)
+				return
+		_complete_anchor_arrival(action_kind)
+		return
+
+	# 3. Determine immediate steering target (temporary detour waypoint vs next navmesh corner)
+	var steer_pt: Vector3 = _avoid_detour_pos if _avoid_detour_active else nav_agent.get_next_path_position()
+	if _avoid_detour_active:
+		if Vector2(steer_pt.x - global_position.x, steer_pt.z - global_position.z).length() < 0.24:
+			_avoid_detour_active = false
+			steer_pt = nav_agent.get_next_path_position()
+
+	var diff := Vector3(steer_pt.x - global_position.x, 0.0, steer_pt.z - global_position.z)
+	var dist := diff.length()
+	if dist < 0.025:
+		_g30_move_speed = 0.0
+		velocity.x = 0.0; velocity.z = 0.0
+		_apply_gravity_and_slide(delta)
+		_play_anim("idle", 1.0, 0.14)
+		_advance_manual_anim(delta)
+		return
+
+	var dir := diff / dist
+	var target_yaw := atan2(-dir.x, -dir.z)
+	var yaw_diff := wrapf(target_yaw - rotation.y, -PI, PI)
+
+	# 4. Large heading change -> brake to stop, then execute locked RM-curve turn-in-place!
+	if absf(yaw_diff) >= turn_enter:
+		_begin_mature_turn(target_yaw)
+		_tick_mature_turn(delta)
+		return
+
+	# 5. Proactive obstacle & player clearance check (ALL angles, never limited to |yaw_diff| > 0.45!)
+	var speed_mult := 1.0
+	var front_blocked := false
+	var player_blocking := false
+	var cur_fwd := -Basis(Vector3.UP, rotation.y).z
+	if is_instance_valid(player_ref):
+		var to_p := Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z)
+		var p_dist := to_p.length()
+		var p_dot := to_p.normalized().dot(Vector2(cur_fwd.x, cur_fwd.z)) if p_dist > 0.001 else 0.0
+		if p_dist < 0.48 and p_dot > 0.05:
+			front_blocked = true
+			player_blocking = true
+		elif p_dist < 0.78 and p_dot > 0.20:
+			speed_mult = minf(speed_mult, lerpf(0.28, 1.0, clampf((p_dist - 0.48) / 0.30, 0.0, 1.0)))
+
+	if not front_blocked:
+		var lead := global_position + cur_fwd * 0.20
+		var ground := NavigationServer3D.map_get_closest_point(nav_agent.get_navigation_map(), lead)
+		var off_nav := Vector2(lead.x - ground.x, lead.z - ground.z).length() > 0.14 or absf(ground.y - lead.y) > 0.24
+		if off_nav or _is_hazard_pos(lead) or _is_wall_ahead(cur_fwd, 0.18):
+			front_blocked = true
+
+	if front_blocked:
+		_avoid_block_timer += delta
+		_g30_move_speed = 0.0
+		velocity.x = 0.0; velocity.z = 0.0
+		_apply_gravity_and_slide(delta)
+		_play_anim("idle", 1.0, 0.14)
+		_advance_manual_anim(delta)
+		if _avoid_block_timer >= 0.14:
+			_try_mature_avoidance(dir, player_blocking)
+		return
+
+	# 6. Select straight walk vs spine-curved arc walk with hysteresis
+	var has_arc := not _resolve_anim_name("walk_left").is_empty() and not _resolve_anim_name("walk_right").is_empty()
+	if has_arc:
+		if _walk_arc_mode == "walk":
+			if yaw_diff >= arc_enter:
+				_walk_arc_mode = "walk_left"
+			elif yaw_diff <= -arc_enter:
+				_walk_arc_mode = "walk_right"
+		elif _walk_arc_mode == "walk_left":
+			if yaw_diff <= -arc_enter:
+				_walk_arc_mode = "walk_right"
+			elif yaw_diff < arc_exit:
+				_walk_arc_mode = "walk"
+		elif _walk_arc_mode == "walk_right":
+			if yaw_diff >= arc_enter:
+				_walk_arc_mode = "walk_left"
+			elif yaw_diff > -arc_exit:
+				_walk_arc_mode = "walk"
+	else:
+		_walk_arc_mode = "walk"
+
+	# 7. Coordinate idle -> walk blend window before applying ground translation (eliminates blend-in foot sliding!)
+	if not ("Walk" in current_anim) and _walk_blend_timer <= 0.0:
+		_play_anim(_walk_arc_mode, 1.0, 0.05)
+		_walk_blend_timer = 0.05
+	if _walk_blend_timer > 0.0:
+		_walk_blend_timer = maxf(0.0, _walk_blend_timer - delta)
+		_g30_move_speed = 0.0
+		velocity.x = 0.0; velocity.z = 0.0
+		_apply_gravity_and_slide(delta)
+		_advance_manual_anim(delta)
+		return
+
+	# Target ground speed with smooth start ramp & arrival deceleration (no skating floor!)
+	var target_spd := walk_spd * speed_mult
+	var goal_dist := Vector2(nav_agent.target_position.x - global_position.x, nav_agent.target_position.z - global_position.z).length()
+	if not _avoid_detour_active and goal_dist < decel_d:
+		target_spd *= lerpf(0.35, 1.0, clampf(goal_dist / decel_d, 0.0, 1.0))
+	if _walk_arc_mode != "walk":
+		target_spd = minf(target_spd, arc_cycle_speed * 0.85)
+	_g30_move_speed = move_toward(_g30_move_speed, target_spd, delta * ramp_a)
+
+	# Couple yaw step to curvature (arc walk uses RM radius; straight walk applies only gentle trim)
+	var max_yaw_step := (arc_turn_rate * (_g30_move_speed / maxf(arc_cycle_speed, 0.1)) if _walk_arc_mode != "walk" else 1.25) * delta
+	var step_angle := clampf(yaw_diff, -max_yaw_step, max_yaw_step)
+	var move_fwd := -Basis(Vector3.UP, rotation.y + step_angle * 0.5).z
+	velocity.x = move_fwd.x * _g30_move_speed
+	velocity.z = move_fwd.z * _g30_move_speed
+
+	var prev := global_position
+	_apply_gravity_and_slide(delta)
+	if _is_hazard_pos(global_position):
+		global_position = prev
+		velocity = Vector3.ZERO
+		_g30_move_speed = 0.0
+		stats["blockedPathReplans"] += 1
+		_enter_state("idle", 3.0)
+		return
+
+	# 8. Post-slide wall collision & lateral-slide rejection (ZERO sideways skating against furniture!)
+	var wall_hit := false
+	for ci in range(get_slide_collision_count()):
+		var col := get_slide_collision(ci)
+		if col != null and absf(col.get_normal().y) < 0.55:
+			wall_hit = true
+			break
+	var disp := global_position - prev
+	var horiz_disp := Vector3(disp.x, 0.0, disp.z)
+	var forward_disp := horiz_disp.dot(move_fwd)
+	var lateral_disp := (horiz_disp - move_fwd * forward_disp).length()
+	if wall_hit and (lateral_disp > 0.0022 or forward_disp < _g30_move_speed * delta * 0.35):
+		# Reject sideways wall-push drift and actively steer/turn/replan instead!
+		global_position.x = prev.x
+		global_position.z = prev.z
+		velocity.x = 0.0; velocity.z = 0.0
+		_g30_move_speed = 0.0
+		stats["lateralSlideRejects"] = int(stats.get("lateralSlideRejects", 0)) + 1
+		_avoid_block_timer += delta
+		_play_anim("idle", 1.0, 0.14)
+		_advance_manual_anim(delta)
+		if _avoid_block_timer >= 0.08:
+			_try_mature_avoidance(dir, false)
+		return
+
+	_avoid_block_timer = maxf(0.0, _avoid_block_timer - delta * 2.0)
+
+	# 9. Exact 1:1 manual animation lockstep advance (ZERO tick lag, ZERO min_walk_rate floor clamp!)
+	if forward_disp > 0.00005:
+		var applied_frac := clampf(forward_disp / maxf(_g30_move_speed * delta, 0.00005), 0.0, 1.0)
+		var actual_yaw_step := step_angle * applied_frac
+		rotation.y = wrapf(rotation.y + actual_yaw_step, -PI, PI)
+		_play_anim(_walk_arc_mode, 1.0, 0.06)
+		var anim_dt := 0.0
+		if _walk_arc_mode != "walk":
+			anim_dt = maxf(forward_disp / arc_cycle_speed, absf(actual_yaw_step) / maxf(arc_turn_rate, 0.1))
+		else:
+			anim_dt = forward_disp / cycle_speed
+		_advance_manual_anim(anim_dt)
+	elif _g30_move_speed > 0.05:
+		_g30_move_speed = 0.0
+		_play_anim("idle", 1.0, 0.14)
+		_advance_manual_anim(delta)
+	else:
+		_play_anim("idle", 1.0, 0.14)
+		_advance_manual_anim(delta)
+
+	var moved := horiz_disp.length()
+	stats["distanceWalkedM"] = snapped(float(stats["distanceWalkedM"]) + moved, 0.001)
+
+	if global_position.distance_to(_last_progress_pos) > 0.12:
+		_last_progress_pos = global_position
+		stuck_timer = 0.0
+	else:
+		stuck_timer += delta
+		if stuck_timer > 2.2:
+			stats["stuckRecoveries"] += 1
+			_avoid_detour_active = false
+			roam_cooldown = 3.0
+			_enter_state("sit", rng.randf_range(4.0, 7.0))
+
 func _tick_locomotion(delta: float) -> void:
+	if _mature_body_active:
+		_tick_mature_locomotion(delta)
+		return
 	var loc_cfg: Dictionary = archetype.get("locomotion", {})
 	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {}) if _mature_body_active else {}
 	var walk_spd = float(mb_loc.get("approachSpeedMps", loc_cfg.get("approachSpeedMps", 0.44)) if state == "approach" else mb_loc.get("walkSpeedMps", loc_cfg.get("walkSpeedMps", 0.36)))
@@ -1196,8 +1737,7 @@ func deserialize(d: Dictionary) -> bool:
 	purr_audio.stop()
 	chirp_audio.stop()
 	velocity = Vector3.ZERO
-	_g30_move_speed = 0.0
-	_g30_turning_in_place = false
+	_reset_motion_helpers()
 	_transition_queue.clear()
 	_transition_origin_state = ""
 	_posture_pet_playing = false

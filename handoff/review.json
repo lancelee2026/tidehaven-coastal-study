@@ -1,17 +1,18 @@
 {
-  "task": "G30-CAT-LIVING-POLISH",
-  "revision": "TE-G30-CAT-LIVING-POLISH-PF2.0-L1-DEV",
+  "task": "G30-CAT-MOTION-LIGHT-CLOSURE",
+  "revision": "TE-G30-CAT-MOTION-LIGHT-CLOSURE-PF2.0-L1-DEV",
   "status": "READY_FOR_REVIEW",
   "role": "development_l1",
   "productionGate": "HOLD",
   "branch": "te-g30/cat-companion",
-  "sourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
+  "sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+  "polishSourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
   "trackBSourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
-  "baselineLocal": "165e616feae3fd0fd79df2cdc90742883c5b03a2",
-  "baselineProductionSource": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
-  "baselinePublicSnapshot": "d68e0d91a4ec8535c0fbe8c04ef9f5d768a4a9a8",
+  "baselineLocal": "f77a22e77b3087843903224ba316b359b9b03fe0",
+  "baselineProductionSource": "820bff121e98367a102d1cf7db0b09bdc9a43847",
+  "baselinePublicSnapshot": "f9648fda186a0a2b2276d23ded2eba0964490770",
   "resume": "handoff/TE-G30_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
   "playtestOptIn": "D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot \"$D/slot.json\"",
@@ -26,6 +27,74 @@
     "engineeringGate": "READY_FOR_REVIEW",
     "productGate": "HOLD",
     "productionGate": "HOLD",
+    "g30CatMotionLightClosure": {
+      "sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+      "srcDiffLines": 0,
+      "filesTouched": [
+        "godot/scripts/cat_companion.gd",
+        "godot/assets/data/cat_archetype_g30.json",
+        "tools/blender/build_g30_cat_simple_glb.py"
+      ],
+      "sharedSystemsUnchanged": [
+        "shared lighting/sky/ocean/exposure",
+        "shared navigation mesh",
+        "shared furniture/player colliders",
+        "save schema"
+      ],
+      "curatedIpClipCount": 51,
+      "localOnlyCatGlbSizeMiB": 8.1,
+      "auditReport": "handoff/g30_dev_evidence/g30_motion_light_closure.json",
+      "lightAbReport": "handoff/g30_dev_evidence/g30_light_ab.json",
+      "localOnlyVideo": "handoff/g30_trial_evidence/g30_motion_light_closure.mp4",
+      "catGait01": {
+        "status": "DEV_IMPROVED_PENDING_OWNER_PLAYTEST",
+        "walkCycleSpeedMps": 0.5893,
+        "animProcessMode": "ANIMATION_CALLBACK_MODE_PROCESS_MANUAL",
+        "minWalkRateFloor": 0.0,
+        "idleToWalkBlendGateSec": 0.05,
+        "trueStanceAllMps": {"n": 510, "p50": 0.004, "mean": 0.055, "p95": 0.48},
+        "trueStanceSteadyMps": {"n": 458, "p50": 0.004, "mean": 0.038, "p95": 0.464},
+        "trueStanceStartStopMps": {"n": 52, "p50": 0.08, "mean": 0.203, "p95": 0.545},
+        "swingPhaseMps": {"n": 342, "p50": 1.14, "mean": 1.072, "p95": 1.472},
+        "legacy32mmThresholdMps": {"n": 642, "p50": 0.006, "mean": 0.14, "p95": 0.663},
+        "arcWalkTrueStanceAllMps": {"n": 443, "p50": 0.005, "mean": 0.086, "p95": 0.405},
+        "estTrueStanceDriftCmPerStep": 2.4,
+        "estTrueStanceP50DriftCmPerStep": 0.2,
+        "p95HonestNote": "Stance-to-swing 1-tick velocity zero-crossing produces 0.48 m/s p95 while median stance slip is 0.004 m/s (2 mm/step); script strict core-p95<0.25 gate recorded false; final feel awaits owner playtest."
+      },
+      "catTurn01": {
+        "pass": true,
+        "checksPassed": "5/5 (turn90, turn180, alignBowl, alignScratch, alignBed)",
+        "arcWalkClipsAdded": ["CatSimple_Walk_L_IP", "CatSimple_Walk_R_IP"],
+        "turnMidClipSwitches": 0,
+        "anchorYawSnaps": 0,
+        "maxSingleTickYawRad": 0.064,
+        "nonUniformRmCurveObserved": true
+      },
+      "catAvoid01": {
+        "pass": true,
+        "checksPassed": "3/3 (sofaEdge, furnitureCorner, playerBlock)",
+        "avoidanceTriggers": 3,
+        "blockedPathReplans": 1,
+        "maxContinuousLateralSlideM": 0.0,
+        "minPlayerDistM": 0.48,
+        "stuckRecoveries": 0
+      },
+      "catLight01": {
+        "pass": true,
+        "rootCausesFixed": [
+          "GLB previously exported alphaMode: BLEND (transparent pass bypassing opaque SDFGI/SSAO occlusion)",
+          "_sanitize_cat_materials previously set rim_enabled=true (0.24), albedo_color=(1.06,1.04,1.01), metallic_specular=0.5"
+        ],
+        "materialContractPass": true,
+        "dayCatLumaMean": 0.121,
+        "dayBgLumaMean": 0.084,
+        "nightHearthOnCatLumaMean": 0.163,
+        "nightHearthOnBgLumaMean": 0.153,
+        "nightDarkAfterCatLuma": {"mean": 0.002, "p50": 0.002, "p95": 0.004},
+        "nightDarkAfterBgLuma": {"mean": 0.003, "p50": 0.003, "p95": 0.003}
+      }
+    },
     "g30CatLivingPolish": {
       "sourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
       "priorPolishCommit": "9f17a9e813f1c31e3c7406fd67e0651863feeef6",
