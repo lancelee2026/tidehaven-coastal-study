@@ -1,3 +1,16 @@
+# TE-G29 · BICYCLE TRANSIT — 有限 L2 定向独立 QA 收口交接（PF2.0 / L2）
+
+**`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决（未启动 G30/A04、未切换默认世界）**
+
+分支 `te-g29/bicycle-transit`，工作树 `HS09-TE-G20`（从开发本地 HEAD `cfbd35b18a5973478b0e90e553cbcadd2bc9d704` / 原生产源码 `3d269acb4b1942dc834d33a092193f856b7062bc` / 首次公开快照 `8f500d40777670892a13bbe3d194b233d2c5ee7e` 接管；A03 前置泡沫补正已外审通过不重跑）。经基线实测复现骑行不安全存档覆写与单胶囊前篮穿墙后，执行**一次有界局部修复**，最终实际被测生产源码 **`0c9dd53766f25c58ec7f4beecd8615494bf7bd9f`**（仅改 `godot/scripts/main.gd` `+9/-1`、`godot/scripts/coastal_bicycle.gd` `+24/-5`，`SRC_DIFF_LINES=0`），最终本地 HEAD 见第二次许可过滤公开快照提交说明。[有界修复补丁](g29_l2_evidence/l2_bounded_fix.patch)
+
+- **Slice A · 返家最后一段与步行回屋（PASS）**：保留既有 `220.4 m` 去程 / `205.4 m` 返程（总 `425.8 m`）及镇区同车证据不重跑；明确 `POSITION_FIXTURE_START` 置于已获验 `saltwind_commute (-6.95, -10.52)`，随后全程原生 Godot 输入低速/制动/转向完成 7/7 路段（`26.60 m`，0 撞墙），停于小屋院侧干地 `(-1.930, 2.571, 3.812)`（距默认点 `1.34 m`），原生 `E` 下车并步行进屋至 `(-6.486, 2.681, -0.996)`。[01 返家停稳](g29_l2_evidence/l2_01_home_return_parked.jpg) · [02 步行回屋](g29_l2_evidence/l2_02_walked_into_cottage.jpg)
+- **Slice B · 骑行中存档安全（PASS）**：`main.gd` 新增 `find_safe_dismount_pos(player).ok` 前置门控；隔离槽实证原生 `F5` 正常双档（主档 + `.bak`）创建及跨进程 `F9` 安全站立恢复（分离 `0.98 m`）；三面围挡阻塞全部 7 处下车候选位时，原生 `E` 拒绝下车、原生 `F5` 与明确标注的 `DIRECT_API_CHECK` (`save_session_state()`) 均返回 `BIKE_UNSAFE_DISMOUNT_SPOT` 且主档（`ce13ccf497bfdc72`）与 `.bak`（`1ecc834517998f0f`）SHA-256 逐字节不变，随后原生 `W` 脱困 `3.06 m` 并 `E` 下车成功。[修复前后 JSON](g29_l2_evidence/l2_all_report.json) · [跨进程 F9 恢复](g29_l2_evidence/l2_restore_report.json)
+- **Slice C · 潮线真实阻挡脱困、实体碰撞与修复后短性能（PASS，附户外 NPC 诚实披露）**：干沙滩 `(0.83, 1.41, 13.99)` 起点原生驶抵潮线 `2.04 m` 触发 `"前方为水域，自行车只能在干地上骑行"` 并保持干燥（`y=0.643 > 0.034`, `LAND`），随后原生倒车转向脱离 **`4.50 m`**；升级三胶囊碰撞体（全骑手高 `1.62 m` + 前篮/后架防撞胶囊）使东墙中心净距由 `0.39 m`（前篮穿窗）提升至 **`0.772 m`**（零穿墙，倒退脱离 `1.72 m`）；`A02RockCollider_south_cove_main` 岸岩实心阻挡并倒退脱离；三名居民当时处于室内故户外 NPC 记 `npcTested=false`（不虚报）。碰撞体扩容后补测 M4 AC 1080p Medium FSR2 0.77、`benchmark_override=false` 原生骑行 **`16.44 s / 982 帧 / 59.75 FPS / P95 20.477 ms`**（`70.2 m`，原始数组归档）。[修前穿窗](g29_l2_evidence/before_3d269acb_wall_clip.jpg) · [修后零穿墙](g29_l2_evidence/l2_04_wall_collision.jpg) · [潮线实停](g29_l2_evidence/l2_03_waterline_blocked.jpg) · [982 帧原始性能](g29_l2_evidence/l2_short_perf_raw.json.gz)
+- **口径补正与未测边界**：更正原 `commute_report.json` 实为 13 个布尔项（`12 true / 1 false`，总 `pass=false`），前轮镇区停车档为直接 `save_session_state()` 生成（恢复为原生 `F9`），前轮回退为候选关闭隔离（关闭后再保存会丢弃 `coastalBicycle`，不宣称任意旧版双向无损）；负责人人工骑行舒适度、动态音画、雨夜骑行、户外动态 NPC、Windows 与原生分辨率保持 `NOT_RUN`；不启动 G30/A04 或切换默认世界。[完整 G29 交接](TE-G29_RESUME.md)
+
+---
+
 # TE-G29 · BICYCLE TRANSIT — 自行车与家镇自然通勤一期开发交接（PF2.0 / 暂定 L2）
 
 **`DEV_GATE: PASS` · `QA_LEVEL: L2`（暂定风险级别，未提前启动独立 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人裁决（禁止自动启动独立 QA、A04、G30 或切换默认世界）**

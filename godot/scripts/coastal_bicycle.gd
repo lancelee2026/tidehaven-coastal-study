@@ -252,12 +252,31 @@ func _mount() -> void:
 	body.wall_min_slide_angle = deg_to_rad(15.0)
 
 	var col := CollisionShape3D.new()
+	col.name = "RiderCenterCol"
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.30
-	cap.height = 1.24
+	cap.height = 1.62
 	col.shape = cap
-	col.position = Vector3(0.0, 0.62, 0.0)
+	col.position = Vector3(0.0, 0.81, 0.0)
 	body.add_child(col)
+
+	var front_col := CollisionShape3D.new()
+	front_col.name = "FrontBasketWheelCol"
+	var fcap := CapsuleShape3D.new()
+	fcap.radius = 0.28
+	fcap.height = 0.96
+	front_col.shape = fcap
+	front_col.position = Vector3(0.0, 0.60, 0.48)
+	body.add_child(front_col)
+
+	var rear_col := CollisionShape3D.new()
+	rear_col.name = "RearRackWheelCol"
+	var rcap := CapsuleShape3D.new()
+	rcap.radius = 0.24
+	rcap.height = 0.88
+	rear_col.shape = rcap
+	rear_col.position = Vector3(0.0, 0.56, -0.46)
+	body.add_child(rear_col)
 
 	_visual_root = Node3D.new()
 	_visual_root.name = "VisualRoot"
@@ -392,7 +411,7 @@ func find_safe_dismount_pos(player: PlayerController) -> Dictionary:
 		Vector3(0.98, 0.0, 0.0),
 		Vector3(-0.95, 0.0, -0.78),
 		Vector3(0.95, 0.0, -0.78),
-		Vector3(0.0, 0.0, -1.38),
+		Vector3(0.0, 0.0, -1.42),
 		Vector3(-1.35, 0.0, 0.25),
 		Vector3(1.35, 0.0, 0.25),
 	]
@@ -570,7 +589,7 @@ func _drive(player: PlayerController, delta: float, blocked: bool) -> void:
 	var probe_pos := anchor + next_fwd * (move_sign * lookahead_dist)
 	var probe_y := _sample_ground_y(probe_pos.x, probe_pos.z)
 	if absf(speed) > 0.04:
-		if probe_y <= _waterline() + WATER_DRY_MARGIN:
+		if probe_y <= _waterline() + WATER_DRY_MARGIN and probe_y <= anchor.y + 0.02:
 			speed = 0.0
 			_set_notice("前方为水域，自行车只能在干地上骑行")
 		elif _is_indoor_point(Vector3(probe_pos.x, probe_y, probe_pos.z)):
@@ -619,7 +638,7 @@ func _drive(player: PlayerController, delta: float, blocked: bool) -> void:
 						post_pos = body.global_position
 
 	# Post-slide hard invariant check: if pushed into water or indoor footprint, revert XZ safely.
-	if post_pos.y <= _waterline() + WATER_DRY_MARGIN * 0.85:
+	if post_pos.y <= _waterline() + WATER_DRY_MARGIN * 0.85 and post_pos.y <= prev_pos.y + 0.01:
 		body.global_position = prev_pos
 		speed = 0.0
 		_set_notice("前方为水域，自行车只能在干地上骑行")

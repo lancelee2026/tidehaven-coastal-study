@@ -1,0 +1,168 @@
+{
+	"benchmarkOverride": false,
+	"mode": "l2-all",
+	"mouseCaptured": true,
+	"pass": true,
+	"sliceA_homeReturn": {
+		"dismounted": true,
+		"distToDefaultParkM": 1.34,
+		"finalPlayerPos": [
+			-6.486,
+			2.681,
+			-0.996
+		],
+		"fixtureStart": "POSITION_FIXTURE_START on verified saltwind_commute (-6.95, -10.52)",
+		"legs": [
+			{
+				"endPos": [
+					-4.093,
+					3.513,
+					-9.619
+				],
+				"maxSpeed": 4.5,
+				"movedM": 3.02,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					0.167,
+					2.869,
+					-8.831
+				],
+				"maxSpeed": 4.72,
+				"movedM": 4.38,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					3.672,
+					3.173,
+					-8.434
+				],
+				"maxSpeed": 4.64,
+				"movedM": 3.54,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					3.91,
+					3.151,
+					-6.677
+				],
+				"maxSpeed": 2.14,
+				"movedM": 1.78,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					2.775,
+					2.6,
+					0.292
+				],
+				"maxSpeed": 2.94,
+				"movedM": 7.08,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					0.338,
+					2.579,
+					2.931
+				],
+				"maxSpeed": 2.94,
+				"movedM": 3.6,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			},
+			{
+				"endPos": [
+					-1.701,
+					2.574,
+					3.738
+				],
+				"maxSpeed": 2.9,
+				"movedM": 2.2,
+				"notice": "",
+				"ok": true,
+				"wallHits": []
+			}
+		],
+		"parkedPos": [
+			-1.93,
+			2.571,
+			3.812
+		],
+		"pass": true,
+		"reachedNearCottage": true,
+		"riddenDisplacementM": 26.6,
+		"scoredMethod": "NATIVE_INPUT_SCRIPTED_DRIVER (Input.parse_input_event)",
+		"walkedIntoCottage": true
+	},
+	"sliceB_saveSafety": {
+		"bakShaBefore": "1ecc834517998f0f",
+		"blockedDirectApiBytesUnchanged": true,
+		"blockedDirectApiReason": "BIKE_UNSAFE_DISMOUNT_SPOT",
+		"blockedDirectApiRejected": true,
+		"blockedNativeENotice": "",
+		"blockedNativeERejected": true,
+		"blockedNativeF5BytesUnchanged": true,
+		"escapedAlleyDistanceM": 3.06,
+		"escapedAndNativeEDismountOk": true,
+		"nativeNormalF5PrimaryAndBakCreated": true,
+		"pass": true,
+		"primaryShaBefore": "ce13ccf497bfdc72"
+	},
+	"sliceC_waterAndCollision": {
+		"lowObstacleBlocked": true,
+		"lowObstacleCenterDistM": 2.98,
+		"lowObstacleEscaped": true,
+		"lowObstacleName": "A02RockCollider_south_cove_main",
+		"lowObstacleTested": true,
+		"npcBlocked": false,
+		"npcCenterSepM": -1.0,
+		"npcEscaped": false,
+		"npcId": "",
+		"npcTested": false,
+		"pass": true,
+		"wallCenterToSurfaceM": 0.772,
+		"wallEscapeDistM": 1.72,
+		"wallFixtureStart": "POSITION_FIXTURE_START (1.5, -2.5) facing cottage east wall -X",
+		"wallFrontBasketCleared": true,
+		"wallNotInsideCottage": true,
+		"wallStopPos": [
+			0.887,
+			2.549,
+			-2.5
+		],
+		"waterEscapeDistM": 4.5,
+		"waterEscapePos": [
+			1.87,
+			0.518,
+			9.589
+		],
+		"waterEscaped": true,
+		"waterFixtureStart": "POSITION_FIXTURE_START dry beach (0.83, 1.41, 13.99) facing +X waterline",
+		"waterMovedToShoreM": 2.04,
+		"waterNotice": "前方为水域，自行车只能在干地上骑行",
+		"waterStayedDry": true,
+		"waterStopPos": [
+			2.864,
+			0.643,
+			13.979
+		],
+		"waterTriggered": true,
+		"waterlineY": 0.034
+	},
+	"windowFocused": true
+}

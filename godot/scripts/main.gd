@@ -1087,7 +1087,15 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		var bike_for_save = _coastal_bicycle()
 		if bike_for_save != null:
 			var safe_res: Dictionary = bike_for_save.find_safe_dismount_pos(player)
-			var sp_v: Vector3 = safe_res.get("pos", bike_for_save._last_safe_stand_pos)
+			if not bool(safe_res.get("ok", false)):
+				return {
+					"saved": false,
+					"path": sess_path,
+					"backupUpdated": false,
+					"reason": "BIKE_UNSAFE_DISMOUNT_SPOT",
+					"message": "当前骑行周边无安全站立空间，请稍微移动或停车后再保存（原存档未改动）",
+				}
+			var sp_v: Vector3 = safe_res["pos"]
 			payload["player"]["pos"] = [snapped(sp_v.x, 0.001), snapped(sp_v.y, 0.001), snapped(sp_v.z, 0.001)]
 			payload["player"]["isSeated"] = false
 	if worlds.g23_town_enabled:
