@@ -33,6 +33,7 @@ var _pre_seat_pos: Vector3 = Vector3.ZERO
 var _last_safe_ground_pos: Vector3 = Vector3(-5.03, 2.68, -0.92)
 enum WaterMode { LAND, SURFACE_SWIM, SUBMERGED }
 var boat_riding := false
+var bike_riding := false
 var body_shape: CollisionShape3D
 var water_mode: WaterMode = WaterMode.LAND
 var water_notice := ""
@@ -255,6 +256,41 @@ func clear_boat_mode() -> void:
 		collision_mask = 1
 		boat_riding = false
 
+func enter_bike(seat_feet: Vector3, heading: float) -> void:
+	bike_riding = true
+	is_seated = false
+	active_seat = {}
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector3.ZERO
+	water_mode = WaterMode.LAND
+	motion_mode = MOTION_MODE_GROUNDED
+	water_notice = ""
+	global_position = seat_feet
+	rotation.y = wrapf(heading, -PI, PI)
+	pitch_rad = clampf(pitch_rad, -0.14, 0.20)
+	head.rotation.x = pitch_rad
+	head.position.y = 1.38
+	camera.position = Vector3.ZERO
+	camera.rotation = Vector3.ZERO
+
+func leave_bike(feet: Vector3) -> void:
+	clear_bike_mode()
+	global_position = feet
+	_last_safe_ground_pos = feet
+	velocity = Vector3.ZERO
+	water_mode = WaterMode.LAND
+	motion_mode = MOTION_MODE_GROUNDED
+	head.position.y = eye_height
+	camera.position = Vector3.ZERO
+	camera.rotation = Vector3.ZERO
+
+func clear_bike_mode() -> void:
+	if bike_riding:
+		collision_layer = 4
+		collision_mask = 1
+		bike_riding = false
+
 func get_pose_dict() -> Dictionary:
 	return {
 		"pos": [snapped(global_position.x, 0.001), snapped(global_position.y, 0.001), snapped(global_position.z, 0.001)],
@@ -321,11 +357,18 @@ func _physics_process(delta: float) -> void:
 
 	var town = world_loader_ref.town if world_loader_ref != null else null
 	var boat = town.boat if town != null else null
+	var bicycle = town.bicycle if town != null else null
 	if boat != null:
-		if not boat_riding:
-			collision_mask = 1 | boat.HULL_LAYER
+		if not boat_riding and not bike_riding:
+			collision_mask = 1 | boat.HULL_LAYER | (bicycle.BIKE_LAYER if bicycle != null else 0)
 		boat.physics_step(self, delta, ui_input_blocked or benchmark_override)
 		if boat_riding:
+			return
+	if bicycle != null:
+		if not boat_riding and not bike_riding:
+			collision_mask = 1 | (boat.HULL_LAYER if boat != null else 0) | bicycle.BIKE_LAYER
+		bicycle.physics_step(self, delta, ui_input_blocked or benchmark_override)
+		if bike_riding:
 			return
 
 	if (benchmark_override and not auto_walk_active) or ui_input_blocked:

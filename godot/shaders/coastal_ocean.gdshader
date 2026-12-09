@@ -290,7 +290,7 @@ void fragment() {
 				color = mix(color, vec3(0.22, 0.62, 0.60) * mix(0.6, 1.0, sunlight), aerated_halo * 0.28);
 				g24_extra = mix(g24_extra, cove_mask * a03_surf, a03_surf_weight);
 			}
-			foam = clamp(foam + g24_extra, 0.0, 0.94);
+			foam = clamp(foam + g24_extra, 0.0, mix(0.92, 0.94, a03_surf_weight));
 		}
 	}
 
@@ -307,9 +307,10 @@ void fragment() {
 	float foam_cap = 0.82;
 	if (g24_local_mask > 0.0) {
 		vec3 a03_storm_foam = mix(vec3(0.16, 0.20, 0.23), vec3(0.26, 0.33, 0.38), a03_surf_weight);
-		vec3 g24_foam_col = mix(mix(vec3(0.83, 0.87, 0.86), vec3(0.96, 0.985, 0.995), a01_day), a03_storm_foam, storm);
+		vec3 a03_day_foam = mix(vec3(0.95, 0.98, 0.99), vec3(0.96, 0.985, 0.995), a03_surf_weight);
+		vec3 g24_foam_col = mix(mix(vec3(0.83, 0.87, 0.86), a03_day_foam, a01_day), a03_storm_foam, storm);
 		foam_col = mix(foam_col, g24_foam_col, g24_local_mask);
-		foam_cap = mix(0.82, mix(0.86, 0.90, a01_day), g24_local_mask);
+		foam_cap = mix(0.82, mix(0.86, mix(0.88, 0.90, a03_surf_weight), a01_day), g24_local_mask);
 	}
 	color = mix(color, foam_col, min(foam_cap, foam));
 

@@ -1,0 +1,49 @@
+{
+	"benchmarkOverride": false,
+	"checks": {
+		"bellRingWhileRiding": true,
+		"dismountAtHome": true,
+		"dismountInTown": true,
+		"mountAtCottage": true,
+		"outboundCommuteReachedTown": true,
+		"remountInTown": true,
+		"returnCommuteHome": false,
+		"shortPerfPass": true,
+		"sitGuardWhileRiding": true,
+		"townFootWalkAndSameBike": true,
+		"townParkedSaveOk": true,
+		"walkOutCottage": true,
+		"zeroCameraBobRoll": true
+	},
+	"inputMethod": "NATIVE_INPUT_SCRIPTED_DRIVER (Input.parse_input_event: InputEventKey + InputEventMouseMotion)",
+	"manualPlaytest": "NOT_RUN",
+	"maxSpeedMps": 5.47,
+	"mode": "commute-and-perf",
+	"outboundDistanceM": 220.4,
+	"pass": false,
+	"shortPerfRiding": {
+		"avgFps": 59.58,
+		"benchmarkOverride": false,
+		"driver": "metal",
+		"frames": 1003,
+		"inputMethod": "NATIVE_INPUT_SCRIPTED_DRIVER",
+		"maxMs": 56.584,
+		"output": "(1920, 1080)",
+		"p50Ms": 16.73,
+		"p95Ms": 20.381,
+		"p99Ms": 21.842,
+		"passThreshold": true,
+		"renderer": "forward_plus",
+		"scale": 0.769999980926514,
+		"seconds": 16.83,
+		"window": "15s native-input riding along Windchime Slope (saltwind_commute)"
+	},
+	"totalRoundTripDistanceM": 425.8,
+	"townParkedPose": {
+		"x": -32.304,
+		"y": 8.319,
+		"yaw": -2.1891,
+		"z": -188.552
+	},
+	"windowFocused": true
+}

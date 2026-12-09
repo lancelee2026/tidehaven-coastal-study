@@ -13,6 +13,7 @@ class_name WorldLoader
 #       and seating anchors (window bench, living sofa, porch chair).
 
 const CoastalBoatScript = preload("res://scripts/coastal_boat.gd")
+const CoastalBicycleScript = preload("res://scripts/coastal_bicycle.gd")
 const ReefWaterScript = preload("res://scripts/reef_water.gd")
 const LightingEnvScript = preload("res://scripts/lighting_env.gd")
 
@@ -54,6 +55,7 @@ var sea_art_a02: Node3D = null
 var sea_art_a03_enabled := false
 const SeaArtA03Script = preload("res://scripts/sea_art_a03.gd")
 var sea_art_a03: Node3D = null
+var g29_bicycle_enabled := false
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -105,6 +107,8 @@ func clear_all() -> void:
 	if wreck_interior != null and is_instance_valid(wreck_interior):
 		wreck_interior.stop_for_exit()
 	wreck_interior = null
+	if town != null and is_instance_valid(town) and town.bicycle != null and is_instance_valid(town.bicycle):
+		town.bicycle.stop_for_exit()
 	if sea_art_a03 != null and is_instance_valid(sea_art_a03):
 		sea_art_a03.stop_for_exit()
 	sea_art_a03 = null
@@ -198,6 +202,11 @@ func mount_town() -> Dictionary:
 		town.boat.name = "CoastalBoat"
 		town.add_child(town.boat)
 		town.boat.setup(town, self)
+	if g29_bicycle_enabled:
+		town.bicycle = CoastalBicycleScript.new()
+		town.bicycle.name = "CoastalBicycle"
+		town.add_child(town.bicycle)
+		town.bicycle.setup(town, self)
 	for original in layout["buildings"].slice(1):
 		var template_id: String = original["templateId"]
 		var instance_id: String = original["instanceId"]

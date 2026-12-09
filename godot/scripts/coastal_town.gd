@@ -29,6 +29,7 @@ var transit_materials: Dictionary = {}
 var light_system: Node
 var ocean: ShaderMaterial
 var boat: Node3D
+var bicycle: Node3D
 var port_group: Node3D
 var port_mounts := 0
 var port_releases := 0

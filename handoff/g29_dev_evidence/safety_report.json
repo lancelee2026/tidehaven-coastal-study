@@ -1,0 +1,21 @@
+{
+	"checks": {
+		"dismountBeforeStreamTest": true,
+		"indoorExclusion": true,
+		"mount": true,
+		"pauseReleasesControls": true,
+		"saveWhileRidingSafeStanding": true,
+		"streamingReleaseAndMount": true,
+		"waterExclusion": true
+	},
+	"indoorNotice": "请先在室外停车下车再进入室内",
+	"mode": "safety-and-saves",
+	"pass": true,
+	"saveWhileRidingSepM": 0.98,
+	"streamCounts": {
+		"mounts": 2,
+		"releases": 1
+	},
+	"waterAnchorY": 2.69,
+	"waterNotice": ""
+}

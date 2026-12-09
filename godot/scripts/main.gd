@@ -175,6 +175,7 @@ func _ready() -> void:
 	worlds.sea_art_a01_enabled = worlds.g28_wreck_interior_enabled and args.has("--sea-art-a01")
 	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
+	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
@@ -282,6 +283,8 @@ func request_game_exit() -> void:
 		worlds.dive_experience.stop_for_exit()
 	if worlds != null and worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior):
 		worlds.wreck_interior.stop_for_exit()
+	if worlds != null and worlds.town != null and worlds.town.bicycle != null and is_instance_valid(worlds.town.bicycle):
+		worlds.town.bicycle.stop_for_exit()
 	if worlds != null and worlds.sea_art_a03 != null and is_instance_valid(worlds.sea_art_a03):
 		worlds.sea_art_a03.stop_for_exit()
 	if worlds != null and worlds.sea_art_a02 != null and is_instance_valid(worlds.sea_art_a02):
@@ -344,6 +347,9 @@ func _capture_current_world_state() -> void:
 	var boat = _coastal_boat()
 	if boat != null:
 		ws["coastalBoat"] = boat.snapshot()
+	var bike = _coastal_bicycle()
+	if bike != null:
+		ws["coastalBicycle"] = bike.snapshot()
 	world_states[current_world] = ws
 
 func _restore_world_state_if_present(world_name: String) -> bool:
@@ -377,6 +383,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	luminaires.clear_all()
 	luminaires.storage_scope = world_name + "_" + layout_variant
 	player.clear_boat_mode()
+	player.clear_bike_mode()
 	player.collision_mask = 1
 	worlds.clear_all()
 	current_world_def = {}
@@ -443,6 +450,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	if preserve_current_items:
 		_restore_world_state_if_present(world_name)
 		_restore_coastal_boat()
+		_restore_coastal_bicycle()
 
 	if hud_layer != null:
 		_refresh_hud_lists()
@@ -703,6 +711,9 @@ func _setup_life_ui() -> void:
 			worlds.sea_art_a02.set_paused(life_ui.is_pause_menu_open())
 		if worlds != null and worlds.sea_art_a03 != null and is_instance_valid(worlds.sea_art_a03):
 			worlds.sea_art_a03.set_paused(life_ui.is_pause_menu_open())
+		var pause_bike = _coastal_bicycle()
+		if pause_bike != null and is_instance_valid(pause_bike):
+			pause_bike.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
 			player.set_mouse_capture(false)
 	)
@@ -749,6 +760,12 @@ func _update_contextual_crosshair_and_preview() -> void:
 		var boat_prompt: String = boat.prompt(player)
 		if not boat_prompt.is_empty():
 			life_ui.set_prompt(boat_prompt)
+			return
+	var bike = _coastal_bicycle()
+	if bike != null:
+		var bike_prompt: String = bike.prompt(player)
+		if not bike_prompt.is_empty():
+			life_ui.set_prompt(bike_prompt)
 			return
 
 	# Contextual prompt priority (real physics occlusion + strict facing cone!)
@@ -967,6 +984,9 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 				if wn != "town" or not worlds.g22_boating_enabled or not WorldLoaderScript.CoastalBoatScript.validate_snapshot(ws["coastalBoat"], inventory):
 					return {"valid": false, "reason": "INVALID_COASTAL_BOAT"}
 				saved_boat = ws["coastalBoat"]
+			if ws is Dictionary and ws.has("coastalBicycle") and worlds.g29_bicycle_enabled:
+				if wn != "town" or not WorldLoaderScript.CoastalBicycleScript.validate_snapshot(ws["coastalBicycle"]):
+					return {"valid": false, "reason": "INVALID_COASTAL_BICYCLE"}
 			if ws is Dictionary and ws.has("cat") and ws["cat"] is Dictionary and ws["cat"].has("pos"):
 				if not _is_valid_vec3_arr(ws["cat"]["pos"]):
 					return {"valid": false, "reason": "INVALID_WORLD_STATE_CAT_POS:" + str(wn)}
@@ -1063,6 +1083,13 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		payload.player.isSeated = false
 	if player.boat_riding:
 		payload["player"]["aboard"] = WorldLoaderScript.CoastalBoatScript.ID
+	if player.bike_riding:
+		var bike_for_save = _coastal_bicycle()
+		if bike_for_save != null:
+			var safe_res: Dictionary = bike_for_save.find_safe_dismount_pos(player)
+			var sp_v: Vector3 = safe_res.get("pos", bike_for_save._last_safe_stand_pos)
+			payload["player"]["pos"] = [snapped(sp_v.x, 0.001), snapped(sp_v.y, 0.001), snapped(sp_v.z, 0.001)]
+			payload["player"]["isSeated"] = false
 	if worlds.g23_town_enabled:
 		payload["townLayout"] = WorldLoaderScript.TownScript.R01_SAVE_LAYOUT if worlds.g23_r01_enabled else "g23-v3"
 		if current_world != "town" and (r01_placed_items_pending or residents.r01_legacy_poses_pending):
@@ -1165,7 +1192,9 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 	if d.has("audio") and d["audio"] is Dictionary:
 		audio_env.apply_state_dict(d["audio"])
 	player.clear_boat_mode()
+	player.clear_bike_mode()
 	_restore_coastal_boat()
+	_restore_coastal_bicycle()
 	if d.has("player") and d["player"] is Dictionary:
 		var safe_fb = Vector3(-5.03, 2.68, -0.92) if current_world in ["cottage", "town"] else Vector3(0.0, 0.0, 4.0)
 		var kept_pose: Dictionary = d["player"]
@@ -1363,6 +1392,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_C:
 				if player.boat_riding:
 					return
+				if player.bike_riding:
+					if life_ui != null: life_ui.show_toast("请先停车下车后再落座")
+					return
 				if player.is_seated:
 					player.stand_up()
 					_set_status("已起身")
@@ -1374,7 +1406,12 @@ func _unhandled_input(event: InputEvent) -> void:
 						player.sit_at(seat)
 						if life_ui != null: life_ui.show_toast("已坐下：" + str(seat["label"]) + "（再按 C 起身）")
 			KEY_B:
-				_action_pet_cat()
+				if player.bike_riding:
+					var bell_bike = _coastal_bicycle()
+					if bell_bike != null:
+						bell_bike.ring_bell()
+				else:
+					_action_pet_cat()
 			KEY_Z:
 				var ray = player.get_aim_ray()
 				var itarget = luminaires.find_item_at_ray(get_world_3d().direct_space_state, ray["origin"], ray["dir"])
@@ -1471,10 +1508,18 @@ func _unhandled_input(event: InputEvent) -> void:
 func _coastal_boat():
 	return worlds.town.boat if worlds.town != null else null
 
+func _coastal_bicycle():
+	return worlds.town.bicycle if worlds.town != null else null
+
 func _restore_coastal_boat() -> void:
 	var boat = _coastal_boat()
 	if boat != null:
 		boat.restore(world_states.get("town", {}).get("coastalBoat", {}))
+
+func _restore_coastal_bicycle() -> void:
+	var bike = _coastal_bicycle()
+	if bike != null:
+		bike.restore(world_states.get("town", {}).get("coastalBicycle", {}))
 
 func _refresh_boat_cargo() -> void:
 	var boat = _coastal_boat()
@@ -1515,8 +1560,18 @@ func _action_contextual_interact() -> void:
 			if life_ui != null:
 				life_ui.show_toast(message)
 			return
-		if boat.can_board(player):
+		if not player.bike_riding and boat.can_board(player):
 			boat.board(player)
+			return
+	var bike = _coastal_bicycle()
+	if bike != null:
+		if player.bike_riding:
+			var dres: Dictionary = bike.dismount(player)
+			if life_ui != null:
+				life_ui.show_toast(str(dres.get("message", "")))
+			return
+		if bike.can_mount(player):
+			bike.mount(player)
 			return
 	# 2. Intertidal beach foraging pickup (occlusion + facing cone enforced!)
 	var ftarget = foraging.find_forage_target(ray["origin"], ray["dir"], 2.6, space, player.water_mode == player.WaterMode.SUBMERGED) if foraging != null else {}

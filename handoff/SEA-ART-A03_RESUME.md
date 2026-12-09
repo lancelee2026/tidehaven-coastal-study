@@ -1,6 +1,6 @@
 # SEA-ART-A03 · 海洋动态品质、空间海岸音频与沉船/船只视觉生产交接（PF2.0 / L1）
 
-> **当前裁决口径**：`DEV_GATE: PASS` · `QA_LEVEL: L1`（已透明披露门控共享着色器与音频改动及精确空间边界供外审裁决是否升 L2，**禁止自动启动独立 QA 或 G29**）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人签收。
+> **当前裁决口径（已由负责人批准技术 PARTIAL 收口，并完成 G29 前置补正）**：`DEV_GATE: PASS` · `QA_LEVEL: L1` · `QA_STATUS: PARTIAL_CLOSURE_APPROVED` · `ENGINEERING_GATE: READY_TO_ADVANCE` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD`（人工音画与主观审美保持 `NOT_RUN`；G29 前置补正已收口 `coastal_ocean.gdshader` 晴日泡沫色/上限 OFF 门控及证据口径，不启动 A03-R01 或追加 QA）。
 
 ---
 
@@ -29,10 +29,11 @@
      - **非对称推进与回流消散**：快速推进碎波前缘（`leading_lip` 叠加沿滩波舌打断，避免平直白带）→ 短暂停顿 → 慢速回流拉丝与渐隐泡沫薄纱（`trailing_sheet`）；
      - **实景礁岩撞击白沫环与单次绘制海雾浪花**：`sea_art_a03.gd` 运行时动态扫描私湾潮线真实交水礁石（绑定 10 处实际礁岩坐标与半径至 `a03_cove_rocks[10]`），在石脚生成随波相位脉冲的紧贴白沫环与径向扩散碎沫圈，并配 1 个 `MultiMeshInstance3D`（28 簇 `A03CoveRockSpray`）同步海雾微喷溅（晴天轻透微雾、雨夜压暗至冷灰蓝 `0.09..0.17` 防夜岩石发白；远距 `>68 m` 或水下自动隐藏）；
      - **晴天 vs 雨夜情绪分化**：晴天轻快清透、浅滩透底与浪峰曝气青绿光晕；雨夜增强碎波能量与冷银月色浪脊白沫，室内温暖小屋完全保留。
-   - **水下背景帆船穿帮物理修复（Snell 窗全反射不透明度）**：定位 A02/G26 水下仰视见水上远景帆船穿透系 `coastal_ocean.gdshader` 水下视角（`below > 0.5`）在 Snell 窗外仍维持 `0.74` 半透明所致；在 `a03_surf_weight` 门控下，使水下非 Snell 窗掠射角按物理全反射收敛至 `0.988` 不透明（保留头顶天窗通透），07 号对照实拍证实远景帆船穿帮彻底消失且未重写全局光学。
+   - **水下背景帆船穿帮物理修复（跨海域光学门控边界如实披露）**：定位 A02/G26 水下仰视见水上远景帆船穿透系 `coastal_ocean.gdshader` 水下视角（`below > 0.5`）在 Snell 窗外仍维持 `0.74` 半透明所致；在 `a03_surf_weight * below * step(5.0, cam_w.x)` 门控下，使水下非 Snell 窗掠射角按物理全反射收敛至 `0.988` 不透明。**口径补正**：该水下 TIR 不透明度为候选内**跨海域光学改动**（不受 `cove_mask` 限制，仅受 `a03_surf_weight`、`below` 与 `cam_w.x > 5.0` 控制）；07 号代表视角改善保留，其余水面/潜水视角归后续整体品质验收。
+   - **前置 OFF 门控补正（G29 前置独立检查点）**：原 `55fcbc4a` 中 `g24_local_mask` 晴日泡沫色（`vec3(0.95, 0.98, 0.99)` → `vec3(0.96, 0.985, 0.995)`）、`foam_cap`（`0.88` → `0.90`）与 `foam` 上限（`0.92` → `0.94`）未挂 `a03_surf_weight`；现已按该权重 `mix`，确保 A03 OFF 精确恢复旧表达式，ON 保持原效果。
 
 2. **`G24-COAST-LIFE-AV` 海岸空间混音与海鸟动态润色（`godot/scripts/audio_environment.gd` + `godot/scripts/coast_life.gd`）**
-   - **严格开关门控**：均受默认 `var sea_art_a03_enabled := false` 保护，关闭即 100% 回归旧混音。
+   - **严格开关门控与真实作用域披露**：受默认 `var sea_art_a03_enabled := false` 保护，关闭即 100% 回归旧混音。**口径补正**：基础天气/室内外低通混音在 A03 候选内**跨区域生效**（并非仅影响私湾），仅 `OceanSurf3D` 的近湾退让（`_a03_cove_duck`，`26..56 m`）属局部空间衰减。
    - **消除双层海浪糊叠**：`OceanSurf3D` 在接近私湾时按距离（`26..56 m`）平滑退让至低频远海铺底（晴天 `-13.5 dB`），由 `CoastNearshoreSwell3D` 主导近岸方向性波浪潮汐呼吸（双周期涌浪起伏 `±1.65~2.45 dB` + `±0.022` 微音高流动，打破机械循环感；晴天实测 `-7.7 dB` 对 `-13.5 dB` 拉开 `5.8 dB` 层次）。
    - **晴天舒缓 / 雨夜呼啸 / 屋内温暖**：雨夜室外近岸涌浪跃升至 `-3.2 dB`、海风 `-8.2 dB`、外雨 `-9.7 dB`；入屋闭门低通收束至 **`533 Hz` / 室外总线 `-14.5 dB`**，凸显海窗 `RainOnGlass3D`（`-8.2 dB`）与壁炉 `HearthCrackle3D`（`-6.6 dB`）温暖庇护；水下完整保留 **`468 Hz` / `-23.0 dB`** 深水衰减。
    - **海鸟轻润色（零 AI 重写）**：调整滑翔-振翅节奏（`8.6 s` 周期、`16.2` 柔和振频）与转弯滚转平滑阻尼，晴天海鸥鸣叫间距柔化至 `15–26 s`（`-13.5 dB`）。
@@ -85,9 +86,9 @@
 |---|---|---|
 | 海岸 4 态空间音频对照 | 晴天私湾室外：`coastSwell -7.7 dB` vs `oceanSurf -13.5 dB`（拉开 `5.8 dB`）、`outdoorBus -0.2 dB / 17733 Hz`；雨夜室外：`coastSwell -3.2 dB / wind -8.2 dB / rainExt -9.7 dB`；雨夜闭门室内：**`533 Hz / outdoorBus -14.5 dB / hearth -6.6 dB / rainGlass -8.2 dB`**；26.4 m 水下：**`468 Hz / -23.0 dB` / 近岸涌浪停播** | **PASS** |
 | 沉船残舱双破口通行与 26 m 光学 | 东尾破口真实物理游入（`enteredHoldViaSternBreach=true`）→ 线索触发（`clueObserved=true`）→ 右舷破口游出（`exitedHoldViaStarboardBreach=true`）；`12` 曲面肋骨 / `11` 断板 / 藤壶与 `48` 处道具全接 `reef_optics`；水深 `26.4 m` | **PASS** |
-| 小艇水线与既有契约保护 | `hullMounted=true`、`dryHullActive=true`、`waterlineUpgraded=true`、`bowTrimMounted=true`、`cargoCapacity=32 / cargoCount=0` | **PASS** |
-| 短性能 1 · 私湾岸线连续步行（13.0 s，非正式 30 s QA） | `780` 实绘帧（原始数组已存），**`60.0 FPS` · Avg `16.66 ms` · `P95 19.56 ms`（≤23.012）** · P99 `23.56 ms` · CPU P95 `1.24 ms` · Avg `303` DC | **PASS** |
-| 短性能 2 · 沉船曲面残舱连续潜游（12.0 s，非正式 30 s QA） | `720` 实绘帧（原始数组已存），**`60.0 FPS` · Avg `16.68 ms` · `P95 19.06 ms`（≤23.012）** · P99 `21.58 ms` · CPU P95 `0.96 ms` · Avg `238` DC | **PASS** |
+| 小艇水线与既有契约保护 | **口径补正**：仅验证泊位挂载、湿润水线材质、船首饰条、`dry_hull` 激活与 `cargoCapacity=32/0` 合约（**未实测驾驶与货仓事务**） | **PASS（合约）** |
+| 短性能 1 · 私湾岸线脚本物理路线（13.0 s，非正式 30 s QA） | **口径补正**：位置/状态夹具后直接设 `CharacterBody3D.velocity` + `move_and_slide()` 的脚本物理路线（非原生键鼠）；`780` 实绘帧（原始数组已存），**`60.0 FPS` · Avg `16.66 ms` · `P95 19.56 ms`（≤23.012）**，作为有效短观察继承 | **PASS（短观察）** |
+| 短性能 2 · 沉船曲面残舱脚本物理路线（12.0 s，非正式 30 s QA） | **口径补正**：位置/状态夹具后直接设 `CharacterBody3D.velocity` + `move_and_slide()` 的脚本物理路线（非原生键鼠）；`720` 实绘帧（原始数组已存），**`60.0 FPS` · Avg `16.68 ms` · `P95 19.06 ms`（≤23.012）**，作为有效短观察继承 | **PASS（短观察）** |
 | 回退与隔离（A02 回退 / 默认 G18 / 零存档污染） | 移除 `--sea-art-a03`：`sea_art_a03==null`、`a03SurfWeight=0.0`、`timberA03Weight=0.0`、`audioA03Enabled=false`、`coastLifeA03Enabled=false`、`saveHasA03Pollution=false`（`a02FallbackPassed=true`）；默认 G18 完全隔离（`g18DefaultPassed=true`） | **PASS** |
 
 ---
@@ -95,7 +96,7 @@
 ## 5. 诚实未测边界与后续保留项
 
 1. **共享模块 L2 裁决权交外审**：本轮触及 `coastal_ocean.gdshader`、`audio_environment.gd`、`coast_life.gd`、`wreck_interior_timber_g28.gdshader`、`dive_mask_rim_g27.gdshader` 与 `reef_bubble_g27.gdshader`，均已实施严格开关默认 `0.0/false` + 空间围栏门控并通过 L1 回退与连续短性能验证，**按 PF2.0 规定不自动启动独立 QA**，交由 ChatGPT 外审决定是否直接通过或触发定向 L2 复核。
-2. **已知细微视觉边界**：Point Reyes 残舱右舷敞口阳光直射处的 `A03SiltDriftStbd` 沙堆高光略亮于邻近沙床（属非阻断微调项，登记留档）；完整 3D 潜水装备仍 `MISSING`；负责人主观音画与听感、正式 3×30 s QA、Windows 实机与原生分辨率均保持 `NOT_RUN`。
+2. **已知细微视觉边界与测试过程反思**：Point Reyes 残舱右舷敞口阳光直射处的 `A03SiltDriftStbd` 沙堆高光略亮于邻近沙床（属非阻断微调项，登记留档）；完整 3D 潜水装备仍 `MISSING`；负责人主观音画与听感、正式 3×30 s QA、Windows 实机与原生分辨率均保持 `NOT_RUN`。**PF2.0 止损违规记录**：A03 开发自测期间曾因 `dev_verify_a03.gd` 脚本语法/API 错误连续重启调试测试驱动，违反 PF2.0 连续两次失败止损纪律；已如实记录，后续阶段严格执行静态预检与连续两次失败即止损（禁止改名脚本或重启重置计数），并优先复用成熟测试驱动。
 3. **长期路线完整保留**：海豚、鲸鱼、泥蟹钻沙、原渔获日志、章鱼完整回栖、实体 3D 潜水装备、猫咪真睡、自行车、居民故事与小镇环境美术、跨平台与首发评审全部原样保留。
 
 ---
