@@ -1,0 +1,115 @@
+{
+	"catDebug": {
+		"animationsAvailable": [
+			"CatSimple_Caress_idle",
+			"CatSimple_Caress_lie",
+			"CatSimple_Caress_sit",
+			"CatSimple_Idle_1",
+			"CatSimple_Idle_2",
+			"CatSimple_Idle_3",
+			"CatSimple_Idle_4",
+			"CatSimple_Idle_5",
+			"CatSimple_Idle_6",
+			"CatSimple_Idle_7",
+			"CatSimple_Idle_8",
+			"CatSimple_Lick",
+			"CatSimple_Lie_belly_end",
+			"CatSimple_Lie_belly_loop_1",
+			"CatSimple_Lie_belly_loop_2",
+			"CatSimple_Lie_belly_sleep",
+			"CatSimple_Lie_belly_sleep_end",
+			"CatSimple_Lie_belly_sleep_start",
+			"CatSimple_Lie_belly_start",
+			"CatSimple_Lie_side_end",
+			"CatSimple_Lie_side_loop_1",
+			"CatSimple_Lie_side_loop_2",
+			"CatSimple_Lie_side_sleep",
+			"CatSimple_Lie_side_sleep_end",
+			"CatSimple_Lie_side_sleep_start",
+			"CatSimple_Lie_side_start",
+			"CatSimple_Scratching",
+			"CatSimple_Sit_end",
+			"CatSimple_Sit_loop_1",
+			"CatSimple_Sit_loop_2",
+			"CatSimple_Sit_loop_3",
+			"CatSimple_Sit_loop_4",
+			"CatSimple_Sit_start",
+			"CatSimple_Trans_LieBelly_Sit",
+			"CatSimple_Trans_LieSide_Sit",
+			"CatSimple_Trans_Sit_LieBelly",
+			"CatSimple_Trans_Sit_LieSide",
+			"CatSimple_Trot_F_IP",
+			"CatSimple_Turn180_L_IP",
+			"CatSimple_Turn180_R_IP",
+			"CatSimple_Turn_L_IP",
+			"CatSimple_Turn_R_IP",
+			"CatSimple_Walk_F_IP"
+		],
+		"bellyLyingAvailable": true,
+		"catId": "tidehaven_cat_01",
+		"chirpStreamPath": "res://assets/audio/cat_mew_soft_g30_pd.wav",
+		"currentAnim": "CatSimple_Lie_side_sleep",
+		"g30Enabled": true,
+		"g30SleepAssetStatus": "MATURE_BODY_LOADED",
+		"lastAnchorId": "living_rug_center",
+		"lieStyle": "side",
+		"lyingAvailable": true,
+		"matureBodyActive": true,
+		"missingRequiredClips": [],
+		"onFloor": true,
+		"pos": [
+			-4.18,
+			2.68,
+			-2.77
+		],
+		"resolvedClipCount": 35,
+		"state": "sleep",
+		"stats": {
+			"blockedPathReplans": 0,
+			"chirpsPlayed": 0,
+			"distanceWalkedM": 0.0,
+			"groomsPlayed": 0,
+			"homecomingsTriggered": 0,
+			"pathRequests": 0,
+			"petAccepted": 3,
+			"petAttempts": 0,
+			"petRejected": 0,
+			"stateTransitions": 2,
+			"stuckRecoveries": 0,
+			"turnsInPlace": 0,
+			"visitedAnchors": {
+				"living_rug_center": 1
+			},
+			"visitedStates": {
+				"idle": 1,
+				"sleep": 1
+			}
+		},
+		"transitionQueue": [],
+		"worldScope": "cottage",
+		"yaw": -1.08
+	},
+	"eyelidRestored": {
+		"deltaFromRestL_deg": [
+			-56.4,
+			0.0,
+			0.0
+		],
+		"poseL_deg": [
+			-18.1,
+			0.0,
+			0.0
+		],
+		"poseR_deg": [
+			-18.1,
+			0.0,
+			0.0
+		],
+		"restL_deg": [
+			38.4,
+			0.0,
+			0.0
+		]
+	},
+	"pass": true
+}

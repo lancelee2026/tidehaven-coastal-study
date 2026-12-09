@@ -43,6 +43,8 @@ var _lie_style: String = "side"
 var _transition_queue: Array[String] = []
 var _transition_origin_state: String = ""
 var _posture_pet_playing := false
+var _groom_playing := false
+var _groom_cooldown := 14.0
 var _missing_required_clips: Array[String] = []
 var _resolved_anim_cache: Dictionary = {}
 var test_mature_body_scene_override: Node3D = null
@@ -82,6 +84,7 @@ var stats := {
 	"chirpsPlayed": 0,
 	"homecomingsTriggered": 0,
 	"turnsInPlace": 0,
+	"groomsPlayed": 0,
 	"distanceWalkedM": 0.0,
 	"visitedStates": {},
 	"visitedAnchors": {},
@@ -531,6 +534,7 @@ func _set_state(next: String) -> void:
 	_g30_move_speed = 0.0
 	_g30_turning_in_place = false
 	_posture_pet_playing = false
+	_groom_playing = false
 	_last_progress_pos = global_position
 	stats["stateTransitions"] += 1
 	stats["visitedStates"][next] = int(stats["visitedStates"].get(next, 0)) + 1
@@ -789,6 +793,7 @@ func _physics_process(delta: float) -> void:
 	pet_cooldown = max(0.0, pet_cooldown - delta)
 	chirp_cooldown = max(0.0, chirp_cooldown - delta)
 	_homecoming_cooldown = max(0.0, _homecoming_cooldown - delta)
+	_groom_cooldown = max(0.0, _groom_cooldown - delta)
 	state_timer += delta
 
 	# Distance LOD throttling for non-moving AI decisions
@@ -829,12 +834,24 @@ func _physics_process(delta: float) -> void:
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
 	_apply_gravity_and_slide(delta)
-	if _posture_pet_playing and anim_player != null and not anim_player.is_playing():
+	if (_posture_pet_playing or _groom_playing) and anim_player != null and not anim_player.is_playing():
 		_posture_pet_playing = false
+		_groom_playing = false
 		if state == "sit":
 			_play_anim("sit", 1.0, 0.22, _mature_body_active)
+		elif state == "idle":
+			_play_anim("idle", 1.0, 0.22, _mature_body_active)
 		elif state == "rest" and _mature_body_active:
 			_play_anim(_lie_key("loop"), 1.0, 0.22, true)
+	# Restrained autonomous grooming (Lick / Scratching) on mature body while comfortably seated or standing.
+	if _mature_body_active and not _posture_pet_playing and not _groom_playing and _groom_cooldown <= 0.0 and state in ["idle", "sit"] and state_timer > 1.8 and state_duration - state_timer > 4.0:
+		if not _resolve_anim_name("groom").is_empty() and rng.randf() < 0.35:
+			_groom_playing = true
+			_groom_cooldown = float(archetype.get("behavior", {}).get("groomCooldownSec", 28.0))
+			stats["groomsPlayed"] = int(stats.get("groomsPlayed", 0)) + 1
+			_play_anim("groom", 1.0, 0.22, true, true)
+		else:
+			_groom_cooldown = 10.0
 
 	_decision_accum += delta
 	if far_lod and _decision_accum < 0.25:
@@ -1096,6 +1113,7 @@ func deserialize(d: Dictionary) -> bool:
 	_transition_queue.clear()
 	_transition_origin_state = ""
 	_posture_pet_playing = false
+	_groom_playing = false
 	_lie_style = "side"
 	pending_next_state = ""
 	target_anchor = {}

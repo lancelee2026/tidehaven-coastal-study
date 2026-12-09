@@ -9,16 +9,16 @@
 - **本轮检查点谱系**：
   - Pre-G30 小屋客厅橄榄树穿模独立修复 + G29 PARTIAL 收口登记：`e13df20a7072fe7111d08f42a53ac7720f80e365`
   - 猫咪动作资产审计/决策简报 + Public Domain 轻柔猫叫素材：`bedd7a641f6c05c6266c0c4019b7d205304f935a`
-  - **锁定实际被测 G30 生产源码**：`122cf4a100d53ff0a162d29307fcaecd42540ff9`（一期交付）→ **`ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed`（Track A 成熟身体适配契约与多段动作链，验证与交接后 `SRC_DIFF_LINES = 0`）**
-  - WSL1.0 独立文档提交：`7d76d9144bb0125b69312abcb2bcbea237c173be`（公开快照 `f35cf02f`）
+  - **锁定实际被测 G30 生产源码**：`122cf4a1`（一期）→ `ac3fbd81`（Track A 适配）→ **`0c4d2f005d22b3288d5590597b3dc5b2a1e789bc`（Track B 成熟 `Cat_Simple` 本地试用集成 + 自主梳理 + PBR 校准，验证与交接后 `SRC_DIFF_LINES = 0`）**
+  - WSL1.0 独立文档提交：`7d76d9144bb0125b69312abcb2bcbea237c173be`（公开快照 `f35cf02f`）；Track A 快照：`c9058efe`
   - 最终本地 HEAD & 公开快照 SHA：见本轮最终提交与外部回复
 
 ## 六项核心门禁与 Track A/B 状态（诚实口径）
 
-- **`ADAPTER_STATUS`（Track A）**：`COMPLETE_TRACK_A`（换身体不换大脑：`cat_archetype_g30.json` v1.2.0 `matureBody` 契约 + `cat_companion.gd` 启动真动画校验/拒绝回退/多段起卧睡眠队列/180° 原地转身/站坐卧三态 `Caress` 抚摸/零存档字段变动已锁定于 `ac3fbd81`；实测详见第六节）
-- **`LICENSE_STATUS`（Track B）**：`UNVERIFIED`（本地非官方 `.unitypackage` 未触碰未解包；等待负责人正版采购）
-- **`DYNAMIC_PREVIEW`（Track B）**：`NOT_RUN_WAITING_AUTHORIZED_ASSET`
-- **`TRUE_SLEEP`**：`BLOCKED_WAITING_AUTHORIZED_ASSET`（夹具测试绝不冒充真实睡眠/闭眼通过）
+- **`ADAPTER_STATUS`**：`COMPLETE_TRACK_A_AND_B_TRIAL_INTEGRATED`
+- **`LICENSE_STATUS`**：**`AUTHORIZED_TRIAL`**（负责人已取得原作者本地开发试用许可，**严禁标为正式商业授权**；**GTM 不可跳过发行门禁：发行前必须购买官方正式许可、从官方渠道重新下载、核对兼容性并重新导入回归**）
+- **`DYNAMIC_PREVIEW`**：`PASS_LOCAL_TRIAL_PLAYER_CAMERA`（真实 `player.camera` 5 张本地静帧 + `12.55 s` 真实 Master 音轨短片，仅留本地 `handoff/g30_trial_evidence/`，已 `.gitignore` 绝不公开推送）
+- **`TRUE_SLEEP`**：`DEV_VERIFIED_TRIAL_LOCAL`（实机验证站→坐→侧卧/伏卧→闭眼安睡 `-52.1°/-56.4°`→真实睡眠 `F5/F9` 跨进程恢复→自然苏醒起身→G29 OFF 安全降级 `sit` 全通；商业发行前受 GTM 正式许可门禁约束，负责人人工审美签收仍 `NOT_RUN`）
 
 - **`DEV_GATE`**：`PASS`（**明确限定于已交付的非阻塞 G30 陪伴/步态转向/轻柔猫叫/安全回退与前置客厅树冠修复切片；真实睡眠因无免费成熟同骨架资产保持 `BLOCKED`，绝不冒充通过**）
 - **`QA_LEVEL`**：`L1`（默认级别；已透明报备共享模块 `cat_companion.gd` 与 `world_loader.gd` 改动，供 ChatGPT 精简外审决定是否需要有限 L2，**未提前启动独立 QA**）
@@ -126,5 +126,9 @@ D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot -
      - `g30-fallback-g29`（Attempt #1）：G29 OFF 加载零崩溃（`g30Enabled=false`, `status="DISABLED"`, `chirp="cat_chirp.wav"`, `petAcceptedCount=1`；因合成改写误改 `worldStates.town.cat` 键位导致未触发合成 `sleep→sit`，记 `pass=false` 并保留原证 [g30_track_a_fallback_g29_ac3fbd81.json](g30_dev_evidence/g30_track_a_fallback_g29_ac3fbd81.json)，不重复刷测）
    - **原创无头控制契约夹具（`tools/godot/g30/track_a_adapter_contract_test.gd`，明确标 `CONTROL_CONTRACT_FIXTURE_ONLY`，不含第三方模型）**：
      - Attempt #1 因 GDScript 类型推断解析报错，Attempt #2 录得 **4/7 PASS**（`1_missingAssetSafeFallback`、`2_incompleteClipRejectionFallback`、`4_midTransitionInterruptSafety`、`7_g29OffIsolation` 全 PASS）与 **3/7 `TEST_HARNESS_BLOCKED`**（根因查明：夹具同帧 `queue_free()` 的前两只测试猫仍停留在 `(0,0,0)` `collision_layer=8`，令真实物理 `_has_lying_space()` 合法判为空间被占而降级 `sit`，非生产代码缺陷）。严格遵守 PF2.0 连续 2 次失败止损，未跑第 3 次，完整留档 [g30_track_a_adapter_contract.json](g30_dev_evidence/g30_track_a_adapter_contract.json)。
-   - **Track B 未完成项**：待负责人提供授权正版猫资产后直接接续第 4 节真模导入、眼睑/脚掌动态验货、真实睡眠稳定态 `F5/F9` 与 10–20s 雨夜短性能观察。
+   - **Track B 本地开发试用集成（2026-12-10，锁定源码 `0c4d2f00`，`LICENSE_STATUS=AUTHORIZED_TRIAL`）**：
+     - 选择性提取 `Cat_Simple` 成年猫（临时解压 `123.7 MiB` 导出后已立即删除），经确定性脚本 `tools/blender/build_g30_cat_simple_glb.py` 导出自然棕灰狸花 `godot/assets/glb/cat_g30_sleep_local.glb`（`7.55 MiB`，50 骨、6,231 顶 / 5,783 面、43 条 `_IP` 动作、实测原动画 `eyelid.L/R` 闭合 `-56.4°/-52.1°`、精确 `0.000 m` 脚掌落地；已 `.gitignore` 绝不公开推送）。
+     - 实机验证 4/4 PASS（[tb-showcase](g30_dev_evidence/g30_track_b_showcase.json) 12/12 PASS 含闭眼安睡/三态抚摸/自主 `Scratching`/过渡打断/原生 `F5` 真实睡眠落盘；[tb-sleep-restore](g30_dev_evidence/g30_track_b_sleep_restore.json) 跨进程 `F9` 恢复闭眼安睡 `-56.4°` PASS；[tb-g29-fallback](g30_dev_evidence/g30_track_b_g29_fallback.json) G29 OFF 加载真实睡眠档安全降级 `sit` PASS；[tb-rain-night-perf](g30_dev_evidence/g30_track_b_rain_night_perf_summary.json) + [786 帧原表](g30_dev_evidence/g30_track_b_rain_night_perf_raw.json.gz) `--weather night` `15.30 s / 786 帧 / 51.36 FPS / P95 21.001 ms / Max 22.772 ms` PASS）。
+     - 本地试用实拍（仅存本地 `handoff/g30_trial_evidence/`，已 `.gitignore` 绝不推送公开仓或上传 AI）：`tb_01_day_idle_standing.jpg`、`tb_02_sit_caress.jpg`、`tb_03_true_sleep_closeup.jpg`、`tb_04_woke_and_risen.jpg`、`tb_05_rain_night_hearth_cat.jpg` 与 `12.55 s` 真实 Master 音轨短片 `g30_track_b_cat_simple_demo.mp4`（`952 KiB`，`-30.1 dB / -12.5 dB`）。
+     - **不可跳过 GTM 发行门禁**：GTM/公开分发前必须购买官方正式商业许可、从官方渠道重新下载、核对兼容性、重新导入并回归验证。
 

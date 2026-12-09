@@ -5,7 +5,7 @@
   "role": "development_l1",
   "productionGate": "HOLD",
   "branch": "te-g30/cat-companion",
-  "sourceCommit": "ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed",
+  "sourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
   "baselineLocal": "45f50678f11267ee5fb3aae232b745703b49aa9b",
@@ -1994,6 +1994,76 @@
         "harnessBlockedChecks": 3,
         "harnessRootCause": "queue_free()'d sibling test cats stayed at (0,0,0) on collision_layer=8 during same physics frame, legitimately tripping _has_lying_space() -> sit; not a production bug",
         "report": "handoff/g30_dev_evidence/g30_track_a_adapter_contract.json"
+      }
+    },
+    "ledgerDoc": "docs/engine/TE-G30-ASSET-INTEGRATION.md"
+  },
+  "previousTrackASourceCommit": "ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed",
+  "teG30AssetIntegrationTrackB": {
+    "sourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
+    "adapterStatus": "COMPLETE_TRACK_A_AND_B_TRIAL_INTEGRATED",
+    "licenseStatus": "AUTHORIZED_TRIAL",
+    "gtmMandatoryReleaseGate": "G30-GTM-COMMERCIAL-CAT-LICENSE: Before GTM/public distribution, purchase official commercial license, re-download from official channel, verify version/animation compatibility, re-import via build_g30_cat_simple_glb.py, and complete regression verification.",
+    "dynamicPreview": "PASS_LOCAL_TRIAL_PLAYER_CAMERA",
+    "trueSleep": "DEV_VERIFIED_TRIAL_LOCAL",
+    "workspaceGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "localPrivateTrialAssetsExcludedFromPublicGit": [
+      "godot/assets/glb/cat_g30_sleep_local.glb (7.55 MiB, 50 bones, 6231 verts, 5783 faces, 43 curated IP clips)",
+      "handoff/g30_trial_evidence/ (5 real player.camera stills + 12.55s Master-audio MP4, -30.1/-12.5 dB)"
+    ],
+    "verification": {
+      "tbShowcase": {
+        "pass": true,
+        "checks": "12/12",
+        "eyelidSleepDeltaDeg": -52.1,
+        "eyelidRisenDeltaDeg": 0.0,
+        "groomObserved": true,
+        "clipDurationSec": 12.55,
+        "clipMeanVolumeDb": -30.1,
+        "clipMaxVolumeDb": -12.5,
+        "report": "handoff/g30_dev_evidence/g30_track_b_showcase.json"
+      },
+      "tbSleepRestore": {
+        "pass": true,
+        "restoredState": "sleep",
+        "restoredAnim": "CatSimple_Lie_side_sleep",
+        "eyelidRestoredDeltaDeg": -56.4,
+        "petAcceptedCount": 3,
+        "report": "handoff/g30_dev_evidence/g30_track_b_sleep_restore.json"
+      },
+      "tbG29Fallback": {
+        "pass": true,
+        "g30Enabled": false,
+        "matureBodyActive": false,
+        "downgradedState": "sit",
+        "chirpStreamPath": "res://assets/audio/cat_chirp.wav",
+        "petAcceptedCount": 3,
+        "report": "handoff/g30_dev_evidence/g30_track_b_g29_fallback.json"
+      },
+      "tbRainNightShortPerf": {
+        "pass": true,
+        "note": "Short observation (15.30s), not formal 30s QA",
+        "weather": "night",
+        "hearthEnabled": true,
+        "luminaireCount": 5,
+        "benchmarkOverride": false,
+        "resolution": "1920x1080",
+        "scale": 0.77,
+        "catDistanceMovedM": 3.88,
+        "seconds": 15.3,
+        "frames": 786,
+        "avgFps": 51.36,
+        "p50Ms": 19.365,
+        "p95Ms": 21.001,
+        "p99Ms": 21.822,
+        "maxMs": 22.772,
+        "summary": "handoff/g30_dev_evidence/g30_track_b_rain_night_perf_summary.json",
+        "rawGz": "handoff/g30_dev_evidence/g30_track_b_rain_night_perf_raw.json.gz"
       }
     },
     "ledgerDoc": "docs/engine/TE-G30-ASSET-INTEGRATION.md"

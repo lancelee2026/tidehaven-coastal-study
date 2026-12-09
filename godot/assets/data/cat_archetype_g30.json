@@ -49,8 +49,8 @@
     "materials": {
       "eyeNameHints": ["eye"],
       "alphaScissorThreshold": 0.2,
-      "furRoughness": 0.80,
-      "furRim": 0.30
+      "furRoughness": 1.0,
+      "furRim": 0.24
     },
     "lod": {
       "farDistanceM": 9.5,
@@ -118,6 +118,7 @@
     "petMinLookDot": 0.55,
     "chirpCooldownSec": 24.0,
     "homecomingCooldownSec": 45.0,
+    "groomCooldownSec": 28.0,
     "homecomingInterestProb": 0.65,
     "companionInterestProb": 0.68,
     "ignoreWhenDeepSleepProb": 0.35,
