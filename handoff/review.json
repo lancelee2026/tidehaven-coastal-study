@@ -1918,5 +1918,35 @@
     "ownerApprovedPartialClose": true,
     "finalLocalHead": "c4cfc6be70ff2057501dc5c542a439369180f251",
     "publicSnapshot": "18400ae011428c71879fe1066561a203523d5afd"
+  },
+  "workspaceLifecycle": {
+    "policy": "Workspace Lifecycle 1.0 (WSL-01..WSL-06 merged into AGENTS.md)",
+    "workspaceGate": "PASS",
+    "note": "Workspace governance only; does not alter G30 six-gate engineering/product/production status or locked source 122cf4a1",
+    "productionPath": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20",
+    "branch": "te-g30/cat-companion",
+    "lockedSourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
+    "sharedGitCommonDir": "/Users/lancelee/Desktop/编程/海边小屋/HS09-T01.6/.git",
+    "sharedGitRefsCount": 67,
+    "publicSnapshotPath": "/Users/lancelee/Desktop/编程/海边小屋/.hs09-github-snapshot",
+    "uniqueArchivePath": "/Users/lancelee/Desktop/编程/海边小屋/_ARCHIVE/historical-unique-20261209",
+    "uniqueArchiveFiles": 480,
+    "uniqueArchiveMiB": 343.4,
+    "standaloneBackupPath": "/Users/lancelee/Backups/Tidehaven-Git-Backup-20261209",
+    "standaloneBackupGiB": 3.4,
+    "worktreesBefore": 33,
+    "worktreesUnloadedCleanly": 30,
+    "worktreesRemaining": [
+      "HS09-T01.6 (shared main Git repo, protected)",
+      "HS09-TE-G20 (active production worktree, dirty=0)",
+      "HS09-TE-RC2-FINAL (dirty 4/1 exception kept untouched per WSL-03/Plan A+; 4 modified JPGs archived)"
+    ],
+    "diskBeforeGiB": 45.57,
+    "diskAfterGiB": 13.19,
+    "diskFreedGiB": 32.38,
+    "baselineBGiB": 13.19,
+    "osFreeBeforeGiB": 20,
+    "osFreeAfterGiB": 49,
+    "planLedger": "docs/engine/Tidehaven-WORKSPACE-LIFECYCLE-v1.0.md"
   }
 }

@@ -20,6 +20,14 @@
 - **`ENGINEERING_GATE`**：`READY_FOR_REVIEW`（附 `TRUE_SLEEP: BLOCKED_WAITING_OWNER_ASSET_DECISION`）
 - **`PRODUCT_GATE`**：`HOLD`（负责人人工试玩、猫咪主观动作观感、轻柔猫叫/呼噜主观听感及真实睡眠资产采购决策均 `NOT_RUN / WAITING`）
 - **`PRODUCTION_GATE`**：`HOLD`（保持 G18 默认世界，禁止自动启动 G31、A04、资产采购或发行）
+- **`WORKSPACE_GATE`（WSL-06）**：`PASS`（仅表征工作区治理，不替代上述六项门禁；2026-12-09 已完成方案 A+ 历史工作树清理并将 WSL1.0 合入 `AGENTS.md`）
+  - 生产路径：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20`（`te-g30/cat-companion`，锁定生产源码 `122cf4a100d53ff0a162d29307fcaecd42540ff9`，`SRC_DIFF_LINES = 0`）
+  - 共享 Git 目录：`/Users/lancelee/Desktop/编程/海边小屋/HS09-T01.6/.git`（`66 branches + 1 tag = 67 refs` 完整保留）
+  - 公开过滤快照：`/Users/lancelee/Desktop/编程/海边小屋/.hs09-github-snapshot`（`origin = tidehaven-coastal-study.git`）
+  - 临时/历史工作树退役：30/30 个干净历史 worktree 已通过标准 `git worktree remove` 安全卸载；剩余 3 个 worktree（`HS09-T01.6` 共享主库、`HS09-TE-G20` 生产树、`HS09-TE-RC2-FINAL` dirty `4/1` 依规保留待决）
+  - 磁盘基线（WSL-05）：根目录 `45.57 GiB → 13.19 GiB`（净释放 **`32.38 GiB`**，设新基线 `B = 13.19 GiB`；Mac 可用空间 `20 GiB → 49 GiB`）
+  - 独有资产归档：`/Users/lancelee/Desktop/编程/海边小屋/_ARCHIVE/historical-unique-20261209/`（480 文件 / `343.40 MiB`，SHA-256 逐文件校验）
+  - 独立本地 Git 恢复备份：`/Users/lancelee/Backups/Tidehaven-Git-Backup-20261209/`（`3.4 GiB`，`fsck` 与 `bundle verify` 及独立恢复读取全 PASS；建议另拷外置存储）
 
 ---
 
