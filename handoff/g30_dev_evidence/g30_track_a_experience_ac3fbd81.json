@@ -1,0 +1,160 @@
+{
+	"animsObserved": [
+		"walk",
+		"turn_right"
+	],
+	"autonomousObservedStates": [
+		"idle",
+		"roam"
+	],
+	"checks": {
+		"autonomousObserved": true,
+		"clipRecorded": true,
+		"g30Enabled": true,
+		"nativeF5Saved": true,
+		"nativePetAccepted": true,
+		"safeSleepFallback": true,
+		"softMewAudioBound": true,
+		"softMewPlayed": true,
+		"turnInPlaceObserved": true,
+		"walkedOnFloor": true
+	},
+	"clipAudio": {
+		"bytes": 1542188,
+		"durationSec": 8.03,
+		"saved": true
+	},
+	"clipFrames": 160,
+	"finalCatDebug": {
+		"animationsAvailable": [
+			"idle",
+			"pet_reaction",
+			"rest",
+			"sit",
+			"sleep",
+			"stand_up",
+			"turn_left",
+			"turn_right",
+			"walk"
+		],
+		"bellyLyingAvailable": false,
+		"catId": "tidehaven_cat_01",
+		"chirpStreamPath": "res://assets/audio/cat_mew_soft_g30_pd.wav",
+		"currentAnim": "stand_up",
+		"g30Enabled": true,
+		"g30SleepAssetStatus": "MISSING_FALLBACK_SAFE_SIT",
+		"lastAnchorId": "living_rug_center",
+		"lieStyle": "side",
+		"lyingAvailable": false,
+		"matureBodyActive": false,
+		"missingRequiredClips": [],
+		"onFloor": true,
+		"pos": [
+			-5.22,
+			2.68,
+			-2.02
+		],
+		"resolvedClipCount": 9,
+		"state": "stand_up",
+		"stats": {
+			"blockedPathReplans": 0,
+			"chirpsPlayed": 1,
+			"distanceWalkedM": 1.772,
+			"homecomingsTriggered": 1,
+			"pathRequests": 3,
+			"petAccepted": 1,
+			"petAttempts": 1,
+			"petRejected": 0,
+			"stateTransitions": 5,
+			"stuckRecoveries": 0,
+			"turnsInPlace": 3,
+			"visitedAnchors": {
+				"living_rug_center": 2
+			},
+			"visitedStates": {
+				"idle": 1,
+				"roam": 2,
+				"sit": 1,
+				"stand_up": 1
+			}
+		},
+		"transitionQueue": [],
+		"worldScope": "cottage",
+		"yaw": -0.3
+	},
+	"homecomingTriggerAttempted": true,
+	"homecomingsTriggered": 1,
+	"initialCatDebug": {
+		"animationsAvailable": [
+			"idle",
+			"pet_reaction",
+			"rest",
+			"sit",
+			"sleep",
+			"stand_up",
+			"turn_left",
+			"turn_right",
+			"walk"
+		],
+		"bellyLyingAvailable": false,
+		"catId": "tidehaven_cat_01",
+		"chirpStreamPath": "res://assets/audio/cat_mew_soft_g30_pd.wav",
+		"currentAnim": "idle",
+		"g30Enabled": true,
+		"g30SleepAssetStatus": "MISSING_FALLBACK_SAFE_SIT",
+		"lastAnchorId": "living_rug_center",
+		"lieStyle": "side",
+		"lyingAvailable": false,
+		"matureBodyActive": false,
+		"missingRequiredClips": [],
+		"onFloor": true,
+		"pos": [
+			-5.15,
+			2.68,
+			-2.25
+		],
+		"resolvedClipCount": 9,
+		"state": "idle",
+		"stats": {
+			"blockedPathReplans": 0,
+			"chirpsPlayed": 0,
+			"distanceWalkedM": 0.0,
+			"homecomingsTriggered": 0,
+			"pathRequests": 0,
+			"petAccepted": 0,
+			"petAttempts": 0,
+			"petRejected": 0,
+			"stateTransitions": 1,
+			"stuckRecoveries": 0,
+			"turnsInPlace": 0,
+			"visitedAnchors": {
+				"living_rug_center": 1
+			},
+			"visitedStates": {
+				"idle": 1
+			}
+		},
+		"transitionQueue": [],
+		"worldScope": "cottage",
+		"yaw": -0.76
+	},
+	"manualPlaytest": "NOT_RUN",
+	"mode": "g30-experience",
+	"pass": true,
+	"savedCatSnapshot": {
+		"archetypeId": "domestic_tabby_cat",
+		"catId": "tidehaven_cat_01",
+		"lastAnchorId": "living_rug_center",
+		"petAcceptedCount": 1,
+		"pos": [
+			-5.222,
+			2.68,
+			-2.024
+		],
+		"sideLying": false,
+		"state": "idle",
+		"worldScope": "cottage",
+		"yaw": -0.309
+	},
+	"windowFocused": true
+}

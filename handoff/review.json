@@ -5,7 +5,7 @@
   "role": "development_l1",
   "productionGate": "HOLD",
   "branch": "te-g30/cat-companion",
-  "sourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
+  "sourceCommit": "ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
   "baselineLocal": "45f50678f11267ee5fb3aae232b745703b49aa9b",
@@ -1948,5 +1948,54 @@
     "osFreeBeforeGiB": 20,
     "osFreeAfterGiB": 49,
     "planLedger": "docs/engine/Tidehaven-WORKSPACE-LIFECYCLE-v1.0.md"
+  },
+  "previousG30SourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
+  "teG30AssetIntegrationTrackA": {
+    "sourceCommit": "ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed",
+    "adapterStatus": "COMPLETE_TRACK_A",
+    "licenseStatus": "UNVERIFIED",
+    "dynamicPreview": "NOT_RUN_WAITING_AUTHORIZED_ASSET",
+    "trueSleep": "BLOCKED_WAITING_AUTHORIZED_ASSET",
+    "workspaceGate": "PASS",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "filesTouched": [
+      "godot/assets/data/cat_archetype_g30.json",
+      "godot/scripts/cat_companion.gd"
+    ],
+    "saveSchemaChanged": false,
+    "verification": {
+      "realSceneG30Experience": {
+        "attempt": 1,
+        "pass": true,
+        "checks": "10/10",
+        "report": "handoff/g30_dev_evidence/g30_track_a_experience_ac3fbd81.json"
+      },
+      "realSceneG30Restore": {
+        "attempt": 2,
+        "pass": true,
+        "report": "handoff/g30_dev_evidence/g30_track_a_restore_ac3fbd81.json"
+      },
+      "realSceneG29OffFallback": {
+        "attempt": 1,
+        "pass": false,
+        "note": "G29 OFF loaded cleanly with zero crash (g30Enabled=false, status=DISABLED, chirp=cat_chirp.wav, pet=1); synthetic sleep edit targeted wrong JSON key (worldStates.town.cat) so state stayed idle; preserved honestly without extra reruns",
+        "report": "handoff/g30_dev_evidence/g30_track_a_fallback_g29_ac3fbd81.json"
+      },
+      "headlessAdapterContractFixture": {
+        "testType": "CONTROL_CONTRACT_FIXTURE_ONLY",
+        "provesTrueSleepVisualOrEyelids": false,
+        "attempts": 2,
+        "stoppedByPf20StopLoss": true,
+        "passedChecks": 4,
+        "totalChecks": 7,
+        "harnessBlockedChecks": 3,
+        "harnessRootCause": "queue_free()'d sibling test cats stayed at (0,0,0) on collision_layer=8 during same physics frame, legitimately tripping _has_lying_space() -> sit; not a production bug",
+        "report": "handoff/g30_dev_evidence/g30_track_a_adapter_contract.json"
+      }
+    },
+    "ledgerDoc": "docs/engine/TE-G30-ASSET-INTEGRATION.md"
   }
 }

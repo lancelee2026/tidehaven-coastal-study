@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "archetypeId": "domestic_tabby_cat",
   "displayName": "海边狸花猫",
   "glbResPath": "res://assets/glb/cat_domestic_tabby.glb",
@@ -34,6 +34,78 @@
     "lie_down": "g30_lie_down",
     "side_sleep": "g30_side_sleep",
     "rise": "g30_rise"
+  },
+  "matureBody": {
+    "glbResPath": "res://assets/glb/cat_g30_sleep_local.glb",
+    "transform": {
+      "yawOffsetRad": 3.14159265,
+      "scale": 1.0,
+      "groundOffsetM": 0.0
+    },
+    "locomotion": {
+      "walkCycleSpeedMps": 0.36,
+      "turn180ThresholdRad": 2.35
+    },
+    "materials": {
+      "eyeNameHints": ["eye"],
+      "alphaScissorThreshold": 0.2,
+      "furRoughness": 0.80,
+      "furRim": 0.30
+    },
+    "lod": {
+      "farDistanceM": 9.5,
+      "disableShadowsFar": false
+    },
+    "requiredClips": [
+      "idle",
+      "walk",
+      "turn_left",
+      "turn_right",
+      "sit",
+      "lie_side_start",
+      "lie_side_loop",
+      "lie_side_sleep_start",
+      "lie_side_sleep",
+      "lie_side_sleep_end",
+      "lie_side_end"
+    ],
+    "animations": {
+      "idle": ["CatSimple_Idle_1", "CatSimple_Idle_2", "CatSimple_Idle_3", "CatSimple_Idle_4", "CatSimple_Idle_5", "CatSimple_Idle_6", "CatSimple_Idle_7", "CatSimple_Idle_8", "Idle_1", "idle"],
+      "walk": ["CatSimple_Walk_F_IP", "Walk_F_IP", "walk"],
+      "trot": ["CatSimple_Trot_F_IP", "Trot_F_IP", "CatSimple_Walk_F_IP", "walk"],
+      "turn_left": ["CatSimple_Turn_L_IP", "Turn_L_IP", "turn_left"],
+      "turn_right": ["CatSimple_Turn_R_IP", "Turn_R_IP", "turn_right"],
+      "turn_180_left": ["CatSimple_Turn180_L_IP", "Turn180_L_IP", "CatSimple_Turn_L_IP", "turn_left"],
+      "turn_180_right": ["CatSimple_Turn180_R_IP", "Turn180_R_IP", "CatSimple_Turn_R_IP", "turn_right"],
+      "sit_start": ["CatSimple_Sit_start", "Sit_start", "sit_start"],
+      "sit": ["CatSimple_Sit_loop_1", "CatSimple_Sit_loop_2", "CatSimple_Sit_loop_3", "CatSimple_Sit_loop_4", "Sit_loop_1", "sit"],
+      "sit_end": ["CatSimple_Sit_end", "Sit_end", "stand_up"],
+      "stand_up": ["CatSimple_Sit_end", "Sit_end", "stand_up"],
+      "lie_side_start": ["CatSimple_Lie_side_start", "Lie_side_start", "g30_lie_down", "lie_down"],
+      "lie_side_loop": ["CatSimple_Lie_side_loop_1", "CatSimple_Lie_side_loop_2", "Lie_side_loop_1", "g30_side_rest"],
+      "lie_side_sleep_start": ["CatSimple_Lie_side_sleep_start", "Lie_side_sleep_start", "g30_sleep_start"],
+      "lie_side_sleep": ["CatSimple_Lie_side_sleep", "Lie_side_sleep", "g30_side_sleep", "side_sleep"],
+      "lie_side_sleep_end": ["CatSimple_Lie_side_sleep_end", "Lie_side_sleep_end", "g30_sleep_end"],
+      "lie_side_end": ["CatSimple_Lie_side_end", "Lie_side_end", "g30_rise", "rise"],
+      "lie_belly_start": ["CatSimple_Lie_belly_start", "Lie_belly_start"],
+      "lie_belly_loop": ["CatSimple_Lie_belly_loop_1", "CatSimple_Lie_belly_loop_2", "CatSimple_Lie_belly_loop_3", "Lie_belly_loop_1"],
+      "lie_belly_sleep_start": ["CatSimple_Lie_belly_sleep_start", "Lie_belly_sleep_start"],
+      "lie_belly_sleep": ["CatSimple_Lie_belly_sleep", "Lie_belly_sleep"],
+      "lie_belly_sleep_end": ["CatSimple_Lie_belly_sleep_end", "Lie_belly_sleep_end"],
+      "lie_belly_end": ["CatSimple_Lie_belly_end", "Lie_belly_end"],
+      "trans_sit_lie_side": ["CatSimple_Trans_Sit_LieSide", "Trans_Sit_LieSide"],
+      "trans_lie_side_sit": ["CatSimple_Trans_LieSide_Sit", "Trans_LieSide_Sit"],
+      "trans_sit_lie_belly": ["CatSimple_Trans_Sit_LieBelly", "Trans_Sit_LieBelly"],
+      "trans_lie_belly_sit": ["CatSimple_Trans_LieBelly_Sit", "Trans_LieBelly_Sit"],
+      "pet_idle": ["CatSimple_Caress_idle", "Caress_idle", "pet_reaction"],
+      "pet_sit": ["CatSimple_Caress_sit", "Caress_sit", "pet_reaction"],
+      "pet_lie": ["CatSimple_Caress_lie", "Caress_lie"],
+      "pet_reaction": ["CatSimple_Caress_idle", "Caress_idle", "pet_reaction"],
+      "groom": ["CatSimple_Lick", "CatSimple_Scratching", "Lick"],
+      "lie_down": ["CatSimple_Lie_side_start", "Lie_side_start", "g30_lie_down", "lie_down"],
+      "side_sleep": ["CatSimple_Lie_side_sleep", "Lie_side_sleep", "g30_side_sleep", "side_sleep"],
+      "rise": ["CatSimple_Lie_side_end", "Lie_side_end", "g30_rise", "rise"]
+    }
   },
   "behavior": {
     "idleDurationRangeSec": [4.5, 9.5],

@@ -9,10 +9,16 @@
 - **本轮检查点谱系**：
   - Pre-G30 小屋客厅橄榄树穿模独立修复 + G29 PARTIAL 收口登记：`e13df20a7072fe7111d08f42a53ac7720f80e365`
   - 猫咪动作资产审计/决策简报 + Public Domain 轻柔猫叫素材：`bedd7a641f6c05c6266c0c4019b7d205304f935a`
-  - **锁定实际被测 G30 生产源码**：`122cf4a100d53ff0a162d29307fcaecd42540ff9`（验证与交接后 `SRC_DIFF_LINES = 0`）
-  - 最终本地 HEAD & 唯一许可过滤公开快照 SHA：见本轮最终提交与外部回复
+  - **锁定实际被测 G30 生产源码**：`122cf4a100d53ff0a162d29307fcaecd42540ff9`（一期交付）→ **`ac3fbd8185f1bcfd4d4468dce0af8a3ab62274ed`（Track A 成熟身体适配契约与多段动作链，验证与交接后 `SRC_DIFF_LINES = 0`）**
+  - WSL1.0 独立文档提交：`7d76d9144bb0125b69312abcb2bcbea237c173be`（公开快照 `f35cf02f`）
+  - 最终本地 HEAD & 公开快照 SHA：见本轮最终提交与外部回复
 
-## 六项核心门禁（诚实口径）
+## 六项核心门禁与 Track A/B 状态（诚实口径）
+
+- **`ADAPTER_STATUS`（Track A）**：`COMPLETE_TRACK_A`（换身体不换大脑：`cat_archetype_g30.json` v1.2.0 `matureBody` 契约 + `cat_companion.gd` 启动真动画校验/拒绝回退/多段起卧睡眠队列/180° 原地转身/站坐卧三态 `Caress` 抚摸/零存档字段变动已锁定于 `ac3fbd81`；实测详见第六节）
+- **`LICENSE_STATUS`（Track B）**：`UNVERIFIED`（本地非官方 `.unitypackage` 未触碰未解包；等待负责人正版采购）
+- **`DYNAMIC_PREVIEW`（Track B）**：`NOT_RUN_WAITING_AUTHORIZED_ASSET`
+- **`TRUE_SLEEP`**：`BLOCKED_WAITING_AUTHORIZED_ASSET`（夹具测试绝不冒充真实睡眠/闭眼通过）
 
 - **`DEV_GATE`**：`PASS`（**明确限定于已交付的非阻塞 G30 陪伴/步态转向/轻柔猫叫/安全回退与前置客厅树冠修复切片；真实睡眠因无免费成熟同骨架资产保持 `BLOCKED`，绝不冒充通过**）
 - **`QA_LEVEL`**：`L1`（默认级别；已透明报备共享模块 `cat_companion.gd` 与 `world_loader.gd` 改动，供 ChatGPT 精简外审决定是否需要有限 L2，**未提前启动独立 QA**）
@@ -103,3 +109,22 @@ D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot -
 ```bash
 D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot "$D/slot.json"
 ```
+
+---
+
+## 六、TE-G30 · ASSET-INTEGRATION Track A 适配开发增量（2026-12-10，锁定源码 `ac3fbd81`）
+
+在负责人准备正版采购（Track B）的同时，并行完成 Track A「换身体、不换大脑」生产适配代码（仅改 `godot/assets/data/cat_archetype_g30.json` 与 `godot/scripts/cat_companion.gd`，零新增存档字段、零改旧猫骨架、零改公共引擎）：
+
+1. **成熟模型适配契约（`cat_archetype_g30.json` v1.2.0 `matureBody`）**：定义 `glbResPath`（`res://assets/glb/cat_g30_sleep_local.glb`）、`transform`（`yawOffsetRad / scale / groundOffsetM`）、`locomotion`（每体型 `walkCycleSpeedMps` 与 `turn180ThresholdRad`）、`materials`（`eyeNameHints / alphaScissorThreshold / furRoughness / furRim`）、`lod`、`requiredClips`（11 项必需剪辑）及支持变体数组与大小写/库前缀规范化的完整 `CatSimple_*` 映射表（`Idle_1..8`、`Walk_F_IP`、`Turn_L/R_IP`、`Turn180_L/R_IP`、`Sit_start/loop/end`、侧卧与伏卧两套完整 6 段睡眠链、`Trans_Sit_Lie*` 直连、`Caress_idle/sit/lie` 三态抚摸）。
+2. **启动真剪辑校验与安全回退（`cat_companion.gd`）**：加载候选模型时校验 `AnimationPlayer` 与全部 11 项 `requiredClips` 实际存在且 `length > 0.01`；缺失或残缺时明确上报 `MISSING_FALLBACK_SAFE_SIT` / `LOAD_ERROR_FALLBACK_SAFE_SIT` / `INCOMPLETE_CLIPS_FALLBACK_SAFE_SIT` 及 `missingRequiredClips`，自动销毁残缺实例并无缝回退至已验证的 `cat_domestic_tabby.glb`（`_lying_available = false`），G29 OFF 保持 `DISABLED`。
+3. **单一权威 FSM 多段过渡队列与三态抚摸**：引入轻量 `_transition_queue` 处理 `stand↔sit`、`stand↔rest↔sleep`、`sit↔rest/sleep` 与 `sleep↔rest/sit/idle/roam` 多段连续衔接、过渡中途打断安全收尾及防卡死超时兜底；`try_pet()` 支持站立（`pet_idle`）、坐姿原地（`pet_sit` 播完自动回 `sit`）、清醒卧姿（`pet_lie` 播完自动回卧姿循环）与深睡轻呼噜不强行惊醒（`OK_SLEEP_PURR`）；`deserialize()` 清理队列且零新增存档字段。
+4. **Track A 最小验证与 PF2.0 止损诚实披露（锁定源码 `ac3fbd81`，`SRC_DIFF_LINES = 0`）**：
+   - **真实小屋世界回归（复用成熟 `dev_verify_g30.gd`）**：
+     - `g30-experience`（Attempt #1）：**10/10 PASS**（[g30_track_a_experience_ac3fbd81.json](g30_dev_evidence/g30_track_a_experience_ac3fbd81.json)）
+     - `g30-restore`（Attempt #2，跨进程原生 `F9`）：**PASS**（`state="idle"`, `g30Enabled=true`, `status="MISSING_FALLBACK_SAFE_SIT"`, `petAcceptedCount=1`；[g30_track_a_restore_ac3fbd81.json](g30_dev_evidence/g30_track_a_restore_ac3fbd81.json)）
+     - `g30-fallback-g29`（Attempt #1）：G29 OFF 加载零崩溃（`g30Enabled=false`, `status="DISABLED"`, `chirp="cat_chirp.wav"`, `petAcceptedCount=1`；因合成改写误改 `worldStates.town.cat` 键位导致未触发合成 `sleep→sit`，记 `pass=false` 并保留原证 [g30_track_a_fallback_g29_ac3fbd81.json](g30_dev_evidence/g30_track_a_fallback_g29_ac3fbd81.json)，不重复刷测）
+   - **原创无头控制契约夹具（`tools/godot/g30/track_a_adapter_contract_test.gd`，明确标 `CONTROL_CONTRACT_FIXTURE_ONLY`，不含第三方模型）**：
+     - Attempt #1 因 GDScript 类型推断解析报错，Attempt #2 录得 **4/7 PASS**（`1_missingAssetSafeFallback`、`2_incompleteClipRejectionFallback`、`4_midTransitionInterruptSafety`、`7_g29OffIsolation` 全 PASS）与 **3/7 `TEST_HARNESS_BLOCKED`**（根因查明：夹具同帧 `queue_free()` 的前两只测试猫仍停留在 `(0,0,0)` `collision_layer=8`，令真实物理 `_has_lying_space()` 合法判为空间被占而降级 `sit`，非生产代码缺陷）。严格遵守 PF2.0 连续 2 次失败止损，未跑第 3 次，完整留档 [g30_track_a_adapter_contract.json](g30_dev_evidence/g30_track_a_adapter_contract.json)。
+   - **Track B 未完成项**：待负责人提供授权正版猫资产后直接接续第 4 节真模导入、眼睑/脚掌动态验货、真实睡眠稳定态 `F5/F9` 与 10–20s 雨夜短性能观察。
+

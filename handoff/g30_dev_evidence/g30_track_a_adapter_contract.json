@@ -1,0 +1,90 @@
+{
+	"checks": {
+		"1_missingAssetSafeFallback": true,
+		"2_incompleteClipRejectionFallback": true,
+		"3_fullFixtureChains": false,
+		"4_midTransitionInterruptSafety": true,
+		"5_postureAwareCaressPetting": false,
+		"6_saveSchemaAndBackwardCompat": false,
+		"7_g29OffIsolation": true
+	},
+	"details": {
+		"1_missing": {
+			"stateAfterSleepReq": "sit",
+			"status": "MISSING_FALLBACK_SAFE_SIT"
+		},
+		"2_incomplete": {
+			"missingRequiredClips": [
+				"turn_left",
+				"turn_right",
+				"lie_side_start",
+				"lie_side_loop",
+				"lie_side_sleep_start",
+				"lie_side_sleep",
+				"lie_side_sleep_end",
+				"lie_side_end"
+			],
+			"status": "INCOMPLETE_CLIPS_FALLBACK_SAFE_SIT"
+		},
+		"3_chains": {
+			"directIdleToSleep": [
+				"CatSimple_Sit_start",
+				"CatSimple_Sit_loop_1"
+			],
+			"rest": [
+				"CatSimple_Sit_loop_1"
+			],
+			"riseToIdle": [
+				"CatSimple_Sit_end",
+				"CatSimple_Idle_1"
+			],
+			"sit": [
+				"CatSimple_Sit_start",
+				"CatSimple_Sit_loop_1"
+			],
+			"sleep": [
+				"CatSimple_Sit_loop_1"
+			]
+		},
+		"4_interrupt": {
+			"anims": [
+				"CatSimple_Sit_start",
+				"CatSimple_Sit_end",
+				"CatSimple_Idle_1"
+			],
+			"finalState": "idle",
+			"midState": "lie_down"
+		},
+		"5_petting": {
+			"idleAnim": "CatSimple_Caress_idle",
+			"restAnim": "CatSimple_Caress_sit",
+			"restReason": "OK",
+			"restResume": "CatSimple_Sit_loop_1",
+			"sitAnim": "CatSimple_Caress_sit",
+			"sitResume": "CatSimple_Sit_loop_1",
+			"sleepReason": "OK"
+		},
+		"6_save": {
+			"fbRestoredState": "sit",
+			"g29RestoredState": "sit",
+			"keys": [
+				"archetypeId",
+				"catId",
+				"lastAnchorId",
+				"petAcceptedCount",
+				"pos",
+				"sideLying",
+				"state",
+				"worldScope",
+				"yaw"
+			]
+		},
+		"7_g29Off": {
+			"chirp": "res://assets/audio/cat_chirp.wav",
+			"status": "DISABLED"
+		}
+	},
+	"pass": false,
+	"provesTrueSleepVisualOrEyelids": false,
+	"testType": "CONTROL_CONTRACT_FIXTURE_ONLY"
+}

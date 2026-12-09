@@ -37,6 +37,15 @@ var _lying_available := false
 var _audio_paused := false
 var g30_enabled := false
 var g30_sleep_asset_status: String = "DISABLED"
+var _mature_body_active := false
+var _belly_lying_available := false
+var _lie_style: String = "side"
+var _transition_queue: Array[String] = []
+var _transition_origin_state: String = ""
+var _posture_pet_playing := false
+var _missing_required_clips: Array[String] = []
+var _resolved_anim_cache: Dictionary = {}
+var test_mature_body_scene_override: Node3D = null
 var _g30_turning_in_place := false
 var _g30_move_speed := 0.0
 var _player_was_outside := false
@@ -142,52 +151,165 @@ func configure(p_world_scope: String, p_anchors: Array, p_hazards: Array, p_worl
 	_last_progress_pos = global_position
 	_enter_state("idle", 3.5)
 
+func _instantiate_cat_glb(res_path: String) -> Node3D:
+	if res_path.is_empty():
+		return null
+	if ResourceLoader.exists(res_path):
+		var packed = ResourceLoader.load(res_path)
+		if packed is PackedScene:
+			return packed.instantiate()
+	if FileAccess.file_exists(res_path):
+		var doc = GLTFDocument.new()
+		var st = GLTFState.new()
+		var bytes = FileAccess.get_file_as_bytes(res_path)
+		var err = doc.append_from_buffer(bytes, "", st)
+		if err == OK:
+			return doc.generate_scene(st)
+	return null
+
+func _get_active_anim_map() -> Dictionary:
+	if _mature_body_active:
+		var mb_anims = archetype.get("matureBody", {}).get("animations", {})
+		if mb_anims is Dictionary and not mb_anims.is_empty():
+			return mb_anims
+	return archetype.get("animations", {})
+
+func _resolve_anim_candidates_on(player_node: AnimationPlayer, anim_map: Dictionary, logical_key: String) -> Array[String]:
+	var found: Array[String] = []
+	if player_node == null:
+		return found
+	var raw = anim_map.get(logical_key, logical_key)
+	var targets: Array = raw if raw is Array else [raw]
+	var all_names := player_node.get_animation_list()
+	for t in targets:
+		var target := str(t)
+		if target.is_empty():
+			continue
+		if player_node.has_animation(target):
+			var anim_res := player_node.get_animation(target)
+			if anim_res != null and anim_res.length > 0.01 and not (target in found):
+				found.append(target)
+			continue
+		var target_lc := target.to_lower()
+		for an in all_names:
+			var an_lc := an.to_lower()
+			if an_lc == target_lc or an_lc.ends_with("/" + target_lc):
+				var anim_res := player_node.get_animation(an)
+				if anim_res != null and anim_res.length > 0.01 and not (an in found):
+					found.append(an)
+				break
+	return found
+
+func _rebuild_anim_cache() -> void:
+	_resolved_anim_cache.clear()
+	if anim_player == null:
+		return
+	var amap := _get_active_anim_map()
+	for key in amap.keys():
+		var k := str(key)
+		var cands := _resolve_anim_candidates_on(anim_player, amap, k)
+		if not cands.is_empty():
+			_resolved_anim_cache[k] = cands
+
+func _validate_mature_body_candidate(candidate: Node3D, mb_cfg: Dictionary) -> Dictionary:
+	var ap := _find_animation_player(candidate)
+	if ap == null:
+		return {"ok": false, "reason": "NO_ANIMATION_PLAYER", "missing": ["AnimationPlayer"]}
+	var mb_anims: Dictionary = mb_cfg.get("animations", {})
+	var req: Array = mb_cfg.get("requiredClips", [])
+	var missing: Array[String] = []
+	for key in req:
+		var k := str(key)
+		if _resolve_anim_candidates_on(ap, mb_anims, k).is_empty():
+			missing.append(k)
+	if not missing.is_empty():
+		return {"ok": false, "reason": "INCOMPLETE_CLIPS", "missing": missing}
+	return {"ok": true, "animPlayer": ap, "missing": []}
+
 func _load_visual_and_audio() -> void:
-	var glb_path := str(archetype.get("glbResPath", "res://assets/glb/cat_domestic_tabby.glb"))
+	var fallback_path := str(archetype.get("glbResPath", "res://assets/glb/cat_domestic_tabby.glb"))
+	var glb_path := fallback_path
+	_mature_body_active = false
+	_belly_lying_available = false
+	_missing_required_clips.clear()
+	var mb_cfg: Dictionary = archetype.get("matureBody", {})
+
 	if g30_enabled:
-		var g30_sleep_path := str(archetype.get("g30SleepGlbResPath", ""))
-		if not g30_sleep_path.is_empty() and (ResourceLoader.exists(g30_sleep_path) or FileAccess.file_exists(g30_sleep_path)):
-			glb_path = g30_sleep_path
-			g30_sleep_asset_status = "LOADED"
+		var g30_sleep_path := str(mb_cfg.get("glbResPath", archetype.get("g30SleepGlbResPath", "")))
+		var candidate: Node3D = null
+		if test_mature_body_scene_override != null:
+			candidate = test_mature_body_scene_override
+		elif not g30_sleep_path.is_empty() and (ResourceLoader.exists(g30_sleep_path) or FileAccess.file_exists(g30_sleep_path)):
+			candidate = _instantiate_cat_glb(g30_sleep_path)
+			if candidate == null:
+				g30_sleep_asset_status = "LOAD_ERROR_FALLBACK_SAFE_SIT"
+				push_warning("TE-G30: Mature cat GLB failed to load (%s); safely falling back to verified tabby." % g30_sleep_path)
 		else:
 			g30_sleep_asset_status = "MISSING_FALLBACK_SAFE_SIT"
 			push_warning("TE-G30: Mature true-sleep cat GLB not found (%s); safely falling back to verified tabby sit/walk without fake sleep." % g30_sleep_path)
+
+		if candidate != null:
+			var check := _validate_mature_body_candidate(candidate, mb_cfg)
+			if check.get("ok", false):
+				glb_instance = candidate
+				_mature_body_active = true
+				g30_sleep_asset_status = "MATURE_BODY_FIXTURE_LOADED" if test_mature_body_scene_override != null else "MATURE_BODY_LOADED"
+			else:
+				_missing_required_clips = check.get("missing", [])
+				g30_sleep_asset_status = "INCOMPLETE_CLIPS_FALLBACK_SAFE_SIT"
+				push_warning("TE-G30: Mature cat asset rejected (%s, missing=%s); safely falling back to verified tabby." % [str(check.get("reason", "INVALID")), str(_missing_required_clips)])
+				if candidate != test_mature_body_scene_override:
+					candidate.queue_free()
 	else:
 		g30_sleep_asset_status = "DISABLED"
 		var sleep_model := str(archetype.get("sleepGlbResPath", ""))
 		var preview_requested := OS.is_debug_build() and "--g14-sleep-preview" in OS.get_cmdline_user_args()
 		if preview_requested and not sleep_model.is_empty() and (ResourceLoader.exists(sleep_model) or FileAccess.file_exists(sleep_model)):
 			glb_path = sleep_model
-	if ResourceLoader.exists(glb_path):
-		var packed = ResourceLoader.load(glb_path)
-		if packed is PackedScene:
-			glb_instance = packed.instantiate()
-	if glb_instance == null and FileAccess.file_exists(glb_path):
-		var doc = GLTFDocument.new()
-		var st = GLTFState.new()
-		var bytes = FileAccess.get_file_as_bytes(glb_path)
-		var err = doc.append_from_buffer(bytes, "", st)
-		if err == OK:
-			glb_instance = doc.generate_scene(st)
+
+	if glb_instance == null:
+		glb_instance = _instantiate_cat_glb(glb_path)
 	assert(glb_instance != null, "Failed to load rigged cat GLB: " + glb_path)
 
-	model_root.rotation.y = float(archetype.get("modelYawOffsetRad", PI))
+	if _mature_body_active:
+		var xform: Dictionary = mb_cfg.get("transform", {})
+		model_root.rotation.y = float(xform.get("yawOffsetRad", archetype.get("modelYawOffsetRad", PI)))
+		var sc := float(xform.get("scale", 1.0))
+		model_root.scale = Vector3.ONE * sc
+		model_root.position = Vector3(0.0, float(xform.get("groundOffsetM", 0.0)), 0.0)
+	else:
+		model_root.rotation.y = float(archetype.get("modelYawOffsetRad", PI))
+		model_root.scale = Vector3.ONE
+		model_root.position = Vector3.ZERO
 	model_root.add_child(glb_instance)
 	_sanitize_cat_materials(glb_instance)
 	anim_player = _find_animation_player(glb_instance)
 	assert(anim_player != null, "Cat GLB missing AnimationPlayer!")
+	_rebuild_anim_cache()
 
-	# Set seamless loop mode on cyclic animations
-	_lying_available = not _resolve_anim_name("lie_down").is_empty() and not _resolve_anim_name("side_sleep").is_empty() and not _resolve_anim_name("rise").is_empty()
-	var loops = ["idle", "walk", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep"]
+	# Set seamless loop mode on cyclic animations & verify real lying capability
+	if _mature_body_active:
+		_lying_available = true
+		_belly_lying_available = (
+			not _resolve_anim_name("lie_belly_start").is_empty()
+			and not _resolve_anim_name("lie_belly_loop").is_empty()
+			and not _resolve_anim_name("lie_belly_sleep_start").is_empty()
+			and not _resolve_anim_name("lie_belly_sleep").is_empty()
+			and not _resolve_anim_name("lie_belly_sleep_end").is_empty()
+			and not _resolve_anim_name("lie_belly_end").is_empty()
+		)
+	else:
+		_lying_available = not _resolve_anim_name("lie_down").is_empty() and not _resolve_anim_name("side_sleep").is_empty() and not _resolve_anim_name("rise").is_empty()
+	var loops = ["idle", "walk", "trot", "turn_left", "turn_right", "sit", "rest", "sleep", "side_sleep", "lie_side_loop", "lie_side_sleep", "lie_belly_loop", "lie_belly_sleep"]
 	for lname in loops:
-		var an = _resolve_anim_name(lname)
-		if an != "" and anim_player.has_animation(an):
-			anim_player.get_animation(an).loop_mode = Animation.LOOP_LINEAR
-	for oneshot in ["stand_up", "pet_reaction", "lie_down", "rise"]:
-		var an = _resolve_anim_name(oneshot)
-		if an != "" and anim_player.has_animation(an):
-			anim_player.get_animation(an).loop_mode = Animation.LOOP_NONE
+		for an in _resolved_anim_cache.get(lname, []):
+			if anim_player.has_animation(an):
+				anim_player.get_animation(an).loop_mode = Animation.LOOP_LINEAR
+	var oneshots = ["stand_up", "pet_reaction", "pet_idle", "pet_sit", "pet_lie", "lie_down", "rise", "sit_start", "sit_end", "turn_180_left", "turn_180_right", "lie_side_start", "lie_side_sleep_start", "lie_side_sleep_end", "lie_side_end", "lie_belly_start", "lie_belly_sleep_start", "lie_belly_sleep_end", "lie_belly_end", "trans_sit_lie_side", "trans_lie_side_sit", "trans_sit_lie_belly", "trans_lie_belly_sit", "groom"]
+	for oneshot in oneshots:
+		for an in _resolved_anim_cache.get(oneshot, []):
+			if anim_player.has_animation(an):
+				anim_player.get_animation(an).loop_mode = Animation.LOOP_NONE
 
 	# Play the natural recording once per accepted interaction; its ends are faded in the source.
 	var aud: Dictionary = archetype.get("audio", {})
@@ -223,6 +345,11 @@ func set_audio_paused(paused: bool) -> void:
 
 
 func _sanitize_cat_materials(node: Node) -> void:
+	var mat_cfg: Dictionary = archetype.get("matureBody", {}).get("materials", {}) if _mature_body_active else {}
+	var eye_hints: Array = mat_cfg.get("eyeNameHints", ["eye"])
+	var fur_rough := float(mat_cfg.get("furRoughness", 0.80))
+	var fur_rim := float(mat_cfg.get("furRim", 0.30))
+	var alpha_cut := float(mat_cfg.get("alphaScissorThreshold", 0.2))
 	if node is MeshInstance3D and node.mesh != null:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -233,18 +360,28 @@ func _sanitize_cat_materials(node: Node) -> void:
 				dup.emission_enabled = false
 				dup.emission_energy_multiplier = 0.0
 				dup.vertex_color_use_as_albedo = false
-				if "eye" in node.name.to_lower() or "eye" in dup.resource_name.to_lower():
+				var is_eye := false
+				var n_lc := node.name.to_lower()
+				var m_lc := dup.resource_name.to_lower()
+				for h in eye_hints:
+					var h_lc := str(h).to_lower()
+					if h_lc in n_lc or h_lc in m_lc:
+						is_eye = true
+						break
+				if is_eye:
 					dup.roughness = 0.08
 					dup.clearcoat_enabled = true
 					dup.clearcoat = 0.90
 					dup.clearcoat_roughness = 0.06
 					dup.metallic_specular = 0.65
 				else:
-					dup.roughness = 0.80
+					dup.roughness = fur_rough
 					dup.metallic = 0.0
+					if _mature_body_active and dup.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+						dup.alpha_scissor_threshold = alpha_cut
 					# Soft physical fur sheen (rim lighting only; zero emission!) so backlit hearth silhouette stays readable
 					dup.rim_enabled = true
-					dup.rim = 0.30
+					dup.rim = fur_rim
 					dup.rim_tint = 0.55
 					dup.albedo_color = Color(1.06, 1.04, 1.01)
 				node.set_surface_override_material(si, dup)
@@ -260,25 +397,28 @@ func _find_animation_player(node: Node) -> AnimationPlayer:
 			return r
 	return null
 
-func _resolve_anim_name(logical_key: String) -> String:
-	var amap: Dictionary = archetype.get("animations", {})
-	var target = str(amap.get(logical_key, logical_key))
+func _resolve_anim_name(logical_key: String, pick_variant: bool = false) -> String:
 	if anim_player == null:
 		return ""
-	if anim_player.has_animation(target):
-		return target
-	for an in anim_player.get_animation_list():
-		if an.to_lower() == target.to_lower() or an.to_lower().ends_with("/" + target.to_lower()):
-			return an
-	return ""
+	if _resolved_anim_cache.has(logical_key):
+		var cands: Array = _resolved_anim_cache[logical_key]
+		if not cands.is_empty():
+			if pick_variant and cands.size() > 1:
+				return str(cands[rng.randi_range(0, cands.size() - 1)])
+			return str(cands[0])
+	var fallback := _resolve_anim_candidates_on(anim_player, _get_active_anim_map(), logical_key)
+	if fallback.is_empty():
+		return ""
+	_resolved_anim_cache[logical_key] = fallback
+	return fallback[0]
 
-func _play_anim(logical_key: String, speed_scale: float = 1.0, blend: float = 0.26) -> void:
+func _play_anim(logical_key: String, speed_scale: float = 1.0, blend: float = 0.26, pick_variant: bool = false, force_restart: bool = false) -> void:
 	if anim_player == null:
 		return
-	var an = _resolve_anim_name(logical_key)
+	var an = _resolve_anim_name(logical_key, pick_variant)
 	if an == "":
 		return
-	if current_anim != an or not anim_player.is_playing():
+	if force_restart or current_anim != an or not anim_player.is_playing():
 		anim_player.speed_scale = speed_scale
 		anim_player.play(an, blend)
 		current_anim = an
@@ -293,15 +433,95 @@ func get_animation_list_names() -> Array:
 func _is_lying() -> bool:
 	return state in ["rest", "sleep"]
 
+func _lie_key(suffix: String) -> String:
+	var style := _lie_style if (_belly_lying_available and _lie_style == "belly") else "side"
+	return "lie_" + style + "_" + suffix
 
-func _start_posture_transition(transition: String, clip: String, next: String, duration_override: float) -> void:
+func _build_mature_transition_clips(from_state: String, to_state: String) -> Dictionary:
+	# Returns { "state": "lie_down"|"stand_up", "clips": Array[String] } or empty if direct.
+	var clips: Array[String] = []
+	var trans_state := "stand_up"
+	var from_lying := from_state in ["rest", "sleep"]
+	var to_lying := to_state in ["rest", "sleep"]
+
+	if not from_lying and to_lying:
+		trans_state = "lie_down"
+		if _belly_lying_available and rng.randf() < 0.42:
+			_lie_style = "belly"
+		else:
+			_lie_style = "side"
+		var trans_sit := "trans_sit_lie_" + _lie_style
+		if from_state == "sit" and not _resolve_anim_name(trans_sit).is_empty():
+			clips.append(trans_sit)
+		else:
+			if from_state == "sit" and not _resolve_anim_name("sit_end").is_empty():
+				clips.append("sit_end")
+			clips.append(_lie_key("start"))
+		if to_state == "sleep":
+			clips.append(_lie_key("sleep_start"))
+	elif from_state == "rest" and to_state == "sleep":
+		trans_state = "lie_down"
+		clips.append(_lie_key("sleep_start"))
+	elif from_state == "sleep" and to_state == "rest":
+		trans_state = "stand_up"
+		clips.append(_lie_key("sleep_end"))
+	elif from_lying and not to_lying:
+		trans_state = "stand_up"
+		if from_state == "sleep":
+			clips.append(_lie_key("sleep_end"))
+		var trans_to_sit := "trans_lie_" + _lie_style + "_sit"
+		if to_state == "sit" and not _resolve_anim_name(trans_to_sit).is_empty():
+			clips.append(trans_to_sit)
+		else:
+			clips.append(_lie_key("end"))
+			if to_state == "sit" and not _resolve_anim_name("sit_start").is_empty():
+				clips.append("sit_start")
+	elif from_state != "sit" and to_state == "sit":
+		if not _resolve_anim_name("sit_start").is_empty():
+			trans_state = "lie_down"
+			clips.append("sit_start")
+	elif from_state == "sit" and to_state in ["idle", "roam", "approach"]:
+		if not _resolve_anim_name("sit_end").is_empty():
+			trans_state = "stand_up"
+			clips.append("sit_end")
+
+	var valid: Array[String] = []
+	for c in clips:
+		if not _resolve_anim_name(c).is_empty():
+			valid.append(c)
+	if valid.is_empty():
+		return {}
+	return {"state": trans_state, "clips": valid}
+
+func _advance_transition_queue() -> bool:
+	if _transition_queue.is_empty():
+		return false
+	var clip: String = _transition_queue.pop_front()
+	var an := _resolve_anim_name(clip)
+	if an.is_empty():
+		return _advance_transition_queue()
+	var anim_res := anim_player.get_animation(an)
+	state_timer = 0.0
+	state_duration = anim_res.length if anim_res != null else 0.6
+	if clip.begins_with("lie_") or clip in ["lie_down", "rise"] or clip.begins_with("trans_"):
+		_set_lying_collider(true)
+	else:
+		_set_lying_collider(false)
+	_play_anim(clip, 1.0, 0.14, false, true)
+	return true
+
+func _start_clip_chain(transition: String, clips: Array[String], next: String, duration_override: float, origin_state: String) -> void:
 	pending_next_state = next
 	_pending_duration = duration_override
+	_transition_origin_state = origin_state
+	_transition_queue = clips.duplicate()
+	_posture_pet_playing = false
 	_set_state(transition)
-	if clip == "lie_down" or clip == "rise":
-		_set_lying_collider(true)
-	state_duration = anim_player.get_animation(_resolve_anim_name(clip)).length
-	_play_anim(clip, 1.0, 0.14)
+	if not _advance_transition_queue():
+		_enter_state(next, duration_override, true)
+
+func _start_posture_transition(transition: String, clip: String, next: String, duration_override: float) -> void:
+	_start_clip_chain(transition, [clip], next, duration_override, state)
 
 
 func _set_state(next: String) -> void:
@@ -310,6 +530,7 @@ func _set_state(next: String) -> void:
 	stuck_timer = 0.0
 	_g30_move_speed = 0.0
 	_g30_turning_in_place = false
+	_posture_pet_playing = false
 	_last_progress_pos = global_position
 	stats["stateTransitions"] += 1
 	stats["visitedStates"][next] = int(stats["visitedStates"].get(next, 0)) + 1
@@ -324,17 +545,25 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 			pending_next_state = next
 			_pending_duration = duration_override
 			return
-		if next in ["rest", "sleep"] and not _is_lying():
-			_start_posture_transition("lie_down", "lie_down", next, duration_override)
-			return
-		if _is_lying() and next not in ["rest", "sleep"]:
-			_start_posture_transition("stand_up", "rise", next, duration_override)
-			return
-		if state == "sit" and next in ["roam", "approach"] and not _resolve_anim_name("stand_up").is_empty():
-			_start_posture_transition("stand_up", "stand_up", next, duration_override)
-			return
+		if _mature_body_active:
+			var plan := _build_mature_transition_clips(state, next)
+			if not plan.is_empty():
+				_start_clip_chain(str(plan["state"]), plan["clips"], next, duration_override, state)
+				return
+		else:
+			if next in ["rest", "sleep"] and not _is_lying():
+				_start_posture_transition("lie_down", "lie_down", next, duration_override)
+				return
+			if _is_lying() and next not in ["rest", "sleep"]:
+				_start_posture_transition("stand_up", "rise", next, duration_override)
+				return
+			if state == "sit" and next in ["roam", "approach"] and not _resolve_anim_name("stand_up").is_empty():
+				_start_posture_transition("stand_up", "stand_up", next, duration_override)
+				return
 
 	pending_next_state = ""
+	_transition_queue.clear()
+	_transition_origin_state = ""
 	_set_state(next)
 	_set_lying_collider(_is_lying())
 	var range_key := next + "DurationRangeSec"
@@ -342,12 +571,23 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 	state_duration = duration_override if duration_override > 0.0 else rng.randf_range(float(limits[0]), float(limits[1]))
 	match next:
 		"idle", "sit":
-			_play_anim(next)
-		"rest", "sleep":
-			_play_anim("side_sleep")
+			_play_anim(next, 1.0, 0.26, _mature_body_active)
+		"rest":
+			if _mature_body_active:
+				_play_anim(_lie_key("loop"), 1.0, 0.24, true)
+			else:
+				_play_anim("side_sleep")
+		"sleep":
+			if _mature_body_active:
+				_play_anim(_lie_key("sleep"), 1.0, 0.24, false)
+			else:
+				_play_anim("side_sleep")
 		"pet_reaction":
-			state_duration = duration_override if duration_override > 0.0 else 2.4
-			_play_anim("pet_reaction", 1.0, 0.18)
+			var pet_key := "pet_idle" if (_mature_body_active and not _resolve_anim_name("pet_idle").is_empty()) else "pet_reaction"
+			var pet_anim := anim_player.get_animation(_resolve_anim_name(pet_key)) if anim_player != null else null
+			var default_pet_dur := pet_anim.length if pet_anim != null else 2.4
+			state_duration = duration_override if duration_override > 0.0 else default_pet_dur
+			_play_anim(pet_key, 1.0, 0.18, false, true)
 		"roam", "approach":
 			state_duration = 28.0
 
@@ -510,11 +750,20 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 		purr_audio.volume_db = -9.0 if _is_lying() else (-5.5 if g30_enabled else -4.0)
 		purr_audio.play()
 	if _is_lying():
+		if _mature_body_active and state == "rest" and not _resolve_anim_name("pet_lie").is_empty():
+			_posture_pet_playing = true
+			state_duration = maxf(state_duration, state_timer + 2.8)
+			_play_anim("pet_lie", 1.0, 0.18, false, true)
+			return {"accepted": true, "reason": "OK_REST_CARESS",
+				"distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜，享受着抚摸"}
 		return {"accepted": true, "reason": "OK_SLEEP_PURR" if state == "sleep" else "OK_REST_PURR",
 			"distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜，继续躺着"}
 	# A seated cat can accept contact without changing its support or heading.
 	if state == "sit":
 		state_duration = maxf(state_duration, state_timer + 2.4)
+		if _mature_body_active and not _resolve_anim_name("pet_sit").is_empty():
+			_posture_pet_playing = true
+			_play_anim("pet_sit", 1.0, 0.18, false, true)
 	else:
 		_enter_state("pet_reaction", 2.4)
 	return {"accepted": true, "reason": "OK", "distM": snapped(dist, 0.02), "message": "猫咪轻轻呼噜着，蹭了蹭你的手"}
@@ -552,14 +801,22 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		_apply_gravity_and_slide(delta)
-		if not anim_player.is_playing():
+		if not anim_player.is_playing() or state_timer >= state_duration + 0.35:
+			if _advance_transition_queue():
+				return
 			var next := pending_next_state
 			if state == "lie_down":
-				# A cancelled lie-down still reaches a full posture before rising.
-				state = "rest"
-				if next not in ["rest", "sleep"]:
-					_start_posture_transition("stand_up", "rise", next, _pending_duration)
-					return
+				if next not in ["rest", "sleep", "sit"]:
+					# A cancelled lowering transition reaches a full posture before rising safely.
+					state = "rest" if _body_shape.shape == _lying_shape else "sit"
+					if _mature_body_active:
+						var rise_plan := _build_mature_transition_clips(state, next)
+						if not rise_plan.is_empty():
+							_start_clip_chain(str(rise_plan["state"]), rise_plan["clips"], next, _pending_duration, state)
+							return
+					else:
+						_start_posture_transition("stand_up", "rise", next, _pending_duration)
+						return
 			else:
 				state = "idle"
 			_enter_state(next, _pending_duration, true)
@@ -572,6 +829,12 @@ func _physics_process(delta: float) -> void:
 	# Stationary autonomous states: idle / sit / rest / sleep / pet_reaction
 	velocity.x = 0.0; velocity.z = 0.0
 	_apply_gravity_and_slide(delta)
+	if _posture_pet_playing and anim_player != null and not anim_player.is_playing():
+		_posture_pet_playing = false
+		if state == "sit":
+			_play_anim("sit", 1.0, 0.22, _mature_body_active)
+		elif state == "rest" and _mature_body_active:
+			_play_anim(_lie_key("loop"), 1.0, 0.22, true)
 
 	_decision_accum += delta
 	if far_lod and _decision_accum < 0.25:
@@ -620,9 +883,10 @@ func _physics_process(delta: float) -> void:
 
 func _tick_locomotion(delta: float) -> void:
 	var loc_cfg: Dictionary = archetype.get("locomotion", {})
+	var mb_loc: Dictionary = archetype.get("matureBody", {}).get("locomotion", {}) if _mature_body_active else {}
 	var walk_spd = float(loc_cfg.get("approachSpeedMps", 0.44) if state == "approach" else loc_cfg.get("walkSpeedMps", 0.36))
 	var turn_spd = float(loc_cfg.get("turnSpeedRadPerSec", 2.4))
-	var cycle_speed := float(loc_cfg.get("walkCycleSpeedMps", 0.223))
+	var cycle_speed := float(mb_loc.get("walkCycleSpeedMps", loc_cfg.get("walkCycleSpeedMps", 0.223)))
 
 	# Verify path is still reachable (if a door just closed, abort & replan immediately!)
 	if nav_agent.is_navigation_finished() or not nav_agent.is_target_reachable():
@@ -692,7 +956,9 @@ func _tick_locomotion(delta: float) -> void:
 			velocity.x = 0.0
 			velocity.z = 0.0
 			_apply_gravity_and_slide(delta)
-			var turn_clip := "turn_left" if yaw_diff > 0.0 else "turn_right"
+			var turn_180_thresh := float(mb_loc.get("turn180ThresholdRad", 2.35))
+			var use_180 := _mature_body_active and absf(yaw_diff) >= turn_180_thresh
+			var turn_clip := ("turn_180_left" if use_180 else "turn_left") if yaw_diff > 0.0 else ("turn_180_right" if use_180 else "turn_right")
 			var turn_rate := clampf(absf(rot_step) / maxf(delta * 1.65, 0.001), 0.72, 1.32)
 			_play_anim(turn_clip, turn_rate, 0.22)
 			return
@@ -827,6 +1093,10 @@ func deserialize(d: Dictionary) -> bool:
 	velocity = Vector3.ZERO
 	_g30_move_speed = 0.0
 	_g30_turning_in_place = false
+	_transition_queue.clear()
+	_transition_origin_state = ""
+	_posture_pet_playing = false
+	_lie_style = "side"
 	pending_next_state = ""
 	target_anchor = {}
 	if nav_agent != null:
@@ -843,6 +1113,12 @@ func get_debug_dict() -> Dictionary:
 		"worldScope": world_scope,
 		"g30Enabled": g30_enabled,
 		"g30SleepAssetStatus": g30_sleep_asset_status,
+		"matureBodyActive": _mature_body_active,
+		"bellyLyingAvailable": _belly_lying_available,
+		"lieStyle": _lie_style,
+		"missingRequiredClips": _missing_required_clips.duplicate(),
+		"resolvedClipCount": _resolved_anim_cache.size(),
+		"transitionQueue": _transition_queue.duplicate(),
 		"lyingAvailable": _lying_available,
 		"chirpStreamPath": chirp_audio.stream.resource_path if (chirp_audio != null and chirp_audio.stream != null) else "",
 		"state": state,

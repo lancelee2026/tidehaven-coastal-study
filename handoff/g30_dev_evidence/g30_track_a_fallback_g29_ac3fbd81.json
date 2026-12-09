@@ -1,0 +1,58 @@
+{
+	"catDebug": {
+		"animationsAvailable": [
+			"idle",
+			"pet_reaction",
+			"rest",
+			"sit",
+			"sleep",
+			"stand_up",
+			"turn_left",
+			"turn_right",
+			"walk"
+		],
+		"bellyLyingAvailable": false,
+		"catId": "tidehaven_cat_01",
+		"chirpStreamPath": "res://assets/audio/cat_chirp.wav",
+		"currentAnim": "idle",
+		"g30Enabled": false,
+		"g30SleepAssetStatus": "DISABLED",
+		"lastAnchorId": "living_rug_center",
+		"lieStyle": "side",
+		"lyingAvailable": false,
+		"matureBodyActive": false,
+		"missingRequiredClips": [],
+		"onFloor": true,
+		"pos": [
+			-5.22,
+			2.68,
+			-2.02
+		],
+		"resolvedClipCount": 9,
+		"state": "idle",
+		"stats": {
+			"blockedPathReplans": 0,
+			"chirpsPlayed": 0,
+			"distanceWalkedM": 0.0,
+			"homecomingsTriggered": 0,
+			"pathRequests": 0,
+			"petAccepted": 1,
+			"petAttempts": 0,
+			"petRejected": 0,
+			"stateTransitions": 2,
+			"stuckRecoveries": 0,
+			"turnsInPlace": 0,
+			"visitedAnchors": {
+				"living_rug_center": 1
+			},
+			"visitedStates": {
+				"idle": 2
+			}
+		},
+		"transitionQueue": [],
+		"worldScope": "cottage",
+		"yaw": -0.3
+	},
+	"pass": false,
+	"petAcceptedCount": 1
+}
