@@ -1,23 +1,174 @@
 {
-  "task": "TE-G29-L2-TARGETED-CLOSURE",
-  "revision": "TE-G29-PF2.0-L2-QA-CLOSURE",
-  "status": "READY_TO_ADVANCE",
-  "role": "targeted_l2_qa",
+  "task": "TE-G30-CAT-COMPANION-PRODUCTION",
+  "revision": "TE-G30-PF2.0-L1-DEV",
+  "status": "READY_FOR_REVIEW",
+  "role": "development_l1",
   "productionGate": "HOLD",
-  "branch": "te-g29/bicycle-transit",
-  "sourceCommit": "0c9dd53766f25c58ec7f4beecd8615494bf7bd9f",
+  "branch": "te-g30/cat-companion",
+  "sourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
+  "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
+  "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
+  "baselineLocal": "45f50678f11267ee5fb3aae232b745703b49aa9b",
+  "baselineProductionSource": "0c9dd53766f25c58ec7f4beecd8615494bf7bd9f",
+  "baselinePublicSnapshot": "3739672bb5f4f588bd73a2b2e98f5a75ba18bf24",
+  "resume": "handoff/TE-G30_RESUME.md",
+  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
+  "playtestOptIn": "D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot \"$D/slot.json\"",
+  "playtestFallback": "D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot \"$D/slot.json\"",
+  "teG30CatCompanion": {
+    "devGate": "PASS_NON_BLOCKED_SLICE_TRUE_SLEEP_BLOCKED",
+    "trueSleepStatus": "BLOCKED_WAITING_OWNER_ASSET_DECISION",
+    "qaLevel": "L1",
+    "qaStatus": "DEFERRED_TO_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "sharedModulesTouchedDisclosed": [
+      "godot/scripts/world_loader.gd (+8/-1)",
+      "godot/scripts/cat_companion.gd (+99/-4)",
+      "godot/scripts/main.gd (+4/-1)"
+    ],
+    "preG30CottageOliveFix": {
+      "commit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
+      "rootCause": "world_loader.gd:_retain_cottage_site_planting() retained 2 retired cafe_wharf siteRelocations olives landing at (-2.40, 2.36, -3.85) inside living room and (+1.15, 2.48, -5.30) piercing east window by 1.48 m",
+      "intrudingOliveCountAfterFix": 0,
+      "still": "handoff/g30_dev_evidence/pre_01_cottage_living_tree_fixed.jpg",
+      "pass": true
+    },
+    "assetAuditAndAudio": {
+      "commit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
+      "auditBrief": "docs/engine/TE-G30-CAT-ASSET-AUDIT.md",
+      "freeRealisticSleepCatAvailable": false,
+      "ownerDecisionCandidates": [
+        "Preferred #1: Radik Bilalov Cats Pack (Fab, ~USD 59.99 Standard / ~USD 179.99 Pro)",
+        "Budget #2: KasitStudio 8 Cats Pack + Animations (Fab, ~USD 16.99 Standard / ~USD 40.99 Pro)"
+      ],
+      "unapprovedPurchase": false,
+      "softMewAudio": {
+        "path": "godot/assets/audio/cat_mew_soft_g30_pd.wav",
+        "license": "Public Domain (Wikimedia Commons File:Meow_of_a_pleading_cat.oga by Heismark, seg 6.66-7.42s)",
+        "peakHz": 1627,
+        "centroidHz": 2191,
+        "snrDb": 33.6,
+        "sha256": "324bc971cb409bd8e3f95d9c07c3d188358cd68ece49b426e36bc81c28f2da8f"
+      }
+    },
+    "l1Verification": {
+      "sourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
+      "srcDiffLines": 0,
+      "driver": "tools/godot/g30/dev_verify_g30.gd",
+      "experienceMode": {
+        "attempt": 2,
+        "report": "handoff/g30_dev_evidence/g30_experience.json",
+        "methods": [
+          "NATURAL_AUTONOMOUS_OBSERVATION",
+          "DIAGNOSTIC_ANCHOR_TARGET",
+          "NATIVE_INPUT_SCRIPTED_DRIVER (KEY_B pet, KEY_F5 save)"
+        ],
+        "checksPassed": "10/10",
+        "g30SleepAssetStatus": "MISSING_FALLBACK_SAFE_SIT",
+        "lyingAvailable": false,
+        "softMewAudioBound": true,
+        "softMewPlayed": true,
+        "autonomousObservedStates": [
+          "idle",
+          "roam"
+        ],
+        "animsObserved": [
+          "walk",
+          "turn_right"
+        ],
+        "turnsInPlace": 3,
+        "distanceWalkedM": 1.988,
+        "petAccepted": 1,
+        "homecomingsTriggered": 1,
+        "savedState": "idle",
+        "savedPos": [
+          -5.238,
+          2.68,
+          -2.028
+        ],
+        "stills": [
+          "handoff/g30_dev_evidence/01_day_cottage_cat_autonomous.jpg",
+          "handoff/g30_dev_evidence/02_day_cat_closeup_pet.jpg",
+          "handoff/g30_dev_evidence/03_rain_night_hearth_cat.jpg"
+        ],
+        "dynamicClip": {
+          "path": "handoff/g30_dev_evidence/g30-cat-motion-pet-audio.mp4",
+          "camera": "REAL_PLAYER_CAMERA",
+          "frames": 165,
+          "durationSec": 8.27,
+          "audioSource": "Godot AudioEffectRecord Master Mix (48kHz AAC)",
+          "meanVolumeDb": -30.5,
+          "maxVolumeDb": -13.0
+        },
+        "pass": true
+      },
+      "rainNightShortPerf": {
+        "attempt": 1,
+        "note": "Short observation (15.29s), not formal 30s QA",
+        "report": "handoff/g30_dev_evidence/g30_rain_night_perf_summary.json",
+        "rawGz": "handoff/g30_dev_evidence/g30_rain_night_perf_raw.json.gz",
+        "benchmarkOverride": false,
+        "resolution": "1920x1080",
+        "scale": 0.77,
+        "weather": "night",
+        "hearthEnabled": true,
+        "luminaireCount": 5,
+        "catDistanceMovedM": 3.88,
+        "catStatesObserved": [
+          "idle",
+          "roam",
+          "sit",
+          "stand_up"
+        ],
+        "seconds": 15.29,
+        "frames": 737,
+        "avgFps": 48.2,
+        "p50Ms": 20.644,
+        "p95Ms": 22.105,
+        "p99Ms": 23.628,
+        "maxMs": 81.737,
+        "pass": true
+      },
+      "crossProcessRestore": {
+        "attempt": 1,
+        "report": "handoff/g30_dev_evidence/g30_restore.json",
+        "restoredPos": [
+          -5.24,
+          2.68,
+          -2.03
+        ],
+        "restoredYaw": -0.38,
+        "restoredState": "idle",
+        "petAcceptedCount": 1,
+        "onFloor": true,
+        "pass": true
+      },
+      "g29FallbackSyntheticSleepSave": {
+        "attempt": 1,
+        "report": "handoff/g30_dev_evidence/g30_fallback_g29.json",
+        "g30Enabled": false,
+        "g30SleepAssetStatus": "DISABLED",
+        "chirpStreamPath": "res://assets/audio/cat_chirp.wav",
+        "downgradedState": "sit",
+        "petAcceptedCount": 1,
+        "pass": true
+      }
+    },
+    "untested": [
+      "TRUE_SLEEP (BLOCKED_WAITING_OWNER_ASSET_DECISION)",
+      "MANUAL_PLAYTEST",
+      "SUBJECTIVE_MOTION_AND_AUDIO_SIGNOFF",
+      "INDEPENDENT_QA_AND_FORMAL_3x30S_PERF",
+      "WINDOWS_AND_NATIVE_100PCT"
+    ]
+  },
   "preFixSourceCommit": "3d269acb4b1942dc834d33a092193f856b7062bc",
   "preG29A03FixCommit": "c4a852779a4c9429d65e5282fdb6d5f6379e7160",
-  "baselineLocal": "cfbd35b18a5973478b0e90e553cbcadd2bc9d704",
-  "baselineProductionSource": "3d269acb4b1942dc834d33a092193f856b7062bc",
-  "baselinePublicSnapshot": "8f500d40777670892a13bbe3d194b233d2c5ee7e",
-  "resume": "handoff/TE-G29_RESUME.md",
-  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
-  "playtestOptIn": "D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot \"$D/slot.json\"",
-  "playtestFallback": "D=$(mktemp -d /tmp/a03.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g10-qa-slot \"$D/slot.json\"",
   "teG29L2Closure": {
     "qaLevel": "L2",
-    "qaStatus": "PARTIAL_PASS",
+    "qaStatus": "PARTIAL_CLOSURE_APPROVED",
     "engineeringGate": "READY_TO_ADVANCE",
     "productGate": "HOLD",
     "productionGate": "HOLD",
@@ -40,11 +191,19 @@
       "legsPassed": "7/7",
       "riddenDisplacementM": 26.6,
       "wallHits": 0,
-      "parkedPos": [-1.93, 2.571, 3.812],
+      "parkedPos": [
+        -1.93,
+        2.571,
+        3.812
+      ],
       "distToDefaultParkM": 1.34,
       "dismounted": true,
       "walkedIntoCottage": true,
-      "finalPlayerPos": [-6.486, 2.681, -0.996],
+      "finalPlayerPos": [
+        -6.486,
+        2.681,
+        -0.996
+      ],
       "pass": true
     },
     "sliceBSaveSafety": {
@@ -65,7 +224,11 @@
       "waterMovedToShoreM": 2.04,
       "waterTriggered": true,
       "waterNotice": "前方为水域，自行车只能在干地上骑行",
-      "waterStopPos": [2.864, 0.643, 13.979],
+      "waterStopPos": [
+        2.864,
+        0.643,
+        13.979
+      ],
       "waterStayedDry": true,
       "waterEscapeDistM": 4.5,
       "waterEscaped": true,
@@ -132,7 +295,14 @@
       "license": "CC0-1.0",
       "bytes": 118428,
       "sha256": "00091d45e5f8c384ed38f187e6c391771b3cf3f3ec9f23f0615d247c63c395f9",
-      "articulatedNodes": ["BikeFrame", "BikeForkSteering", "BikeFrontWheel", "BikeRearWheel", "BikeCrankset", "BikeKickstand"]
+      "articulatedNodes": [
+        "BikeFrame",
+        "BikeForkSteering",
+        "BikeFrontWheel",
+        "BikeRearWheel",
+        "BikeCrankset",
+        "BikeKickstand"
+      ]
     },
     "commuteVerification": {
       "inputMethod": "NATIVE_INPUT_SCRIPTED_DRIVER (Input.parse_input_event: InputEventKey + InputEventMouseMotion)",
@@ -239,10 +409,32 @@
     ],
     "cameraEvidenceContract": "REAL_PLAYER_CAMERA_FIXED_POSE_AND_SCRIPTED_PATH_WITH_REAL_MASTER_AUDIO_NOT_MANUAL_PLAYTEST",
     "audioSpatialContrast": {
-      "dayCoveOutdoor": {"coastSwellDb": -7.7, "oceanSurfDb": -13.5, "windDb": -23.1, "outdoorBusDb": -0.2, "outdoorLowpassHz": 17733.0},
-      "rainNightOutdoor": {"coastSwellDb": -3.2, "oceanSurfDb": -6.4, "windDb": -8.2, "rainExtDb": -9.7, "outdoorBusDb": 0.0, "outdoorLowpassHz": 17995.0},
-      "rainNightIndoorClosed": {"outdoorLowpassHz": 533.0, "outdoorBusDb": -14.5, "hearthDb": -6.6, "rainGlassDb": -8.2},
-      "submergedWreck": {"outdoorLowpassHz": 468.0, "outdoorBusDb": -23.0, "coastSwellPlaying": false},
+      "dayCoveOutdoor": {
+        "coastSwellDb": -7.7,
+        "oceanSurfDb": -13.5,
+        "windDb": -23.1,
+        "outdoorBusDb": -0.2,
+        "outdoorLowpassHz": 17733.0
+      },
+      "rainNightOutdoor": {
+        "coastSwellDb": -3.2,
+        "oceanSurfDb": -6.4,
+        "windDb": -8.2,
+        "rainExtDb": -9.7,
+        "outdoorBusDb": 0.0,
+        "outdoorLowpassHz": 17995.0
+      },
+      "rainNightIndoorClosed": {
+        "outdoorLowpassHz": 533.0,
+        "outdoorBusDb": -14.5,
+        "hearthDb": -6.6,
+        "rainGlassDb": -8.2
+      },
+      "submergedWreck": {
+        "outdoorLowpassHz": 468.0,
+        "outdoorBusDb": -23.0,
+        "coastSwellPlaying": false
+      },
       "pass": true
     },
     "wreckHoldVerification": {
@@ -270,11 +462,36 @@
       "resolution": "1920x1080",
       "power": "AC Power, lowpowermode=0",
       "rawPerFrameArraysSavedInGz": true,
-      "coveSurfWalk": {"seconds": 13.0, "samples": 780, "fps": 60.0, "avgMs": 16.66, "p95Ms": 19.56, "p99Ms": 23.56, "maxMs": 28.4, "cpuP95Ms": 1.24, "avgDrawCalls": 303, "pass": true},
-      "wreckHoldSwim": {"seconds": 12.0, "samples": 720, "fps": 60.0, "avgMs": 16.68, "p95Ms": 19.06, "p99Ms": 21.58, "maxMs": 26.22, "cpuP95Ms": 0.96, "avgDrawCalls": 238, "pass": true}
+      "coveSurfWalk": {
+        "seconds": 13.0,
+        "samples": 780,
+        "fps": 60.0,
+        "avgMs": 16.66,
+        "p95Ms": 19.56,
+        "p99Ms": 23.56,
+        "maxMs": 28.4,
+        "cpuP95Ms": 1.24,
+        "avgDrawCalls": 303,
+        "pass": true
+      },
+      "wreckHoldSwim": {
+        "seconds": 12.0,
+        "samples": 720,
+        "fps": 60.0,
+        "avgMs": 16.68,
+        "p95Ms": 19.06,
+        "p99Ms": 21.58,
+        "maxMs": 26.22,
+        "cpuP95Ms": 0.96,
+        "avgDrawCalls": 238,
+        "pass": true
+      }
     },
     "saveSchemaClean": true,
-    "fallbackIsolation": {"a02FallbackPass": true, "g18DefaultPass": true},
+    "fallbackIsolation": {
+      "a02FallbackPass": true,
+      "g18DefaultPass": true
+    },
     "screenshots": [
       "handoff/screenshots/sea-art-a03/ab_01_cove_surf_day.jpg",
       "handoff/screenshots/sea-art-a03/ab_02_cove_rocks_surf_closeup.jpg",
@@ -307,7 +524,9 @@
     "roadScopeAudit": {
       "totalRoads": 15,
       "identicalToFrozenA01TownRoadsCount": 14,
-      "a02ScopedRoads": ["coast_walk"],
+      "a02ScopedRoads": [
+        "coast_walk"
+      ],
       "sharedTrackA02Weight": 0.0,
       "sharedVergeTrackA02Weight": 0.0,
       "coastWalkSemanticsUnchangedFrom4aa8c4ac": true,
@@ -370,12 +589,35 @@
       "benchmarkOverride": false,
       "resolution": "1920x1080",
       "power": "AC Power, lowpowermode=0",
-      "nearshoreWalkToBerth": {"seconds": 15.53, "frames": 917, "walkedM": 44.76, "waypoints": "12/12", "fps": 59.0, "p95Ms": 22.16, "p99Ms": 24.7, "maxMs": 52.97, "pass": true},
-      "shallowReefSwim": {"seconds": 13.0, "frames": 780, "swamM": 13.22, "fps": 60.0, "p95Ms": 19.0, "p99Ms": 19.91, "maxMs": 21.27, "pass": true}
+      "nearshoreWalkToBerth": {
+        "seconds": 15.53,
+        "frames": 917,
+        "walkedM": 44.76,
+        "waypoints": "12/12",
+        "fps": 59.0,
+        "p95Ms": 22.16,
+        "p99Ms": 24.7,
+        "maxMs": 52.97,
+        "pass": true
+      },
+      "shallowReefSwim": {
+        "seconds": 13.0,
+        "frames": 780,
+        "swamM": 13.22,
+        "fps": 60.0,
+        "p95Ms": 19.0,
+        "p99Ms": 19.91,
+        "maxMs": 21.27,
+        "pass": true
+      }
     },
     "nativeConchHarvestPass": true,
     "saveSchemaClean": true,
-    "fallbackIsolation": {"a01OnlyPass": true, "g28OnlyPass": true, "defaultG18Pass": true},
+    "fallbackIsolation": {
+      "a01OnlyPass": true,
+      "g28OnlyPass": true,
+      "defaultG18Pass": true
+    },
     "screenshots": [
       "handoff/screenshots/sea-art-a02/a02_ab_private_coast.jpg",
       "handoff/screenshots/sea-art-a02/a02_ab_shallow_reef.jpg",
@@ -459,9 +701,39 @@
     "g18DefaultIsolationPass": true,
     "shortPerfFixtureObservationsNotRealWalkSwimOrFormal30sQA": {
       "note": "dev_verify.gd used benchmark_override=true and per-frame coordinate interpolation; native-rendering pose-fixture short observations only",
-      "a01_coast_cove_walk": {"seconds": 12.02, "frames": 716, "fps": 59.59, "p95Ms": 19.538, "p99Ms": 24.645, "maxMs": 39.186, "avgDrawCalls": 199.1, "oceanA01Weight": 1.0, "pass": true},
-      "a01_shallow_reef_dive": {"seconds": 12.0, "frames": 720, "fps": 59.99, "p95Ms": 18.261, "p99Ms": 20.34, "maxMs": 23.983, "avgDrawCalls": 417.5, "oceanA01Weight": 1.0, "pass": true},
-      "a01_rain_night_cottage": {"seconds": 12.02, "frames": 663, "fps": 55.18, "p95Ms": 20.136, "p99Ms": 21.319, "maxMs": 22.779, "avgDrawCalls": 753.0, "oceanA01Weight": 0.0, "pass": true}
+      "a01_coast_cove_walk": {
+        "seconds": 12.02,
+        "frames": 716,
+        "fps": 59.59,
+        "p95Ms": 19.538,
+        "p99Ms": 24.645,
+        "maxMs": 39.186,
+        "avgDrawCalls": 199.1,
+        "oceanA01Weight": 1.0,
+        "pass": true
+      },
+      "a01_shallow_reef_dive": {
+        "seconds": 12.0,
+        "frames": 720,
+        "fps": 59.99,
+        "p95Ms": 18.261,
+        "p99Ms": 20.34,
+        "maxMs": 23.983,
+        "avgDrawCalls": 417.5,
+        "oceanA01Weight": 1.0,
+        "pass": true
+      },
+      "a01_rain_night_cottage": {
+        "seconds": 12.02,
+        "frames": 663,
+        "fps": 55.18,
+        "p95Ms": 20.136,
+        "p99Ms": 21.319,
+        "maxMs": 22.779,
+        "avgDrawCalls": 753.0,
+        "oceanA01Weight": 0.0,
+        "pass": true
+      }
     },
     "screenshots": [
       "handoff/screenshots/sea-art-a01/ab_01_private_coast_before_after.jpg",

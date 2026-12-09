@@ -1,0 +1,25 @@
+{
+	"avgFps": 48.2,
+	"benchmarkOverride": false,
+	"catDistanceMovedM": 3.88,
+	"catStatesObserved": [
+		"idle",
+		"roam",
+		"sit",
+		"stand_up"
+	],
+	"frames": 737,
+	"hearthEnabled": true,
+	"luminaireCount": 5,
+	"maxMs": 81.737,
+	"output": "(1920, 1080)",
+	"p50Ms": 20.644,
+	"p95Ms": 22.105,
+	"p99Ms": 23.628,
+	"pass": true,
+	"renderer": "forward_plus",
+	"scale": 0.769999980926514,
+	"seconds": 15.29,
+	"weather": "night",
+	"window": "15s rain-night cottage with hearth + shadowed purchased lamp + active G30 cat"
+}

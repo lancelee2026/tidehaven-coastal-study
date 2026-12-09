@@ -17,6 +17,15 @@
       "origin": "Natural real-cat recording — Wikimedia Commons File:Meow_of_a_Siamese_cat_-_freemaster2.wav (freemaster2)",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav",
       "processing": "Trimmed 1.35s, 120Hz-8.5kHz clean filter, -17 LUFS normalization, smooth edge fades"
+    },
+    "cat_mew_soft_g30_pd.wav": {
+      "bytes": 67076,
+      "sha256": "324bc971cb409bd8e3f95d9c07c3d188358cd68ece49b426e36bc81c28f2da8f",
+      "license": "Public Domain (Own work by Heismark)",
+      "origin": "Natural real-cat recording — Wikimedia Commons File:Meow_of_a_pleading_cat.oga (Heismark)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
+      "sourceSha256": "fdbfa1c5d5f7f18b5713bd58d50387a008133ca5e84606757898228b3521a2ff",
+      "processing": "Segment 6.66-7.42s (0.76s, peak 1627Hz delicate high-register soft mew, SNR 33.6dB), 220Hz-7.5kHz filter, -20 LUFS normalization, 55ms/100ms fades; opt-in under --g30-cat-companion"
     }
   }
 }

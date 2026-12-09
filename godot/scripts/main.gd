@@ -176,6 +176,7 @@ func _ready() -> void:
 	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
 	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
+	worlds.g30_cat_enabled = worlds.g29_bicycle_enabled and args.has("--g30-cat-companion")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
@@ -326,8 +327,10 @@ func mount_cat_for_current_world() -> void:
 		return
 	var cat = CatCompanionScene.instantiate()
 	cat.name = "CatCompanion_" + current_world
+	cat.g30_enabled = worlds.g30_cat_enabled
 	add_child(cat)
-	cat.configure("cottage" if current_world == "town" else current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player)
+	var arch_path := "res://assets/data/cat_archetype_g30.json" if worlds.g30_cat_enabled else CatCompanion.ARCHETYPE_DEFAULT_PATH
+	cat.configure("cottage" if current_world == "town" else current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player, arch_path)
 	cat_companion = cat
 
 func _capture_current_world_state() -> void:

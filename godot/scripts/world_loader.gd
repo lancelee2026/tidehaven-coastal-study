@@ -56,6 +56,7 @@ var sea_art_a03_enabled := false
 const SeaArtA03Script = preload("res://scripts/sea_art_a03.gd")
 var sea_art_a03: Node3D = null
 var g29_bicycle_enabled := false
+var g30_cat_enabled := false
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -277,15 +278,21 @@ func mount_town() -> Dictionary:
 
 func _retain_cottage_site_planting(original: Dictionary, definition: Dictionary) -> void:
 	# These late v3 relocations belong to the cottage view, outside the shop shell.
+	# Reject any retained olive/tree whose trunk or canopy intrudes into the private cottage interior
+	# (cottage region X=[-12.85..0.0], Z=[-7.35..0.0]; olive canopy radius ~2.65 m).
 	var old_frame := TownScript.frame(original)
 	for placement in original.siteRelocations:
 		for item in definition.instances:
 			if item.asset != placement.asset or not TownScript.vector(item.at).is_equal_approx(TownScript.vector(placement.from)):
 				continue
+			var at := old_frame * TownScript.vector(placement.to)
+			var is_tree := "olive" in str(item.asset) or "tree" in str(item.asset)
+			var margin := 2.75 if is_tree else 0.45
+			if at.x >= -12.85 - margin and at.x <= 0.0 + margin and at.z >= -7.35 - margin and at.z <= 0.0 + margin:
+				break
 			var node: Node3D = library.instantiate(item.asset, false, item.get("uvRepeat"))
 			if node == null:
 				break
-			var at := old_frame * TownScript.vector(placement.to)
 			at.y = sample_bed_height(at.x, at.z) - float(placement.terrainSeating.embedM)
 			node.position = at
 			node.rotation.y = float(original.yaw) + float(item.get("yaw", 0.0))

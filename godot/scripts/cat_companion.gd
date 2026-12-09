@@ -35,6 +35,12 @@ var pending_next_state: String = ""
 var _pending_duration := -1.0
 var _lying_available := false
 var _audio_paused := false
+var g30_enabled := false
+var g30_sleep_asset_status: String = "DISABLED"
+var _g30_turning_in_place := false
+var _g30_move_speed := 0.0
+var _player_was_outside := false
+var _homecoming_cooldown := 0.0
 const LYING_SIZE := Vector3(.30, .14, .62)
 @onready var _body_shape: CollisionShape3D = $CollisionShape3D
 @onready var _standing_shape: Shape3D = _body_shape.shape
@@ -65,6 +71,8 @@ var stats := {
 	"petAccepted": 0,
 	"petRejected": 0,
 	"chirpsPlayed": 0,
+	"homecomingsTriggered": 0,
+	"turnsInPlace": 0,
 	"distanceWalkedM": 0.0,
 	"visitedStates": {},
 	"visitedAnchors": {},
@@ -136,10 +144,20 @@ func configure(p_world_scope: String, p_anchors: Array, p_hazards: Array, p_worl
 
 func _load_visual_and_audio() -> void:
 	var glb_path := str(archetype.get("glbResPath", "res://assets/glb/cat_domestic_tabby.glb"))
-	var sleep_model := str(archetype.get("sleepGlbResPath", ""))
-	var preview_requested := OS.is_debug_build() and "--g14-sleep-preview" in OS.get_cmdline_user_args()
-	if preview_requested and not sleep_model.is_empty() and (ResourceLoader.exists(sleep_model) or FileAccess.file_exists(sleep_model)):
-		glb_path = sleep_model
+	if g30_enabled:
+		var g30_sleep_path := str(archetype.get("g30SleepGlbResPath", ""))
+		if not g30_sleep_path.is_empty() and (ResourceLoader.exists(g30_sleep_path) or FileAccess.file_exists(g30_sleep_path)):
+			glb_path = g30_sleep_path
+			g30_sleep_asset_status = "LOADED"
+		else:
+			g30_sleep_asset_status = "MISSING_FALLBACK_SAFE_SIT"
+			push_warning("TE-G30: Mature true-sleep cat GLB not found (%s); safely falling back to verified tabby sit/walk without fake sleep." % g30_sleep_path)
+	else:
+		g30_sleep_asset_status = "DISABLED"
+		var sleep_model := str(archetype.get("sleepGlbResPath", ""))
+		var preview_requested := OS.is_debug_build() and "--g14-sleep-preview" in OS.get_cmdline_user_args()
+		if preview_requested and not sleep_model.is_empty() and (ResourceLoader.exists(sleep_model) or FileAccess.file_exists(sleep_model)):
+			glb_path = sleep_model
 	if ResourceLoader.exists(glb_path):
 		var packed = ResourceLoader.load(glb_path)
 		if packed is PackedScene:
@@ -290,6 +308,8 @@ func _set_state(next: String) -> void:
 	state = next
 	state_timer = 0.0
 	stuck_timer = 0.0
+	_g30_move_speed = 0.0
+	_g30_turning_in_place = false
 	_last_progress_pos = global_position
 	stats["stateTransitions"] += 1
 	stats["visitedStates"][next] = int(stats["visitedStates"].get(next, 0)) + 1
@@ -487,7 +507,7 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 	stats["petAccepted"] += 1
 	pet_cooldown = float(beh.get("petCooldownSec", 3.2))
 	if not _audio_paused and purr_audio.stream != null and not purr_audio.playing:
-		purr_audio.volume_db = -9.0 if _is_lying() else -4.0
+		purr_audio.volume_db = -9.0 if _is_lying() else (-5.5 if g30_enabled else -4.0)
 		purr_audio.play()
 	if _is_lying():
 		return {"accepted": true, "reason": "OK_SLEEP_PURR" if state == "sleep" else "OK_REST_PURR",
@@ -502,8 +522,13 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 func _play_chirp_if_ready() -> void:
 	if not _audio_paused and chirp_cooldown <= 0.0 and not purr_audio.playing and chirp_audio.stream != null:
 		var wet: bool = world_loader_ref != null and world_loader_ref.lighting.current_weather in ["overcast", "night"]
-		chirp_audio.volume_db = -2.0 if wet else -5.0
-		chirp_audio.pitch_scale = rng.randf_range(0.94, 1.07)
+		if g30_enabled:
+			# Delicate, gentle soft mew (avoiding harsh/frequent chirps).
+			chirp_audio.volume_db = -4.5 if wet else -6.8
+			chirp_audio.pitch_scale = rng.randf_range(0.99, 1.07)
+		else:
+			chirp_audio.volume_db = -2.0 if wet else -5.0
+			chirp_audio.pitch_scale = rng.randf_range(0.94, 1.07)
 		chirp_audio.play()
 		chirp_cooldown = float(archetype.get("behavior", {}).get("chirpCooldownSec", 18.0))
 		stats["chirpsPlayed"] += 1
@@ -514,6 +539,7 @@ func _physics_process(delta: float) -> void:
 	roam_cooldown = max(0.0, roam_cooldown - delta)
 	pet_cooldown = max(0.0, pet_cooldown - delta)
 	chirp_cooldown = max(0.0, chirp_cooldown - delta)
+	_homecoming_cooldown = max(0.0, _homecoming_cooldown - delta)
 	state_timer += delta
 
 	# Distance LOD throttling for non-moving AI decisions
@@ -551,6 +577,26 @@ func _physics_process(delta: float) -> void:
 	if far_lod and _decision_accum < 0.25:
 		return
 	_decision_accum = 0.0
+
+	# G30: Natural unforced homecoming welcome when player returns inside the cottage from outdoors.
+	if g30_enabled and world_scope == "cottage" and player_ref != null and is_instance_valid(player_ref):
+		var pp: Vector3 = player_ref.global_position
+		var p_inside := pp.x >= -12.6 and pp.x <= -0.2 and pp.z >= -7.1 and pp.z <= -0.15 and pp.y >= 2.2
+		if not p_inside:
+			_player_was_outside = true
+		elif _player_was_outside:
+			_player_was_outside = false
+			if _homecoming_cooldown <= 0.0 and state in ["idle", "sit"] and not _is_lying():
+				var hprob := float(archetype.get("behavior", {}).get("homecomingInterestProb", 0.65))
+				_homecoming_cooldown = float(archetype.get("behavior", {}).get("homecomingCooldownSec", 45.0))
+				if rng.randf() < hprob:
+					var ha := _pick_next_anchor("indoor", true)
+					if ha.is_empty():
+						ha = _pick_next_anchor("indoor", false)
+					if not ha.is_empty():
+						stats["homecomingsTriggered"] = int(stats.get("homecomingsTriggered", 0)) + 1
+						_begin_nav_to_anchor(ha, "approach")
+						return
 
 	# Check if player sat down nearby -> match generic semantic seat tags (ZERO hardcoded furniture IDs!)
 	if state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated and dist_to_player < 5.0:
@@ -627,9 +673,41 @@ func _tick_locomotion(delta: float) -> void:
 		if to_p.length() < 0.58 and to_p.normalized().dot(Vector2(dir.x, dir.z)) > 0.3:
 			speed_mult = 0.65
 
+	# G30: Smooth turn-in-place on large heading changes (using existing turn_left/turn_right clips)
+	# and gradual start/arrival speed ramp while preserving G14.1's straight-line foot sync.
+	if g30_enabled:
+		var turn_enter := float(loc_cfg.get("turnInPlaceThresholdRad", 0.62))
+		var turn_exit := float(loc_cfg.get("turnInPlaceExitRad", 0.30))
+		if absf(yaw_diff) > turn_enter:
+			if not _g30_turning_in_place:
+				_g30_turning_in_place = true
+				stats["turnsInPlace"] = int(stats.get("turnsInPlace", 0)) + 1
+		elif absf(yaw_diff) < turn_exit:
+			_g30_turning_in_place = false
+
+		if _g30_turning_in_place:
+			_g30_move_speed = move_toward(_g30_move_speed, 0.0, delta * 1.8)
+			var rot_step := clampf(yaw_diff, -turn_spd * delta, turn_spd * delta)
+			rotation.y = wrapf(rotation.y + rot_step, -PI, PI)
+			velocity.x = 0.0
+			velocity.z = 0.0
+			_apply_gravity_and_slide(delta)
+			var turn_clip := "turn_left" if yaw_diff > 0.0 else "turn_right"
+			var turn_rate := clampf(absf(rot_step) / maxf(delta * 1.65, 0.001), 0.72, 1.32)
+			_play_anim(turn_clip, turn_rate, 0.22)
+			return
+
 	# Follow a short arc using the inherited walk stroke. If the nav surface
 	# or a solid object blocks the arc, keep all four feet down and replan.
 	var step_speed := float(walk_spd) * speed_mult * lerpf(1.0, 0.76, smoothstep(0.20, 1.70, absf(yaw_diff)))
+	if g30_enabled:
+		var goal_dist := Vector2(nav_agent.target_position.x - global_position.x, nav_agent.target_position.z - global_position.z).length()
+		var decel_d := float(loc_cfg.get("arrivalDecelDistM", 0.65))
+		if goal_dist < decel_d:
+			step_speed *= lerpf(0.55, 1.0, clampf(goal_dist / decel_d, 0.0, 1.0))
+		var ramp_a := float(loc_cfg.get("startRampAccelMps2", 1.15))
+		_g30_move_speed = move_toward(_g30_move_speed, step_speed, delta * ramp_a)
+		step_speed = maxf(_g30_move_speed, 0.06)
 	var step_angle := clampf(yaw_diff, -turn_spd * delta, turn_spd * delta)
 	var forward := -Basis(Vector3.UP, rotation.y + step_angle * 0.5).z
 	var step := forward * step_speed * delta
@@ -747,6 +825,13 @@ func deserialize(d: Dictionary) -> bool:
 	purr_audio.stop()
 	chirp_audio.stop()
 	velocity = Vector3.ZERO
+	_g30_move_speed = 0.0
+	_g30_turning_in_place = false
+	pending_next_state = ""
+	target_anchor = {}
+	if nav_agent != null:
+		nav_agent.target_position = global_position
+	roam_cooldown = maxf(roam_cooldown, 3.0)
 	if st not in ["idle", "sit", "rest", "sleep"] or (st in ["rest", "sleep"] and not d.get("sideLying", false)):
 		st = "sit"
 	force_state(st)
@@ -756,6 +841,10 @@ func get_debug_dict() -> Dictionary:
 	return {
 		"catId": cat_id,
 		"worldScope": world_scope,
+		"g30Enabled": g30_enabled,
+		"g30SleepAssetStatus": g30_sleep_asset_status,
+		"lyingAvailable": _lying_available,
+		"chirpStreamPath": chirp_audio.stream.resource_path if (chirp_audio != null and chirp_audio.stream != null) else "",
 		"state": state,
 		"currentAnim": current_anim,
 		"pos": [snapped(global_position.x, 0.01), snapped(global_position.y, 0.01), snapped(global_position.z, 0.01)],

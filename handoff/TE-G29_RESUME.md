@@ -4,7 +4,7 @@
 
 - `DEV_GATE: PASS`
 - `QA_LEVEL: L2`（负责人批准有限 L2 定向独立 QA，聚焦返家末段、骑行存档安全与潮线/实体碰撞三项边界）
-- `QA_STATUS: PARTIAL_PASS`（三项受影响 L2 核心边界、有界修复后跨进程 `F9` 恢复与 16.44 s 原生骑行短性能均 PASS；户外 NPC 实测因白昼日程全部位于室内而记 `npcTested=false`、人工骑行手感/音画/雨夜/Windows 保持 `NOT_RUN`，不强行凑全通）
+- `QA_STATUS: PARTIAL_CLOSURE_APPROVED`（负责人已批准 G29 最终技术 PARTIAL 收口；三项 L2 边界通过限实测路线，全程最终源码不间断往返、户外动态 NPC、人工手感、雨夜骑行、Windows 保持 `NOT_RUN`；补记 L2 末轮曾在两次 post-fix 失败后再次整套运行的过程纪律问题，保留结果不追加 QA）
 - `ENGINEERING_GATE: READY_TO_ADVANCE（建议）`
 - `PRODUCT_GATE: HOLD`（负责人人工试玩、主观骑行手感与音画签收保持 `NOT_RUN`）
 - `PRODUCTION_GATE: HOLD`（不切换默认世界、不启动 G30/A04、不执行发行）

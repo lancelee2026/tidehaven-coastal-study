@@ -1,6 +1,19 @@
+# TE-G30 · CAT-COMPANION-PRODUCTION — 猫咪与私人陪伴生产交接（PF2.0 / L1）
+
+**`DEV_GATE: PASS（限定非阻塞 G30 切片；真实睡眠 BLOCKED_WAITING_OWNER_ASSET_DECISION）` · `QA_LEVEL: L1`（已透明报备 `cat_companion.gd` 与 `world_loader.gd` 改动供外审裁决，未提前启动独立 QA）· `QA_STATUS: DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 精简外审与负责人裁决（禁止自动启动独立 QA、G31、A04、资产采购或切换默认世界）**
+
+分支 `te-g30/cat-companion`，工作树 `HS09-TE-G20`（从负责人批准最终技术 PARTIAL 收口的 G29 本地 HEAD `45f50678f11267ee5fb3aae232b745703b49aa9b` / 实际生产源码 `0c9dd53766f25c58ec7f4beecd8615494bf7bd9f` / 公开快照 `3739672bb5f4f588bd73a2b2e98f5a75ba18bf24` 接管）。本轮独立检查点谱系：(1) Pre-G30 客厅树冠穿模修复 + G29 收口登记 `e13df20a7072fe7111d08f42a53ac7720f80e365`；(2) 猫咪动画资产审计/决策简报 + Public Domain 轻柔猫叫素材 `bedd7a641f6c05c6266c0c4019b7d205304f935a`；(3) **锁定实际被测生产源码 `122cf4a100d53ff0a162d29307fcaecd42540ff9`**（`SRC_DIFF_LINES = 0`），最终本地 HEAD 见本次唯一许可过滤开发快照提交说明。
+
+- **Pre-G30 小屋客厅树冠穿模局部修复（PASS，关闭 `G30-PRE-COTTAGE-OLIVE-INTRUSION`）**：核实 `l2_02_walked_into_cottage.jpg` 沙发与茶几大片树冠源自 `world_loader.gd:_retain_cottage_site_planting()` 错误保留 `coastal_town_01.json` 旧 `cafe_wharf` 两条 `siteRelocations` 橄榄树（落于客厅中央 `(-2.40, 2.36, -3.85)` 及穿透东窗 `(+1.15, 2.48, -5.30)`）；以 `+7/-1` 行室内包络 + `2.75 m` 树冠净空门控剔除，保留全部原生 A8 海岸橄榄与窗外海景（`INTRUDING_OLIVE_COUNT = 0`）。[修复后同机位实拍](g30_dev_evidence/pre_01_cottage_living_tree_fixed.jpg)
+- **Reuse First 资产审计与真实睡眠诚实 `BLOCKED`**：核查本地、历史仓（`HS09-TE-G04..G06`）、Sketchfab API 与 BlenderKit Free API，确认无合法免费写实带真睡/闭眼同骨架猫模型；遵守禁令不重复手调失败 32 骨旧骨架、不以静坐/占位冒充真睡、不擅自采购，在 [TE-G30-CAT-ASSET-AUDIT.md](../docs/engine/TE-G30-CAT-ASSET-AUDIT.md) 提交 Fab 商业候选决策（首选 Radik Bilalov *Cats Pack* USD 59.99/179.99；备选 KasitStudio *8 Cats Pack* USD 16.99/40.99），同时引入 Wikimedia Commons **Public Domain** 轻柔高频猫叫（`cat_mew_soft_g30_pd.wav`，`1627 Hz` 峰、`SNR 33.6 dB`）。
+- **G30 非阻塞陪伴生产与 L1 最小原生自测（4/4 PASS）**：显式开关 `--g30-cat-companion`（串联 `--g29-bicycle-transit`）交付：即插即用真睡 GLB 加载与诚实安全降级（`MISSING_FALLBACK_SAFE_SIT`）、大角度原地转向（`turn_left / turn_right`）+ 起停速度缓坡（保留 G14.1 直线步速同步）、不打扰归家迎门（`65%` 概率 / `45 s` 冷却）、轻柔猫叫与克制呼噜、零新增字段读档状态清理。M4 AC `lowpowermode=0` 1080p Medium FSR2 0.77 + `--g12-space`、`benchmarkOverride=false` 实测：(1) `g30-experience` 10/10 PASS（自主 `idle/roam` 着地、室内 `turnsInPlace=3` 观测 `["walk","turn_right"]`、`1.988 m`、原生 `KEY_B` 抚摸、`softMewPlayed=true`、`homecomingsTriggered=1`、原生 `F5` 安全落盘 `state="idle"`）；(2) `g30-rain-night-perf` 短观察 PASS（雨夜壁炉 + 自购阴影灯 `luminaireCount=5` + 活跃猫走 `3.88 m`：**`15.29 s / 737 帧 / 48.20 FPS / P95 22.105 ms`**，原表留档）；(3) `g30-restore` 跨进程原生 `F9` 精确恢复 PASS；(4) `g30-fallback-g29` 移除开关原生 `F9` 加载合成 `sleep/sideLying` 档安全降级 `sit` 零崩溃 PASS。[01 自主](g30_dev_evidence/01_day_cottage_cat_autonomous.jpg) · [02 近景抚摸](g30_dev_evidence/02_day_cat_closeup_pet.jpg) · [03 雨夜炉火](g30_dev_evidence/03_rain_night_hearth_cat.jpg) · [8.27s 真音轨短片（-30.5/-13.0 dB）](g30_dev_evidence/g30-cat-motion-pet-audio.mp4) · [737 帧原表](g30_dev_evidence/g30_rain_night_perf_raw.json.gz) · [完整 G30 交接与试玩命令](TE-G30_RESUME.md)
+- **未测项与边界**：真实睡眠 `BLOCKED_WAITING_OWNER_ASSET_DECISION`；`MANUAL_PLAYTEST`、猫咪主观动作/音频听感、独立 QA、正式 3×30 s 性能、Windows 与原生分辨率保持 `NOT_RUN`；长期未完成路线全部保留。
+
+---
+
 # TE-G29 · BICYCLE TRANSIT — 有限 L2 定向独立 QA 收口交接（PF2.0 / L2）
 
-**`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_PASS` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 等待 ChatGPT 最终外审与负责人裁决（未启动 G30/A04、未切换默认世界）**
+**`QA_LEVEL: L2` · `QA_STATUS: PARTIAL_CLOSURE_APPROVED` · `ENGINEERING_GATE: READY_TO_ADVANCE` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · 负责人已批准最终技术 PARTIAL 收口（已推进至 TE-G30；补记 L2 末轮过程纪律说明见 `QUALITY_BACKLOG.md`）**
 
 分支 `te-g29/bicycle-transit`，工作树 `HS09-TE-G20`（从开发本地 HEAD `cfbd35b18a5973478b0e90e553cbcadd2bc9d704` / 原生产源码 `3d269acb4b1942dc834d33a092193f856b7062bc` / 首次公开快照 `8f500d40777670892a13bbe3d194b233d2c5ee7e` 接管；A03 前置泡沫补正已外审通过不重跑）。经基线实测复现骑行不安全存档覆写与单胶囊前篮穿墙后，执行**一次有界局部修复**，最终实际被测生产源码 **`0c9dd53766f25c58ec7f4beecd8615494bf7bd9f`**（仅改 `godot/scripts/main.gd` `+9/-1`、`godot/scripts/coastal_bicycle.gd` `+24/-5`，`SRC_DIFF_LINES=0`），最终本地 HEAD 见第二次许可过滤公开快照提交说明。[有界修复补丁](g29_l2_evidence/l2_bounded_fix.patch)
 

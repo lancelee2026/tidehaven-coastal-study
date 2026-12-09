@@ -1,0 +1,97 @@
+# TE-G30 · CAT-COMPANION-PRODUCTION 开发交接（PF2.0 / L1）
+
+- **任务**：`TE-G30-CAT-COMPANION-PRODUCTION`（执行令已归档于 [TE-G30-CAT-COMPANION-PRODUCTION.md](../docs/engine/TE-G30-CAT-COMPANION-PRODUCTION.md)）
+- **分支 / 工作树**：`te-g30/cat-companion`（`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20`）
+- **接管基线（G29 最终技术 PARTIAL 收口）**：
+  - 本地 HEAD：`45f50678f11267ee5fb3aae232b745703b49aa9b`
+  - 实际生产源码：`0c9dd53766f25c58ec7f4beecd8615494bf7bd9f`
+  - 公开快照：`3739672bb5f4f588bd73a2b2e98f5a75ba18bf24`
+- **本轮检查点谱系**：
+  - Pre-G30 小屋客厅橄榄树穿模独立修复 + G29 PARTIAL 收口登记：`e13df20a7072fe7111d08f42a53ac7720f80e365`
+  - 猫咪动作资产审计/决策简报 + Public Domain 轻柔猫叫素材：`bedd7a641f6c05c6266c0c4019b7d205304f935a`
+  - **锁定实际被测 G30 生产源码**：`122cf4a100d53ff0a162d29307fcaecd42540ff9`（验证与交接后 `SRC_DIFF_LINES = 0`）
+  - 最终本地 HEAD & 唯一许可过滤公开快照 SHA：见本轮最终提交与外部回复
+
+## 六项核心门禁（诚实口径）
+
+- **`DEV_GATE`**：`PASS`（**明确限定于已交付的非阻塞 G30 陪伴/步态转向/轻柔猫叫/安全回退与前置客厅树冠修复切片；真实睡眠因无免费成熟同骨架资产保持 `BLOCKED`，绝不冒充通过**）
+- **`QA_LEVEL`**：`L1`（默认级别；已透明报备共享模块 `cat_companion.gd` 与 `world_loader.gd` 改动，供 ChatGPT 精简外审决定是否需要有限 L2，**未提前启动独立 QA**）
+- **`QA_STATUS`**：`DEFERRED_TO_EXTERNAL_REVIEW`
+- **`ENGINEERING_GATE`**：`READY_FOR_REVIEW`（附 `TRUE_SLEEP: BLOCKED_WAITING_OWNER_ASSET_DECISION`）
+- **`PRODUCT_GATE`**：`HOLD`（负责人人工试玩、猫咪主观动作观感、轻柔猫叫/呼噜主观听感及真实睡眠资产采购决策均 `NOT_RUN / WAITING`）
+- **`PRODUCTION_GATE`**：`HOLD`（保持 G18 默认世界，禁止自动启动 G31、A04、资产采购或发行）
+
+---
+
+## 一、Pre-G30 客厅沙发树冠异常核查与局部修复（`e13df20a`）
+
+1. **根因定位**：核查 G29 返屋实拍 `handoff/g29_l2_evidence/l2_02_walked_into_cottage.jpg` 与 `l2_04_wall_collision.jpg` 确认存在真实室内植被穿模。原因在于 `godot/scripts/world_loader.gd:_retain_cottage_site_planting()` 将 `coastal_town_01.json` 中已退役 `cafe_wharf`（`yaw = +PI/2`）的两条 `siteRelocations`（`shared_cove_olive_near`）错误保留至私人小屋地块：
+   - 一棵落于 `(-2.40, 2.36, -3.85)`，直穿客厅中央地毯、茶几与沙发（室内包络 `X in [-12.85..0.0], Z in [-7.35..0.0]`）；
+   - 另一棵落于 `(+1.15, 2.48, -5.30)`，5.26 m 宽树冠穿透东窗玻璃达 `1.48 m`。
+2. **有界修复**：仅在 `godot/scripts/world_loader.gd:_retain_cottage_site_planting()`（`+7/-1` 行）增补小屋室内包络 + `2.75 m` 树冠净空门控，剔除上述 2 棵穿屋/穿窗树，完整保留所有原生 A8 海岸橄榄、岬角树林与窗外海景。
+3. **验证与实拍**：实测 `INTRUDING_OLIVE_COUNT = 0`；同机位真实 `player.camera` 复拍确认沙发/茶几/窗台零树冠侵入：[pre_01_cottage_living_tree_fixed.jpg](g30_dev_evidence/pre_01_cottage_living_tree_fixed.jpg)。同步在 `handoff/TE-G29_RESUME.md` 与 `art/QUALITY_BACKLOG.md` 记录 G29 最终技术 PARTIAL 收口及 L2 过程纪律说明（关闭 `G30-PRE-COTTAGE-OLIVE-INTRUSION`）。
+
+---
+
+## 二、Reuse First 资产审计与真实睡眠 `BLOCKED` 决策简报（`bedd7a64`）
+
+严格遵守禁止大规模手调失败 G14 32 骨旧骨架、禁止静坐/硬切/占位冒充真实睡眠、禁止擅自采购付费资产与禁止推送受限第三方原模的原则，完成全渠道核查（详见 [TE-G30-CAT-ASSET-AUDIT.md](../docs/engine/TE-G30-CAT-ASSET-AUDIT.md)）：
+
+- **本地与兄弟仓（`HS09-TE-G04..G06`）**：仅有 `godot/assets/glb/cat_domestic_tabby.glb`（BlenderKit *Domestic cat (rigged)*，32 骨，无眼睑骨/无眨眼 BlendShape，实测闭眼/躺下支撑悬浮）；历史 `cat_g14_local.glb` 早已标记 `BLOCKED` 且不在仓内。
+- **公开合法免费源核查**：
+  - Sketchfab API：0 款 CC0 写实带睡眠动画猫；仅 1 款低模卡通风格 CC-BY 猫，与写实海边小屋美术风格不兼容。
+  - BlenderKit Free API：仅现用 `Domestic cat (rigged)` 及 1 款无骨架静态 `Ginger Cat`；所有写实带完整动作猫模型均标注 `isFree = False`（付费订阅）。
+- **结论（诚实 `BLOCKED`）**：**真实睡眠（`lie_down / side_sleep / rise / eyelids`）保持 `BLOCKED`（`WAITING_OWNER_ASSET_DECISION`）**。
+- **已验证付费商业候选（等待负责人裁决，未擅自采购）**：
+  1. **首选推荐 · Radik Bilalov *Cats Pack*（Fab）**：Standard ~USD 59.99 / Pro ~USD 179.99；写实家猫含狸花、同骨架成套 `walk / turn / sit / lie_down / sleep / stand_up` 及闭眼/面部能力，与 G30 预留的 `res://assets/glb/cat_g30_sleep_local.glb` 直接对接。
+  2. **预算备选 · KasitStudio *8 Cats Pack + Animations*（Fab）**：Standard ~USD 16.99 / Pro ~USD 40.99；多花色写实猫含行走/静坐/躺睡动作集，需入库前确认眼睑闭合与起卧过渡帧质量。
+- **合法免费轻柔猫叫素材落地**：从 Wikimedia Commons 获取 **Public Domain** 高频清脆轻柔猫叫 `File:Meow_of_a_pleading_cat.oga`（作者 Heismark Own work，`pd`，原文件 SHA-256 `fdbfa1c5d5f7f18b5713bd58d50387a008133ca5e84606757898228b3521a2ff`），截取并精修 `6.66–7.42 s`（`0.76 s`，基频峰值 `1627 Hz`、频谱质心 `2191 Hz`、`SNR 33.6 dB`，比旧 `765 Hz` 暹罗猫低沉叫声高逾一个八度、更贴近室内温柔小猫），输出 `godot/assets/audio/cat_mew_soft_g30_pd.wav`（`67,110 bytes`，SHA-256 `324bc971cb409bd8e3f95d9c07c3d188358cd68ece49b426e36bc81c28f2da8f`）并登记于 `godot/assets/audio/cat_audio_licenses.json`。
+
+---
+
+## 三、TE-G30 核心实现范围（锁定源码 `122cf4a1`）
+
+全部新能力由显式候选开关 **`--g30-cat-companion`**（严格串联于 `--g29-bicycle-transit`，默认关闭）门控，保持 G14/G14.1 自主节奏、导览、互动、存档结构与零压力陪伴原则（无饥饿/喂养/健康/签到/经济系统）：
+
+1. **数据驱动原型（`godot/assets/data/cat_archetype_g30.json`）**：配置预留真睡模型路径 `res://assets/glb/cat_g30_sleep_local.glb`、轻柔猫叫 `res://assets/audio/cat_mew_soft_g30_pd.wav`、原地转向与加减速参数、克制归家迎门概率与冷却。
+2. **即插即用真睡加载与诚实降级（`godot/scripts/cat_companion.gd`）**：检测 `cat_g30_sleep_local.glb`；缺失时明确上报 `g30SleepAssetStatus = "MISSING_FALLBACK_SAFE_SIT"`、`lyingAvailable = false` 并打印 `push_warning`，绝不崩溃、绝不伪装真睡；待负责人批准采购导入后无需重构状态机即可启用真睡循环。
+3. **大角度原地转向 + 起停速度缓坡（`godot/scripts/cat_companion.gd`）**：大角度转向（`|yaw_diff| > 0.62 rad`）先播放既有 `turn_left / turn_right` 原地转身，起走采用 `1.15 m/s²` 平滑加速、近目标 `0.65 m` 平滑减速，保留 G14.1 直线 `forward_speed / cycle_speed` 步速防滑步同步。
+4. **不打扰的归家迎门与轻柔声音（`godot/scripts/cat_companion.gd`）**：玩家自屋外步入小屋时按 `65%` 概率、`45 s` 冷却轻柔迎向门口并轻叫一声（从不打断深度休息/睡眠）；绑定 Public Domain 轻柔猫叫（晴天 `-6.8 dB` / 雨夜 `-4.5 dB`，`24 s` 冷却）与克制呼噜（`-5.5 dB`）。
+5. **读档恢复加固（`godot/scripts/cat_companion.gd:deserialize()`）**：零新增存档字段；读档时清理残留 `nav_agent.target_position`、`pending_next_state`、`target_anchor`、`_g30_move_speed` 与 `_g30_turning_in_place`，并在 `_lying_available == false` 时将 `sleep/rest` 安全降级为 `sit`。
+
+---
+
+## 四、PF2.0 L1 最小原生自测、真实相机证据与短性能（4/4 PASS）
+
+复用原生输入驱动模式新建最小脚本 [tools/godot/g30/dev_verify_g30.gd](../tools/godot/g30/dev_verify_g30.gd)，全部运行于锁定源码 `122cf4a100d53ff0a162d29307fcaecd42540ff9`（`SRC_DIFF_LINES = 0`），严格遵守连续两次失败止损（4 模式中 3 项首次通过，1 项第 2 次通过，无反复重试）。证据包总计 `1.5 MiB`（`handoff/g30_dev_evidence/`）：
+
+| 切片 | 口径标注 | 核心结果 | 证据文件 |
+|---|---|---|---|
+| **1. `g30-experience`**（Attempt #2） | 自主观察 `NATURAL_AUTONOMOUS_OBSERVATION` + 室内目标 `DIAGNOSTIC_ANCHOR_TARGET` + 原生 `KEY_B` 抚摸 / `KEY_F5` 存档（`NATIVE_INPUT_SCRIPTED_DRIVER`）+ 显式归家门控触发 | **10/10 PASS**：`g30Enabled=true`，`g30SleepAssetStatus="MISSING_FALLBACK_SAFE_SIT"`，`lyingAvailable=false`，`softMewAudioBound=true`；自主态 `["idle","roam"]` 全程着地；原地转向 `turnsInPlace=3`（实测 `animsObserved=["walk","turn_right"]`），室内实走 `1.988 m`；原生 `KEY_B` 抚摸通过（`petAccepted=1`），`softMewPlayed=true`（`chirpsPlayed=1`），`homecomingsTriggered=1`；原生 `KEY_F5` 落盘安全态 `state="idle"`、`pos=[-5.238, 2.68, -2.028]`、`petAcceptedCount=1` | [g30_experience.json](g30_dev_evidence/g30_experience.json) · [01 自主](g30_dev_evidence/01_day_cottage_cat_autonomous.jpg) · [02 近景抚摸](g30_dev_evidence/02_day_cat_closeup_pet.jpg) · [8.27s 真音轨短片](g30_dev_evidence/g30-cat-motion-pet-audio.mp4) |
+| **2. `g30-rain-night-perf`**（Attempt #1） | M4 AC `lowpowermode=0`，`1920x1080` Medium FSR2 0.77 + `--g12-space`，`benchmarkOverride=false`（短观察，非正式 30 s QA） | **PASS**：雨夜小屋开启壁炉 + 自购阴影灯 `shared_coastal_table_lamp`（`luminaireCount=5`）+ 活跃 G30 猫实走 `3.88 m`（`["idle","roam","sit","stand_up"]`）：**`15.29 s / 737 帧 / 48.20 FPS / P50 20.644 ms / P95 22.105 ms / P99 23.628 ms / Max 81.737 ms`**（达标 `>= 45 FPS` 与 `P95 <= 23.012 ms`） | [g30_rain_night_perf_summary.json](g30_dev_evidence/g30_rain_night_perf_summary.json) · [737 帧原表](g30_dev_evidence/g30_rain_night_perf_raw.json.gz) · [03 雨夜炉火猫](g30_dev_evidence/03_rain_night_hearth_cat.jpg) |
+| **3. `g30-restore`**（Attempt #1） | 独立新 OS 进程原生 `KEY_F9`（`--g30-cat-companion`） | **PASS**：精确恢复 `pos=[-5.24, 2.68, -2.03]`、`yaw=-0.38`、`state="idle"`、`petAcceptedCount=1`、`onFloor=true`、`chirpStreamPath="res://assets/audio/cat_mew_soft_g30_pd.wav"` | [g30_restore.json](g30_dev_evidence/g30_restore.json) |
+| **4. `g30-fallback-g29`**（Attempt #1） | 独立新 OS 进程移除 `--g30-cat-companion` 原生 `KEY_F9` 加载合成 `state="sleep", sideLying=true` 存档 | **PASS**：`g30Enabled=false`、`g30SleepAssetStatus="DISABLED"`、`chirpStreamPath="res://assets/audio/cat_chirp.wav"`，安全降级至 `state="sit"`、`petAcceptedCount=1`、`pos=[-5.24, 2.68, -2.03]` 零崩溃 | [g30_fallback_g29.json](g30_dev_evidence/g30_fallback_g29.json) |
+
+- **动态短片音轨核验**：`g30-cat-motion-pet-audio.mp4`（`623 KiB`，`960x540` 20 fps，165 帧 / `8.27 s`，真实 `player.camera` + Godot `AudioEffectRecord` 捕获真实 `Master` 混音 48 kHz AAC），经 `ffmpeg volumedetect` 实测 **`mean_volume = -30.5 dB`、`max_volume = -13.0 dB`**（真实有效音轨，无静音伪造）。
+
+---
+
+## 五、未测边界、披露与可复现试玩命令
+
+- **未测项与诚实边界**：
+  1. **真实睡眠（`lie_down / side_sleep / rise / eyelids`）**：`BLOCKED`（`WAITING_OWNER_ASSET_DECISION`），未假装通过；
+  2. **人工键鼠试玩与主观音画签收**：`MANUAL_PLAYTEST: NOT_RUN`（猫咪近景转身观感、轻柔猫叫与呼噜室内听感、归家迎门节奏均待负责人实机感受）；
+  3. **独立 QA / 3×30 s 正式性能 / Windows / 原生 100% 分辨率**：按 PF2.0 默认 L1 未执行，由 ChatGPT 外审根据 `cat_companion.gd` 与 `world_loader.gd` 实际改动决定是否需要有限 L2。
+  4. **禁止自动推进**：未启动独立 QA、G31、A04、资产采购、默认世界切换或商业发行。
+
+### 候选实机试玩命令（G30，隔离存档槽 + `--g12-space`）
+
+```bash
+D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot "$D/slot.json"
+```
+
+### 回退命令（关闭 G30 回到 G29 基线，隔离存档槽）
+
+```bash
+D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot "$D/slot.json"
+```
