@@ -57,6 +57,10 @@ const SeaArtA03Script = preload("res://scripts/sea_art_a03.gd")
 var sea_art_a03: Node3D = null
 var g29_bicycle_enabled := false
 var g30_cat_enabled := false
+var ocean_s2b_enabled := false
+var ocean_s2b_256 := false
+var ocean_s2b: Node = null
+var ocean_mesh: MeshInstance3D = null
 var is_cottage_active: bool = false
 var town: Node3D
 var cottage_ocean_material: ShaderMaterial
@@ -115,6 +119,10 @@ func clear_all() -> void:
 	wreck_interior = null
 	if town != null and is_instance_valid(town) and town.bicycle != null and is_instance_valid(town.bicycle):
 		town.bicycle.stop_for_exit()
+	if ocean_s2b != null and is_instance_valid(ocean_s2b):
+		ocean_s2b.stop_for_exit()
+	ocean_s2b = null
+	ocean_mesh = null
 	if sea_art_a03 != null and is_instance_valid(sea_art_a03):
 		sea_art_a03.stop_for_exit()
 	sea_art_a03 = null
@@ -664,22 +672,64 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	var nx = int(g[4]); var ny = int(g[5])
 	var wl = float(terr.get("waterlineY", 0.034))
 
-	# Build dense-near-shore / coarse-to-horizon coastal sea mesh (inheriting A7 water-a7.js)
-	var xs: Array = [-300.0, -90.0, -48.0]
-	var x = -34.0
-	while x <= 62.0:
-		xs.append(x)
-		x += 0.85
-	for extra_x in [72.0, 92.0, 122.0, 165.0, 225.0, 310.0, 440.0]:
-		xs.append(extra_x)
+	# Build dense-near-shore / coarse-to-horizon coastal sea mesh.
+	# In S2-B mode, extend smooth geometric tessellation out to 240 m so 3D FFT swells have real crests.
+	var xs: Array = []
+	var zs: Array = []
+	if ocean_s2b_enabled:
+		xs = [-260.0, -90.0, -45.0]
+		var x := -28.0
+		while x < 6.0:
+			xs.append(x)
+			x += 1.25
+		x = 6.0
+		while x <= 64.0:
+			xs.append(x)
+			x += 0.80
+		x = 65.2
+		while x <= 128.0:
+			xs.append(x)
+			x += 1.35
+		var step_x := 2.0
+		x = 130.0
+		while x <= 260.0:
+			xs.append(x)
+			step_x = minf(step_x * 1.10, 8.5)
+			x += step_x
+		for extra_x in [280.0, 310.0, 350.0, 395.0, 440.0]:
+			xs.append(extra_x)
 
-	var zs: Array = [-420.0, -140.0, -72.0]
-	var z = -60.0
-	while z <= 44.0:
-		zs.append(z)
-		z += 0.90
-	for extra_z in [54.0, 74.0, 108.0, 158.0, 230.0, 320.0, 420.0]:
-		zs.append(extra_z)
+		zs = [-380.0, -180.0, -105.0]
+		var z := -74.0
+		while z < -36.0:
+			zs.append(z)
+			z += 2.2
+		z = -36.0
+		while z <= 36.0:
+			zs.append(z)
+			z += 0.90
+		z = 38.2
+		while z <= 112.0:
+			zs.append(z)
+			z += 2.4
+		for extra_z in [145.0, 195.0, 265.0, 345.0, 420.0]:
+			zs.append(extra_z)
+	else:
+		xs = [-300.0, -90.0, -48.0]
+		var x = -34.0
+		while x <= 62.0:
+			xs.append(x)
+			x += 0.85
+		for extra_x in [72.0, 92.0, 122.0, 165.0, 225.0, 310.0, 440.0]:
+			xs.append(extra_x)
+
+		zs = [-420.0, -140.0, -72.0]
+		var z = -60.0
+		while z <= 44.0:
+			zs.append(z)
+			z += 0.90
+		for extra_z in [54.0, 74.0, 108.0, 158.0, 230.0, 320.0, 420.0]:
+			zs.append(extra_z)
 
 	var nx_m = xs.size()
 	var nz_m = zs.size()
@@ -713,8 +763,11 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	var sh: Shader = load("res://shaders/coastal_ocean.gdshader")
 	var sm = ShaderMaterial.new()
 	sm.shader = sh
+	if ocean_s2b_enabled:
+		sm.render_priority = -3
 	sm.set_shader_parameter("survey", Vector4(xmin, ymin, xmax, ymax))
 	sm.set_shader_parameter("waterline_y", wl)
+	sm.set_shader_parameter("s2b_optics_weight", 1.0 if ocean_s2b_enabled else 0.0)
 	if reef_water != null:
 		sm.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 
@@ -742,8 +795,19 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	sea_mi.extra_cull_margin = 16.0
 	bld_root.add_child(sea_mi)
+	ocean_mesh = sea_mi
 	cottage_ocean_material = sm
 	lighting.register_ocean_material(sm)
+	if ocean_s2b_enabled:
+		var s2b_script := preload("res://scripts/ocean_s2b.gd")
+		ocean_s2b = s2b_script.new()
+		ocean_s2b.name = "OceanS2BController"
+		bld_root.add_child(ocean_s2b)
+		var fft_sz := 256 if ocean_s2b_256 else 128
+		var fft_casc := 3 if ocean_s2b_256 else 2
+		ocean_s2b.setup(sm, sea_mi, wl, fft_sz, fft_casc, 30.0)
+		if lighting != null:
+			ocean_s2b.set_weather(lighting.current_weather)
 
 func _apply_cottage_environment_shaders(glb_root: Node3D) -> void:
 	var terrain_sh: Shader = load("res://shaders/coastal_terrain.gdshader")
@@ -1771,6 +1835,19 @@ func update_energy_visibility(camera_pos: Vector3, water_blend: float, indoors: 
 			var is_cottage_area := (area_id == "cottage" or area_id == "cottage_a87_phase1")
 			var cull_area := _energy_submerged_cull if is_cottage_area else _energy_far_town_cull
 			space_budget.set_area_culled(area_id, cull_area)
+
+func update_ocean_s2b(dt: float, camera_pos: Vector3, indoors: bool) -> void:
+	if ocean_s2b == null or not is_instance_valid(ocean_s2b):
+		return
+	if lighting != null:
+		ocean_s2b.set_weather(lighting.current_weather)
+	# S2-A energy synergy: pause GPU FFT dispatches when player is deep indoors away from sea window or far in town
+	var sea_in_view := true
+	if _energy_far_town_cull and indoors and camera_pos.x < -7.8:
+		sea_in_view = false
+	elif camera_pos.z < -75.0:
+		sea_in_view = false
+	ocean_s2b.step_simulation(dt, sea_in_view)
 
 func update_wind(dt: float) -> void:
 	if not wind_enabled or _energy_submerged_cull:

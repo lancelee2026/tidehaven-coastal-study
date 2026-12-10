@@ -1,0 +1,378 @@
+{
+  "boatBuoyancyDiveReturnCargoSave": {
+    "boarded": true,
+    "canReboardSameBoat": true,
+    "cargoStowOk": true,
+    "cargoTakeOk": true,
+    "disembarkMsg": "已入水 · 上浮并面向船体可返回",
+    "diveYNearBoat": -0.96,
+    "dryHullActive": true,
+    "heaveSamplesM": [
+      0.045,
+      0.057,
+      0.069,
+      0.02,
+      0.008,
+      0.005,
+      -0.086,
+      -0.118
+    ],
+    "inWaterAfterDisembark": true,
+    "reboardedSameBoat": true,
+    "snapshotValid": true,
+    "startAnchor": [
+      17.26,
+      -23.8
+    ]
+  },
+  "nightTownRealGroundRestoration": {
+    "activeShadowLightsCount": 2,
+    "energyFarTownCull": false,
+    "submerged": false,
+    "testPos": [
+      -16.0,
+      2.5,
+      -195.0
+    ],
+    "visibleLightsCount": 7
+  },
+  "oceanS2B": {
+    "cascades": 2,
+    "contract": {
+      "fftActive": true,
+      "fftCascades": 2,
+      "fftMapSize": 128,
+      "fftUpdateHz": 30.0,
+      "storm": 0.0,
+      "surfaceClock": 2.214,
+      "swell": 0.92,
+      "waterlineY": 0.034,
+      "wind": [
+        -0.55,
+        0.22
+      ]
+    },
+    "dispatchCount": 95,
+    "fftEnabled": true,
+    "mapSize": 128,
+    "pausedByVisibility": false,
+    "updateHz": 30.0,
+    "weather": "day"
+  },
+  "rainNightCottageAndFrozenCat": {
+    "activeShadowLightsCount": 5,
+    "catClipCount": 51,
+    "catMatureBodyActive": true,
+    "catPresent": true,
+    "hearthEnabled": true,
+    "privateTrialAssetExcludedFromPublic": true
+  },
+  "realInputShoreSwimDiveReturn": {
+    "distanceTraveledX": 16.68,
+    "divePos": [
+      21.52,
+      -0.92,
+      2.96
+    ],
+    "modesSeen": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "reachedSubmerged": true,
+    "startMode": 0,
+    "startPos": [
+      4.84,
+      0.54,
+      2.96
+    ],
+    "surfacePos": [
+      21.52,
+      -0.4,
+      2.96
+    ],
+    "surfacedCleanly": true,
+    "swimPos": [
+      21.12,
+      -0.4,
+      2.96
+    ]
+  },
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/tidehaven_fullstack.0PKehP/slot.json",
+      "--s2b-mode",
+      "b4-integration",
+      "--s2b-tag",
+      "final_s2b"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/tidehaven_fullstack.0PKehP/slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "s2aVisibilityCompatibility": {
+    "deepIndoorFftPaused": false,
+    "rockSplashMode": "S2B_BALLISTIC_DROPLETS",
+    "surfaceFftPaused": false,
+    "surfaceLookingDownReefEcologyVisible": false,
+    "underwaterEcologyAudit": {
+      "a02Visible": true,
+      "boatVisible": true,
+      "cottageGlbVisible": true,
+      "energyFarTownCull": false,
+      "energySubmergedCull": false,
+      "g25Visible": true,
+      "g26Visible": true,
+      "outdoorsA8Visible": true,
+      "visibleMeshesByBucket": {
+        "boat": 6,
+        "cat": 1,
+        "coast_stream": 444,
+        "coastal_town": 149,
+        "cottage_outdoors": 566,
+        "g25_sea_life": 28,
+        "g26_reef_habitat": 36,
+        "other": 554,
+        "reef_water": 1,
+        "sea_art_a02": 15
+      },
+      "visibleMultiMeshInstancesByBucket": {
+        "coast_stream": 311,
+        "coastal_town": 599,
+        "cottage_outdoors": 1587,
+        "g25_sea_life": 20,
+        "g26_reef_habitat": 58,
+        "sea_art_a02": 390
+      },
+      "visibleMultiMeshesByBucket": {
+        "coast_stream": 46,
+        "coastal_town": 1,
+        "cottage_outdoors": 12,
+        "g25_sea_life": 1,
+        "g26_reef_habitat": 5,
+        "sea_art_a02": 12
+      }
+    }
+  },
+  "tag": "final_s2b",
+  "waveContractSync": {
+    "clockDiffS": 0.0,
+    "fftBoatZoneDampContract": "smoothstep(2.4, 6.4, dist_to_dry_hull_m)",
+    "fftNearshoreDampContract": "smoothstep(0.65, 3.4, depth_m)",
+    "maxAbsErrM": 0.0,
+    "meanAbsErrM": 0.0,
+    "probes": [
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.0045,
+        "contractHeightM": 0.0045,
+        "probe": "nearshore",
+        "xz": [
+          14.0,
+          2.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.0545,
+        "contractHeightM": 0.0545,
+        "probe": "shallow_reef",
+        "xz": [
+          24.0,
+          4.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": -0.016,
+        "contractHeightM": -0.016,
+        "probe": "offshore_open",
+        "xz": [
+          95.0,
+          -8.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.0095,
+        "contractHeightM": 0.0095,
+        "probe": "boat_bow",
+        "xz": [
+          18.86,
+          -23.8
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.108,
+        "contractHeightM": 0.108,
+        "probe": "boat_stern",
+        "xz": [
+          15.66,
+          -23.8
+        ]
+      }
+    ]
+  },
+  "weatherAndLifecycle": {
+    "deltaResourceCount": 0,
+    "deltaVramMiB": 13.3,
+    "postResourceCount": 2133,
+    "postVramMiB": 2385.6,
+    "preResourceCount": 2133,
+    "preVramMiB": 2372.3,
+    "weatherDiagnostics": {
+      "day": {
+        "cascades": 2,
+        "contract": {
+          "fftActive": true,
+          "fftCascades": 2,
+          "fftMapSize": 128,
+          "fftUpdateHz": 30.0,
+          "storm": 0.0,
+          "surfaceClock": 30.777,
+          "swell": 0.92,
+          "waterlineY": 0.034,
+          "wind": [
+            -0.55,
+            0.22
+          ]
+        },
+        "dispatchCount": 1479,
+        "fftEnabled": true,
+        "mapSize": 128,
+        "pausedByVisibility": false,
+        "updateHz": 30.0,
+        "weather": "day"
+      },
+      "night": {
+        "cascades": 2,
+        "contract": {
+          "fftActive": true,
+          "fftCascades": 2,
+          "fftMapSize": 128,
+          "fftUpdateHz": 30.0,
+          "storm": 1.0,
+          "surfaceClock": 29.964,
+          "swell": 1.48,
+          "waterlineY": 0.034,
+          "wind": [
+            -1.25,
+            0.52
+          ]
+        },
+        "dispatchCount": 1443,
+        "fftEnabled": true,
+        "mapSize": 128,
+        "pausedByVisibility": false,
+        "updateHz": 30.0,
+        "weather": "night"
+      },
+      "overcast": {
+        "cascades": 2,
+        "contract": {
+          "fftActive": true,
+          "fftCascades": 2,
+          "fftMapSize": 128,
+          "fftUpdateHz": 30.0,
+          "storm": 0.48,
+          "surfaceClock": 29.155,
+          "swell": 1.18,
+          "waterlineY": 0.034,
+          "wind": [
+            -0.85,
+            0.34
+          ]
+        },
+        "dispatchCount": 1403,
+        "fftEnabled": true,
+        "mapSize": 128,
+        "pausedByVisibility": false,
+        "updateHz": 30.0,
+        "weather": "overcast"
+      }
+    }
+  }
+}

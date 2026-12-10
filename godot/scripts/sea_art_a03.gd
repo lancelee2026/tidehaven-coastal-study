@@ -22,6 +22,7 @@ class_name SeaArtA03
 
 const WRECK_PACK_PATH := "res://assets/reef/wreck_assets_a03_cc0.glb"
 const SPRAY_SHADER_PATH := "res://shaders/surf_spray_a03.gdshader"
+const S2B_SPLASH_SHADER_PATH := "res://shaders/rock_splash_s2b.gdshader"
 const WRECK_PROP_SHADER_PATH := "res://shaders/wreck_barnacle_prop_a03.gdshader"
 const BOAT_HULL_SHADER_PATH := "res://shaders/boat_hull_a03.gdshader"
 const FOCUS_ATLAS_PATH := "res://assets/reef/wave-focus.webp"
@@ -225,7 +226,8 @@ func _setup_slice_a_surf_and_spray() -> void:
 		summary["surfShaderEnabled"] = true
 		summary["coveWaterlineRocksBound"] = rock_vec4s.size()
 
-	var spray_shader := load(SPRAY_SHADER_PATH) as Shader
+	var use_s2b_ballistic: bool = (world_loader != null and bool(world_loader.get("ocean_s2b_enabled")))
+	var spray_shader := load(S2B_SPLASH_SHADER_PATH if use_s2b_ballistic else SPRAY_SHADER_PATH) as Shader
 	if spray_shader == null:
 		return
 	_spray_mat = ShaderMaterial.new()
@@ -234,46 +236,80 @@ func _setup_slice_a_surf_and_spray() -> void:
 	_spray_mat.set_shader_parameter("storm", 0.0)
 	_spray_mat.set_shader_parameter("solar_weight", _solar)
 
-	# 1 single MultiMeshInstance3D draw call of subtle misty spray wisps around primary cove waterline rocks
-	var wisps_per_rock := 4
-	var anchor_count := mini(7, rock_vec4s.size())
-	var total_wisps := anchor_count * wisps_per_rock
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.0, 1.0)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
 	mm.mesh = quad
-	mm.instance_count = total_wisps
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3092026
+	var anchor_count := mini(7, rock_vec4s.size())
 	var idx := 0
-	for ri in range(anchor_count):
-		var rk := rock_vec4s[ri]
-		var rx := rk.x; var rz := rk.y; var rad := rk.z; var ph := rk.w
-		for wi in range(wisps_per_rock):
-			# Concentrate spray on seaward (+X) & flank sides of each boulder
-			var ang := rng.randf_range(-1.25, 1.25)
-			var wx := rx + cos(ang) * rad * rng.randf_range(0.86, 1.08)
-			var wz := rz + sin(ang) * rad * rng.randf_range(0.86, 1.08)
-			var wy := WATERLINE_Y + rng.randf_range(0.06, 0.18)
-			mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, Vector3(wx, wy, wz)))
-			var rise_h := rng.randf_range(0.38, 0.78)
-			var spread := rng.randf_range(0.52, 0.96)
-			var seed_v := rng.randf()
-			mm.set_instance_custom_data(idx, Color(ph + rng.randf_range(-0.22, 0.22), rise_h, spread, seed_v))
-			idx += 1
+	if use_s2b_ballistic:
+		# TE-OCEAN-ENERGY-01 S2-B B3: Wave-contact-triggered ballistic droplets & water curtains (1 single draw call)
+		mm.use_colors = true
+		var droplets_per_rock := 18
+		var total_particles := anchor_count * droplets_per_rock
+		mm.instance_count = total_particles
+		for ri in range(anchor_count):
+			var rk := rock_vec4s[ri]
+			var rx := rk.x; var rz := rk.y; var rad := rk.z
+			# Stagger strike phase by real incoming wave propagation across each boulder XZ
+			var wave_phase := rx * 0.366 - rz * 0.092 + float(ri) * 1.17
+			for di in range(droplets_per_rock):
+				var is_curtain := 1.0 if di < 3 else 0.0
+				# Strike concentrates on seaward (+X) & flank arc of each waterline boulder
+				var ang := rng.randf_range(-1.18, 1.18)
+				var wx := rx + cos(ang) * rad * rng.randf_range(0.84, 1.06)
+				var wz := rz + sin(ang) * rad * rng.randf_range(0.84, 1.06)
+				var wy := WATERLINE_Y + rng.randf_range(0.04, 0.16)
+				mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, Vector3(wx, wy, wz)))
+				var vy := rng.randf_range(2.2, 3.3) if is_curtain > 0.5 else rng.randf_range(2.6, 4.7)
+				var vout := rng.randf_range(0.8, 1.55) if is_curtain > 0.5 else rng.randf_range(1.1, 2.45)
+				var seed_v := rng.randf()
+				mm.set_instance_custom_data(idx, Color(wave_phase, vy, vout, seed_v))
+				# Outward splash fan direction (biased upward/seaward & glancing off boulder flanks)
+				var splash_ang := ang + rng.randf_range(-0.45, 0.45)
+				var dx := cos(splash_ang)
+				var dz := sin(splash_ang)
+				var sz := rng.randf_range(0.24, 0.42) if is_curtain > 0.5 else rng.randf_range(0.055, 0.125)
+				mm.set_instance_color(idx, Color(dx * 0.5 + 0.5, dz * 0.5 + 0.5, sz, is_curtain))
+				idx += 1
+		summary["rockSplashMode"] = "S2B_BALLISTIC_DROPLETS"
+		summary["rockSprayWisps"] = total_particles
+	else:
+		# Legacy A03 fallback when --no-ocean-s2b
+		var wisps_per_rock := 4
+		var total_wisps := anchor_count * wisps_per_rock
+		mm.instance_count = total_wisps
+		for ri in range(anchor_count):
+			var rk := rock_vec4s[ri]
+			var rx := rk.x; var rz := rk.y; var rad := rk.z; var ph := rk.w
+			for wi in range(wisps_per_rock):
+				var ang := rng.randf_range(-1.25, 1.25)
+				var wx := rx + cos(ang) * rad * rng.randf_range(0.86, 1.08)
+				var wz := rz + sin(ang) * rad * rng.randf_range(0.86, 1.08)
+				var wy := WATERLINE_Y + rng.randf_range(0.06, 0.18)
+				mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, Vector3(wx, wy, wz)))
+				var rise_h := rng.randf_range(0.38, 0.78)
+				var spread := rng.randf_range(0.52, 0.96)
+				var seed_v := rng.randf()
+				mm.set_instance_custom_data(idx, Color(ph + rng.randf_range(-0.22, 0.22), rise_h, spread, seed_v))
+				idx += 1
+		summary["rockSplashMode"] = "A03_LEGACY_WISPS"
+		summary["rockSprayWisps"] = total_wisps
 
 	_spray_mmi = MultiMeshInstance3D.new()
-	_spray_mmi.name = "A03CoveRockSpray"
+	_spray_mmi.name = "S2BRockBallisticSplash" if use_s2b_ballistic else "A03CoveRockSpray"
 	_spray_mmi.multimesh = mm
 	_spray_mmi.material_override = _spray_mat
 	_spray_mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_spray_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_spray_mmi.custom_aabb = AABB(Vector3(-2.0, -2.0, -12.0), Vector3(24.0, 8.0, 38.0))
+	_spray_mmi.visibility_range_end = 56.0 if use_s2b_ballistic else 72.0
+	_spray_mmi.custom_aabb = AABB(Vector3(-2.0, -2.0, -14.0), Vector3(26.0, 10.0, 42.0))
 	add_child(_spray_mmi)
-	summary["rockSprayWisps"] = total_wisps
 
 
 func _setup_slice_a_audio() -> void:

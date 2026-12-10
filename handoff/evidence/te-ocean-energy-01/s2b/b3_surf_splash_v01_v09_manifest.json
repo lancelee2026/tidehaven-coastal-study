@@ -1,0 +1,97 @@
+{
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/tidehaven_fullstack.OHnt8x/slot.json",
+      "--s2b-mode",
+      "v01-v09-stills",
+      "--s2b-tag",
+      "b3_surf_splash"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/tidehaven_fullstack.OHnt8x/slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "status": "CAPTURED_V01_TO_V09",
+  "tag": "b3_surf_splash"
+}

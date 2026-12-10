@@ -212,7 +212,9 @@ void fragment() {
 	float base_light = mix(0.96, mix(0.80, 0.84, uw_rock_w), a01_uw_out * sub_w);
 	float contrast = mix(0.0, mix(mix(0.86, 1.32, a01_uw_out), mix(0.73, 1.05, a01_uw_out), uw_rock_w), sub_w);
 
-	ALBEDO = base_albedo * trans * (base_light + focus * contrast);
+	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	ALBEDO = base_albedo * trans * mix(vec3(1.0), reef_s2b_view_attenuation(world_point, cam_w), sub_w) * (base_light + focus * contrast);
+	EMISSION = reef_s2b_column_inscatter(world_point, cam_w) * sub_w;
 	ROUGHNESS = mix(dry_rough, uw_rough, sub_w);
 	SPECULAR = mix(mix(0.30, mix(0.45, 0.64, a01_art_weight), wet), 0.24, sub_w);
 }

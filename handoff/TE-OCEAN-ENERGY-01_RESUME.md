@@ -335,3 +335,86 @@
   2. **撤销“已证实剩余热负载源于全屏着色/GI/FSR2”断言**：在 Godot 4.7.2 Metal 缺少硬件 GPU 计时器（`GPU_TIME = NOT_AVAILABLE`）且未做全屏/GI/FSR2 持续功耗对照的情况下，**剩余持续热负载根因尚未充分证实（`REMAINING_HEAT_CAUSE_UNPROVEN`）**。
   3. **如实保留全部 P95 超线点**：本次真全栈 `AC_CHARGING` 持续测试中如实保留 E01 M10 `24.13 ms` 与 E02 M05/M09/M10 `23.36 / 23.48 / 24.66 ms`（并保留上轮作废 G18 样本曾出现 M07 `23.025 ms` 的审计记录）；VRAM 统一使用 **`MiB`**；所有含 G30 试用猫的雨夜截屏严格留存于本地私有目录 `handoff/g30_trial_evidence/`，零进入公开仓。
   4. **对 S2-B 余量的修正估计**：真全栈下 S2-A 在浅礁水下实际净回收约 **~103 Draw Calls（`-21.2%`）与 ~330k 三角面（`-23.0%`）**，在雨夜小屋净回收约 **~320 Draw Calls（`-22.7%`）、~956k 三角面（`-30.8%`）与 `+3.90 FPS`**；持续 10 min 在 `AC_CHARGING` 下仍出现 `fair` 与尾段 P95 轻微越过 `23.012 ms`，S2-B 接入新海洋须严格控制新增开销并在 `AC_FULL` 同供电条件下由独立 L3 QA 复验。
+
+---
+
+## 11. TE-OCEAN-ENERGY-01 · S2-B：新一代统一海洋生产开发交接（锁定源码 `02e0da4b`）
+
+### 11.1 六项门禁、检查点与工作区状态
+
+- **`DEV_GATE: PASS（S2-B B0–B4 实际可玩统一海洋、动态证据与全栈持续性能自测完成；不等于独立 L3 QA 或负责人主观 8/10 签收）`**
+- **`QA_LEVEL: L3`**（涉及公共波面、时钟、船浮力、水线与海洋着色器契约；仅授权开发及开发自测）
+- **`QA_STATUS: NOT_RUN / WAITING_INDEPENDENT_QA`**（等待总控外审后在独立窗口执行 L3 QA 与第二次公开快照）
+- **`ENGINEERING_GATE: READY_FOR_REVIEW`**
+- **`PRODUCT_GATE: HOLD`**（负责人实机试玩、主观 8/10 海洋评分、人工音画、Windows 与原生分辨率均保持 `NOT_RUN`）
+- **`PRODUCTION_GATE: HOLD`**（严禁自行启动独立 QA、CORE-01、G31、G34、A04、资产采购或切换默认 G18 世界）
+- **`WORKSPACE_GATE: PASS`**（唯一正式生产工作树 `HS09-TE-G20`，共享 `.git`：`HS09-T01.6/.git`，`WORKTREES = 3`，零新增 worktree，零整仓复制，零 reset）
+
+| 检核项 | 实际值 |
+|---|---|
+| 接管基线（S2-A） | 本地 HEAD `644b1aa667a032da7749cbd5137d65166e4c0ff6` / 生产源码 `ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2` / 公开快照 `b48f9cb938b54ed2ec1b9548cd134cd23ea7e98d` |
+| 本轮分支 | `te-ocean-energy/s2b-ocean` |
+| 增量生产检查点谱系 | **B0** `3ce9fb8`（`AGENTS.md` Runtime Manifest 永久纪律 + `run_fullstack.sh` + `s2b_ocean_runner.gd`）→ **B1** `9361c3c`（独立可回退 `bluetime` 水体光学）→ **B2** `790e0f0`（`OceanWaveContract` + MIT FFT `128×128 / 2c / 30 Hz`）→ **B3** `02e0da4`（远海 Jacobian 白浪 + 斜坡蕾丝岸线 + 弹道礁石飞溅 + 实时波高水线） |
+| **锁定最终生产源码 SHA** | **`02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa`**（`git diff 02e0da4b -- godot/` = **`0` 行**） |
+| 一键回退参数 | `--no-ocean-s2b`（已实证 `rollbackClean = true`，`ocean_s2b == null`，`s2b_optics_weight = 0.0`，`s2b_fft_weight = 0.0`，礁石飞溅回归 `A03_LEGACY_WISPS`） |
+| 许可与资产合规 | `godot/assets/ocean/LICENSES.md` 完整保留 Ethan Truong (`GodotOceanWaves@a171446f8174348895aaafc426576c26261058b9`, MIT) 与 Takuya Okahisa (OTFFT, MIT) 声明；严格未导入 `ocean_loop.wav`/`wind_loop.wav`/`sea_spray.png`/`skybox.png`/`imgui-godot`；G30 试用猫资产仅留本地、零入公开发布 |
+
+### 11.2 方案选型与核心工程实现（采用方案 A：`128×128 / 2 级联 / 30 Hz`）
+
+1. **选型决策**：成功落地**方案 A（`bluetime@72c124f` 水体光学 + `GodotOceanWaves@a171446f` MIT GPU FFT 核心 + 共享低频解析基座契约）**。经 M4 Air 真全栈实测，`128×128 / 2 级联 / 30 Hz` 已呈现真实 3D 远海涌浪、波谷自阴影与波峰透光，且 VRAM 仅 `+1.5 MiB`、海面漂浮 `P95 = 18.59 ms`、10 min 持续运行全程无超线；依据执行令第 5.2 节（仅当画质显著收益且能效有余量才升 256×256 3c），将 `128×128 / 2 级联 / 30 Hz` 锁定为生产默认以保护无风扇 MacBook Air M4 持续热余量，同时保留 `--ocean-s2b-256` 可选试验开关。
+2. **B0 唯一全栈启动器与 Runtime Manifest 硬校验**：新增 `tools/godot/ocean_energy_s1/run_fullstack.sh`（bash/zsh 原生数组 `"${FULL_FLAGS[@]}"` 防参数折叠）与 `s2b_ocean_runner.gd` 采样前自动硬校验（缺关键开关/错分辨率/错 `upsampling`/缺核心节点即 `exit 2` 拒绝采样），并合入 `AGENTS.md` 作为永久纪律。负样本拒绝（`manifest_fail_b0_neg.json`, `RC=2`）与正样本通过（`b0_manifest_pass_b0_pos.json`, `RC=0`）均已验证。
+3. **B1 恢复 `bluetime@72c124f` 水体光学（独立检查点 `9361c3c`）**：
+   - `coastal_ocean.gdshader` 接入 Godot 4.7 Metal Reverse-Z `hint_depth_texture` + `hint_screen_texture` 前景防渗漏海床折射、全海域 Beer-Lambert 光谱吸收、波面自阴影与波峰翡翠透光、云天同步反射、波面连续弯月水线；
+   - `reef_optics.gdshaderinc` / `reef_substrate.gdshader` / `coast_surface.gdshader` 接入 `bluetime` 波长选择性水柱距离衰减与定向散射，严格以 `1 - smoothstep(12, 22, depth)` 与晴天门控保护 26 m 深水沉船与夜手电契约，彻底消除水下“陆地模型感”；
+   - 水下仰视改用 `textureLod` 低/中频抗混叠波法线与 `bluetime` Snell 窗 + TIR，彻底根除仰视点阵/方格观感。
+4. **B2 单一权威 `OceanWaveContract` 与 MIT GPU FFT 核心（检查点 `790e0f0`）**：
+   - `ocean_wave_contract.gd` 统一提供时钟、水线与 5 波低频基座，由 `coastal_boat.gd`、`reef_water.gd` 与 `coastal_ocean.gdshader` 1:1 共享（`waveContractSync` 5 测点误差 **`0.000 m / 0.000 s`**）；
+   - `ocean_s2b.gd` + `ocean_fft/` 驱动纯 GPU `Texture2DArrayRD`（零 CPU 读回、零新增 RID 泄漏、室内深处自动暂停 compute 调度与 S2-A 协同），并升级渐进海岸-远海网格与 `depth_draw_always`（`render_priority = -3`）根除 3D 波峰自遮挡尖刺；近岸与 `dry_hull` 附近平滑衰减 FFT 垂直振幅保小艇 100% 干舱。
+5. **B3 远海白浪、斜坡蕾丝岸线与弹道礁石飞溅（锁定检查点 `02e0da4b`）**：
+   - 远海白浪由 FFT Jacobian 压缩 + 陡峰 + 风向拉丝驱动（晴天克制、雨夜活跃，零静止白点）；
+   - 岸线碎浪由真实海床梯度、水深与来波相位驱动不规则波舌与镂空蕾丝回流（清晰透出沙石），并将礁岩泡沫改为向海面非对称撞击扩散（消除圆形套环与糊带）；
+   - `rock_splash_s2b.gdshader` + `sea_art_a03.gd` 以单 MultiMesh（126 实例、`visibility_range_end = 56 m`）实现各礁岩按真实波传播相位错峰触发的弹道水滴与破碎水幕（真实重力抛物起落、波间静默无持续雾团）。
+
+### 11.3 视觉、动态证据（`SEA-V01..V09`）与诚实局限
+
+全部公开图像与动态短片均以真实 `player.camera` 拍摄、严格零试用猫入镜（`final_s2b_v01_v09_manifest.json`）：
+
+- **晴天九机位实拍**：[V01 海面平视](screenshots/te-ocean-energy-01/s2b/final_s2b_V01_surface_day.jpg) · [V02 浅水斜俯](screenshots/te-ocean-energy-01/s2b/final_s2b_V02_shallow_day.jpg) · [V03 海底平视](screenshots/te-ocean-energy-01/s2b/final_s2b_V03_seabed_level_day.jpg) · [V04 海底俯视](screenshots/te-ocean-energy-01/s2b/final_s2b_V04_seabed_down_day.jpg) · [V05 海底仰视 Snell 窗](screenshots/te-ocean-energy-01/s2b/final_s2b_V05_seabed_up_snell_day.jpg) · [V06 水线弯月面](screenshots/te-ocean-energy-01/s2b/final_s2b_V06_waterline_meniscus_day.jpg) · [V07 岸线与礁石](screenshots/te-ocean-energy-01/s2b/final_s2b_V07_shore_rocks_day.jpg) · [V08 小艇水线干舱](screenshots/te-ocean-energy-01/s2b/final_s2b_V08_boat_waterline_day.jpg) · [V09 小屋窗景晴](screenshots/te-ocean-energy-01/s2b/final_s2b_V09_cottage_window_day.jpg)
+- **雨夜海景实拍（零猫）**：[V09 小屋窗景雨夜](screenshots/te-ocean-energy-01/s2b/final_s2b_V09_cottage_window_rain_night.jpg) · [V01 海面雨夜](screenshots/te-ocean-energy-01/s2b/final_s2b_V01_surface_rain_night.jpg)
+- **动态实机短片（720p H.264，无音轨，已如实标注）**：[V06 水线上下起伏 6.2 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V06_waterline.mp4) · [V07 岸浪推进回流与礁石飞溅 8.0 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V07_shore_splash.mp4)（波峰对比 [a](screenshots/te-ocean-energy-01/s2b/s2b_final_V07_splash_peak_a.jpg) / [b](screenshots/te-ocean-energy-01/s2b/s2b_final_V07_splash_peak_b.jpg)）· [V08 小艇摇荡与干舱 7.0 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V08_boat_buoyancy.mp4)
+- **诚实局限**：上述 MP4 均为无音轨视频序列；负责人主观 8/10 观感评分、现场试玩与听感保持 `NOT_RUN`；V07 弹道水滴粒子尺寸（`5.5–12.5 cm`）在中远景偏克制细密，后续可按负责人试玩意见微调显著度。
+
+### 11.4 真全栈性能、持续能效、同步与功能集成实测（相对 S2-A `b48f9cb9` 真全栈基线）
+
+测试条件：Apple MacBook Air M4 16 GB（无风扇），macOS 27.2.1，Godot 4.7.2 Forward+ Metal 4.0，`1920×1080` Medium + `FSR2 0.77`（内部分辨率 `1478×832`），`VSync = 1`，全栈 G12+G20–G30，锁定源码 `02e0da4b`：
+
+| 场景 | 时长 | Avg FPS（早→晚） | P50 (ms) | P95 (ms)（门禁 `<=23.012`） | Max (ms) / `>50ms` 帧 | Draw Calls | VRAM (MiB) | 资源漂移 | 宿主功率 / 热态与口径说明 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| **E01 雨夜小屋（S2-B）** | 10 min | **58.92 → 51.42** | 16.66 → 19.23 | **17.56 → 21.65（全 10 分钟 PASS）** | 1041.5（M01 1 帧）/ **M02–M10 0 帧** | 1,089 | **2,367.1 → 2,367.1** (`+0.0`) | `nodes 3585→3585`, `res 2133→2133` | 漏传 `--telem-out`（现已补 `--telemetry` 别名），E01 宿主 JSON `NOT_AVAILABLE`（如实披露，待 L3 QA 补采） |
+| *对照：S2-A 真全栈 E01* | 10 min | 56.80 → 51.16 | — | 17.67 → 24.13（M10 超线） | 114.3 / 0 个 >=1s | 1,089 | 2,321.6 | 零增长 | `AC_CHARGING`（与 `AC_FULL` `NOT_COMPARABLE`） |
+| **E02 浅礁水下（S2-B）** | 10 min | **59.70 → 57.26** | 16.67 → 17.31 | **17.92 → 19.85（全 10 分钟 PASS）** | 105.3 / 共 3 帧（M08:2, M10:1） | 360–404 | **2,342.7 → 2,342.7** (`+0.0`) | `nodes 3881→3881`, `res 2133→2133` | `AC_FULL` 111 样本：整机 `systemLoadApiW` **`23.13 → 19.63 W`**（非游戏独占）、`godotCpuPct 38.8→37.6%`、`pmsetThermWarn=false`、结束后直采 `/tmp/check_thermal=nominal`（注：脚本探测路径名差异致逐样 `thermalState=NOT_AVAILABLE`） |
+| *对照：S2-A 真全栈 E02* | 10 min | 59.20 → 51.62 | — | 18.16 → 24.66（M05/09/10 超线） | 116.5 / 0 个 >=1s | 360–407 | 2,305.3 | 零增长 | `AC_CHARGING`（`NOT_COMPARABLE`） |
+| **E03 海面漂浮（S2-B）** | 45 s | **57.20** | 17.46 | **18.59（PASS）** | **22.73 / 0 帧** | 446 | 2,342.5 | 零异常 | 对比 S2-A E03（`60.00 FPS / P95 17.38 ms / 448 DC`），完整 3D FFT+折射+白浪+飞溅仅 `+1.21 ms` P95、`-2` DC |
+| **E04 连续真实路线（S2-B）** | 30 s | **59.57** | 16.63 | **20.59（PASS）** | 55.57 / 1 帧（`0` 帧 >100ms） | 176 | 2,343.5 | 零异常 | 原生键鼠由干沙滩 `x=4.84` 连续走→入水→游→潜→上浮至 `x=80.28`（`75.4 m`） |
+
+- **功能、同步与保护全量集成核查（[final_s2b_b4_integration.json](evidence/te-ocean-energy-01/s2b/final_s2b_b4_integration.json) & [rollback_check_final_s2b.json](evidence/te-ocean-energy-01/s2b/rollback_check_final_s2b.json)）**：
+  - **波高与时钟同步**：`clockDiffS = 0.0`、`meanAbsErrM = 0.0`、`maxAbsErrM = 0.0`（nearshore / shallow_reef / offshore_open / boat_bow / boat_stern 5 测点全 `0.0 m`）；
+  - **真实键鼠水陆通行**：`modesSeen = [0, 1, 2, 1]`（`LAND → SURFACE_SWIM → SUBMERGED → SURFACE_SWIM`），`distanceTraveledX = +16.68 m`，`reachedSubmerged = true`，`surfacedCleanly = true`；
+  - **小艇与存档契约**：`boarded = true`、`dryHullActive = true`、实测波浪摇荡 `heaveSamplesM = [-0.005..+0.067 m]`、离船入水（`"已入水 · 上浮并面向船体可返回"`）→下潜（`y=-0.96 m`）→上浮返**同一条船**（`canReboardSameBoat = true`, `reboardedSameBoat = true`）、32 件货仓存取（`shell_scallop` stow/take 均 `true`）与 `validate_snapshot = true` 全通；
+  - **S2-A 兼容性与资产保护**：水下生态 68/68 MultiMesh 与小艇完整保留；真实地面夜间镇区 `(-16.0, 2.5, -195.0)` `submerged = false`、`energyFarTownCull = false`、`7` 盏灯 / `2` 投影灯恢复；雨夜小屋 `hearthEnabled = true`、`5` 投影灯、冻结 G30 成熟猫（`catMatureBodyActive = true`, `51` 动作）零退化；4 天气切换 `deltaResourceCount = 0`；`--no-ocean-s2b` 回退 `rollbackClean = true`。
+  - **测量诚实披露**：`GPU_TIME = NOT_AVAILABLE`（Godot 4.7.2 Metal API 恒返 `0.0`）；SoC 绝对温度与环境室温 `NOT_AVAILABLE`；OS 功率为整机总负载非游戏独占；E01/E02 与 S2-A `AC_CHARGING` 历史数据因供电模式不同标记 `NOT_COMPARABLE`。
+
+### 11.5 本地试玩、复现与一键回退命令
+
+```bash
+cd "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20"
+
+# 1. 推荐本地交互试玩（唯一规范全栈入口，1080p Medium FSR2 0.77 + S2-B MIT FFT 128x128 2c 30Hz）
+bash tools/godot/ocean_energy_s1/run_fullstack.sh
+
+# 2. 一键回退至 S2-A 旧海洋（即时关闭 S2-B 光学/FFT/弹道飞溅）
+bash tools/godot/ocean_energy_s1/run_fullstack.sh -- --no-ocean-s2b
+
+# 3. 复现 S2-B B4 功能/同步集成自测
+bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner ../tools/godot/ocean_energy_s1/s2b_ocean_runner.gd -- --s2b-mode b4-integration --s2b-tag verify
+```

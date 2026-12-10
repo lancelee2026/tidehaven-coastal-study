@@ -1,0 +1,97 @@
+{
+  "errors": [
+    "MISSING_REQUIRED_FLAG:g12SpaceEnabled",
+    "MISSING_REQUIRED_FLAG:g20Coast",
+    "MISSING_REQUIRED_FLAG:g22Boating",
+    "MISSING_REQUIRED_FLAG:g23Town",
+    "MISSING_REQUIRED_FLAG:g23R01",
+    "MISSING_REQUIRED_FLAG:g24CoastLife",
+    "MISSING_REQUIRED_FLAG:g25SeaLife",
+    "MISSING_REQUIRED_FLAG:g26ReefHabitat",
+    "MISSING_REQUIRED_FLAG:g27Dive",
+    "MISSING_REQUIRED_FLAG:g28Wreck",
+    "MISSING_REQUIRED_FLAG:seaArtA01",
+    "MISSING_REQUIRED_FLAG:seaArtA02",
+    "MISSING_REQUIRED_FLAG:seaArtA03",
+    "MISSING_REQUIRED_FLAG:g29Bicycle",
+    "MISSING_REQUIRED_FLAG:g30Cat",
+    "INVALID_UPSAMPLING:expected_fsr2_0.77_got_1.0",
+    "UNISOLATED_SAVE_SLOT:user://tidehaven_save_v2.json",
+    "INVALID_WORLD_ROOTS:town/reef/stream_missing",
+    "MISSING_ECOLOGY_OR_BOAT_ROOTS"
+  ],
+  "mode": "manifest-check",
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": false,
+    "cmdlineUserArgs": [
+      "--g30-cat-companion",
+      "--s2b-mode",
+      "manifest-check",
+      "--s2b-tag",
+      "b0_neg"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": false,
+    "g20Coast": false,
+    "g22Boating": false,
+    "g23R01": false,
+    "g23Town": false,
+    "g24CoastLife": false,
+    "g25SeaLife": false,
+    "g26ReefHabitat": false,
+    "g27Dive": false,
+    "g28Wreck": false,
+    "g29Bicycle": false,
+    "g30Cat": false,
+    "internalRenderResolution": [
+      1920,
+      1080
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": false,
+    "seaArtA02": false,
+    "seaArtA03": false,
+    "sessionPath": "user://tidehaven_save_v2.json",
+    "upsamplingEnabled": false,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 0,
+    "viewportScaling3dScale": 1.0,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": false,
+      "a03NodePresent": false,
+      "appCurrentWorld": "town",
+      "boatNodePresent": false,
+      "g20StreamPresent": false,
+      "g25NodePresent": false,
+      "g26NodePresent": false,
+      "oceanS2bMode": "LEGACY",
+      "oceanS2bPresent": false,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "status": "MANIFEST_FAIL_FAST_REJECTED",
+  "tag": "b0_neg"
+}

@@ -203,8 +203,12 @@ func physics_step(player: PlayerController, delta: float, blocked: bool) -> void
 	elif hull != null and not riding and distance >= RELEASE_RADIUS:
 		_release()
 
-	_surface_clock = fmod(_surface_clock + delta, 3600.0)
-	ocean.set_shader_parameter("boat_wave_clock", _surface_clock)
+	var s2b_contract = worlds.ocean_s2b.contract if (worlds != null and worlds.ocean_s2b != null and is_instance_valid(worlds.ocean_s2b)) else null
+	if s2b_contract != null:
+		_surface_clock = s2b_contract.surface_clock
+	else:
+		_surface_clock = fmod(_surface_clock + delta, 3600.0)
+		ocean.set_shader_parameter("boat_wave_clock", _surface_clock)
 	if hull == null:
 		return
 	if riding:
@@ -290,6 +294,8 @@ func _navigation_block(point: Vector3, heading: float) -> String:
 	return ""
 
 func _wave(at: Vector3, wind: Vector2, swell: float) -> float:
+	if worlds != null and worlds.ocean_s2b != null and is_instance_valid(worlds.ocean_s2b) and worlds.ocean_s2b.contract != null:
+		return worlds.ocean_s2b.contract.sample_base_wave(at.x, at.z)
 	var along := (wind + Vector2(0.0001, 0.0)).normalized()
 	var across := Vector2(-along.y, along.x)
 	var dirs := WAVE_DIRECTIONS + [(along + 0.41 * across).normalized(), (along - 0.63 * across).normalized()]

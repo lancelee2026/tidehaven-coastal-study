@@ -1,22 +1,129 @@
 {
-  "task": "TE-OCEAN-ENERGY-01-S2-A",
-  "revision": "TE-OCEAN-ENERGY-01-S2-A-PF2.0-L2-DEV-HANDOFF",
+  "task": "TE-OCEAN-ENERGY-01-S2-B",
+  "revision": "TE-OCEAN-ENERGY-01-S2-B-PF2.0-L3-DEV-HANDOFF",
   "status": "READY_FOR_REVIEW",
-  "role": "public_engine_energy_optimization_s2a",
+  "role": "unified_ocean_production_s2b",
   "productionGate": "HOLD",
-  "branch": "te-ocean-energy/s2a-energy",
-  "sourceCommit": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
+  "branch": "te-ocean-energy/s2b-ocean",
+  "sourceCommit": "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
   "srcDiffLines": 0,
-  "s2aSourceCommits": [
-    "11ed57678478a2276d236bd5e30a437ef9a0d2f0",
-    "d57c446b99c4e98b30902975675a66a944a4d4db",
-    "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2"
+  "s2bSourceCommits": [
+    "3ce9fb8",
+    "9361c3c",
+    "790e0f0",
+    "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa"
   ],
-  "priorLockedProductionSource": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
-  "baselineLocal": "5caf5e0603414278e1befefebd207802a3afdb54",
-  "baselineProductionSource": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
-  "baselinePublicSnapshot": "9b245e784cb9d288507a82d38edac2682ec8e930",
+  "priorLockedProductionSource": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
+  "baselineLocal": "644b1aa667a032da7749cbd5137d65166e4c0ff6",
+  "baselineProductionSource": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
+  "baselinePublicSnapshot": "b48f9cb938b54ed2ec1b9548cd134cd23ea7e98d",
   "resume": "handoff/TE-OCEAN-ENERGY-01_RESUME.md",
+  "teOceanEnergy01S2B": {
+    "stage": "S2-B_DEV_AND_SELF_TEST_ONLY",
+    "devGate": "PASS",
+    "qaLevel": "L3",
+    "qaStatus": "NOT_RUN_WAITING_INDEPENDENT_QA",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "independentQaStarted": false,
+    "sourceCommitLocked": "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
+    "selectedArchitecture": "OPTION_A_BLUETIME_OPTICS_PLUS_MIT_FFT_128x128_2C_30HZ_PLUS_SHARED_WAVE_CONTRACT",
+    "rollbackFlag": "--no-ocean-s2b",
+    "optionalHighTierFlag": "--ocean-s2b-256",
+    "licenseCompliance": {
+      "licenseNoticePath": "godot/assets/ocean/LICENSES.md",
+      "upstreamCommit": "2Retr0/GodotOceanWaves@a171446f8174348895aaafc426576c26261058b9",
+      "excludedUnlicensedAssets": ["ocean_loop.wav", "wind_loop.wav", "sea_spray.png", "skybox.png", "addons/imgui-godot"],
+      "trialCatExcludedFromPublicMedia": true
+    },
+    "b0ManifestGate": {
+      "negativeRejectedRc2": "handoff/evidence/te-ocean-energy-01/s2b/manifest_fail_b0_neg.json",
+      "positiveFullStackPass": "handoff/evidence/te-ocean-energy-01/s2b/b0_manifest_pass_b0_pos.json"
+    },
+    "waveContractSync": {
+      "clockDiffS": 0.0,
+      "meanAbsErrM": 0.0,
+      "maxAbsErrM": 0.0,
+      "probes": 5,
+      "evidence": "handoff/evidence/te-ocean-energy-01/s2b/final_s2b_b4_integration.json"
+    },
+    "sustainedFullStackBenchmarks": {
+      "e01RainNight10m": {
+        "earlyFps": 59.22,
+        "lateFps": 51.52,
+        "m01Fps": 58.92,
+        "m10Fps": 51.42,
+        "p95RangeMs": "17.56-21.65",
+        "all10MinBelow23_012ms": true,
+        "gt50msM02toM10": 0,
+        "drawCalls": 1089,
+        "vramMiBStartEnd": [2367.1, 2367.1],
+        "resourceDrift": 0,
+        "hostTelemetryStatus": "NOT_AVAILABLE_OMITTED_FLAG_DISCLOSED",
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e01_rain_night_10m_final_s2b.json"
+      },
+      "e02Underwater10m": {
+        "m01Fps": 59.7,
+        "m10Fps": 57.26,
+        "late2MinFps": 57.32,
+        "p95RangeMs": "17.92-19.85",
+        "all10MinBelow23_012ms": true,
+        "drawCallsRange": "360-404",
+        "vramMiBStartEnd": [2342.7, 2342.7],
+        "resourceDrift": 0,
+        "powerMode": "AC_FULL",
+        "systemLoadApiWStartEnd": [23.13, 19.63],
+        "pmsetThermWarn": false,
+        "post20mDirectThermalProbe": "nominal",
+        "perSampleThermalStateField": "NOT_AVAILABLE",
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b.json",
+        "hostTelemetry": "handoff/evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b_host.json"
+      },
+      "e03Float45s": {
+        "avgFps": 57.2,
+        "p50Ms": 17.464,
+        "p95Ms": 18.592,
+        "maxMs": 22.728,
+        "gt50ms": 0,
+        "drawCalls": 446,
+        "vramMiB": 2342.5,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e03_float_45s_final_s2b.json"
+      },
+      "e04Route30s": {
+        "avgFps": 59.57,
+        "p50Ms": 16.634,
+        "p95Ms": 20.591,
+        "maxMs": 55.567,
+        "gt100ms": 0,
+        "playerXRange": [4.84, 80.28],
+        "vramMiB": 2343.5,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e04_route_30s_final_s2b.json"
+      }
+    },
+    "integrationAndRollback": {
+      "realInputShoreSwimDiveReturnPass": true,
+      "boatBoardDryHullHeaveDiveReboardCargoSavePass": true,
+      "nightTownRealGroundRestorationPass": true,
+      "rainNightCottageAndFrozenG30CatProtected": true,
+      "weatherSwitchDeltaResources": 0,
+      "rollbackNoOceanS2bClean": true,
+      "subjectiveOwner8of10Target": "NOT_RUN",
+      "evidence": [
+        "handoff/evidence/te-ocean-energy-01/s2b/final_s2b_b4_integration.json",
+        "handoff/evidence/te-ocean-energy-01/s2b/rollback_check_final_s2b.json"
+      ]
+    },
+    "visualAndDynamicEvidence": {
+      "stillsManifest": "handoff/evidence/te-ocean-energy-01/s2b/final_s2b_v01_v09_manifest.json",
+      "dynamicClipsNoAudio": [
+        "handoff/screenshots/te-ocean-energy-01/s2b/s2b_dyn_V06_waterline.mp4",
+        "handoff/screenshots/te-ocean-energy-01/s2b/s2b_dyn_V07_shore_splash.mp4",
+        "handoff/screenshots/te-ocean-energy-01/s2b/s2b_dyn_V08_boat_buoyancy.mp4"
+      ]
+    }
+  },
   "teOceanEnergy01S2A": {
     "stage": "S2-A_ONLY",
     "devGate": "PASS_BOUNDED_OPTIMIZATION_SUSTAINED_THERMAL_PARTIAL",

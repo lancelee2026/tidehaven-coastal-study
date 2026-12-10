@@ -85,9 +85,11 @@ void fragment() {
 		}
 	}
 	// Native lights still supply the light energy and cast the rock shadows.
+	vec3 cam_w = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	float base_light = mix(0.96, stone ? 0.84 : 0.80, a01_uw);
 	float contrast = recovered_optics ? (stone ? mix(0.73, 1.05, a01_uw) : mix(0.86, 1.32, a01_uw)) : 0.0;
-	ALBEDO = base * reef_water_transmission(world_point) * (base_light + focus * contrast);
+	ALBEDO = base * reef_water_transmission(world_point) * reef_s2b_view_attenuation(world_point, cam_w) * (base_light + focus * contrast);
+	EMISSION = reef_s2b_column_inscatter(world_point, cam_w);
 	ROUGHNESS = roughness;
 	SPECULAR = 0.24;
 }

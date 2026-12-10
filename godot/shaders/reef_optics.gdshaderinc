@@ -67,3 +67,31 @@ vec3 reef_water_transmission(vec3 point) {
 	// not be attenuated by the full depth of the target a second time.
 	return mix(vec3(1.0), daylight, smoothstep(0.0, 0.25, solar_weight));
 }
+
+// S2-B B1: Wavelength-selective Beer-Lambert camera-to-surface attenuation (bluetime@72c124f engine.ts underwater())
+// Eliminates dry "land-model feel" underwater while preserving 26m deep wreck & night flashlight contracts.
+vec3 reef_s2b_view_attenuation(vec3 point, vec3 cam_pos) {
+	if (a01_art_weight < 0.001 || cam_pos.y >= waterline - 0.04 || point.y >= waterline) {
+		return vec3(1.0);
+	}
+	float depth = max(waterline - point.y, 0.0);
+	float shallow_gate = (1.0 - smoothstep(12.0, 22.0, depth)) * smoothstep(0.0, 0.25, solar_weight);
+	float view_d = length(point - cam_pos);
+	vec3 tr = exp(-view_d * vec3(0.072, 0.024, 0.013));
+	return mix(vec3(1.0), tr, a01_art_weight * shallow_gate);
+}
+
+vec3 reef_s2b_column_inscatter(vec3 point, vec3 cam_pos) {
+	if (a01_art_weight < 0.001 || cam_pos.y >= waterline - 0.04 || point.y >= waterline) {
+		return vec3(0.0);
+	}
+	float depth = max(waterline - point.y, 0.0);
+	float shallow_gate = (1.0 - smoothstep(12.0, 22.0, depth)) * smoothstep(0.0, 0.25, solar_weight);
+	vec3 ray = point - cam_pos;
+	float view_d = length(ray);
+	vec3 rdir = ray / max(view_d, 0.001);
+	float up = clamp(rdir.y * 0.5 + 0.5, 0.0, 1.0);
+	vec3 wl = mix(vec3(0.006, 0.055, 0.092), vec3(0.045, 0.26, 0.34), pow(up, 1.65));
+	float fade = 1.0 - exp(-view_d * 0.042);
+	return wl * fade * 0.38 * a01_art_weight * shallow_gate;
+}

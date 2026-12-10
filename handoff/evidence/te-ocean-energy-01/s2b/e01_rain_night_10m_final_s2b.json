@@ -1,0 +1,765 @@
+{
+  "abortReason": "",
+  "abortedEarly": false,
+  "activeAuditEnd": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 5.2,
+        "energy": 0.41,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.1,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.8,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 4.8,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 5.0,
+    "physicsProcessingNodes": 9.0,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4.0,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 11.0,
+    "visibleMeshInstances": 658.0,
+    "visibleMultiMeshInstances": 4918.0,
+    "visibleMultiMeshes": 39.0
+  },
+  "activeAuditStart": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 5.2,
+        "energy": 0.39,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.1,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.8,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 4.8,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 5.0,
+    "physicsProcessingNodes": 9.0,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4.0,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 11.0,
+    "visibleMeshInstances": 658.0,
+    "visibleMultiMeshInstances": 4918.0,
+    "visibleMultiMeshes": 39.0
+  },
+  "cameraType": "player.camera",
+  "completedMinutes": 10.0,
+  "earlyMin1_2AvgFps": 59.22,
+  "ecologyAuditStart": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": true,
+    "energyFarTownCull": true,
+    "energySubmergedCull": false,
+    "g25Visible": false,
+    "g26Visible": false,
+    "outdoorsA8Visible": true,
+    "visibleMeshesByBucket": {
+      "boat": 6.0,
+      "cat": 1.0,
+      "coast_stream": 37.0,
+      "coastal_town": 55.0,
+      "cottage_outdoors": 485.0,
+      "other": 58.0,
+      "reef_water": 1.0,
+      "sea_art_a02": 15.0
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 96.0,
+      "coastal_town": 599.0,
+      "cottage_outdoors": 3987.0,
+      "sea_art_a02": 110.0,
+      "sea_art_a03": 126.0
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 19.0,
+      "coastal_town": 1.0,
+      "cottage_outdoors": 13.0,
+      "sea_art_a02": 5.0,
+      "sea_art_a03": 1.0
+    }
+  },
+  "fpsDecayPct": 13.0,
+  "lateLast2MinAvgFps": 51.52,
+  "minutes": [
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 58.92,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.5,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 6.418,
+        "mean": 1.438,
+        "n": 3549.0,
+        "p50": 1.424,
+        "p95": 1.72,
+        "p99": 1.995
+      },
+      "frameMs": {
+        "max": 1041.537,
+        "mean": 16.974,
+        "n": 3548.0,
+        "p50": 16.655,
+        "p95": 17.557,
+        "p99": 18.272
+      },
+      "frameStdMs": 17.21,
+      "frames": 3548.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3549.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 1.0,
+      "longFramesGt100ms": 1.0,
+      "longFramesGt250ms": 1.0,
+      "longFramesGt50ms": 1.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 1.0,
+      "seconds": 60.22,
+      "spikeEventsGe100ms": [
+        {
+          "frameMs": 1041.5,
+          "tOffsetSec": 42.39
+        }
+      ],
+      "tag": "e01_rain10m_final_s2b_min_01",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 59.52,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.5,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 4.375,
+        "mean": 1.391,
+        "n": 3578.0,
+        "p50": 1.383,
+        "p95": 1.603,
+        "p99": 1.713
+      },
+      "frameMs": {
+        "max": 26.897,
+        "mean": 16.8,
+        "n": 3577.0,
+        "p50": 16.75,
+        "p95": 18.248,
+        "p99": 21.957
+      },
+      "frameStdMs": 1.44,
+      "frames": 3577.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3578.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 2.0,
+      "seconds": 60.1,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_02",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 56.8,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 2.23,
+        "mean": 1.437,
+        "n": 3410.0,
+        "p50": 1.427,
+        "p95": 1.66,
+        "p99": 1.838
+      },
+      "frameMs": {
+        "max": 21.901,
+        "mean": 17.608,
+        "n": 3409.0,
+        "p50": 17.478,
+        "p95": 19.144,
+        "p99": 20.429
+      },
+      "frameStdMs": 0.76,
+      "frames": 3409.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3410.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 3.0,
+      "seconds": 60.02,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_03",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 54.62,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 5.38,
+        "mean": 1.465,
+        "n": 3289.0,
+        "p50": 1.452,
+        "p95": 1.684,
+        "p99": 1.875
+      },
+      "frameMs": {
+        "max": 23.449,
+        "mean": 18.311,
+        "n": 3288.0,
+        "p50": 18.133,
+        "p95": 20.137,
+        "p99": 21.521
+      },
+      "frameStdMs": 0.86,
+      "frames": 3288.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3289.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 4.0,
+      "seconds": 60.2,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_04",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 53.52,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 4.686,
+        "mean": 1.471,
+        "n": 3216.0,
+        "p50": 1.463,
+        "p95": 1.687,
+        "p99": 1.929
+      },
+      "frameMs": {
+        "max": 25.291,
+        "mean": 18.686,
+        "n": 3215.0,
+        "p50": 18.486,
+        "p95": 20.776,
+        "p99": 22.447
+      },
+      "frameStdMs": 0.98,
+      "frames": 3215.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3216.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 5.0,
+      "seconds": 60.08,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_05",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 52.64,
+      "counters": {
+        "drawCalls": 1087.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2235001.0,
+        "renderObjects": 1154.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 2.864,
+        "mean": 1.488,
+        "n": 3166.0,
+        "p50": 1.478,
+        "p95": 1.726,
+        "p99": 1.987
+      },
+      "frameMs": {
+        "max": 23.937,
+        "mean": 19.0,
+        "n": 3165.0,
+        "p50": 18.824,
+        "p95": 20.919,
+        "p99": 22.609
+      },
+      "frameStdMs": 0.94,
+      "frames": 3165.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3166.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 6.0,
+      "seconds": 60.14,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_06",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 51.66,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 8.176,
+        "mean": 1.53,
+        "n": 3112.0,
+        "p50": 1.506,
+        "p95": 1.8,
+        "p99": 2.27
+      },
+      "frameMs": {
+        "max": 37.08,
+        "mean": 19.357,
+        "n": 3111.0,
+        "p50": 19.192,
+        "p95": 21.244,
+        "p99": 23.113
+      },
+      "frameStdMs": 1.05,
+      "frames": 3111.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3112.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 7.0,
+      "seconds": 60.22,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_07",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 52.16,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 2.563,
+        "mean": 1.531,
+        "n": 3136.0,
+        "p50": 1.514,
+        "p95": 1.789,
+        "p99": 2.148
+      },
+      "frameMs": {
+        "max": 24.218,
+        "mean": 19.17,
+        "n": 3135.0,
+        "p50": 18.984,
+        "p95": 21.123,
+        "p99": 22.731
+      },
+      "frameStdMs": 0.92,
+      "frames": 3135.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3136.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 8.0,
+      "seconds": 60.1,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_08",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 51.62,
+      "counters": {
+        "drawCalls": 1092.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280377.0,
+        "renderObjects": 1159.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 9.449,
+        "mean": 1.537,
+        "n": 3102.0,
+        "p50": 1.515,
+        "p95": 1.807,
+        "p99": 2.177
+      },
+      "frameMs": {
+        "max": 30.932,
+        "mean": 19.372,
+        "n": 3101.0,
+        "p50": 19.175,
+        "p95": 21.528,
+        "p99": 23.364
+      },
+      "frameStdMs": 1.05,
+      "frames": 3101.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3102.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 9.0,
+      "seconds": 60.08,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_09",
+      "vsyncMode": 1.0
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 51.42,
+      "counters": {
+        "drawCalls": 1089.0,
+        "loadedCoastChunks": 0.0,
+        "nodeCount": 3585.0,
+        "objectCount": 9104.0,
+        "primitives": 2280035.0,
+        "renderObjects": 1148.0,
+        "resourceCount": 2133.0,
+        "staticMemMiB": 287.6,
+        "vramMiB": 2367.1
+      },
+      "cpuRenderMs": {
+        "max": 3.608,
+        "mean": 1.513,
+        "n": 3097.0,
+        "p50": 1.5,
+        "p95": 1.75,
+        "p99": 2.046
+      },
+      "frameMs": {
+        "max": 27.411,
+        "mean": 19.445,
+        "n": 3096.0,
+        "p50": 19.231,
+        "p95": 21.65,
+        "p99": 23.018
+      },
+      "frameStdMs": 0.98,
+      "frames": 3096.0,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3097.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0.0,
+      "longFramesGt100ms": 0.0,
+      "longFramesGt250ms": 0.0,
+      "longFramesGt50ms": 0.0,
+      "maxFpsCap": 60.0,
+      "minuteIndex": 10.0,
+      "seconds": 60.2,
+      "spikeEventsGe100ms": [],
+      "tag": "e01_rain10m_final_s2b_min_10",
+      "vsyncMode": 1.0
+    }
+  ],
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/tidehaven_fullstack.hmdDHG/slot.json",
+      "--telemetry",
+      "handoff/evidence/te-ocean-energy-01/s2b/e01_rain_night_10m_final_s2b_host.json",
+      "--s2b-mode",
+      "e01-rain-10m",
+      "--s2b-tag",
+      "final_s2b",
+      "--s2a-tag",
+      "final_s2b"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/tidehaven_fullstack.hmdDHG/slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "scenario": "E01_RAIN_NIGHT_COTTAGE_10M",
+  "tag": "final_s2b"
+}

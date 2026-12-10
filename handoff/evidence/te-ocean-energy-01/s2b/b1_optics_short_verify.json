@@ -1,0 +1,378 @@
+{
+  "e01Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 5.2,
+        "energy": 0.48,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.1,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.8,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 4.8,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 5,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 11,
+    "visibleMeshInstances": 641,
+    "visibleMultiMeshInstances": 4820,
+    "visibleMultiMeshes": 39
+  },
+  "e01RainNight20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 59.84,
+    "counters": {
+      "drawCalls": 1087,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9627,
+      "primitives": 2151999,
+      "renderObjects": 1146,
+      "resourceCount": 2128,
+      "staticMemMiB": 292.8,
+      "vramMiB": 2367.5
+    },
+    "cpuRenderMs": {
+      "max": 2.582,
+      "mean": 1.446,
+      "n": 1209,
+      "p50": 1.439,
+      "p95": 1.745,
+      "p99": 1.951
+    },
+    "frameMs": {
+      "max": 26.583,
+      "mean": 16.713,
+      "n": 1208,
+      "p50": 16.674,
+      "p95": 17.632,
+      "p99": 18.572
+    },
+    "frameStdMs": 0.66,
+    "frames": 1208,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1209,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.18,
+    "spikeEventsGe100ms": [],
+    "tag": "b1_optics_e01_rain_20s",
+    "vsyncMode": 1
+  },
+  "e02Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 24.2,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.38,
+      -2.64,
+      4.16
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 709,
+    "visibleMultiMeshInstances": 827,
+    "visibleMultiMeshes": 68
+  },
+  "e02Ecology": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": false,
+    "energyFarTownCull": true,
+    "energySubmergedCull": true,
+    "g25Visible": true,
+    "g26Visible": true,
+    "outdoorsA8Visible": false,
+    "visibleMeshesByBucket": {
+      "boat": 6,
+      "cat": 1,
+      "coast_stream": 380,
+      "cottage_outdoors": 124,
+      "g25_sea_life": 28,
+      "g26_reef_habitat": 36,
+      "other": 118,
+      "reef_water": 1,
+      "sea_art_a02": 15
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 359,
+      "g25_sea_life": 20,
+      "g26_reef_habitat": 58,
+      "sea_art_a02": 390
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 50,
+      "g25_sea_life": 1,
+      "g26_reef_habitat": 5,
+      "sea_art_a02": 12
+    }
+  },
+  "e02Underwater20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 60.06,
+    "counters": {
+      "drawCalls": 383,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9617,
+      "primitives": 1103131,
+      "renderObjects": 491,
+      "resourceCount": 2128,
+      "staticMemMiB": 291.8,
+      "vramMiB": 2339.5
+    },
+    "cpuRenderMs": {
+      "max": 1.884,
+      "mean": 0.792,
+      "n": 1213,
+      "p50": 0.772,
+      "p95": 1.057,
+      "p99": 1.332
+    },
+    "frameMs": {
+      "max": 18.087,
+      "mean": 16.652,
+      "n": 1212,
+      "p50": 16.666,
+      "p95": 17.13,
+      "p99": 17.524
+    },
+    "frameStdMs": 0.5,
+    "frames": 1212,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1213,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.18,
+    "spikeEventsGe100ms": [],
+    "tag": "b1_optics_e02_uw_20s",
+    "vsyncMode": 1
+  },
+  "e03Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 22.5,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.0,
+      -0.4,
+      4.0
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1740,
+    "visibleMultiMeshInstances": 3041,
+    "visibleMultiMeshes": 82
+  },
+  "e03Float20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 58.3,
+    "counters": {
+      "drawCalls": 443,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9620,
+      "primitives": 1274133,
+      "renderObjects": 527,
+      "resourceCount": 2128,
+      "staticMemMiB": 292.0,
+      "vramMiB": 2339.5
+    },
+    "cpuRenderMs": {
+      "max": 3.838,
+      "mean": 0.914,
+      "n": 1180,
+      "p50": 0.886,
+      "p95": 1.259,
+      "p99": 1.499
+    },
+    "frameMs": {
+      "max": 20.282,
+      "mean": 17.153,
+      "n": 1179,
+      "p50": 17.109,
+      "p95": 18.184,
+      "p99": 19.23
+    },
+    "frameStdMs": 0.74,
+    "frames": 1179,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1180,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.22,
+    "spikeEventsGe100ms": [],
+    "tag": "b1_optics_e03_float_20s",
+    "vsyncMode": 1
+  },
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/tidehaven_fullstack.U5Cvne/slot.json",
+      "--s2b-mode",
+      "b1-b2-short",
+      "--s2b-tag",
+      "b1_optics"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/tidehaven_fullstack.U5Cvne/slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "LEGACY",
+      "oceanS2bPresent": false,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "tag": "b1_optics"
+}

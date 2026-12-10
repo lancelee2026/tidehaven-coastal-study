@@ -189,6 +189,8 @@ func _ready() -> void:
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
 	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
 	worlds.g30_cat_enabled = worlds.g29_bicycle_enabled and args.has("--g30-cat-companion")
+	worlds.ocean_s2b_enabled = worlds.sea_art_a03_enabled and not args.has("--no-ocean-s2b")
+	worlds.ocean_s2b_256 = args.has("--ocean-s2b-256")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
@@ -298,6 +300,8 @@ func request_game_exit() -> void:
 		worlds.wreck_interior.stop_for_exit()
 	if worlds != null and worlds.town != null and worlds.town.bicycle != null and is_instance_valid(worlds.town.bicycle):
 		worlds.town.bicycle.stop_for_exit()
+	if worlds != null and worlds.ocean_s2b != null and is_instance_valid(worlds.ocean_s2b):
+		worlds.ocean_s2b.stop_for_exit()
 	if worlds != null and worlds.sea_art_a03 != null and is_instance_valid(worlds.sea_art_a03):
 		worlds.sea_art_a03.stop_for_exit()
 	if worlds != null and worlds.sea_art_a02 != null and is_instance_valid(worlds.sea_art_a02):
@@ -492,6 +496,7 @@ func _process(delta: float) -> void:
 	var indoors_now: bool = worlds.is_player_indoors(player.camera.global_position)
 	lighting.update_energy_budget(player.camera.global_position, water_mix)
 	worlds.update_energy_visibility(player.camera.global_position, water_mix, indoors_now)
+	worlds.update_ocean_s2b(delta, player.camera.global_position, indoors_now)
 	if audio_env != null and (life_ui == null or not life_ui.is_pause_menu_open()):
 		var indoors = indoors_now
 		var swim_effort := clampf(player.velocity.length() / 4.2, 0.0, 1.0) if player.water_mode != player.WaterMode.LAND else 0.0

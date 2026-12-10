@@ -228,3 +228,6 @@
 - **黄金参考防退化与台账唯一性**：历史视觉/音频黄金参考按负责人主观评分、固定源码/资产路径、实际复现入口及实机证据统一登记在 `docs/engine/CAPABILITY_REGISTER.md`，缺失与替代项逐项登记在唯一 `art/QUALITY_BACKLOG.md`（不另开平行台账）；后续每次改动核心系统必须对照相关黄金参考，不得以“最新提交”覆盖已被认可的更佳品质。
 - **核心体验优先级与继承核查纪律**：猫与海是《海下拾光》长期核心体验，保护现有猫、小屋与海洋玩法，其余资产按 `G34 / ENV-ART / LIFE-ART / CORE-01` 分批推进；核查历史生态与系统继承时，不得用资产文件存在代替生产实际加载，不得用脚本同名代替行为复用，不得仅凭静态截图推断动态物理或 GPU 根因。
 - **每轮启动必读与防遗漏核对（合并 `Tidehaven-PRODUCT-ROADMAP-2026-12-10.md`）**：每轮开工先读 `AGENTS.md`、`docs/PRODUCT_NORTH_STAR.md`、`docs/WORLD_SCENE_BLUEPRINT.md`、`docs/PRODUCT_ROADMAP.md`、`docs/engine/CAPABILITY_REGISTER.md`、`art/QUALITY_BACKLOG.md`、最新 `RESUME/review.json` 与当前执行令；明确“本轮做、继承、不做、待批准”，跨阶段保留完整长期路线与未完项，不凭聊天记忆覆盖事实，不批量重开或批量关闭历史条目，不把试用许可提前标为正式商用。
+- **测试环境先验与 Runtime Manifest Fail-Fast 永久纪律（TE-OCEAN-ENERGY-01 S2-B B0 增量固化）**：
+  - **启动参数正确不等于实际运行正确，运行时事实优先**：所有全栈试玩、性能与回归驱动必须通过唯一规范全栈启动入口 `tools/godot/ocean_energy_s1/run_fullstack.sh`（bash/zsh 均使用原生数组 `FULL_FLAGS=(...)` 与 `"${FULL_FLAGS[@]}"` 展开），禁止手写临时串联开关或未验证的字符串变量展开。
+  - **正式采样前自动 Runtime Manifest 校验与自动拒收（Fail-Fast）**：任何正式性能、能效或回归脚本在开始计时前必须生成并校验完整 Runtime Manifest（真实 `argv`、实际生效的 `g12_space` 与 `g20..g30` 开关、实际渲染/输出分辨率与 `upsampling` 缩放、VSync、帧率上限、真实世界与关键场景根节点身份——`currentWorld == null` 或关键生态节点 `null` 不可视为通过、隔离 `/tmp/` 存档路径、实际源码 SHA 与方案配置）。一旦不符预期立即非零退出并保留失败记录，**禁止进入长时计时或把失准环境数据当正式基线**。

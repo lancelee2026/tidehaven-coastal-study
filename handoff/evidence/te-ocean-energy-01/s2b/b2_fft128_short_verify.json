@@ -1,0 +1,460 @@
+{
+  "e01Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 5.2,
+        "energy": 0.46,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.1,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.8,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 4.8,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 5,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 11,
+    "visibleMeshInstances": 642,
+    "visibleMultiMeshInstances": 4820,
+    "visibleMultiMeshes": 39
+  },
+  "e01RainNight20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 58.94,
+    "counters": {
+      "drawCalls": 1093,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3882,
+      "objectCount": 9618,
+      "primitives": 2128451,
+      "renderObjects": 1152,
+      "resourceCount": 2172,
+      "staticMemMiB": 286.2,
+      "vramMiB": 2369.8
+    },
+    "cpuRenderMs": {
+      "max": 4.717,
+      "mean": 1.526,
+      "n": 1187,
+      "p50": 1.508,
+      "p95": 1.85,
+      "p99": 2.159
+    },
+    "frameMs": {
+      "max": 29.427,
+      "mean": 16.969,
+      "n": 1186,
+      "p50": 16.841,
+      "p95": 18.139,
+      "p99": 19.263
+    },
+    "frameStdMs": 0.8,
+    "frames": 1186,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1187,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.12,
+    "spikeEventsGe100ms": [],
+    "tag": "b2_fft128_e01_rain_20s",
+    "vsyncMode": 1
+  },
+  "e02Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 24.2,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.38,
+      -2.64,
+      4.16
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 706,
+    "visibleMultiMeshInstances": 827,
+    "visibleMultiMeshes": 68
+  },
+  "e02Ecology": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": false,
+    "energyFarTownCull": true,
+    "energySubmergedCull": true,
+    "g25Visible": true,
+    "g26Visible": true,
+    "outdoorsA8Visible": false,
+    "visibleMeshesByBucket": {
+      "boat": 6,
+      "cat": 2,
+      "coast_stream": 376,
+      "cottage_outdoors": 124,
+      "g25_sea_life": 28,
+      "g26_reef_habitat": 36,
+      "other": 118,
+      "reef_water": 1,
+      "sea_art_a02": 15
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 359,
+      "g25_sea_life": 20,
+      "g26_reef_habitat": 58,
+      "sea_art_a02": 390
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 50,
+      "g25_sea_life": 1,
+      "g26_reef_habitat": 5,
+      "sea_art_a02": 12
+    }
+  },
+  "e02Underwater20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 59.9,
+    "counters": {
+      "drawCalls": 383,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3882,
+      "objectCount": 9608,
+      "primitives": 1113183,
+      "renderObjects": 491,
+      "resourceCount": 2172,
+      "staticMemMiB": 285.2,
+      "vramMiB": 2341.0
+    },
+    "cpuRenderMs": {
+      "max": 1.601,
+      "mean": 0.772,
+      "n": 1206,
+      "p50": 0.751,
+      "p95": 1.029,
+      "p99": 1.323
+    },
+    "frameMs": {
+      "max": 20.554,
+      "mean": 16.696,
+      "n": 1205,
+      "p50": 16.627,
+      "p95": 18.033,
+      "p99": 19.003
+    },
+    "frameStdMs": 0.81,
+    "frames": 1205,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1206,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.12,
+    "spikeEventsGe100ms": [],
+    "tag": "b2_fft128_e02_uw_20s",
+    "vsyncMode": 1
+  },
+  "e03Audit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 22.5,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.0,
+      -0.4,
+      4.0
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1741,
+    "visibleMultiMeshInstances": 3041,
+    "visibleMultiMeshes": 82
+  },
+  "e03Float20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 54.5,
+    "counters": {
+      "drawCalls": 441,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3882,
+      "objectCount": 9611,
+      "primitives": 1272346,
+      "renderObjects": 525,
+      "resourceCount": 2172,
+      "staticMemMiB": 285.4,
+      "vramMiB": 2341.0
+    },
+    "cpuRenderMs": {
+      "max": 3.136,
+      "mean": 0.967,
+      "n": 1092,
+      "p50": 0.921,
+      "p95": 1.391,
+      "p99": 1.69
+    },
+    "frameMs": {
+      "max": 25.978,
+      "mean": 18.349,
+      "n": 1091,
+      "p50": 18.186,
+      "p95": 20.071,
+      "p99": 21.598
+    },
+    "frameStdMs": 1.15,
+    "frames": 1091,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1092,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.02,
+    "spikeEventsGe100ms": [],
+    "tag": "b2_fft128_e03_float_20s",
+    "vsyncMode": 1
+  },
+  "oceanS2B": {
+    "cascades": 2,
+    "contract": {
+      "fftActive": true,
+      "fftCascades": 2,
+      "fftMapSize": 128,
+      "fftUpdateHz": 30.0,
+      "storm": 1.0,
+      "surfaceClock": 71.204,
+      "swell": 1.48,
+      "waterlineY": 0.034,
+      "wind": [
+        -1.25,
+        0.52
+      ]
+    },
+    "dispatchCount": 3818,
+    "fftEnabled": true,
+    "mapSize": 128,
+    "pausedByVisibility": false,
+    "updateHz": 30.0,
+    "weather": "night"
+  },
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/tidehaven_fullstack.icMBFr/slot.json",
+      "--s2b-mode",
+      "b1-b2-short",
+      "--s2b-tag",
+      "b2_fft128"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/tidehaven_fullstack.icMBFr/slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "LEGACY",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "tag": "b2_fft128",
+  "waveContractSync": {
+    "clockDiffS": 0.0,
+    "fftBoatZoneDampContract": "smoothstep(2.4, 6.4, dist_to_dry_hull_m)",
+    "fftNearshoreDampContract": "smoothstep(0.65, 3.4, depth_m)",
+    "maxAbsErrM": 0.0,
+    "meanAbsErrM": 0.0,
+    "probes": [
+      {
+        "absErrM": 0.0,
+        "boatHeightM": -0.2315,
+        "contractHeightM": -0.2315,
+        "probe": "nearshore",
+        "xz": [
+          14.0,
+          2.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.1255,
+        "contractHeightM": 0.1255,
+        "probe": "shallow_reef",
+        "xz": [
+          24.0,
+          4.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": -0.008,
+        "contractHeightM": -0.008,
+        "probe": "offshore_open",
+        "xz": [
+          95.0,
+          -8.0
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.046,
+        "contractHeightM": 0.046,
+        "probe": "boat_bow",
+        "xz": [
+          18.86,
+          -23.8
+        ]
+      },
+      {
+        "absErrM": 0.0,
+        "boatHeightM": 0.1995,
+        "contractHeightM": 0.1995,
+        "probe": "boat_stern",
+        "xz": [
+          15.66,
+          -23.8
+        ]
+      }
+    ]
+  }
+}
