@@ -10,6 +10,7 @@ const S2B_SHOT_DIR := "res://../handoff/screenshots/te-ocean-energy-01/s2b"
 var s2b_mode := "manifest-check"
 var s2b_tag := "b0"
 var s2b_require_ocean_s2b := false
+var s2b_allow_native := false
 
 
 func _parse_s2b_args() -> void:
@@ -23,6 +24,8 @@ func _parse_s2b_args() -> void:
 		s2b_tag = args[tidx + 1]
 	if args.has("--s2b-require-ocean"):
 		s2b_require_ocean_s2b = true
+	if args.has("--s2b-allow-native"):
+		s2b_allow_native = true
 
 
 func _write_s2b_json(filename: String, data: Dictionary) -> void:
@@ -93,7 +96,7 @@ func _validate_runtime_manifest_or_fail(manifest: Dictionary) -> Array[String]:
 	for k in req_flags:
 		if not bool(manifest.get(k, false)):
 			errors.append("MISSING_REQUIRED_FLAG:" + k)
-	if not bool(manifest.get("upsamplingEnabled", false)) or absf(float(manifest.get("viewportScaling3dScale", 1.0)) - 0.77) > 0.02:
+	if not s2b_allow_native and (not bool(manifest.get("upsamplingEnabled", false)) or absf(float(manifest.get("viewportScaling3dScale", 1.0)) - 0.77) > 0.02):
 		errors.append("INVALID_UPSAMPLING:expected_fsr2_0.77_got_" + str(manifest.get("viewportScaling3dScale")))
 	var out_res: Array = manifest.get("outputResolution", [0, 0])
 	if int(out_res[0]) != 1920 or int(out_res[1]) != 1080:
@@ -174,6 +177,8 @@ func _run() -> void:
 		await _run_e04_route_30s_s2b(manifest)
 	elif s2b_mode == "rollback-check":
 		await _run_rollback_check(manifest)
+	elif s2b_mode == "r01-audit":
+		await _run_r01_audit(manifest)
 
 	process_frame.disconnect(_on_sample_frame_s2a)
 	_set_marker("done")
@@ -715,3 +720,265 @@ func _run_rollback_check(manifest: Dictionary) -> void:
 		"rockSplashMode": splash_mode,
 		"rollbackClean": (not bool(app.worlds.ocean_s2b_enabled)) and (app.worlds.ocean_s2b == null) and s2b_w == 0.0 and fft_w == 0.0 and splash_mode == "A03_LEGACY_WISPS",
 	})
+
+
+func _run_r01_audit(manifest: Dictionary) -> void:
+	## S2-B-R01 diagnostic audit: Bicycle (OP-21), Scuba (OP-22), Wall-bottom leak (OP-03),
+	## Pale seabed specimens (OP-14), Underwater upward V05 (OP-11, dynamic frames + native/FSR2),
+	## and B4 visibility/sync reality check.
+	var out_dir := "/tmp/s2b_r01_audit"
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var report := {
+		"tag": s2b_tag,
+		"runtimeManifest": manifest,
+		"bicycleAudit": {},
+		"scubaAudit": {},
+		"b4VisibilityAudit": {},
+		"specimensAudit": {},
+		"bedroomLightAudit": {},
+	}
+	app.lighting.set_weather("day")
+	app.worlds.set_hearth_enabled(true)
+	await _pause(1.2)
+
+	# 1. OP-21 Bicycle audit: actual side-yard spawn, ground clearance, visibility, mount/bell
+	var bike = app.worlds.town.bicycle if (app.worlds.town != null) else null
+	if bike != null and is_instance_valid(bike):
+		var bp: Vector3 = bike.anchor
+		var gy: float = float(app.worlds.sample_bed_height(bp.x, bp.z))
+		# Stand outside cottage front door facing side yard bicycle
+		_aim_at(Vector3(-5.8, gy + 1.65, 3.1), bp + Vector3(0.0, 0.72, 0.0))
+		await _pause(0.8)
+		await _save_s2b_still("%s_op21_bicycle_yard.jpg" % s2b_tag)
+		# Step right beside bicycle and test prompt/can_mount/ring_bell
+		_aim_at(bp + Vector3(-1.35, 1.60, -0.55), bp + Vector3(0.0, 0.72, 0.0))
+		await _pause(0.5)
+		var can_m := bool(bike.can_mount(pilot))
+		var bike_prompt := str(bike.prompt(pilot))
+		var pre_bells := int(bike.bell_rings)
+		bike.ring_bell()
+		report["bicycleAudit"] = {
+			"present": true,
+			"g29FlagEnabled": bool(app.worlds.g29_bicycle_enabled),
+			"bodyMounted": bike.body != null and is_instance_valid(bike.body),
+			"bodyVisible": bool(bike.body.visible) if (bike.body != null and is_instance_valid(bike.body)) else false,
+			"anchor": [snappedf(bp.x, 0.02), snappedf(bp.y, 0.02), snappedf(bp.z, 0.02)],
+			"bedHeightAtAnchor": snappedf(gy, 0.02),
+			"clearanceM": snappedf(bp.y - gy, 0.03),
+			"canMountBeside": can_m,
+			"promptBeside": bike_prompt,
+			"bellRang": int(bike.bell_rings) > pre_bells,
+		}
+	else:
+		report["bicycleAudit"] = {"present": false, "g29FlagEnabled": bool(app.worlds.g29_bicycle_enabled)}
+
+	# 2. OP-03 Bedroom wall-bottom light leak audit (daytime + hearth ON)
+	_aim_at(Vector3(-8.2, 4.25, -4.5), Vector3(-11.8, 3.1, -5.2))
+	await _pause(0.8)
+	await _save_s2b_still("%s_op03_bedroom_wallbase_day.jpg" % s2b_tag)
+	app.lighting.set_weather("night")
+	app.worlds.set_hearth_enabled(true)
+	await _pause(1.0)
+	_aim_at(Vector3(-8.2, 4.25, -4.5), Vector3(-11.8, 3.1, -5.2))
+	await _pause(0.6)
+	await _save_s2b_still("%s_op03_bedroom_wallbase_night.jpg" % s2b_tag)
+	# Also check deep indoor FFT pause with REAL indoor eye height (y = 4.28, x = -9.5)!
+	_aim_at(Vector3(-9.5, 4.28, -2.5), Vector3(-11.5, 4.1, -4.5))
+	await _pause(0.6)
+	var real_indoors := bool(app.worlds.is_player_indoors(pilot.camera.global_position))
+	var real_far_cull := bool(app.worlds._energy_far_town_cull)
+	var real_indoor_fft_paused := bool(app.worlds.ocean_s2b._paused_by_visibility) if (app.worlds.ocean_s2b != null and is_instance_valid(app.worlds.ocean_s2b)) else false
+	report["bedroomLightAudit"] = {
+		"energyOptEnabled": bool(app.worlds.energy_opt_enabled),
+		"oceanS2bEnabled": bool(app.worlds.ocean_s2b_enabled),
+		"realIndoorCamPos": [snappedf(pilot.camera.global_position.x, 0.02), snappedf(pilot.camera.global_position.y, 0.02), snappedf(pilot.camera.global_position.z, 0.02)],
+		"realIndoorsTrue": real_indoors,
+		"realFarTownCullTrue": real_far_cull,
+		"realDeepIndoorFftPaused": real_indoor_fft_paused,
+	}
+
+	# 3. OP-22 Scuba (N/Y) + OP-14 Specimens (starfish/conch/cucumber) + B4 surface ecology visibility
+	app.lighting.set_weather("day")
+	app.worlds.set_hearth_enabled(false)
+	await _pause(1.0)
+	# Check surface looking down into reef
+	_aim_at(Vector3(18.0, 1.4, 3.0), Vector3(26.0, -1.5, 2.0))
+	await _pause(0.6)
+	var rw = app.worlds.reef_water
+	report["b4VisibilityAudit"] = {
+		"reefWaterParentName": str(rw.get_parent().name) if (rw != null and rw.get_parent() != null) else "",
+		"reefTerrainVisibleAtSurface": bool(rw.terrain.visible) if (rw != null and rw.terrain != null) else false,
+		"reefEcologyVisibleAtSurface": bool(rw.ecology.visible) if (rw != null and rw.ecology != null) else false,
+		"surfaceCamY": snappedf(pilot.camera.global_position.y, 0.02),
+		"waterlineY": float(rw.waterline()) if rw != null else 0.034,
+	}
+	# Dive into shallow reef & inspect OP-14 specimens + test OP-22 Scuba N & Y!
+	await _setup_underwater_reef_idle()
+	# Aim down at reef specimens (scallops/starfish/conch area)
+	_aim_at(Vector3(24.5, -1.8, 3.8), Vector3(27.5, -3.9, 2.2))
+	await _pause(0.8)
+	await _save_s2b_still("%s_op14_specimens_day.jpg" % s2b_tag)
+	# Toggle Scuba ON via audio_env + dive_experience (same exact call path as KEY_N / KEY_Y)
+	var dive_exp = app.worlds.dive_experience
+	var scuba_before := bool(app.audio_env.scuba_gear_mode) if app.audio_env != null else false
+	var scuba_after := bool(app.audio_env.toggle_scuba_mode()) if app.audio_env != null else false
+	var mask_before := bool(dive_exp.mask_rim_enabled) if dive_exp != null else false
+	await _pause(4.2) # wait for at least 1 real breath bubble surge
+	var breaths := int(dive_exp.breaths_synced) if dive_exp != null else 0
+	var bubbles := int(dive_exp.total_bubbles_spawned) if dive_exp != null else 0
+	var mask_toggled := bool(dive_exp.toggle_mask_rim()) if dive_exp != null else false
+	if dive_exp != null and not mask_toggled:
+		dive_exp.toggle_mask_rim() # restore ON
+	if app.audio_env != null and scuba_after:
+		app.audio_env.toggle_scuba_mode() # restore freedive default
+	report["scubaAudit"] = {
+		"g27FlagEnabled": bool(app.worlds.g27_dive_experience_enabled),
+		"diveExperiencePresent": dive_exp != null and is_instance_valid(dive_exp),
+		"scubaBefore": scuba_before,
+		"scubaAfterToggleN": scuba_after,
+		"breathsSyncedIn4s": breaths,
+		"bubblesSpawnedIn4s": bubbles,
+		"maskBefore": mask_before,
+		"maskAfterToggleY": mask_toggled,
+		"waterNoticeCurrent": str(pilot.water_notice),
+	}
+
+	# 4. Wave contract & Visual-vs-Physical FFT displacement audit
+	var wave_audit := _audit_wave_visual_vs_physical()
+	report["waveVisualVsPhysicalAudit"] = wave_audit
+
+	# 5. OP-11 Underwater upward V05 dynamic frames (32 frames @ 8fps = 4.0s clip!) + rain-night check
+	_aim_at(Vector3(24.0, -2.5, 4.0), Vector3(34.0, 4.5, -2.0))
+	await _pause(0.8)
+	await _save_s2b_still("%s_op11_V05_upward.jpg" % s2b_tag)
+	var v05_dir := out_dir.path_join(s2b_tag + "_v05")
+	await _capture_clip_frames(v05_dir, 32, 0.125)
+	if s2b_tag == "post_s2b_fsr2":
+		app.lighting.set_weather("night")
+		await _pause(0.8)
+		_aim_at(Vector3(24.0, -2.5, 4.0), Vector3(34.0, 4.5, -2.0))
+		await _pause(0.5)
+		await _save_s2b_still("%s_op11_V05_upward_night.jpg" % s2b_tag)
+		app.lighting.set_weather("day")
+		await _pause(0.5)
+
+	_write_s2b_json("%s_r01_audit.json" % s2b_tag, report)
+
+
+func _audit_wave_visual_vs_physical() -> Dictionary:
+	## Quantifies BOTH CPU base-wave self-consistency AND actual GPU FFT vertical displacement
+	## envelope (offline audit readback via render thread; zero production readback).
+	var ctrl = app.worlds.ocean_s2b
+	var out := {
+		"oceanS2bActive": ctrl != null and is_instance_valid(ctrl) and bool(ctrl.fft_enabled),
+		"cpuBaseWaveSelfConsistencyMaxErrM": 0.0,
+		"gpuFftVerticalRmsM": 0.0,
+		"gpuFftVerticalMaxAbsM": 0.0,
+		"gpuFftVerticalCascadeMaxM": [],
+		"zones": {},
+	}
+	if ctrl == null or not is_instance_valid(ctrl) or ctrl.contract == null:
+		return out
+	var boat = app.worlds.town.boat if (app.worlds.town != null) else null
+	var om: ShaderMaterial = app.worlds.cottage_ocean_material
+	var dry_hull: Vector4 = om.get_shader_parameter("dry_hull") if om != null else Vector4.ZERO
+	var boat_xz: Vector2 = Vector2(dry_hull.x, dry_hull.y) if dry_hull.w > 0.5 else Vector2(17.26, -23.80)
+
+	# 1) Measure actual GPU FFT displacement_map Y component across live cascades via render thread
+	var sum_sq_y := 0.0
+	var max_abs_y := 0.0
+	var cascade_max: Array = []
+	if ctrl.wave_generator != null and ctrl.wave_generator.descriptors.has(&"displacement_map"):
+		var disp_rid: RID = ctrl.wave_generator.descriptors[&"displacement_map"].rid
+		if disp_rid.is_valid():
+			var n_casc := mini(ctrl.parameters.size(), 4)
+			var raw_layers: Array = []
+			raw_layers.resize(n_casc)
+			var rd_grab := func() -> void:
+				var rd := RenderingServer.get_rendering_device()
+				if rd == null:
+					return
+				for ci in range(n_casc):
+					raw_layers[ci] = rd.texture_get_data(disp_rid, ci)
+			RenderingServer.call_on_render_thread(rd_grab)
+			RenderingServer.force_sync()
+			var n_px: int = int(ctrl.map_size) * int(ctrl.map_size)
+			var total_y_per_px: PackedFloat32Array = PackedFloat32Array()
+			total_y_per_px.resize(n_px)
+			var got_any := false
+			for ci in range(n_casc):
+				var raw: Variant = raw_layers[ci]
+				if not (raw is PackedByteArray) or (raw as PackedByteArray).is_empty():
+					continue
+				got_any = true
+				var disp_scale: float = float(ctrl.parameters[ci].displacement_scale)
+				var img := Image.create_from_data(ctrl.map_size, ctrl.map_size, false, Image.FORMAT_RGBAH, raw as PackedByteArray)
+				var c_max := 0.0
+				var c_sq := 0.0
+				var idx := 0
+				for py in range(img.get_height()):
+					for px in range(img.get_width()):
+						var y_val: float = img.get_pixel(px, py).g * disp_scale
+						if idx < n_px:
+							total_y_per_px[idx] += y_val
+						c_max = maxf(c_max, absf(y_val))
+						c_sq += y_val * y_val
+						idx += 1
+				cascade_max.append({
+					"cascade": ci,
+					"tileLengthM": float(ctrl.parameters[ci].tile_length.x),
+					"dispScale": disp_scale,
+					"rmsY": snappedf(sqrt(c_sq / float(max(idx, 1))), 0.0005),
+					"maxAbsY": snappedf(c_max, 0.0005),
+				})
+			if got_any:
+				for idx in range(n_px):
+					var ty := total_y_per_px[idx]
+					sum_sq_y += ty * ty
+					max_abs_y = maxf(max_abs_y, absf(ty))
+				out["gpuFftVerticalRmsM"] = snappedf(sqrt(sum_sq_y / float(max(n_px, 1))), 0.0005)
+				out["gpuFftVerticalMaxAbsM"] = snappedf(max_abs_y, 0.0005)
+				out["gpuFftVerticalCascadeMaxM"] = cascade_max
+
+	# 2) Evaluate exact fft_m visual-vs-physical envelope at representative gameplay zones
+	var wl: float = float(ctrl.contract.waterline_y)
+	var zones_pts := {
+		"shorelineShallow": Vector2(12.0, 2.0),
+		"reefShallow": Vector2(24.0, 4.0),
+		"boatHullCenter": boat_xz,
+		"boatHullEdge2_4m": boat_xz + Vector2(2.4, 0.0),
+		"boatNear4_5m": boat_xz + Vector2(4.5, 0.0),
+		"offshoreOpenSea": Vector2(95.0, 12.0),
+	}
+	var max_base_err := 0.0
+	var rw = app.worlds.reef_water
+	for zname in zones_pts.keys():
+		var p: Vector2 = zones_pts[zname]
+		var bed_y: float = float(app.worlds.sample_bed_height(p.x, p.y))
+		var v_depth: float = wl - bed_y
+		var h_contract: float = float(ctrl.contract.sample_water_height(p.x, p.y, v_depth))
+		var h_contract_unclamped: float = wl + float(ctrl.contract.sample_base_wave(p.x, p.y))
+		var h_boat: float = (wl + float(boat._wave(Vector3(p.x, 0.0, p.y), ctrl.contract.wind, ctrl.contract.swell))) if (boat != null and boat.has_method("_wave")) else h_contract_unclamped
+		var h_reef: float = float(rw.sample_surface_y(p.x, p.y, v_depth)) if (rw != null and rw.has_method("sample_surface_y")) else wl
+		max_base_err = maxf(max_base_err, absf(h_contract_unclamped - h_boat))
+		var fft_shore: float = smoothstep(0.90, 6.2, v_depth) * smoothstep(14.0, 52.0, p.x)
+		var fft_boat: float = 1.0
+		if dry_hull.w > 0.5:
+			fft_boat = smoothstep(2.4, 6.4, p.distance_to(Vector2(dry_hull.x, dry_hull.y)))
+		var fft_m: float = fft_shore * fft_boat
+		out["zones"][zname] = {
+			"xz": [snappedf(p.x, 0.02), snappedf(p.y, 0.02)],
+			"waterDepthM": snappedf(v_depth, 0.02),
+			"baseContractY": snappedf(h_contract, 0.0005),
+			"boatBaseWaveY": snappedf(h_boat, 0.0005),
+			"reefSampleY": snappedf(h_reef, 0.0005),
+			"cpuContractVsBoatErrM": snappedf(absf(h_contract_unclamped - h_boat), 0.0005),
+			"cpuContractVsReefErrM": snappedf(absf(h_contract - h_reef), 0.0005),
+			"gpuFftMask": snappedf(fft_m, 0.001),
+			"effectiveVisualFftRmsM": snappedf(float(out["gpuFftVerticalRmsM"]) * fft_m, 0.0005),
+			"effectiveVisualFftMaxM": snappedf(float(out["gpuFftVerticalMaxAbsM"]) * fft_m, 0.0005),
+		}
+	out["cpuBaseWaveSelfConsistencyMaxErrM"] = snappedf(max_base_err, 0.0005)
+	out["dryHullUniform"] = [snappedf(dry_hull.x, 0.02), snappedf(dry_hull.y, 0.02), snappedf(dry_hull.z, 0.02), snappedf(dry_hull.w, 0.02)]
+	out["playerSwimUsesBaseWaveContract"] = bool(pilot.has_method("_sample_player_waterline_y"))
+	return out

@@ -418,3 +418,63 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh -- --no-ocean-s2b
 # 3. 复现 S2-B B4 功能/同步集成自测
 bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner ../tools/godot/ocean_energy_s1/s2b_ocean_runner.gd -- --s2b-mode b4-integration --s2b-tag verify
 ```
+
+---
+
+## 12. TE-OCEAN-ENERGY-01 · S2-B-R01：负责人试玩反馈合并与有界核心补正（锁定源码 `18f06735`）
+
+### 12.1 六项门禁、工作区与检查点
+
+| 门禁 / 字段 | 结论 |
+|---|---|
+| `DEV_GATE` | **`PASS`**（`OP-01..OP-25` 全量归档入账 + 5 文件最小核心补正与受影响切片自测通过；原 S2-B 持续基线保留） |
+| `QA_LEVEL` | **`L3`**（继承 S2-B 公共海洋/水线契约风险定级；本轮仅开发补正自测，不自行开启独立 QA） |
+| `QA_STATUS` | **`NOT_RUN / WAITING_INDEPENDENT_QA`** |
+| `ENGINEERING_GATE` | **`READY_FOR_REVIEW`**（待 ChatGPT 研发总控外审并放行独立 L3 QA） |
+| `PRODUCT_GATE` | **`HOLD`**（负责人主观音画、水下仰视复验与海洋 8/10 目标均保持 `NOT_RUN`） |
+| `PRODUCTION_GATE` | **`HOLD`**（保持 G18 默认，不切换入口，不发行） |
+| `WORKSPACE_GATE` | **`PASS`**（唯一正式树 `HS09-TE-G20`，`WORKTREES = 3`，零新建 worktree，零 reset，零试用猫资产公开） |
+
+- **接管基线**：本地 HEAD `f8bff4227bb82b4791d1cfa49116d409aaee1280` / 原 S2-B 锁定源码 `02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa` / 原开发公开快照 `441630fc7fe8889c577852e8e196f26c8f19fc71`。
+- **本轮锁定生产源码 SHA**：**`18f0673549c76159bc0996bb7adc2266c89b1c71`**（仅 5 个生产文件 `+77/-28` 行：`godot/shaders/coastal_ocean.gdshader`、`godot/scripts/reef_water.gd`、`godot/scripts/world_loader.gd`、`godot/scripts/player_controller.gd`、`godot/scripts/life_loop_ui.gd`；`git diff 18f06735 -- godot/` = `0` 行）。
+- **已归档输入文档**：`docs/engine/Tidehaven-OWNER-PLAYTEST-2026-12-11.md`（原样归档；全部 `OP-01..OP-25` + `PERF-THERMAL-01` + 更新路线顺序已无遗漏合并至唯一 `art/QUALITY_BACKLOG.md`、`docs/engine/CAPABILITY_REGISTER.md`、`docs/PRODUCT_ROADMAP.md`，零新建平行台账）。
+
+### 12.2 四项授权核查与有界核心补正结果
+
+1. **真实运行环境、自行车（`OP-21`）、水肺（`OP-22`）及近期回归快查（`OP-03` / `OP-14`）**：
+   - 唯一规范启动器 `run_fullstack.sh` 实测 Manifest 完整启用 G12+G20–G30、`1920×1080` Medium、`FSR2 0.77`（`1478×832`）与 `/tmp` 隔离槽；
+   - **自行车（`OP-21`）**：功能完好无回归，停放于小屋院侧 `(-3.20, 2.54, 4.26)`，`bodyVisible=true`、`clearanceM=0.21`、走近提示 `"按 E 骑上海岸自行车"`、`B` 键响铃 `bellRang=true`（[实拍](screenshots/te-ocean-energy-01/s2b/pre_s2b_fsr2_op21_bicycle_yard.jpg)）；已补入 Esc 操作指引 `E 骑车(院侧) · B 车铃`，更醒目场景指引转 `UIUX`；
+   - **水肺（`OP-22`）**：功能完好无回归，`N` 键水肺呼吸音与气泡（4 s 实测 `breathsSynced=1 / bubblesSpawned=152`）及 `Y` 键面镜边切换均通过；已修复原入水 HUD 漏提问题（`water_notice` 补入 `"海面 · Ctrl 潜入 · N 水肺"` / `"潜游 · 空格上浮 · Ctrl 下潜 · N 水肺 · Y 面镜"`，操作指引补入 `N 切换水肺 · Y 面镜边`）。正式 3D 气瓶/面镜/调节器仍 `MISSING` 归 `G34`；
+   - **近期回归快查（`OP-03` / `OP-14`）**：三态对照（`pre_s2b_fsr2` vs `pre_s2a_ocean` vs `pre_legacy_no_s2a`）证实卧室墙底白昼亮线与浅礁标本发白均 **100% 为既有历史问题、非 S2-A/S2-B 近期回退**，分别如实留档 `LIGHT-ART`（`ENV-ART`）与 `LIFE-ART` 全物种共因审计，未扩修。
+2. **水下仰视油膜感（`OP-11`）动态对照与单次有界修复**：
+   - **根因证据**：对比 [S2-B 修前 4 s 动态](evidence/te-ocean-energy-01/s2b/r01_pre_s2b_V05_upward.mp4)、[S2-A 4 s 动态](evidence/te-ocean-energy-01/s2b/r01_s2a_V05_upward.mp4) 及同机位 [修前 FSR2](screenshots/te-ocean-energy-01/s2b/pre_s2b_fsr2_op11_V05_upward.jpg) vs [修前 Native 1080p](screenshots/te-ocean-energy-01/s2b/pre_s2b_native_op11_V05_upward.jpg)，两张修前图纹路完全一致，证实油膜感 **100% 属着色器而非 FSR2**（原 `coastal_ocean.gdshader:597-600` 抛弃了已计算的实时 `fft_slope`，改以 `uw_lod=log2(fwidth*10)` 叠加 17 m 域扭曲慢速 `ripples`）；
+   - **单次局部修复（`18f06735`）**：不新增 FFT 级联、不增加噪声堆砌，直接以已绑定 30 Hz `s2b_fft_normals` + `v_slope` + 去扭曲快移细波驱动物理 Snell 折射（`cos_c=0.661`）、透射云天/太阳闪烁、Snell 边界青银亮边与动态深蓝 TIR 波谷对比；
+   - **修后实证**：[修后 FSR2 V05 晴](screenshots/te-ocean-energy-01/s2b/post_s2b_fsr2_op11_V05_upward.jpg) · [修后 Native V05 晴](screenshots/te-ocean-energy-01/s2b/post_s2b_native_op11_V05_upward.jpg) · [修后 V05 雨夜](screenshots/te-ocean-energy-01/s2b/post_s2b_fsr2_op11_V05_upward_night.jpg) · [修后 4 s 动态短片（无音轨）](evidence/te-ocean-energy-01/s2b/r01_post_s2b_V05_upward.mp4)，晴天油膜带彻底消除且零点阵方格、雨夜保持自然深暗。
+3. **B4 原始 JSON 疑点、波面同步口径与回退范围核实**：
+   - **`reef_water` 断线修复**：`world_loader.gd` 将 `reef_water` 挂在 `bld_root`（`cottage_a87_phase1`）下，导致原 `get_parent().get("ocean_s2b")` 恒为空。显式接线 `reef_water.ocean_s2b_ctrl = ocean_s2b` 后实测 `reefEcologyVisibleAtSurface: false → true` 且实波水线生效；
+   - **`deepIndoorFftPaused` 核实**：原 B4 测试机位 `y=2.68` 致脚部处于地板下（`1.08 < 2.2`）；在真实室内眼高 `(-9.4, 4.32, -2.5)` 复测 **`realIndoorsTrue = true`、`realFarTownCullTrue = true`、`realDeepIndoorFftPaused = true`**；
+   - **波面物理/视觉口径补正**：明确 `0.000 m / 0.000 s` 仅代表 **CPU 基波契约自洽**（`OceanWaveContract` vs `CoastalBoat._wave` vs `ReefWater.sample_surface_y`）；实测岸线与 `dry_hull (17.26,-23.80)` `2.4 m` 内 `gpuFftMask = 0.0`（视觉面 = 基波契约），浅礁 `(24, 4)` `gpuFftMask = 0.002`，远海 `(95, 12)` `gpuFftMask = 1.0` 叠加纯 GPU 零读回 2 级联 FFT 位移（`c0=0.24 / c1=0.10`，不读回 CPU、不宣称全链路 0 m 视觉/物理误差）；`player_controller.gd` 水面浮游与上浮切换已接入 `reef.sample_surface_y()`，进出岸滞回刻意保留静态均值 `waterline()` 防岸线抖动；
+   - **回退范围核实**：`--no-ocean-s2b` 实测 `rollbackClean = true`（[rollback_check_r01_post_rb.json](evidence/te-ocean-energy-01/s2b/rollback_check_r01_post_rb.json)），仅 `coastal_ocean.gdshader` 全局保留 `render_mode depth_draw_always`（已对比 `pre_s2a_ocean` 静图与 4 s 动态短片确认无半透明/排序退化）。
+4. **受影响切片短性能自测（锁定源码 `18f06735`，1080p Medium FSR2 0.77；正式持续复验留独立 L3 QA）**：
+   - [r01_post_perf_short_verify.json](evidence/te-ocean-energy-01/s2b/r01_post_perf_short_verify.json)：
+     - **E02 浅礁水下 20 s**：**`60.06 FPS / P95 17.186 ms / max 19.074 ms / 0 帧 >50 ms / 385 DC / 68/68 生态 MultiMesh / VRAM 2,342.7 MiB`**；
+     - **E03 海面漂浮 20 s**：**`55.58 FPS / P95 19.139 ms / max 28.559 ms / 0 帧 >50 ms / 457 DC / VRAM 2,342.7 MiB`**；
+     - **E01 雨夜小屋 20 s**：**`59.96 FPS / P95 17.421 ms / max 19.363 ms / 0 帧 >50 ms / 1,087 DC / 5 投影灯`**。
+   - **审计 JSON**：[pre_s2b_fsr2_r01_audit.json](evidence/te-ocean-energy-01/s2b/pre_s2b_fsr2_r01_audit.json) · [pre_s2b_native_r01_audit.json](evidence/te-ocean-energy-01/s2b/pre_s2b_native_r01_audit.json) · [pre_s2a_ocean_r01_audit.json](evidence/te-ocean-energy-01/s2b/pre_s2a_ocean_r01_audit.json) · [post_s2b_fsr2_r01_audit.json](evidence/te-ocean-energy-01/s2b/post_s2b_fsr2_r01_audit.json) · [post_s2b_native_r01_audit.json](evidence/te-ocean-energy-01/s2b/post_s2b_native_r01_audit.json)。
+
+### 12.3 复现、本地试玩与一键回退命令
+
+```bash
+cd "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20"
+
+# 1. 本地规范全栈试玩（小屋院侧 (-3.20, 4.26) 按 E 骑车 / B 响铃；入水按 N 切换水肺 / Y 面镜边）
+bash tools/godot/ocean_energy_s1/run_fullstack.sh
+
+# 2. 一键回退至 S2-A 旧海洋（即时关闭 S2-B 光学/FFT/弹道飞溅）
+bash tools/godot/ocean_energy_s1/run_fullstack.sh -- --no-ocean-s2b
+
+# 3. 复现 S2-B-R01 审计与受影响短性能核验
+RUNNER="$PWD/tools/godot/ocean_energy_s1/s2b_ocean_runner.gd"
+bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner "$RUNNER" -- --s2b-mode r01-audit --s2b-tag verify --s2b-require-ocean
+bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner "$RUNNER" -- --s2b-mode b1-b2-short --s2b-tag verify_perf --s2b-require-ocean
+```

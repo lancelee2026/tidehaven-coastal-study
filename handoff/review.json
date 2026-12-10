@@ -1,23 +1,96 @@
 {
-  "task": "TE-OCEAN-ENERGY-01-S2-B",
-  "revision": "TE-OCEAN-ENERGY-01-S2-B-PF2.0-L3-DEV-HANDOFF",
+  "task": "TE-OCEAN-ENERGY-01-S2-B-R01",
+  "revision": "TE-OCEAN-ENERGY-01-S2-B-R01-PF2.0-L3-DEV-REMEDIATION-HANDOFF",
   "status": "READY_FOR_REVIEW",
-  "role": "unified_ocean_production_s2b",
+  "role": "owner_playtest_merge_and_bounded_remediation_s2b_r01",
   "productionGate": "HOLD",
   "branch": "te-ocean-energy/s2b-ocean",
-  "sourceCommit": "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
+  "sourceCommit": "18f0673549c76159bc0996bb7adc2266c89b1c71",
   "srcDiffLines": 0,
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
     "790e0f0",
-    "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa"
+    "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
+    "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
-  "priorLockedProductionSource": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
-  "baselineLocal": "644b1aa667a032da7749cbd5137d65166e4c0ff6",
-  "baselineProductionSource": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
-  "baselinePublicSnapshot": "b48f9cb938b54ed2ec1b9548cd134cd23ea7e98d",
+  "priorLockedProductionSource": "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
+  "baselineLocal": "f8bff4227bb82b4791d1cfa49116d409aaee1280",
+  "baselineProductionSource": "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
+  "baselinePublicSnapshot": "441630fc7fe8889c577852e8e196f26c8f19fc71",
   "resume": "handoff/TE-OCEAN-ENERGY-01_RESUME.md",
+  "teOceanEnergy01S2BR01": {
+    "stage": "S2-B-R01_OWNER_PLAYTEST_MERGE_AND_BOUNDED_REMEDIATION",
+    "devGate": "PASS",
+    "qaLevel": "L3",
+    "qaStatus": "NOT_RUN_WAITING_INDEPENDENT_QA",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "independentQaStarted": false,
+    "sourceCommitLocked": "18f0673549c76159bc0996bb7adc2266c89b1c71",
+    "filesChangedGodot": 5,
+    "diffStatGodot": "+77/-28",
+    "archivedOwnerPlaytestDoc": "docs/engine/Tidehaven-OWNER-PLAYTEST-2026-12-11.md",
+    "mergedFeedbackItems": "OP-01..OP-25 (all 25 merged into QUALITY_BACKLOG, CAPABILITY_REGISTER, PRODUCT_ROADMAP; zero parallel ledgers)",
+    "perfThermal01RegisteredPlanned": true,
+    "perfThermal01Started": false,
+    "entryAndRegressionAudit": {
+      "op21Bicycle": {"regressed": false, "anchor": [-3.2, 2.54, 4.26], "bodyVisible": true, "canMountBeside": true, "bellRang": true, "helpPanelUpdated": true, "discoverabilityDeferredTo": "UIUX"},
+      "op22Scuba": {"regressed": false, "breathsSyncedIn4s": 1, "bubblesSpawnedIn4s": 152, "maskTogglePass": true, "hudNoticeAndHelpUpdated": true, "formal3dGearStatus": "MISSING_DEFERRED_TO_G34"},
+      "op03BedroomWallLeak": {"recentS2aOrS2bRegression": false, "identicalAcrossS2bS2aLegacy": true, "deferredTo": "ENV-ART/LIGHT-ART"},
+      "op14PaleSpecimens": {"recentS2bRegression": false, "identicalAcrossS2bAndNoOceanS2b": true, "rootCauseNote": "StandardMaterial3D specimens lack reef_optics depth absorption", "deferredTo": "LIFE-ART"}
+    },
+    "op11UnderwaterOilFilmFix": {
+      "preFixNativeVsFsr2Identical": true,
+      "rootCause": "Shader-only (not FSR2): coastal_ocean.gdshader:597-600 ignored fft_slope and domain-warped ripples at 17m/0.27mps with uw_lod=log2(fwidth*10)",
+      "boundedFix": "Fed live bound 30Hz s2b_fft_normals + v_slope + un-warped capillary ripples into physical Snell refraction (cos_c=0.661) + dynamic TIR wave troughs (zero new FFT cascades)",
+      "clipsNoAudio": [
+        "handoff/evidence/te-ocean-energy-01/s2b/r01_pre_s2b_V05_upward.mp4",
+        "handoff/evidence/te-ocean-energy-01/s2b/r01_s2a_V05_upward.mp4",
+        "handoff/evidence/te-ocean-energy-01/s2b/r01_post_s2b_V05_upward.mp4"
+      ],
+      "postStills": [
+        "handoff/screenshots/te-ocean-energy-01/s2b/post_s2b_fsr2_op11_V05_upward.jpg",
+        "handoff/screenshots/te-ocean-energy-01/s2b/post_s2b_native_op11_V05_upward.jpg",
+        "handoff/screenshots/te-ocean-energy-01/s2b/post_s2b_fsr2_op11_V05_upward_night.jpg"
+      ]
+    },
+    "b4AnomaliesAndContractTruth": {
+      "reefEcologyVisibleAtSurfaceFixed": {"before": false, "after": true, "cause": "reef_water parent was cottage_a87_phase1 (bld_root), now wired explicitly via reef_water.ocean_s2b_ctrl"},
+      "deepIndoorFftPausedVerified": {"realIndoorCamPos": [-9.4, 4.32, -2.5], "realIndoorsTrue": true, "realDeepIndoorFftPaused": true, "priorB4FalseCause": "B4 fixture eye y=2.68 placed feet at 1.08 below floor"},
+      "waveSyncExactScope": {
+        "cpuBaseWaveSelfConsistencyMaxErrM": 0.0,
+        "boatDryHullZone2_4mGpuFftMask": 0.0,
+        "shallowReefGpuFftMask": 0.002,
+        "offshoreOpenSeaGpuFftMask": 1.0,
+        "offshoreGpuFftVisualOnlyNoCpuReadback": true,
+        "playerSwimBuoyancyUsesBaseWaveContract": true,
+        "playerShoreEnterExitHysteresisUsesMeanWaterline": true
+      },
+      "rollbackNoOceanS2b": {
+        "rollbackClean": true,
+        "globalDepthDrawAlwaysRetainedInShader": true,
+        "noOceanS2bVisualRegressionObserved": false,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2b/rollback_check_r01_post_rb.json"
+      }
+    },
+    "affectedSliceShortPerfLocked18f06735": {
+      "e02Underwater20s": {"fps": 60.06, "p95Ms": 17.186, "maxMs": 19.074, "gt50ms": 0, "drawCalls": 385, "vramMiB": 2342.7},
+      "e03Float20s": {"fps": 55.58, "p95Ms": 19.139, "maxMs": 28.559, "gt50ms": 0, "drawCalls": 457, "vramMiB": 2342.7},
+      "e01RainNight20s": {"fps": 59.96, "p95Ms": 17.421, "maxMs": 19.363, "gt50ms": 0, "drawCalls": 1087, "shadowLights": 5},
+      "evidence": "handoff/evidence/te-ocean-energy-01/s2b/r01_post_perf_short_verify.json",
+      "formalSustainedReverificationOwner": "INDEPENDENT_L3_QA"
+    },
+    "auditEvidence": [
+      "handoff/evidence/te-ocean-energy-01/s2b/pre_s2b_fsr2_r01_audit.json",
+      "handoff/evidence/te-ocean-energy-01/s2b/pre_s2b_native_r01_audit.json",
+      "handoff/evidence/te-ocean-energy-01/s2b/pre_s2a_ocean_r01_audit.json",
+      "handoff/evidence/te-ocean-energy-01/s2b/post_s2b_fsr2_r01_audit.json",
+      "handoff/evidence/te-ocean-energy-01/s2b/post_s2b_native_r01_audit.json"
+    ]
+  },
   "teOceanEnergy01S2B": {
     "stage": "S2-B_DEV_AND_SELF_TEST_ONLY",
     "devGate": "PASS",

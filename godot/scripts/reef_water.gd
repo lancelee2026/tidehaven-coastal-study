@@ -31,6 +31,7 @@ var marine_life: Node3D
 var water_blend: float = 0.0
 var underwater_env: Environment
 var sea_art_a01_enabled := false
+var ocean_s2b_ctrl: Node = null
 var _weather := ""
 var _fog_weather := ""
 
@@ -356,6 +357,12 @@ func spawn_mesh(spec: Dictionary) -> Node3D:
 		marine_life.rig_bivalve(node, scan, spec.species)
 	return node
 
+func sample_surface_y(x: float, z: float, depth_m: float = 3.0) -> float:
+	if ocean_s2b_ctrl != null and is_instance_valid(ocean_s2b_ctrl) and ocean_s2b_ctrl.contract != null:
+		return float(ocean_s2b_ctrl.contract.sample_water_height(x, z, depth_m))
+	return waterline()
+
+
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
 	var weather: String = lighting.current_weather
 	var active: bool = contains(camera.global_position)
@@ -372,12 +379,9 @@ func update_view(delta: float, camera: Camera3D, lighting) -> void:
 	terrain.visible = active and (camera.global_position.x > float(survey["seamX"]) - 5.0 or camera.global_position.y < waterline() - 0.15)
 	var s2b_surface_y: float = waterline()
 	var s2b_active := false
-	var wl_parent := get_parent()
-	if wl_parent != null and wl_parent.get("ocean_s2b") != null and is_instance_valid(wl_parent.get("ocean_s2b")):
-		var s2b_ctrl = wl_parent.get("ocean_s2b")
-		if s2b_ctrl.contract != null:
-			s2b_active = true
-			s2b_surface_y = s2b_ctrl.contract.sample_water_height(camera.global_position.x, camera.global_position.z, 3.0)
+	if ocean_s2b_ctrl != null and is_instance_valid(ocean_s2b_ctrl) and ocean_s2b_ctrl.contract != null:
+		s2b_active = true
+		s2b_surface_y = float(ocean_s2b_ctrl.contract.sample_water_height(camera.global_position.x, camera.global_position.z, 3.0))
 	# S2-B refraction compatibility: keep shallow reef ecology visible when peering down from surface/boat
 	var eco_ceil: float = (waterline() + 2.8) if (s2b_active and camera.global_position.x >= 10.0) else (waterline() + 0.16)
 	ecology.visible = terrain.visible and camera.global_position.y < eco_ceil

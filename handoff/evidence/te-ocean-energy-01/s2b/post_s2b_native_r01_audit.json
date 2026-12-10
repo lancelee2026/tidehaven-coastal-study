@@ -1,0 +1,253 @@
+{
+  "b4VisibilityAudit": {
+    "reefEcologyVisibleAtSurface": true,
+    "reefTerrainVisibleAtSurface": true,
+    "reefWaterParentName": "cottage_a87_phase1",
+    "surfaceCamY": 0.12,
+    "waterlineY": 0.034
+  },
+  "bedroomLightAudit": {
+    "energyOptEnabled": true,
+    "oceanS2bEnabled": true,
+    "realDeepIndoorFftPaused": true,
+    "realFarTownCullTrue": true,
+    "realIndoorCamPos": [
+      -9.4,
+      4.32,
+      -2.5
+    ],
+    "realIndoorsTrue": true
+  },
+  "bicycleAudit": {
+    "anchor": [
+      -3.2,
+      2.54,
+      4.26
+    ],
+    "bedHeightAtAnchor": 2.34,
+    "bellRang": true,
+    "bodyMounted": true,
+    "bodyVisible": true,
+    "canMountBeside": true,
+    "clearanceM": 0.21,
+    "g29FlagEnabled": true,
+    "present": true,
+    "promptBeside": "按 E 骑上海岸自行车"
+  },
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/s2b_r01_post_n.json",
+      "--s2b-mode",
+      "r01-audit",
+      "--s2b-tag",
+      "post_s2b_native",
+      "--s2b-require-ocean",
+      "--s2b-allow-native",
+      "--upsampling",
+      "off"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1920,
+      1080
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/s2b_r01_post_n.json",
+    "upsamplingEnabled": false,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 0,
+    "viewportScaling3dScale": 1.0,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "scubaAudit": {
+    "breathsSyncedIn4s": 1,
+    "bubblesSpawnedIn4s": 152,
+    "diveExperiencePresent": true,
+    "g27FlagEnabled": true,
+    "maskAfterToggleY": false,
+    "maskBefore": true,
+    "scubaAfterToggleN": true,
+    "scubaBefore": false,
+    "waterNoticeCurrent": "海面 · Ctrl 潜入 · N 水肺"
+  },
+  "specimensAudit": {},
+  "tag": "post_s2b_native",
+  "waveVisualVsPhysicalAudit": {
+    "cpuBaseWaveSelfConsistencyMaxErrM": 0.0,
+    "dryHullUniform": [
+      17.26,
+      -23.8,
+      1.58,
+      1.0
+    ],
+    "gpuFftVerticalCascadeMaxM": [],
+    "gpuFftVerticalMaxAbsM": 0.0,
+    "gpuFftVerticalRmsM": 0.0,
+    "oceanS2bActive": true,
+    "playerSwimUsesBaseWaveContract": true,
+    "zones": {
+      "boatHullCenter": {
+        "baseContractY": 0.034,
+        "boatBaseWaveY": 0.078,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 0.0,
+        "reefSampleY": 0.034,
+        "waterDepthM": -2.42,
+        "xz": [
+          0.0,
+          0.0
+        ]
+      },
+      "boatHullEdge2_4m": {
+        "baseContractY": 0.034,
+        "boatBaseWaveY": -0.085,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 0.0,
+        "reefSampleY": 0.034,
+        "waterDepthM": -2.04,
+        "xz": [
+          2.4,
+          0.0
+        ]
+      },
+      "boatNear4_5m": {
+        "baseContractY": 0.034,
+        "boatBaseWaveY": -0.0555,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 0.0,
+        "reefSampleY": 0.034,
+        "waterDepthM": -1.08,
+        "xz": [
+          4.5,
+          0.0
+        ]
+      },
+      "offshoreOpenSea": {
+        "baseContractY": -0.0325,
+        "boatBaseWaveY": -0.0325,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 1.0,
+        "reefSampleY": -0.0325,
+        "waterDepthM": 24.92,
+        "xz": [
+          95.0,
+          12.0
+        ]
+      },
+      "reefShallow": {
+        "baseContractY": -0.0715,
+        "boatBaseWaveY": -0.0715,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 0.002,
+        "reefSampleY": -0.0715,
+        "waterDepthM": 1.26,
+        "xz": [
+          24.0,
+          4.0
+        ]
+      },
+      "shorelineShallow": {
+        "baseContractY": 0.0435,
+        "boatBaseWaveY": 0.068,
+        "cpuContractVsBoatErrM": 0.0,
+        "cpuContractVsReefErrM": 0.0,
+        "effectiveVisualFftMaxM": 0.0,
+        "effectiveVisualFftRmsM": 0.0,
+        "gpuFftMask": 0.0,
+        "reefSampleY": 0.0435,
+        "waterDepthM": 0.34,
+        "xz": [
+          12.0,
+          2.0
+        ]
+      }
+    }
+  }
+}

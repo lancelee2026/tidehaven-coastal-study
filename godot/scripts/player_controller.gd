@@ -418,10 +418,20 @@ func _physics_process(delta: float) -> void:
 		_last_safe_ground_pos = global_position
 
 
+func _sample_player_waterline_y(reef, shore_bed: float) -> float:
+	## Uses S2-B base-wave contract height for SURFACE_SWIM buoyancy when active;
+	## shore entry/exit hysteresis intentionally stays on mean waterline() to prevent shore chatter.
+	if reef != null and reef.has_method("sample_surface_y"):
+		var depth_est: float = maxf(0.2, float(reef.waterline()) - shore_bed)
+		return float(reef.sample_surface_y(global_position.x, global_position.z, depth_est))
+	return float(reef.waterline())
+
+
 func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
 	var line: float = reef.waterline()
 	var shore_position: bool = global_position.x < float(reef.survey["seamX"])
 	var shore_bed: float = world_loader_ref.sample_bed_height(global_position.x, global_position.z) if shore_position else -3.0
+	var surface_line: float = _sample_player_waterline_y(reef, shore_bed)
 	var dive := Input.is_physical_key_pressed(KEY_CTRL)
 	var rise := Input.is_physical_key_pressed(KEY_SPACE)
 	if water_mode == WaterMode.LAND:
@@ -446,7 +456,7 @@ func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
 
 	if water_mode == WaterMode.SURFACE_SWIM and dive:
 		water_mode = WaterMode.SUBMERGED
-	elif water_mode == WaterMode.SUBMERGED and not dive and global_position.y >= line - 0.65:
+	elif water_mode == WaterMode.SUBMERGED and not dive and global_position.y >= surface_line - 0.65:
 		water_mode = WaterMode.SURFACE_SWIM
 
 	var submerged := water_mode == WaterMode.SUBMERGED
@@ -455,7 +465,7 @@ func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
 	if submerged:
 		target.y = -2.55 if dive else (2.65 if rise else target.y)
 	else:
-		target.y = clampf((line - 0.43 - global_position.y) * 4.8, -1.8, 2.25)
+		target.y = clampf((surface_line - 0.43 - global_position.y) * 4.8, -1.8, 2.25)
 	var recovery: Vector3 = reef.recovery_current(global_position)
 	# The shore stays open along X. The lateral sector limits still apply
 	# in shallower columns, where the player can also swim along Z.
@@ -465,7 +475,11 @@ func _move_in_water(reef, input_vec: Vector2, delta: float) -> bool:
 		target += recovery
 		water_notice = "外海水流较强 · 朝小屋方向返航"
 	else:
-		water_notice = "潜游 · 空格上浮 · Ctrl 下潜" if submerged else "海面 · Ctrl 潜入"
+		var scuba_hint := world_loader_ref != null and bool(world_loader_ref.get("g27_dive_experience_enabled"))
+		if scuba_hint:
+			water_notice = "潜游 · 空格上浮 · Ctrl 下潜 · N 水肺 · Y 面镜" if submerged else "海面 · Ctrl 潜入 · N 水肺"
+		else:
+			water_notice = "潜游 · 空格上浮 · Ctrl 下潜" if submerged else "海面 · Ctrl 潜入"
 	head.position.y = move_toward(head.position.y, 0.66, delta * 4.5)
 	velocity = velocity.lerp(target, 1.0 - exp(-delta * 7.5))
 	if not reef.passage_ready(global_position + velocity * delta, global_position):

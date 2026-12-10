@@ -318,7 +318,8 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_style_label(help_text, 14, Color(0.85, 0.90, 0.89))
 	help_text.text = ("WASD 行走或游泳 · Shift 慢跑 · 鼠标环视\n"
-		+ "Ctrl 下潜 · 空格上浮 · E 互动或拾取 · I 背包 · J 手记\n"
+		+ "Ctrl 下潜 · 空格上浮 · N 切换水肺 · Y 面镜边\n"
+		+ "E 互动/拾取/骑车(院侧) · B 车铃 · I 背包 · J 手记\n"
 		+ "G 移动家居 · Q 旋转 · Z 收回 · F5 保存 · F9 读取\n"
 		+ "R 天气 · H 壁炉 · C 落座 · F 手电 · Esc 菜单")
 	help_text.hide()

@@ -122,6 +122,8 @@ func clear_all() -> void:
 	if ocean_s2b != null and is_instance_valid(ocean_s2b):
 		ocean_s2b.stop_for_exit()
 	ocean_s2b = null
+	if reef_water != null and is_instance_valid(reef_water):
+		reef_water.ocean_s2b_ctrl = null
 	ocean_mesh = null
 	if sea_art_a03 != null and is_instance_valid(sea_art_a03):
 		sea_art_a03.stop_for_exit()
@@ -806,6 +808,8 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 		var fft_sz := 256 if ocean_s2b_256 else 128
 		var fft_casc := 3 if ocean_s2b_256 else 2
 		ocean_s2b.setup(sm, sea_mi, wl, fft_sz, fft_casc, 30.0)
+		if reef_water != null and is_instance_valid(reef_water):
+			reef_water.ocean_s2b_ctrl = ocean_s2b
 		if lighting != null:
 			ocean_s2b.set_weather(lighting.current_weather)
 

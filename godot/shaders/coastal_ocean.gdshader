@@ -592,25 +592,51 @@ void fragment() {
 	vec3 under_color = mix(internal_reflection, eval_sky_radiance(aperture_ray, 4.2), sky_aperture * 0.80);
 	float s2b_snell_cap = sky_aperture;
 	if (s2b_optics_weight > 0.001 && below > 0.001) {
-		// S2-B B1: Anti-aliased low/mid-frequency underside waves (eliminates FSR2 upward dot-grid/checker)
-		// + bluetime@72c124f Snell window & luminous wave-face modulation
-		float uw_lod = clamp(log2(max(length(fwidth(p)) * 10.0, 1.0)), 0.0, 4.5);
-		vec2 uw_spd = vec2(t_opt * 0.016, -t_opt * 0.011);
-		vec3 lw = textureLod(ripples, p * 0.058 + uw_spd, uw_lod).rgb;
-		vec2 rp = textureLod(ripples, mat2(vec2(0.81, -0.58), vec2(0.58, 0.81)) * p * 0.135 - uw_spd.yx + lw.b * 0.21, uw_lod + 0.4).rg - 0.5;
-		vec2 uw_slope = (lw.rg - 0.5) * 0.26 + rp * 0.19 - v_slope * 0.95;
-		vec3 uw_n = normalize(vec3(uw_slope.x, 1.0, uw_slope.y));
-		vec3 up_v = normalize(ray); // camera -> water surface
-		float inc = clamp(dot(up_v, uw_n), 0.0, 1.0);
-		s2b_snell_cap = smoothstep(0.50, 0.77, inc);
-		vec3 inward = normalize(vec3(up_v.x + uw_slope.x * 0.36, max(0.06, up_v.y * 0.74 + 0.22), up_v.z + uw_slope.y * 0.36));
-		float wave_mod = clamp(0.82 + dot(uw_slope, vec2(0.74, 0.66)), 0.56, 1.15);
-		vec3 s2b_tir = mix(vec3(0.010, 0.072, 0.125), vec3(0.028, 0.185, 0.245), lw.b) * wave_mod;
-		vec3 s2b_sky_in = eval_s2b_sky_reflection(inward, 0.22, t_opt) * vec3(0.32, 0.70, 0.82);
-		vec3 s2b_trans = mix(eval_s2b_water_light(inward, storm, sunlight), s2b_sky_in, 0.52) * wave_mod;
-		vec3 s2b_under = mix(s2b_tir, s2b_trans, 0.24 + 0.76 * s2b_snell_cap);
+		// S2-B-R01 (OP-11): Live moving JONSWAP FFT + base swell + un-warped capillary ripples
+		// driving physical Snell's window refraction + moving TIR wave facets (zero oil-film marbling, zero dot-grid)
+		float uw_mip = clamp(log2(max(length(fwidth(p)) * 1.55, 1.0)), 0.0, 2.2);
+		float cap_fade = 1.0 - smoothstep(6.0, 26.0, dist);
+		vec2 cap_a = textureLod(ripples, p * 0.44 - vec2(t_opt * 0.42, -t_opt * 0.25), uw_mip).rg - 0.5;
+		vec2 cap_b = textureLod(ripples, mat2(vec2(0.81, -0.58), vec2(0.58, 0.81)) * p * 0.76 + vec2(t_opt * 0.29, t_opt * 0.34), uw_mip + 0.3).rg - 0.5;
+		vec2 uw_fft = fft_slope * 1.25;
+		if (s2b_fft_weight > 0.001 && s2b_fft_cascades > 0 && depth <= 2.2) {
+			// Ensure shallow reef underside (<2.2m depth) still receives live moving FFT wave slopes
+			vec2 shallow_fft = vec2(0.0);
+			int nc_u = min(s2b_fft_cascades, 2);
+			for (int i = 0; i < nc_u; i++) {
+				vec4 sc_u = s2b_fft_map_scales[i];
+				shallow_fft += textureLod(s2b_fft_normals, vec3(p * sc_u.xy, float(i)), uw_mip * 0.65).xy * sc_u.w;
+			}
+			uw_fft = mix(shallow_fft * 0.95, uw_fft, smoothstep(0.25, 2.2, depth));
+		}
+		vec2 uw_slope = uw_fft + v_slope * 1.65 + (cap_a * 0.30 + cap_b * 0.20) * cap_fade;
+		vec3 uw_n = normalize(vec3(-uw_slope.x, 1.0, -uw_slope.y));
+		vec3 up_v = normalize(ray); // underwater camera -> water surface
+		float cos_i = clamp(dot(up_v, uw_n), 0.0, 1.0);
+		// Physical Snell critical angle (water n=1.333 -> air n=1.0: cos_c = 0.661)
+		s2b_snell_cap = smoothstep(0.54, 0.73, cos_i);
+		vec3 refr_air = refract(up_v, -uw_n, 1.333);
+		vec3 inward = length(refr_air) > 0.01
+			? normalize(vec3(refr_air.x, max(0.04, abs(refr_air.y)), refr_air.z))
+			: normalize(vec3(up_v.x - uw_slope.x * 0.55, max(0.05, up_v.y * 0.72 + 0.18), up_v.z - uw_slope.y * 0.55));
+		// Luminous refracted sky + clouds + dancing solar flare inside Snell's window
+		vec3 sdir_u = normalize(sun_direction);
+		float sun_refr = max(dot(inward, sdir_u), 0.0);
+		vec3 sky_thru = eval_s2b_sky_reflection(inward, 0.08, t_opt) * mix(vec3(0.46, 0.88, 0.98), vec3(0.32, 0.52, 0.62), storm);
+		sky_thru += sun_color * sunlight * (pow(sun_refr, 10.0) * 0.36 + pow(sun_refr, 64.0) * 1.15);
+		// Moving wave-crest illumination & liquid-mercury Snell rim highlight
+		float uw_facet = clamp(0.74 + dot(uw_slope, vec2(0.85, 0.52)) * 1.15 + (v_world.y - waterline_y) * 2.4, 0.42, 1.48);
+		float snell_rim = smoothstep(0.46, 0.64, cos_i) * (1.0 - smoothstep(0.67, 0.84, cos_i));
+		vec3 rim_glow = mix(vec3(0.18, 0.68, 0.76), vec3(0.06, 0.18, 0.24), storm) * snell_rim * (0.55 + 0.65 * uw_facet);
+		// Dynamic Total Internal Reflection outside Snell's window (reflects underwater light off moving wave troughs)
+		vec3 tir_dir = reflect(up_v, -uw_n);
+		vec3 tir_base = eval_s2b_water_light(vec3(tir_dir.x, -abs(tir_dir.y) * 0.65, tir_dir.z), storm, sunlight);
+		float tir_crest = smoothstep(-0.22, 0.32, dot(uw_slope, sdir_u.xz) + (v_world.y - waterline_y) * 2.2);
+		vec3 s2b_tir = mix(tir_base * 0.52, mix(vec3(0.032, 0.26, 0.36), vec3(0.014, 0.068, 0.098), storm), tir_crest * 0.72) * uw_facet;
+		vec3 s2b_trans = mix(eval_s2b_water_light(inward, storm, sunlight) * 1.15, sky_thru, 0.76) * mix(0.85, 1.15, clamp(uw_facet * 0.72, 0.0, 1.0));
+		vec3 s2b_under = mix(s2b_tir, s2b_trans, s2b_snell_cap) + rim_glow;
 		// Distance attenuation underwater so far surface blends softly into water column
-		float uw_dist_fade = exp(-dist * 0.016);
+		float uw_dist_fade = exp(-dist * 0.015);
 		s2b_under = mix(eval_s2b_water_light(up_v, storm, sunlight), s2b_under, uw_dist_fade);
 		under_color = mix(under_color, s2b_under, s2b_optics_weight);
 	}
