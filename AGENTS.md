@@ -218,3 +218,11 @@
 ### WSL-06 交付与交接门禁
 - 在既有 `RESUME` / `REVIEW` / `review.json` 中增量记录工作区字段（不另建每轮大型报告）：生产路径、branch/HEAD、共享 Git 目录、`dirty`、临时工作树及退役状态、总磁盘占用/变化/可用空间、独有资产归档位置与公开快照路径。
 - 明确给出 `WORKSPACE_GATE = PASS | HOLD | NOT_RUN`，仅表征工作区治理状态，不替代六项产品/工程门禁；交付停止后禁止继续创建下一阶段目录；工作区异常按实际风险分诊，不自动启动新 QA。
+
+## 黄金参考治理与唯一事实源（TE-OCEAN-ENERGY-01 / 2026-12-10 增量登记）
+
+本节不改变既有 Production First 2.0、Workspace Lifecycle 1.0 及所有已建立门禁，仅补充跨阶段黄金参考与仓库导航约束：
+
+- **唯一生产事实源**：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20`（共享对象库 `HS09-T01.6/.git`）；禁止新增主游戏仓库或完整工程副本；每次接管必须先核对并固定生产源码 SHA、实际本地 HEAD 与远端公开快照 SHA，不得擅自 reset 历史 SHA 或修改默认分支/远端历史、删除仓库或分支。
+- **固定仓库分工**：`tidehaven-coastal-study` 为唯一公开生产审查仓库（提供最新固定提交导航即可，不擅自改默认分支）；`bluetime@72c124f6d396ff4caee53944c37db42bcc63d807` 为独立小工具与历史海洋黄金参考；`tidehaven@95d766ba8e51bf6cc111c126832e98349aebce28` 为 T01 历史接续；`northlight-watch-house` v1.0.0 仅作为原小屋美术参照。
+- **黄金参考防退化与台账唯一性**：历史视觉/音频黄金参考按负责人主观评分、固定源码/资产路径、实际复现入口及实机证据统一登记在 `docs/engine/CAPABILITY_REGISTER.md`，缺失与替代项逐项登记在唯一 `art/QUALITY_BACKLOG.md`（不另开平行台账）；后续每次改动核心系统必须对照相关黄金参考，不得以“最新提交”覆盖已被认可的更佳品质。

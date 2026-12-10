@@ -1,0 +1,191 @@
+# TE-OCEAN-ENERGY-01 · S1 — 海洋参考恢复、成熟方案选型与持续能效基线交接
+
+**`STAGE: TE-OCEAN-ENERGY-01 · S1（仅 S1，S2 未启动）` · `DEV_GATE: PASS（仅代表 S1 诊断、复现与选型研究完成；不等于海洋已修复，不等于 G30 性能/交互/音频正式签收）` · `QA_LEVEL: L1（研究与诊断，零生产渲染/物理改码，未启动独立 QA）` · `QA_STATUS: NOT_APPLICABLE_S1_DIAGNOSTIC` · `ENGINEERING_GATE: READY_FOR_SELECTION_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · `WORKSPACE_GATE: PASS` · 等待负责人 Lance 选型拍板与 ChatGPT 研发总控外审（严禁自动启动 S2、G31、A04、资产采购或切换默认世界）**
+
+---
+
+## 一页选型决策简报（Executive Summary）
+
+1. **G30 猫咪收口与冻结**：负责人实机确认 `5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c` 在移动、转向、避障及暗处表现整体明显改善，已将 G30 猫咪标记为 **`OWNER_PLAYTEST_ACCEPTED_FROZEN`**（不再继续打磨猫咪；不等于全量交互/音频/性能正式 PASS；`LICENSE_STATUS = AUTHORIZED_TRIAL` 与 P0 发行阻断门禁 `G30-GTM-COMMERCIAL-CAT-LICENSE` 完整保留）。
+2. **S1-A 生产版持续能效基线（苹果 M4 Air 16 GB，AC 电源，无风扇，零生产源码改动）**：
+   - **雨夜小屋（壁炉 + 自购阴影灯 + 活跃猫）连续 10 分钟**：第 1–2 分钟均值 **`54.06 FPS`**（`P95 20.11 ms`）→ 第 5 分钟 macOS 热压力由 **`nominal` 升至 `fair`** 并持续至第 10 分钟 → 第 9–10 分钟均值 **`51.40 FPS`**（`P95 21.77 ms`，**衰减 `-5.0%`**）。持续**整机墙插输入功率**稳定在 **`17.14–17.19 W`**（待机约 `6.4–8.6 W`，净增 `+8.5~10.8 W`，显式标明为系统总功耗而非游戏独占功耗）；静态 10 分钟零资源泄漏（`objectCount 9,079→9,080`、`resourceCount 2,126→2,126`、`VRAM 2,354→2,362 MiB`），存在 3 次未归因约 1 s 单帧尖峰（`0.047%`）。
+   - **60 / 45 / 30 FPS 上限策略实测（同画质、同机位、60 Hz VSync=1）**：`60Hz VSync` 为 `55.22 FPS / std 0.97 ms`；**`45 FPS` 上限在 60 Hz VSync 下严重抖动并量化跌至 `30.86 FPS`（`std 33.76 ms`、`max 1045.5 ms`）——不可行**；**`30 FPS` 上限节奏极稳（`30.00 FPS / P50 33.33 ms / std 0.42 ms`、`CPU 49.1%→36.2%`）**，可作为后续**可选**低功耗模式（与 `>=45 FPS` 性能门禁严格分开）。
+   - **A/B/A 瓶颈归因 Top 3（零画质下降即可释放巨大能效红利！）**：
+     1. **#1 动态阴影灯爆炸（占全帧 80.0% Draw Calls 与 80.4% 三角面！）**：雨夜室内竟有 **11 盏投影灯**同时激活（含夜间弱 `WorldSun` 4 级 CSM、**200+ m 外小镇的 `tide_station_ceiling`**、及 5 盏 `OmniLight3D` 6 面阴影 = 36+ 阴影面/帧）。诊断关阴影使帧率 **`56.22 → 73.48 FPS（+17.26 FPS, P95 -4.94 ms）`**、Draw Calls **`1,408 → 289（-1,119）`**、三角面 **`3.12 M → 611k（-2.51 M）`**！在 S2 做**距离与室内可见性阴影剔除**可在**不降任何室内观感画质**前提下砍掉大部分无用 GPU 发热。
+     2. **#2 夜间 SDFGI 开销**：诊断关 SDFGI 提升 **`+10.08 FPS / P95 -3.67 ms`**（保留画质前提下可评估级联/更新频率优化，绝不关闭降质）。
+     3. **#3 室内不可见室外网格持续渲染**：室内隐藏海洋（`+4.62 FPS, -118 dc`）、室外雨/玻璃（`+3.78 FPS`）、远端小镇建筑（`+2.48 FPS, -130 dc`）、浅礁/海生物流式（`+2.38 FPS`）。
+3. **S1-B 历史参考 `bluetime@72c124f`（6.5–7/10）vs 现行 Godot 海洋（4/10）根因差距**：
+   - 已从本地归档实跑 `bluetime@72c124f` WebGL（[04_ref_bluetime_72c124f_web.jpg](screenshots/te-ocean-energy-01/04_ref_bluetime_72c124f_web.jpg)）并逐文件审计：`coastal_ocean.gdshader` 源自 A7 简化 5 波解析面（`unshaded`、无天空全景反射、无 `hint_depth_texture/hint_screen_texture` 真实水深折射、无 3D 浪体自阴影、无镜头水线弯月面、平面刷白沫），因而失去 `bluetime` 的水体通透感、立体波光与层次；而 `bluetime` 原版泡沫本身已获评“仍假”，须替换为物理驱动泡沫。
+4. **S1-C 开源候选 `GodotOceanWaves@a171446f` M4/Metal 实测（零报错渲染实证）**：
+   - 在临时目录实测发现 2 处 Godot 4.3→4.7.2 Metal RD API 兼容改动（4 个 compute shader `PushConstants` 16 字节对齐补齐 + `wave_generator.gd` 拆出独立 `spectrum_modulate_set` 描述符集），补丁后 **`ERROR_LINES = 0`、`gpuTextureReuseVerified = true`**（纯 GPU `Texture2DArrayRD` 零 CPU 读回），成功渲染真实 3D 立体涌浪（[05_demo_godot_ocean_waves_256_m4.jpg](screenshots/te-ocean-energy-01/05_demo_godot_ocean_waves_256_m4.jpg)）。
+   - **档位结论**：`1024×1024 / 3 级联 / 50 Hz` 独立 Demo 已推高至 `P95 22.59 ms / VRAM 795.1 MiB`（过重）；**`256×256 / 3 级联 / 30 Hz` 为最佳甜点**（**`59.92 FPS / P50 16.68 ms / P95 17.53 ms / 0 帧 >50 ms / VRAM 525.0 MiB`，较 1024 省 `270 MiB`**）；`128×128 / 2 级联 / 30 Hz` 为轻量备用（`61.01 FPS / P95 17.70 ms / VRAM 518.1 MiB`）。
+   - **明确缺口**：`GodotOceanWaves` 仅为**不透明远海表面**（缺深度透底/折射/水柱光学/焦散/水下 Snell 窗/岸线碎浪/CPU 波高查询），且其音频与 `sea_spray.png` 无明确许可、**不得导入**；Water Wizard（\$5.99）与 Tidewater（\$2.99）本轮均**不采购、不集成**（后者记 `NOT_RUN`）。
+5. **S2 推荐方案与风险定级（待负责人二选一拍板）**：
+   - **推荐方案 A（主推，冲击 8/10 目标）**：**单一权威融合海洋** = `GodotOceanWaves` MIT GPU FFT（`256×256` 2–3 级联 @ `30 Hz`，零 CPU 读回）提供 3D 波体/法线/Jacobian 物理演进泡沫 + **`bluetime@72c124f` 光学栈**（摄影全景天空反射、`hint_depth_texture`/`hint_screen_texture` 真实水深与海床折射、Beer-Lambert 水柱吸收、48 帧阴影调制焦散、镜头水线弯月面、Snell 窗 + TIR）+ **共享低频解析涌浪基座契约**（CPU 船浮力/玩家水线与 GPU 低频主波 1:1 同步，叠加零均值 GPU FFT 细节）+ **S2 零降质阴影/室内遮挡能效优化**。
+   - **备选方案 B（低风险保底）**：不接 GPU FFT，先恢复完整 `bluetime@72c124f` 光学栈 + 升级多向解析 Gerstner/TMA 波形 + 蜂窝/时间演进近岸泡沫 + S2 零降质阴影/室内遮挡优化（开发复杂度与 GPU 计算开销更低，但远海立体浪感上限略低于方案 A）。
+   - **S2 风险级别**：涉及公共波高、船浮力、水线及海洋渲染契约，按 PF2.0 定级为 **`QA_LEVEL = L3`**（由独立 L3 QA 覆盖受影响路线、正式 3×30 s 性能、跨进程恢复与离返资源生命周期，不能由开发自行降级）。
+
+---
+
+## 0. 接管核验与生产源码零改动确认
+
+| 核验项 | 实测值 |
+|---|---|
+| 正式工作树 | `/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20` |
+| 共享 Git 对象库 | `/Users/lancelee/Desktop/编程/海边小屋/HS09-T01.6/.git`（`WORKTREES = 3`，零新增 worktree） |
+| 当前分支 | `te-ocean-energy/s1-baseline`（自 G30 最终本地 HEAD `51c6e06300a9a843c622ea107f3a9539c5898751` 干净建枝，零 reset） |
+| 锁定生产源码 SHA | **`5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c`**（`git diff 5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c -- godot/` = **`0` 行**，`SRC_DIFF_LINES == 0`） |
+| 上一已核实公开快照 | `cfcc6f053e4560fd80849d33723bd16b329e24dd`（`te-g30/cat-companion`） |
+| G30 冻结与黄金参考治理检查点 | `c806c750b06b05dbd0d281406aaa7bfe7bcb12ee`（`AGENTS.md` + `docs/engine/TE-OCEAN-ENERGY-01.md` + G30 冻结登记） |
+| S1-A 能效基线与归因检查点 | `8a5a7c07e74640b517d68cf4320dc4b57268c675`（`tools/godot/ocean_energy_s1/` + S1-A 原始 JSON 与 3 张实机图） |
+
+---
+
+## 1. S1-A：现行完整生产版持续运行、发热与瓶颈归因基线
+
+### 1.1 固定测试条件与测量局限（诚实披露）
+- **硬件/系统**：Apple MacBook Air M4 16 GB（无风扇），macOS `27.2.1 (26B131)`，AC 35W USB-C 供电（电池 100%），`lowpowermode = 0`，单渲染进程，独立 `/tmp` 临时存档，无额外后台渲染/录屏进程干扰。
+- **游戏配置**：Godot `4.7.2.stable` Forward+ Metal 4.0，`1920×1080`，`Medium` + `FSR2 0.77`（内部约 `1478×831`），`VSync = 1`，完整开启 `--g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion`（锁定源码 `5fbcb220`，零修改）。
+- **明确测量局限**：
+  - `RenderingServer.viewport_get_measured_render_time_gpu()` 在 Godot 4.7.2 Metal 下恒返 `0.00 ms`（标 **`GPU_TIME = NOT_AVAILABLE`**；结合 `cpuRenderMs P50 = 1.51–1.56 ms` vs `frameMs P50 = 18.21–18.72 ms` 可确认约 90% 为 GPU 瓶颈）。
+  - 非 root 权限下 `ioreg AppleSmartBattery SystemPowerIn / SystemLoad` 读数为**整机系统总功率**（含屏幕、CPU、GPU、内存与系统后台，**不得**当作游戏独占功耗）；SoC 绝对温度、环境室温与屏幕亮度标 **`NOT_AVAILABLE`**（未强求 `sudo`）。
+  - `RenderingServer` 的 `RENDER_VIDEO_MEM_USED`（`~2.35 GiB`）准确有效；`texMemMiB` 在 Godot 4.7.2 Metal 上出现无符号下溢异常值（`17592186042497.9`），报告中明确忽略不采信。
+
+### 1.2 雨夜小屋连续 10 分钟基线 + 晴天海岸 / 浅礁 30 s 基线
+
+| 场景 | 时长 | Avg FPS | P50 (ms) | P95 (ms) | P99 (ms) | Max (ms) | `>50ms` 帧 | Draw Calls | Triangles | VRAM (MiB) | 热状态 / 整机墙插功率 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **雨夜小屋 Min 1–2（早段）** | 120 s | **54.06** | 18.17–18.21 | 20.11–20.14 | 21.18 | 1039.61 | 3（Min 1） | 1,407 | 3.11 M | 2,354.4 | `nominal` / `10.31→17.14 W` |
+| **雨夜小屋 Min 9–10（尾段）** | 120 s | **51.40** (`-5.0%`) | 18.72 | 21.64–21.77 | 23.77 | 1028.45 | 3（Min 10） | 1,407 | 3.11 M | 2,362.5 | **`fair`（Min 5 起）** / `17.14–17.19 W` |
+| **晴天海岸（30 s 原生路线）** | 30 s | **59.94** | 16.63 | 18.66 | 21.60 | 25.09 | 0 | 981 | 1.04 M | 2,313.3 | `15.62 W` / CPU `47.3%` |
+| **浅礁潜游（30 s 原生路线）** | 30 s | **58.10** | 17.01 | 18.90 | 20.27 | 83.99 | 1 | 488 | 1.44 M | 2,325.1 | `15.88 W` / CPU `43.1%` |
+
+- **资源驻留稳定性**：雨夜静态 10 分钟内 `nodeCount = 3,583→3,583`、`objectCount = 9,079→9,080`、`resourceCount = 2,126→2,126`、`staticMem = 286.2→286.6 MiB`、`VRAM = 2,354.4→2,362.5 MiB`，无持续泄漏；共出现 3 次孤立 ~1 s 单帧尖峰（总 `>50ms` 15 / ~31,800 帧 = `0.047%`，未归因 OS/Metal 顿挫，保留追踪）。
+- **原始数据**：[s1a_rain_night_10min.json](evidence/te-ocean-energy-01/s1a_rain_night_10min.json) · [s1a_rain_night_10min_host.json](evidence/te-ocean-energy-01/s1a_rain_night_10min_host.json) · [s1a_sunny_and_reef.json](evidence/te-ocean-energy-01/s1a_sunny_and_reef.json) · [s1a_sunny_and_reef_host.json](evidence/te-ocean-energy-01/s1a_sunny_and_reef_host.json)
+
+### 1.3 同画质同机位 60 / 45 / 30 FPS 上限策略对照（雨夜小屋，60 Hz VSync=1）
+
+| 策略 | 实测 Avg FPS | P50 (ms) | P95 (ms) | Std (ms) | Max (ms) | `>50ms` | Godot %CPU | 结论 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **`cap_60_vsync`（默认）** | **55.22** | 17.96 | 19.53 | **0.97** | 43.57 | 0 | 49.1% | 现行默认基线（满足 `>=45 FPS / P95<=23.012 ms` 门禁，但无风扇持续运行升至 `fair`） |
+| **`cap_45`（60 Hz VSync）** | **30.86** | 33.01 | 36.61 | **33.76** | **1045.48** | 4 | — | **不可行！**在 60 Hz 固定刷新率屏幕 + VSync 下严重拍频并量化跌至 30 FPS |
+| **`cap_30`（低功耗候选）** | **30.00** | 33.33 | 34.03 | **0.42** | 35.56 | 0 | **36.2%**（`-26%`） | **节奏极稳，可作为产品“可选安静/省电模式”**；与 `>=45 FPS` 性能门禁严格分离，绝不拿 30 FPS 宣称达标 |
+
+### 1.4 雨夜小屋 A/B/A 有界瓶颈归因（诊断开关，零修改生产代码）
+
+| A/B/A 诊断切片（仅测归因，正式版必须保留内容与画质） | Avg FPS | ΔFPS vs Base | P95 (ms) | ΔP95 (ms) | Draw Calls | Triangles | 诊断意义 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `attrib_baseline_A`（完整生产版） | 56.22 | — | 19.45 | — | 1,408 | 3.12 M | 基准 |
+| **`attrib_disable_shadows_diag`（#1 瓶颈）** | **73.48** | **`+17.26`** | **14.51** | **`-4.94`** | **289 (`-1,119`)** | **611k (`-2.51 M`)** | **80% Draw Calls 与 80.4% 三角面来自 11 盏动态投影灯**（含 200+ m 外 `tide_station_ceiling`、夜间弱 `WorldSun` 4 级联及 5 盏 Omni 6 面阴影） |
+| **`attrib_disable_sdfgi_diag`（#2 瓶颈）** | **66.30** | **`+10.08`** | **15.78** | **`-3.67`** | 1,407 (`-1`) | 3.11 M | 夜间全尺寸 SDFGI 占第二大 GPU 成本 |
+| **`attrib_hide_ocean_meshes`（#3a 室内不可见室外）** | **60.84** | **`+4.62`** | **17.12** | **`-2.33`** | 1,290 (`-118`) | 2.94 M | 57 个海面相关网格在室内背窗/遮挡时仍在重绘 |
+| `attrib_hide_rain_and_glass`（#3b） | 60.00 | `+3.78` | 17.41 | `-2.04` | 1,348 (`-60`) | 3.09 M | 102 个雨丝与透明玻璃网格 |
+| `attrib_hide_town_exterior`（#3c） | 58.70 | `+2.48` | 17.70 | `-1.75` | 1,278 (`-130`) | 2.94 M | 室内完全不可见的 200 m 外小镇建筑壳体 |
+| `attrib_hide_reef_sealife_stream`（#3d） | 58.60 | `+2.38` | 17.65 | `-1.80` | 1,364 (`-44`) | 3.06 M | 室内不可见的水下生态残留网格 |
+| `attrib_hide_cat_and_residents` | 58.44 | `+2.22` | 17.74 | `-1.71` | 1,401 (`-7`) | 3.05 M | 角色自身几何占比小（远小于阴影重绘开销） |
+| `attrib_baseline_A_restored`（恢复复核） | 57.84 | `+1.62` | 17.99 | `-1.46` | 1,407 | 3.11 M | A/B/A 回环有效 |
+
+- **原始数据**：[s1a_caps_and_attrib.json](evidence/te-ocean-energy-01/s1a_caps_and_attrib.json) · [s1a_caps_and_attrib_host.json](evidence/te-ocean-energy-01/s1a_caps_and_attrib_host.json)
+
+---
+
+## 2. S1-B：历史黄金参考 `bluetime@72c124f` 复现与逐项能力审计
+
+已复用本地归档 `HS09-Tidehaven/baselines/reef-source.tar.gz` 与 `reef-preview.zip`（零整仓克隆，临时目录测试后即删），通过无头 Chrome Metal ANGLE 实跑 `bluetime@72c124f` 获取实机参照图，并逐行比对现行 Godot `coastal_ocean.gdshader` / `reef_optics.gdshaderinc` / `reef_water.gd` / `coastal_boat.gd`。完整能力映射表已同步登记至 [CAPABILITY_REGISTER.md](../docs/engine/CAPABILITY_REGISTER.md#te-ocean-energy-01--s1-bluetime72c124f-历史海洋能力逐项继承审计)：
+
+| 历史能力 | `bluetime@72c124f` 实装源码/资产 | 现行 Godot 状态 | 分类 | 许可 | S2 建议处理 |
+|---|---|---|---|---|---|
+| 摄影全景天空与环境反射 | `surface-view.ts`（`daylight-sky.webp` 球面全景 + `atan` 接缝平滑） | `coastal_ocean.gdshader` 仅用 2 色解析梯度 `eval_sky_radiance()`，无云天反射 | **`MISSING`** | 项目内自持/待核原图来源；优先接 Godot `WorldEnvironment` 真实天空立方体贴图/云天采样 | S2 直接采样统一真实云天/环境反射，彻底告别塑料纯色反光 |
+| 3D 立体波体与波谷自阴影 | `surface-view.ts`（`waveSlope * 1.46`、`1 - 0.18 * face`、2 步牛顿射线波面求交） | A7 简化 5 波（`0.105 m`，65–130 m 衰减至平），`unshaded`，远海呈扁平胶面 | **`REPLACED/DEGRADED`** | 原创着色算法 | S2 由方案 A（GPU FFT 3D 位移+GGX+SSS）或方案 B（多向 Gerstner/TMA）重建真实立体波面与波谷明暗 |
+| 真实水深与海床屏幕折射 | `surface-view.ts`（水柱深度积分 + 海床透射折射） | 仅基于有限 `[-24..14, -24..26]` 高度图做 `blend_mix`（图外固定 `-5.0 m`），**无 `hint_depth_texture` / `hint_screen_texture` 折射** | **`MISSING`** | 原创算法 | S2 启用 `hint_depth_texture` + `hint_screen_texture` 实现全海域真实水深透底、水下物体扭曲折射与 Beer-Lambert 宝石色渐变 |
+| 48 帧预烘焙 Snell 动态焦散 | `authoring/bake-wave-focus.py` → `wave-focus.webp`（7.1 s 循环，在直射漫反射上受阴影调制 + `1.58×` 沙石标定） | `reef_optics.gdshaderinc` 已导入图集与 7.1 s 循环（A01 加双频），但未按直射光阴影调制，缺沙石分项标定 | **`PARTIAL`** | 项目原创 CC0/自有管线 | S2 保留并校准直射光阴影调制与深度衰减曲线 |
+| 镜头水线弯月面过渡 | `surface-view.ts` `lensWaterline(eye, ray, t)`（`±19 cm` 真实曲面镜头交线） | `reef_water.gd` 仅用 `smoothstep(0.04, 0.48)` 二值切换水上下环境 | **`MISSING`** | 原创算法 | S2 补齐屏幕/后处理或近裁剪面弯月水线交界，消除上下水生硬跳变 |
+| 水下 Snell 窗与全反射透射 | `surface-view.ts` 仰视 Snell 窗折射真实天空 + 全反射暗青底色 | A03 已修 TIR 不透明度消除远景帆船穿帮，但缺真实天空折射与波法线扭曲 | **`PARTIAL`** | 原创算法 | S2 在水下底侧着色器接入统一波法线与真实天空 Snell 透射 |
+| 立体浪尖泡沫与海岸涌浪 | `surface-foam.ts`（3D 抬升泡沫带 + 卷唇；但负责人评价原版白沫**仍假**） | `coastal_ocean.gdshader` 平面 2D 白沫（A03 仅在私湾做蜂窝纹理，仍缺物理立体波与漂移演进） | **`REPLACED/UNSATISFACTORY`** | 原创算法 | **不得照搬 bluetime 假白沫**；S2 改用 Jacobian 压缩演进泡沫 + 高频蕾丝噪点 + 真实深度岸线/礁石碰撞泡沫 |
+| 海面/船只/水线波形共享 | `open-water.ts` 单一波形驱动水面与视角 | `coastal_ocean.gdshader` 与 `reef_water.gd` / `coastal_boat.gd` 各写一套 A7 5 波公式，无统一契约 | **`PARTIAL`** | 项目自有代码 | S2 建立唯一权威低频涌浪契约（CPU/GPU 1:1 共享），严禁两层不同步海面叠加 |
+
+- **跨引擎差异声明**：`bluetime@72c124f` 为 Three.js WebGL 固定浅礁演示，与 Godot 4.7.2 Forward+ 完整大陆海岸的地形、相机曝光与时相不同，不做逐像素等同宣称，仅对比光学机制与视觉层级。
+
+---
+
+## 3. S1-C：`GodotOceanWaves@a171446f` 独立 M4/Metal 实测与合规审计
+
+### 3.1 许可与资产清点（逐项隔离，绝不整仓当 MIT）
+- **仓库固定提交**：`https://github.com/2Retr0/GodotOceanWaves/tree/a171446f8174348895aaafc426576c26261058b9`（tarball `29 MiB` / 解压 `62 MiB`，测试后 `/tmp/s1c_gow` 已完全清理）。
+- **可合法复用（MIT / CC0，保留署名）**：
+  - 核心脚本与计算着色器：`assets/render_context.gd`、`assets/water/{water.gd, wave_generator.gd, wave_cascade_parameters.gd}`、`assets/shaders/compute/*.glsl`、`assets/shaders/spatial/water.gdshader`、`clipmap_{high,low}.obj` —— **MIT License（Ethan Truong）**；Stockham OTFFT 算法源自 **Takuya Okahisa（MIT）**。
+  - `assets/skybox.png` —— **CC0（Poly Haven）**（本项目已有自有云天，无需导入）。
+- **禁止导入（无明确许可或不需要）**：
+  - `assets/ocean_loop.wav`、`assets/wind_loop.wav`、`assets/water/sea_spray.png`（仓库未声明独立音频/贴图许可——**严禁导入**）。
+  - `addons/imgui-godot/`（第三方 C#/ImGui 演示控件——生产版不需要、实测已剥离）。
+
+### 3.2 Godot 4.7.2 Metal 兼容发现与 3 档 M4 实测（`ERROR_LINES = 0`）
+- **重要实证发现**：未修改的原仓（面向 Godot 4.3）在 Godot 4.7.2 Metal RD 上存在两处严格校验不通过：
+  1. `fft_compute.glsl`、`transpose.glsl`、`spectrum_modulate.glsl`、`spectrum_compute.glsl` 的 `PushConstants` 块分别为 `4/4/20/52` 字节，而 `create_push_constant()` 按 16 字节对齐送出 `16/16/32/64` 字节 → 需在 4 个 GLSL 块补齐 `uint _pad0..2`。
+  2. `wave_generator.gd` 将 `spectrum_compute_shader`（`Writable: Y`）创建的 `spectrum_set` 直接复用于 `spectrum_modulate_shader`（SPIR-V 反射 `Writable: N`）→ 需拆出独立 1 行 `spectrum_modulate_set`。
+- **补丁后 M4 Air Metal 4.0（`1920×1080`, `VSync = 1`, `DEMO_CAMERA`, 零报错）3 档实测**：
+
+| 档位（独立 Demo，**不可代表完整游戏性能**） | Avg FPS | P50 (ms) | P95 (ms) | P99 (ms) | Max (ms) | `>50ms` | Draw Calls | Triangles | Peak VRAM | Godot CPU / RSS | GPU 零读回复用 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| **Tier 1**：`1024×1024`, 3 级联, `50 Hz`, HIGH, Spray ON | 60.03 | 16.78 | **22.59** | 22.92 | 23.56 | 0 | 2 | 66.8k | **795.1 MiB** | `15.0%` / `387 MiB` | **`true`** |
+| **Tier 2（推荐甜点）**：`256×256`, 3 级联, `30 Hz`, HIGH, Spray OFF | **59.92** | **16.68** | **17.53** | **18.32** | 42.69 | **0** | 2 | 66.8k | **525.0 MiB** (`-270`) | `17.3%` / `418 MiB` | **`true`** |
+| **Tier 3（轻量备用）**：`128×128`, 2 级联, `30 Hz`, LOW, Spray OFF | 61.01 | 16.67 | 17.70 | 18.29 | 59.36 | 1 | 2 | 67.0k | **518.1 MiB** | `18.2%` / `399 MiB` | **`true`** |
+
+- **原始数据与实拍**：[s1c_gow_benchmark.json](evidence/te-ocean-energy-01/s1c_gow_benchmark.json) · [s1c_gow_benchmark_host.json](evidence/te-ocean-energy-01/s1c_gow_benchmark_host.json) · [05_demo_godot_ocean_waves_256_m4.jpg](screenshots/te-ocean-energy-01/05_demo_godot_ocean_waves_256_m4.jpg)（`waterRegionMeanLuma = 0.3975`, `waterRegionLumaStd = 0.1145`，实拍确认 3D 立体涌浪渲染正常；同时诚实指出默认 `foam_amount=8.0` 前景白沫偏团块，接入生产须叠高频蕾丝细节噪点）。
+
+---
+
+## 4. 六场景横向对比与视觉证据索引
+
+| 评价场景 | 现行生产版（4/10） | `bluetime@72c124f`（6.5–7/10） | `GodotOceanWaves@a171446f`（独立 Demo） | Water Wizard / Tidewater |
+|---|---|---|---|---|
+| **1. 小屋窗前远海（晴/雨夜）** | 扁平 2 色梯度、无云天反射、远海塑料平片（[01 实拍](screenshots/te-ocean-energy-01/01_prod_cottage_window_sea_day.jpg)） | 有全景天空反射与立体波光；无小屋实景（`MISSING`） | 3D 立体波体、GGX 闪光与地平线层次出色（[05 实拍](screenshots/te-ocean-energy-01/05_demo_godot_ocean_waves_256_m4.jpg)） | `NOT_PURCHASED` / `NOT_RUN` |
+| **2. 近岸斜坡 / 礁石** | 平面刷白沫、浅水边界生硬（[02 实拍](screenshots/te-ocean-energy-01/02_prod_coast_surf_day.jpg)） | 3D 卷唇泡沫带但白沫本身偏假 | `MISSING`（纯远海，无地形/礁石交互） | `NOT_PURCHASED` / `NOT_RUN` |
+| **3. 海面低视角及上下水线** | 二值跳变（`smoothstep(0.04, 0.48)`），无弯月面 | `lensWaterline` `±19 cm` 真实水线曲面过渡 | `MISSING`（无水下/水线过渡） | `NOT_PURCHASED` / `NOT_RUN` |
+| **4. 船上与船舷尾流** | G22/A03 有小艇水线与干舱挖空，波形浅平 | `MISSING` | `MISSING`（无 CPU 波高查询） | `NOT_PURCHASED` / `NOT_RUN` |
+| **5. 浅礁 1–5 m** | 有 A01–A02 生态与双频焦散，缺真实水深折射与阴影焦散调制（[03 实拍](screenshots/te-ocean-energy-01/03_prod_shallow_reef_underwater.jpg)） | 清晰阴影调制 48 帧焦散与清澈水柱层次（[04 实拍](screenshots/te-ocean-energy-01/04_ref_bluetime_72c124f_web.jpg)） | `MISSING` | `NOT_PURCHASED` / `NOT_RUN` |
+| **6. 深水 26 m 沉船** | A01 L2 已隔离保护 26 m 深水雾与手电层次 | `MISSING`（独立浅礁演示） | `MISSING` | `NOT_PURCHASED` / `NOT_RUN` |
+
+- **相机类型严格标注（5 张公开许可安全 JPEG，零受限猫/道具入镜）**：
+  - `player.camera`（真实生产版现行 4/10 基线）：`01_prod_cottage_window_sea_day.jpg`、`02_prod_coast_surf_day.jpg`、`03_prod_shallow_reef_underwater.jpg`
+  - `HISTORICAL_WEB_REFERENCE`（冻结 `bluetime@72c124f` 真实 WebGL 运行）：`04_ref_bluetime_72c124f_web.jpg`
+  - `DEMO_CAMERA`（独立 `GodotOceanWaves@a171446f` `256×256` 3c 30Hz M4 Metal 运行）：`05_demo_godot_ocean_waves_256_m4.jpg`
+
+---
+
+## 5. S2 统一生产接入计划（仅计划，等待审批；严禁两层不同步海面叠加）
+
+### 5.1 推荐方案 A（主推，追求 8/10）与备选方案 B（低风险保底）
+- **方案 A（推荐）**：以**单一海洋表面着色器 + 单一权威波场接口**统一融合：
+  1. **GPU FFT 浪体/法线/泡沫层（MIT `GodotOceanWaves` 精简核心）**：采用 `256×256`、2–3 级联（中远涌浪 + 近景细浪）、`30 Hz` 分帧更新（每帧 1 级联），含 S1-C 验证的 2 处 Godot 4.7.2 Metal RD 补丁；直接以 `Texture2DArrayRD` 供片元/顶点采样，**零每帧 GPU→CPU 全纹理读回**；按水深 `smoothstep(0.0, 4.0, depth)` 平滑衰减近岸垂直振幅防止干地穿插。
+  2. **`bluetime@72c124f` 光学与水下纵深层**：接入真实天空/环境反射、`hint_depth_texture` + `hint_screen_texture` 全海域真实水深与海床折射、Beer-Lambert 祖母绿→宝石蓝吸收、48 帧焦散阴影调制、水下底侧 Snell 窗 + 波法线全反射、`±19 cm` 镜头弯月水线，并严格保留 A01 L2 确立的 `11→22 m` 深水沉船光学隔离与雨夜深海氛围。
+  3. **物理演进 + 岸线礁石泡沫层**：以 FFT Jacobian 累积/指数衰减泡沫为主驱动，叠高频蕾丝泡沫纹理（根治 demo 团块感）+ 深度驱动的近岸波舌冲刷/回流丝网 + 礁岩与船舷接触泡沫环（零两层叠片）。
+  4. **S2 零降质能效优化（同步解决 M4 Air 发热）**：
+     - 实施**基于距离与室内外可见性的阴影灯调度**（室内关闭 200+ m 外小镇灯阴影与夜弱太阳多余远级联，严格保留壁炉、室内台灯/阅读灯/吊灯及玩家自购灯阴影与暖光观感），预期回收 S1-A 证实的大量冗余阴影 Draw Calls（`1,408` 基准中有 `1,119` 为阴影提交）。
+     - 实施**室内遮挡门控**（室内闭窗/背窗不可见时暂停外海/远镇/水下生态提交，开窗望海即时恢复）。
+     - 提供**可选 30 FPS 安静/省电模式**（明确标示为可选低功耗档，不替代 `>=45 FPS` 标准门禁）。
+- **方案 B（备选，纯解析升级）**：若负责人倾向更低 S2 工程风险或更小 GPU 计算增量，可不引入 Compute FFT，改以多向 8–10 波解析 Gerstner/TMA 波形 + 完整 `bluetime@72c124f` 光学栈 + 蜂窝时间演进岸线泡沫 + 上述 S2 零降质能效优化。
+
+### 5.2 权威波高 / 法线 / 泡沫 / 浮力契约（避免每帧 GPU→CPU 读回）
+- **单一事实源接口** `OceanWaveContract`（由 `reef_water.gd` / `ocean_field.gd` 统一驱动时间 `t`、风向、天气海况权重与世界坐标 `(x, z)`）：
+  - **低频权威主波基座（4–5 组解析涌浪）**：CPU（`coastal_boat.gd` 四角浮力/横纵摇、`player_controller.gd` 游动水线/呼吸判定、`coast_life.gd` 岸线音频）与 GPU 海洋顶点主位移运行**逐公式一致的同一组低频波**（误差 = `0.00 m`），彻底根治船体/干舱/水线与海面脱节。
+  - **高频零均值 FFT 细节层（仅方案 A）**：GPU FFT 生成的 `displacement_map` 与 `normal_map` 聚焦中短波细节、波峰卷曲与 Jacobian 泡沫（在船体与浅滩近岸按 `dry_hull` / 水深做平滑权控），确保船舱干区不进水、无需任何每帧 GPU→CPU 纹理读回。
+- **完整继承与回退契约**：S2 新增显式候选开关（如 `--ocean-s2`），默认 G18 与现行全栈开关均可一键干净回退；100% 保留连续海床、G22 小艇/泊位/32 货仓/返船、赶海与潜捕、交易、稳定 ID、存档、天气、雨夜温暖小屋、G25–G28 海洋生态与沉船、G29 自行车与冻结的 G30 猫咪。
+- **S2 风险定级与验收门禁**：若批准方案 A 或方案 B 改动公共波形/水线/渲染契约，依 PF2.0 强制按 **`QA_LEVEL = L3`** 执行独立 QA（受影响海上/浅礁/沉船/驾船/雨夜小屋路线、三段正式 30 s 性能 + 雨夜 10 分钟持续热/能效复测、跨进程 `F5/F9` 恢复与离返资源生命周期）。
+
+---
+
+## 6. 可复现命令（零修改生产源码）
+
+- **S1-A 雨夜 10 分钟持续能效基线**：
+  `GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot` + `tools/godot/ocean_energy_s1/s1a_energy_baseline.gd`（`--s1a-mode=rain10m` / `caps_attrib` / `sunny_reef`）搭配 `tools/godot/ocean_energy_s1/host_telemetry.py <godot_pid> <out.json> <marker> 5.0`。
+- **当前冻结生产版手动试玩入口（含 G30 猫咪，零海洋修改）**：
+  `D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot "$D/slot.json"`
+
+---
+
+## 7. 六项门禁、长期延期项与 `WORKSPACE_GATE`
+
+- **六项门禁**：`DEV_GATE: PASS（仅 S1 诊断与选型）`｜`QA_LEVEL: L1`｜`QA_STATUS: NOT_APPLICABLE_S1_DIAGNOSTIC`｜`ENGINEERING_GATE: READY_FOR_SELECTION_REVIEW`｜`PRODUCT_GATE: HOLD`｜`PRODUCTION_GATE: HOLD`。
+- **完整保留长期延期与历史未关闭项（本轮零删除、零自动启动）**：`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0 商业许可阻断门禁）、`CAT-SLEEP-RESTORE-01`（P2）、`OUT-05` / `REEF-OPTICS`（含现行海洋 4/10 整体 P1 品质评估）、`G07-PERF-NIGHT`、`G21-RAIN-HEADROOM`、`ENG-12/13`、`RENDER-JITTER-01`（P0 `OPEN / INTERMITTENT`）、海洋未迁移物种（海豚/鲸鱼等）、泥蟹钻沙、章鱼完整回栖、完整 3D 水肺、原渔获日志、更多海域、海草/珊瑚/鱼群/岸岩/远岸/船舷/海岸音频精修、跨平台 Windows/原生分辨率、RC2 dirty 历史树与外置备份、陆地小镇生活/居民故事/手工/居所/家具/可选双人，以及 G31 / A04 后续批次。
+- **`WORKSPACE_GATE: PASS`**：单一正式工作树 `HS09-TE-G20`（`WORKTREES = 3`，零新增仓库/工程副本）、根目录占用保持 `~13.19 GiB` WSL1.0 基线、`/tmp` 全部 S1 临时缓存与提取目录已清空、零遗留 Godot/Blender 后台进程、无受限试用猫资产进入公开快照。

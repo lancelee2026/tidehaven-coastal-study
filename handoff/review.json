@@ -1,24 +1,107 @@
 {
-  "task": "G30-CAT-MOTION-LIGHT-CLOSURE",
-  "revision": "TE-G30-CAT-MOTION-LIGHT-CLOSURE-PF2.0-L1-DEV",
-  "status": "READY_FOR_REVIEW",
-  "role": "development_l1",
+  "task": "TE-OCEAN-ENERGY-01-S1",
+  "revision": "TE-OCEAN-ENERGY-01-S1-PF2.0-L1-RESEARCH",
+  "status": "READY_FOR_SELECTION_REVIEW",
+  "role": "research_and_selection_l1",
   "productionGate": "HOLD",
-  "branch": "te-g30/cat-companion",
+  "branch": "te-ocean-energy/s1-baseline",
   "sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+  "srcDiffLines": 0,
+  "governanceCommit": "c806c750b06b05dbd0d281406aaa7bfe7bcb12ee",
+  "s1aBaselineCommit": "8a5a7c07e74640b517d68cf4320dc4b57268c675",
+  "baselineLocal": "51c6e06300a9a843c622ea107f3a9539c5898751",
+  "baselineProductionSource": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+  "baselinePublicSnapshot": "cfcc6f053e4560fd80849d33723bd16b329e24dd",
+  "resume": "handoff/TE-OCEAN-ENERGY-01_RESUME.md",
+  "teOceanEnergy01S1": {
+    "stage": "S1_ONLY",
+    "devGate": "PASS_S1_RESEARCH_AND_SELECTION_ONLY",
+    "qaLevel": "L1",
+    "qaStatus": "NOT_APPLICABLE_S1_DIAGNOSTIC",
+    "engineeringGate": "READY_FOR_SELECTION_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "g30CatStatus": "OWNER_PLAYTEST_ACCEPTED_FROZEN",
+    "g30GtmBlocker": "G30-GTM-COMMERCIAL-CAT-LICENSE (P0, AUTHORIZED_TRIAL local-only)",
+    "ownerSubjectiveScores": {
+      "currentProductionOcean": "4/10",
+      "bluetime72c124f": "6.5-7/10 (good volume/water feel/lighting, fake foam)",
+      "godotOceanWavesDemo": "more attractive open-ocean surface",
+      "waterWizard": "NOT_PURCHASED (membrane/unsynced/grid feel)",
+      "tidewater": "NOT_PURCHASED / NOT_RUN (failed to run)",
+      "s2SubjectiveTarget": ">= bluetime recognized strengths, aim 8/10"
+    },
+    "s1aEnergyBaseline": {
+      "hardware": "Apple M4 Air 16GB (fanless), macOS 27.2.1 (26B131), AC 35W USB-C, lowpowermode=0",
+      "render": "Godot 4.7.2.stable Forward+ Metal 4.0, 1920x1080 Medium FSR2 0.77, VSync=1",
+      "rainNight10Min": {
+        "earlyMin1_2AvgFps": 54.06,
+        "lateMin9_10AvgFps": 51.40,
+        "fpsDecayPct": 5.0,
+        "thermalTransition": "nominal -> fair at Min 5 (sustained through Min 10)",
+        "systemTotalPowerInW": "17.14-17.19 W (explicitly total system wall power, NOT game-exclusive)",
+        "gpuTimeMs": "NOT_AVAILABLE_ON_METAL_4_7_2",
+        "socAndAmbientTemp": "NOT_AVAILABLE",
+        "resourceLeak": false,
+        "isolatedOneSecSpikes": 3,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s1a_rain_night_10min.json"
+      },
+      "sunnyCoast30s": {"avgFps": 59.94, "p50Ms": 16.63, "p95Ms": 18.66, "drawCalls": 981, "tris": 1044764, "vramMiB": 2313.3},
+      "shallowReef30s": {"avgFps": 58.10, "p50Ms": 17.01, "p95Ms": 18.90, "drawCalls": 488, "tris": 1441695, "vramMiB": 2325.1},
+      "fpsCapsRainNight60HzVsync": {
+        "cap60Vsync": {"avgFps": 55.22, "p95Ms": 19.53, "stdMs": 0.97, "cpuPct": 49.1},
+        "cap45": {"avgFps": 30.86, "p95Ms": 36.61, "stdMs": 33.76, "viableOn60HzVsync": false},
+        "cap30": {"avgFps": 30.00, "p95Ms": 34.03, "stdMs": 0.42, "cpuPct": 36.2, "viableOptionalLowPowerMode": true}
+      },
+      "top3ProvenBottlenecksABA": [
+        "1. 11 active shadow-casting lights indoors (80.0% draw calls 1408->289, 80.4% tris 3.12M->611k, +17.26 FPS, P95 -4.94ms; includes distant 200m+ tide_station_ceiling & 5 Omni 6-face shadows)",
+        "2. Night SDFGI (+10.08 FPS, P95 -3.67ms when disabled diagnostically)",
+        "3. Invisible exterior meshes rendered while indoors (ocean +4.62 FPS/-118 dc, rain+glass +3.78 FPS, town exterior +2.48 FPS/-130 dc, reef/sealife +2.38 FPS)"
+      ]
+    },
+    "s1bBluetimeReference": {
+      "refUrl": "https://github.com/lancelee2026/bluetime/tree/72c124f6d396ff4caee53944c37db42bcc63d807",
+      "screenshot": "handoff/screenshots/te-ocean-energy-01/04_ref_bluetime_72c124f_web.jpg",
+      "cameraType": "HISTORICAL_WEB_REFERENCE",
+      "missingInCurrentGodot": [
+        "photographic sky panorama reflection",
+        "3D wave slope & trough self-shading",
+        "hint_depth_texture + hint_screen_texture real seabed refraction",
+        "camera-lens +-19cm waterline meniscus",
+        "shadow-modulated direct-diffuse 48-frame caustics calibration"
+      ]
+    },
+    "s1cGodotOceanWaves": {
+      "refUrl": "https://github.com/2Retr0/GodotOceanWaves/tree/a171446f8174348895aaafc426576c26261058b9",
+      "licenseCleanCore": "MIT (Ethan Truong + OTFFT Takuya Okahisa); audio/sea_spray.png/imgui-godot MUST NOT be imported",
+      "godot472MetalPatchesRequired": 2,
+      "errorCountAfterPatch": 0,
+      "gpuTextureReuseVerified": true,
+      "tier1_1024_3c_50hz": {"avgFps": 60.03, "p95Ms": 22.59, "vramMiB": 795.1},
+      "tier2_256_3c_30hz_recommended": {"avgFps": 59.92, "p95Ms": 17.53, "framesGt50ms": 0, "vramMiB": 525.0},
+      "tier3_128_2c_30hz": {"avgFps": 61.01, "p95Ms": 17.70, "vramMiB": 518.1},
+      "screenshot": "handoff/screenshots/te-ocean-energy-01/05_demo_godot_ocean_waves_256_m4.jpg",
+      "cameraType": "DEMO_CAMERA",
+      "evidence": "handoff/evidence/te-ocean-energy-01/s1c_gow_benchmark.json"
+    },
+    "s2Recommendation": {
+      "optionA_primary": "Single authoritative ocean combining GodotOceanWaves MIT GPU FFT (256x256 2-3c @ 30Hz, zero CPU readback) + bluetime@72c124f optical/refraction/caustic/meniscus/Snell stack + shared CPU/GPU low-freq analytic swell contract + zero-downgrade shadow/indoor occlusion energy optimization",
+      "optionB_fallback": "Pure upgraded multi-directional analytic Gerstner/TMA waves + bluetime@72c124f optical stack + cellular/advected coastal foam + zero-downgrade energy optimization",
+      "s2QaLevel": "L3",
+      "s2Started": false
+    }
+  },
   "polishSourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",
   "trackBSourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
-  "baselineLocal": "f77a22e77b3087843903224ba316b359b9b03fe0",
-  "baselineProductionSource": "820bff121e98367a102d1cf7db0b09bdc9a43847",
-  "baselinePublicSnapshot": "f9648fda186a0a2b2276d23ded2eba0964490770",
-  "resume": "handoff/TE-G30_RESUME.md",
   "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
   "playtestOptIn": "D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot \"$D/slot.json\"",
   "playtestFallback": "D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot \"$D/slot.json\"",
   "teG30CatCompanion": {
     "devGate": "PASS",
+    "ownerPlaytestStatus": "OWNER_PLAYTEST_ACCEPTED_FROZEN",
     "licenseStatus": "AUTHORIZED_TRIAL",
     "gtmReleaseBlocker": "G30-GTM-COMMERCIAL-CAT-LICENSE (P0: official purchase + redownload + reimport regression before commercial release)",
     "trueSleepStatus": "DEV_VERIFIED_TRIAL_LOCAL",

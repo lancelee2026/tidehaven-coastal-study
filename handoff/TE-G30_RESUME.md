@@ -24,7 +24,7 @@
 - **`QA_LEVEL`**：`L1`（默认级别；已透明报备共享模块 `cat_companion.gd` 与 `world_loader.gd` 改动，供 ChatGPT 精简外审决定是否需要有限 L2，**未提前启动独立 QA**）
 - **`QA_STATUS`**：`DEFERRED_TO_EXTERNAL_REVIEW`
 - **`ENGINEERING_GATE`**：`READY_FOR_REVIEW`（`LICENSE_STATUS = AUTHORIZED_TRIAL`，`G30-GTM-COMMERCIAL-CAT-LICENSE` 发行阻断 P0 保留；`CAT-GAIT-01 / CAT-TURN-01 / CAT-AVOID-01 / CAT-LIGHT-01` 完成定向修复并留原始数据待负责人实机试玩裁决）
-- **`PRODUCT_GATE`**：`HOLD`（负责人人工试玩、猫咪主观动作观感、轻柔猫叫/呼噜主观听感及真实睡眠资产采购决策均 `NOT_RUN / WAITING`）
+- **`PRODUCT_GATE`**：`PARTIAL_PLAYTEST_ACCEPTED_FROZEN`（2026-12-10 负责人实机试玩确认成熟猫咪移动、转向、避障与暗处表现显著改善并接受当前品质，**冻结当前猫咪成果、不再重打磨猫咪**；不等于全部交互、音频、性能与商业授权正式 PASS，保留全部旧证据与 `G30-GTM-COMMERCIAL-CAT-LICENSE` P0 发行阻断门禁）
 - **`PRODUCTION_GATE`**：`HOLD`（保持 G18 默认世界，禁止自动启动 G31、A04、资产采购或发行）
 - **`WORKSPACE_GATE`（WSL-06）**：`PASS`（仅表征工作区治理，不替代上述六项门禁；2026-12-09 已完成方案 A+ 历史工作树清理并将 WSL1.0 合入 `AGENTS.md`）
   - 生产路径：`/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20`（`te-g30/cat-companion`，锁定生产源码 `122cf4a100d53ff0a162d29307fcaecd42540ff9`，`SRC_DIFF_LINES = 0`）

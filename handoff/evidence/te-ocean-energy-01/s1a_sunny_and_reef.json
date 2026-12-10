@@ -1,0 +1,99 @@
+{
+	"shallowReefDive30s": {
+		"avgFps": 58.1,
+		"counters": {
+			"drawCalls": 488,
+			"loadedCoastChunks": 0,
+			"nodeCount": 3954,
+			"objectCount": 9734,
+			"primitives": 1441695,
+			"renderObjects": 581,
+			"resourceCount": 2126,
+			"staticMemMiB": 297.0,
+			"texMemMiB": 29.2,
+			"vramMiB": 2325.1
+		},
+		"cpuRenderMs": {
+			"max": 2.34,
+			"mean": 0.918,
+			"n": 1747,
+			"p50": 0.925,
+			"p95": 1.208,
+			"p99": 1.471
+		},
+		"frameMs": {
+			"max": 83.993,
+			"mean": 17.21,
+			"n": 1746,
+			"p50": 17.006,
+			"p95": 18.902,
+			"p99": 20.266
+		},
+		"frameStdMs": 1.9,
+		"frames": 1746,
+		"gpuRenderMs": {
+			"max": 0.0,
+			"mean": 0.0,
+			"n": 1747,
+			"p50": 0.0,
+			"p95": 0.0,
+			"p99": 0.0
+		},
+		"longFramesGt25ms": 1,
+		"longFramesGt33ms": 1,
+		"longFramesGt50ms": 1,
+		"maxFpsCap": 0,
+		"seconds": 30.04,
+		"tag": "reef_dive_30s",
+		"vsyncMode": 1
+	},
+	"sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+	"sunnyCoast30s": {
+		"avgFps": 59.94,
+		"counters": {
+			"drawCalls": 981,
+			"loadedCoastChunks": 0,
+			"nodeCount": 3659,
+			"objectCount": 9188,
+			"primitives": 1044764,
+			"renderObjects": 1331,
+			"resourceCount": 2126,
+			"staticMemMiB": 290.2,
+			"texMemMiB": 28.9,
+			"vramMiB": 2313.3
+		},
+		"cpuRenderMs": {
+			"max": 3.004,
+			"mean": 1.236,
+			"n": 1801,
+			"p50": 1.225,
+			"p95": 1.666,
+			"p99": 2.071
+		},
+		"frameMs": {
+			"max": 25.089,
+			"mean": 16.683,
+			"n": 1800,
+			"p50": 16.632,
+			"p95": 18.663,
+			"p99": 21.6
+		},
+		"frameStdMs": 1.35,
+		"frames": 1800,
+		"gpuRenderMs": {
+			"max": 0.0,
+			"mean": 0.0,
+			"n": 1801,
+			"p50": 0.0,
+			"p95": 0.0,
+			"p99": 0.0
+		},
+		"longFramesGt25ms": 1,
+		"longFramesGt33ms": 0,
+		"longFramesGt50ms": 0,
+		"maxFpsCap": 0,
+		"seconds": 30.02,
+		"tag": "sunny_coast_30s",
+		"vsyncMode": 1
+	}
+}
