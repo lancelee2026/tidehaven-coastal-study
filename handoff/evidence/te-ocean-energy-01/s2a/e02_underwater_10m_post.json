@@ -1,0 +1,581 @@
+{
+  "abortReason": "",
+  "abortedEarly": false,
+  "activeAuditEnd": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 24.9,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 8,
+    "playerPos": [
+      24.38,
+      -3.6,
+      4.24
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 189,
+    "visibleMultiMeshInstances": 0,
+    "visibleMultiMeshes": 0
+  },
+  "activeAuditStart": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 24.9,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 8,
+    "playerPos": [
+      24.38,
+      -3.6,
+      4.24
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 189,
+    "visibleMultiMeshInstances": 0,
+    "visibleMultiMeshes": 0
+  },
+  "cameraType": "player.camera",
+  "completedMinutes": 10,
+  "earlyMin1_2AvgFps": 59.98,
+  "fpsDecayPct": 0.0,
+  "lateLast2MinAvgFps": 59.96,
+  "minutes": [
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.02,
+      "counters": {
+        "drawCalls": 45,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6504,
+        "primitives": 181538,
+        "renderObjects": 71,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 5.389,
+        "mean": 0.885,
+        "n": 3614,
+        "p50": 0.887,
+        "p95": 1.125,
+        "p99": 1.233
+      },
+      "frameMs": {
+        "max": 27.322,
+        "mean": 16.662,
+        "n": 3613,
+        "p50": 16.669,
+        "p95": 17.577,
+        "p99": 17.975
+      },
+      "frameStdMs": 0.69,
+      "frames": 3613,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3614,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 1,
+      "seconds": 60.2,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_01",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 59.94,
+      "counters": {
+        "drawCalls": 44,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6504,
+        "primitives": 181284,
+        "renderObjects": 70,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 2.886,
+        "mean": 0.945,
+        "n": 3611,
+        "p50": 0.931,
+        "p95": 1.275,
+        "p99": 1.403
+      },
+      "frameMs": {
+        "max": 65.648,
+        "mean": 16.685,
+        "n": 3610,
+        "p50": 16.692,
+        "p95": 18.325,
+        "p99": 19.271
+      },
+      "frameStdMs": 1.45,
+      "frames": 3610,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3611,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 1,
+      "maxFpsCap": 60,
+      "minuteIndex": 2,
+      "seconds": 60.24,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_02",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 59.96,
+      "counters": {
+        "drawCalls": 50,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6504,
+        "primitives": 182808,
+        "renderObjects": 76,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 1.912,
+        "mean": 0.895,
+        "n": 3613,
+        "p50": 0.894,
+        "p95": 1.223,
+        "p99": 1.392
+      },
+      "frameMs": {
+        "max": 70.922,
+        "mean": 16.679,
+        "n": 3612,
+        "p50": 16.668,
+        "p95": 18.403,
+        "p99": 19.031
+      },
+      "frameStdMs": 1.47,
+      "frames": 3612,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3613,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 1,
+      "maxFpsCap": 60,
+      "minuteIndex": 3,
+      "seconds": 60.24,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_03",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.0,
+      "counters": {
+        "drawCalls": 50,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6504,
+        "primitives": 182808,
+        "renderObjects": 76,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 3.104,
+        "mean": 0.914,
+        "n": 3616,
+        "p50": 0.898,
+        "p95": 1.199,
+        "p99": 1.342
+      },
+      "frameMs": {
+        "max": 21.845,
+        "mean": 16.667,
+        "n": 3615,
+        "p50": 16.69,
+        "p95": 18.491,
+        "p99": 19.249
+      },
+      "frameStdMs": 1.22,
+      "frames": 3615,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3616,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 4,
+      "seconds": 60.26,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_04",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.0,
+      "counters": {
+        "drawCalls": 50,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 182680,
+        "renderObjects": 76,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 1.615,
+        "mean": 0.917,
+        "n": 3616,
+        "p50": 0.9,
+        "p95": 1.202,
+        "p99": 1.349
+      },
+      "frameMs": {
+        "max": 23.351,
+        "mean": 16.667,
+        "n": 3615,
+        "p50": 16.693,
+        "p95": 18.427,
+        "p99": 18.985
+      },
+      "frameStdMs": 1.14,
+      "frames": 3615,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3616,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 5,
+      "seconds": 60.24,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_05",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.0,
+      "counters": {
+        "drawCalls": 50,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 182296,
+        "renderObjects": 76,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 1.566,
+        "mean": 0.901,
+        "n": 3616,
+        "p50": 0.891,
+        "p95": 1.204,
+        "p99": 1.337
+      },
+      "frameMs": {
+        "max": 22.5,
+        "mean": 16.667,
+        "n": 3615,
+        "p50": 16.68,
+        "p95": 18.432,
+        "p99": 19.129
+      },
+      "frameStdMs": 1.17,
+      "frames": 3615,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3616,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 6,
+      "seconds": 60.26,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_06",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.0,
+      "counters": {
+        "drawCalls": 50,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 182040,
+        "renderObjects": 76,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 3.291,
+        "mean": 0.903,
+        "n": 3614,
+        "p50": 0.897,
+        "p95": 1.2,
+        "p99": 1.344
+      },
+      "frameMs": {
+        "max": 24.171,
+        "mean": 16.667,
+        "n": 3613,
+        "p50": 16.704,
+        "p95": 18.472,
+        "p99": 19.262
+      },
+      "frameStdMs": 1.22,
+      "frames": 3613,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3614,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 7,
+      "seconds": 60.22,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_07",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 59.94,
+      "counters": {
+        "drawCalls": 49,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 182554,
+        "renderObjects": 75,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 17.706,
+        "mean": 0.884,
+        "n": 3611,
+        "p50": 0.877,
+        "p95": 1.165,
+        "p99": 1.315
+      },
+      "frameMs": {
+        "max": 36.87,
+        "mean": 16.685,
+        "n": 3610,
+        "p50": 16.685,
+        "p95": 18.535,
+        "p99": 19.252
+      },
+      "frameStdMs": 1.39,
+      "frames": 3610,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3611,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 8,
+      "seconds": 60.24,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_08",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 59.92,
+      "counters": {
+        "drawCalls": 44,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 181284,
+        "renderObjects": 70,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 3.553,
+        "mean": 0.849,
+        "n": 3608,
+        "p50": 0.852,
+        "p95": 1.162,
+        "p99": 1.307
+      },
+      "frameMs": {
+        "max": 90.148,
+        "mean": 16.688,
+        "n": 3607,
+        "p50": 16.677,
+        "p95": 18.451,
+        "p99": 19.521
+      },
+      "frameStdMs": 1.95,
+      "frames": 3607,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3608,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 2,
+      "maxFpsCap": 60,
+      "minuteIndex": 9,
+      "seconds": 60.2,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_09",
+      "vsyncMode": 1
+    },
+    {
+      "abortReason": "",
+      "abortedInWindow": false,
+      "avgFps": 60.0,
+      "counters": {
+        "drawCalls": 46,
+        "loadedCoastChunks": 0,
+        "nodeCount": 2051,
+        "objectCount": 6505,
+        "primitives": 181792,
+        "renderObjects": 72,
+        "resourceCount": 1940,
+        "staticMemMiB": 218.9,
+        "vramMiB": 2123.8
+      },
+      "cpuRenderMs": {
+        "max": 2.7,
+        "mean": 0.831,
+        "n": 3616,
+        "p50": 0.825,
+        "p95": 1.147,
+        "p99": 1.249
+      },
+      "frameMs": {
+        "max": 22.232,
+        "mean": 16.666,
+        "n": 3615,
+        "p50": 16.656,
+        "p95": 17.618,
+        "p99": 17.93
+      },
+      "frameStdMs": 0.53,
+      "frames": 3615,
+      "gpuRenderMs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 3616,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "longFramesGe1000ms": 0,
+      "longFramesGt100ms": 0,
+      "longFramesGt250ms": 0,
+      "longFramesGt50ms": 0,
+      "maxFpsCap": 60,
+      "minuteIndex": 10,
+      "seconds": 60.24,
+      "spikeEventsGe100ms": [],
+      "tag": "e02_uw10m_post_min_10",
+      "vsyncMode": 1
+    }
+  ],
+  "scenario": "E02_SUNNY_SHALLOW_REEF_UNDERWATER_STATIC_IDLE_10M",
+  "tag": "post"
+}

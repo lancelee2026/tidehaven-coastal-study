@@ -227,3 +227,4 @@
 - **固定仓库分工**：`tidehaven-coastal-study` 为唯一公开生产审查仓库（提供最新固定提交导航即可，不擅自改默认分支）；`bluetime@72c124f6d396ff4caee53944c37db42bcc63d807` 为独立小工具与历史海洋黄金参考；`tidehaven@95d766ba8e51bf6cc111c126832e98349aebce28` 为 T01 历史接续；`northlight-watch-house` v1.0.0 仅作为原小屋美术参照。
 - **黄金参考防退化与台账唯一性**：历史视觉/音频黄金参考按负责人主观评分、固定源码/资产路径、实际复现入口及实机证据统一登记在 `docs/engine/CAPABILITY_REGISTER.md`，缺失与替代项逐项登记在唯一 `art/QUALITY_BACKLOG.md`（不另开平行台账）；后续每次改动核心系统必须对照相关黄金参考，不得以“最新提交”覆盖已被认可的更佳品质。
 - **核心体验优先级与继承核查纪律**：猫与海是《海下拾光》长期核心体验，保护现有猫、小屋与海洋玩法，其余资产按 `G34 / ENV-ART / LIFE-ART / CORE-01` 分批推进；核查历史生态与系统继承时，不得用资产文件存在代替生产实际加载，不得用脚本同名代替行为复用，不得仅凭静态截图推断动态物理或 GPU 根因。
+- **每轮启动必读与防遗漏核对（合并 `Tidehaven-PRODUCT-ROADMAP-2026-12-10.md`）**：每轮开工先读 `AGENTS.md`、`docs/PRODUCT_NORTH_STAR.md`、`docs/WORLD_SCENE_BLUEPRINT.md`、`docs/PRODUCT_ROADMAP.md`、`docs/engine/CAPABILITY_REGISTER.md`、`art/QUALITY_BACKLOG.md`、最新 `RESUME/review.json` 与当前执行令；明确“本轮做、继承、不做、待批准”，跨阶段保留完整长期路线与未完项，不凭聊天记忆覆盖事实，不批量重开或批量关闭历史条目，不把试用许可提前标为正式商用。

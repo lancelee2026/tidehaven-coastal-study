@@ -45,14 +45,23 @@ var _previous_taa := false
 var quality_tier: String = "medium" # TE-G04/G05 recommended default: 1080p Medium / 720p High
 var lock_exposure: bool = false
 var sdfgi_flush_on_weather: bool = false # C0 ablated: toggling SDFGI off/on caused 50ms spikes; keep false unless night-residual requires flush!
-var fixed_lights: Array = [] # [{light: Light3D, baseEnergy: float, buildingId: String}]
+var fixed_lights: Array = [] # [{light: Light3D, baseEnergy: float, buildingId: String, baseShadow: bool, visActive: bool, shadowActive: bool}]
 var fixture_emissive_mats: Array = [] # [{mat: StandardMaterial3D, nightEnergy: float}]
 var refl_probes: Array = []  # [ReflectionProbe]
 var voxel_gis: Array = []    # [VoxelGI]
 var fixtures_enabled: bool = true
 var sea_art_a01_enabled: bool = false
+var energy_opt_enabled: bool = true
 var _probe_refresh_frames: int = 0
 var _base_sun_dir: Vector3 = Vector3(0.49, 0.59, 0.63).normalized()
+var _energy_submerged: bool = false
+var _energy_last_cam: Vector3 = Vector3(INF, INF, INF)
+var _energy_tick: int = 0
+
+const FIXED_LIGHT_SHOW_DIST_M := 38.0
+const FIXED_LIGHT_HIDE_DIST_M := 46.0
+const FIXED_SHADOW_ON_DIST_M := 20.0
+const FIXED_SHADOW_OFF_DIST_M := 26.0
 
 # Documented single global intensity mapping contract (TE-G06 calibrated: tames floor highlight blowout & wall-base leak while preserving bedroom day >= 0.34!)
 const FIXED_SPOT_ENERGY_SCALE := 0.165
@@ -197,7 +206,14 @@ func clear_scene_bindings() -> void:
 	hearth_fire_mat = null
 
 func register_fixed_light(light: Light3D, base_energy: float, building_id: String) -> void:
-	fixed_lights.append({"light": light, "baseEnergy": base_energy, "buildingId": building_id})
+	fixed_lights.append({
+		"light": light,
+		"baseEnergy": base_energy,
+		"buildingId": building_id,
+		"baseShadow": light.shadow_enabled,
+		"visActive": true,
+		"shadowActive": light.shadow_enabled,
+	})
 
 func configure_fixed_shadow_fade(light: Light3D, range_m: float, budget: Dictionary, world_scale: float) -> void:
 	if is_compatibility_renderer:
@@ -342,13 +358,86 @@ func _sync_fixed_lights() -> void:
 	for rec in fixed_lights:
 		var l: Light3D = rec["light"]
 		if is_instance_valid(l):
-			l.visible = lamps_on
-			l.light_energy = rec["baseEnergy"] * fix_scale if lamps_on else 0.0
+			var allow_vis: bool = (not energy_opt_enabled) or (not _energy_submerged and bool(rec.get("visActive", true)))
+			var allow_shd: bool = bool(rec.get("baseShadow", false)) and ((not energy_opt_enabled) or (not _energy_submerged and bool(rec.get("shadowActive", true))))
+			l.visible = lamps_on and allow_vis
+			l.shadow_enabled = allow_shd
+			l.light_energy = rec["baseEnergy"] * fix_scale if (lamps_on and allow_vis) else 0.0
 	for em in fixture_emissive_mats:
 		var mat: StandardMaterial3D = em["mat"]
 		if is_instance_valid(mat):
 			mat.emission_enabled = lamps_on
 			mat.emission_energy_multiplier = float(em["nightEnergy"]) * fix_scale if lamps_on else 0.0
+
+func _apply_sun_shadow_budget() -> void:
+	if sun_light == null or not is_instance_valid(sun_light):
+		return
+	var m: Dictionary = env_presets["modes"].get(current_weather, {})
+	var base_dist := float(m.get("directionalShadowDistanceM", 62.0))
+	if not energy_opt_enabled:
+		sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		sun_light.directional_shadow_max_distance = base_dist
+		return
+	if current_weather == "night":
+		# Night storm moonlight (energy=0.095) needs near-field cottage/coast shadows only; 1 orthogonal split cuts 4-split overhead by ~75% while preserving shadows.
+		sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun_light.directional_shadow_max_distance = minf(base_dist, 26.0)
+	elif _energy_submerged:
+		# Underwater fog limits visibility to ~25-30m; 1 orthogonal split @ 28m keeps crisp reef/diver shadows without distant shadow passes.
+		sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun_light.directional_shadow_max_distance = minf(base_dist, 28.0)
+	else:
+		sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		sun_light.directional_shadow_max_distance = base_dist
+
+func update_energy_budget(camera_pos: Vector3, water_blend: float) -> void:
+	if not energy_opt_enabled:
+		return
+	var next_sub := _energy_submerged
+	if water_blend >= 0.85:
+		next_sub = true
+	elif water_blend <= 0.50:
+		next_sub = false
+	var sub_changed := (next_sub != _energy_submerged)
+	_energy_tick += 1
+	var cam_moved := _energy_last_cam.distance_squared_to(camera_pos) >= 1.0
+	if not sub_changed and not cam_moved and (_energy_tick % 12 != 0):
+		return
+	_energy_submerged = next_sub
+	_energy_last_cam = camera_pos
+	if sub_changed:
+		_apply_sun_shadow_budget()
+	var m: Dictionary = env_presets["modes"].get(current_weather, {})
+	var fix_scale = float(m.get("fixture", 0.0)) if fixtures_enabled else 0.0
+	var lamps_on = fix_scale > 0.01
+	for rec in fixed_lights:
+		var l: Light3D = rec["light"]
+		if not is_instance_valid(l):
+			continue
+		var dist := l.global_position.distance_to(camera_pos)
+		var vis_a: bool = bool(rec.get("visActive", true))
+		if vis_a and dist >= FIXED_LIGHT_HIDE_DIST_M:
+			vis_a = false
+		elif (not vis_a) and dist <= FIXED_LIGHT_SHOW_DIST_M:
+			vis_a = true
+		rec["visActive"] = vis_a
+		var base_shd: bool = bool(rec.get("baseShadow", false))
+		var shd_a: bool = bool(rec.get("shadowActive", base_shd))
+		if base_shd:
+			if shd_a and dist >= FIXED_SHADOW_OFF_DIST_M:
+				shd_a = false
+			elif (not shd_a) and dist <= FIXED_SHADOW_ON_DIST_M:
+				shd_a = true
+		else:
+			shd_a = false
+		rec["shadowActive"] = shd_a
+		var final_vis := lamps_on and vis_a and (not _energy_submerged)
+		var final_shd := base_shd and shd_a and (not _energy_submerged)
+		if l.visible != final_vis:
+			l.visible = final_vis
+		if l.shadow_enabled != final_shd:
+			l.shadow_enabled = final_shd
+		l.light_energy = rec["baseEnergy"] * fix_scale if final_vis else 0.0
 
 func set_sea_art_a01_enabled(enabled: bool) -> void:
 	sea_art_a01_enabled = enabled
@@ -519,6 +608,7 @@ func set_weather(mode_id: String) -> void:
 		hearth_fire_mat.set_shader_parameter("night_boost", 0.35 if mode_id == "day" else (0.72 if mode_id == "overcast" else 1.0))
 
 	_sync_fixed_lights()
+	_apply_sun_shadow_budget()
 	trigger_probe_refresh()
 
 func trigger_probe_refresh() -> void:

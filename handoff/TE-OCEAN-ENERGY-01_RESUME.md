@@ -210,3 +210,73 @@
    - 逐项对照本地 `HS09-TE-G20/godot/` 与 `bluetime@72c124f`（`reef-source.tar.gz`）：确认 **`铜带蝶鱼`**（Dsanchez13，**CC BY 4.0 必须署名**）、**`皱纹盘鲍`**（ffish.asia，CC0）、**`宽吻海豚`**（Grab3D，CC0）、**`座头鲸`**（Grab3D，CC0）在本地 `godot/` 中均无生产模型、贴图与运行接入，原始资产均完整保存在本地归档 `reef-source.tar.gz`，归口 **`G34`**（海豚/鲸鱼优先，恢复前再次源码+实机双核查）。
    - 猫咪残余 P2（`CAT-GAIT-01` 轻微滑步、`CAT-TURN-01` 切换过猛/过快归 `CORE-01`，不重开 G30）与海龟跷跷板（`G25-SEA-LIFE-AV` P2）、海草似陆地草（`G26-REEF-HABITAT-AV` P2）均已登记至唯一 `QUALITY_BACKLOG.md`。
    - **路线图外文件缺口披露**：补充中提及的 `Tidehaven-PRODUCT-ROADMAP-2026-12-10.md` 未出现在本地工作区或 `交接/` 目录，若含未覆盖条目，待负责人提供后再增量补齐。**当前仍严格停止于 S1 选型，等待正式 S2 执行令。**
+
+---
+
+## 9. TE-OCEAN-ENERGY-01 · S2-A — 公共引擎持续能效优化开发交接（PF2.0 / 风险约束 L2）
+
+**`STAGE: TE-OCEAN-ENERGY-01 · S2-A（仅 S2-A，S2-B / CORE-01 / G31 未启动）` · `DEV_GATE: PASS（有界生产优化与同条件复测完成；持续热压诚实 PARTIAL）` · `QA_LEVEL: L2（共享灯影与可见性调度；先交开发自测与一次公开开发快照，不自行开启独立 QA）` · `QA_STATUS: NOT_RUN / DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · `WORKSPACE_GATE: PASS` · 锁定生产源码 SHA：`ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2` · 分支：`te-ocean-energy/s2a-energy`**
+
+### 9.1 一页 S2-A 结论（瓶颈、已采改动、未采方案与 S2-B 真实预算）
+
+1. **水下与雨夜主瓶颈截然不同（独立实证，未将雨夜 11 灯归因套用于水下）**：
+   - **水下静止（E02）**：实查白昼水下仅有 **1 盏投影灯**（`WorldSun`）；5 组单因素 A/B/A 归因证实首要几何浪费是 **1,834 个被水雾完全遮挡的陆上小屋、`OutdoorsA8` 与 25 栋远端盐风街网格 + `SpaceBudget` 阴影合批 + 4 级太阳 CSM** 仍在后台渲染（隐藏陆镇单因素即可将帧时由 `15.98 → 7.84 ms`、DC `436 → 140`、三角面 `1.45M → 746k`）。同时定位到 macOS Metal 非前台窗口在 `Engine.max_fps = 0` 时出现 VSync 失效飙帧（PRE M08 飙至 `69.40 FPS`，开发初测曾飙至 `125 FPS`），将省下的 GPU 余量全部烧成无效热量。
+   - **雨夜小屋（E01）**：在 S1-A 11 盏投影灯基础上逐灯探针定位，除 6 盏 200+ m 外远镇店铺灯外，夜间极弱 `WorldSun`（`energy=0.095`）仍占 `-345 dc / -626k tris`，`HearthFireLight` 6 面 `SHADOW_CUBE` 占 `-207 dc / -745k tris`（切换 2 面 `SHADOW_DUAL_PARABOLOID` 保留完整 360° 投影即可立省 `-108 dc / -421k tris`）。
+   - **未归因与无风扇物理天花板（诚实披露）**：在将 E02 水下压至 **`46 dc / 182k tris`**（`-90.0% / -88.8%`）后，1080p Medium FSR2 0.77 @ 60 FPS 仍消耗 **`~22.1–23.4 W`** `systemLoadApiW`（末段 `CPU 36.3%`）并在 M02–M10 出现 `fair`（退出即回 `nominal`）；E01 雨夜压至 **`943 dc / 1.98M tris`**（`-33.0% / -36.6%`）后，早段拉满 `59.92 FPS` 仍触及无风扇 M4 Air 被动散热天花板（`~20.5 W` 稳态于 `~48 FPS`）。这直接证明：**剩余持续发热已不再由 Draw Call/几何冗余主导，而是全屏像素着色 + SDFGI + FSR2 + 水下/雨窗透明叠加 + ~36–45% 主循环在 60 FPS 下的基线功耗**；`GPU_TIME` 与 SoC 绝对温度在 Godot 4.7.2 Metal 非 root 下仍为 `NOT_AVAILABLE`。
+2. **实际采取的 4 项有界零降质生产改动（6 个文件 `+208/-6` 行，锁定源码 `ef70b8f9`）**：
+   - **Commit `11ed5767`**：(a) `lighting_env.gd:update_energy_budget()` 滞回距离/深水固定灯与阴影调度（远镇灯 `>46 m` 藏/`<=38 m` 复、远镇影 `>26 m` 或 `water_blend>=0.85` 关/`<=20 m` 复；100% 保护小屋所有灯光与阴影）；(b) `world_loader.gd:update_energy_visibility()` + `coastal_town.gd:set_far_district_culled()` 小屋室内仅隐藏 `z<-60 m` 远镇区（窗海/岸线/小艇/自行车/海鸥 100% 保留），深水潜入（`water_blend>=0.85`, `cam.y<=wl-0.80`, `cam.x>=10`）隐藏不可见陆上小屋/OutdoorsA8/小镇（保留 `CoastalBoat` 完整可见）并跳过陆上风摆 CPU 循环；(c) `main.gd` 新增即时回退开关 `--no-s2a-energy-opt` 与可选低功耗档 `--low-power-30fps`。
+   - **Commit `d57c446b`**：`space_render_budget.gd:set_area_culled()` 同步剔除被隐藏建筑的 `SpaceBudget` 阴影代理合批；`main.gd` 将默认 `Engine.max_fps` 锚定原生屏幕刷新率（60 Hz M4 Air 锁 `60`，`--uncapped-fps` 或 `--no-s2a-energy-opt` 可关闭）根治非前台 Metal VSync 飙帧。
+   - **Commit `ef70b8f9`（最终锁定生产源码）**：`lighting_env.gd` 在夜间风暴（`26 m`）与深水（`28 m`）将 `WorldSun` 切换为单面 `SHADOW_ORTHOGONAL`（白昼陆上保持完整 4 级 `SHADOW_PARALLEL_4_SPLITS` `62 m`）；`world_loader.gd` 与 `luminaire_system.gd` 将壁炉与可摆放 `OmniLight3D` 切为 2 面 `SHADOW_DUAL_PARABOLOID`（保留完整 360° 投影，减半点光阴影提交）。
+3. **明确未采用的方案及原因**：
+   - 未关闭 SDFGI、未降低 FSR2/分辨率、未删除任何室内灯光或猫/家具阴影、未冻结可见生态/海浪、未强制 30 FPS 冒充默认达标（全部违反不降画质红线）；未修改任何海洋着色器/波高/船浮力/水线/猫咪/存档契约（严格留给 S2-B 与既有冻结基线）。
+4. **对 S2-B 新海洋的真实可用余量（严禁将独立 Demo FPS 与消融收益相加）**：
+   - S2-A 在浅礁水下（E02）与海面漂浮（E03）已净腾出 **~400–450 Draw Calls**、**~0.95M–1.45M 三角面**、**~200 MiB VRAM** 及 **`-3.28 W`** 末段系统负载余量（E02 P95 稳定在 `17.6–18.5 ms`，距 `23.012 ms` 门禁有约 **`4.5–5.4 ms`** 真实帧时余量；E03 P95 `17.37 ms`，余量 **`~5.6 ms`**）；同时须警惕无风扇 M4 Air 的 ~18–22 W 持续热包络——S2-B 接入 MIT FFT（`256×256` 2–3 级联 `30 Hz`）+ `bluetime` 屏幕折射/光学时，必须严控全屏片元指令数与水下/水面过绘，避免把已省出的几何余量全部被全屏片元吞噬。
+
+### 9.2 优化前后同条件实测总表（M4 Air 16 GB，1080p Medium FSR2 0.77 + G12-space，VSync=1，锁定源码 `ef70b8f9`）
+
+> 测量声明：`systemLoadApiW` / `systemPowerInApiW` 为 macOS `ioreg AppleSmartBattery` OS API 读数（非外置功率计、非游戏独占功耗；该机连接 ~18 W USB-C 适配器，系统负载 >17.2 W 时电池参与补差 `batteryDischargeApiW`）；`GPU_TIME`、SoC 温度、室温与屏幕亮度均为 **`NOT_AVAILABLE`**；所有采样均使用隔离 `/tmp` 槽位与真实 `player.camera`，明确区分热起点与电源模式，不同供电态标记 **`NOT_COMPARABLE`**。
+
+| 场景与方法 | 版本 / 条件 | 时长 | 供电模式 / 热态轨迹 | Avg FPS（早→晚） | P50 / P95 / P99 / Max (ms) | `>50 / >100 / >=1s` | Draw Calls / Tris | VRAM (MiB) | CPU%（末段） | OS API `systemLoadApiW`（末段） | 原始证据 |
+|---|---|---:|---|---|---|---|---|---|---|---|---|
+| **E01 雨夜小屋**（壁炉+自购灯+活跃猫，真实相机静态观察） | **PRE**（S1 `5fbcb220`） | 10 min | `LEGACY_V1 (AC_FULL)` / `nominal→fair` (267.5s) | `54.06 → 51.40` (`-5.0%`) | M10: `18.72 / 21.77 / 23.77 / 1039.6` | `15 / — / 3` | `1,407 / 3.11 M` | `2,362.5` | `45.2%` (`43.2%`) | `27.84 W` (`29.14 W`) | [s1a_rain_night_10min.json](evidence/te-ocean-energy-01/s1a_rain_night_10min.json) |
+| **E01 雨夜小屋** | **POST**（`ef70b8f9`） | 10 min | **`AC_CHARGING`**（**功率/热起步 `NOT_COMPARABLE`**）/ `nominal→fair` (60.6s) | **`59.02 → 47.94`**（全 10m `>=45`） | M01 `16.62/18.17`；M10 `20.76/22.94/24.73/75.0` | **`1 / 0 / 0`** | **`943 (-33.0%) / 1.98 M (-36.6%)`** | **`2,150.3` (`-212`)** | `44.0%` (`49.8%`) | `22.34 W` (`20.76 W`，`NOT_COMPARABLE`) | [e01_post.json](evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json) · [host](evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post_host.json) |
+| **E02 晴天浅礁水下静止**（真实玩家相机+可见鱼群珊瑚） | **PRE**（`5fbcb220`） | 10 min | `AC_FULL` / `nominal→fair` (297.9s) | `59.84 → 59.62`（M08 飙 `69.40`） | `16.65 / 17.29–22.71 / 28.89 / 1015.4` | `19 / 4 / 1` | `493`（峰 `1,769`）/ `1.63 M` | `2,325.4` | `42.2%` (`42.7%`) | `26.66 W` (**`25.84 W`**，电池补差 `9.03 W`) | [e02_pre.json](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json) · [host](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre_host.json) |
+| **E02 晴天浅礁水下静止** | **POST**（`ef70b8f9`） | 10 min | `AC_FULL` (M1–M4) → `AC_CHARGING` flag (`chg=0.00W`, 补差 `5.32W`) / `nominal→fair` (111.1s)，退出回 `nominal` | **`59.98 → 59.96` (`0.0%` 衰减)** | **`16.68 / 17.58–18.54 / 19.52 / 90.1`** | **`4 / 0 / 0`** | **`46 (-90.0%) / 182k (-88.8%)`** | **`2,123.8` (`-202`)** | **`37.7%` (`36.3%`)** | `24.58 W` (**`22.56 W`, `-3.28 W / -12.7%`**) | [e02_post.json](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json) · [host](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post_host.json) |
+| **E03 海面静止漂浮**（真实玩家相机） | **PRE**（`5fbcb220`） | 45 s | `AC_FULL` / `nominal` | `59.98` | `16.65 / 17.64 / 18.58 / 24.49` | `0 / 0 / 0` | `447 / 1.28 M` | `2,324.3` | `42.6%` | `25.69 W` | [e03_pre.json](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json) · [host](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre_host.json) |
+| **E03 海面静止漂浮** | **POST**（`ef70b8f9`） | 45 s | `AC_FULL` / `nominal` | **`60.02`** | **`16.66 / 17.37 / 17.83 / 20.09`** | **`0 / 0 / 0`** | **`56 (-87.5%) / 320k (-74.9%)`** | **`2,123.8` (`-201`)** | **`41.7%`** | `25.91 W`（45 s 短窗噪声内） | [e03_post.json](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json) · [host](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post_host.json) |
+| **E04 动态海陆/水线过渡 + 进镇/回屋 + 回退对照**（脚本定位+物理行走/入水） | **POST** vs **`--no-s2a-energy-opt` 回退**（`ef70b8f9`） | 30 s + 5 审计点 | `nominal` | **`59.60`**（回退 `59.46`） | `16.75 / 19.11 / 21.32 / 158.98`（入水 t=5.8s 同回退 `153.72`） | `1 / 1 / 0` | 末端 `16 / 144k`；雨夜 `5` 影灯（回退复原 `10`）；进镇 `966/966` 网格复原 | `2,118.5` | — | — | [e04_post.json](evidence/te-ocean-energy-01/s2a/e04_transitions_post.json) · [rollback](evidence/te-ocean-energy-01/s2a/e04_transitions_rollback.json) |
+
+- **合规视觉对照证据（均为真实 `player.camera`，零试用猫入公开仓）**：
+  - 水下固定机位前后对照：[e02_underwater_pre.jpg](screenshots/te-ocean-energy-01/s2a/e02_underwater_pre.jpg) vs [e02_underwater_post.jpg](screenshots/te-ocean-energy-01/s2a/e02_underwater_post.jpg)（鱼群、珊瑚、海草、海面底侧与 1-split 正交太阳阴影一致）。
+  - 海面漂浮前后对照：[e03_surface_float_pre.jpg](screenshots/te-ocean-energy-01/s2a/e03_surface_float_pre.jpg) vs [e03_surface_float_post.jpg](screenshots/te-ocean-energy-01/s2a/e03_surface_float_post.jpg)。
+  - 晴天小屋海窗景与回退对照：[e04_cottage_window_day_post.jpg](screenshots/te-ocean-energy-01/s2a/e04_cottage_window_day_post.jpg) vs [e04_cottage_window_day_rollback.jpg](screenshots/te-ocean-energy-01/s2a/e04_cottage_window_day_rollback.jpg)（海滩/岸岩/海面/帆船/远岬完整保留）。
+  - 雨夜小屋 POST 实拍因含 G30 试用猫，严格保存在本地私有目录 `handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg`（已人工核对暖光、壁炉/餐椅/摇椅/篮筐阴影与雨窗无退化，绝不上传公开仓）。
+- **S2-A0 止损实证**：`host_telemetry.py --self-test`（`SELF_TEST_PASS`）与受控 Godot 即时止损实测 [s2a0_abort_response_test.json](evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json)（`pass: true`, `stoppedAfterSec: 0.0`）。
+- **待负责人签收事项**：现行雨夜/水下/进出镇实机主观光影手感与发热体感（`MANUAL_PLAYTEST: NOT_RUN`），以及基于本报告决定是否放行 S2-B 或提前安排定向 L2 QA。
+
+### 9.3 关键源码 Diff、可复现与一键回退命令、路线图合并与许可核查
+
+- **S2-A 生产源码 Diff（`5caf5e06..ef70b8f9 -- godot/`，`6 files changed, 208 insertions(+), 6 deletions(-)`）**：
+  - `godot/scripts/lighting_env.gd`（`+94/-4`）：距离/深水固定灯与阴影滞回调度 + 夜间/深水 `WorldSun` 单面正交影。
+  - `godot/scripts/world_loader.gd`（`+60/-1`）：室内远镇剔除、深水陆上剔除、跳过不可见陆上风摆、`HearthFireLight` Dual Paraboloid 阴影。
+  - `godot/scripts/coastal_town.gd`（`+29/-0`）：`set_far_district_culled(culled)`（仅隐藏 `z < -60 m` 远镇区）。
+  - `godot/scripts/main.gd`（`+16/-1`）：原生屏幕刷新率上限、`--no-s2a-energy-opt`、`--uncapped-fps`、`--low-power-30fps`。
+  - `godot/scripts/space_render_budget.gd`（`+8/-0`）：`set_area_culled(area_id, culled)` 避免隐藏区阴影代理继续提交。
+  - `godot/scripts/luminaire_system.gd`（`+1/-0`）：可摆放 `OmniLight3D` 改用 `SHADOW_DUAL_PARABOLOID`。
+- **测试工具与归档**：升级 `tools/godot/ocean_energy_s1/host_telemetry.py`（v1/v2 `normalize_sample` + 热止损策略）、新增 `tools/godot/ocean_energy_s1/s2a_energy_runner.gd`；完整归档 `docs/engine/TE-OCEAN-ENERGY-01-S2-A.md` 与 `docs/engine/Tidehaven-PRODUCT-ROADMAP-2026-12-10.md` 并增量合并长期 12 阶段路线与防遗漏机制至 `AGENTS.md`、`PRODUCT_NORTH_STAR.md`、`PRODUCT_ROADMAP.md`、`CAPABILITY_REGISTER.md`、`QUALITY_BACKLOG.md`。
+- **一键试玩（含 S2-A 默认优化）**：
+  `D=$(mktemp -d /tmp/s2a.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot "$D/slot.json"`
+- **运行时一键回退（零改代码还原 S2-A 前调度行为）**：在上述命令追加 `--no-s2a-energy-opt`（可选安静省电模式追加 `--low-power-30fps`）；Git 级回退至 S1 锁定生产源码：`git checkout 5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c -- godot/`。
+- **许可与隐私隔离核查**：本次公开开发快照零包含任何 `Cat_Simple` 试用模型/贴图/动画/视频、零包含含试用猫的雨夜截屏（已移至 `handoff/g30_trial_evidence/`）、零真实存档或凭据；`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0）继续保留。
+
+### 9.4 S2-A 六项门禁与 `WORKSPACE_GATE`
+
+| 门禁 | S2-A 状态 |
+|---|---|
+| **`DEV_GATE`** | **`PASS`（S2-A 有界生产优化与同条件验证完成；持续热压改善诚实记 `PARTIAL`）** |
+| **`QA_LEVEL`** | **`L2`（共享灯影与可见性调度风险约束；本轮不自行开启独立 QA，由总控外审决定是否提前定向 QA；S2 整体海洋接入后按 `L3`）** |
+| **`QA_STATUS`** | **`NOT_RUN / DEFERRED_TO_EXTERNAL_REVIEW`** |
+| **`ENGINEERING_GATE`** | **`READY_FOR_REVIEW`** |
+| **`PRODUCT_GATE`** | **`HOLD`（待负责人主观试玩签收与 S2-B 审批）** |
+| **`PRODUCTION_GATE`** | **`HOLD`（不切换默认 G18、不启动 S2-B / CORE-01 / G31 / 商业发行）** |
+| **`WORKSPACE_GATE`** | **`PASS`（唯一正式树 `HS09-TE-G20`、`WORKTREES=3`、零新副本、临时文件与进程已清空）** |

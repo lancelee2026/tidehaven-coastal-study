@@ -99,6 +99,18 @@ func _ready() -> void:
 	add_child(worlds)
 	worlds.setup(library, lighting)
 
+	var _s2a_args := OS.get_cmdline_user_args()
+	if "--no-s2a-energy-opt" in _s2a_args:
+		lighting.energy_opt_enabled = false
+		worlds.energy_opt_enabled = false
+	elif "--low-power-30fps" in _s2a_args:
+		Engine.max_fps = 30
+	elif not ("--uncapped-fps" in _s2a_args):
+		# Prevent macOS Metal background/non-occluded VSync runaway (>60 FPS on 60Hz display)
+		# so GPU savings turn into idle thermal headroom instead of wasted extra frames.
+		var hz := DisplayServer.screen_get_refresh_rate()
+		Engine.max_fps = int(round(clampf(hz if hz > 0.0 else 60.0, 60.0, 120.0)))
+
 	luminaires = LuminaireSystemScript.new()
 	luminaires.name = "LuminaireSystem"
 	add_child(luminaires)
@@ -477,8 +489,11 @@ func _process(delta: float) -> void:
 	if player.water_recovery_notice != "" and life_ui != null:
 		life_ui.show_toast(player.water_recovery_notice)
 		player.water_recovery_notice = ""
+	var indoors_now: bool = worlds.is_player_indoors(player.camera.global_position)
+	lighting.update_energy_budget(player.camera.global_position, water_mix)
+	worlds.update_energy_visibility(player.camera.global_position, water_mix, indoors_now)
 	if audio_env != null and (life_ui == null or not life_ui.is_pause_menu_open()):
-		var indoors = worlds.is_player_indoors(player.camera.global_position)
+		var indoors = indoors_now
 		var swim_effort := clampf(player.velocity.length() / 4.2, 0.0, 1.0) if player.water_mode != player.WaterMode.LAND else 0.0
 		audio_env.update_environment(
 			delta,

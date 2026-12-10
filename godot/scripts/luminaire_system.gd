@@ -197,6 +197,7 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 				pt.light_cull_mask &= ~AssetLibrary.DIFFUSER_LAYER
 				pt.light_specular = 0.18
 			pt.shadow_enabled = bool(lspec.get("shadowPolicy", {}).get("castShadow", true))
+			pt.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID if (lighting == null or lighting.energy_opt_enabled) else OmniLight3D.SHADOW_CUBE
 			pt.shadow_bias = 0.035
 			pt.shadow_normal_bias = 1.1
 			root.add_child(pt)

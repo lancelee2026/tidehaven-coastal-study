@@ -1,0 +1,8 @@
+{
+  "abortReason": "SIMULATED_THERMAL_critical",
+  "abortedInWindow": true,
+  "expectedImmediateStop": true,
+  "pass": true,
+  "stoppedAfterSec": 0.0,
+  "test": "simulated_thermal_abort_response"
+}

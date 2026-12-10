@@ -1,3 +1,20 @@
+# TE-OCEAN-ENERGY-01 · S2-A — 公共引擎持续能效优化开发交接（PF2.0 / 风险约束 L2）
+
+**`DEV_GATE: PASS（有界生产优化与同条件实测完成；持续热压诚实 PARTIAL）` · `QA_LEVEL: L2（共享灯影与可见性调度；先交开发自测与一次公开开发快照，不自行开启独立 QA）` · `QA_STATUS: NOT_RUN / DEFERRED_TO_EXTERNAL_REVIEW` · `ENGINEERING_GATE: READY_FOR_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · `WORKSPACE_GATE: PASS` · 等待 ChatGPT 研发总控外审与负责人 Lance 审批（严禁自动启动 S2-B、独立 QA、CORE-01、G31、A04、采购或切换默认世界）**
+
+分支 `te-ocean-energy/s2a-energy`，唯一正式工作树 `HS09-TE-G20`（自 S1 最终本地 HEAD `5caf5e0603414278e1befefebd207802a3afdb54` / 原源码 `5fbcb220` / 公开快照 `9b245e78` 干净建枝）。**本轮锁定最终生产源码 SHA：`ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2`**（仅 6 个共享调度脚本 `+208/-6` 行，零改海洋着色器/波高/浮力/水线/冻结 G30 猫咪/存档/画质档位；`--no-s2a-energy-opt` 一键回退，另提供可选 `--low-power-30fps`）。
+
+- **S2-A0 工具兼容与热止损（PASS）**：升级 `host_telemetry.py`（v1/v2 `normalize_sample` 兼容、i64 符号与 `>200 W` 过滤、充放电分离、`critical` 1 次 / `serious` 连续 2 次 / `pmsetThermWarn` 即刻落盘止损标记，OS 读数保持非外置功率计/非游戏独占口径，`GPU_TIME`/SoC 温度标 `NOT_AVAILABLE`）；`--self-test` PASS，受控 Godot 进程实测 `0.0 s` 响应退出 PASS（[s2a0_abort_response_test.json](evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json)）。
+- **S2-A1 水下独立归因与 S2-A2 有界零降质优化（锁定源码 `ef70b8f9`）**：独立 5 组水下 A/B/A 证实白昼水下仅 1 盏投影灯（`WorldSun`），首要浪费为 1,834 个完全不可见的陆上小屋/`OutdoorsA8`/25 栋远镇网格 + 4 级 CSM + 非前台 Metal VSync 飙帧。实施 3 个增量源码提交（`11ed5767` → `d57c446b` → `ef70b8f9`）：滞回距离/深水远镇灯影调度、小屋室内仅隐 `z<-60 m` 远镇、深水隐藏不可见陆镇（保留 `CoastalBoat`）与跳过陆上风摆、`SpaceBudget` 阴影代理同步剔除、原生屏幕刷新率上限（60 Hz）、夜间/深水 `WorldSun` 1-split 正交影及壁炉/可摆 `OmniLight3D` 2 面 Dual Paraboloid 阴影。
+- **S2-A3 同条件优化前后实测（1080p Medium FSR2 0.77 + G12-space，VSync=1，M4 Air 16 GB）**：
+  - **E02 10 分钟水下静止**：Draw Calls **`493→46`（`-90.0%`）**、三角面 **`1.63M→182k`（`-88.8%`）**、VRAM `2,325.4→2,123.8 MiB`、帧率全程锁 **`59.98→59.96 FPS`（`0.0%` 衰减，P95 `17.58–18.54 ms`，`>100ms`/`>=1s` 均降为 `0`）**、末段 CPU `42.7%→36.3%`、OS API `systemLoadApiW` **`25.84→22.56 W`（`-3.28 W / -12.7%`，电池补差 `9.03→5.32 W`）**，退出即回 `nominal`；诚实指出 46 DC 下仍存 ~22 W（M02–M10 出现 `fair`），证明剩余功耗为全屏着色/SDFGI/FSR2/主循环基线。[E02 PRE](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json) · [E02 POST](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json) · [水下前后实拍](screenshots/te-ocean-energy-01/s2a/e02_underwater_post.jpg)
+  - **E03 45 s 海面漂浮**：`59.98→60.02 FPS`、`P95 17.64→17.37 ms`、Draw Calls **`447→56`（`-87.5%`）**、三角面 **`1.28M→320k`（`-74.9%`）**、VRAM `-200.5 MiB`。[E03 POST](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json) · [海面实拍](screenshots/te-ocean-energy-01/s2a/e03_surface_float_post.jpg)
+  - **E01 10 分钟雨夜小屋**：投影灯 `11→5`（保留全部小屋灯与壁炉/家具/猫阴影）、Draw Calls **`1,407→943`（`-33.0%`）**、三角面 **`3.11M→1.98M`（`-36.6%`）**、VRAM `-212.2 MiB`、`>=1s` 尖峰 **`3→0`**、`>100ms` 为 `0`、早段 `54.06→59.02 FPS`、全 10 分钟 `>=45 FPS`（末段 `47.94 FPS / P95 22.54–22.94 ms`）；诚实标注 POST 为 `AC_CHARGING`（原 S1 为 `AC_FULL`，功耗与热起步 **`NOT_COMPARABLE`**），无风扇 60 FPS 全屏雨夜仍触及被动散热天花板进入 `fair`（含试用猫实拍仅留本地私有目录 `handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg`）。[E01 POST](evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json)
+  - **E04 30 s 海陆/水线过渡 + `--no-s2a-energy-opt` 回退**：`59.60 FPS / P95 19.11 ms`、进镇 `966/966` 网格复原、窗景零退化、回退还原 10 投影灯与无上限设置。[E04 POST](evidence/te-ocean-energy-01/s2a/e04_transitions_post.json) · [回退验证](evidence/te-ocean-energy-01/s2a/e04_transitions_rollback.json) · [窗景实拍](screenshots/te-ocean-energy-01/s2a/e04_cottage_window_day_post.jpg)
+- **路线图增量合并与完整交接**：已归档并增量合并 `Tidehaven-PRODUCT-ROADMAP-2026-12-10.md` 至 `AGENTS.md`、`PRODUCT_NORTH_STAR.md`、`PRODUCT_ROADMAP.md`、`CAPABILITY_REGISTER.md`、`QUALITY_BACKLOG.md`（不覆盖 S2-A 最新事实，不建平行台账）。[完整 S2-A 交接与复现/回退命令](TE-OCEAN-ENERGY-01_RESUME.md#9-te-ocean-energy-01--s2-a--公共引擎持续能效优化开发交接pf20--风险约束-l2)
+
+---
+
 # TE-OCEAN-ENERGY-01 · S1 — 海洋参考恢复、成熟方案选型与持续能效基线交接（PF2.0 / L1）
 
 **`DEV_GATE: PASS（仅代表 S1 诊断、历史复现与选型完成；不等于海洋已修复或 G30 正式 QA 通过）` · `QA_LEVEL: L1（研究/诊断，零生产渲染与物理改码，未启动独立 QA）` · `QA_STATUS: NOT_APPLICABLE_S1_DIAGNOSTIC` · `ENGINEERING_GATE: READY_FOR_SELECTION_REVIEW` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · `WORKSPACE_GATE: PASS` · 等待负责人 Lance 选型拍板与 ChatGPT 研发总控外审（严禁自动启动 S2、G31、A04、资产采购或切换默认世界）**

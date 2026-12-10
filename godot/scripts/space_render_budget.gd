@@ -146,6 +146,14 @@ func set_active(value: bool) -> void:
 			proxy.visible = value
 	get_viewport().use_occlusion_culling = value or previous_occlusion
 
+func set_area_culled(id: String, culled: bool) -> void:
+	if not active or not areas.has(id):
+		return
+	var area: Dictionary = areas[id]
+	var frame: Node3D = area.get("frame", null)
+	if frame != null and is_instance_valid(frame):
+		frame.visible = not culled
+
 func _exit_tree() -> void:
 	if active:
 		# The world loader removes the town and all original casters together.

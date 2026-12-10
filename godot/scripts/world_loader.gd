@@ -70,6 +70,11 @@ var height_grid: Array = [] # [xmin, xmax, ymin, ymax, nx, ny]
 var safe_wade_min_bed_y: float = -0.18
 var rain_drops_mat: ShaderMaterial = null
 var rain_drops_node: MultiMeshInstance3D = null
+var cottage_glb_root: Node3D = null
+var cottage_outdoors_node: Node3D = null
+var energy_opt_enabled: bool = true
+var _energy_submerged_cull: bool = false
+var _energy_far_town_cull: bool = false
 
 var hearth_enabled: bool = true
 var hearth_fire_mesh: MeshInstance3D = null
@@ -132,6 +137,10 @@ func clear_all() -> void:
 	height_grid.clear()
 	rain_drops_mat = null
 	rain_drops_node = null
+	cottage_glb_root = null
+	cottage_outdoors_node = null
+	_energy_submerged_cull = false
+	_energy_far_town_cull = false
 	hearth_fire_mesh = null
 	hearth_fire_mat = null
 	hearth_embers = null
@@ -403,6 +412,7 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	var fixture_emissives: Array = []
 	var glb_root = library.load_monolithic_world_glb(str(def["glbResPath"]), fixture_emissives)
 	bld_root.add_child(glb_root)
+	cottage_glb_root = glb_root
 	lighting.register_fixture_emissives(fixture_emissives)
 
 	if reef_enabled:
@@ -842,6 +852,7 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 	var out_container = Node3D.new()
 	out_container.name = "OutdoorsA8_MultiMesh"
 	bld_root.add_child(out_container)
+	cottage_outdoors_node = out_container
 
 	var node_map: Dictionary = odata.get("nodeMap", {})
 	var instances: Dictionary = odata.get("instances", {})
@@ -1117,6 +1128,7 @@ func _build_cottage_hearth(bld_root: Node3D, hcfg: Dictionary) -> void:
 	hearth_light.light_indirect_energy = 0.55
 	hearth_light.light_size = 0.10
 	hearth_light.shadow_enabled = true
+	hearth_light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID if energy_opt_enabled else OmniLight3D.SHADOW_CUBE
 	hearth_light.shadow_bias = 0.012
 	hearth_light.shadow_normal_bias = 0.45
 	bld_root.add_child(hearth_light)
@@ -1713,8 +1725,55 @@ func _collect_foliage(node: Node, phase: float) -> void:
 	for c in node.get_children():
 		_collect_foliage(c, phase)
 
+func update_energy_visibility(camera_pos: Vector3, water_blend: float, indoors: bool) -> void:
+	if not energy_opt_enabled:
+		return
+	var wl: float = float(reef_water.waterline()) if reef_water != null else 0.034
+	var next_sub := _energy_submerged_cull
+	if water_blend >= 0.85 and camera_pos.y <= wl - 0.80 and camera_pos.x >= 10.0:
+		next_sub = true
+	elif water_blend <= 0.50 or camera_pos.y >= wl - 0.40 or camera_pos.x <= 8.0:
+		next_sub = false
+
+	var in_private_cottage := indoors and is_cottage_active and camera_pos.z >= -12.0 and camera_pos.x >= -15.0 and camera_pos.x <= 5.0
+	var next_far_town := next_sub or in_private_cottage
+
+	if next_sub != _energy_submerged_cull:
+		_energy_submerged_cull = next_sub
+		if cottage_glb_root != null and is_instance_valid(cottage_glb_root):
+			cottage_glb_root.visible = not _energy_submerged_cull
+		if cottage_outdoors_node != null and is_instance_valid(cottage_outdoors_node):
+			cottage_outdoors_node.visible = not _energy_submerged_cull
+		if hearth_light != null and is_instance_valid(hearth_light):
+			hearth_light.visible = hearth_enabled and (not _energy_submerged_cull)
+		if hearth_embers != null and is_instance_valid(hearth_embers):
+			hearth_embers.visible = hearth_enabled and (not _energy_submerged_cull)
+		if rain_drops_node != null and is_instance_valid(rain_drops_node):
+			rain_drops_node.visible = (lighting.current_weather != "day") and (not _energy_submerged_cull)
+	elif _energy_submerged_cull and rain_drops_node != null and is_instance_valid(rain_drops_node) and rain_drops_node.visible:
+		rain_drops_node.visible = false
+
+	if next_far_town != _energy_far_town_cull or (next_sub != _energy_submerged_cull):
+		_energy_far_town_cull = next_far_town
+	if town != null and is_instance_valid(town):
+		town.set_far_district_culled(_energy_far_town_cull, _energy_submerged_cull)
+	for b in mounted_buildings:
+		var bid := str(b.get("id", ""))
+		if bid == "cottage_a87_phase1" or bid == "cottage":
+			continue
+		var bnode: Node3D = b.get("node", null)
+		if bnode != null and is_instance_valid(bnode):
+			var want_vis := not _energy_far_town_cull
+			if bnode.visible != want_vis:
+				bnode.visible = want_vis
+	if space_budget != null and is_instance_valid(space_budget):
+		for area_id: String in space_budget.areas.keys():
+			var is_cottage_area := (area_id == "cottage" or area_id == "cottage_a87_phase1")
+			var cull_area := _energy_submerged_cull if is_cottage_area else _energy_far_town_cull
+			space_budget.set_area_culled(area_id, cull_area)
+
 func update_wind(dt: float) -> void:
-	if not wind_enabled:
+	if not wind_enabled or _energy_submerged_cull:
 		return
 	wind_time += dt
 	var amp = 0.032 if lighting.current_weather == "day" else 0.055

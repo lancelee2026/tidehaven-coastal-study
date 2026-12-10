@@ -1,18 +1,66 @@
 {
-  "task": "TE-OCEAN-ENERGY-01-S1",
-  "revision": "TE-OCEAN-ENERGY-01-S1-PF2.0-L1-RESEARCH",
-  "status": "READY_FOR_SELECTION_REVIEW",
-  "role": "research_and_selection_l1",
+  "task": "TE-OCEAN-ENERGY-01-S2-A",
+  "revision": "TE-OCEAN-ENERGY-01-S2-A-PF2.0-L2-DEV-HANDOFF",
+  "status": "READY_FOR_REVIEW",
+  "role": "public_engine_energy_optimization_s2a",
   "productionGate": "HOLD",
-  "branch": "te-ocean-energy/s1-baseline",
-  "sourceCommit": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+  "branch": "te-ocean-energy/s2a-energy",
+  "sourceCommit": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
   "srcDiffLines": 0,
-  "governanceCommit": "c806c750b06b05dbd0d281406aaa7bfe7bcb12ee",
-  "s1aBaselineCommit": "8a5a7c07e74640b517d68cf4320dc4b57268c675",
-  "baselineLocal": "51c6e06300a9a843c622ea107f3a9539c5898751",
+  "s2aSourceCommits": [
+    "11ed57678478a2276d236bd5e30a437ef9a0d2f0",
+    "d57c446b99c4e98b30902975675a66a944a4d4db",
+    "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2"
+  ],
+  "priorLockedProductionSource": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
+  "baselineLocal": "5caf5e0603414278e1befefebd207802a3afdb54",
   "baselineProductionSource": "5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c",
-  "baselinePublicSnapshot": "cfcc6f053e4560fd80849d33723bd16b329e24dd",
+  "baselinePublicSnapshot": "9b245e784cb9d288507a82d38edac2682ec8e930",
   "resume": "handoff/TE-OCEAN-ENERGY-01_RESUME.md",
+  "teOceanEnergy01S2A": {
+    "stage": "S2-A_ONLY",
+    "devGate": "PASS_BOUNDED_OPTIMIZATION_SUSTAINED_THERMAL_PARTIAL",
+    "qaLevel": "L2",
+    "qaStatus": "NOT_RUN_DEFERRED_TO_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "s2bStarted": false,
+    "independentQaStarted": false,
+    "sourceCommitLocked": "ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2",
+    "filesChangedGodot": 6,
+    "diffStatGodot": "+208/-6",
+    "rollbackFlag": "--no-s2a-energy-opt",
+    "optionalLowPowerFlag": "--low-power-30fps",
+    "roadmapMerged": "docs/engine/Tidehaven-PRODUCT-ROADMAP-2026-12-10.md",
+    "s2a0Tooling": {
+      "hostTelemetrySelfTest": "PASS",
+      "thermalAbortLiveResponse": {"pass": true, "stoppedAfterSec": 0.0, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json"}
+    },
+    "e02Underwater10m": {
+      "pre": {"earlyFps": 59.84, "lateFps": 59.62, "p95RangeMs": "17.29-22.71", "maxMs": 1015.4, "gt100ms": 4, "ge1s": 1, "drawCallsM10": 493, "drawCallsPeak": 1769, "trisM10": 1630842, "vramMiB": 2325.4, "lateCpuPct": 42.67, "lateSystemLoadApiW": 25.84, "lateBatteryDischargeW": 9.03, "powerModes": ["AC_FULL"], "firstFairSec": 297.9, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json"},
+      "post": {"earlyFps": 59.98, "lateFps": 59.96, "fpsDecayPct": 0.0, "p95RangeMs": "17.58-18.54", "maxMs": 90.1, "gt100ms": 0, "ge1s": 0, "drawCallsM10": 46, "trisM10": 181792, "vramMiB": 2123.8, "lateCpuPct": 36.34, "lateSystemLoadApiW": 22.56, "lateBatteryDischargeW": 5.32, "powerModes": ["AC_FULL", "AC_CHARGING"], "firstFairSec": 111.1, "exitThermalState": "nominal", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json"},
+      "honestNote": "Draw calls -90.0%, tris -88.8%, late systemLoadApiW -3.28 W (-12.7%), 0 spikes >100ms; remaining ~22 W at 46 dc proves fullscreen shading/SDFGI/FSR2/main-loop baseline still induces fair thermal state on fanless M4 Air at 60 FPS."
+    },
+    "e03SurfaceFloat45s": {
+      "pre": {"fps": 59.98, "p95Ms": 17.64, "maxMs": 24.49, "drawCalls": 447, "tris": 1276633, "vramMiB": 2324.3, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json"},
+      "post": {"fps": 60.02, "p95Ms": 17.37, "maxMs": 20.09, "drawCalls": 56, "tris": 320195, "vramMiB": 2123.8, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json"}
+    },
+    "e01RainNight10m": {
+      "pre": {"earlyFps": 54.06, "lateFps": 51.4, "p95M10Ms": 21.77, "maxMs": 1039.6, "ge1s": 3, "drawCalls": 1407, "tris": 3107831, "vramMiB": 2362.5, "powerModes": ["LEGACY_V1_AC_FULL"]},
+      "post": {"earlyFps": 59.02, "lateFps": 47.94, "p95RangeMs": "18.17-23.02", "p95M10Ms": 22.94, "maxMs": 75.0, "gt100ms": 0, "ge1s": 0, "drawCalls": 943, "tris": 1978732, "vramMiB": 2150.3, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "localOnlyStill": "handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json"}
+    },
+    "e04TransitionsAndRollback": {
+      "post30sFps": 59.6,
+      "post30sP95Ms": 19.11,
+      "postRainNightShadowLights": 5,
+      "rollbackRainNightShadowLights": 10,
+      "townMeshesRestoredPostVsRollback": "966/966",
+      "evidencePost": "handoff/evidence/te-ocean-energy-01/s2a/e04_transitions_post.json",
+      "evidenceRollback": "handoff/evidence/te-ocean-energy-01/s2a/e04_transitions_rollback.json"
+    }
+  },
   "teOceanEnergy01S1": {
     "stage": "S1_ONLY",
     "devGate": "PASS_S1_RESEARCH_AND_SELECTION_ONLY",

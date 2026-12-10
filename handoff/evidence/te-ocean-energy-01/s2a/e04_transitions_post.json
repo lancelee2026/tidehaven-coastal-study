@@ -1,0 +1,203 @@
+{
+  "coastToWater30s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 59.6,
+    "counters": {
+      "drawCalls": 16,
+      "loadedCoastChunks": 0,
+      "nodeCount": 1971,
+      "objectCount": 6393,
+      "primitives": 144338,
+      "renderObjects": 33,
+      "resourceCount": 1921,
+      "staticMemMiB": 215.2,
+      "vramMiB": 2118.5
+    },
+    "cpuRenderMs": {
+      "max": 2.306,
+      "mean": 1.025,
+      "n": 1794,
+      "p50": 0.997,
+      "p95": 1.414,
+      "p99": 1.57
+    },
+    "frameMs": {
+      "max": 158.979,
+      "mean": 16.779,
+      "n": 1793,
+      "p50": 16.749,
+      "p95": 19.113,
+      "p99": 21.322
+    },
+    "frameStdMs": 3.87,
+    "frames": 1793,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1794,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 1,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 1,
+    "maxFpsCap": 60,
+    "seconds": 30.08,
+    "spikeEventsGe100ms": [
+      {
+        "frameMs": 159.0,
+        "tOffsetSec": 5.81
+      }
+    ],
+    "tag": "e04_coast_to_water_30s_post",
+    "vsyncMode": 1
+  },
+  "coastToWaterEndAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 98.9,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 7,
+    "playerPos": [
+      100.5,
+      -0.4,
+      -26.32
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 986,
+    "visibleMultiMeshInstances": 1735,
+    "visibleMultiMeshes": 13
+  },
+  "rainNightAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 27.0,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 6.8,
+        "energy": 0.47,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.7,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 5.7,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.0,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 5,
+    "physicsProcessingNodes": 7,
+    "playerPos": [
+      -2.6,
+      2.68,
+      -3.1
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 11,
+    "visibleMeshInstances": 531,
+    "visibleMultiMeshInstances": 4135,
+    "visibleMultiMeshes": 14
+  },
+  "returnCottageAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 7,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 530,
+    "visibleMultiMeshInstances": 1735,
+    "visibleMultiMeshes": 13
+  },
+  "tag": "post",
+  "townProximityAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 224.2,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 7,
+    "playerPos": [
+      -16.0,
+      -10.98,
+      -205.0
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 966,
+    "visibleMultiMeshInstances": 1735,
+    "visibleMultiMeshes": 13
+  },
+  "windowDayAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 25.9,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 7,
+    "playerPos": [
+      -1.46,
+      3.4,
+      -2.84
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 530,
+    "visibleMultiMeshInstances": 1735,
+    "visibleMultiMeshes": 13
+  }
+}

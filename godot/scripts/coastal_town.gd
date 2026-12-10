@@ -37,6 +37,8 @@ var port_mount_ms := 0.0
 var interior_mounts := 0
 var interior_releases := 0
 var sea_art_a02_enabled := false
+var _far_district_culled := false
+var _all_land_culled := false
 
 static func definition() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
@@ -418,6 +420,33 @@ func mount_headland_trees(library: AssetLibrary) -> void:
 			wood.position.y = 0.70 if board.y > 1.0 else 1.42
 			sign.add_child(wood)
 		add_building_sign_for_node(sign, spec.label, Vector3(0, 1.42, 0.063))
+
+func set_far_district_culled(far_culled: bool, all_land_culled: bool = false) -> void:
+	## S2-A2 visibility scheduler:
+	## - far_culled (e.g. inside Cottage): hides distant Saltwind Town buildings/upland (z < -60m)
+	##   while keeping private coast roads, verge, boat, bicycle, and harbor 100% visible from windows.
+	## - all_land_culled (deeply submerged underwater >10m offshore): hides all above-water town/land
+	##   children EXCEPT CoastalBoat (always visible from underneath!).
+	if far_culled == _far_district_culled and all_land_culled == _all_land_culled:
+		return
+	_far_district_culled = far_culled
+	_all_land_culled = all_land_culled
+	for child in get_children():
+		if not (child is Node3D):
+			continue
+		if child == boat:
+			continue
+		if child == bicycle and not all_land_culled:
+			continue
+		if child.name == "SpaceBudget" or child.get_script() == preload("res://scripts/space_render_budget.gd"):
+			continue
+		if all_land_culled:
+			child.visible = false
+		elif far_culled:
+			var is_far: bool = (child == upland) or (child.global_position.z < -60.0) or bool(production_buildings.has(child.name))
+			child.visible = not is_far
+		else:
+			child.visible = true
 
 func update_production_interiors(camera_pos: Vector3) -> void:
 	for record in records.values():
