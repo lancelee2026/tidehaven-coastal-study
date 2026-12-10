@@ -90,6 +90,40 @@
       "optionB_fallback": "Pure upgraded multi-directional analytic Gerstner/TMA waves + bluetime@72c124f optical stack + cellular/advected coastal foam + zero-downgrade energy optimization",
       "s2QaLevel": "L3",
       "s2Started": false
+    },
+    "s2SupplementMerged20261210": {
+      "archivedDoc": "docs/engine/TE-OCEAN-ENERGY-01-S2-SUPPLEMENT.md",
+      "nature": "INCREMENTAL_REQUIREMENTS_AND_LEDGER_MERGE_ONLY_NOT_S2_IGNITION",
+      "s2aEnergyFirst": [
+        "Added OCEAN-ENERGY-UW-IDLE (P1): underwater static idle heating observed on M4 Air; do NOT apply rain-night shadow attribution automatically to underwater; requires 10m underwater idle + ocean float baseline in S2-A",
+        "Clarified S1 80% shadow draw-call delta is all-shadows-off diagnostic delta (NOT lossless recoverable) and ablation gains are non-additive",
+        "Fixed tools/godot/ocean_energy_s1/host_telemetry.py (--self-test PASS): signed i64 decode for ioreg unsigned negatives, >200W outlier filter, explicit AC charging vs battery discharge split, OS API reading caveat (not external wattmeter/not game-exclusive), no exact GPU% claim without GPU timer"
+      ],
+      "s2bOceanViewpoints": ["SEA-V01", "SEA-V02", "SEA-V03", "SEA-V04", "SEA-V05", "SEA-V06", "SEA-V07", "SEA-V08", "SEA-V09"],
+      "s2bOwnerComplaintsMerged": [
+        "far sea almost no visible whitecaps",
+        "shore foam mosaic texture feel",
+        "rock spray like humidifier mist",
+        "ocean membrane feel",
+        "upward dot-grid/checker feel (requires native vs FSR2 / normal / LOD / temporal A/B)",
+        "underwater land-model feel"
+      ],
+      "catAndEcologyResidualsP2": [
+        "CAT-GAIT-01 residual slight slip (CORE-01, do not reopen G30)",
+        "CAT-TURN-01 abrupt/fast turn & clip transition (CORE-01, do not mask slip by global slowdown)",
+        "G25-SEA-LIFE-AV sea turtle seesaw pitch (G34/LIFE-ART)",
+        "G26-REEF-HABITAT-AV seagrass looks like land grass (G34/LIFE-ART after ocean optics stabilize)"
+      ],
+      "localSpeciesAuditResolved": {
+        "copperbandButterflyfish": "MISSING_CONFIRMED_LOCAL_AUDIT (CC BY 4.0 attribution required, preserved in reef-source.tar.gz, target G34)",
+        "diskAbalone": "MISSING_CONFIRMED_LOCAL_AUDIT (CC0, preserved in reef-source.tar.gz, target G34)",
+        "bottlenoseDolphin": "MISSING_CONFIRMED_LOCAL_AUDIT (CC0, target G34 priority)",
+        "humpbackWhale": "MISSING_CONFIRMED_LOCAL_AUDIT (CC0, target G34 priority)"
+      },
+      "pendingExternalInputs": [
+        "Tidehaven-PRODUCT-ROADMAP-2026-12-10.md (not present in local workspace/handoff folder)",
+        "Owner uploaded 10 feedback screenshots (bluetime 3, Godot 4, shore/sea 3 — pending local file delivery for metadata registration)"
+      ]
     }
   },
   "polishSourceCommit": "820bff121e98367a102d1cf7db0b09bdc9a43847",

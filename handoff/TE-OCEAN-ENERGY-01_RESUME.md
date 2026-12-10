@@ -189,3 +189,24 @@
 - **六项门禁**：`DEV_GATE: PASS（仅 S1 诊断与选型）`｜`QA_LEVEL: L1`｜`QA_STATUS: NOT_APPLICABLE_S1_DIAGNOSTIC`｜`ENGINEERING_GATE: READY_FOR_SELECTION_REVIEW`｜`PRODUCT_GATE: HOLD`｜`PRODUCTION_GATE: HOLD`。
 - **完整保留长期延期与历史未关闭项（本轮零删除、零自动启动）**：`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0 商业许可阻断门禁）、`CAT-SLEEP-RESTORE-01`（P2）、`OUT-05` / `REEF-OPTICS`（含现行海洋 4/10 整体 P1 品质评估）、`G07-PERF-NIGHT`、`G21-RAIN-HEADROOM`、`ENG-12/13`、`RENDER-JITTER-01`（P0 `OPEN / INTERMITTENT`）、海洋未迁移物种（海豚/鲸鱼等）、泥蟹钻沙、章鱼完整回栖、完整 3D 水肺、原渔获日志、更多海域、海草/珊瑚/鱼群/岸岩/远岸/船舷/海岸音频精修、跨平台 Windows/原生分辨率、RC2 dirty 历史树与外置备份、陆地小镇生活/居民故事/手工/居所/家具/可选双人，以及 G31 / A04 后续批次。
 - **`WORKSPACE_GATE: PASS`**：单一正式工作树 `HS09-TE-G20`（`WORKTREES = 3`，零新增仓库/工程副本）、根目录占用保持 `~13.19 GiB` WSL1.0 基线、`/tmp` 全部 S1 临时缓存与提取目录已清空、零遗留 Godot/Blender 后台进程、无受限试用猫资产进入公开快照。
+
+---
+
+## 8. 2026-12-10 负责人试玩补充与生态继承核查增量（仅需求与台账合并，未启动 S2）
+
+已归档补充文件 [TE-OCEAN-ENERGY-01-S2-SUPPLEMENT.md](../docs/engine/TE-OCEAN-ENERGY-01-S2-SUPPLEMENT.md) 并增量合并至 `AGENTS.md`、`docs/PRODUCT_NORTH_STAR.md`、`docs/PRODUCT_ROADMAP.md`、`docs/engine/CAPABILITY_REGISTER.md`、`art/QUALITY_BACKLOG.md`、`handoff/REVIEW.md` 与 `handoff/review.json`（`godot/` 生产源码保持 `SRC_DIFF_LINES == 0`）：
+
+1. **S2-A 能效优先（先于 S2-B 海洋替换）与测量口径修正**：
+   - 新增水下静止发热子项 **`OCEAN-ENERGY-UW-IDLE`**（P1）：S2-A 须补测**浅礁水下静止 10 分钟**与**海面漂浮**观察并分项审计水下仍活跃的陆地/远镇灯与阴影、海面/水下双侧渲染、生态/MultiMesh、焦散、透明材质、GI、流式与不可见节点更新，**不将雨夜阴影归因自动套用于水下**，严禁冻结海洋或关全阴影/GI/降分辨率冒充通过。
+   - **S1 数据口径严格更正**：A/B/A 报告的 `80%` 为关闭全部阴影时的 Draw Calls 诊断差值，**不是可无损回收量**，且各单项消融收益**不可相加**；`SystemPowerIn` 为 macOS `AppleSmartBattery` OS API 读数，非外置功率计实测、非游戏独占瓦数；GPU 时间未得时**不宣称精确 GPU 占比**。
+   - **诊断脚本修复**：已更新 [host_telemetry.py](../tools/godot/ocean_energy_s1/host_telemetry.py)（通过 `--self-test`）：修正 macOS 64 位无符号负数二补码解码、过滤 `>200 W` 异常值、显式拆分 `powerMode`（`AC_FULL / AC_CHARGING / BATTERY_DISCHARGE`）与 `batteryChargeApiW / batteryDischargeApiW`，供后续 S2-A 实测复用。
+2. **S2-B 统一海洋验收增补**：
+   - 负责人试玩具体缺陷全部归入 `OUT-05` / `REEF-OPTICS`（不因 A03 PARTIAL 关闭）：远海缺可见白浪、岸边白沫马赛克贴图感、礁石飞溅像加湿器雾团、海面膜感、仰视点阵/方格感（S2-B 须分项对照原生分辨率与 FSR2/法线/纹理频率/LOD/网格/时序）、水下陆地模型感。
+   - 固化 9 处 S2-B 验收机位：**`SEA-V01` 海面平视、`V02` 浅水俯视、`V03` 水底平视、`V04` 水底俯视、`V05` 水底仰视、`V06` 连续上下水、`V07` 岸线及礁石动态、`V08` 船上与浮力、`V09` 小屋窗前**（晴/雨夜代表条件 + 动态短片或负责人现场试玩，静帧不冒充动态通过）。
+   - S2-A 与 S2-B 分开增量源码检查点，最终受影响范围按 **L3** 独立 QA（实际独立 QA 才发二次快照）。
+3. **负责人上传截图参考索引（待本地接收原图后补全元数据）**：
+   - 负责人提交的 `bluetime` 3 张、`Godot` 4 张及新增岸线/海面 3 张反馈截图当前尚未以文件形式送达本地工作树，已预留索引条目；后续获得原图文件后由本地补登参考入口、机位、天气、深度、启动参数与源码 SHA，严禁凭静态截图推断动态物理或 GPU 根因。
+4. **21 物种海洋生物本地源码实查闭环（已写入 `CAPABILITY_REGISTER.md`）**：
+   - 逐项对照本地 `HS09-TE-G20/godot/` 与 `bluetime@72c124f`（`reef-source.tar.gz`）：确认 **`铜带蝶鱼`**（Dsanchez13，**CC BY 4.0 必须署名**）、**`皱纹盘鲍`**（ffish.asia，CC0）、**`宽吻海豚`**（Grab3D，CC0）、**`座头鲸`**（Grab3D，CC0）在本地 `godot/` 中均无生产模型、贴图与运行接入，原始资产均完整保存在本地归档 `reef-source.tar.gz`，归口 **`G34`**（海豚/鲸鱼优先，恢复前再次源码+实机双核查）。
+   - 猫咪残余 P2（`CAT-GAIT-01` 轻微滑步、`CAT-TURN-01` 切换过猛/过快归 `CORE-01`，不重开 G30）与海龟跷跷板（`G25-SEA-LIFE-AV` P2）、海草似陆地草（`G26-REEF-HABITAT-AV` P2）均已登记至唯一 `QUALITY_BACKLOG.md`。
+   - **路线图外文件缺口披露**：补充中提及的 `Tidehaven-PRODUCT-ROADMAP-2026-12-10.md` 未出现在本地工作区或 `交接/` 目录，若含未覆盖条目，待负责人提供后再增量补齐。**当前仍严格停止于 S1 选型，等待正式 S2 执行令。**
