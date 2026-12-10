@@ -1,0 +1,839 @@
+{
+  "e01RainNight20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 55.94,
+    "counters": {
+      "drawCalls": 1407,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9625,
+      "primitives": 3107831,
+      "renderObjects": 1461,
+      "resourceCount": 2127,
+      "staticMemMiB": 294.8,
+      "vramMiB": 2366.1
+    },
+    "cpuRenderMs": {
+      "max": 2.426,
+      "mean": 1.651,
+      "n": 1133,
+      "p50": 1.639,
+      "p95": 1.898,
+      "p99": 2.26
+    },
+    "frameMs": {
+      "max": 22.043,
+      "mean": 17.878,
+      "n": 1132,
+      "p50": 17.765,
+      "p95": 19.209,
+      "p99": 20.209
+    },
+    "frameStdMs": 0.71,
+    "frames": 1132,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1133,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.24,
+    "spikeEventsGe100ms": [],
+    "tag": "audit_e01_rain_off_cap60",
+    "vsyncMode": 1
+  },
+  "e01RainNightAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 28.1,
+        "energy": 0.09,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "distToPlayerM": 5.2,
+        "energy": 0.4,
+        "name": "HearthFireLight",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 4.1,
+        "energy": 1.06,
+        "name": "cottage_dining",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 3.8,
+        "energy": 0.79,
+        "name": "cottage_porch",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 4.8,
+        "energy": 0.76,
+        "name": "cottage_reading",
+        "type": "SpotLight3D"
+      },
+      {
+        "distToPlayerM": 186.6,
+        "energy": 1.29,
+        "name": "tide_station_ceiling",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 225.4,
+        "energy": 1.43,
+        "name": "@OmniLight3D@378",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 225.6,
+        "energy": 1.43,
+        "name": "@OmniLight3D@379",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 219.8,
+        "energy": 1.38,
+        "name": "@OmniLight3D@485",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 220.0,
+        "energy": 1.52,
+        "name": "@OmniLight3D@486",
+        "type": "OmniLight3D"
+      },
+      {
+        "distToPlayerM": 218.6,
+        "energy": 1.12,
+        "name": "@OmniLight3D@487",
+        "type": "OmniLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 11,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      -6.2,
+      2.68,
+      -1.3
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 17,
+    "visibleMeshInstances": 1190,
+    "visibleMultiMeshInstances": 4820,
+    "visibleMultiMeshes": 39
+  },
+  "e01RainNightEcology": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": true,
+    "energyFarTownCull": false,
+    "energySubmergedCull": false,
+    "g25Visible": null,
+    "g26Visible": null,
+    "outdoorsA8Visible": true,
+    "visibleMeshesByBucket": {
+      "boat": 6,
+      "cat": 1,
+      "coast_stream": 37,
+      "coastal_town": 149,
+      "cottage_outdoors": 479,
+      "g25_sea_life": 13,
+      "other": 489,
+      "reef_water": 1,
+      "sea_art_a02": 15
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 96,
+      "coastal_town": 599,
+      "cottage_outdoors": 3987,
+      "sea_art_a02": 110,
+      "sea_art_a03": 28
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 19,
+      "coastal_town": 1,
+      "cottage_outdoors": 13,
+      "sea_art_a02": 5,
+      "sea_art_a03": 1
+    }
+  },
+  "e02Underwater20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 59.94,
+    "counters": {
+      "drawCalls": 486,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9616,
+      "primitives": 1433353,
+      "renderObjects": 579,
+      "resourceCount": 2127,
+      "staticMemMiB": 291.1,
+      "vramMiB": 2324.6
+    },
+    "cpuRenderMs": {
+      "max": 1.48,
+      "mean": 0.866,
+      "n": 1210,
+      "p50": 0.862,
+      "p95": 1.063,
+      "p99": 1.277
+    },
+    "frameMs": {
+      "max": 20.518,
+      "mean": 16.682,
+      "n": 1209,
+      "p50": 16.636,
+      "p95": 17.836,
+      "p99": 18.709
+    },
+    "frameStdMs": 0.71,
+    "frames": 1209,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1210,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 0,
+    "maxFpsCap": 60,
+    "seconds": 20.16,
+    "spikeEventsGe100ms": [],
+    "tag": "audit_e02_uw_off_cap60",
+    "vsyncMode": 1
+  },
+  "e02UnderwaterAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 24.2,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.38,
+      -2.64,
+      4.16
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": true,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1748,
+    "visibleMultiMeshInstances": 3013,
+    "visibleMultiMeshes": 81
+  },
+  "e02UnderwaterEcology": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": true,
+    "energyFarTownCull": false,
+    "energySubmergedCull": false,
+    "g25Visible": null,
+    "g26Visible": null,
+    "outdoorsA8Visible": true,
+    "visibleMeshesByBucket": {
+      "boat": 6,
+      "cat": 1,
+      "coast_stream": 380,
+      "coastal_town": 149,
+      "cottage_outdoors": 570,
+      "g25_sea_life": 41,
+      "g26_reef_habitat": 36,
+      "other": 549,
+      "reef_water": 1,
+      "sea_art_a02": 15
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 359,
+      "coastal_town": 599,
+      "cottage_outdoors": 1587,
+      "g25_sea_life": 20,
+      "g26_reef_habitat": 58,
+      "sea_art_a02": 390
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 50,
+      "coastal_town": 1,
+      "cottage_outdoors": 12,
+      "g25_sea_life": 1,
+      "g26_reef_habitat": 5,
+      "sea_art_a02": 12
+    }
+  },
+  "e03SurfaceFloat20s": {
+    "abortReason": "",
+    "abortedInWindow": false,
+    "avgFps": 59.82,
+    "counters": {
+      "drawCalls": 408,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3879,
+      "objectCount": 9619,
+      "primitives": 1268653,
+      "renderObjects": 497,
+      "resourceCount": 2127,
+      "staticMemMiB": 291.3,
+      "vramMiB": 2324.6
+    },
+    "cpuRenderMs": {
+      "max": 1.61,
+      "mean": 0.901,
+      "n": 1206,
+      "p50": 0.879,
+      "p95": 1.203,
+      "p99": 1.426
+    },
+    "frameMs": {
+      "max": 93.782,
+      "mean": 16.718,
+      "n": 1205,
+      "p50": 16.642,
+      "p95": 17.856,
+      "p99": 18.363
+    },
+    "frameStdMs": 2.34,
+    "frames": 1205,
+    "gpuRenderMs": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 1206,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "longFramesGe1000ms": 0,
+    "longFramesGt100ms": 0,
+    "longFramesGt250ms": 0,
+    "longFramesGt50ms": 1,
+    "maxFpsCap": 60,
+    "seconds": 20.14,
+    "spikeEventsGe100ms": [],
+    "tag": "audit_e03_float_off_cap60",
+    "vsyncMode": 1
+  },
+  "e03SurfaceFloatAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 22.5,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      24.0,
+      -0.4,
+      4.0
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1757,
+    "visibleMultiMeshInstances": 3041,
+    "visibleMultiMeshes": 82
+  },
+  "e03SurfaceFloatEcology": {
+    "a02Visible": true,
+    "boatVisible": true,
+    "cottageGlbVisible": true,
+    "energyFarTownCull": false,
+    "energySubmergedCull": false,
+    "g25Visible": null,
+    "g26Visible": null,
+    "outdoorsA8Visible": true,
+    "visibleMeshesByBucket": {
+      "boat": 6,
+      "cat": 1,
+      "coast_stream": 468,
+      "coastal_town": 149,
+      "cottage_outdoors": 491,
+      "g25_sea_life": 41,
+      "g26_reef_habitat": 36,
+      "other": 549,
+      "reef_water": 1,
+      "sea_art_a02": 15
+    },
+    "visibleMultiMeshInstancesByBucket": {
+      "coast_stream": 359,
+      "coastal_town": 599,
+      "cottage_outdoors": 1587,
+      "g25_sea_life": 20,
+      "g26_reef_habitat": 58,
+      "sea_art_a02": 390,
+      "sea_art_a03": 28
+    },
+    "visibleMultiMeshesByBucket": {
+      "coast_stream": 50,
+      "coastal_town": 1,
+      "cottage_outdoors": 12,
+      "g25_sea_life": 1,
+      "g26_reef_habitat": 5,
+      "sea_art_a02": 12,
+      "sea_art_a03": 1
+    }
+  },
+  "nightTownRestorationChecks": [
+    {
+      "activeShadowLights": [
+        {
+          "distToPlayerM": 28.1,
+          "energy": 0.09,
+          "name": "WorldSun",
+          "type": "DirectionalLight3D"
+        },
+        {
+          "distToPlayerM": 5.2,
+          "energy": 0.4,
+          "name": "HearthFireLight",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 4.1,
+          "energy": 1.06,
+          "name": "cottage_dining",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 3.8,
+          "energy": 0.79,
+          "name": "cottage_porch",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 4.8,
+          "energy": 0.76,
+          "name": "cottage_reading",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 186.6,
+          "energy": 1.29,
+          "name": "tide_station_ceiling",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 225.4,
+          "energy": 1.43,
+          "name": "@OmniLight3D@378",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 225.6,
+          "energy": 1.43,
+          "name": "@OmniLight3D@379",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 219.8,
+          "energy": 1.38,
+          "name": "@OmniLight3D@485",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 220.0,
+          "energy": 1.52,
+          "name": "@OmniLight3D@486",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 218.6,
+          "energy": 1.12,
+          "name": "@OmniLight3D@487",
+          "type": "OmniLight3D"
+        }
+      ],
+      "activeShadowLightsCount": 11,
+      "energyFarTownCull": false,
+      "location": "cottage_interior_night",
+      "playerPos": [
+        -6.2,
+        2.68,
+        -1.3
+      ],
+      "submerged": false,
+      "visibleLightsCount": 17
+    },
+    {
+      "activeShadowLights": [
+        {
+          "distToPlayerM": 206.9,
+          "energy": 0.09,
+          "name": "WorldSun",
+          "type": "DirectionalLight3D"
+        },
+        {
+          "distToPlayerM": 182.2,
+          "energy": 0.5,
+          "name": "HearthFireLight",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 183.7,
+          "energy": 1.06,
+          "name": "cottage_dining",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 190.0,
+          "energy": 0.79,
+          "name": "cottage_porch",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 188.3,
+          "energy": 0.76,
+          "name": "cottage_reading",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 4.7,
+          "energy": 1.29,
+          "name": "tide_station_ceiling",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 38.5,
+          "energy": 1.43,
+          "name": "@OmniLight3D@378",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 38.5,
+          "energy": 1.43,
+          "name": "@OmniLight3D@379",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 33.3,
+          "energy": 1.38,
+          "name": "@OmniLight3D@485",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 33.8,
+          "energy": 1.52,
+          "name": "@OmniLight3D@486",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 33.2,
+          "energy": 1.12,
+          "name": "@OmniLight3D@487",
+          "type": "OmniLight3D"
+        }
+      ],
+      "activeShadowLightsCount": 11,
+      "energyFarTownCull": false,
+      "groundRaycastY": 8.34,
+      "location": "saltwind_tide_hall_ground_night",
+      "onFloor": true,
+      "playerPos": [
+        -27.8,
+        8.34,
+        -187.0
+      ],
+      "submerged": false,
+      "visibleLightsCount": 17,
+      "visibleMeshesCoastalTown": 130
+    },
+    {
+      "activeShadowLights": [
+        {
+          "distToPlayerM": 233.1,
+          "energy": 0.09,
+          "name": "WorldSun",
+          "type": "DirectionalLight3D"
+        },
+        {
+          "distToPlayerM": 208.8,
+          "energy": 0.45,
+          "name": "HearthFireLight",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 210.2,
+          "energy": 1.06,
+          "name": "cottage_dining",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 216.4,
+          "energy": 0.79,
+          "name": "cottage_porch",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 214.7,
+          "energy": 0.76,
+          "name": "cottage_reading",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 27.3,
+          "energy": 1.29,
+          "name": "tide_station_ceiling",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 14.5,
+          "energy": 1.43,
+          "name": "@OmniLight3D@378",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 13.2,
+          "energy": 1.43,
+          "name": "@OmniLight3D@379",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 7.0,
+          "energy": 1.38,
+          "name": "@OmniLight3D@485",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 7.9,
+          "energy": 1.52,
+          "name": "@OmniLight3D@486",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 8.4,
+          "energy": 1.12,
+          "name": "@OmniLight3D@487",
+          "type": "OmniLight3D"
+        }
+      ],
+      "activeShadowLightsCount": 11,
+      "energyFarTownCull": false,
+      "groundRaycastY": 7.32,
+      "location": "saltwind_north_grocery_ground_night",
+      "onFloor": true,
+      "playerPos": [
+        -26.6,
+        7.32,
+        -213.8
+      ],
+      "submerged": false,
+      "visibleLightsCount": 17,
+      "visibleMeshesCoastalTown": 130
+    },
+    {
+      "activeShadowLights": [
+        {
+          "distToPlayerM": 28.1,
+          "energy": 0.09,
+          "name": "WorldSun",
+          "type": "DirectionalLight3D"
+        },
+        {
+          "distToPlayerM": 5.2,
+          "energy": 0.38,
+          "name": "HearthFireLight",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 4.1,
+          "energy": 1.06,
+          "name": "cottage_dining",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 3.8,
+          "energy": 0.79,
+          "name": "cottage_porch",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 4.8,
+          "energy": 0.76,
+          "name": "cottage_reading",
+          "type": "SpotLight3D"
+        },
+        {
+          "distToPlayerM": 186.6,
+          "energy": 1.29,
+          "name": "tide_station_ceiling",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 225.4,
+          "energy": 1.43,
+          "name": "@OmniLight3D@378",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 225.6,
+          "energy": 1.43,
+          "name": "@OmniLight3D@379",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 219.8,
+          "energy": 1.38,
+          "name": "@OmniLight3D@485",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 220.0,
+          "energy": 1.52,
+          "name": "@OmniLight3D@486",
+          "type": "OmniLight3D"
+        },
+        {
+          "distToPlayerM": 218.6,
+          "energy": 1.12,
+          "name": "@OmniLight3D@487",
+          "type": "OmniLight3D"
+        }
+      ],
+      "activeShadowLightsCount": 11,
+      "energyFarTownCull": false,
+      "location": "return_cottage_interior_night",
+      "playerPos": [
+        -6.2,
+        2.68,
+        -1.3
+      ],
+      "submerged": false,
+      "visibleLightsCount": 17
+    }
+  ],
+  "runtimeManifest": {
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/s2a_audit_slot.json",
+      "--no-s2a-energy-opt",
+      "--s2a-force-cap",
+      "60",
+      "--s2a-mode",
+      "s2a-audit-ab",
+      "--s2a-tag",
+      "off_cap60"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": false,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "lightingEnergyOptEnabled": false,
+    "maxFpsCap": 60,
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/s2a_audit_slot.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1
+  },
+  "tag": "off_cap60",
+  "waterlineTransitions": [
+    {
+      "a02Visible": true,
+      "boatVisible": true,
+      "cottageGlbVisible": true,
+      "energySubmergedCull": false,
+      "g25Visible": null,
+      "g26Visible": null,
+      "outdoorsA8Visible": true,
+      "playerPos": [
+        24.38,
+        -2.64,
+        4.16
+      ],
+      "step": "deep_underwater",
+      "submerged": true
+    },
+    {
+      "a02Visible": true,
+      "boatVisible": true,
+      "cottageGlbVisible": true,
+      "energySubmergedCull": false,
+      "g25Visible": null,
+      "g26Visible": null,
+      "outdoorsA8Visible": true,
+      "playerPos": [
+        24.0,
+        -0.4,
+        4.0
+      ],
+      "step": "surface_float",
+      "submerged": false
+    },
+    {
+      "boatVisible": true,
+      "cottageGlbVisible": true,
+      "energySubmergedCull": false,
+      "outdoorsA8Visible": true,
+      "playerPos": [
+        3.5,
+        0.1,
+        9.0
+      ],
+      "step": "shore_land",
+      "submerged": false
+    }
+  ]
+}

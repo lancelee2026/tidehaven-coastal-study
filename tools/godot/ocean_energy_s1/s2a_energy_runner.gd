@@ -7,6 +7,7 @@ const S2A_SHOT_DIR := "res://../handoff/screenshots/te-ocean-energy-01/s2a"
 
 var s2a_mode := "e02-uw-10m"
 var s2a_tag := "pre"
+var s2a_force_cap := -1
 var _spike_events: Array = []
 var _window_t0_ms := 0
 
@@ -19,6 +20,9 @@ func _parse_s2a_args() -> void:
 	var tidx := args.find("--s2a-tag")
 	if tidx >= 0 and tidx + 1 < args.size():
 		s2a_tag = args[tidx + 1]
+	var cidx := args.find("--s2a-force-cap")
+	if cidx >= 0 and cidx + 1 < args.size():
+		s2a_force_cap = int(args[cidx + 1])
 
 
 func _write_s2a_json(filename: String, data: Dictionary) -> void:
@@ -219,6 +223,9 @@ func _run() -> void:
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	process_frame.connect(_on_sample_frame_s2a)
 
+	if s2a_force_cap >= 0:
+		Engine.max_fps = s2a_force_cap
+
 	if s2a_mode == "abort-test":
 		await _run_abort_test()
 	elif s2a_mode == "e02-uw-10m":
@@ -229,6 +236,8 @@ func _run() -> void:
 		await _run_e01_rain_10m()
 	elif s2a_mode == "e04-transitions":
 		await _run_e04_transitions()
+	elif s2a_mode == "s2a-audit-ab":
+		await _run_s2a_audit_ab()
 
 	process_frame.disconnect(_on_sample_frame_s2a)
 	_set_marker("done")
@@ -295,6 +304,7 @@ func _run_e02_uw_10m() -> void:
 		"tag": s2a_tag,
 		"scenario": "E02_SUNNY_SHALLOW_REEF_UNDERWATER_STATIC_IDLE_10M",
 		"cameraType": "player.camera",
+		"runtimeManifest": _audit_runtime_manifest(),
 		"completedMinutes": minutes.size(),
 		"abortedEarly": aborted,
 		"abortReason": abort_reason,
@@ -302,6 +312,7 @@ func _run_e02_uw_10m() -> void:
 		"lateLast2MinAvgFps": snapped(late_fps, 0.02),
 		"fpsDecayPct": snapped(((early_fps - late_fps) / maxf(early_fps, 0.01)) * 100.0, 0.2) if early_fps > 0.0 else 0.0,
 		"activeAuditStart": audit_start,
+		"ecologyAuditStart": _audit_ecology_and_multimeshes(),
 		"activeAuditEnd": audit_end,
 		"minutes": minutes,
 	})
@@ -408,6 +419,7 @@ func _run_e03_float_and_uw_attrib() -> void:
 
 	_write_s2a_json("e03_float_and_uw_attrib_%s.json" % s2a_tag, {
 		"tag": s2a_tag,
+		"runtimeManifest": _audit_runtime_manifest(),
 		"e03Float45s": float_res,
 		"e03FloatAudit": float_audit,
 		"underwaterAudit": uw_audit,
@@ -417,7 +429,12 @@ func _run_e03_float_and_uw_attrib() -> void:
 
 func _run_e01_rain_10m() -> void:
 	await _setup_rain_night_cottage()
-	await _save_s2a_still("e01_rain_night_cottage_%s.jpg" % s2a_tag)
+	# Trial cat may be visible indoors; keep rain-night still strictly in local-only gitignored folder!
+	for _i in 4:
+		await RenderingServer.frame_post_draw
+	var priv_dir := ProjectSettings.globalize_path("res://../handoff/g30_trial_evidence")
+	DirAccess.make_dir_recursive_absolute(priv_dir)
+	root.get_viewport().get_texture().get_image().save_jpg(priv_dir.path_join("e01_rain_night_cottage_%s.jpg" % s2a_tag), 0.88)
 	var audit_start := _audit_active_scene_state()
 	var minutes: Array = []
 	var aborted := false
@@ -456,6 +473,7 @@ func _run_e01_rain_10m() -> void:
 		"tag": s2a_tag,
 		"scenario": "E01_RAIN_NIGHT_COTTAGE_10M",
 		"cameraType": "player.camera",
+		"runtimeManifest": _audit_runtime_manifest(),
 		"completedMinutes": minutes.size(),
 		"abortedEarly": aborted,
 		"abortReason": abort_reason,
@@ -463,6 +481,7 @@ func _run_e01_rain_10m() -> void:
 		"lateLast2MinAvgFps": snapped(late_fps, 0.02),
 		"fpsDecayPct": snapped(((early_fps - late_fps) / maxf(early_fps, 0.01)) * 100.0, 0.2) if early_fps > 0.0 else 0.0,
 		"activeAuditStart": audit_start,
+		"ecologyAuditStart": _audit_ecology_and_multimeshes(),
 		"activeAuditEnd": audit_end,
 		"minutes": minutes,
 	})
@@ -517,10 +536,265 @@ func _run_e04_transitions() -> void:
 
 	_write_s2a_json("e04_transitions_%s.json" % s2a_tag, {
 		"tag": s2a_tag,
+		"runtimeManifest": _audit_runtime_manifest(),
 		"windowDayAudit": win_day_audit,
 		"rainNightAudit": rain_night_audit,
 		"coastToWater30s": trans_res,
 		"coastToWaterEndAudit": trans_end_audit,
 		"returnCottageAudit": return_cottage_audit,
 		"townProximityAudit": town_return_audit,
+	})
+
+
+func _audit_runtime_manifest() -> Dictionary:
+	var w = app.worlds
+	var vp := root.get_viewport()
+	return {
+		"cmdlineUserArgs": Array(OS.get_cmdline_user_args()),
+		"sessionPath": str(app.get("session_path")),
+		"currentWorld": str(w.get("current_world")),
+		"energyOptEnabled": bool(w.get("energy_opt_enabled")),
+		"lightingEnergyOptEnabled": bool(app.lighting.get("energy_opt_enabled")),
+		"maxFpsCap": Engine.max_fps,
+		"vsyncMode": DisplayServer.window_get_vsync_mode(),
+		"upsamplingEnabled": bool(app.lighting.get("upsampling_enabled")),
+		"upsamplingScale": snapped(float(app.lighting.get("upsampling_scale")), 0.01),
+		"viewportScaling3dMode": vp.scaling_3d_mode,
+		"viewportScaling3dScale": snapped(vp.scaling_3d_scale, 0.01),
+		"viewportSize": [vp.size.x, vp.size.y],
+		"g12SpaceEnabled": w.get("space_budget") != null and is_instance_valid(w.get("space_budget")),
+		"g20Coast": bool(w.get("g20_coast_enabled")),
+		"g22Boating": bool(w.get("g22_boating_enabled")),
+		"g23Town": bool(w.get("g23_town_enabled")),
+		"g23R01": bool(w.get("g23_r01_enabled")),
+		"g24CoastLife": bool(w.get("g24_coast_life_enabled")),
+		"g25SeaLife": bool(w.get("g25_sea_life_enabled")),
+		"g26ReefHabitat": bool(w.get("g26_reef_habitat_enabled")),
+		"g27Dive": bool(w.get("g27_dive_experience_enabled")),
+		"g28Wreck": bool(w.get("g28_wreck_interior_enabled")),
+		"seaArtA01": bool(w.get("sea_art_a01_enabled")),
+		"seaArtA02": bool(w.get("sea_art_a02_enabled")),
+		"seaArtA03": bool(w.get("sea_art_a03_enabled")),
+		"g29Bicycle": bool(w.get("g29_bicycle_enabled")),
+		"g30Cat": bool(w.get("g30_cat_enabled")),
+	}
+
+
+func _classify_node_bucket(n: Node) -> String:
+	var p := str(n.get_path()).to_lower()
+	if "coastalboat" in p or "boat" in p:
+		return "boat"
+	if "g25" in p or "turtle" in p or "octopus" in p or "anemone" in p or "garden_eel" in p or "/eel" in p:
+		return "g25_sea_life"
+	if "g26" in p or "blue_tang" in p or "clownfish" in p or "starfish" in p or "urchin" in p:
+		return "g26_reef_habitat"
+	if "seaarta02" in p or "a02" in p:
+		return "sea_art_a02"
+	if "seaarta01" in p or "a01" in p:
+		return "sea_art_a01"
+	if "seaarta03" in p or "a03" in p:
+		return "sea_art_a03"
+	if "coaststream" in p or "coastworldstream" in p or "chunk_" in p:
+		return "coast_stream"
+	if "reefwater" in p or "reef_water" in p or "seabed" in p or "ocean" in p:
+		return "reef_water"
+	if "cottage" in p or "outdoorsa8" in p:
+		return "cottage_outdoors"
+	if "coastaltown" in p or "building_" in p or "saltwind" in p:
+		return "coastal_town"
+	if "catcompanion" in p or "cat_" in p:
+		return "cat"
+	return "other"
+
+
+func _audit_ecology_and_multimeshes() -> Dictionary:
+	var mm_by_bucket: Dictionary = {}
+	var mm_inst_by_bucket: Dictionary = {}
+	var mesh_by_bucket: Dictionary = {}
+	var all_nodes: Array = []
+	_collect_nodes_by_predicate(app, all_nodes, func(_n: Node) -> bool: return true)
+	for n in all_nodes:
+		if n is MultiMeshInstance3D and n.is_visible_in_tree():
+			var b := _classify_node_bucket(n)
+			mm_by_bucket[b] = int(mm_by_bucket.get(b, 0)) + 1
+			var cnt: int = 0
+			if n.multimesh != null:
+				cnt = n.multimesh.visible_instance_count
+				if cnt < 0:
+					cnt = n.multimesh.instance_count
+			mm_inst_by_bucket[b] = int(mm_inst_by_bucket.get(b, 0)) + cnt
+		elif n is MeshInstance3D and n.is_visible_in_tree():
+			var b2 := _classify_node_bucket(n)
+			mesh_by_bucket[b2] = int(mesh_by_bucket.get(b2, 0)) + 1
+	var w = app.worlds
+	var boat_node: Node3D = w.town.boat if (w.town != null and is_instance_valid(w.town) and w.town.get("boat") != null) else null
+	return {
+		"visibleMultiMeshesByBucket": mm_by_bucket,
+		"visibleMultiMeshInstancesByBucket": mm_inst_by_bucket,
+		"visibleMeshesByBucket": mesh_by_bucket,
+		"cottageGlbVisible": w.cottage_glb_root.is_visible_in_tree() if (w.cottage_glb_root != null and is_instance_valid(w.cottage_glb_root)) else null,
+		"outdoorsA8Visible": w.cottage_outdoors_node.is_visible_in_tree() if (w.cottage_outdoors_node != null and is_instance_valid(w.cottage_outdoors_node)) else null,
+		"boatVisible": boat_node.is_visible_in_tree() if (boat_node != null and is_instance_valid(boat_node)) else null,
+		"g25Visible": w.reef_g25_life.is_visible_in_tree() if (w.get("reef_g25_life") != null and is_instance_valid(w.get("reef_g25_life"))) else null,
+		"g26Visible": w.reef_g26_habitat.is_visible_in_tree() if (w.get("reef_g26_habitat") != null and is_instance_valid(w.get("reef_g26_habitat"))) else null,
+		"a02Visible": w.sea_art_a02.is_visible_in_tree() if (w.get("sea_art_a02") != null and is_instance_valid(w.get("sea_art_a02"))) else null,
+		"energySubmergedCull": bool(w.get("_energy_submerged_cull")),
+		"energyFarTownCull": bool(w.get("_energy_far_town_cull")),
+	}
+
+
+func _ground_height_at(x: float, z: float, fallback_y: float = 5.0) -> float:
+	var space: PhysicsDirectSpaceState3D = pilot.get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, 40.0, z), Vector3(x, -20.0, z))
+	q.exclude = [pilot.get_rid()]
+	var hit: Dictionary = space.intersect_ray(q)
+	if not hit.is_empty():
+		return float((hit["position"] as Vector3).y)
+	return fallback_y
+
+
+func _run_s2a_audit_ab() -> void:
+	var manifest := _audit_runtime_manifest()
+
+	# 1) E02 Underwater Reef (same fixed camera, 20s controlled window)
+	await _setup_underwater_reef_idle()
+	var uw_still := "e02_underwater_audit_%s.jpg" % s2a_tag
+	await _save_s2a_still(uw_still)
+	var uw_audit := _audit_active_scene_state()
+	var uw_eco := _audit_ecology_and_multimeshes()
+	var uw_res := await _sample_window_s2a("audit_e02_uw_%s" % s2a_tag, 20.0, false)
+
+	# 2) Waterline visibility transition check: underwater -> surface -> shore -> underwater
+	var wl_transitions: Array = []
+	# 2a) Deep underwater (currently here)
+	wl_transitions.append({
+		"step": "deep_underwater",
+		"playerPos": uw_audit["playerPos"],
+		"submerged": uw_audit["submerged"],
+		"cottageGlbVisible": uw_eco["cottageGlbVisible"],
+		"outdoorsA8Visible": uw_eco["outdoorsA8Visible"],
+		"boatVisible": uw_eco["boatVisible"],
+		"g25Visible": uw_eco["g25Visible"],
+		"g26Visible": uw_eco["g26Visible"],
+		"a02Visible": uw_eco["a02Visible"],
+		"energySubmergedCull": uw_eco["energySubmergedCull"],
+	})
+	# 2b) Surface float
+	await _setup_surface_float_idle()
+	await _save_s2a_still("e03_surface_float_audit_%s.jpg" % s2a_tag)
+	var surf_audit := _audit_active_scene_state()
+	var surf_eco := _audit_ecology_and_multimeshes()
+	var surf_res := await _sample_window_s2a("audit_e03_float_%s" % s2a_tag, 20.0, false)
+	wl_transitions.append({
+		"step": "surface_float",
+		"playerPos": surf_audit["playerPos"],
+		"submerged": surf_audit["submerged"],
+		"cottageGlbVisible": surf_eco["cottageGlbVisible"],
+		"outdoorsA8Visible": surf_eco["outdoorsA8Visible"],
+		"boatVisible": surf_eco["boatVisible"],
+		"g25Visible": surf_eco["g25Visible"],
+		"g26Visible": surf_eco["g26Visible"],
+		"a02Visible": surf_eco["a02Visible"],
+		"energySubmergedCull": surf_eco["energySubmergedCull"],
+	})
+	# 2c) Shore dry land
+	var shore_y := _ground_height_at(3.5, 9.0, 2.2)
+	_aim_at(Vector3(3.5, shore_y + 1.65, 9.0), Vector3(24.0, 0.5, 4.0))
+	await _pause(1.2)
+	var shore_audit := _audit_active_scene_state()
+	var shore_eco := _audit_ecology_and_multimeshes()
+	wl_transitions.append({
+		"step": "shore_land",
+		"playerPos": shore_audit["playerPos"],
+		"submerged": shore_audit["submerged"],
+		"cottageGlbVisible": shore_eco["cottageGlbVisible"],
+		"outdoorsA8Visible": shore_eco["outdoorsA8Visible"],
+		"boatVisible": shore_eco["boatVisible"],
+		"energySubmergedCull": shore_eco["energySubmergedCull"],
+	})
+
+	# 3) E01 Rain-Night Cottage (20s controlled window; NO public screenshot because trial cat may be inside!)
+	await _setup_rain_night_cottage()
+	var rain_audit := _audit_active_scene_state()
+	var rain_eco := _audit_ecology_and_multimeshes()
+	var rain_res := await _sample_window_s2a("audit_e01_rain_%s" % s2a_tag, 20.0, true)
+
+	# 4) Item 3: REAL GROUND Nighttime Saltwind Town light & shadow restoration check!
+	# Stay in weather == "night" and place player on raycasted real ground next to tide_hall & north grocery/cafe!
+	var night_town_checks: Array = []
+	# 4a) Cottage night baseline
+	night_town_checks.append({
+		"location": "cottage_interior_night",
+		"playerPos": rain_audit["playerPos"],
+		"submerged": rain_audit["submerged"],
+		"visibleLightsCount": rain_audit["visibleLightsCount"],
+		"activeShadowLightsCount": rain_audit["activeShadowLightsCount"],
+		"activeShadowLights": rain_audit["activeShadowLights"],
+		"energyFarTownCull": rain_eco["energyFarTownCull"],
+	})
+	# 4b) Saltwind Town Tide Hall entrance (real ground raycast)
+	var th_y := _ground_height_at(-27.8, -187.0, 6.0)
+	_aim_at(Vector3(-27.8, th_y + 1.65, -187.0), Vector3(-24.0, th_y + 1.6, -193.0))
+	await _pause(1.5)
+	var th_audit := _audit_active_scene_state()
+	var th_eco := _audit_ecology_and_multimeshes()
+	night_town_checks.append({
+		"location": "saltwind_tide_hall_ground_night",
+		"groundRaycastY": snapped(th_y, 0.02),
+		"playerPos": th_audit["playerPos"],
+		"submerged": th_audit["submerged"],
+		"onFloor": pilot.is_on_floor(),
+		"visibleLightsCount": th_audit["visibleLightsCount"],
+		"activeShadowLightsCount": th_audit["activeShadowLightsCount"],
+		"activeShadowLights": th_audit["activeShadowLights"],
+		"visibleMeshesCoastalTown": int(th_eco["visibleMeshesByBucket"].get("coastal_town", 0)),
+		"energyFarTownCull": th_eco["energyFarTownCull"],
+	})
+	# 4c) Saltwind North Court (near relocated grocery / cafe on real ground)
+	var gr_y := _ground_height_at(-26.6, -213.8, 6.0)
+	_aim_at(Vector3(-26.6, gr_y + 1.65, -213.8), Vector3(-20.0, gr_y + 1.6, -210.0))
+	await _pause(1.5)
+	var gr_audit := _audit_active_scene_state()
+	var gr_eco := _audit_ecology_and_multimeshes()
+	night_town_checks.append({
+		"location": "saltwind_north_grocery_ground_night",
+		"groundRaycastY": snapped(gr_y, 0.02),
+		"playerPos": gr_audit["playerPos"],
+		"submerged": gr_audit["submerged"],
+		"onFloor": pilot.is_on_floor(),
+		"visibleLightsCount": gr_audit["visibleLightsCount"],
+		"activeShadowLightsCount": gr_audit["activeShadowLightsCount"],
+		"activeShadowLights": gr_audit["activeShadowLights"],
+		"visibleMeshesCoastalTown": int(gr_eco["visibleMeshesByBucket"].get("coastal_town", 0)),
+		"energyFarTownCull": gr_eco["energyFarTownCull"],
+	})
+	# 4d) Return to Cottage interior night and verify cottage lights restore + town lights re-cull
+	_aim_at(Vector3(-6.2, 4.28, -1.3), Vector3(-3.6, 3.3, -3.6))
+	await _pause(1.5)
+	var ret_audit := _audit_active_scene_state()
+	var ret_eco := _audit_ecology_and_multimeshes()
+	night_town_checks.append({
+		"location": "return_cottage_interior_night",
+		"playerPos": ret_audit["playerPos"],
+		"submerged": ret_audit["submerged"],
+		"visibleLightsCount": ret_audit["visibleLightsCount"],
+		"activeShadowLightsCount": ret_audit["activeShadowLightsCount"],
+		"activeShadowLights": ret_audit["activeShadowLights"],
+		"energyFarTownCull": ret_eco["energyFarTownCull"],
+	})
+
+	_write_s2a_json("s2a_audit_ab_%s.json" % s2a_tag, {
+		"tag": s2a_tag,
+		"runtimeManifest": manifest,
+		"e02Underwater20s": uw_res,
+		"e02UnderwaterAudit": uw_audit,
+		"e02UnderwaterEcology": uw_eco,
+		"e03SurfaceFloat20s": surf_res,
+		"e03SurfaceFloatAudit": surf_audit,
+		"e03SurfaceFloatEcology": surf_eco,
+		"e01RainNight20s": rain_res,
+		"e01RainNightAudit": rain_audit,
+		"e01RainNightEcology": rain_eco,
+		"waterlineTransitions": wl_transitions,
+		"nightTownRestorationChecks": night_town_checks,
 	})

@@ -39,26 +39,52 @@
       "thermalAbortLiveResponse": {"pass": true, "stoppedAfterSec": 0.0, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json"}
     },
     "e02Underwater10m": {
-      "pre": {"earlyFps": 59.84, "lateFps": 59.62, "p95RangeMs": "17.29-22.71", "maxMs": 1015.4, "gt100ms": 4, "ge1s": 1, "drawCallsM10": 493, "drawCallsPeak": 1769, "trisM10": 1630842, "vramMiB": 2325.4, "lateCpuPct": 42.67, "lateSystemLoadApiW": 25.84, "lateBatteryDischargeW": 9.03, "powerModes": ["AC_FULL"], "firstFairSec": 297.9, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json"},
-      "post": {"earlyFps": 59.98, "lateFps": 59.96, "fpsDecayPct": 0.0, "p95RangeMs": "17.58-18.54", "maxMs": 90.1, "gt100ms": 0, "ge1s": 0, "drawCallsM10": 46, "trisM10": 181792, "vramMiB": 2123.8, "lateCpuPct": 36.34, "lateSystemLoadApiW": 22.56, "lateBatteryDischargeW": 5.32, "powerModes": ["AC_FULL", "AC_CHARGING"], "firstFairSec": 111.1, "exitThermalState": "nominal", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json"},
-      "honestNote": "Draw calls -90.0%, tris -88.8%, late systemLoadApiW -3.28 W (-12.7%), 0 spikes >100ms; remaining ~22 W at 46 dc proves fullscreen shading/SDFGI/FSR2/main-loop baseline still induces fair thermal state on fanless M4 Air at 60 FPS."
+      "pre": {"nodeCount": 3879, "earlyFps": 59.84, "lateFps": 59.62, "p95RangeMs": "17.29-22.71", "maxMs": 1015.4, "gt100ms": 4, "ge1s": 1, "drawCallsM10": 493, "drawCallsPeak": 1769, "trisM10": 1630842, "vramMiB": 2325.4, "lateCpuPct": 42.67, "lateSystemLoadApiW": 25.84, "lateBatteryDischargeW": 9.03, "powerModes": ["AC_FULL"], "firstFairSec": 297.9, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json"},
+      "postFullStack": {"nodeCount": 3879, "upsamplingScale": 0.77, "visibleEcologyMultiMeshes": "68/68 (827 inst)", "earlyFps": 59.2, "lateFps": 51.62, "fpsDecayPct": 12.8, "p95RangeMs": "18.16-24.66", "p95Exceeding23_012ms": {"M05": 23.36, "M09": 23.48, "M10": 24.66}, "maxMs": 116.5, "gt100ms": 2, "ge1s": 0, "drawCallsRange": "360-407", "drawCallsM10": 382, "trisM10": 1106275, "vramMiB": 2305.3, "lateCpuPct": 32.68, "lateSystemLoadApiW": 22.45, "lateBatteryChargeW": 3.02, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "firstFairSec": 96.0, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json"},
+      "remainingHeatCause": "NOT_FULLY_PROVEN (GPU_TIME=NOT_AVAILABLE)"
     },
     "e03SurfaceFloat45s": {
-      "pre": {"fps": 59.98, "p95Ms": 17.64, "maxMs": 24.49, "drawCalls": 447, "tris": 1276633, "vramMiB": 2324.3, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json"},
-      "post": {"fps": 60.02, "p95Ms": 17.37, "maxMs": 20.09, "drawCalls": 56, "tris": 320195, "vramMiB": 2123.8, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json"}
+      "pre": {"nodeCount": 3879, "fps": 59.98, "p95Ms": 17.64, "maxMs": 24.49, "drawCalls": 447, "tris": 1276633, "vramMiB": 2324.3, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json"},
+      "postFullStack": {"nodeCount": 3879, "upsamplingScale": 0.77, "fps": 60.0, "p95Ms": 17.38, "maxMs": 20.1, "drawCalls": 448, "tris": 1264788, "vramMiB": 2321.2, "note": "Surface float intentionally unculled to preserve visible cottage/coast/town skyline", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json"}
     },
     "e01RainNight10m": {
-      "pre": {"earlyFps": 54.06, "lateFps": 51.4, "p95M10Ms": 21.77, "maxMs": 1039.6, "ge1s": 3, "drawCalls": 1407, "tris": 3107831, "vramMiB": 2362.5, "powerModes": ["LEGACY_V1_AC_FULL"]},
-      "post": {"earlyFps": 59.02, "lateFps": 47.94, "p95RangeMs": "18.17-23.02", "p95M10Ms": 22.94, "maxMs": 75.0, "gt100ms": 0, "ge1s": 0, "drawCalls": 943, "tris": 1978732, "vramMiB": 2150.3, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "localOnlyStill": "handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json"}
+      "pre": {"nodeCount": 3583, "earlyFps": 54.06, "lateFps": 51.4, "p95M10Ms": 21.77, "maxMs": 1039.6, "ge1s": 3, "drawCalls": 1407, "tris": 3107831, "vramMiB": 2362.5, "powerModes": ["LEGACY_V1_AC_FULL"]},
+      "postFullStack": {"nodeCount": 3583, "upsamplingScale": 0.77, "earlyFps": 56.8, "lateFps": 51.16, "p95M01toM09Ms": "17.67-22.68", "p95M10Ms": 24.13, "priorInvalidG18RunNote": "prior c9c35a7e G18-native run had M07 P95=23.025ms (superseded)", "maxMs": 114.3, "gt100ms": 4, "ge1s": 0, "drawCalls": 1089, "tris": 2261567, "vramMiB": 2321.6, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "localOnlyStill": "handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json"}
     },
-    "e04TransitionsAndRollback": {
-      "post30sFps": 59.6,
-      "post30sP95Ms": 19.11,
-      "postRainNightShadowLights": 5,
-      "rollbackRainNightShadowLights": 10,
-      "townMeshesRestoredPostVsRollback": "966/966",
-      "evidencePost": "handoff/evidence/te-ocean-energy-01/s2a/e04_transitions_post.json",
-      "evidenceRollback": "handoff/evidence/te-ocean-energy-01/s2a/e04_transitions_rollback.json"
+    "controlledFullStackAuditAB": {
+      "discrepancyRootCause": "Prior c9c35a7e POST omitted chained --g20-coast..--g29 flags and passed --fsr2 0.77 instead of --upsampling fsr2-77, silently booting G18 native 1080p (nodeCount=2051). Zero production ecology mis-culling in ef70b8f9.",
+      "nodeCountAllThreeRuns": 3879,
+      "upsamplingScaleAllThreeRuns": 0.77,
+      "e02Underwater20s": {
+        "onCap60": {"fps": 60.04, "p95Ms": 17.73, "dc": 383, "tris": 1103131, "visMeshes": 709, "visMultiMeshes": 68, "visMultiMeshInst": 827, "vramMiB": 2321.4},
+        "offCap60": {"fps": 59.94, "p95Ms": 17.84, "dc": 486, "tris": 1433353, "visMeshes": 1748, "visMultiMeshes": 81, "visMultiMeshInst": 3013, "vramMiB": 2324.6},
+        "offRaw": {"fps": 59.4, "p95Ms": 18.06, "dc": 486, "tris": 1434476, "vramMiB": 2324.6},
+        "ecologyMultiMeshesPreserved100Pct": {"coast_stream": "50/359", "g25_sea_life": "1/20", "g26_reef_habitat": "5/58", "sea_art_a02": "12/390"},
+        "culledLandMultiMeshesOnly": {"cottage_outdoors": "12/1587->0", "coastal_town": "1/599->0"}
+      },
+      "e01RainNight20s": {
+        "onCap60": {"fps": 59.84, "p95Ms": 17.82, "shadowLights": 5, "dc": 1087, "tris": 2151999, "vramMiB": 2349.9},
+        "offCap60": {"fps": 55.94, "p95Ms": 19.21, "shadowLights": 11, "dc": 1407, "tris": 3107831, "vramMiB": 2366.1},
+        "offRaw": {"fps": 50.7, "p95Ms": 22.26, "shadowLights": 11, "dc": 1407, "tris": 3107831, "vramMiB": 2366.1}
+      },
+      "nightTownRealGroundRestoration": {
+        "tideHallPos": [-27.8, 8.34, -187.0],
+        "tideHallOnFloor": true,
+        "tideHallSubmerged": false,
+        "tideHallShadowRestored": ["WorldSun", "HearthFireLight", "tide_station_ceiling"],
+        "northGroceryPos": [-26.6, 7.32, -213.8],
+        "northGroceryOnFloor": true,
+        "northGrocerySubmerged": false,
+        "northGroceryShadowRestoredCount": 7,
+        "townMeshesRestored": "130/130",
+        "waterlineTransitionsPass": true,
+        "note": "HearthFireLight managed separately from fixed_lights stays on at far town (non-blocking existing behavior); zero production edits."
+      },
+      "evidence": [
+        "handoff/evidence/te-ocean-energy-01/s2a/s2a_audit_ab_on_cap60.json",
+        "handoff/evidence/te-ocean-energy-01/s2a/s2a_audit_ab_off_cap60.json",
+        "handoff/evidence/te-ocean-energy-01/s2a/s2a_audit_ab_off_raw.json"
+      ]
     }
   },
   "teOceanEnergy01S1": {

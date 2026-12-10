@@ -273,10 +273,65 @@
 
 | 门禁 | S2-A 状态 |
 |---|---|
-| **`DEV_GATE`** | **`PASS`（S2-A 有界生产优化与同条件验证完成；持续热压改善诚实记 `PARTIAL`）** |
+| **`DEV_GATE`** | **`PASS`（S2-A 有界生产优化与真全栈定向补正完成；持续热压改善诚实记 `PARTIAL`）** |
 | **`QA_LEVEL`** | **`L2`（共享灯影与可见性调度风险约束；本轮不自行开启独立 QA，由总控外审决定是否提前定向 QA；S2 整体海洋接入后按 `L3`）** |
 | **`QA_STATUS`** | **`NOT_RUN / DEFERRED_TO_EXTERNAL_REVIEW`** |
 | **`ENGINEERING_GATE`** | **`READY_FOR_REVIEW`** |
 | **`PRODUCT_GATE`** | **`HOLD`（待负责人主观试玩签收与 S2-B 审批）** |
 | **`PRODUCTION_GATE`** | **`HOLD`（不切换默认 G18、不启动 S2-B / CORE-01 / G31 / 商业发行）** |
 | **`WORKSPACE_GATE`** | **`PASS`（唯一正式树 `HS09-TE-G20`、`WORKTREES=3`、零新副本、临时文件与进程已清空）** |
+
+---
+
+## 10. S2-A 研发总控初步外审 · 定向证据补正（零生产源码修改，锁定 `ef70b8f9`）
+
+本节直接回应总控外审 5 项疑点，**未修改 `godot/` 任何生产源码**（`git diff ef70b8f960ea5615e7bbb8f8bc20ba4b13becaf2 -- godot/ == 0` 行），在 `tools/godot/ocean_energy_s1/s2a_energy_runner.gd` 增补 `_audit_runtime_manifest()`、生态/MultiMesh 分桶统计、`--s2a-force-cap` 控制帧率上限、真实地面夜间远镇灯影恢复与水线显隐过渡检查，并废止/替换上轮 `c9c35a7e` 中失准的 POST 持续数据。
+
+### 10.1 疑点 1 根因核查：`nodeCount 3879→2051` 为测试命令漏参（零生产生态误剔除）
+
+- **查明根因**：`godot/scripts/main.gd:170-191` 中 `--g20-coast` 至 `--g30-cat-companion` 逐级串联，且 FSR2 标志为 `--upsampling fsr2-77`。上轮 `c9c35a7e` 的 POST 启动命令误只传 `--g30-cat-companion --g12-space --quality medium --fsr2 0.77`，导致全部 `g20..g30` 标志求值为 `false`、`upsamplingEnabled = false`，实际静默启动了 **G18 默认世界原生 1080p**（从而 `nodeCount = 2,013–2,051`、无 G25/G26/A02 生态 MultiMesh、`playerPos.y = -3.60`、且 `z = -205` 处无 G23-R01 镇区地面致 E04 跌落水中 `Y = -10.98`）。上轮 9.1–9.2 中基于该失准 POST 跑出的 `-90% DC` / `-88.8% tris` / `46 DC` / `943 DC` 全部作废，以本节真全栈实测数据为唯一权威口径。
+- **零生态误剔除实证（真全栈 `nodeCount = 3,879`，同机位 `playerPos = [24.38, -2.64, 4.16]`）**：
+  - `ON_CAP60` vs `OFF_CAP60` vs `OFF_RAW` 全部保持 `nodeCount = 3,879`、`upsamplingEnabled = true (0.77)`、`g20..g30 = true`。
+  - 水下可见 MultiMesh 分桶逐项一致：**`coast_stream: 50 (359 inst)`、`g25_sea_life: 1 (20 inst)`、`g26_reef_habitat: 5 (58 inst)`、`sea_art_a02: 12 (390 inst)`**——**68/68 水下生态 MultiMesh（827 实例）与 `CoastalBoat`（6 网格）100% 完整保留，零误剔除**；仅精确隐藏 13 个水下完全不可见的陆上/远镇 MultiMesh（`cottage_outdoors: 12 / 1,587 inst → 0`、`coastal_town: 1 / 599 inst → 0`）。
+  - 同机位真全栈 ON vs OFF 视觉对照：[e02_underwater_audit_on_cap60.jpg](screenshots/te-ocean-energy-01/s2a/e02_underwater_audit_on_cap60.jpg) vs [e02_underwater_audit_off_cap60.jpg](screenshots/te-ocean-energy-01/s2a/e02_underwater_audit_off_cap60.jpg)（泥蟹、扇贝、海草、珊瑚、蓝吊、焦散与水下局部太阳影一致）。
+
+### 10.2 疑点 2 补测：锁定源码 `ef70b8f9` 真全栈 ON vs OFF 控变量对照（20 s 精确剥离 `max_fps`）
+
+全部三组使用**完全一致**的完整启动参数（`--world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion`）、相同隔离存档 `/tmp/s2a_audit_slot.json` 与同机位，通过 `OFF_CAP60`（`--no-s2a-energy-opt --s2a-force-cap 60`）严格控制 `max_fps = 60` 变量：
+
+| 场景（20 s，真全栈 `nodeCount = 3,879`，FSR2 0.77） | 条件 | `max_fps` | Avg FPS | P50 / P95 / Max (ms) | `cpuRender` (ms) | 投影灯 | Draw Calls | Triangles | 可见网格 / MultiMesh (实例) | VRAM (MiB) |
+|---|---|---:|---:|---|---:|---:|---:|---:|---|---:|
+| **E02 浅礁水下** | **`ON_CAP60`**（S2-A ON） | 60 | **60.04** | `16.68 / 17.73 / 18.33` | 0.791 | 1 | **383 (`-21.2%`)** | **1,103,131 (`-23.0%`)** | **709 / 68 (827)** | 2,321.4 |
+| **E02 浅礁水下** | **`OFF_CAP60`**（S2-A OFF，锁同 60） | 60 | 59.94 | `16.64 / 17.84 / 20.52` | 0.866 | 1 | 486 | 1,433,353 | 1,748 / 81 (3,013) | 2,324.6 |
+| **E02 浅礁水下** | **`OFF_RAW`**（S2-A OFF，原始无上限） | 0 | 59.40 | `16.73 / 18.06 / 25.30` | 0.932 | 1 | 486 | 1,434,476 | 1,745 / 81 (3,013) | 2,324.6 |
+| **E01 雨夜小屋** | **`ON_CAP60`**（S2-A ON） | 60 | **59.84 (`+3.90`)** | **`16.70 / 17.82` / 25.54** | 1.513 | **5** | **1,087 (`-22.7%`)** | **2,151,999 (`-30.8%`)** | **641 / 39 (4,820)** | 2,349.9 |
+| **E01 雨夜小屋** | **`OFF_CAP60`**（S2-A OFF，锁同 60） | 60 | 55.94 | `17.77 / 19.21 / 22.04` | 1.651 | 11 | 1,407 | 3,107,831 | 1,190 / 39 (4,820) | 2,366.1 |
+| **E01 雨夜小屋** | **`OFF_RAW`**（S2-A OFF，原始无上限） | 0 | 50.70 | `19.50 / 22.26 / 24.82` | 1.763 | 11 | 1,407 | 3,107,831 | 1,190 / 39 (4,820) | 2,366.1 |
+| **E03 海面漂浮** | **`ON_CAP60`** vs **`OFF_CAP60`** | 60 / 60 | 60.02 vs 59.82 | `17.76` vs `17.86` (P95) | 0.978 vs 0.901 | 1 / 1 | 413 vs 408 | 1.27M vs 1.27M | 1,740 vs 1,757 / 82 (3,041) | 2,321.4 vs 2,324.6 |
+
+- **原始证据**：[s2a_audit_ab_on_cap60.json](evidence/te-ocean-energy-01/s2a/s2a_audit_ab_on_cap60.json) · [s2a_audit_ab_off_cap60.json](evidence/te-ocean-energy-01/s2a/s2a_audit_ab_off_cap60.json) · [s2a_audit_ab_off_raw.json](evidence/te-ocean-energy-01/s2a/s2a_audit_ab_off_raw.json)。
+
+### 10.3 疑点 3 补测：真实地面夜间远镇灯影恢复与水线显隐过渡（均在 `ON_CAP60` 真全栈验证）
+
+- **夜间真实地面远镇灯影恢复（全部 `weather == "night"`、`submerged == false`、`onFloor == true`）**：
+  1. `cottage_interior_night` `[-6.2, 2.68, -1.3]`：`farCull=True`，`visL=11 / shdL=5`（`WorldSun`, `HearthFireLight`, `cottage_dining`, `cottage_porch`, `cottage_reading`），6 盏远镇阴影灯全部关闭。
+  2. `saltwind_tide_hall_ground_night` `[-27.8, 8.34, -187.0]`（`submerged=False, onFloor=True`）：`farCull=False`，镇区网格恢复 **`130/130`**，`visL=6 / shdL=3`（`WorldSun`, `HearthFireLight`, **`tide_station_ceiling`** 灯光与阴影精确恢复）。
+  3. `saltwind_north_grocery_ground_night` `[-26.6, 7.32, -213.8]`（`submerged=False, onFloor=True`）：`farCull=False`，镇区网格 **`130/130`**，`visL=8 / shdL=7`（`WorldSun`, `HearthFireLight`, **`@OmniLight3D@378/379/485/486/487` 全部 5 盏北坊杂货铺/咖啡馆吊灯阴影精确恢复**，远距小屋 `cottage_dining/porch/reading` 自动关闭）。*如实附注：`HearthFireLight` 独立于 `fixed_lights` 管理，故在远镇仍保持开启，属非阻断既有行为，未改生产码。*
+  4. `return_cottage_interior_night` `[-6.2, 2.68, -1.3]`：`farCull=True`，精确恢复 5 盏小屋阴影灯，远镇灯影重新关闭。
+- **水线显隐过渡（`ON_CAP60`）**：`deep_underwater [24.38, -2.64, 4.16]`（`energySubmergedCull=True`, `cottageGlbVisible=False`, `outdoorsA8Visible=False`, `boatVisible=True`, `a02Visible=True`）→ `surface_float [24.0, -0.4, 4.0]`（`energySubmergedCull=False`, `cottageGlbVisible=True`, `outdoorsA8Visible=True`, `boatVisible=True`, `a02Visible=True`）→ `shore_land [3.5, 0.1, 9.0]`（全部 `True`），切换完整无残留。*(说明：原 `e04_transitions_post/rollback.json` 为 G18 漏参产物，已由上述 `s2a_audit_ab_*.json` 取代。)*
+
+### 10.4 真全栈 10 分钟持续补测与疑点 4 测量口径更正（替换作废 G18 POST 持续数据）
+
+因上轮 POST 10 分钟 JSON 实跑 G18 原生而失效，已在锁定源码 `ef70b8f9` + **真全栈（`nodeCount = 3,879 / 3,583`, `upsampling = 0.77`）** + 精确 PID 绑定 `host_telemetry.py` 下补齐 E01 10 min、E02 10 min 与 E03 45 s POST：
+
+| 真全栈持续场景（`ef70b8f9`） | 时长 | `nodeCount` | 供电模式 / 热态 | Avg FPS（早→晚） | P95 范围 / Max (ms) | `>50 / >100 / >=1s` | Draw Calls / Tris | VRAM (MiB) | 末段 CPU% / OS API `systemLoadApiW`（口径） | 原始证据 |
+|---|---:|---:|---|---|---|---|---|---|---|---|
+| **E01 雨夜 POST（真全栈）** | 10 min | **3,583**（= S1 PRE） | `AC_CHARGING`（含 `+2.6–5.7 W` 充电热）/ `nominal→fair` (M01) | `56.80 → 51.16`（M01 `59.68`，全 10m `>=49.72`） | M01–09 `17.67–22.68`；**M10 `24.13`** / `114.3` | `18 / 4 / 0`（PRE `>=1s`: `3`） | **`1,089 (-22.6%) / 2.26M (-27.2%)`** | **2,321.6 MiB**（M02–10 零增长） | `39.8%` / `22.34 W`（**`NOT_COMPARABLE`** vs S1 `AC_FULL`） | [e01_post.json](evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json) · [host](evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post_host.json) |
+| **E02 水下 POST（真全栈）** | 10 min | **3,879**（= PRE） | `AC_CHARGING`（含 `+2.8–3.7 W` 充电热）/ `nominal→fair` (96.0s) | `59.20 → 51.62`（全 10m `>=48.76`） | M01–04/06–08 `18.16–22.54`；**M05 `23.36` / M09 `23.48` / M10 `24.66`** / `116.5` | `9 / 2 / 0`（PRE `19 / 4 / 1`） | **`360–407` / `1.09–1.12M`**（68/68 生态 MultiMesh） | **2,305.3 MiB**（M02–10 零增长） | `32.7%` / `22.45 W`（**仅观察值 / `NOT_COMPARABLE`** vs PRE `AC_FULL` `25.84 W`） | [e02_post.json](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json) · [host](evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post_host.json) · [实拍](screenshots/te-ocean-energy-01/s2a/e02_underwater_post.jpg) |
+| **E03 海面漂浮 POST（真全栈）** | 45 s | **3,879**（= PRE） | `AC_CHARGING` / `nominal` | **60.00** | `17.38` / `20.1` | `0 / 0 / 0` | `448 / 1.26M`（设计不剔除） | **2,321.2 MiB** | `41.9%` / `28.53 W`（观察值） | [e03_post.json](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json) · [host](evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post_host.json) · [实拍](screenshots/te-ocean-energy-01/s2a/e03_surface_float_post.jpg) |
+
+- **严格口径更正（回应疑点 4）**：
+  1. **撤销“严格同条件节能 12.7%”表述**：PRE 为 `AC_FULL` 而 POST 处于 `AC_CHARGING`（叠加 `+2.6–5.7 W` 电池充电热），`systemLoadApiW`（`25.84 W → 22.45 W`）存在供电模式差异，**仅为观察值（`NOT_COMPARABLE`）**。
+  2. **撤销“已证实剩余热负载源于全屏着色/GI/FSR2”断言**：在 Godot 4.7.2 Metal 缺少硬件 GPU 计时器（`GPU_TIME = NOT_AVAILABLE`）且未做全屏/GI/FSR2 持续功耗对照的情况下，**剩余持续热负载根因尚未充分证实（`REMAINING_HEAT_CAUSE_UNPROVEN`）**。
+  3. **如实保留全部 P95 超线点**：本次真全栈 `AC_CHARGING` 持续测试中如实保留 E01 M10 `24.13 ms` 与 E02 M05/M09/M10 `23.36 / 23.48 / 24.66 ms`（并保留上轮作废 G18 样本曾出现 M07 `23.025 ms` 的审计记录）；VRAM 统一使用 **`MiB`**；所有含 G30 试用猫的雨夜截屏严格留存于本地私有目录 `handoff/g30_trial_evidence/`，零进入公开仓。
+  4. **对 S2-B 余量的修正估计**：真全栈下 S2-A 在浅礁水下实际净回收约 **~103 Draw Calls（`-21.2%`）与 ~330k 三角面（`-23.0%`）**，在雨夜小屋净回收约 **~320 Draw Calls（`-22.7%`）、~956k 三角面（`-30.8%`）与 `+3.90 FPS`**；持续 10 min 在 `AC_CHARGING` 下仍出现 `fair` 与尾段 P95 轻微越过 `23.012 ms`，S2-B 接入新海洋须严格控制新增开销并在 `AC_FULL` 同供电条件下由独立 L3 QA 复验。
