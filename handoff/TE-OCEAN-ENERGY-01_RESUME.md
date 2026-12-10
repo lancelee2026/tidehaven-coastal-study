@@ -478,3 +478,49 @@ RUNNER="$PWD/tools/godot/ocean_energy_s1/s2b_ocean_runner.gd"
 bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner "$RUNNER" -- --s2b-mode r01-audit --s2b-tag verify --s2b-require-ocean
 bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner "$RUNNER" -- --s2b-mode b1-b2-short --s2b-tag verify_perf --s2b-require-ocean
 ```
+
+---
+
+## 13. TE-OCEAN-ENERGY-01 · S2 最终联合独立 L3 QA 报告（零生产改码验证 `18f06735`）
+
+### 13.1 六项门禁、工作区与固定检查点
+
+| 门禁 / 字段 | 结论 |
+|---|---|
+| `DEV_GATE` | **`PASS`**（继承开发锁定生产源码 `18f0673549c76159bc0996bb7adc2266c89b1c71`） |
+| `QA_LEVEL` | **`L3`**（S2-A / S2-B / S2-B-R01 联合独立 QA） |
+| `QA_STATUS` | **`PARTIAL_PASS`**（QA-0/A/B/C 全部工程门禁通过、零 P0/当前阻断 P1；因 GPU FFT 零读回设计、全局 `depth_draw_always` 回退边界、E02 5 次间歇 `>50ms` 帧与 `+8.1 MiB` M05 阶跃及历史未关闭项诚实标 `PARTIAL_PASS`） |
+| `ENGINEERING_GATE` | **`READY_TO_ADVANCE`**（建议技术 PARTIAL 收口，尽快交还 `CORE-01` 主线） |
+| `PRODUCT_GATE` | **`HOLD`**（负责人主观音画、海洋 8/10 目标及人工试玩保持 `NOT_RUN`） |
+| `PRODUCTION_GATE` | **`HOLD`**（保持 G18 默认，不切换入口，不发行；GTM P0 `G30-GTM-COMMERCIAL-CAT-LICENSE` 保留） |
+| `WORKSPACE_GATE` | **`PASS`**（唯一正式树 `HS09-TE-G20`，`WORKTREES = 3`，`SRC_DIFF_LINES = 0`，零新建 worktree，零试用猫资产/截图公开） |
+
+- **锁定生产源码 SHA（QA 零改码）**：`18f0673549c76159bc0996bb7adc2266c89b1c71`（`git diff 18f06735 -- godot/` = `0` 行）
+- **接管开发本地 HEAD / 公开快照**：`23b902aa8cc3ceab246246892885551d9ff3df12` / `1dc3ab649d96c023b221284ffa2802f3c36a46cb`
+- **文档治理增量**：已在 [PRODUCT_NORTH_STAR.md](../docs/PRODUCT_NORTH_STAR.md) 增量合并负责人确认的三大核心玩法支柱（自由休闲养猫与装点私人小屋；赶海/浮潜获取物产并换物资；故事情节与居民关系；沿用自愿循环与无强制签到/饥饿惩罚）。
+
+### 13.2 QA-0 / QA-A / QA-B 独立实测结果
+
+- **QA-0 环境与 Manifest**：全部测试均通过唯一规范启动器 `bash tools/godot/ocean_energy_s1/run_fullstack.sh` 启动，校验 `world=town`、完整 G12+G20–G30、S2-A ON、S2-B MIT FFT `128×128 / 2c / 30 Hz`、Forward+ Metal 4.0、`1920×1080` Medium `FSR2 0.77`（`1478×832`）、`maxFpsCap=60 / VSync=1` 及 `/tmp` 隔离存档槽；宿主供电 `AC_FULL`、启动前 `/tmp/check_thermal=0`（`nominal`）、`pmsetThermWarn=false`；屏亮/环境室温/GPU 渲染时间如实标 `NOT_AVAILABLE`。
+- **QA-A 真实原生输入核心闭环与跨进程恢复（PASS）**：
+  - **切片 A1（自行车通勤 + 冻结猫，[qa_a_commute.json](evidence/te-ocean-energy-01/s2-l3-qa/qa_a_commute.json)）**：院侧起点夹具后全程原生键位——`KEY_E` 上车（`true`）、`KEY_B` 响铃（`true`）、`KEY_W` 骑行 **`7.14 m`**、`KEY_SPACE` 制动、`KEY_E` 安全下车（`true`）并步行 `4.86 m`；冻结 G30 成熟猫完好（`catPresent=true, catMatureBodyActive=true, catClipCount=51`）。
+  - **切片 A2（岸线滞回 + 真实登艇航海/潜捕/水肺/回同船/货仓/F5，[qa_a_sea_loop.json](evidence/te-ocean-energy-01/s2-l3-qa/qa_a_sea_loop.json)）**：岸线原生 `W/S` 进出 `modes=[0,1,0]`（`transitionCount=2`，零抖动）；泊位起点后全程原生键位——`KEY_E` 登艇（`true`、`dryHullActive=true`）、`KEY_W` 驶出 **`34.76 m`** 至开放海 `(52.02, -0.02, -23.80)`（实测摇荡 `heaveRangeM = 0.372 m`，`-0.204..+0.168 m`，船舱全干见 [qa_v08_boat_offshore_day.jpg](screenshots/te-ocean-energy-01/s2-l3-qa/qa_v08_boat_offshore_day.jpg)）→ `KEY_E` 下水（`mode=1 SURFACE_SWIM`）→ `KEY_CTRL` 下潜至 `y=-1.66 m`（`waterNotice="潜游 · 空格上浮 · Ctrl 下潜 · N 水肺 · Y 面镜"`）→ `KEY_N` 水肺 ON（4.2 s 实测 `breathsSynced=1 / bubblesSpawned=152`）→ `KEY_Y` 面镜边 OFF→ON → `KEY_N` 切回自由潜 → `KEY_SPACE` 上浮 → 游回同船（`1.26→1.02 m`）→ `KEY_E` 再登同船（`true`）→ 货仓双向存取（`stow=1 / take=0 / persist=1`）→ `KEY_F5` 存盘（`true`）。
+  - **切片 A3（跨进程 `F9` 恢复，[qa_a_restore.json](evidence/te-ocean-energy-01/s2-l3-qa/qa_a_restore.json)）**：全新 Godot 进程原生 `KEY_F9` 加载 `/tmp/s2_l3_qa_save.json`，船位由泊位 `(17.26,-23.80)` 精准恢复至外海 `(52.04,-23.80)`（**`boatAnchorRestoreErrM = 0.00 m`**），货仓 `shell_scallop = 1` 完整还原（`crossProcessRestorePass = true`）。
+- **QA-B 波面、光学、调度、热稳态生命周期与回退（PASS，附诚实边界）**：
+  - **真实波面口径（[qa_b_waves_optics.json](evidence/te-ocean-energy-01/s2-l3-qa/qa_b_waves_optics.json)）**：CPU 基波自洽 `0.000 m / 0.000 s`；GPU FFT `displacement_map` 按零读回设计未开 `CAN_COPY_FROM`，诚实标 **`NOT_AVAILABLE_ZERO_READBACK_TEXTURE_BY_DESIGN`**（不以空数组或 0 冒充零误差）；代码推导着色器包络（`CODE_DERIVED_NOT_GPU_READBACK`）：岸线与 `dry_hull` `2.4 m` 内 `mask=0.0`，浅礁 `mask=0.002`，远海 `mask=1.0`（晴 `c0=0.24 / c1=0.10`，雨夜 `c0=0.3312 / c1=0.138`）；动态航行与水线实拍未见穿浪、干舱失效或岸线抖动。
+  - **光学、FFT 暂停恢复与夜间灯影**：俯视浅礁生态 `surfaceLookingDownReefEcologyVisible = true`（[qa_surface_reef_ecology_day.jpg](screenshots/te-ocean-energy-01/s2-l3-qa/qa_surface_reef_ecology_day.jpg)）；水下仰视 V05 晴天清晰自然（[qa_v05_upward_day.jpg](screenshots/te-ocean-energy-01/s2-l3-qa/qa_v05_upward_day.jpg)）；水线连续（[qa_v06_waterline_day.jpg](screenshots/te-ocean-energy-01/s2-l3-qa/qa_v06_waterline_day.jpg)）；深室内与远镇 FFT 均暂停（`dispatchDelta = 0`），返海窗立即恢复（`dispatchDelta = +36`）；真实地面夜间北坊杂货铺（`7` 影灯/`8` 灯）与潮讯站（`3` 影灯）均恢复，返屋恢复 `5` 影灯。
+  - **等价热稳态生命周期**：同热稳态岸边机位天气切换（`day→overcast→night→day`）`deltaNodes=0 / deltaResources=0 / deltaVram=-5.2 MiB`；2× 等价热稳态离返（岸→镇→岸 ×2）`deltaNodes=0 / deltaResources=0 / deltaLoadedChunks=0 / deltaVram=-0.1 MiB`；退出仍仅见历史既有 `7 Texture RID`（`ENG-12`），零新增泄漏。
+  - **回退（[qa_b_rollback.json](evidence/te-ocean-energy-01/s2-l3-qa/qa_b_rollback.json)）**：`--no-ocean-s2b` `functionalRollbackClean = true`、`saveSnapshotValid = true`（[qa_b_rollback_no_ocean_s2b_day.jpg](screenshots/te-ocean-energy-01/s2-l3-qa/qa_b_rollback_no_ocean_s2b_day.jpg)），明确披露 `globalDepthDrawAlwaysRetainedInShader = true`、`fullPixelIdenticalS2ARestoration = false`。
+
+### 13.3 QA-C 锁定 `18f06735` 正式持续与动态性能实测（4/4 PASS）
+
+环境：Apple M4 Air 16 GB（无风扇），macOS 27.2.1，Godot 4.7.2 Forward+ Metal，`1920×1080` Medium `FSR2 0.77`（`1478×832`），`VSync=1 / maxFpsCap=60`，供电全程 `AC_FULL`，两段 10 分钟前均确认 `/tmp/check_thermal=0 (nominal)` 且中间留 120 s 散热间隔；`GPU_TIME` / SoC 温度 / 屏亮 / 室温标 `NOT_AVAILABLE`：
+
+| 场景 | 时长 | Avg FPS（早→晚） | P50 (ms) | P95 (ms)（门禁） | Max / `>50` / `>100` / `>=1s` | Draw Calls | VRAM (MiB) | 真实 PID & 逐样 `thermalState` 遥测（`AC_FULL`） |
+|---|---:|---:|---:|---:|---|---:|---:|---|
+| **E01 雨夜小屋** | 10 min | **59.88 → 51.26** | 16.68 → 19.05 | **17.756 → 22.811**（`<=23.012` **10/10 PASS**） | `48.6 ms` / **`0` / `0` / `0`** | 1,089–1,092 | **2,359.0 → 2,359.0** (`+0.0`) | `n=121`，`firstFairSec=106.1 s`（0 serious/critical），`systemLoadApiW 24.02→20.87 W`，`CPU 54.5→47.2%`，[E01 JSON](evidence/te-ocean-energy-01/s2-l3-qa/e01_rain_night_10m_qa.json) · [Host](evidence/te-ocean-energy-01/s2-l3-qa/e01_rain_night_10m_qa_host.json) |
+| **E02 浅礁水下** | 10 min | **60.00 → 57.68** | 16.60 → 17.12 | **17.902 → 19.404**（`<=23.012` **10/10 PASS**） | `129.2 ms` / `5` / `2` / **`0`** | 361–407 | `2,342.7 → 2,350.8` (`+8.1` M05 后平稳) | `n=122`，`firstFairSec=121.2 s`（0 serious/critical），`systemLoadApiW` 末 10 均 `19.97 W`，`CPU 55.1→37.3%`，[E02 JSON](evidence/te-ocean-energy-01/s2-l3-qa/e02_underwater_10m_qa.json) · [Host](evidence/te-ocean-energy-01/s2-l3-qa/e02_underwater_10m_qa_host.json) |
+| **E03 海面漂浮** | 45 s | **56.36** | 17.73 | **18.930**（`<=23.012` **PASS**） | `22.06 ms` / **`0` / `0` / `0`** | 455 | 2,342.5 | `AC_FULL` `nominal`，[E03 JSON](evidence/te-ocean-energy-01/s2-l3-qa/e03_float_45s_qa.json) · [Host](evidence/te-ocean-energy-01/s2-l3-qa/e03_float_45s_qa_host.json) |
+| **E04 自然动态路线** | 30 s | **59.57** | 16.60 | **20.655**（`<=33.3` **PASS**） | `60.85 ms` / `1` / **`0` / `0`** | 177 | 2,343.4 | 原生键鼠 `x=4.84→80.22 m`，[E04 JSON](evidence/te-ocean-energy-01/s2-l3-qa/e04_route_30s_qa.json) · [Host](evidence/te-ocean-energy-01/s2-l3-qa/e04_route_30s_qa_host.json) |
+
+- **历史长帧与未关闭项诚实保留**：保留 S2-B 开发版 E01 首分 `1041.537 ms` 记录、`RENDER-JITTER-01`（P0 间歇未复现）、`PERF-THERMAL-01`（无风扇长时热舒适度 P1 计划态，本轮未做全引擎深度热归因）、`ENG-12`（退出 `7 Texture RID`）、`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0 发行阻断）及全部 `OP-01..OP-25` 品质待办；负责人主观海洋 `8/10` 签收仍 `NOT_RUN`。独立 QA 至此完成并停止，等待研发总控外审与负责人裁决（未启动 `CORE-01`、`PERF-THERMAL-01` 或 G31）。

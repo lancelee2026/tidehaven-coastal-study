@@ -1,0 +1,181 @@
+{
+  "e04Route30s": {
+    "avgFps": 59.57,
+    "counters": {
+      "drawCalls": 177,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3840,
+      "objectCount": 9579,
+      "primitives": 403142,
+      "renderObjects": 197,
+      "resourceCount": 2090,
+      "staticMemMiB": 296.2,
+      "texMemMiB": 47.9,
+      "vramMiB": 2343.4
+    },
+    "cpuRenderMs": {
+      "max": 4.433,
+      "mean": 0.883,
+      "n": 1792,
+      "p50": 0.797,
+      "p95": 1.374,
+      "p99": 1.536
+    },
+    "frameMs": {
+      "max": 60.85,
+      "mean": 16.787,
+      "n": 1791,
+      "p50": 16.603,
+      "p95": 20.655,
+      "p99": 22.437
+    },
+    "frames": 1791,
+    "longFramesGt100ms": 0,
+    "longFramesGt50ms": 1,
+    "seconds": 30.07,
+    "tag": "e04_route_30s_l3_qa"
+  },
+  "postAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 71.1,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      80.22,
+      -0.54,
+      0.98
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1732,
+    "visibleMultiMeshInstances": 2937,
+    "visibleMultiMeshes": 82
+  },
+  "preAudit": {
+    "activeShadowLights": [
+      {
+        "distToPlayerM": 20.7,
+        "energy": 2.03,
+        "name": "WorldSun",
+        "type": "DirectionalLight3D"
+      }
+    ],
+    "activeShadowLightsCount": 1,
+    "physicsProcessingNodes": 9,
+    "playerPos": [
+      4.84,
+      0.54,
+      2.96
+    ],
+    "processingNodes": 4,
+    "sdfgiEnabled": true,
+    "submerged": false,
+    "visibleLightsCount": 1,
+    "visibleMeshInstances": 1249,
+    "visibleMultiMeshInstances": 2518,
+    "visibleMultiMeshes": 38
+  },
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/s2_l3_qa_e04.json",
+      "--s2b-mode",
+      "e04-route-30s",
+      "--s2b-tag",
+      "l3_qa",
+      "--s2b-require-ocean"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/s2_l3_qa_e04.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "tag": "l3_qa"
+}

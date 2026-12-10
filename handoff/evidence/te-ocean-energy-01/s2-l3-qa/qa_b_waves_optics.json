@@ -1,0 +1,280 @@
+{
+  "fftPauseAndResume": {
+    "deepIndoorDispatchDelta": 0,
+    "deepIndoorPaused": true,
+    "farTownDispatchDelta": 0,
+    "farTownPaused": true,
+    "resumedAtSeaWindowNotPaused": true,
+    "resumedDispatchDelta": 36
+  },
+  "nightTownLightingRestoration": {
+    "cottageHearthEnabled": false,
+    "cottageRainNightShadowLights": 5,
+    "northGroceryShadowLights": 7,
+    "northGrocerySubmerged": false,
+    "northGroceryVisibleLights": 8,
+    "tideHallShadowLights": 3,
+    "tideHallSubmerged": false
+  },
+  "qaMode": "qa-b-waves-optics",
+  "runtimeManifest": {
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--g10-qa-slot",
+      "/tmp/s2_l3_qa_b.json",
+      "--qa-mode",
+      "qa-b-waves-optics",
+      "--s2b-require-ocean"
+    ],
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "/tmp/s2_l3_qa_b.json",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "surfaceLookingDownReefEcologyVisible": true,
+  "warmState2xAwayReturnLifecycle": {
+    "deltaLoadedChunksTrip2VsWarmBase": 0,
+    "deltaNodesTrip2VsWarmBase": 0,
+    "deltaResourcesTrip2VsWarmBase": 0,
+    "deltaVramMiBTrip2VsWarmBase": -0.1,
+    "trips": [
+      {
+        "counters": {
+          "drawCalls": 90,
+          "loadedCoastChunks": 0,
+          "nodeCount": 3755,
+          "objectCount": 9463,
+          "primitives": 234974,
+          "renderObjects": 102,
+          "resourceCount": 2134,
+          "staticMemMiB": 302.0,
+          "texMemMiB": 17592186040530.9,
+          "vramMiB": 2383.1
+        },
+        "label": "warm_baseline_shore"
+      },
+      {
+        "counters": {
+          "drawCalls": 130,
+          "loadedCoastChunks": 0,
+          "nodeCount": 3755,
+          "objectCount": 9463,
+          "primitives": 235750,
+          "renderObjects": 142,
+          "resourceCount": 2134,
+          "staticMemMiB": 302.0,
+          "texMemMiB": 17592186040530.9,
+          "vramMiB": 2383.0
+        },
+        "label": "warm_return_trip_1"
+      },
+      {
+        "counters": {
+          "drawCalls": 130,
+          "loadedCoastChunks": 0,
+          "nodeCount": 3755,
+          "objectCount": 9463,
+          "primitives": 235750,
+          "renderObjects": 142,
+          "resourceCount": 2134,
+          "staticMemMiB": 302.0,
+          "texMemMiB": 17592186040530.9,
+          "vramMiB": 2383.0
+        },
+        "label": "warm_return_trip_2"
+      }
+    ]
+  },
+  "warmStateWeatherLifecycle": {
+    "deltaNodes": 0,
+    "deltaResources": 0,
+    "deltaVramMiB": -5.2,
+    "post": {
+      "drawCalls": 126,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3755,
+      "objectCount": 9463,
+      "primitives": 235648,
+      "renderObjects": 138,
+      "resourceCount": 2134,
+      "staticMemMiB": 301.9,
+      "texMemMiB": 17592186040530.9,
+      "vramMiB": 2383.1
+    },
+    "pre": {
+      "drawCalls": 144,
+      "loadedCoastChunks": 0,
+      "nodeCount": 3755,
+      "objectCount": 9460,
+      "primitives": 236366,
+      "renderObjects": 182,
+      "resourceCount": 2134,
+      "staticMemMiB": 301.6,
+      "texMemMiB": 17592186042516.9,
+      "vramMiB": 2388.3
+    }
+  },
+  "waveAudit": {
+    "codeDerivedShaderEnvelopeDay": {
+      "berthBoatCenter": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 0.0,
+        "waterDepthM": 0.26,
+        "xz": [
+          17.26,
+          -23.8
+        ]
+      },
+      "boatEdge2_4m": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 0.0,
+        "waterDepthM": 0.4,
+        "xz": [
+          19.66,
+          -23.8
+        ]
+      },
+      "boatNear4_5m": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 0.0,
+        "waterDepthM": 0.52,
+        "xz": [
+          21.76,
+          -23.8
+        ]
+      },
+      "offshoreOpenSea": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 1.0,
+        "waterDepthM": 24.92,
+        "xz": [
+          95.0,
+          12.0
+        ]
+      },
+      "reefShallow": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 0.002,
+        "waterDepthM": 1.26,
+        "xz": [
+          24.0,
+          4.0
+        ]
+      },
+      "shorelineShallow": {
+        "c0DispScale": 0.24,
+        "c1DispScale": 0.1,
+        "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+        "gpuFftShaderMask": 0.0,
+        "waterDepthM": 0.34,
+        "xz": [
+          12.0,
+          2.0
+        ]
+      }
+    },
+    "codeDerivedShaderEnvelopeNight": {
+      "c0DispScale": 0.3312,
+      "c1DispScale": 0.138,
+      "derivationBasis": "CODE_DERIVED_NOT_GPU_READBACK",
+      "storm": 1.0,
+      "swell": 1.48
+    },
+    "cpuBaseWaveSelfConsistency": {
+      "clockDiffS": 0.0,
+      "maxContractVsBoatRawErrM": 0.0,
+      "maxContractVsReefClampedErrM": 0.0,
+      "note": "Boat _wave() uses unclamped base wave; reef_water.sample_surface_y() and ocean vertex shader apply smoothstep(0.04, 0.90, depth) shore calming."
+    },
+    "gpuFftReadbackNote": "displacement_map intentionally omits TEXTURE_USAGE_CAN_COPY_FROM_BIT (pure GPU zero-readback architecture). Therefore GPU FFT vertical displacement is NOT claimed as 0.0m; below shader masks & cascade scales are CODE_DERIVED_NOT_GPU_READBACK.",
+    "gpuFftReadbackStatus": "NOT_AVAILABLE_ZERO_READBACK_TEXTURE_BY_DESIGN"
+  }
+}
