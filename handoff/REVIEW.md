@@ -1,3 +1,13 @@
+# PERF-THERMAL-01 · 开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+源码 `20a53fcce00e10d151827db01f6b3890a81d4198`，Godot 生产零改动。桌面、空 3D、雨夜海窗和浅礁基线有效，Release 等价测试 BLOCKED。两段完整游戏短测达到原性能门槛，模型和许可证只在本地使用。雨夜 60→30 诊断中整机 GPU 忙时中位 98%→84%，供电 API 更新滞后且热态变化，节电量不可判定。SDFGI、FFT、像素方式的短诊断未定位可安全优化的根因。实际 CORE 档 F9 通过，原始副本哈希相同。
+
+[基线、门禁和复现](PERF-THERMAL-01_RESUME.md) · [原始帧时与宿主遥测](evidence/perf-thermal-01/)
+
+---
+
 # CORE-01 · 独立 L3 QA 交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

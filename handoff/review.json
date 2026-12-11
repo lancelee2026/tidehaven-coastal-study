@@ -1,10 +1,10 @@
 {
-  "task": "CORE-01",
-  "revision": "CORE-01-INDEPENDENT-L3-QA",
+  "task": "PERF-THERMAL-01",
+  "revision": "PERF-THERMAL-01-DEVELOPMENT-HANDOFF",
   "status": "PARTIAL",
-  "role": "independent-qa",
+  "role": "development",
   "productionGate": "HOLD",
-  "branch": "te-core/core-01",
+  "branch": "te-perf/thermal-01",
   "sourceCommit": "20a53fcce00e10d151827db01f6b3890a81d4198",
   "srcDiffLines": 0,
   "s2bSourceCommits": [
@@ -15,10 +15,10 @@
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "7b149de5743ce279783025b32532118f95a626c5",
+  "baselineLocal": "31a28d3b0b19296bbedf189832a8b1755e6fef7f",
   "baselineProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselinePublicSnapshot": "6c6fe64876025d5c698045de837eef27c7a42c49",
-  "resume": "handoff/CORE-01_RESUME.md",
+  "baselinePublicSnapshot": "c7451b1054eae1a46bc6cb457b54349e362068db",
+  "resume": "handoff/PERF-THERMAL-01_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -1451,13 +1451,7 @@
   },
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
-  "screenshots": [
-    "handoff/screenshots/core-01/01-intertidal-harvest.jpg",
-    "handoff/screenshots/core-01/02-boat-before-dive.jpg",
-    "handoff/screenshots/core-01/03-freedive-harvest.jpg",
-    "handoff/screenshots/core-01/04-saltwind-arrival.jpg",
-    "handoff/screenshots/core-01/05-grocery-exchange.jpg"
-  ],
+  "screenshots": [],
   "developmentLocalHead": "1fc3e27193c14e14d4b0146a858b6cf9392e8a41",
   "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
   "temporaryP1Attempt": "fff6a24e3eccf08ab8ccfdfbdb1f58858ba04238",
@@ -2765,6 +2759,39 @@
       "perfThermal01": "PLANNED_NOT_STARTED",
       "publicSnapshotScope": "SECOND_LICENSE_FILTERED_HANDOFF",
       "publicQaMediaCount": 0
+    }
+  },
+  "perfThermal01": {
+    "productionSource": "20a53fcce00e10d151827db01f6b3890a81d4198",
+    "coreQaHead": "31a28d3b0b19296bbedf189832a8b1755e6fef7f",
+    "coreQaPublic": "c7451b1054eae1a46bc6cb457b54349e362068db",
+    "riskSuggested": "L2",
+    "gates": {
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS"
+    },
+    "therm": {
+      "THERM-0": "PASS",
+      "THERM-1": "PARTIAL_RELEASE_COMPARISON_BLOCKED",
+      "THERM-2": "PARTIAL",
+      "THERM-3": "ZERO_PRODUCTION_DIFF",
+      "THERM-4": "SMOKE_PASS_NO_PRODUCTION_POST",
+      "THERM-5": "READY_FOR_REVIEW"
+    },
+    "evidence": "handoff/evidence/perf-thermal-01/",
+    "workspace": {
+      "tree": "HS09-TE-G20",
+      "commonDir": "HS09-T01.6/.git",
+      "filteredTree": ".hs09-github-snapshot",
+      "existingWorktrees": 3,
+      "newWorktrees": 0,
+      "availableGiB": 47,
+      "rootGiB": 13.3
     }
   }
 }

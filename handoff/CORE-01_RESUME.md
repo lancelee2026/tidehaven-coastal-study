@@ -97,3 +97,7 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh --slot "$slot_dir/slot.json"
 生产树 `HS09-TE-G20`，共享主库在兄弟目录 `HS09-T01.6/.git`，公开树为 `.hs09-github-snapshot`。原有 3 个 Git worktree，临时完整工作树 0 个，RC2-FINAL 历史脏项原样保留。归档 `_ARCHIVE/historical-unique-20261209` 存在。交接磁盘约 13.30 GiB（WSL 基准 13.19 GiB），Mac 可用约 49 GiB。已核对本轮进程退出与正式树清洁；精确交接锚点随 Git 提交和外审链接提供。
 
 原始运行 JSON、日志及 QA 的 F5 副本保存在本地忽略的 `handoff/g30_trial_evidence/core-01/independent/`。公开增量白名单仅放行交接、台账、匿名运行事件、遥测和 QA 驱动。猫资产仍为 AUTHORIZED_TRIAL，本轮公开增量无媒体。第二次过滤公开交接后停等研发总控外审和负责人裁决。
+
+## 2026-12-12 · 负责人裁决
+
+CORE-01 以技术 PARTIAL 收口，ENGINEERING_GATE=READY_TO_ADVANCE。锁定生产源码 20a53fc，独立 QA 本地 31a28d3，公开 c7451b10。沙发旁样板一次通过、一次未复现，猫窝接触和主观音画未签收。产品与发行继续 HOLD。负责人已授权承接 [PERF-THERMAL-01](PERF-THERMAL-01_RESUME.md)。

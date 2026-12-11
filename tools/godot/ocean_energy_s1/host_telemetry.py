@@ -11,7 +11,7 @@ S2-A0 upgrades:
   or pmset thermal warning immediately writes abort_file. NOT_AVAILABLE is never treated as nominal.
 - Real OS verification: CurrentCapacity confirmed 0..100% (checked against MaxCapacity==100).
 """
-import json, os, re, subprocess, sys, tempfile, time
+import json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 
 MAX_PLAUSIBLE_WATTS = 200.0
@@ -172,24 +172,55 @@ def read_power():
         }
 
 
+def parse_pmset_thermal(raw):
+    if not raw:
+        return None
+    match = re.search(r"thermal warning level\s*[:=]\s*(\d+)", raw, re.I)
+    if match:
+        return int(match[1]) > 0
+    if re.search(r"no thermal warning level (?:has been )?recorded", raw, re.I):
+        return False
+    return None
+
+
 def read_thermal():
     st = None
+    helper = os.environ.get("TIDEHAVEN_THERM_HELPER", "/tmp/check_thermal")
     try:
-        if os.path.exists("/tmp/check_thermal"):
-            st = int(subprocess.check_output(["/tmp/check_thermal"], text=True, timeout=2).strip())
-    except Exception:
+        if os.path.exists(helper):
+            st = int(subprocess.check_output([helper], text=True, timeout=2).strip())
+    except (OSError, subprocess.SubprocessError, ValueError):
         pass
     names = {0: "nominal", 1: "fair", 2: "serious", 3: "critical"}
     pm = ""
     try:
         pm = subprocess.check_output(["pmset", "-g", "therm"], text=True, timeout=2).strip()
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         pass
     return {
-        "thermalStateRaw": st,
+        "thermalStateRaw": st if st in names else None,
         "thermalState": names.get(st, "NOT_AVAILABLE"),
-        "pmsetThermWarn": ("warning level" in pm.lower() and "no thermal warning" not in pm.lower()),
+        "pmsetThermWarn": parse_pmset_thermal(pm),
+        "pmsetThermOutput": pm or None,
     }
+
+
+def read_device_gpu_busy():
+    """Read optional whole-device IOAccelerator counters, not Metal frame timings."""
+    try:
+        raw = subprocess.check_output(
+            ["ioreg", "-r", "-d", "1", "-c", "IOAccelerator"],
+            text=True, timeout=2, stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    result = {}
+    for field in ("Device", "Renderer", "Tiler"):
+        matches = re.findall(rf'"{field} Utilization %"\s*=\s*(\d+)', raw)
+        if len(matches) != 1 or not 0 <= int(matches[0]) <= 100:
+            return None
+        result[field.lower() + "Pct"] = int(matches[0])
+    return result
 
 
 def read_pid(pid):
@@ -233,14 +264,53 @@ def run_self_test():
     s, r = evaluate_thermal_stop({"thermalStateRaw": 0, "pmsetThermWarn": True}, 0)
     assert r == "PMSET_THERMAL_WARNING", (s, r)
 
+    assert parse_pmset_thermal("Note: No thermal warning level has been recorded") is False
+    assert parse_pmset_thermal("Thermal warning level = 0") is False
+    assert parse_pmset_thermal("Thermal warning level = 1") is True
+    assert parse_pmset_thermal("") is None
+    assert strict_missing_reason(2, 0, 0) == "THERMAL_READ_LOST"
+    assert strict_missing_reason(0, 2, 0) == "PID_SAMPLE_LOST"
+    assert strict_missing_reason(0, 0, 2) == "POWER_SAMPLE_LOST"
+
     # 5. Live real macOS OS read check
     live_pwr = read_power()
     live_thm = read_thermal()
     print("SELF_TEST_PASS", json.dumps({"livePower": live_pwr, "liveThermal": live_thm}))
 
 
+def strict_missing_reason(thermal, pid_read, power):
+    if thermal >= 2:
+        return "THERMAL_READ_LOST"
+    if pid_read >= 2:
+        return "PID_SAMPLE_LOST"
+    if power >= 2:
+        return "POWER_SAMPLE_LOST"
+    return None
+
+
+def pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+
+
+def pid_birth(pid):
+    try:
+        return subprocess.check_output(["ps", "-o", "lstart=", "-p", str(pid)], text=True, timeout=2).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def write_atomic(path, value):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2))
+    temporary.replace(path)
+
+
 def main():
-    if len(sys.argv) == 2 and sys.argv[1] == "--self-test":
+    if sys.argv[1:] == ["--self-test"]:
         run_self_test()
         return
 
@@ -249,55 +319,79 @@ def main():
     marker_file = Path(sys.argv[3])
     interval = float(sys.argv[4]) if len(sys.argv) > 4 else 5.0
     abort_file = Path(sys.argv[5]) if len(sys.argv) > 5 else Path("/tmp/s1a_thermal_abort")
-    if abort_file.exists():
-        abort_file.unlink()
+    strict = os.environ.get("TIDEHAVEN_THERM_STRICT") == "1"
+    deadline_sec = float(os.environ.get("TIDEHAVEN_THERM_TIMEOUT", "0"))
+    desktop_sec = float(os.environ.get("TIDEHAVEN_THERM_DESKTOP_SEC", "0"))
+    if pid < 0 or (pid == 0 and not 0 < desktop_sec <= 90) or interval <= 0:
+        raise SystemExit("invalid telemetry arguments")
 
+    birth = pid_birth(pid) if strict and pid else None
     t0 = time.monotonic()
+    cpu0 = time.process_time()
     samples = []
-    serious_streak = 0
-    abort_triggered = None
+    phase = "init"
+    serious_streak = thermal_missing = process_missing = power_missing = 0
+    abort_at = None
+    stop_reason = None
+    escalated = False
     while True:
-        ps = read_pid(pid)
-        if ps is None:
+        started = time.monotonic()
+        if pid and not pid_alive(pid):
             break
-        phase = marker_file.read_text().strip() if marker_file.exists() else "init"
-        pwr = read_power()
-        thm = read_thermal()
-        serious_streak, reason = evaluate_thermal_stop(thm, serious_streak)
-        if reason is not None and abort_triggered is None:
-            abort_triggered = reason
-            abort_file.write_text(f"{reason}\n")
+        if not pid and started - t0 >= desktop_sec:
+            break
+        phase = marker_file.read_text().strip() if marker_file.exists() else ("desktop" if not pid else "init")
+        proc = read_pid(pid) if pid else None
+        if pid and proc is None and not strict:
+            break
+        power = read_power()
+        thermal = read_thermal()
+        gpu_busy = read_device_gpu_busy() if strict else None
+        serious_streak, reason = evaluate_thermal_stop(thermal, serious_streak)
+        thermal_missing = (thermal_missing + 1) if thermal["thermalStateRaw"] is None else 0
+        process_missing = (process_missing + 1) if pid and proc is None else 0
+        power_missing = (power_missing + 1) if power["systemLoadApiW"] is None else 0
+        if strict:
+            reason = reason or strict_missing_reason(thermal_missing, process_missing, power_missing)
+            if deadline_sec > 0 and started - t0 >= deadline_sec:
+                reason = reason or "WATCHDOG_TIMEOUT"
+        if abort_at is None:
+            existing_abort = abort_file.read_text().strip() if abort_file.exists() else ""
+            stop_reason = reason or existing_abort or None
+            if stop_reason:
+                abort_at = time.monotonic()
+                if not existing_abort:
+                    abort_file.write_text(stop_reason + "\n")
+        now = time.monotonic()
         samples.append({
-            "tSec": round(time.monotonic() - t0, 1),
-            "phase": phase,
-            "godotCpuPct": ps["cpuPct"],
-            "godotRssMiB": ps["rssMiB"],
-            "systemPowerInApiW": pwr["systemPowerInApiW"],
-            "systemLoadApiW": pwr["systemLoadApiW"],
-            "batteryPowerSignedApiW": pwr["batteryPowerSignedApiW"],
-            "batteryChargeApiW": pwr["batteryChargeApiW"],
-            "batteryDischargeApiW": pwr["batteryDischargeApiW"],
-            "powerMode": pwr["powerMode"],
-            "batteryCapacityPct": pwr["batteryCapacityPct"],
-            "outliersFiltered": pwr["outliersFiltered"],
-            "thermalState": thm["thermalState"],
-            "thermalStateRaw": thm["thermalStateRaw"],
-            "pmsetThermWarn": thm["pmsetThermWarn"],
+            "tSec": round(now - t0, 3), "unixSec": round(time.time(), 3), "phase": phase,
+            "elapsedSinceSampleSec": round(now - t0 - samples[-1]["tSec"], 3) if samples else None,
+            "observerCpuSec": round(time.process_time() - cpu0, 5),
+            "readWallSec": round(now - started, 3),
+            "godotCpuPct": proc["cpuPct"] if proc else None,
+            "godotRssMiB": proc["rssMiB"] if proc else None, "deviceGpuBusy": gpu_busy, **power, **thermal,
         })
-        out_json.write_text(json.dumps({
-            "schemaVersion": "v2",
-            "intervalSec": interval,
-            "thermalAbortTriggered": abort_triggered,
-            "note": (
-                "systemPowerInApiW / systemLoadApiW / batteryPowerSignedApiW are macOS AppleSmartBattery OS API readings "
-                "(NOT an external wall wattmeter and NOT game-exclusive wattage). AC charging and battery discharge are "
-                "separated via powerMode and batteryChargeApiW/batteryDischargeApiW; unsigned 64-bit negatives are decoded "
-                "as signed i64 and >200W outliers are filtered. SoC/ambient temperatures and GPU frame time are NOT_AVAILABLE without sudo/Metal timer."
-            ),
-            "sampleCount": len(samples),
-            "samples": samples,
-        }, indent=2))
-        time.sleep(interval)
+        write_atomic(out_json, {
+            "schemaVersion": "v2", "intervalSec": interval, "pid": pid or None,
+            "thermalAbortTriggered": stop_reason, "sampleCount": len(samples), "samples": samples,
+            "note": ("AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. "
+                     "Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."),
+        })
+        if not pid and abort_at is not None:
+            break
+        # In strict mode the launcher passes its newly spawned, unmodified child PID.
+        # First give the runner time to record a partial report and shut down cleanly.
+        if strict and pid and abort_at is not None and now - abort_at >= 7.0 and birth and pid_birth(pid) == birth:
+            try:
+                os.kill(pid, signal.SIGKILL if escalated else signal.SIGTERM)
+            except ProcessLookupError:
+                break
+            escalated = True
+        time.sleep(max(0.05, started + interval - time.monotonic()))
+    if strict and pid and stop_reason is None:
+        last_marker = marker_file.read_text().strip() if marker_file.exists() else None
+        if last_marker != "exit":
+            abort_file.write_text("PID_ENDED_BEFORE_RECORDED_EXIT\n")
 
 
 if __name__ == "__main__":

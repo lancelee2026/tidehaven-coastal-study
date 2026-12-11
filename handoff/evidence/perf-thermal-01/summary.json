@@ -1,0 +1,3980 @@
+{
+  "cap": {
+    "mode": "cap30",
+    "scene": "home",
+    "runHead": "d58f34edc9b41e242eff1bfebd485e7de9166475",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "control_a",
+        "frame": {
+          "frames": 2113,
+          "seconds": 35.2158,
+          "fps": 60.002,
+          "p50Ms": 16.647,
+          "p95Ms": 17.821,
+          "p99Ms": 18.443,
+          "maxMs": 20.586,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 17.049,
+            "median": 13.916,
+            "min": 13.916,
+            "max": 35.845
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 16.628,
+            "median": 13.916,
+            "min": 13.916,
+            "max": 32.897
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -0.421,
+            "median": 0.0,
+            "min": -2.948,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 46.543,
+            "median": 46.0,
+            "min": 44.3,
+            "max": 49.4
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 875.943,
+            "median": 891.4,
+            "min": 847.1,
+            "max": 892.4
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": {
+              "n": 6,
+              "mean": 97.833,
+              "median": 98.0,
+              "min": 97,
+              "max": 98
+            },
+            "rendererPct": {
+              "n": 6,
+              "mean": 97,
+              "median": 97.0,
+              "min": 97,
+              "max": 97
+            },
+            "tilerPct": {
+              "n": 6,
+              "mean": 97,
+              "median": 97.0,
+              "min": 97,
+              "max": 97
+            }
+          },
+          "wholeDeviceGpuBusySource": "IOAccelerator companion sampler"
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sit",
+            "rest"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.3125
+        },
+        "fftDispatchDelta": 1528,
+        "measuredStartUnix": 1797006598.87459,
+        "measuredEndUnix": 1797006634.09891,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2113,
+              "seconds": 35.2158,
+              "fps": 60.002,
+              "p50Ms": 16.647,
+              "p95Ms": 17.821,
+              "p99Ms": 18.443,
+              "maxMs": 20.586,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 17.049,
+                "median": 13.916,
+                "min": 13.916,
+                "max": 35.845
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 16.628,
+                "median": 13.916,
+                "min": 13.916,
+                "max": 32.897
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -0.421,
+                "median": 0.0,
+                "min": -2.948,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 46.543,
+                "median": 46.0,
+                "min": 44.3,
+                "max": 49.4
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 875.943,
+                "median": 891.4,
+                "min": 847.1,
+                "max": 892.4
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "diagnostic_cap30",
+        "frame": {
+          "frames": 1056,
+          "seconds": 35.2002,
+          "fps": 30.0,
+          "p50Ms": 33.337,
+          "p95Ms": 33.883,
+          "p99Ms": 34.411,
+          "maxMs": 34.845,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "fair": 5,
+            "nominal": 2
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 2.56,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 35.845,
+            "median": 35.845,
+            "min": 35.845,
+            "max": 35.845
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 32.897,
+            "median": 32.897,
+            "min": 32.897,
+            "max": 32.897
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -2.948,
+            "median": -2.948,
+            "min": -2.948,
+            "max": -2.948
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 34.171,
+            "median": 33.4,
+            "min": 31.6,
+            "max": 38.1
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 726.343,
+            "median": 672.7,
+            "min": 645.7,
+            "max": 818.3
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": {
+              "n": 7,
+              "mean": 84.286,
+              "median": 84,
+              "min": 84,
+              "max": 85
+            },
+            "rendererPct": {
+              "n": 7,
+              "mean": 83.857,
+              "median": 84,
+              "min": 83,
+              "max": 85
+            },
+            "tilerPct": {
+              "n": 7,
+              "mean": 84.143,
+              "median": 84,
+              "min": 84,
+              "max": 85
+            }
+          },
+          "wholeDeviceGpuBusySource": "IOAccelerator companion sampler"
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            30,
+            30
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "rest",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.3125
+        },
+        "fftDispatchDelta": 2114,
+        "measuredStartUnix": 1797006638.13207,
+        "measuredEndUnix": 1797006673.35927,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 1056,
+              "seconds": 35.2002,
+              "fps": 30.0,
+              "p50Ms": 33.337,
+              "p95Ms": 33.883,
+              "p99Ms": 34.411,
+              "maxMs": 34.845,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "fair": 5,
+                "nominal": 2
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 2.56,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 35.845,
+                "median": 35.845,
+                "min": 35.845,
+                "max": 35.845
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 32.897,
+                "median": 32.897,
+                "min": 32.897,
+                "max": 32.897
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -2.948,
+                "median": -2.948,
+                "min": -2.948,
+                "max": -2.948
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 34.171,
+                "median": 33.4,
+                "min": 31.6,
+                "max": 38.1
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 726.343,
+                "median": 672.7,
+                "min": 645.7,
+                "max": 818.3
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "status": "OBSERVATIONAL_STATE_MISMATCH",
+      "supplyMatched": true,
+      "singleThermalStateMatched": false,
+      "diagnosticMinusAMedianW": 21.929,
+      "diagnosticMinusA2MedianW": null,
+      "A2MinusAMedianW": null,
+      "diagnosticMinusAP95Ms": 16.062
+    }
+  },
+  "cpu": {
+    "mode": "profile",
+    "scene": "home",
+    "runHead": "e42495b779633aa969665386e217601d0ded6dff",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [],
+    "pair": null
+  },
+  "empty": {
+    "mode": "baseline",
+    "scene": "empty",
+    "runHead": "65337d327045ccd1a48988ec41f5736869fb65cc",
+    "pidMatched": true,
+    "stop": "EMPTY_MANIFEST_RUNTIME_TYPE_ERROR",
+    "manifestErrors": [],
+    "exitCode": 3,
+    "windows": [
+      {
+        "label": "baseline",
+        "frame": {
+          "frames": 3541,
+          "seconds": 59.0149,
+          "fps": 60.002,
+          "p50Ms": 16.67,
+          "p95Ms": 17.693,
+          "p99Ms": 18.061,
+          "maxMs": 20.484,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 12,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 12
+          },
+          "thermal": {
+            "nominal": 12
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 12,
+            "mean": 16.485,
+            "median": 17.021,
+            "min": 15.734,
+            "max": 17.021
+          },
+          "systemPowerInApiW": {
+            "n": 12,
+            "mean": 16.485,
+            "median": 17.021,
+            "min": 15.734,
+            "max": 17.021
+          },
+          "batteryPowerSignedApiW": {
+            "n": 12,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 12,
+            "mean": 13.867,
+            "median": 13.65,
+            "min": 13.0,
+            "max": 17.3
+          },
+          "godotRssMiB": {
+            "n": 12,
+            "mean": 321.55,
+            "median": 321.55,
+            "min": 321.5,
+            "max": 321.6
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "direction": [
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            null,
+            null
+          ],
+          "activeShadowLightsCount": [
+            null,
+            null
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            null,
+            null
+          ],
+          "chunkActive": [
+            null,
+            null
+          ],
+          "catState": [
+            null,
+            null
+          ],
+          "visibleMultiMeshes": [
+            null,
+            null
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 0,
+          "nodeCount": 3,
+          "resourceCount": 25,
+          "triangles": 0,
+          "vramMiB": 261.125
+        },
+        "fftDispatchDelta": null,
+        "measuredStartUnix": 1797005766.14984,
+        "measuredEndUnix": 1797005825.18063,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 3541,
+              "seconds": 59.0149,
+              "fps": 60.002,
+              "p50Ms": 16.67,
+              "p95Ms": 17.693,
+              "p99Ms": 18.061,
+              "maxMs": 20.484,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 12,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 12
+              },
+              "thermal": {
+                "nominal": 12
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 12,
+                "mean": 16.485,
+                "median": 17.021,
+                "min": 15.734,
+                "max": 17.021
+              },
+              "systemPowerInApiW": {
+                "n": 12,
+                "mean": 16.485,
+                "median": 17.021,
+                "min": 15.734,
+                "max": 17.021
+              },
+              "batteryPowerSignedApiW": {
+                "n": 12,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 12,
+                "mean": 13.867,
+                "median": 13.65,
+                "min": 13.0,
+                "max": 17.3
+              },
+              "godotRssMiB": {
+                "n": 12,
+                "mean": 321.55,
+                "median": 321.55,
+                "min": 321.5,
+                "max": 321.6
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": null
+  },
+  "empty-02": {
+    "mode": "baseline",
+    "scene": "empty",
+    "runHead": "1080538546c7819e9fd3423a2d17206d7c89c56b",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "baseline",
+        "frame": {
+          "frames": 4507,
+          "seconds": 75.1153,
+          "fps": 60.001,
+          "p50Ms": 16.67,
+          "p95Ms": 17.665,
+          "p99Ms": 18.128,
+          "maxMs": 26.369,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 15,
+          "distinctPowerTuples": 3,
+          "powerModes": {
+            "AC_FULL": 15
+          },
+          "thermal": {
+            "nominal": 15
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 15,
+            "mean": 16.818,
+            "median": 16.886,
+            "min": 16.499,
+            "max": 17.021
+          },
+          "systemPowerInApiW": {
+            "n": 15,
+            "mean": 16.818,
+            "median": 16.886,
+            "min": 16.499,
+            "max": 17.021
+          },
+          "batteryPowerSignedApiW": {
+            "n": 15,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 15,
+            "mean": 13.027,
+            "median": 13.4,
+            "min": 5.9,
+            "max": 14.8
+          },
+          "godotRssMiB": {
+            "n": 15,
+            "mean": 317.02,
+            "median": 321.7,
+            "min": 249.6,
+            "max": 323.2
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "direction": [
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "focused": [
+            true,
+            false
+          ],
+          "activeCameraSdfgi": [
+            null,
+            null
+          ],
+          "activeShadowLightsCount": [
+            null,
+            null
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            null,
+            null
+          ],
+          "chunkActive": [
+            null,
+            null
+          ],
+          "catState": [
+            null,
+            null
+          ],
+          "visibleMultiMeshes": [
+            null,
+            null
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 0,
+          "nodeCount": 3,
+          "resourceCount": 25,
+          "triangles": 0,
+          "vramMiB": 261.125
+        },
+        "fftDispatchDelta": null,
+        "measuredStartUnix": 1797005848.04966,
+        "measuredEndUnix": 1797005923.18076,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": true,
+            "frame": {
+              "frames": 3601,
+              "seconds": 60.0164,
+              "fps": 60.0,
+              "p50Ms": 16.669,
+              "p95Ms": 17.661,
+              "p99Ms": 18.057,
+              "maxMs": 23.906,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 12,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 12
+              },
+              "thermal": {
+                "nominal": 12
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 12,
+                "mean": 16.897,
+                "median": 16.886,
+                "min": 16.886,
+                "max": 17.021
+              },
+              "systemPowerInApiW": {
+                "n": 12,
+                "mean": 16.897,
+                "median": 16.886,
+                "min": 16.886,
+                "max": 17.021
+              },
+              "batteryPowerSignedApiW": {
+                "n": 12,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 12,
+                "mean": 12.775,
+                "median": 13.4,
+                "min": 5.9,
+                "max": 14.0
+              },
+              "godotRssMiB": {
+                "n": 12,
+                "mean": 321.708,
+                "median": 321.7,
+                "min": 321.5,
+                "max": 321.9
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          },
+          {
+            "minute": 2,
+            "fullMinute": false,
+            "frame": {
+              "frames": 906,
+              "seconds": 15.0989,
+              "fps": 60.004,
+              "p50Ms": 16.675,
+              "p95Ms": 17.707,
+              "p99Ms": 20.076,
+              "maxMs": 26.369,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 3,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 3
+              },
+              "thermal": {
+                "nominal": 3
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 3,
+                "mean": 16.499,
+                "median": 16.499,
+                "min": 16.499,
+                "max": 16.499
+              },
+              "systemPowerInApiW": {
+                "n": 3,
+                "mean": 16.499,
+                "median": 16.499,
+                "min": 16.499,
+                "max": 16.499
+              },
+              "batteryPowerSignedApiW": {
+                "n": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 3,
+                "mean": 14.033,
+                "median": 14.4,
+                "min": 12.9,
+                "max": 14.8
+              },
+              "godotRssMiB": {
+                "n": 3,
+                "mean": 298.267,
+                "median": 322.0,
+                "min": 249.6,
+                "max": 323.2
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ],
+        "observedSystemApiJPerFrame": 0.28
+      }
+    ],
+    "pair": null
+  },
+  "fft": {
+    "mode": "fft_pause",
+    "scene": "reef",
+    "runHead": "f8712a6fc98be050f83affbdb9ce35a5bb4a8511",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "control_a",
+        "frame": {
+          "frames": 2067,
+          "seconds": 35.0542,
+          "fps": 58.966,
+          "p50Ms": 16.898,
+          "p95Ms": 18.15,
+          "p99Ms": 19.074,
+          "maxMs": 23.249,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 14.585,
+            "median": 14.585,
+            "min": 14.585,
+            "max": 14.585
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 14.585,
+            "median": 14.585,
+            "min": 14.585,
+            "max": 14.585
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 40.357,
+            "median": 40.9,
+            "min": 34.4,
+            "max": 43.2
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 914.586,
+            "median": 917.4,
+            "min": 882.4,
+            "max": 928.2
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ],
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ]
+          ],
+          "direction": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            1,
+            1
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            289,
+            289
+          ],
+          "chunkActive": [
+            289,
+            289
+          ],
+          "catState": [
+            "sit",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            68,
+            68
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 364,
+          "nodeCount": 3883,
+          "resourceCount": 2141,
+          "triangles": 1110609,
+          "vramMiB": 2342.484375
+        },
+        "fftDispatchDelta": 1731,
+        "measuredStartUnix": 1797006292.52482,
+        "measuredEndUnix": 1797006327.58931,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2067,
+              "seconds": 35.0542,
+              "fps": 58.966,
+              "p50Ms": 16.898,
+              "p95Ms": 18.15,
+              "p99Ms": 19.074,
+              "maxMs": 23.249,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 14.585,
+                "median": 14.585,
+                "min": 14.585,
+                "max": 14.585
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 14.585,
+                "median": 14.585,
+                "min": 14.585,
+                "max": 14.585
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 40.357,
+                "median": 40.9,
+                "min": 34.4,
+                "max": 43.2
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 914.586,
+                "median": 917.4,
+                "min": 882.4,
+                "max": 928.2
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "diagnostic_fft_pause",
+        "frame": {
+          "frames": 2079,
+          "seconds": 35.2316,
+          "fps": 59.009,
+          "p50Ms": 16.817,
+          "p95Ms": 18.031,
+          "p99Ms": 18.845,
+          "maxMs": 28.088,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 3,
+            "fair": 4
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 18.33,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 34.063,
+            "median": 34.063,
+            "min": 34.063,
+            "max": 34.063
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 32.541,
+            "median": 32.541,
+            "min": 32.541,
+            "max": 32.541
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -1.522,
+            "median": -1.522,
+            "min": -1.522,
+            "max": -1.522
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 41.629,
+            "median": 43.1,
+            "min": 31.2,
+            "max": 48.9
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 881.629,
+            "median": 881.3,
+            "min": 881.2,
+            "max": 882.9
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ],
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ]
+          ],
+          "direction": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            1,
+            1
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            289,
+            289
+          ],
+          "chunkActive": [
+            289,
+            289
+          ],
+          "catState": [
+            "sleep",
+            "idle"
+          ],
+          "visibleMultiMeshes": [
+            68,
+            68
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 371,
+          "nodeCount": 3883,
+          "resourceCount": 2141,
+          "triangles": 1093743,
+          "vramMiB": 2342.484375
+        },
+        "fftDispatchDelta": 0,
+        "measuredStartUnix": 1797006331.616,
+        "measuredEndUnix": 1797006366.85581,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2079,
+              "seconds": 35.2316,
+              "fps": 59.009,
+              "p50Ms": 16.817,
+              "p95Ms": 18.031,
+              "p99Ms": 18.845,
+              "maxMs": 28.088,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 3,
+                "fair": 4
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 18.33,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 34.063,
+                "median": 34.063,
+                "min": 34.063,
+                "max": 34.063
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 32.541,
+                "median": 32.541,
+                "min": 32.541,
+                "max": 32.541
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -1.522,
+                "median": -1.522,
+                "min": -1.522,
+                "max": -1.522
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 41.629,
+                "median": 43.1,
+                "min": 31.2,
+                "max": 48.9
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 881.629,
+                "median": 881.3,
+                "min": 881.2,
+                "max": 882.9
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "control_a_return",
+        "frame": {
+          "frames": 1906,
+          "seconds": 35.1345,
+          "fps": 54.249,
+          "p50Ms": 18.21,
+          "p95Ms": 20.255,
+          "p99Ms": 22.064,
+          "maxMs": 109.597,
+          "longFrames": {
+            "50": 1,
+            "100": 1,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "fair": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 4.132,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 35.154,
+            "median": 35.973,
+            "min": 34.063,
+            "max": 35.973
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 32.954,
+            "median": 33.264,
+            "min": 32.541,
+            "max": 33.264
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -2.2,
+            "median": -2.709,
+            "min": -2.709,
+            "max": -1.522
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 36.814,
+            "median": 36.8,
+            "min": 35.8,
+            "max": 38.7
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 323.6,
+            "median": 260.5,
+            "min": 257.9,
+            "max": 707.0
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ],
+            [
+              24.0,
+              -3.27999949455261,
+              4.0
+            ]
+          ],
+          "direction": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "focused": [
+            true,
+            false
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            1,
+            1
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            289,
+            289
+          ],
+          "chunkActive": [
+            289,
+            289
+          ],
+          "catState": [
+            "sleep",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            68,
+            68
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 369,
+          "nodeCount": 3883,
+          "resourceCount": 2141,
+          "triangles": 1078656,
+          "vramMiB": 2342.484375
+        },
+        "fftDispatchDelta": 1908,
+        "measuredStartUnix": 1797006370.85749,
+        "measuredEndUnix": 1797006406.00633,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 1906,
+              "seconds": 35.1345,
+              "fps": 54.249,
+              "p50Ms": 18.21,
+              "p95Ms": 20.255,
+              "p99Ms": 22.064,
+              "maxMs": 109.597,
+              "longFrames": {
+                "50": 1,
+                "100": 1,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "fair": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 4.132,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 35.154,
+                "median": 35.973,
+                "min": 34.063,
+                "max": 35.973
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 32.954,
+                "median": 33.264,
+                "min": 32.541,
+                "max": 33.264
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -2.2,
+                "median": -2.709,
+                "min": -2.709,
+                "max": -1.522
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 36.814,
+                "median": 36.8,
+                "min": 35.8,
+                "max": 38.7
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 323.6,
+                "median": 260.5,
+                "min": 257.9,
+                "max": 707.0
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "status": "OBSERVATIONAL_STATE_MISMATCH",
+      "supplyMatched": true,
+      "singleThermalStateMatched": false,
+      "diagnosticMinusAMedianW": 19.478,
+      "diagnosticMinusA2MedianW": -1.91,
+      "A2MinusAMedianW": 21.388,
+      "diagnosticMinusAP95Ms": -0.119
+    }
+  },
+  "gi": {
+    "mode": "sdfgi",
+    "scene": "home",
+    "runHead": "856415c54343dab924e7ca6661f1ada04ba05b4e",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "control_a",
+        "frame": {
+          "frames": 2113,
+          "seconds": 35.219,
+          "fps": 59.996,
+          "p50Ms": 16.663,
+          "p95Ms": 17.626,
+          "p99Ms": 18.134,
+          "maxMs": 20.688,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 35.407,
+            "median": 35.059,
+            "min": 35.059,
+            "max": 35.871
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 33.004,
+            "median": 32.691,
+            "min": 32.691,
+            "max": 33.422
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -2.403,
+            "median": -2.368,
+            "min": -2.449,
+            "max": -2.368
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 45.186,
+            "median": 45.9,
+            "min": 39.9,
+            "max": 50.2
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 803.1,
+            "median": 815.5,
+            "min": 770.6,
+            "max": 818.9
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sit",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.4375
+        },
+        "fftDispatchDelta": 1789,
+        "measuredStartUnix": 1797006131.13788,
+        "measuredEndUnix": 1797006166.36871,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2113,
+              "seconds": 35.219,
+              "fps": 59.996,
+              "p50Ms": 16.663,
+              "p95Ms": 17.626,
+              "p99Ms": 18.134,
+              "maxMs": 20.688,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 35.407,
+                "median": 35.059,
+                "min": 35.059,
+                "max": 35.871
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 33.004,
+                "median": 32.691,
+                "min": 32.691,
+                "max": 33.422
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -2.403,
+                "median": -2.368,
+                "min": -2.449,
+                "max": -2.368
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 45.186,
+                "median": 45.9,
+                "min": 39.9,
+                "max": 50.2
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 803.1,
+                "median": 815.5,
+                "min": 770.6,
+                "max": 818.9
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "diagnostic_sdfgi",
+        "frame": {
+          "frames": 2113,
+          "seconds": 35.2185,
+          "fps": 59.997,
+          "p50Ms": 16.688,
+          "p95Ms": 18.578,
+          "p99Ms": 20.285,
+          "maxMs": 26.686,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 1,
+            "fair": 6
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 9.206,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 35.059,
+            "median": 35.059,
+            "min": 35.059,
+            "max": 35.059
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 32.691,
+            "median": 32.691,
+            "min": 32.691,
+            "max": 32.691
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -2.368,
+            "median": -2.368,
+            "min": -2.368,
+            "max": -2.368
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 48.757,
+            "median": 48.0,
+            "min": 46.1,
+            "max": 53.1
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 772.886,
+            "median": 772.9,
+            "min": 771.1,
+            "max": 774.2
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            false,
+            false
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sleep",
+            "roam"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2087.328125
+        },
+        "fftDispatchDelta": 1409,
+        "measuredStartUnix": 1797006170.38871,
+        "measuredEndUnix": 1797006205.61807,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2113,
+              "seconds": 35.2185,
+              "fps": 59.997,
+              "p50Ms": 16.688,
+              "p95Ms": 18.578,
+              "p99Ms": 20.285,
+              "maxMs": 26.686,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 1,
+                "fair": 6
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 9.206,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 35.059,
+                "median": 35.059,
+                "min": 35.059,
+                "max": 35.059
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 32.691,
+                "median": 32.691,
+                "min": 32.691,
+                "max": 32.691
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -2.368,
+                "median": -2.368,
+                "min": -2.368,
+                "max": -2.368
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 48.757,
+                "median": 48.0,
+                "min": 46.1,
+                "max": 53.1
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 772.886,
+                "median": 772.9,
+                "min": 771.1,
+                "max": 774.2
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "control_a_return",
+        "frame": {
+          "frames": 2096,
+          "seconds": 35.033,
+          "fps": 59.829,
+          "p50Ms": 16.662,
+          "p95Ms": 17.833,
+          "p99Ms": 18.598,
+          "maxMs": 29.129,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "fair": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 4.992,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 35.506,
+            "median": 35.506,
+            "min": 35.506,
+            "max": 35.506
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 32.478,
+            "median": 32.478,
+            "min": 32.478,
+            "max": 32.478
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -3.028,
+            "median": -3.028,
+            "min": -3.028,
+            "max": -3.028
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 46.571,
+            "median": 46.3,
+            "min": 44.1,
+            "max": 48.8
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 643.714,
+            "median": 652.1,
+            "min": 615.2,
+            "max": 667.1
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "roam",
+            "rest"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.4375
+        },
+        "fftDispatchDelta": 1976,
+        "measuredStartUnix": 1797006209.63626,
+        "measuredEndUnix": 1797006244.68216,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2096,
+              "seconds": 35.033,
+              "fps": 59.829,
+              "p50Ms": 16.662,
+              "p95Ms": 17.833,
+              "p99Ms": 18.598,
+              "maxMs": 29.129,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "fair": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 4.992,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 35.506,
+                "median": 35.506,
+                "min": 35.506,
+                "max": 35.506
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 32.478,
+                "median": 32.478,
+                "min": 32.478,
+                "max": 32.478
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -3.028,
+                "median": -3.028,
+                "min": -3.028,
+                "max": -3.028
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 46.571,
+                "median": 46.3,
+                "min": 44.1,
+                "max": 48.8
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 643.714,
+                "median": 652.1,
+                "min": 615.2,
+                "max": 667.1
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "status": "OBSERVATIONAL_STATE_MISMATCH",
+      "supplyMatched": true,
+      "singleThermalStateMatched": false,
+      "diagnosticMinusAMedianW": 0.0,
+      "diagnosticMinusA2MedianW": -0.447,
+      "A2MinusAMedianW": 0.447,
+      "diagnosticMinusAP95Ms": 0.952
+    }
+  },
+  "home": {
+    "mode": "baseline",
+    "scene": "home",
+    "runHead": "eb36b7c21e9357ce5997f4f655ae4ce379592d5c",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "baseline",
+        "frame": {
+          "frames": 4502,
+          "seconds": 75.1317,
+          "fps": 59.921,
+          "p50Ms": 16.664,
+          "p95Ms": 17.984,
+          "p99Ms": 19.359,
+          "maxMs": 23.616,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 15,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 15
+          },
+          "thermal": {
+            "nominal": 15
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 15,
+            "mean": 28.345,
+            "median": 34.268,
+            "min": 16.499,
+            "max": 34.268
+          },
+          "systemPowerInApiW": {
+            "n": 15,
+            "mean": 26.854,
+            "median": 32.031,
+            "min": 16.499,
+            "max": 32.031
+          },
+          "batteryPowerSignedApiW": {
+            "n": 15,
+            "mean": -1.491,
+            "median": -2.237,
+            "min": -2.237,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 15,
+            "mean": 47.853,
+            "median": 48.6,
+            "min": 42.5,
+            "max": 51.4
+          },
+          "godotRssMiB": {
+            "n": 15,
+            "mean": 765.647,
+            "median": 799.6,
+            "min": 631.1,
+            "max": 888.7
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.054925762116909,
+              -0.36815619468689,
+              -0.928140223026276
+            ],
+            [
+              -0.703449487686157,
+              -0.625989556312561,
+              -0.33659440279007
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sit",
+            "roam"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 989,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 2338620,
+          "vramMiB": 2364.71875
+        },
+        "fftDispatchDelta": 4187,
+        "measuredStartUnix": 1797005941.40843,
+        "measuredEndUnix": 1797006016.55074,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": true,
+            "frame": {
+              "frames": 3595,
+              "seconds": 60.0144,
+              "fps": 59.902,
+              "p50Ms": 16.674,
+              "p95Ms": 18.057,
+              "p99Ms": 19.306,
+              "maxMs": 23.616,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 12,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 12
+              },
+              "thermal": {
+                "nominal": 12
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 12,
+                "mean": 26.864,
+                "median": 34.268,
+                "min": 16.499,
+                "max": 34.268
+              },
+              "systemPowerInApiW": {
+                "n": 12,
+                "mean": 25.559,
+                "median": 32.031,
+                "min": 16.499,
+                "max": 32.031
+              },
+              "batteryPowerSignedApiW": {
+                "n": 12,
+                "mean": -1.305,
+                "median": -2.237,
+                "min": -2.237,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 12,
+                "mean": 48.3,
+                "median": 48.9,
+                "min": 43.7,
+                "max": 51.4
+              },
+              "godotRssMiB": {
+                "n": 12,
+                "mean": 795.525,
+                "median": 799.75,
+                "min": 680.5,
+                "max": 888.7
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          },
+          {
+            "minute": 2,
+            "fullMinute": false,
+            "frame": {
+              "frames": 907,
+              "seconds": 15.1173,
+              "fps": 59.997,
+              "p50Ms": 16.641,
+              "p95Ms": 17.667,
+              "p99Ms": 19.5,
+              "maxMs": 20.294,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 3,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 3
+              },
+              "thermal": {
+                "nominal": 3
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 3,
+                "mean": 34.268,
+                "median": 34.268,
+                "min": 34.268,
+                "max": 34.268
+              },
+              "systemPowerInApiW": {
+                "n": 3,
+                "mean": 32.031,
+                "median": 32.031,
+                "min": 32.031,
+                "max": 32.031
+              },
+              "batteryPowerSignedApiW": {
+                "n": 3,
+                "mean": -2.237,
+                "median": -2.237,
+                "min": -2.237,
+                "max": -2.237
+              },
+              "godotCpuPct": {
+                "n": 3,
+                "mean": 46.067,
+                "median": 46.5,
+                "min": 42.5,
+                "max": 49.2
+              },
+              "godotRssMiB": {
+                "n": 3,
+                "mean": 646.133,
+                "median": 652.7,
+                "min": 631.1,
+                "max": 654.6
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "comparisonEligibility": "REJECTED_HOME_CAMERA_FACING_AWAY_FROM_SEA",
+    "pair": null
+  },
+  "home-02": {
+    "mode": "baseline",
+    "scene": "home",
+    "runHead": "e42495b779633aa969665386e217601d0ded6dff",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "baseline",
+        "frame": {
+          "frames": 4506,
+          "seconds": 75.1658,
+          "fps": 59.947,
+          "p50Ms": 16.649,
+          "p95Ms": 17.938,
+          "p99Ms": 18.525,
+          "maxMs": 90.117,
+          "longFrames": {
+            "50": 1,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 15,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 15
+          },
+          "thermal": {
+            "nominal": 2,
+            "fair": 13
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 13.323,
+          "systemLoadApiW": {
+            "n": 15,
+            "mean": 36.762,
+            "median": 34.924,
+            "min": 34.924,
+            "max": 40.438
+          },
+          "systemPowerInApiW": {
+            "n": 15,
+            "mean": 32.931,
+            "median": 32.491,
+            "min": 32.491,
+            "max": 33.81
+          },
+          "batteryPowerSignedApiW": {
+            "n": 15,
+            "mean": -3.831,
+            "median": -2.433,
+            "min": -6.628,
+            "max": -2.433
+          },
+          "godotCpuPct": {
+            "n": 15,
+            "mean": 48.413,
+            "median": 47.9,
+            "min": 45.3,
+            "max": 52.4
+          },
+          "godotRssMiB": {
+            "n": 15,
+            "mean": 775.793,
+            "median": 742.1,
+            "min": 606.6,
+            "max": 959.5
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": {
+              "n": 15,
+              "mean": 98,
+              "median": 98,
+              "min": 98,
+              "max": 98
+            },
+            "rendererPct": {
+              "n": 15,
+              "mean": 97.267,
+              "median": 97,
+              "min": 97,
+              "max": 98
+            },
+            "tilerPct": {
+              "n": 15,
+              "mean": 97.467,
+              "median": 97,
+              "min": 97,
+              "max": 98
+            }
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sit",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.3125
+        },
+        "fftDispatchDelta": 3462,
+        "measuredStartUnix": 1797006722.42197,
+        "measuredEndUnix": 1797006797.59968,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": true,
+            "frame": {
+              "frames": 3601,
+              "seconds": 60.017,
+              "fps": 60.0,
+              "p50Ms": 16.652,
+              "p95Ms": 17.951,
+              "p99Ms": 18.583,
+              "maxMs": 19.904,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 12,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 12
+              },
+              "thermal": {
+                "nominal": 2,
+                "fair": 10
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 13.323,
+              "systemLoadApiW": {
+                "n": 12,
+                "mean": 37.221,
+                "median": 34.924,
+                "min": 34.924,
+                "max": 40.438
+              },
+              "systemPowerInApiW": {
+                "n": 12,
+                "mean": 33.041,
+                "median": 32.491,
+                "min": 32.491,
+                "max": 33.81
+              },
+              "batteryPowerSignedApiW": {
+                "n": 12,
+                "mean": -4.181,
+                "median": -2.433,
+                "min": -6.628,
+                "max": -2.433
+              },
+              "godotCpuPct": {
+                "n": 12,
+                "mean": 48.067,
+                "median": 47.5,
+                "min": 45.3,
+                "max": 52.4
+              },
+              "godotRssMiB": {
+                "n": 12,
+                "mean": 817.058,
+                "median": 864.6,
+                "min": 611.8,
+                "max": 959.5
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": {
+                  "n": 12,
+                  "mean": 98,
+                  "median": 98.0,
+                  "min": 98,
+                  "max": 98
+                },
+                "rendererPct": {
+                  "n": 12,
+                  "mean": 97.333,
+                  "median": 97.0,
+                  "min": 97,
+                  "max": 98
+                },
+                "tilerPct": {
+                  "n": 12,
+                  "mean": 97.417,
+                  "median": 97.0,
+                  "min": 97,
+                  "max": 98
+                }
+              }
+            }
+          },
+          {
+            "minute": 2,
+            "fullMinute": false,
+            "frame": {
+              "frames": 905,
+              "seconds": 15.1488,
+              "fps": 59.741,
+              "p50Ms": 16.625,
+              "p95Ms": 17.89,
+              "p99Ms": 18.308,
+              "maxMs": 90.117,
+              "longFrames": {
+                "50": 1,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 3,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 3
+              },
+              "thermal": {
+                "fair": 3
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 3.402,
+              "systemLoadApiW": {
+                "n": 3,
+                "mean": 34.924,
+                "median": 34.924,
+                "min": 34.924,
+                "max": 34.924
+              },
+              "systemPowerInApiW": {
+                "n": 3,
+                "mean": 32.491,
+                "median": 32.491,
+                "min": 32.491,
+                "max": 32.491
+              },
+              "batteryPowerSignedApiW": {
+                "n": 3,
+                "mean": -2.433,
+                "median": -2.433,
+                "min": -2.433,
+                "max": -2.433
+              },
+              "godotCpuPct": {
+                "n": 3,
+                "mean": 49.8,
+                "median": 49.2,
+                "min": 48.4,
+                "max": 51.8
+              },
+              "godotRssMiB": {
+                "n": 3,
+                "mean": 610.733,
+                "median": 612.8,
+                "min": 606.6,
+                "max": 612.8
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": {
+                  "n": 3,
+                  "mean": 98,
+                  "median": 98,
+                  "min": 98,
+                  "max": 98
+                },
+                "rendererPct": {
+                  "n": 3,
+                  "mean": 97,
+                  "median": 97,
+                  "min": 97,
+                  "max": 97
+                },
+                "tilerPct": {
+                  "n": 3,
+                  "mean": 97.667,
+                  "median": 98,
+                  "min": 97,
+                  "max": 98
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": null
+  },
+  "pixels": {
+    "mode": "native",
+    "scene": "home",
+    "runHead": "f8712a6fc98be050f83affbdb9ce35a5bb4a8511",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "control_a",
+        "frame": {
+          "frames": 2113,
+          "seconds": 35.2176,
+          "fps": 59.998,
+          "p50Ms": 16.644,
+          "p95Ms": 17.76,
+          "p99Ms": 18.301,
+          "maxMs": 20.516,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 1,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 7
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 16.313,
+            "median": 16.313,
+            "min": 16.313,
+            "max": 16.313
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 16.313,
+            "median": 16.313,
+            "min": 16.313,
+            "max": 16.313
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 45.114,
+            "median": 44.9,
+            "min": 42.7,
+            "max": 46.3
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 859.529,
+            "median": 849.4,
+            "min": 848.1,
+            "max": 899.5
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "sit",
+            "rest"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 512,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221657,
+          "vramMiB": 2364.3125
+        },
+        "fftDispatchDelta": 1794,
+        "measuredStartUnix": 1797006465.35322,
+        "measuredEndUnix": 1797006500.58273,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2113,
+              "seconds": 35.2176,
+              "fps": 59.998,
+              "p50Ms": 16.644,
+              "p95Ms": 17.76,
+              "p99Ms": 18.301,
+              "maxMs": 20.516,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 7
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 16.313,
+                "median": 16.313,
+                "min": 16.313,
+                "max": 16.313
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 16.313,
+                "median": 16.313,
+                "min": 16.313,
+                "max": 16.313
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 45.114,
+                "median": 44.9,
+                "min": 42.7,
+                "max": 46.3
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 859.529,
+                "median": 849.4,
+                "min": 848.1,
+                "max": 899.5
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "diagnostic_native",
+        "frame": {
+          "frames": 2091,
+          "seconds": 35.0097,
+          "fps": 59.726,
+          "p50Ms": 16.656,
+          "p95Ms": 17.965,
+          "p99Ms": 18.69,
+          "maxMs": 27.407,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 7,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 7
+          },
+          "thermal": {
+            "nominal": 1,
+            "fair": 6
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": 5.721,
+          "systemLoadApiW": {
+            "n": 7,
+            "mean": 33.291,
+            "median": 36.121,
+            "min": 16.313,
+            "max": 36.121
+          },
+          "systemPowerInApiW": {
+            "n": 7,
+            "mean": 30.379,
+            "median": 32.723,
+            "min": 16.313,
+            "max": 32.723
+          },
+          "batteryPowerSignedApiW": {
+            "n": 7,
+            "mean": -2.913,
+            "median": -3.398,
+            "min": -3.398,
+            "max": 0.0
+          },
+          "godotCpuPct": {
+            "n": 7,
+            "mean": 47.457,
+            "median": 48.2,
+            "min": 45.0,
+            "max": 48.8
+          },
+          "godotRssMiB": {
+            "n": 7,
+            "mean": 785.229,
+            "median": 774.2,
+            "min": 773.9,
+            "max": 812.4
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ],
+            [
+              -2.75,
+              3.85999965667725,
+              -2.15000009536743
+            ]
+          ],
+          "direction": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            5,
+            5
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "chunkLoads": [
+            63,
+            63
+          ],
+          "chunkActive": [
+            63,
+            63
+          ],
+          "catState": [
+            "rest",
+            "sleep"
+          ],
+          "visibleMultiMeshes": [
+            39,
+            39
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 491,
+          "nodeCount": 3587,
+          "resourceCount": 2141,
+          "triangles": 1221669,
+          "vramMiB": 2277.03125
+        },
+        "fftDispatchDelta": 2092,
+        "measuredStartUnix": 1797006504.60898,
+        "measuredEndUnix": 1797006539.62774,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": false,
+            "frame": {
+              "frames": 2091,
+              "seconds": 35.0097,
+              "fps": 59.726,
+              "p50Ms": 16.656,
+              "p95Ms": 17.965,
+              "p99Ms": 18.69,
+              "maxMs": 27.407,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 7,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 7
+              },
+              "thermal": {
+                "nominal": 1,
+                "fair": 6
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": 5.721,
+              "systemLoadApiW": {
+                "n": 7,
+                "mean": 33.291,
+                "median": 36.121,
+                "min": 16.313,
+                "max": 36.121
+              },
+              "systemPowerInApiW": {
+                "n": 7,
+                "mean": 30.379,
+                "median": 32.723,
+                "min": 16.313,
+                "max": 32.723
+              },
+              "batteryPowerSignedApiW": {
+                "n": 7,
+                "mean": -2.913,
+                "median": -3.398,
+                "min": -3.398,
+                "max": 0.0
+              },
+              "godotCpuPct": {
+                "n": 7,
+                "mean": 47.457,
+                "median": 48.2,
+                "min": 45.0,
+                "max": 48.8
+              },
+              "godotRssMiB": {
+                "n": 7,
+                "mean": 785.229,
+                "median": 774.2,
+                "min": 773.9,
+                "max": 812.4
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "status": "OBSERVATIONAL_STATE_MISMATCH",
+      "supplyMatched": true,
+      "singleThermalStateMatched": false,
+      "diagnosticMinusAMedianW": 19.808,
+      "diagnosticMinusA2MedianW": null,
+      "A2MinusAMedianW": null,
+      "diagnosticMinusAP95Ms": 0.205
+    }
+  },
+  "probe": {
+    "mode": "probe",
+    "scene": "home",
+    "runHead": "283e0e949e8b9e41b59b529071ff03819e41e36c",
+    "pidMatched": true,
+    "stop": "SIMULATED_STOP_MARKER",
+    "manifestErrors": [],
+    "exitCode": 3,
+    "windows": [],
+    "pair": null
+  },
+  "reef": {
+    "mode": "baseline",
+    "scene": "reef",
+    "runHead": "eb36b7c21e9357ce5997f4f655ae4ce379592d5c",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [
+      {
+        "label": "baseline",
+        "frame": {
+          "frames": 4426,
+          "seconds": 75.0663,
+          "fps": 58.961,
+          "p50Ms": 16.798,
+          "p95Ms": 18.145,
+          "p99Ms": 19.07,
+          "maxMs": 22.781,
+          "longFrames": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          }
+        },
+        "host": {
+          "samples": 15,
+          "distinctPowerTuples": 2,
+          "powerModes": {
+            "AC_FULL": 15
+          },
+          "thermal": {
+            "nominal": 15
+          },
+          "thermalWarnings": 0,
+          "thermalWarningUnavailable": 0,
+          "firstFairOffsetSec": null,
+          "systemLoadApiW": {
+            "n": 15,
+            "mean": 35.469,
+            "median": 35.268,
+            "min": 35.268,
+            "max": 35.871
+          },
+          "systemPowerInApiW": {
+            "n": 15,
+            "mean": 32.516,
+            "median": 32.063,
+            "min": 32.063,
+            "max": 33.422
+          },
+          "batteryPowerSignedApiW": {
+            "n": 15,
+            "mean": -2.953,
+            "median": -3.205,
+            "min": -3.205,
+            "max": -2.449
+          },
+          "godotCpuPct": {
+            "n": 15,
+            "mean": 39.367,
+            "median": 39.8,
+            "min": 28.5,
+            "max": 44.9
+          },
+          "godotRssMiB": {
+            "n": 15,
+            "mean": 758.587,
+            "median": 744.6,
+            "min": 741.1,
+            "max": 808.7
+          },
+          "wholeDeviceGpuBusy": {
+            "devicePct": null,
+            "rendererPct": null,
+            "tilerPct": null
+          }
+        },
+        "audit": {
+          "eye": [
+            [
+              24.0,
+              -3.19499897956848,
+              4.0
+            ],
+            [
+              24.0,
+              -3.19499897956848,
+              4.0
+            ]
+          ],
+          "direction": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "focused": [
+            true,
+            true
+          ],
+          "activeCameraSdfgi": [
+            true,
+            true
+          ],
+          "activeShadowLightsCount": [
+            1,
+            1
+          ],
+          "cap": [
+            60,
+            60
+          ],
+          "vsync": [
+            1,
+            1
+          ],
+          "scale": [
+            0.769999980926514,
+            0.769999980926514
+          ],
+          "chunkLoads": [
+            289,
+            289
+          ],
+          "chunkActive": [
+            289,
+            289
+          ],
+          "catState": [
+            "sit",
+            "idle"
+          ],
+          "visibleMultiMeshes": [
+            68,
+            68
+          ]
+        },
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "counters": {
+          "drawCalls": 366,
+          "nodeCount": 3883,
+          "resourceCount": 2141,
+          "triangles": 1093991,
+          "vramMiB": 2342.484375
+        },
+        "fftDispatchDelta": 4323,
+        "measuredStartUnix": 1797006035.19258,
+        "measuredEndUnix": 1797006110.26822,
+        "minutes": [
+          {
+            "minute": 1,
+            "fullMinute": true,
+            "frame": {
+              "frames": 3535,
+              "seconds": 60.0085,
+              "fps": 58.908,
+              "p50Ms": 16.802,
+              "p95Ms": 18.208,
+              "p99Ms": 19.113,
+              "maxMs": 22.781,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 12,
+              "distinctPowerTuples": 2,
+              "powerModes": {
+                "AC_FULL": 12
+              },
+              "thermal": {
+                "nominal": 12
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 12,
+                "mean": 35.368,
+                "median": 35.268,
+                "min": 35.268,
+                "max": 35.871
+              },
+              "systemPowerInApiW": {
+                "n": 12,
+                "mean": 32.29,
+                "median": 32.063,
+                "min": 32.063,
+                "max": 33.422
+              },
+              "batteryPowerSignedApiW": {
+                "n": 12,
+                "mean": -3.079,
+                "median": -3.205,
+                "min": -3.205,
+                "max": -2.449
+              },
+              "godotCpuPct": {
+                "n": 12,
+                "mean": 39.183,
+                "median": 40.15,
+                "min": 28.5,
+                "max": 44.9
+              },
+              "godotRssMiB": {
+                "n": 12,
+                "mean": 762.783,
+                "median": 744.85,
+                "min": 741.4,
+                "max": 808.7
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          },
+          {
+            "minute": 2,
+            "fullMinute": false,
+            "frame": {
+              "frames": 891,
+              "seconds": 15.0578,
+              "fps": 59.172,
+              "p50Ms": 16.776,
+              "p95Ms": 17.934,
+              "p99Ms": 18.63,
+              "maxMs": 21.625,
+              "longFrames": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "1000": 0
+              }
+            },
+            "host": {
+              "samples": 3,
+              "distinctPowerTuples": 1,
+              "powerModes": {
+                "AC_FULL": 3
+              },
+              "thermal": {
+                "nominal": 3
+              },
+              "thermalWarnings": 0,
+              "thermalWarningUnavailable": 0,
+              "firstFairOffsetSec": null,
+              "systemLoadApiW": {
+                "n": 3,
+                "mean": 35.871,
+                "median": 35.871,
+                "min": 35.871,
+                "max": 35.871
+              },
+              "systemPowerInApiW": {
+                "n": 3,
+                "mean": 33.422,
+                "median": 33.422,
+                "min": 33.422,
+                "max": 33.422
+              },
+              "batteryPowerSignedApiW": {
+                "n": 3,
+                "mean": -2.449,
+                "median": -2.449,
+                "min": -2.449,
+                "max": -2.449
+              },
+              "godotCpuPct": {
+                "n": 3,
+                "mean": 40.1,
+                "median": 39.8,
+                "min": 39.0,
+                "max": 41.5
+              },
+              "godotRssMiB": {
+                "n": 3,
+                "mean": 741.8,
+                "median": 741.8,
+                "min": 741.1,
+                "max": 742.5
+              },
+              "wholeDeviceGpuBusy": {
+                "devicePct": null,
+                "rendererPct": null,
+                "tilerPct": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pair": null
+  },
+  "smoke": {
+    "mode": "smoke",
+    "scene": "home",
+    "runHead": "e42495b779633aa969665386e217601d0ded6dff",
+    "pidMatched": true,
+    "stop": "",
+    "manifestErrors": [],
+    "exitCode": 0,
+    "windows": [],
+    "pair": null
+  },
+  "desktop": {
+    "samples": 15,
+    "distinctPowerTuples": 2,
+    "powerModes": {
+      "AC_CHARGING": 11,
+      "AC_FULL": 4
+    },
+    "thermal": {
+      "nominal": 15
+    },
+    "thermalWarnings": 0,
+    "thermalWarningUnavailable": 0,
+    "firstFairOffsetSec": null,
+    "systemLoadApiW": {
+      "n": 15,
+      "mean": 16.746,
+      "median": 16.511,
+      "min": 16.511,
+      "max": 17.393
+    },
+    "systemPowerInApiW": {
+      "n": 15,
+      "mean": 18.347,
+      "median": 18.694,
+      "min": 17.393,
+      "max": 18.694
+    },
+    "batteryPowerSignedApiW": {
+      "n": 15,
+      "mean": 1.601,
+      "median": 2.183,
+      "min": 0.0,
+      "max": 2.183
+    },
+    "godotCpuPct": null,
+    "godotRssMiB": null,
+    "wholeDeviceGpuBusy": {
+      "devicePct": null,
+      "rendererPct": null,
+      "tilerPct": null
+    }
+  },
+  "desktop-matched": {
+    "samples": 15,
+    "distinctPowerTuples": 2,
+    "powerModes": {
+      "AC_FULL": 15
+    },
+    "thermal": {
+      "nominal": 15
+    },
+    "thermalWarnings": 0,
+    "thermalWarningUnavailable": 0,
+    "firstFairOffsetSec": null,
+    "systemLoadApiW": {
+      "n": 15,
+      "mean": 15.565,
+      "median": 15.48,
+      "min": 15.48,
+      "max": 15.734
+    },
+    "systemPowerInApiW": {
+      "n": 15,
+      "mean": 15.565,
+      "median": 15.48,
+      "min": 15.48,
+      "max": 15.734
+    },
+    "batteryPowerSignedApiW": {
+      "n": 15,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "godotCpuPct": null,
+    "godotRssMiB": null,
+    "wholeDeviceGpuBusy": {
+      "devicePct": null,
+      "rendererPct": null,
+      "tilerPct": null
+    }
+  }
+}

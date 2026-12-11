@@ -36,6 +36,7 @@ RUNNER_SCRIPT=""
 TELEM_OUT=""
 TELEM_INTERVAL="5.0"
 QA_SLOT=""
+THERMAL_RUN=""
 EXTRA_ARGS=()
 
 while [[ $# -gt 0 ]]; do
@@ -50,6 +51,8 @@ while [[ $# -gt 0 ]]; do
       QA_SLOT="$2"; shift 2 ;;
     --resolution)
       RESOLUTION="$2"; shift 2 ;;
+    --thermal-run)
+      THERMAL_RUN="$2"; shift 2 ;;
     --)
       shift
       EXTRA_ARGS+=("$@")
@@ -58,6 +61,21 @@ while [[ $# -gt 0 ]]; do
       EXTRA_ARGS+=("$1"); shift ;;
   esac
 done
+
+if [[ -n "$THERMAL_RUN" ]]; then
+  if [[ "$THERMAL_RUN" != /tmp/* || ! -d "$THERMAL_RUN" || -z "$RUNNER_SCRIPT" || -e "$THERMAL_RUN/host.json" ]]; then
+    printf '%s\n' 'Thermal QA requires a fresh /tmp directory and runner.' >&2
+    exit 2
+  fi
+  export TIDEHAVEN_THERM_STRICT=1 TIDEHAVEN_THERM_RUN_DIR="$THERMAL_RUN"
+  export TIDEHAVEN_THERM_TIMEOUT="${TIDEHAVEN_THERM_TIMEOUT:-210}"
+  TELEM_OUT="$THERMAL_RUN/host.json"
+  MARKER_FILE="$THERMAL_RUN/phase"
+  ABORT_FILE="$THERMAL_RUN/abort"
+else
+  MARKER_FILE=/tmp/s1a_phase_marker.txt
+  ABORT_FILE=/tmp/s1a_thermal_abort
+fi
 
 if [[ -z "$QA_SLOT" ]]; then
   TMP_DIR="$(mktemp -d /tmp/tidehaven_fullstack.XXXXXX)"
@@ -74,10 +92,10 @@ if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
 fi
 
 if [[ -n "$TELEM_OUT" ]]; then
-  rm -f /tmp/s1a_thermal_abort /tmp/s1a_phase_marker.txt
+  rm -f "$ABORT_FILE" "$MARKER_FILE"
   "${CMD[@]}" &
   GPID=$!
-  python3 "$SCRIPT_DIR/host_telemetry.py" "$GPID" "$TELEM_OUT" /tmp/s1a_phase_marker.txt "$TELEM_INTERVAL" /tmp/s1a_thermal_abort &
+  python3 "$SCRIPT_DIR/host_telemetry.py" "$GPID" "$TELEM_OUT" "$MARKER_FILE" "$TELEM_INTERVAL" "$ABORT_FILE" &
   TPID=$!
   set +e
   wait "$GPID"
