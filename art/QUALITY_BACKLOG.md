@@ -428,3 +428,5 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - G31 延续 OP-06/08/09/10。真实用品锚点可供猫自主选择，有限原生样本未完成新用品到访。接触、音画、膝上与第一人称手部继续归原编号和 LIFE-ART。fair 动态 P95 超原门槛，关联 PERF-THERMAL-01 / OP-25，维持 P1 OPEN / DIAGNOSED_PARTIAL。
 
 - G31 独立 L3 QA 复核 OP-07 两碗、OP-08/09/10 原陪伴样板和动态用品撤销。新增抓挠与玩具到访未完成，沿原编号归 LIFE-ART。OP-25 / PERF-THERMAL-01 保持 P1 OPEN / DIAGNOSED_PARTIAL，保留 fair 动态 26.174 ms 的原始失败。ENG-12 继续登记，普通运行退出 7 Texture RID、开发与独立契约夹具均见 14。既有 OP-01..25 和猫商用许可保留。[证据](../handoff/evidence/g31/independent/)
+
+- G32 居民自主生活：三人三点日程、坏天气避雨、分层调度与存档 v3 已自测。人工观感仍欠：日常生活自然度、避雨行走观感、远景停留是否像「在过日子」，一并归 LIFE-ART，不在本轮签收。天气响应本轮复跑未触发输入，判 PARTIAL 并保留同源码通过记录，不重跑刷分。热机复跑家内动态窗 47.0 FPS / P95 24.659 ms 超线已登记，OP-25 / PERF-THERMAL-01 维持 P1 OPEN / DIAGNOSED_PARTIAL，不降质、不重开专项。[G32 证据](../handoff/evidence/g32/index.json)

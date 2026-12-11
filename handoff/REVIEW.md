@@ -1,3 +1,21 @@
+# TE-G32 · 小镇居民自主生活 · 开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+固定生产源码 `f6aa192c9576aa5fbf1f635ed5fa12582ead7682`，`godot/` 相对 G31 `170cacda` 增量 6 文件 618 增 / 116 删。三人（林岚 / 周砚 / 陈汐）保留原名、ID、关系、旧任务与模型许可，各得 3 个真实活动点（工作 / 休息 / 观察 / 避雨），校验、运行、回档共用同一份解析后 waypoint，修掉 G32-0 实测的「门元数据与行走点列不同源」缺陷（陈汐 44 点 vs 6 点）。
+
+- 生产停留窗口内陈汐按 260 s 初始停留不离站；缩短停留夹具（0.14）下三人各自然到达并离开 3 点，阻塞占比 0.0，未同步。
+- 分层 near/mid/far（30/26、60/54 滞回）：离返 100 m 各一次，转换 6+6，远→近位移 0.0 m，家中镇区 `districtAwake=0`。
+- 对话沿用原 E 与原文案，加一行状态语境，交谈零位移，关闭回原语义点；陈汐「聊聊浅礁」保留。
+- 存档 v3：F5 → 新进程 F9 还原语义点与停留 259.87/33.87/39.87；两个候选关闭、以及仅关闭居民日程两种情形各自拒读拒写，原档 SHA 不变；真实主档 `2ee30d2d…e78a` 全程未动。
+- 性能两窗达门槛：家内雨夜 54.8 FPS / P95 20.282 ms，家内动态 56.5 FPS / P95 20.235 ms，镇中走动 59.3 FPS / P95 18.916 ms。
+
+**保留问题**：G32-C 天气响应本轮复跑 R 输入未送达（`wetRequested=day`）判 PARTIAL，同源码早前一次 8/8 通过，两次证据都在；热机复跑家内动态窗曾 47.0 FPS / P95 24.659 ms 超线，数值登记不掩盖；人工观感未签收，归 LIFE-ART；OP-25 维持 P1 OPEN。
+
+[完整交接与启动命令](TE-G32_RESUME.md) · [证据索引](evidence/g32/index.json)
+
+---
+
 # G31 · 独立 L3 QA 交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

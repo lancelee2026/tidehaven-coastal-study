@@ -1,10 +1,16 @@
 extends CharacterBody3D
 ## Locomotion follows surveyed floor corridors, with physical walls and doors authoritative.
+## G32: every walking step, door lookup and restored pose reads the same resolved waypoint record.
 
 const BODY_LAYER := 32
 const PLAYERS_AND_WORLD := 1 | 4 | BODY_LAYER
+const WEATHER_HOLD := 2.0
 var specification: Dictionary
 var route: Array[Vector3] = []
+var records: Array[Dictionary] = []
+var stops: Array[Dictionary] = []
+var schedule := false
+var phase := 0
 var world: Node3D
 var player: Node3D
 var animation: AnimationPlayer
@@ -19,12 +25,19 @@ var state := "activity"
 var arrivals := 0
 var meters := 0.0
 var shelter_point := Vector3.INF
+var shelter_index := -1
 var sheltering := false
 var activity_seconds := 0.0
+var weather_hold := 0.0
+var resume_phase := 0
+var walk_goal := -1
 
-func setup(spec: Dictionary, points: Array[Vector3], loader: Node3D, observer: Node3D, asset: PackedScene) -> bool:
+func setup(spec: Dictionary, resolved: Array[Dictionary], loader: Node3D, observer: Node3D, asset: PackedScene) -> bool:
 	specification = spec
-	route = points
+	records = resolved
+	route = []
+	for record in resolved:
+		route.append(record.world)
 	world = loader
 	player = observer
 	name = str(spec["id"])
@@ -51,14 +64,31 @@ func setup(spec: Dictionary, points: Array[Vector3], loader: Node3D, observer: N
 		return false
 	for clip in animation.get_animation_list():
 		animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-	position = points[0] + Vector3.UP * 0.06
+	_index_stops()
+	position = route[0] + Vector3.UP * 0.06
 	rotation.y = float(spec["lookYaw"][0])
 	dwell = float(spec["stopsSeconds"][0])
-	_play(&"Idle")
+	if schedule:
+		phase = 0
+		target = int(stops[0].index)
+		dwell = float(stops[0].dwell)
+		rotation.y = float(stops[0].lookYaw)
+	else:
+		_play(&"Idle")
 	return true
 
+## Only real dwell records become life stops; transit waypoints are never claimed as activity.
+func _index_stops() -> void:
+	stops.clear()
+	for record in records:
+		if float(record.get("dwell", 0.0)) > 0.0 and str(record.get("activity", "")) in ["work", "rest", "observe", "shelter"]:
+			stops.append(record)
+	schedule = stops.size() >= 3
+	if not schedule:
+		stops.clear()
+
 func _play(clip: StringName) -> void:
-	if animation.current_animation != clip:
+	if animation != null and animation.current_animation != clip:
 		animation.play(clip, 0.19)
 
 func _face(delta: float, along: Vector3) -> void:
@@ -73,7 +103,7 @@ func _physics_process(delta: float) -> void:
 		state = "conversation"
 		_face(delta, player.global_position - global_position)
 		_play(&"Talk")
-	elif _seek_shelter(delta):
+	elif schedule and _seek_shelter(delta):
 		pass
 	elif recovery > 0.0:
 		recovery -= delta
@@ -81,12 +111,17 @@ func _physics_process(delta: float) -> void:
 		_play(&"Idle")
 	elif dwell > 0.0:
 		dwell -= delta
-		state = "activity"
+		state = str(_stop().get("activity", "activity")) if schedule else "activity"
 		var end := int(target != 0)
-		rotation.y = lerp_angle(rotation.y, float(specification["lookYaw"][end]), minf(delta * 7.0, 1.0))
+		var look: float = float(_stop().get("lookYaw", specification["lookYaw"][end])) if schedule \
+			else float(specification["lookYaw"][end])
+		rotation.y = lerp_angle(rotation.y, look, minf(delta * 7.0, 1.0))
 		_play_activity(end, delta)
 		if dwell <= 0.0:
-			target += direction
+			if schedule:
+				_advance_stop()
+			else:
+				target += direction
 	else:
 		_move_toward_route(delta)
 	var before := global_position
@@ -99,43 +134,67 @@ func _physics_process(delta: float) -> void:
 		if blocked > 1.2:
 			blocked = 0.0
 			recovery = 3.0
-			direction *= -1
-			target = clampi(target + direction, 0, route.size() - 1)
+			if schedule:
+				_begin_walk(walk_goal)
+			else:
+				direction *= -1
+				target = clampi(target + direction, 0, route.size() - 1)
 
+func _stop() -> Dictionary:
+	if stops.is_empty():
+		return {}
+	return stops[posmod(phase, stops.size())]
+
+func _record_at(index: int) -> Dictionary:
+	return records[clampi(index, 0, records.size() - 1)]
+
+func _advance_stop() -> void:
+	phase = posmod(phase + 1, stops.size())
+	_begin_walk(int(stops[phase].index))
+	dwell = 0.0
+	activity_seconds = 0.0
+
+func _resume_stop() -> void:
+	phase = posmod(resume_phase, stops.size())
+	_begin_walk(int(stops[phase].index))
+	dwell = 0.0
+	activity_seconds = 0.0
+
+## One corridor step at a time: never a straight line to a distant target.
+func _begin_walk(goal: int) -> void:
+	walk_goal = clampi(goal, 0, route.size() - 1)
+	if target != walk_goal:
+		target = target + (1 if walk_goal > target else -1)
+	target = clampi(target, 0, route.size() - 1)
+
+## G32 shelter walks the resolved corridor. It never steps straight at a shelter point.
 func _seek_shelter(delta: float) -> bool:
-	var rain: bool = specification.get("shelterAtStart", false) and world.lighting.current_weather != "day"
-	if not rain:
+	if shelter_index < 0:
+		return false
+	var wet: bool = world.lighting.current_weather != "day"
+	weather_hold = clampf(weather_hold + delta * (1.0 if wet else -1.0), -WEATHER_HOLD, WEATHER_HOLD)
+	if weather_hold < WEATHER_HOLD:
 		if sheltering:
 			sheltering = false
-			target = 0
-			dwell = 0.0
+			_resume_stop()
 		return false
-	if target == route.size()-1:
-		dwell = 0.0
-		direction = -1
-		target = route.size()-2
-		return false
-	if target != 0 or (dwell <= 0.0 and not sheltering):
-		return false
-	sheltering = true
+	if not sheltering:
+		sheltering = true
+		shelter_point = route[shelter_index]
+		_begin_walk(shelter_index)
 	state = "shelter"
-	if shelter_point.is_finite():
-		var to_shelter := shelter_point - global_position
-		to_shelter.y = 0.0
-		if to_shelter.length() > 0.25:
-			var step := to_shelter.normalized() * float(specification.speed)
-			if not test_move(global_transform, step * 0.18):
-				velocity.x = step.x
-				velocity.z = step.z
-				_face(delta,step)
-				_play(&"Walk")
-				return true
-	_play_activity(0, delta)
+	if target != shelter_index:
+		dwell = 0.0
+		_move_toward_route(delta)
+		return true
+	dwell = 0.0
+	rotation.y = lerp_angle(rotation.y, float(_record_at(shelter_index).get("lookYaw", rotation.y)), minf(delta * 7.0, 1.0))
+	_play(&"Idle")
 	return true
 
-
 func _play_activity(stop: int, delta: float) -> void:
-	var clip := StringName(specification["clips"][stop])
+	var clip_name := str(_stop().get("clip", "Idle")) if schedule else str(specification["clips"][stop])
+	var clip := StringName(clip_name)
 	var interval := float(specification.get("activityIntervalSeconds", 0.0))
 	if interval > 0.0 and clip != &"Idle" and animation.has_animation(clip):
 		activity_seconds += delta
@@ -145,9 +204,25 @@ func _play_activity(stop: int, delta: float) -> void:
 
 func _move_toward_route(delta: float) -> void:
 	state = "travel"
-	var along := route[target] - global_position
+	var dest := clampi(target, 0, route.size() - 1)
+	var along := route[dest] - global_position
 	along.y = 0.0
-	if along.length() < 0.18:
+	# A semantic stop is satisfied by standing at its anchor; counters and sills keep
+	# the capsule ~0.25 m away, so the schedule needs a slightly wider arrival radius.
+	var reach := 0.32 if schedule else 0.18
+	if along.length() < reach:
+		if schedule:
+			if dest == walk_goal:
+				if sheltering:
+					dwell = 0.0
+					return
+				arrivals += 1
+				dwell = float(stops[phase].dwell)
+				activity_seconds = 0.0
+			else:
+				target = dest + (1 if walk_goal > dest else -1)
+				target = clampi(target, 0, route.size() - 1)
+			return
 		if target == 0 or target == route.size() - 1:
 			arrivals += 1
 			direction = 1 if target == 0 else -1
@@ -155,10 +230,10 @@ func _move_toward_route(delta: float) -> void:
 		else:
 			target += direction
 		return
-	var door := str(specification["route"][target].get("door", ""))
-	var before := clampi(target - direction, 0, route.size() - 1)
+	var step := (1 if walk_goal > dest else -1) if schedule else direction
+	var door := str(_record_at(dest).get("door", ""))
 	if door.is_empty():
-		door = str(specification["route"][before].get("door", ""))
+		door = str(_record_at(clampi(dest - step, 0, route.size() - 1)).get("door", ""))
 	if not door.is_empty() and along.length() < 1.2 and not world.get_doors_state_dict().get(door, true):
 		world.set_door_open_by_id(door, true)
 	var heading := along.normalized()
@@ -173,8 +248,29 @@ func _move_toward_route(delta: float) -> void:
 	velocity.z = stride.z
 	_face(delta, stride)
 
+## Read-only semantic context for the dialogue seam. G33 consumes it; it never changes story state.
+func context() -> Dictionary:
+	var stop := _stop() if schedule else {}
+	return {"point": str(stop.get("id", "")), "activity": str(stop.get("activity", state)),
+		"indoor": bool(stop.get("indoor", false)), "shelter": bool(stop.get("shelter", false)),
+		"wet": world.lighting.current_weather != "day" if world != null else false}
+
+func resume_activity() -> void:
+	talking = false
+	blocked = 0.0
+	recovery = 0.0
+	if schedule:
+		dwell = maxf(dwell, 0.6)
+		state = str(_stop().get("activity", "activity"))
+
 func snapshot() -> Dictionary:
-	return {"at": [position.x,position.y,position.z], "yaw":rotation.y,"target":target,"direction":direction,"dwell":maxf(dwell, 0.0)}
+	var out := {"at": [position.x,position.y,position.z], "yaw":rotation.y,"target":target,"direction":direction,"dwell":maxf(dwell, 0.0)}
+	if schedule:
+		out["point"] = str(_stop().get("id", ""))
+		out["phase"] = phase
+		out["activity"] = str(_stop().get("activity", ""))
+		out["sheltering"] = sheltering
+	return out
 
 func restore(saved: Dictionary) -> void:
 	var feet := Vector3(float(saved.at[0]),float(saved.at[1]),float(saved.at[2]))
@@ -182,10 +278,39 @@ func restore(saved: Dictionary) -> void:
 		feet = world.town.restore_ground_pose(feet)
 	position = feet
 	rotation.y = float(saved.yaw)
-	target = int(saved.target)
+	target = clampi(int(saved.target), 0, route.size() - 1)
 	direction = int(saved.direction)
 	dwell = float(saved.dwell)
 	talking = false
 	blocked = 0.0
 	recovery = 0.0
 	sheltering = false
+	weather_hold = 0.0
+	if schedule:
+		phase = _phase_for_point(str(saved.get("point", "")))
+		if phase < 0:
+			phase = _phase_for_index(target)
+		if saved.has("phase") and int(saved.phase) >= 0 and int(saved.phase) < stops.size():
+			phase = int(saved.phase)
+		if dwell <= 0.0:
+			dwell = 0.35
+		state = str(_stop().get("activity", "activity"))
+		_play(&"Idle")
+
+func _phase_for_point(point_id: String) -> int:
+	if point_id.is_empty():
+		return -1
+	for index in stops.size():
+		if str(stops[index].get("id", "")) == point_id:
+			return index
+	return -1
+
+func _phase_for_index(index: int) -> int:
+	var best := 0
+	var best_distance := 1 << 30
+	for slot in stops.size():
+		var delta: int = absi(int(stops[slot].index) - index)
+		if delta < best_distance:
+			best_distance = delta
+			best = slot
+	return best

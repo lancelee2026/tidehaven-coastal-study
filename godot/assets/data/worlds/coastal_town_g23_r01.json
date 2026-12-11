@@ -31,6 +31,7 @@
   ],
   "storyArrival": {"XZ":[-30,-166],"endZ":-232.0,"halfWidth":32.0},
   "residentLoop": {"id":"bay_fisher","service":"saltwind_tide_hall","stops":[{"road":"saltwind_commute","at":[-29.9,0,-188.4]},{"road":"tide_court","at":[-29.8,0,-187.0]},{"road":"saltwind_commute","at":[-29.9,0,-185.8]}]},
+  "retiredResidentRests": {"cafe_keeper": {"building":"cafe_wharf","local":[2.4,0,3.85]}},
   "retiredLots": {
     "cafe_wharf": {"at":[0.4,3.25,-12.7],"yaw":1.57079637050629,"bounds":[[-3.85,-0.42,-2.65],[3.85,4.13,4.693]]},
     "coast_workshop": {"at":[6.5,4.759902,-43.349998],"yaw":0.0,"bounds":[[-2.32,-4.374,-1.98],[2.32,4.19,2.2]]},

@@ -1,5 +1,6 @@
 extends Node3D
 ## Data defines performers, dialogue graphs, and quest rules. Inventory owns all item mutations.
+## G32: one resolved waypoint list per resident is the only source for validation, walking and restore.
 
 const Story = preload("res://scripts/coastal_story.gd")
 const Actor = preload("res://scripts/resident_actor.gd")
@@ -7,6 +8,13 @@ const SPEC_PATH := "res://assets/data/residents.json"
 const GRAPH_PATH := "res://assets/data/resident_dialogue.json"
 const EFFECTS := ["", "close", "shop", "accept", "claim"]
 const CONDITIONS := ["", "available", "active", "ready", "completed", "knows_resident"]
+const ACTIVITIES := ["work", "rest", "observe", "shelter"]
+const CONTEXT_KEYS := ["work", "rest", "observe", "shelter", "wet", "dry"]
+const R01_POINT_IDS := ["r01.street.0", "r01.street.1", "r01.street.2", "r01.entry", "r01.landing", "r01.marker"]
+const NEAR_M := 30.0
+const NEAR_EXIT_M := 26.0
+const FAR_M := 60.0
+const FAR_EXIT_M := 54.0
 var host: Node3D
 var specs: Dictionary = {}
 var nodes: Dictionary = {}
@@ -15,6 +23,8 @@ var actors: Dictionary = {}
 var relationships: Dictionary = {}
 var progress: Dictionary = {}
 var poses: Dictionary = {}
+var schedules: Dictionary = {}
+var life: Dictionary = {}
 var r01_legacy_poses_pending := false
 var r01_fisher_route_size := 0
 var active_id := ""
@@ -22,8 +32,14 @@ var active_node := ""
 var known_before := false
 var actor_limit := 3
 var available := false
+var schedule_enabled := false
+var schedule_requested := false
 var story := Story.new()
 var relationship_tags: Array[String] = ["met"]
+var tiers: Dictionary = {}
+var tier_counts := {"near": 0, "mid": 0, "far": 0, "transitions": 0, "physicsOn": 0, "physicsOff": 0,
+	"animationPaused": 0, "resumes": 0, "logicTicks": 0}
+var life_report: Dictionary = {}
 
 func setup(scene_host: Node3D) -> void:
 	host = scene_host
@@ -59,6 +75,7 @@ func setup(scene_host: Node3D) -> void:
 		specs.clear()
 		nodes.clear()
 		quests.clear()
+		life.clear()
 		push_error("Invalid resident production data")
 
 func _read(path: String) -> Variant:
@@ -78,7 +95,7 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 	var candidate_specs := _index(residents.get("residents"))
 	var candidate_nodes := _index(graph.get("nodes"))
 	var candidate_quests := _index(graph.get("quests"))
-	if residents.get("version") != 1 or graph.get("version") not in [1.0,2.0] and graph.get("version") not in [1,2] or candidate_specs.is_empty() or candidate_nodes.is_empty() or candidate_quests.is_empty():
+	if int(residents.get("version", 0)) not in [1, 2] or int(graph.get("version", 0)) not in [1, 2] or candidate_specs.is_empty() or candidate_nodes.is_empty() or candidate_quests.is_empty():
 		return false
 	var world = _read("res://assets/data/worlds/coastal_town_01.json")
 	var reef = _read("res://assets/reef/reef-canyon-waters.json")
@@ -87,6 +104,7 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 	for spec in candidate_specs.values():
 		if not candidate_nodes.has(spec.get("dialogue")) or candidate_nodes[spec["dialogue"]].get("speaker") != spec["id"] or not spec.get("route") is Array or spec["route"].size() < 2:
 			return false
+		var seen_points := {}
 		for waypoint in spec["route"]:
 			if not waypoint is Dictionary:
 				return false
@@ -97,6 +115,14 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 				return false
 			if waypoint.has("door") and (building == "" or not str(waypoint["door"]).begins_with(str(building) + ".door.")):
 				return false
+			if waypoint.has("id"):
+				if not waypoint["id"] is String or waypoint["id"].is_empty() or seen_points.has(waypoint["id"]):
+					return false
+				seen_points[waypoint["id"]] = true
+			if waypoint.has("porchCorrection") and (building == "" or typeof(waypoint["porchCorrection"]) not in [TYPE_INT, TYPE_FLOAT]):
+				return false
+		if spec.has("life") and not _validate_life(spec, seen_points):
+			return false
 	var tags: Array[String] = ["met"]
 	for quest in candidate_quests.values():
 		if not candidate_specs.has(quest.get("giver")) or quest.get("optional") != true or not quest.get("evidence") is Array or quest.evidence.is_empty():
@@ -146,6 +172,56 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 	specs = candidate_specs
 	nodes = candidate_nodes
 	quests = candidate_quests
+	life = {}
+	for id in specs:
+		if specs[id].has("life"):
+			life[id] = specs[id]["life"]
+	schedule_enabled = schedule_requested and not life.is_empty()
+	return true
+
+## Life data is optional, but when present it must be finite, semantic and uniquely keyed.
+func _validate_life(spec: Dictionary, waypoints: Dictionary) -> bool:
+	var row: Dictionary = spec["life"]
+	if not row.get("points") is Array or row["points"].size() < 3:
+		return false
+	# The R01 fisher route is generated from the surveyed street loop, so its point ids are
+	# declared here instead of duplicating 44 waypoints in the data table.
+	var allowed := waypoints.duplicate()
+	if str(spec.get("id", "")) == "bay_fisher":
+		for point_id in R01_POINT_IDS:
+			allowed[point_id] = true
+	var ids := {}
+	for point in row["points"]:
+		if not point is Dictionary or not point.get("id") is String or point["id"].is_empty() or ids.has(point["id"]):
+			return false
+		ids[point["id"]] = true
+		if not allowed.has(point["id"]):
+			return false
+		if str(point.get("activity", "")) not in ACTIVITIES:
+			return false
+		var dwell = point.get("dwell", 0.0)
+		if typeof(dwell) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(dwell)) or float(dwell) < 1.0 or float(dwell) > 600.0:
+			return false
+		if not point.get("clip", "") is String or str(point["clip"]).is_empty():
+			return false
+		if not _vector_is_valid([point.get("lookYaw", 0.0), 0.0, 0.0]):
+			return false
+		var point_shelter: Variant = point.get("shelterAt", "")
+		if not point_shelter is String:
+			return false
+		if str(point_shelter) != "" and not ids.has(str(point_shelter)) and not allowed.has(str(point_shelter)):
+			return false
+	if str(row.get("shelterAt", "")) != "" and not ids.has(str(row.get("shelterAt", ""))):
+		return false
+	for line in row.get("contextLines", []):
+		if not line is Dictionary or not line.get("text") is String or str(line.text).is_empty():
+			return false
+		var keys: int = 0
+		for key in CONTEXT_KEYS:
+			if line.has(key) and bool(line[key]):
+				keys += 1
+		if keys == 0:
+			return false
 	return true
 
 func _validate_graph_paths(people: Dictionary, graph: Dictionary) -> bool:
@@ -182,6 +258,7 @@ func unmount() -> void:
 		remove_child(actors[id])
 		actors[id].queue_free()
 	actors.clear()
+	tiers.clear()
 
 func mount(town: Node3D) -> void:
 	if not available or town == null:
@@ -190,62 +267,139 @@ func mount(town: Node3D) -> void:
 		if actors.size() >= actor_limit:
 			break
 		var spec: Dictionary = specs[id]
-		var points: Array[Vector3] = []
-		for waypoint in spec["route"]:
-			if waypoint.has("building"):
-				points.append(town.local_to_world(waypoint["building"], _point(waypoint["local"])))
-			else:
-				points.append(_point(waypoint["at"]))
+		var records := _resolve(id, town)
+		if records.is_empty():
+			continue
 		var corrected: bool = not town.correction.is_empty()
-		var is_fisher: bool = id == "bay_fisher"
-		if corrected:
-			if is_fisher:
-				points = town.corrected_resident_route()
-			else:
-				var store_id: String = spec.route[0].building
-				var yaw_delta: float = town.records[store_id].node.global_rotation.y - float(town.correction.retiredLots[store_id].yaw)
-				spec = spec.duplicate()
-				spec.lookYaw = spec.lookYaw.map(func(yaw): return yaw + yaw_delta)
-				if id == "cafe_keeper" and town.correction.has("cafePorchRoute"):
-					var porch: Array = town.correction.cafePorchRoute
-					for index in porch.size():
-						points[points.size() - porch.size() + index] = town.local_to_world(store_id, _point(porch[index]))
+		if corrected and id != "bay_fisher":
+			var store_id: String = spec.route[0].building
+			var yaw_delta: float = town.records[store_id].node.global_rotation.y - float(town.correction.retiredLots[store_id].yaw)
+			spec = spec.duplicate()
+			spec.lookYaw = spec.lookYaw.map(func(yaw): return yaw + yaw_delta)
+			for index in records.size():
+				if records[index].has("lifeLook"):
+					records[index].lookYaw = float(records[index].lifeLook) + yaw_delta
 		var asset := load("res://assets/residents/%s.glb" % spec["asset"]) as PackedScene
 		if asset == null:
 			continue
 		var actor := Actor.new()
-		if not actor.setup(spec, points, host.worlds, host.player, asset):
+		if not actor.setup(spec, records, host.worlds, host.player, asset):
 			actor.free()
 			continue
-		if corrected and is_fisher:
-			actor.shelter_point = points.back()
-		elif spec.has("shelterPoint"):
-			var point: Dictionary = spec.shelterPoint
-			actor.shelter_point = town.local_to_world(point.building, _point(point.local))
+		actor.shelter_index = _shelter_index(id, records)
 		add_child(actor)
 		if poses.has(id):
 			_restore_mounted_pose(town, id, actor, poses[id], r01_legacy_poses_pending)
+		elif schedules.has(id):
+			actor.restore(pose_from_schedule(id, records))
 		elif spec.has("initialDistrictDwell"):
-			var at: Vector3 = points.back() + Vector3.UP * 0.06
-			actor.restore({"at":[at.x,at.y,at.z], "yaw":spec.lookYaw[1], "target":points.size()-1, "direction":-1, "dwell":spec.initialDistrictDwell})
+			var at: Vector3 = records.back().world + Vector3.UP * 0.06
+			actor.restore({"at":[at.x,at.y,at.z], "yaw":float(spec.lookYaw[1]), "target":records.size()-1, "direction":-1, "dwell":spec.initialDistrictDwell})
 		actors[id] = actor
 		if r01_legacy_poses_pending and poses.has(id):
 			poses[id] = actor.snapshot()
 	r01_legacy_poses_pending = false
 
+## Resolve every resident waypoint once: world position, door, stable id and life semantics.
+func _resolve(id: String, town: Node3D) -> Array[Dictionary]:
+	var spec: Dictionary = specs[id]
+	var out: Array[Dictionary] = []
+	var corrected: bool = not town.correction.is_empty()
+	var semantics: Array = life.get(id, {}).get("points", []) if schedule_enabled else []
+	var by_id := {}
+	for point in semantics:
+		by_id[str(point.id)] = point
+	var porch: Array = town.correction.get("cafePorchRoute", []) if corrected else []
+	var ids: Array = []
+	var worlds: Array = []
+	var doors: Array = []
+	var buildings: Array = []
+	if corrected and id == "bay_fisher":
+		var points: Array[Vector3] = town.corrected_resident_route()
+		for index in points.size():
+			ids.append(R01_POINT_IDS[index] if index < R01_POINT_IDS.size() else "r01.extra.%d" % index)
+			worlds.append(points[index])
+			doors.append("")
+			buildings.append("saltwind_tide_hall" if index >= 4 else "")
+	else:
+		for waypoint in spec["route"]:
+			# Candidate-only connection points never appear when the candidate is off.
+			if not schedule_enabled and bool(waypoint.get("g32", false)):
+				continue
+			var building: String = str(waypoint.get("building", ""))
+			var at: Vector3
+			if building == "":
+				at = _point(waypoint["at"])
+			elif waypoint.has("porchCorrection") and not porch.is_empty():
+				at = town.local_to_world(building, _point(porch[int(waypoint.porchCorrection)]))
+			else:
+				at = town.local_to_world(building, _point(waypoint["local"]))
+			ids.append(str(waypoint.get("id", "%s.route.%d" % [id, ids.size()])))
+			worlds.append(at)
+			doors.append(str(waypoint.get("door", "")))
+			buildings.append(building)
+	var matched := 0
+	for index in ids.size():
+		var point: Dictionary = by_id.get(ids[index], {})
+		var record := {"index": index, "id": str(ids[index]), "world": worlds[index], "door": str(doors[index]),
+			"building": str(buildings[index]), "activity": "", "dwell": 0.0, "clip": "Idle",
+			"lookYaw": 0.0, "shelter": false, "indoor": false}
+		if not point.is_empty():
+			matched += 1
+			record.activity = str(point.get("activity", ""))
+			record.dwell = float(point.get("dwell", 0.0))
+			record.clip = str(point.get("clip", "Idle"))
+			record.shelter = bool(point.get("shelter", false))
+			record.indoor = bool(point.get("indoor", false))
+			record["lifeLook"] = float(point.get("lookYaw", 0.0))
+			record.lookYaw = float(point.get("lookYaw", 0.0))
+		out.append(record)
+	var semantic_total: int = semantics.size()
+	life_report[id] = {"points": semantic_total, "matched": matched, "resolved": out.size(),
+		"complete": semantic_total > 0 and matched == semantic_total}
+	return out
+
+func _shelter_index(id: String, records: Array[Dictionary]) -> int:
+	var row: Dictionary = life.get(id, {})
+	var target: String = str(row.get("shelterAt", ""))
+	if target.is_empty():
+		return -1
+	for index in records.size():
+		if str(records[index].id) == target:
+			return index
+	return -1
+
 func _restore_mounted_pose(town: Node3D, id: String, actor: CharacterBody3D, saved: Dictionary, migrate_layout: bool) -> void:
 	var pose := _migrated_r01_pose(town, id, saved, actor.route) if migrate_layout else saved
-	if id == "cafe_keeper" and town.correction.has("cafePorchRoute") and pose.target == actor.route.size() - 1 and pose.dwell > 0.0:
-		# A previous R01 save can restore a full porch dwell on the old door axis.
-		# Keep the patrol indices and remaining dwell. Remap only the retired resting position.
-		var former: Dictionary = specs[id].route.back()
-		var local: Vector3 = town.world_to_local(former.building, _point(pose.at))
-		var old_stop := _point(former.local)
-		if Vector2(local.x - old_stop.x, local.z - old_stop.z).length() < 0.30:
-			var rest: Vector3 = actor.route.back()
-			pose = pose.duplicate()
-			pose.at = [rest.x, rest.y, rest.z]
+	pose = _migrate_retired_rest(town, id, actor, pose)
 	actor.restore(pose)
+	if schedules.has(id) and actor.schedule:
+		var row: Dictionary = schedules[id]
+		actor.restore({"at": pose.at, "yaw": pose.yaw, "target": int(row.get("index", pose.target)),
+			"direction": pose.direction, "dwell": float(row.get("dwell", pose.dwell)),
+			"point": str(row.get("point", "")), "phase": int(row.get("phase", 0))})
+
+## A G31-era save can restore a full porch dwell on the retired cafe door axis.
+func _migrate_retired_rest(town: Node3D, id: String, actor: CharacterBody3D, pose: Dictionary) -> Dictionary:
+	if id != "cafe_keeper" or not town.correction.has("cafePorchRoute") or float(pose.get("dwell", 0.0)) <= 0.0:
+		return pose
+	var retired: Dictionary = town.correction.get("retiredResidentRests", {}).get(id, {})
+	if retired.is_empty():
+		return pose
+	var local: Vector3 = town.world_to_local(str(retired.building), _point(pose.at))
+	if Vector2(local.x - float(retired.local[0]), local.z - float(retired.local[2])).length() >= 0.30:
+		return pose
+	var porch_index: int = -1
+	for index in actor.records.size():
+		if str(actor.records[index].get("id", "")) == "cafe.porch.end":
+			porch_index = index
+	if porch_index < 0:
+		return pose
+	var rest: Vector3 = actor.route[porch_index]
+	var migrated: Dictionary = pose.duplicate()
+	migrated.at = [rest.x, rest.y, rest.z]
+	migrated.target = porch_index
+	return migrated
 
 func _migrated_r01_pose(town: Node3D, id: String, old: Dictionary, route: Array[Vector3]) -> Dictionary:
 	var pose := old.duplicate()
@@ -285,8 +439,38 @@ func begin_dialogue(id: String) -> void:
 func end_dialogue() -> void:
 	if actors.has(active_id):
 		actors[active_id].talking = false
+		actors[active_id].resume_activity()
 	active_id = ""
 	active_node = ""
+
+## Read-only daily context for the dialogue seam (G33 reads it; this round only shows it).
+## Precedence: wet outdoors, then the current activity, then a covered rest, then weather.
+func context_for(id: String) -> String:
+	if not actors.has(id):
+		return ""
+	var actor = actors[id]
+	if not actor.schedule:
+		return ""
+	var info: Dictionary = actor.context()
+	var lines: Array = life.get(id, {}).get("contextLines", [])
+	if bool(info.wet) and not bool(info.indoor):
+		var wet := _first_line(lines, "wet")
+		if wet != "":
+			return wet
+	var own := _first_line(lines, str(info.activity))
+	if own != "":
+		return own
+	if bool(info.shelter):
+		var rest := _first_line(lines, "rest")
+		if rest != "":
+			return rest
+	return _first_line(lines, "wet" if bool(info.wet) else "dry")
+
+func _first_line(lines: Array, key: String) -> String:
+	for line in lines:
+		if line.has(key):
+			return str(line.text)
+	return ""
 
 func _phase(id: String) -> String:
 	return progress.get(id, {}).get("phase", "available")
@@ -318,7 +502,7 @@ func _render() -> void:
 			labels.append(choice["label"])
 			options.append(_choose.bind(active_node, choice))
 	var line: String = row.get("familiarText", row["text"]) if known_before else row["text"]
-	host.life_ui.present_dialogue(spec["name"] + " · " + spec["role"], line, labels, options)
+	host.life_ui.present_dialogue(spec["name"] + " · " + spec["role"], line, labels, options, context_for(active_id))
 
 func _choose(from_node: String, choice: Dictionary) -> void:
 	if active_node != from_node or not _shown(choice):
@@ -379,6 +563,8 @@ func reset() -> void:
 	relationships.clear()
 	progress.clear()
 	poses.clear()
+	schedules.clear()
+	tiers.clear()
 	r01_legacy_poses_pending = false
 	story.reset()
 
@@ -386,43 +572,91 @@ func serialize() -> Dictionary:
 	var latest := poses.duplicate(true)
 	for id in actors:
 		latest[id] = actors[id].snapshot()
-	return {"version":2,"relationships":relationships.duplicate(true),"quests":progress.duplicate(true),"poses":latest,"story":story.serialize()}
+	var out := {"version":2,"relationships":relationships.duplicate(true),"quests":progress.duplicate(true),"poses":latest,"story":story.serialize()}
+	if schedule_enabled:
+		var rows := {}
+		for id in latest:
+			var pose: Dictionary = latest[id]
+			if not pose.has("point"):
+				continue
+			rows[id] = {"point": str(pose.point), "phase": int(pose.get("phase", 0)),
+				"dwell": maxf(float(pose.get("dwell", 0.0)), 0.0), "index": int(pose.get("target", 0))}
+		if not rows.is_empty():
+			out.version = 3
+			out["schedules"] = rows
+	return out
 
+## Accepts v1/v2 saves unchanged. A v3 save only parses when this candidate owns the life data.
 func validate(value: Variant, corrected_layout := false) -> bool:
-	if not value is Dictionary or float(value.get("version", 0)) not in [1.0, 2.0]:
-		return false
+	if not value is Dictionary or float(value.get("version", 0)) not in [1.0, 2.0, 3.0]:
+		return _invalid("VAL")
 	for section in ["relationships", "quests", "poses"]:
 		if not value.get(section) is Dictionary:
-			return false
+			return _invalid("VAL")
 	var legacy: bool = int(value.version) == 1
 	if not legacy and not story.validate(value.get("story")):
-		return false
+		return _invalid("VAL")
+	if int(value.version) == 3 and (not schedule_enabled or not value.get("schedules") is Dictionary):
+		return _invalid("VAL")
 	for id in value.relationships:
 		var tags = value.relationships[id]
 		if not specs.has(id):
-			return false
+			return _invalid("VAL")
 		if legacy:
 			if tags != "met":
-				return false
+				return _invalid("VAL")
 		elif not tags is Array or not "met" in tags or not tags.all(func(tag): return tag in relationship_tags) or tags.size() > relationship_tags.size():
-			return false
+			return _invalid("VAL")
 	for id in value.quests:
 		var record = value.quests[id]
 		if not quests.has(id) or not record is Dictionary or record.get("phase") not in ["active", "completed"] or not value.relationships.has(quests[id]["giver"]):
-			return false
+			return _invalid("VAL")
 		if record.phase == "completed" and record.get("rewardId") != reward_id(id):
-			return false
+			return _invalid("VAL")
 	for id in value.poses:
 		var record = value.poses[id]
 		if not specs.has(id) or not record is Dictionary or not _vector_is_valid(record.get("at")):
-			return false
+			return _invalid("VAL")
 		for key in ["target", "direction", "yaw", "dwell"]:
 			if typeof(record.get(key)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(record[key])):
-				return false
+				return _invalid("VAL")
 		var point_count: int = r01_fisher_route_size if corrected_layout and id == "bay_fisher" else specs[id].route.size()
 		if record.target < 0 or record.target >= point_count or record.target != int(record.target) or absf(float(record.direction)) != 1.0 or record.dwell < 0 or record.dwell > 600:
-			return false
+			return _invalid("VAL")
+	if int(value.version) == 3 and not _validate_schedules(value.schedules):
+		return _invalid("VAL")
 	return true
+
+func _invalid(tag: String) -> bool:
+	push_warning("RESIDENT_LIFE_INVALID:" + tag)
+	return false
+
+func _validate_schedules(rows: Dictionary) -> bool:
+	for id in rows:
+		var row: Variant = rows[id]
+		if not specs.has(id) or not life.has(id) or not row is Dictionary:
+			return _invalid("SCHEDULE_OWNER:" + str(id))
+		var point: String = str(row.get("point", ""))
+		if not _life_ids(id).has(point):
+			return _invalid("SCHEDULE_POINT:%s:%s" % [str(id), point])
+		# A save is always read back through JSON, so integral floats are the normal form.
+		var phase_value: Variant = row.get("phase")
+		var phase_index: int = int(phase_value) if typeof(phase_value) in [TYPE_INT, TYPE_FLOAT] else -1
+		if phase_index < 0 or phase_index >= life[id].points.size() or float(phase_value) != float(phase_index):
+			return _invalid("SCHEDULE_PHASE:%s:%s" % [str(id), str(phase_value)])
+		var route_value: Variant = row.get("index")
+		var route_index: int = int(route_value) if typeof(route_value) in [TYPE_INT, TYPE_FLOAT] else -1
+		if route_index < 0 or route_index >= specs[id].route.size() or float(route_value) != float(route_index):
+			return _invalid("SCHEDULE_INDEX:%s:%s/%d" % [str(id), str(route_value), specs[id].route.size()])
+		if typeof(row.get("dwell")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(row.get("dwell"))) or float(row.get("dwell")) < 0.0 or float(row.get("dwell")) > 600.0:
+			return _invalid("SCHEDULE_DWELL:%s:%s" % [str(id), str(row.get("dwell"))])
+	return true
+
+func _life_ids(id: String) -> Dictionary:
+	var out := {}
+	for point in life.get(id, {}).get("points", []):
+		out[str(point.id)] = true
+	return out
 
 func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 	reset()
@@ -433,6 +667,7 @@ func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 	story.restore(saved.get("story", {}))
 	progress = saved.get("quests", {}).duplicate(true)
 	poses = saved.get("poses", {}).duplicate(true)
+	schedules = saved.get("schedules", {}).duplicate(true)
 	r01_legacy_poses_pending = migrate_r01_poses and host.worlds.town == null and not poses.is_empty()
 	for id in actors:
 		var actor = actors[id]
@@ -443,3 +678,85 @@ func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 			var anchor: int = actor.route.size() - 1 if migrate_r01_poses and id == "bay_fisher" else 0
 			var at: Vector3 = actor.route[anchor] + Vector3.UP * 0.06
 			actor.restore({"at":[at.x,at.y,at.z],"target":anchor,"direction":-1 if anchor else 1,"yaw":specs[id].lookYaw[0],"dwell":specs[id].stopsSeconds[0]})
+
+func pose_from_schedule(id: String, records: Array[Dictionary]) -> Dictionary:
+	var row: Dictionary = schedules.get(id, {})
+	var index := clampi(int(row.get("index", records.size() - 1)), 0, records.size() - 1)
+	var at: Vector3 = records[index].world + Vector3.UP * 0.06
+	return {"at": [at.x, at.y, at.z], "yaw": float(records[index].get("lookYaw", 0.0)), "target": index,
+		"direction": 1, "dwell": maxf(float(row.get("dwell", 0.0)), 0.4),
+		"point": str(row.get("point", "")), "phase": int(row.get("phase", 0))}
+
+## Bounded layer switch: near keeps full physics and animation; mid pauses the skeleton;
+## far stops locomotion and leaves the resident standing where it really is.
+func _process(_delta: float) -> void:
+	if not schedule_enabled or actors.is_empty() or host.player == null or host.life_ui == null:
+		return
+	var cam: Vector3 = host.player.camera.global_position
+	var town_active: bool = host.current_world == "town"
+	tier_counts.logicTicks = int(tier_counts.logicTicks) + 1
+	for id in actors:
+		var actor = actors[id]
+		if not actor.schedule:
+			continue
+		var distance: float = actor.global_position.distance_to(cam)
+		var current: String = str(tiers.get(id, "near"))
+		var next := current
+		match current:
+			"near":
+				if not town_active or distance > FAR_M:
+					next = "far"
+				elif distance > NEAR_M:
+					next = "mid"
+			"mid":
+				if not town_active or distance > FAR_M:
+					next = "far"
+				elif distance <= NEAR_EXIT_M:
+					next = "near"
+			_:
+				if town_active and distance <= FAR_EXIT_M:
+					next = "near" if distance <= NEAR_EXIT_M else "mid"
+		if next != current or not tiers.has(id):
+			_apply_tier(actor, id, next)
+
+func _apply_tier(actor: CharacterBody3D, id: String, tier: String) -> void:
+	tiers[id] = tier
+	tier_counts[tier] = int(tier_counts[tier]) + 1
+	tier_counts.transitions = int(tier_counts.transitions) + 1
+	match tier:
+		"near":
+			if not actor.is_physics_processing():
+				actor.set_physics_process(true)
+				tier_counts.physicsOn = int(tier_counts.physicsOn) + 1
+				tier_counts.resumes = int(tier_counts.resumes) + 1
+			if actor.animation != null:
+				actor.animation.speed_scale = 1.0
+		"mid":
+			if actor.animation != null and actor.animation.speed_scale != 0.0:
+				actor.animation.speed_scale = 0.0
+				tier_counts.animationPaused = int(tier_counts.animationPaused) + 1
+		"far":
+			if actor.is_physics_processing():
+				actor.set_physics_process(false)
+				tier_counts.physicsOff = int(tier_counts.physicsOff) + 1
+			if actor.animation != null and actor.animation.speed_scale != 0.0:
+				actor.animation.speed_scale = 0.0
+				tier_counts.animationPaused = int(tier_counts.animationPaused) + 1
+
+func schedule_report() -> Dictionary:
+	var rows := {}
+	for id in actors:
+		var actor = actors[id]
+		var stop: Dictionary = actor._stop() if actor.schedule else {}
+		rows[id] = {"tier": str(tiers.get(id, "unset")), "schedule": actor.schedule,
+			"point": str(stop.get("id", "")), "activity": str(stop.get("activity", "")),
+			"phase": int(actor.phase), "target": int(actor.target), "walkGoal": int(actor.walk_goal),
+			"dwell": snapped(float(actor.dwell), 0.01), "state": str(actor.state),
+			"shelterIndex": int(actor.shelter_index), "sheltering": bool(actor.sheltering),
+			"arrivals": int(actor.arrivals), "meters": snapped(float(actor.meters), 0.01),
+			"clip": str(actor.animation.current_animation) if actor.animation != null else "",
+			"physics": actor.is_physics_processing(),
+			"pos": [snappedf(actor.global_position.x, 0.02), snappedf(actor.global_position.y, 0.02),
+				snappedf(actor.global_position.z, 0.02)],
+			"animationSpeed": float(actor.animation.speed_scale) if actor.animation != null else -1.0}
+	return {"tiers": rows, "counts": tier_counts.duplicate(true), "resolved": life_report.duplicate(true)}

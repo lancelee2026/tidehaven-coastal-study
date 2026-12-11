@@ -66,6 +66,7 @@ var upsampling_setting: CheckButton
 var dialogue_panel: PanelContainer
 var dialogue_name: Label
 var dialogue_text: Label
+var dialogue_context: Label
 var dialogue_choices: VBoxContainer
 var settings_vol_slider: HSlider
 var settings_mute_chk: CheckBox
@@ -357,7 +358,8 @@ func set_quality_display(tier: String) -> void:
 func is_dialogue_open() -> bool:
 	return dialogue_panel != null and dialogue_panel.visible
 
-func present_dialogue(speaker: String, line: String, labels: Array[String], callbacks: Array[Callable]) -> void:
+## G32 adds a read-only daily-context line. Existing four-argument callers are unchanged.
+func present_dialogue(speaker: String, line: String, labels: Array[String], callbacks: Array[Callable], context: String = "") -> void:
 	if dialogue_panel == null:
 		dialogue_panel = PanelContainer.new()
 		dialogue_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.07,0.11,0.14,0.96), Color(0.54,0.65,0.66,0.65),12,22,15))
@@ -373,6 +375,10 @@ func present_dialogue(speaker: String, line: String, labels: Array[String], call
 		dialogue_name = Label.new()
 		_style_label(dialogue_name, 19, Color(0.98,0.89,0.70))
 		content.add_child(dialogue_name)
+		dialogue_context = Label.new()
+		_style_label(dialogue_context, 14, Color(0.72, 0.82, 0.82))
+		dialogue_context.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(dialogue_context)
 		dialogue_text = Label.new()
 		_style_label(dialogue_text, 17)
 		dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -380,6 +386,8 @@ func present_dialogue(speaker: String, line: String, labels: Array[String], call
 		dialogue_choices = VBoxContainer.new()
 		content.add_child(dialogue_choices)
 	dialogue_name.text = speaker
+	dialogue_context.text = context
+	dialogue_context.visible = not context.is_empty()
 	dialogue_text.text = line
 	for existing in dialogue_choices.get_children():
 		dialogue_choices.remove_child(existing)

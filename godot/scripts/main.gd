@@ -55,6 +55,8 @@ var qa_bridge_enabled: bool = false # Strictly FALSE in production (enable only 
 var active_place_item_id: String = "" # When non-empty, player is placing this owned inventory item!
 var active_place_yaw_offset: float = 0.0
 var home_life: RefCounted
+# G32 resident life candidate. Off by default; requires G31 home life and the R01 town.
+var resident_schedule_enabled := false
 var home_activity_open := false
 var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
@@ -190,6 +192,10 @@ func _ready() -> void:
 	worlds.g22_boating_enabled = worlds.g20_coast_enabled and args.has("--g22-boating")
 	worlds.g23_town_enabled = worlds.g22_boating_enabled and args.has("--g23-town")
 	worlds.g23_r01_enabled = worlds.g23_town_enabled and args.has("--g23-r01")
+	if "--g32-resident-life" in args and "--no-g32-resident-life" not in args:
+		resident_schedule_enabled = home_life != null and worlds.g23_r01_enabled
+		if not resident_schedule_enabled:
+			push_warning("--g32-resident-life needs --g31-home-life and --g23-r01; resident schedule stays off")
 	worlds.g24_coast_life_enabled = worlds.g23_r01_enabled and args.has("--g24-coast-life")
 	worlds.g25_sea_life_enabled = worlds.g24_coast_life_enabled and args.has("--g25-sea-life")
 	worlds.g26_reef_habitat_enabled = worlds.g25_sea_life_enabled and args.has("--g26-reef-habitat")
@@ -207,6 +213,10 @@ func _ready() -> void:
 	if home_life != null and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g31_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_r01_candidate_save.json"
+	if resident_schedule_enabled and session_path == "user://tidehaven_g31_candidate_save.json":
+		# Isolated G32 slot: never writes the G31 candidate, its backup or the formal save.
+		r01_import_path = session_path
+		session_path = "user://tidehaven_g32_candidate_save.json"
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -228,6 +238,7 @@ func _ready() -> void:
 	worlds.reef_enabled = not (OS.is_debug_build() and args.has("--g08-no-reef"))
 	residents = ResidentLife.new()
 	add_child(residents)
+	residents.schedule_requested = resident_schedule_enabled
 	residents.setup(self)
 	residents.actor_limit = 0 if OS.has_feature("web") else resident_limit
 	lighting.set_quality_tier(start_quality)
@@ -1027,6 +1038,8 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 		return {"valid": false, "reason": "CORRUPTED_JSON_NOT_DICT"}
 	if d.has("homeLife") and (home_life == null or d.homeLife != "g31"):
 		return {"valid": false, "reason": "INCOMPATIBLE_HOME_LIFE"}
+	if d.has("residentSchedule") and (not resident_schedule_enabled or d.residentSchedule != "g32"):
+		return {"valid": false, "reason": "INCOMPATIBLE_RESIDENT_SCHEDULE"}
 	var sv = str(d.get("schemaVersion", ""))
 	if allow_v1_legacy and sv == "":
 		sv = "1.0.0"
@@ -1204,10 +1217,13 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var prev_check := _read_and_validate_save_file(sess_path)
-	var protected_backup: bool = not prev_check.get("ok", false) and FileAccess.file_exists(bak_path) 		and _read_and_validate_save_file(bak_path).get("reason") == "INCOMPATIBLE_HOME_LIFE"
-	if prev_check.get("reason") == "INCOMPATIBLE_HOME_LIFE" or protected_backup:
-		return {"saved": false, "path": sess_path, "reason": "INCOMPATIBLE_HOME_LIFE",
-			"message": "此存档需要开启小屋家装候选，原档保留"}
+	var incompatible_reasons := ["INCOMPATIBLE_HOME_LIFE", "INCOMPATIBLE_RESIDENT_SCHEDULE"]
+	var primary_reason := str(prev_check.get("reason", ""))
+	var protected_backup: bool = not prev_check.get("ok", false) and FileAccess.file_exists(bak_path) 		and str(_read_and_validate_save_file(bak_path).get("reason", "")) in incompatible_reasons
+	if primary_reason in incompatible_reasons or protected_backup:
+		var blocked: String = primary_reason if primary_reason in incompatible_reasons else "INCOMPATIBLE_RESIDENT_SCHEDULE"
+		return {"saved": false, "path": sess_path, "reason": blocked,
+			"message": "此存档需要开启对应候选，原档保留"}
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
 	var payload = {
 		"schemaVersion": "2.1.0",
@@ -1230,6 +1246,8 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	}
 	if home_life != null:
 		payload["homeLife"] = "g31"
+	if resident_schedule_enabled:
+		payload["residentSchedule"] = "g32"
 		if player.is_seated and player.active_seat.get("mobile", false):
 			var exit: Vector3 = home_life.mobile_chair_exit()
 			if not exit.is_finite():

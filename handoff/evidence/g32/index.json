@@ -1,0 +1,271 @@
+[
+  {
+    "test": "01-baseline-audit",
+    "reports": [
+      {
+        "file": "01-baseline-audit.host.json.gz",
+        "sha256": "b4d4ecce053ae10f8f6953d1e5f707f67a2c1d615af4b332e13a949c345c327f"
+      },
+      {
+        "file": "01-baseline-audit.run.json.gz",
+        "sha256": "a3288a415185419e33e60297c1ac719728523ecb7a5325939201789650fec285"
+      },
+      {
+        "file": "01-baseline-audit.supervisor.json.gz",
+        "sha256": "fca9f95dffdbb6616978de72a22c630f290a76ae4dec5085c06af04c6d1a52c7"
+      }
+    ],
+    "source": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+    "runtimeHead": "039c5d6706c04293f742d10f21fff69da25023b0",
+    "note": "read-only G32-0 audit; stop=PID_SAMPLE_LOST because host ps sampling is blocked in this sandbox"
+  },
+  {
+    "test": "02-dev-life-production",
+    "reports": [
+      {
+        "file": "02-dev-life-production.run.json.gz",
+        "sha256": "23404ba8316beeac3a707f3f6f7436cb187eb7b4433f7fe30781f38fb1bb6a1c"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "life",
+    "checks": {
+      "allMounted": true,
+      "allPointsOnGround": true,
+      "indoorEach": true,
+      "lifePointsResolved": true,
+      "longDwellRespected": true,
+      "residentsNotSynchronised": true,
+      "shelterEach": true,
+      "threeStopsEach": true
+    },
+    "note": "生产停留 70 s 窗口：三人结构、落点、室内点、避雨点；陈汐 260 s 初始停留内不离站"
+  },
+  {
+    "test": "03-dev-life-fast-three-points",
+    "reports": [
+      {
+        "file": "03-dev-life-fast-three-points.run.json.gz",
+        "sha256": "200f25d001eb725a3dd8dd0ee753c6cd6018bb72466ae2a78e8d9661ba44c29e"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "life_fast",
+    "checks": {
+      "eachReachedThreePoints": true,
+      "eachReachedTwoPoints": true,
+      "noPersistentBlocking": true,
+      "residentsNotSynchronised": true,
+      "structureComplete": true
+    },
+    "note": "缩短停留夹具（0.14）80 s 窗口：三人各自然到达并离开 3 点，阻塞占比 0"
+  },
+  {
+    "test": "04-dev-weather-response",
+    "reports": [
+      {
+        "file": "04-dev-weather-response.run.json.gz",
+        "sha256": "1f07eabf0deb3b8b54c129c23f9b21bc0086b8a46458ade928709c7abba470a5"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "weather",
+    "checks": {
+      "dryStart": true,
+      "everyResidentResumed": true,
+      "everyResidentSheltered": false,
+      "leftShelterFirst": true,
+      "noTeleportToShelter": true,
+      "shelterUsesRoute": false,
+      "weatherBackToDay": true,
+      "wetWeather": false
+    },
+    "note": "坏天气响应：本轮 R 输入未送达（wetRequested=day），避雨链路未触发，登记 PARTIAL"
+  },
+  {
+    "test": "05-dev-dialogue-context",
+    "reports": [
+      {
+        "file": "05-dev-dialogue-context.run.json.gz",
+        "sha256": "5a295f2a050862584758ff5e304522a2ef5318c7d4a3129da9cea43e1ed52020"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "talk",
+    "checks": {
+      "contextShown": true,
+      "dialogueOpened": true,
+      "fisherContextShown": true,
+      "fisherDialogueOpened": true,
+      "fisherHasQuestChoice": true,
+      "resumedAfterClose": true,
+      "resumedToSamePoint": true,
+      "shopOpensWhileAway": true,
+      "staysWhileTalking": true,
+      "talkingState": true
+    },
+    "note": "周砚语境行、交谈零位移、商店照常、关闭回原语义点；陈汐原「聊聊浅礁」保留"
+  },
+  {
+    "test": "06-dev-save-v3",
+    "reports": [
+      {
+        "file": "06-dev-save-v3.run.json.gz",
+        "sha256": "65a0ba79ee6678ad30f733d070e33c11e6f5ce272e4a87a28a6f70fd6d16dd4e"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "save",
+    "checks": {
+      "markedAsG32": true,
+      "savedWhileActive": true,
+      "schedulePersisted": true
+    },
+    "note": "F5 写 residentSchedule=g32 与三人 schedules"
+  },
+  {
+    "test": "07-dev-restore-new-process",
+    "reports": [
+      {
+        "file": "07-dev-restore-new-process.run.json.gz",
+        "sha256": "294d8f6a5fe2c939948da50e3c5015c333030aec88d5e1c0fa680fc84a0e7520"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "restore",
+    "checks": {
+      "inputSlotPresent": true,
+      "noTeleportOnRestore": true,
+      "posesMatchSlot": true,
+      "semanticPointRestored": true,
+      "threeActorsAfterRestore": true
+    },
+    "note": "新进程 F9 恢复同语义点与停留（259.87/33.87/39.87）"
+  },
+  {
+    "test": "08-dev-rollback-both-off",
+    "reports": [
+      {
+        "file": "08-dev-rollback-both-off.run.json.gz",
+        "sha256": "c515820e3cb953d1a8dd33aeb517dd0a6311776acda600758cca3b1e6eef5cb8"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "rollback",
+    "checks": {
+      "candidateOff": true,
+      "f5KeptOriginal": true,
+      "refusedG32Slot": true
+    },
+    "note": "两个候选同时关闭：F9 拒读、F5 前后 SHA 不变"
+  },
+  {
+    "test": "09-dev-rollback-schedule-off",
+    "reports": [
+      {
+        "file": "09-dev-rollback-schedule-off.run.json.gz",
+        "sha256": "9236f630d0e1831145dd1f01bf95f8df2755a828a76a3f117633a55995f77ebd"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "rollback_g32",
+    "checks": {
+      "candidateOff": true,
+      "f5KeptOriginal": true,
+      "refusedG32Slot": true
+    },
+    "note": "仅关闭居民日程：拒读信息命中 INCOMPATIBLE_RESIDENT_SCHEDULE，原档 SHA 不变"
+  },
+  {
+    "test": "10-dev-tiers-bounded",
+    "reports": [
+      {
+        "file": "10-dev-tiers-bounded.run.json.gz",
+        "sha256": "ae427278914e3503d9bd1b90df100573741d8080b0aa3de2209c9d1c9e80631b"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "tiers",
+    "checks": {
+      "tierAllPushedOut": true,
+      "tierAnimationFrozenFar": true,
+      "tierAnimationFrozenMid": true,
+      "tierAnimationResumed": true,
+      "tierLifecycleBounded": true,
+      "tierNearEmptyAway": true,
+      "tierNearRestored": true,
+      "tierNearStart": true,
+      "tierNoTeleportOnReturn": true,
+      "tierPhysicsBackOn": true,
+      "tierPhysicsOffFar": true,
+      "tierPhysicsOnMid": true,
+      "tierPhysicsOnWhenNear": true
+    },
+    "note": "离返两次有限生命周期：near→mid→far→near，转换 6+6，远→近位移 0.0"
+  },
+  {
+    "test": "11-dev-perf-home-rain",
+    "reports": [
+      {
+        "file": "11-dev-perf-home-rain.run.json.gz",
+        "sha256": "aeed0de00a123c216d5471a669269f2cfcb7a51f0e00f6b6b1b9bca311f5d052"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "perf_home",
+    "checks": {
+      "g31CatBowlsKept": true,
+      "g31DoorsKept": true,
+      "g31FixtureReadable": true,
+      "g31FurnitureKept": true,
+      "g31InventoryKept": true,
+      "g31ResidentCountKept": true,
+      "g32_home_rain_far": true,
+      "g32_home_rain_walk": true,
+      "homeDistrictDormant": true,
+      "homeLoaded": true
+    },
+    "note": "家内雨夜远镇两窗 + G31 档导入核对（家具 7 / 库存 1 / 猫碗 / 门 / 三人）"
+  },
+  {
+    "test": "12-dev-perf-town-walk",
+    "reports": [
+      {
+        "file": "12-dev-perf-town-walk.run.json.gz",
+        "sha256": "610e71384afa64a64dd4766c179323636bfde0de5e49ab2152e9cd1c40a4ed28"
+      }
+    ],
+    "source": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "runtimeHead": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "mode": "perf_town",
+    "checks": {
+      "g32_town_walk": true,
+      "townDialogueClosed": true,
+      "townDialogueOpened": true,
+      "townResidents": true,
+      "townResidentsLived": true
+    },
+    "note": "镇中走动一窗：59.3 FPS / P95 18.916 ms，实走 13.72 m，含一次真实对话"
+  }
+]

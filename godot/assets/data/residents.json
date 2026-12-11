@@ -1,23 +1,56 @@
 {
-  "version": 1,
+  "version": 2,
   "residents": [
     {"id":"cafe_keeper","name":"林岚","role":"咖啡馆经营者","asset":"cafe_keeper","speed":1.10,"stopsSeconds":[34,24],"lookYaw":[1.57,1.57],"activities":["在柜台旁核对营业记录","在门廊歇脚"],"clips":["Think","Idle"],"activityIntervalSeconds":16,"dialogue":"cafe_greeting","shelterAtStart":true,"route":[
-      {"building":"cafe_wharf","local":[1.4,0,0.8]},
-      {"building":"cafe_wharf","local":[2.4,0,1.28]},
-      {"building":"cafe_wharf","local":[2.4,0,2.40],"door":"cafe_wharf.door.2.40.2.40"},
-      {"building":"cafe_wharf","local":[2.4,0,3.52]},
-      {"building":"cafe_wharf","local":[2.4,0,3.85]}
-    ]},
+      {"id":"cafe.counter","building":"cafe_wharf","local":[1.4,0,0.8]},
+      {"id":"cafe.floor","building":"cafe_wharf","local":[2.4,0,1.28]},
+      {"id":"cafe.door","building":"cafe_wharf","local":[2.4,0,2.40],"door":"cafe_wharf.door.2.40.2.40"},
+      {"id":"cafe.porch","building":"cafe_wharf","local":[2.4,0,3.52],"porchCorrection":0},
+      {"id":"cafe.porch.end","building":"cafe_wharf","local":[2.4,0,3.85],"porchCorrection":1},
+      {"id":"cafe.apron","building":"cafe_wharf","local":[1.95,0,7.56],"g32":true}
+    ],
+    "life":{"shelterAt":"cafe.counter","points":[
+      {"id":"cafe.counter","activity":"work","dwell":34,"clip":"Think","lookYaw":1.57,"indoor":true,"shelter":true},
+      {"id":"cafe.porch","activity":"rest","dwell":24,"clip":"Idle","lookYaw":1.57,"indoor":false,"shelter":false},
+      {"id":"cafe.apron","activity":"observe","dwell":18,"clip":"Idle","lookYaw":1.57,"indoor":false,"shelter":false}
+    ],"contextLines":[
+      {"work":true,"text":"柜台刚擦过一遍。海风一起，杯子又得重新摆。"},
+      {"rest":true,"text":"门廊这段风小些，靠着栏杆站一会儿就当歇脚了。"},
+      {"observe":true,"text":"栈道每天都有人走过。看着他们，比看账本轻松。"},
+      {"wet":true,"text":"雨点打上来了。先回柜台那边，别站在外面。"},
+      {"dry":true,"text":"天还算晴。趁这会儿把门口的东西理一理。"}
+    ]}},
     {"id":"grocery_keeper","name":"周砚","role":"杂货铺经营者","asset":"grocery_keeper","speed":1.06,"stopsSeconds":[40,22],"lookYaw":[1.57,1.57],"activities":["照看兑换柜台","在店门旁透气"],"clips":["Idle","Idle"],"dialogue":"grocery_greeting","shelterAtStart":true,"route":[
-      {"building":"grocery_harbor","local":[-0.7,0,0.58]},
-      {"building":"grocery_harbor","local":[-2.4,0,1.45]},
-      {"building":"grocery_harbor","local":[-2.4,0,2.40],"door":"grocery_harbor.door.-2.40.2.40"},
-      {"building":"grocery_harbor","local":[-2.4,0,3.53]},
-      {"building":"grocery_harbor","local":[-1.42,0,3.6]}
-    ]},
-    {"id":"bay_fisher","name":"陈汐","role":"海湾渔人","asset":"bay_fisher","speed":1.18,"stopsSeconds":[45,28],"lookYaw":[-0.8,1.57],"activities":["从岸坡观察潮水","在栈桥起点看浪"],"clips":["Idle","Idle"],"dialogue":"fisher_greeting","shelterAtStart":true,"shelterPoint":{"building":"grocery_harbor","local":[-0.25,0,3.90]},"route":[
+      {"id":"grocery.counter","building":"grocery_harbor","local":[-0.7,0,0.58]},
+      {"id":"grocery.floor","building":"grocery_harbor","local":[-2.4,0,1.45]},
+      {"id":"grocery.door","building":"grocery_harbor","local":[-2.4,0,2.40],"door":"grocery_harbor.door.-2.40.2.40"},
+      {"id":"grocery.porch","building":"grocery_harbor","local":[-2.4,0,3.53]},
+      {"id":"grocery.porch.end","building":"grocery_harbor","local":[-1.42,0,3.6]},
+      {"id":"grocery.apron","building":"grocery_harbor","local":[-2.32,0,6.2],"g32":true}
+    ],
+    "life":{"shelterAt":"grocery.counter","points":[
+      {"id":"grocery.counter","activity":"work","dwell":40,"clip":"Idle","lookYaw":1.57,"indoor":true,"shelter":true},
+      {"id":"grocery.porch","activity":"rest","dwell":22,"clip":"Idle","lookYaw":1.57,"indoor":false,"shelter":false},
+      {"id":"grocery.apron","activity":"observe","dwell":16,"clip":"Idle","lookYaw":1.57,"indoor":false,"shelter":false}
+    ],"contextLines":[
+      {"work":true,"text":"秤刚校过。你把拾到的东西放上来就行。"},
+      {"rest":true,"text":"门口站一会儿，看看谁从坡道上下来。"},
+      {"observe":true,"text":"这条坡道从前是卸货用的。现在多数是来下船的人。"},
+      {"wet":true,"text":"坡道一潮就打滑。我回店里等，你也别急着走。"}
+    ]}},
+    {"id":"bay_fisher","name":"陈汐","role":"海湾渔人","asset":"bay_fisher","speed":1.18,"stopsSeconds":[45,28],"lookYaw":[-0.8,1.57],"activities":["从岸坡观察潮水","在潮讯站整理潮汐与航路记录"],"clips":["Idle","Idle"],"dialogue":"fisher_greeting","shelterAtStart":true,"shelterPoint":{"building":"grocery_harbor","local":[-0.25,0,3.90]},"route":[
       {"at":[5.60,3.39,-23.12]}, {"at":[5.20,3.39,-23.76]}, {"at":[6.07,3.0,-23.80]},
       {"at":[6.86,2.92,-23.80]}, {"at":[8.28,2.42,-23.80]}
-    ]}
+    ],
+    "life":{"shelterAt":"r01.marker","points":[
+      {"id":"r01.street.0","activity":"observe","dwell":26,"clip":"Idle","lookYaw":-0.8,"indoor":false,"shelter":false},
+      {"id":"r01.landing","activity":"rest","dwell":20,"clip":"Idle","lookYaw":1.57,"indoor":true,"shelter":true},
+      {"id":"r01.marker","activity":"work","dwell":45,"clip":"Idle","lookYaw":1.57,"indoor":true,"shelter":true}
+    ],"contextLines":[
+      {"observe":true,"text":"潮位在退。等水面平一点，礁边才看得清。"},
+      {"work":true,"text":"潮汐记录还差今天这一笔，等会儿再出去看。"},
+      {"rest":true,"text":"站里风小。手上这本航路册子还没翻完。"},
+      {"wet":true,"text":"这种天气我不往礁边走，先在站里等它过去。"}
+    ]}}
   ]
 }

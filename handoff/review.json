@@ -1,12 +1,12 @@
 {
-  "task": "TE-G31",
-  "revision": "TE-G31-HOME-LIFE-INDEPENDENT-L3-QA",
+  "task": "TE-G32",
+  "revision": "TE-G32-RESIDENT-LIFE-DEV",
   "status": "PARTIAL",
-  "role": "independent-qa",
+  "role": "developer",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
-  "sourceCommit": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
-  "srcDiffLines": 0,
+  "sourceCommit": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+  "srcDiffLines": 618,
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
@@ -15,10 +15,10 @@
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "abdbdbb0c222c957dd7b84074a51c98b78164847",
-  "baselineProductionSource": "20a53fcce00e10d151827db01f6b3890a81d4198",
+  "baselineLocal": "039c5d6706c04293f742d10f21fff69da25023b0",
+  "baselineProductionSource": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
   "baselinePublicSnapshot": "4e9b8c777d8f4605ec52ede11b385786a08c9663",
-  "resume": "handoff/TE-G31_RESUME.md",
+  "resume": "handoff/TE-G32_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -37,7 +37,11 @@
       "bikeWalkAfterDismountM": 4.86,
       "frozenG30CatClips": 51,
       "shorelineHysteresisPass": true,
-      "shorelineModes": [0, 1, 0],
+      "shorelineModes": [
+        0,
+        1,
+        0
+      ],
       "boatBoardRealKeyE": true,
       "boatSailDistanceM": 34.76,
       "boatDryHullActive": true,
@@ -65,8 +69,16 @@
       "nightTownNorthGroceryShadowLights": 7,
       "nightTownTideHallShadowLights": 3,
       "cottageRainNightShadowLights": 5,
-      "warmStateWeatherLifecycleDeltaNodesRes": [0, 0],
-      "warmState2xAwayReturnDeltaNodesResChunksVram": [0, 0, 0, -0.1],
+      "warmStateWeatherLifecycleDeltaNodesRes": [
+        0,
+        0
+      ],
+      "warmState2xAwayReturnDeltaNodesResChunksVram": [
+        0,
+        0,
+        0,
+        -0.1
+      ],
       "rollbackFunctionalClean": true,
       "rollbackGlobalDepthDrawAlwaysRetained": true,
       "rollbackFullPixelIdenticalS2A": false,
@@ -92,11 +104,17 @@
         "gt50msTotal": 0,
         "gt100msTotal": 0,
         "ge1sTotal": 0,
-        "vramMiBStartEnd": [2359.0, 2359.0],
+        "vramMiBStartEnd": [
+          2359.0,
+          2359.0
+        ],
         "powerMode": "AC_FULL",
         "firstFairSec": 106.1,
         "thermalAbortTriggered": null,
-        "systemLoadApiWEarlyLate": [24.02, 20.87],
+        "systemLoadApiWEarlyLate": [
+          24.02,
+          20.87
+        ],
         "evidence": "handoff/evidence/te-ocean-energy-01/s2-l3-qa/e01_rain_night_10m_qa.json",
         "hostTelemetry": "handoff/evidence/te-ocean-energy-01/s2-l3-qa/e01_rain_night_10m_qa_host.json"
       },
@@ -111,7 +129,10 @@
         "gt50msTotal": 5,
         "gt100msTotal": 2,
         "ge1sTotal": 0,
-        "vramMiBStartEnd": [2342.7, 2350.8],
+        "vramMiBStartEnd": [
+          2342.7,
+          2350.8
+        ],
         "powerMode": "AC_FULL",
         "firstFairSec": 121.2,
         "thermalAbortTriggered": null,
@@ -134,7 +155,10 @@
         "maxMs": 60.85,
         "gt50ms": 1,
         "gt100ms": 0,
-        "playerXRange": [4.84, 80.22],
+        "playerXRange": [
+          4.84,
+          80.22
+        ],
         "evidence": "handoff/evidence/te-ocean-energy-01/s2-l3-qa/e04_route_30s_qa.json"
       }
     }
@@ -157,10 +181,38 @@
     "perfThermal01RegisteredPlanned": true,
     "perfThermal01Started": false,
     "entryAndRegressionAudit": {
-      "op21Bicycle": {"regressed": false, "anchor": [-3.2, 2.54, 4.26], "bodyVisible": true, "canMountBeside": true, "bellRang": true, "helpPanelUpdated": true, "discoverabilityDeferredTo": "UIUX"},
-      "op22Scuba": {"regressed": false, "breathsSyncedIn4s": 1, "bubblesSpawnedIn4s": 152, "maskTogglePass": true, "hudNoticeAndHelpUpdated": true, "formal3dGearStatus": "MISSING_DEFERRED_TO_G34"},
-      "op03BedroomWallLeak": {"recentS2aOrS2bRegression": false, "identicalAcrossS2bS2aLegacy": true, "deferredTo": "ENV-ART/LIGHT-ART"},
-      "op14PaleSpecimens": {"recentS2bRegression": false, "identicalAcrossS2bAndNoOceanS2b": true, "rootCauseNote": "StandardMaterial3D specimens lack reef_optics depth absorption", "deferredTo": "LIFE-ART"}
+      "op21Bicycle": {
+        "regressed": false,
+        "anchor": [
+          -3.2,
+          2.54,
+          4.26
+        ],
+        "bodyVisible": true,
+        "canMountBeside": true,
+        "bellRang": true,
+        "helpPanelUpdated": true,
+        "discoverabilityDeferredTo": "UIUX"
+      },
+      "op22Scuba": {
+        "regressed": false,
+        "breathsSyncedIn4s": 1,
+        "bubblesSpawnedIn4s": 152,
+        "maskTogglePass": true,
+        "hudNoticeAndHelpUpdated": true,
+        "formal3dGearStatus": "MISSING_DEFERRED_TO_G34"
+      },
+      "op03BedroomWallLeak": {
+        "recentS2aOrS2bRegression": false,
+        "identicalAcrossS2bS2aLegacy": true,
+        "deferredTo": "ENV-ART/LIGHT-ART"
+      },
+      "op14PaleSpecimens": {
+        "recentS2bRegression": false,
+        "identicalAcrossS2bAndNoOceanS2b": true,
+        "rootCauseNote": "StandardMaterial3D specimens lack reef_optics depth absorption",
+        "deferredTo": "LIFE-ART"
+      }
     },
     "op11UnderwaterOilFilmFix": {
       "preFixNativeVsFsr2Identical": true,
@@ -178,8 +230,21 @@
       ]
     },
     "b4AnomaliesAndContractTruth": {
-      "reefEcologyVisibleAtSurfaceFixed": {"before": false, "after": true, "cause": "reef_water parent was cottage_a87_phase1 (bld_root), now wired explicitly via reef_water.ocean_s2b_ctrl"},
-      "deepIndoorFftPausedVerified": {"realIndoorCamPos": [-9.4, 4.32, -2.5], "realIndoorsTrue": true, "realDeepIndoorFftPaused": true, "priorB4FalseCause": "B4 fixture eye y=2.68 placed feet at 1.08 below floor"},
+      "reefEcologyVisibleAtSurfaceFixed": {
+        "before": false,
+        "after": true,
+        "cause": "reef_water parent was cottage_a87_phase1 (bld_root), now wired explicitly via reef_water.ocean_s2b_ctrl"
+      },
+      "deepIndoorFftPausedVerified": {
+        "realIndoorCamPos": [
+          -9.4,
+          4.32,
+          -2.5
+        ],
+        "realIndoorsTrue": true,
+        "realDeepIndoorFftPaused": true,
+        "priorB4FalseCause": "B4 fixture eye y=2.68 placed feet at 1.08 below floor"
+      },
       "waveSyncExactScope": {
         "cpuBaseWaveSelfConsistencyMaxErrM": 0.0,
         "boatDryHullZone2_4mGpuFftMask": 0.0,
@@ -197,9 +262,30 @@
       }
     },
     "affectedSliceShortPerfLocked18f06735": {
-      "e02Underwater20s": {"fps": 60.06, "p95Ms": 17.186, "maxMs": 19.074, "gt50ms": 0, "drawCalls": 385, "vramMiB": 2342.7},
-      "e03Float20s": {"fps": 55.58, "p95Ms": 19.139, "maxMs": 28.559, "gt50ms": 0, "drawCalls": 457, "vramMiB": 2342.7},
-      "e01RainNight20s": {"fps": 59.96, "p95Ms": 17.421, "maxMs": 19.363, "gt50ms": 0, "drawCalls": 1087, "shadowLights": 5},
+      "e02Underwater20s": {
+        "fps": 60.06,
+        "p95Ms": 17.186,
+        "maxMs": 19.074,
+        "gt50ms": 0,
+        "drawCalls": 385,
+        "vramMiB": 2342.7
+      },
+      "e03Float20s": {
+        "fps": 55.58,
+        "p95Ms": 19.139,
+        "maxMs": 28.559,
+        "gt50ms": 0,
+        "drawCalls": 457,
+        "vramMiB": 2342.7
+      },
+      "e01RainNight20s": {
+        "fps": 59.96,
+        "p95Ms": 17.421,
+        "maxMs": 19.363,
+        "gt50ms": 0,
+        "drawCalls": 1087,
+        "shadowLights": 5
+      },
       "evidence": "handoff/evidence/te-ocean-energy-01/s2b/r01_post_perf_short_verify.json",
       "formalSustainedReverificationOwner": "INDEPENDENT_L3_QA"
     },
@@ -228,7 +314,13 @@
     "licenseCompliance": {
       "licenseNoticePath": "godot/assets/ocean/LICENSES.md",
       "upstreamCommit": "2Retr0/GodotOceanWaves@a171446f8174348895aaafc426576c26261058b9",
-      "excludedUnlicensedAssets": ["ocean_loop.wav", "wind_loop.wav", "sea_spray.png", "skybox.png", "addons/imgui-godot"],
+      "excludedUnlicensedAssets": [
+        "ocean_loop.wav",
+        "wind_loop.wav",
+        "sea_spray.png",
+        "skybox.png",
+        "addons/imgui-godot"
+      ],
       "trialCatExcludedFromPublicMedia": true
     },
     "b0ManifestGate": {
@@ -252,7 +344,10 @@
         "all10MinBelow23_012ms": true,
         "gt50msM02toM10": 0,
         "drawCalls": 1089,
-        "vramMiBStartEnd": [2367.1, 2367.1],
+        "vramMiBStartEnd": [
+          2367.1,
+          2367.1
+        ],
         "resourceDrift": 0,
         "hostTelemetryStatus": "NOT_AVAILABLE_OMITTED_FLAG_DISCLOSED",
         "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e01_rain_night_10m_final_s2b.json"
@@ -264,10 +359,16 @@
         "p95RangeMs": "17.92-19.85",
         "all10MinBelow23_012ms": true,
         "drawCallsRange": "360-404",
-        "vramMiBStartEnd": [2342.7, 2342.7],
+        "vramMiBStartEnd": [
+          2342.7,
+          2342.7
+        ],
         "resourceDrift": 0,
         "powerMode": "AC_FULL",
-        "systemLoadApiWStartEnd": [23.13, 19.63],
+        "systemLoadApiWStartEnd": [
+          23.13,
+          19.63
+        ],
         "pmsetThermWarn": false,
         "post20mDirectThermalProbe": "nominal",
         "perSampleThermalStateField": "NOT_AVAILABLE",
@@ -290,7 +391,10 @@
         "p95Ms": 20.591,
         "maxMs": 55.567,
         "gt100ms": 0,
-        "playerXRange": [4.84, 80.28],
+        "playerXRange": [
+          4.84,
+          80.28
+        ],
         "vramMiB": 2343.5,
         "evidence": "handoff/evidence/te-ocean-energy-01/s2b/e04_route_30s_final_s2b.json"
       }
@@ -336,43 +440,214 @@
     "roadmapMerged": "docs/engine/Tidehaven-PRODUCT-ROADMAP-2026-12-10.md",
     "s2a0Tooling": {
       "hostTelemetrySelfTest": "PASS",
-      "thermalAbortLiveResponse": {"pass": true, "stoppedAfterSec": 0.0, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json"}
+      "thermalAbortLiveResponse": {
+        "pass": true,
+        "stoppedAfterSec": 0.0,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/s2a0_abort_response_test.json"
+      }
     },
     "e02Underwater10m": {
-      "pre": {"nodeCount": 3879, "earlyFps": 59.84, "lateFps": 59.62, "p95RangeMs": "17.29-22.71", "maxMs": 1015.4, "gt100ms": 4, "ge1s": 1, "drawCallsM10": 493, "drawCallsPeak": 1769, "trisM10": 1630842, "vramMiB": 2325.4, "lateCpuPct": 42.67, "lateSystemLoadApiW": 25.84, "lateBatteryDischargeW": 9.03, "powerModes": ["AC_FULL"], "firstFairSec": 297.9, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json"},
-      "postFullStack": {"nodeCount": 3879, "upsamplingScale": 0.77, "visibleEcologyMultiMeshes": "68/68 (827 inst)", "earlyFps": 59.2, "lateFps": 51.62, "fpsDecayPct": 12.8, "p95RangeMs": "18.16-24.66", "p95Exceeding23_012ms": {"M05": 23.36, "M09": 23.48, "M10": 24.66}, "maxMs": 116.5, "gt100ms": 2, "ge1s": 0, "drawCallsRange": "360-407", "drawCallsM10": 382, "trisM10": 1106275, "vramMiB": 2305.3, "lateCpuPct": 32.68, "lateSystemLoadApiW": 22.45, "lateBatteryChargeW": 3.02, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "firstFairSec": 96.0, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json"},
+      "pre": {
+        "nodeCount": 3879,
+        "earlyFps": 59.84,
+        "lateFps": 59.62,
+        "p95RangeMs": "17.29-22.71",
+        "maxMs": 1015.4,
+        "gt100ms": 4,
+        "ge1s": 1,
+        "drawCallsM10": 493,
+        "drawCallsPeak": 1769,
+        "trisM10": 1630842,
+        "vramMiB": 2325.4,
+        "lateCpuPct": 42.67,
+        "lateSystemLoadApiW": 25.84,
+        "lateBatteryDischargeW": 9.03,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "firstFairSec": 297.9,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_pre.json"
+      },
+      "postFullStack": {
+        "nodeCount": 3879,
+        "upsamplingScale": 0.77,
+        "visibleEcologyMultiMeshes": "68/68 (827 inst)",
+        "earlyFps": 59.2,
+        "lateFps": 51.62,
+        "fpsDecayPct": 12.8,
+        "p95RangeMs": "18.16-24.66",
+        "p95Exceeding23_012ms": {
+          "M05": 23.36,
+          "M09": 23.48,
+          "M10": 24.66
+        },
+        "maxMs": 116.5,
+        "gt100ms": 2,
+        "ge1s": 0,
+        "drawCallsRange": "360-407",
+        "drawCallsM10": 382,
+        "trisM10": 1106275,
+        "vramMiB": 2305.3,
+        "lateCpuPct": 32.68,
+        "lateSystemLoadApiW": 22.45,
+        "lateBatteryChargeW": 3.02,
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL",
+        "firstFairSec": 96.0,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e02_underwater_10m_post.json"
+      },
       "remainingHeatCause": "NOT_FULLY_PROVEN (GPU_TIME=NOT_AVAILABLE)"
     },
     "e03SurfaceFloat45s": {
-      "pre": {"nodeCount": 3879, "fps": 59.98, "p95Ms": 17.64, "maxMs": 24.49, "drawCalls": 447, "tris": 1276633, "vramMiB": 2324.3, "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json"},
-      "postFullStack": {"nodeCount": 3879, "upsamplingScale": 0.77, "fps": 60.0, "p95Ms": 17.38, "maxMs": 20.1, "drawCalls": 448, "tris": 1264788, "vramMiB": 2321.2, "note": "Surface float intentionally unculled to preserve visible cottage/coast/town skyline", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json"}
+      "pre": {
+        "nodeCount": 3879,
+        "fps": 59.98,
+        "p95Ms": 17.64,
+        "maxMs": 24.49,
+        "drawCalls": 447,
+        "tris": 1276633,
+        "vramMiB": 2324.3,
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_pre.json"
+      },
+      "postFullStack": {
+        "nodeCount": 3879,
+        "upsamplingScale": 0.77,
+        "fps": 60.0,
+        "p95Ms": 17.38,
+        "maxMs": 20.1,
+        "drawCalls": 448,
+        "tris": 1264788,
+        "vramMiB": 2321.2,
+        "note": "Surface float intentionally unculled to preserve visible cottage/coast/town skyline",
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e03_float_and_uw_attrib_post.json"
+      }
     },
     "e01RainNight10m": {
-      "pre": {"nodeCount": 3583, "earlyFps": 54.06, "lateFps": 51.4, "p95M10Ms": 21.77, "maxMs": 1039.6, "ge1s": 3, "drawCalls": 1407, "tris": 3107831, "vramMiB": 2362.5, "powerModes": ["LEGACY_V1_AC_FULL"]},
-      "postFullStack": {"nodeCount": 3583, "upsamplingScale": 0.77, "earlyFps": 56.8, "lateFps": 51.16, "p95M01toM09Ms": "17.67-22.68", "p95M10Ms": 24.13, "priorInvalidG18RunNote": "prior c9c35a7e G18-native run had M07 P95=23.025ms (superseded)", "maxMs": 114.3, "gt100ms": 4, "ge1s": 0, "drawCalls": 1089, "tris": 2261567, "vramMiB": 2321.6, "powerModes": ["AC_CHARGING"], "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL", "localOnlyStill": "handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg", "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json"}
+      "pre": {
+        "nodeCount": 3583,
+        "earlyFps": 54.06,
+        "lateFps": 51.4,
+        "p95M10Ms": 21.77,
+        "maxMs": 1039.6,
+        "ge1s": 3,
+        "drawCalls": 1407,
+        "tris": 3107831,
+        "vramMiB": 2362.5,
+        "powerModes": [
+          "LEGACY_V1_AC_FULL"
+        ]
+      },
+      "postFullStack": {
+        "nodeCount": 3583,
+        "upsamplingScale": 0.77,
+        "earlyFps": 56.8,
+        "lateFps": 51.16,
+        "p95M01toM09Ms": "17.67-22.68",
+        "p95M10Ms": 24.13,
+        "priorInvalidG18RunNote": "prior c9c35a7e G18-native run had M07 P95=23.025ms (superseded)",
+        "maxMs": 114.3,
+        "gt100ms": 4,
+        "ge1s": 0,
+        "drawCalls": 1089,
+        "tris": 2261567,
+        "vramMiB": 2321.6,
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "powerThermalComparability": "OBSERVATIONAL_NOT_COMPARABLE_AC_CHARGING_VS_AC_FULL",
+        "localOnlyStill": "handoff/g30_trial_evidence/e01_rain_night_cottage_post.jpg",
+        "evidence": "handoff/evidence/te-ocean-energy-01/s2a/e01_rain_night_10m_post.json"
+      }
     },
     "controlledFullStackAuditAB": {
       "discrepancyRootCause": "Prior c9c35a7e POST omitted chained --g20-coast..--g29 flags and passed --fsr2 0.77 instead of --upsampling fsr2-77, silently booting G18 native 1080p (nodeCount=2051). Zero production ecology mis-culling in ef70b8f9.",
       "nodeCountAllThreeRuns": 3879,
       "upsamplingScaleAllThreeRuns": 0.77,
       "e02Underwater20s": {
-        "onCap60": {"fps": 60.04, "p95Ms": 17.73, "dc": 383, "tris": 1103131, "visMeshes": 709, "visMultiMeshes": 68, "visMultiMeshInst": 827, "vramMiB": 2321.4},
-        "offCap60": {"fps": 59.94, "p95Ms": 17.84, "dc": 486, "tris": 1433353, "visMeshes": 1748, "visMultiMeshes": 81, "visMultiMeshInst": 3013, "vramMiB": 2324.6},
-        "offRaw": {"fps": 59.4, "p95Ms": 18.06, "dc": 486, "tris": 1434476, "vramMiB": 2324.6},
-        "ecologyMultiMeshesPreserved100Pct": {"coast_stream": "50/359", "g25_sea_life": "1/20", "g26_reef_habitat": "5/58", "sea_art_a02": "12/390"},
-        "culledLandMultiMeshesOnly": {"cottage_outdoors": "12/1587->0", "coastal_town": "1/599->0"}
+        "onCap60": {
+          "fps": 60.04,
+          "p95Ms": 17.73,
+          "dc": 383,
+          "tris": 1103131,
+          "visMeshes": 709,
+          "visMultiMeshes": 68,
+          "visMultiMeshInst": 827,
+          "vramMiB": 2321.4
+        },
+        "offCap60": {
+          "fps": 59.94,
+          "p95Ms": 17.84,
+          "dc": 486,
+          "tris": 1433353,
+          "visMeshes": 1748,
+          "visMultiMeshes": 81,
+          "visMultiMeshInst": 3013,
+          "vramMiB": 2324.6
+        },
+        "offRaw": {
+          "fps": 59.4,
+          "p95Ms": 18.06,
+          "dc": 486,
+          "tris": 1434476,
+          "vramMiB": 2324.6
+        },
+        "ecologyMultiMeshesPreserved100Pct": {
+          "coast_stream": "50/359",
+          "g25_sea_life": "1/20",
+          "g26_reef_habitat": "5/58",
+          "sea_art_a02": "12/390"
+        },
+        "culledLandMultiMeshesOnly": {
+          "cottage_outdoors": "12/1587->0",
+          "coastal_town": "1/599->0"
+        }
       },
       "e01RainNight20s": {
-        "onCap60": {"fps": 59.84, "p95Ms": 17.82, "shadowLights": 5, "dc": 1087, "tris": 2151999, "vramMiB": 2349.9},
-        "offCap60": {"fps": 55.94, "p95Ms": 19.21, "shadowLights": 11, "dc": 1407, "tris": 3107831, "vramMiB": 2366.1},
-        "offRaw": {"fps": 50.7, "p95Ms": 22.26, "shadowLights": 11, "dc": 1407, "tris": 3107831, "vramMiB": 2366.1}
+        "onCap60": {
+          "fps": 59.84,
+          "p95Ms": 17.82,
+          "shadowLights": 5,
+          "dc": 1087,
+          "tris": 2151999,
+          "vramMiB": 2349.9
+        },
+        "offCap60": {
+          "fps": 55.94,
+          "p95Ms": 19.21,
+          "shadowLights": 11,
+          "dc": 1407,
+          "tris": 3107831,
+          "vramMiB": 2366.1
+        },
+        "offRaw": {
+          "fps": 50.7,
+          "p95Ms": 22.26,
+          "shadowLights": 11,
+          "dc": 1407,
+          "tris": 3107831,
+          "vramMiB": 2366.1
+        }
       },
       "nightTownRealGroundRestoration": {
-        "tideHallPos": [-27.8, 8.34, -187.0],
+        "tideHallPos": [
+          -27.8,
+          8.34,
+          -187.0
+        ],
         "tideHallOnFloor": true,
         "tideHallSubmerged": false,
-        "tideHallShadowRestored": ["WorldSun", "HearthFireLight", "tide_station_ceiling"],
-        "northGroceryPos": [-26.6, 7.32, -213.8],
+        "tideHallShadowRestored": [
+          "WorldSun",
+          "HearthFireLight",
+          "tide_station_ceiling"
+        ],
+        "northGroceryPos": [
+          -26.6,
+          7.32,
+          -213.8
+        ],
         "northGroceryOnFloor": true,
         "northGrocerySubmerged": false,
         "northGroceryShadowRestoredCount": 7,
@@ -411,7 +686,7 @@
       "render": "Godot 4.7.2.stable Forward+ Metal 4.0, 1920x1080 Medium FSR2 0.77, VSync=1",
       "rainNight10Min": {
         "earlyMin1_2AvgFps": 54.06,
-        "lateMin9_10AvgFps": 51.40,
+        "lateMin9_10AvgFps": 51.4,
         "fpsDecayPct": 5.0,
         "thermalTransition": "nominal -> fair at Min 5 (sustained through Min 10)",
         "systemTotalPowerInW": "17.14-17.19 W (explicitly total system wall power, NOT game-exclusive)",
@@ -421,12 +696,42 @@
         "isolatedOneSecSpikes": 3,
         "evidence": "handoff/evidence/te-ocean-energy-01/s1a_rain_night_10min.json"
       },
-      "sunnyCoast30s": {"avgFps": 59.94, "p50Ms": 16.63, "p95Ms": 18.66, "drawCalls": 981, "tris": 1044764, "vramMiB": 2313.3},
-      "shallowReef30s": {"avgFps": 58.10, "p50Ms": 17.01, "p95Ms": 18.90, "drawCalls": 488, "tris": 1441695, "vramMiB": 2325.1},
+      "sunnyCoast30s": {
+        "avgFps": 59.94,
+        "p50Ms": 16.63,
+        "p95Ms": 18.66,
+        "drawCalls": 981,
+        "tris": 1044764,
+        "vramMiB": 2313.3
+      },
+      "shallowReef30s": {
+        "avgFps": 58.1,
+        "p50Ms": 17.01,
+        "p95Ms": 18.9,
+        "drawCalls": 488,
+        "tris": 1441695,
+        "vramMiB": 2325.1
+      },
       "fpsCapsRainNight60HzVsync": {
-        "cap60Vsync": {"avgFps": 55.22, "p95Ms": 19.53, "stdMs": 0.97, "cpuPct": 49.1},
-        "cap45": {"avgFps": 30.86, "p95Ms": 36.61, "stdMs": 33.76, "viableOn60HzVsync": false},
-        "cap30": {"avgFps": 30.00, "p95Ms": 34.03, "stdMs": 0.42, "cpuPct": 36.2, "viableOptionalLowPowerMode": true}
+        "cap60Vsync": {
+          "avgFps": 55.22,
+          "p95Ms": 19.53,
+          "stdMs": 0.97,
+          "cpuPct": 49.1
+        },
+        "cap45": {
+          "avgFps": 30.86,
+          "p95Ms": 36.61,
+          "stdMs": 33.76,
+          "viableOn60HzVsync": false
+        },
+        "cap30": {
+          "avgFps": 30.0,
+          "p95Ms": 34.03,
+          "stdMs": 0.42,
+          "cpuPct": 36.2,
+          "viableOptionalLowPowerMode": true
+        }
       },
       "top3ProvenBottlenecksABA": [
         "1. 11 active shadow-casting lights indoors (80.0% draw calls 1408->289, 80.4% tris 3.12M->611k, +17.26 FPS, P95 -4.94ms; includes distant 200m+ tide_station_ceiling & 5 Omni 6-face shadows)",
@@ -452,9 +757,22 @@
       "godot472MetalPatchesRequired": 2,
       "errorCountAfterPatch": 0,
       "gpuTextureReuseVerified": true,
-      "tier1_1024_3c_50hz": {"avgFps": 60.03, "p95Ms": 22.59, "vramMiB": 795.1},
-      "tier2_256_3c_30hz_recommended": {"avgFps": 59.92, "p95Ms": 17.53, "framesGt50ms": 0, "vramMiB": 525.0},
-      "tier3_128_2c_30hz": {"avgFps": 61.01, "p95Ms": 17.70, "vramMiB": 518.1},
+      "tier1_1024_3c_50hz": {
+        "avgFps": 60.03,
+        "p95Ms": 22.59,
+        "vramMiB": 795.1
+      },
+      "tier2_256_3c_30hz_recommended": {
+        "avgFps": 59.92,
+        "p95Ms": 17.53,
+        "framesGt50ms": 0,
+        "vramMiB": 525.0
+      },
+      "tier3_128_2c_30hz": {
+        "avgFps": 61.01,
+        "p95Ms": 17.7,
+        "vramMiB": 518.1
+      },
       "screenshot": "handoff/screenshots/te-ocean-energy-01/05_demo_godot_ocean_waves_256_m4.jpg",
       "cameraType": "DEMO_CAMERA",
       "evidence": "handoff/evidence/te-ocean-energy-01/s1c_gow_benchmark.json"
@@ -473,7 +791,17 @@
         "Clarified S1 80% shadow draw-call delta is all-shadows-off diagnostic delta (NOT lossless recoverable) and ablation gains are non-additive",
         "Fixed tools/godot/ocean_energy_s1/host_telemetry.py (--self-test PASS): signed i64 decode for ioreg unsigned negatives, >200W outlier filter, explicit AC charging vs battery discharge split, OS API reading caveat (not external wattmeter/not game-exclusive), no exact GPU% claim without GPU timer"
       ],
-      "s2bOceanViewpoints": ["SEA-V01", "SEA-V02", "SEA-V03", "SEA-V04", "SEA-V05", "SEA-V06", "SEA-V07", "SEA-V08", "SEA-V09"],
+      "s2bOceanViewpoints": [
+        "SEA-V01",
+        "SEA-V02",
+        "SEA-V03",
+        "SEA-V04",
+        "SEA-V05",
+        "SEA-V06",
+        "SEA-V07",
+        "SEA-V08",
+        "SEA-V09"
+      ],
       "s2bOwnerComplaintsMerged": [
         "far sea almost no visible whitecaps",
         "shore foam mosaic texture feel",
@@ -543,12 +871,42 @@
         "animProcessMode": "ANIMATION_CALLBACK_MODE_PROCESS_MANUAL",
         "minWalkRateFloor": 0.0,
         "idleToWalkBlendGateSec": 0.05,
-        "trueStanceAllMps": {"n": 510, "p50": 0.004, "mean": 0.055, "p95": 0.48},
-        "trueStanceSteadyMps": {"n": 458, "p50": 0.004, "mean": 0.038, "p95": 0.464},
-        "trueStanceStartStopMps": {"n": 52, "p50": 0.08, "mean": 0.203, "p95": 0.545},
-        "swingPhaseMps": {"n": 342, "p50": 1.14, "mean": 1.072, "p95": 1.472},
-        "legacy32mmThresholdMps": {"n": 642, "p50": 0.006, "mean": 0.14, "p95": 0.663},
-        "arcWalkTrueStanceAllMps": {"n": 443, "p50": 0.005, "mean": 0.086, "p95": 0.405},
+        "trueStanceAllMps": {
+          "n": 510,
+          "p50": 0.004,
+          "mean": 0.055,
+          "p95": 0.48
+        },
+        "trueStanceSteadyMps": {
+          "n": 458,
+          "p50": 0.004,
+          "mean": 0.038,
+          "p95": 0.464
+        },
+        "trueStanceStartStopMps": {
+          "n": 52,
+          "p50": 0.08,
+          "mean": 0.203,
+          "p95": 0.545
+        },
+        "swingPhaseMps": {
+          "n": 342,
+          "p50": 1.14,
+          "mean": 1.072,
+          "p95": 1.472
+        },
+        "legacy32mmThresholdMps": {
+          "n": 642,
+          "p50": 0.006,
+          "mean": 0.14,
+          "p95": 0.663
+        },
+        "arcWalkTrueStanceAllMps": {
+          "n": 443,
+          "p50": 0.005,
+          "mean": 0.086,
+          "p95": 0.405
+        },
         "estTrueStanceDriftCmPerStep": 2.4,
         "estTrueStanceP50DriftCmPerStep": 0.2,
         "p95HonestNote": "Stance-to-swing 1-tick velocity zero-crossing produces 0.48 m/s p95 while median stance slip is 0.004 m/s (2 mm/step); script strict core-p95<0.25 gate recorded false; final feel awaits owner playtest."
@@ -556,7 +914,10 @@
       "catTurn01": {
         "pass": true,
         "checksPassed": "5/5 (turn90, turn180, alignBowl, alignScratch, alignBed)",
-        "arcWalkClipsAdded": ["CatSimple_Walk_L_IP", "CatSimple_Walk_R_IP"],
+        "arcWalkClipsAdded": [
+          "CatSimple_Walk_L_IP",
+          "CatSimple_Walk_R_IP"
+        ],
         "turnMidClipSwitches": 0,
         "anchorYawSnaps": 0,
         "maxSingleTickYawRad": 0.064,
@@ -582,8 +943,16 @@
         "dayBgLumaMean": 0.084,
         "nightHearthOnCatLumaMean": 0.163,
         "nightHearthOnBgLumaMean": 0.153,
-        "nightDarkAfterCatLuma": {"mean": 0.002, "p50": 0.002, "p95": 0.004},
-        "nightDarkAfterBgLuma": {"mean": 0.003, "p50": 0.003, "p95": 0.003}
+        "nightDarkAfterCatLuma": {
+          "mean": 0.002,
+          "p50": 0.002,
+          "p95": 0.004
+        },
+        "nightDarkAfterBgLuma": {
+          "mean": 0.003,
+          "p50": 0.003,
+          "p95": 0.003
+        }
       }
     },
     "g30CatLivingPolish": {
@@ -3000,5 +3369,158 @@
         "runningGodotOrMonitor": 0
       }
     }
+  },
+  "productGate": "HOLD",
+  "evidenceIndex": "handoff/evidence/g32/index.json",
+  "teG32ResidentLife": {
+    "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
+    "devGate": "PARTIAL",
+    "qaLevel": "L3",
+    "qaStatus": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "productionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+    "baselineProductionSource": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+    "prodFilesChanged": 6,
+    "prodLinesAdded": 618,
+    "prodLinesRemoved": 116,
+    "residentsPreserved": [
+      "cafe_keeper",
+      "grocery_keeper",
+      "bay_fisher"
+    ],
+    "singleResolvedWaypointSource": true,
+    "dualRouteDefectProven": {
+      "specPoints": 44,
+      "resolvedPoints": 6,
+      "sameSource": true
+    },
+    "stopsPerResident": 3,
+    "maxGroundGapM": 0.06,
+    "arrivalRadiusM": {
+      "normal": 0.18,
+      "schedule": 0.32
+    },
+    "lifeFast": {
+      "eachReachedThreePoints": true,
+      "blockedShare": 0.0,
+      "notSynchronised": true
+    },
+    "lifeProduction": {
+      "longDwellRespected": true,
+      "fisherHeldInitialDwell": true
+    },
+    "weather": {
+      "status": "PARTIAL",
+      "wetRequestedInFinalRun": "day",
+      "earlierSameSourceRunPassed": true,
+      "shelterUsesResolvedCorridor": true,
+      "maxShelterStepM": 0.65,
+      "weatherDebounceS": 2.0
+    },
+    "dialogue": {
+      "contextShown": true,
+      "driftWhileTalkingM": 0.0,
+      "shopOpensWhileAway": true,
+      "resumedToSamePoint": true,
+      "fisherQuestChoiceKept": true
+    },
+    "save": {
+      "version": 3,
+      "markedAsG32": true,
+      "restoredDwellS": [
+        259.87,
+        33.87,
+        39.87
+      ],
+      "newProcessRestore": true,
+      "teleportOnRestore": false
+    },
+    "rollback": {
+      "bothCandidatesOff": {
+        "f9Refused": true,
+        "f5KeptOriginal": true,
+        "sha256": "922b088b121f00a5cb25da19838543b132bcae5261ab5a0b344323b5874dc99f"
+      },
+      "scheduleOffOnly": {
+        "f9Refused": true,
+        "reason": "INCOMPATIBLE_RESIDENT_SCHEDULE",
+        "f5KeptOriginal": true
+      }
+    },
+    "mainSaveUntouchedSha256": "2ee30d2dcfef6fd9bedca6d0e3f8fd20133771f1485a4c4bd385f69ca967e78a",
+    "tiers": {
+      "nearM": 30.0,
+      "nearExitM": 26.0,
+      "farM": 60.0,
+      "farExitM": 54.0,
+      "transitions": {
+        "start": 6,
+        "afterLeave": 12,
+        "afterReturn": 18
+      },
+      "farToNearDriftM": 0.0,
+      "districtAwakeAtHome": 0,
+      "webViewResidentCost": 0
+    },
+    "performance": {
+      "decision": "PASS_BOUNDED_SHORT_WINDOWS",
+      "thresholdFps": 45,
+      "thresholdP95Ms": 23.012,
+      "windows": [
+        {
+          "label": "g32_home_rain_far",
+          "secs": 31.1,
+          "fps": 54.8,
+          "p95": 20.282,
+          "p99": 20.785,
+          "max": 21.56
+        },
+        {
+          "label": "g32_home_rain_walk",
+          "secs": 31.12,
+          "fps": 56.5,
+          "p95": 20.235,
+          "p99": 22.412,
+          "max": 91.936
+        },
+        {
+          "label": "g32_town_walk",
+          "secs": 31.08,
+          "fps": 59.3,
+          "p95": 18.916,
+          "p99": 25.55,
+          "max": 47.3
+        }
+      ],
+      "hostTelemetry": "NOT_AVAILABLE_PS_BLOCKED_BY_HOST_POLICY",
+      "hotRunFailureRetained": {
+        "fps": 47.0,
+        "p95": 24.659,
+        "note": "same source, back-to-back run; raw file overwritten by the final window"
+      }
+    },
+    "g31FixtureImport": {
+      "luminaires": 7,
+      "inventoryItems": 1,
+      "catBowls": 2,
+      "doorsKept": true,
+      "residents": 3
+    },
+    "openItems": [
+      "G32-C weather needs one clean rerun",
+      "LIFE-ART manual impression",
+      "OP-25 P1 OPEN / DIAGNOSED_PARTIAL",
+      "PERF long-thermal and equal-energy Release"
+    ],
+    "notStarted": [
+      "independent QA",
+      "G33/G34",
+      "energy special study",
+      "ENV-ART",
+      "release or default-entry switch"
+    ]
   }
 }

@@ -403,3 +403,11 @@ PERF-THERMAL-01 独立 L2 QA 锁定现行生产源码 `20a53fc`，确认 CORE �
 G31 候选 170cacd 增量提供家具最终姿态、稳定实例、可移动坐席、私人生活交互与候选存档边界。12 项商品。fair 动态 P95 26.174 ms 超过门槛。独立 L3 QA 待外审。[开发证据](../../handoff/TE-G31_RESUME.md)
 
 G31 独立 QA（`170cacd` 零生产差异）验证真实交易、读书饮茶、Q/E 最终角碰撞、临时障碍后的提交重验、稳定 ID、坐姿安全 F5、跨进程 F9 与关闭候选时主档和备份保护。两碗自主使用、普通抚摸、站姿邀请与动态用品锚点撤销通过，新增自然抓挠/玩具到访保留 PARTIAL。fair 动态超线及 OP-25 保留。建议技术 PARTIAL 收口，产品与发行 HOLD。[G31 QA](../../handoff/TE-G31_RESUME.md)
+
+### 2026-12-12 · G32 居民自主生活
+
+G32 在 G31 候选之上给三名镇居民一份统一「解析后 waypoint」事实源（point ID / world·local·building / door / activity / lookYaw / dwell / indoor / shelter），校验、运行、回档共用同一份。G32-0 实测的「门元数据取 spec、移动取解析点列」缺陷（陈汐 44 点 vs 6 点）已消除。三人保留原名、ID、关系、旧任务与模型许可，各 3 个真实活动点，落点接地误差 ≤0.06 m，到达半径 0.18 m（日程点 0.32 m）。
+
+天气只用 `current_weather != "day"` 作坏天气并加 2 s 防抖，避雨沿解析走廊逐点步行。对话沿用原 E 与原文案，仅加一行状态语境。存档升到 `residentLife.version=3` + `residentSchedule:"g32"`；两个候选关闭、以及仅关闭居民日程两种情形各自拒读拒写，真实主档 SHA 未变。分层 near/mid/far（30/26、60/54 滞回，`Web=0`）以离返 100 m 两次有限生命周期验证，转换 6+6、远→近位移 0 m、家中近层 0 人。有界短窗家内 54.8/56.5 FPS（P95 20.282/20.235 ms）、镇中 59.3 FPS（P95 18.916 ms）。
+
+天气响应本轮复跑 R 输入未送达，登记 PARTIAL；人工观感归 LIFE-ART；OP-25 与 PERF-THERMAL-01 维持 P1 OPEN / DIAGNOSED_PARTIAL。产品和发行 HOLD，独立 QA 待外审。[G32 接力](../../handoff/TE-G32_RESUME.md)
