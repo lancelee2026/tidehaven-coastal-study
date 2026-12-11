@@ -23,12 +23,16 @@ const PRIMARY_INDIRECT_ENERGY := 1.35
 const LAYER_WALLS := 1
 const LAYER_SURFACES := 2
 const LAYER_ITEMS := 8
+const LAYER_PLAYER := 4
 
 var contract: Dictionary = {}
 var library
 var lighting
 var storage_scope: String = "cottage"
 var town_layout: Node3D
+var home_placement_guard: Callable
+signal item_changed(instance_id: String)
+var _placement_shapes: Dictionary = {}
 
 var entries: Array = [] # Array[Dictionary]
 var by_id: Dictionary = {}
@@ -47,7 +51,13 @@ func get_item_spec(asset_id: String) -> Dictionary:
 
 func get_placeable_types() -> Array:
 	var out: Array = []
-	for aid in ["shared_coastal_table_lamp", "shared_coastal_floor_lamp", "shared_coastal_flashlight", "shared_coastal_candlestick", "shared_cove_aspidistra", "shared_cove_stoneware"]:
+	var types := ["shared_coastal_table_lamp", "shared_coastal_floor_lamp", "shared_coastal_flashlight",
+		"shared_coastal_candlestick", "shared_cove_aspidistra", "shared_cove_stoneware"]
+	if home_placement_guard.is_valid():
+		for aid in contract["items"]:
+			if contract["items"][aid].get("feature") == "g31":
+				types.append(aid)
+	for aid in types:
 		if contract["items"].has(aid) and bool(contract["items"][aid].get("placeableByPlayer", false)):
 			out.append(aid)
 	return out
@@ -55,11 +65,13 @@ func get_placeable_types() -> Array:
 func get_label(asset_id: String) -> String:
 	return str(contract["items"].get(asset_id, {}).get("label", asset_id))
 
-func validate_placement(space: PhysicsDirectSpaceState3D, ray_origin: Vector3, ray_dir: Vector3, asset_id: String, ignore_uid: String = "") -> Dictionary:
+func validate_placement(space: PhysicsDirectSpaceState3D, ray_origin: Vector3, ray_dir: Vector3, asset_id: String, ignore_uid: String = "",
+		yaw_offset: float = 0.0, fixed_yaw: float = NAN) -> Dictionary:
 	if not contract["items"].has(asset_id):
 		return {"valid": false, "reason": "UNKNOWN_ITEM"}
 	var spec: Dictionary = contract["items"][asset_id]
-	if not bool(spec.get("placeableByPlayer", false)):
+	var strict := home_placement_guard.is_valid()
+	if not bool(spec.get("placeableByPlayer", false)) or (spec.has("feature") and not strict):
 		return {"valid": false, "reason": "NOT_PLACEABLE_FIXED_TYPE"}
 
 	var max_dist = float(spec.get("maxPlaceDistM", 4.2))
@@ -88,57 +100,74 @@ func validate_placement(space: PhysicsDirectSpaceState3D, ray_origin: Vector3, r
 	if not (surface_type in allowed):
 		return {"valid": false, "reason": "DISALLOWED_SURFACE:" + surface_type, "at": hit_pos, "surfaceType": surface_type}
 
-	# 2. Native Godot BoxShape3D clearance & overlap query (reject wall clipping, door clipping, or item overlap!)
-	var he = spec["halfExtentsM"]
-	var half_ext = Vector3(float(he[0]), float(he[1]), float(he[2]))
-	var clearance = float(spec.get("minClearanceM", 0.02))
-	var shape = BoxShape3D.new()
-	# Lift box slightly above supporting surface (+0.03m) so we only test side/top obstruction & other items
-	shape.size = Vector3(max(0.04, half_ext.x * 2.0), max(0.04, half_ext.y * 2.0 - 0.04), max(0.04, half_ext.z * 2.0))
-	var shape_q = PhysicsShapeQueryParameters3D.new()
-	shape_q.shape = shape
-	var yaw = atan2(ray_dir.x, ray_dir.z)
-	var center = hit_pos + Vector3(0.0, half_ext.y + clearance, 0.0)
-	shape_q.transform = Transform3D(Basis(Vector3.UP, yaw), center)
+	var he: Array = spec["halfExtentsM"]
+	var half_ext := Vector3(float(he[0]), float(he[1]), float(he[2]))
+	var bottom := hit_pos + Vector3.UP * float(spec.get("bottomAnchorY", 0.0))
+	var yaw := (atan2(ray_dir.x, ray_dir.z) + yaw_offset) if is_nan(fixed_yaw) else fixed_yaw
+	var axes := Basis(Vector3.UP, yaw)
+	var result := {"valid": false, "at": bottom, "yaw": yaw, "surfaceType": surface_type, "halfExtents": half_ext}
+
+	# Floor and tabletop physics use the dimensions of the committed instance.
+	var shape_key := asset_id + ("_strict" if strict else "")
+	if not _placement_shapes.has(shape_key):
+		var shape := BoxShape3D.new()
+		shape.size = half_ext * 2.0
+		shape.size.y = maxf(.009 if strict else .04, shape.size.y - (.012 if strict else .04))
+		_placement_shapes[shape_key] = shape
+	var shape_q := PhysicsShapeQueryParameters3D.new()
+	shape_q.shape = _placement_shapes[shape_key]
+	var lift := .006 if strict else float(spec.get("minClearanceM", .02))
+	shape_q.transform = Transform3D(axes, bottom + Vector3.UP * (half_ext.y + lift))
 	shape_q.collision_mask = LAYER_WALLS | LAYER_ITEMS
-	var shape_exclude = exclude_rids.duplicate()
-	if collider != null and collider is CollisionObject3D:
+	if strict:
+		shape_q.collision_mask |= LAYER_PLAYER | LAYER_SURFACES
+	var shape_exclude := exclude_rids.duplicate()
+	if collider is CollisionObject3D:
 		shape_exclude.append(collider.get_rid())
 	shape_q.exclude = shape_exclude
-
-	var hits = space.intersect_shape(shape_q, 4)
+	var hits := space.intersect_shape(shape_q, 1)
 	if not hits.is_empty():
-		var blocker = hits[0].get("collider", null)
-		var bname = str(blocker.name) if blocker != null else "obstacle"
-		return {"valid": false, "reason": "OVERLAP_OR_CLIPPING:" + bname, "at": hit_pos, "surfaceType": surface_type}
+		var blocker: Object = hits[0].get("collider")
+		result.reason = "OVERLAP_OR_CLIPPING:" + (str(blocker.name) if blocker is Node else "obstacle")
+		return result
 
-	# 3. Four-corner support check for elevated surfaces (prevents overhanging half-floating off table edge!)
-	if surface_type in ["tabletop", "counter", "desk", "bench", "shelf"]:
-		var r_chk = min(half_ext.x, half_ext.z) * 0.72
-		for offs in [Vector3(r_chk, 0, r_chk), Vector3(-r_chk, 0, r_chk), Vector3(r_chk, 0, -r_chk), Vector3(-r_chk, 0, -r_chk)]:
-			var cp = hit_pos + offs
-			var dq = PhysicsRayQueryParameters3D.create(cp + Vector3(0, 0.08, 0), cp - Vector3(0, 0.10, 0), LAYER_SURFACES)
-			dq.exclude = exclude_rids
-			var dh = space.intersect_ray(dq)
-			if dh.is_empty() or abs(dh["position"].y - hit_pos.y) > 0.04:
-				return {"valid": false, "reason": "UNSUPPORTED_OVERHANG", "at": hit_pos, "surfaceType": surface_type}
-
-	return {
-		"valid": true,
-		"reason": "OK",
-		"at": hit_pos + Vector3(0.0, float(spec.get("bottomAnchorY", 0.0)), 0.0),
-		"yaw": yaw,
-		"surfaceType": surface_type,
-	}
+	var elevated: bool = surface_type in ["tabletop", "counter", "desk", "bench", "shelf"]
+	if elevated or (strict and spec.get("feature") == "g31"):
+		var inset := .985 if strict else .72
+		var rx := half_ext.x * inset if strict else minf(half_ext.x, half_ext.z) * inset
+		var rz := half_ext.z * inset if strict else rx
+		for x: float in [-rx, rx]:
+			for z: float in [-rz, rz]:
+				var corner := Vector3(x, 0, z)
+				var cp := hit_pos + (axes * corner if strict else corner)
+				var dq := PhysicsRayQueryParameters3D.create(cp + Vector3.UP * .08, cp - Vector3.UP * .10, LAYER_SURFACES)
+				dq.exclude = exclude_rids
+				var dh := space.intersect_ray(dq)
+				if dh.is_empty() or absf(dh.position.y - hit_pos.y) > .04 or (strict and dh.collider != collider):
+					result.reason = "UNSUPPORTED_OVERHANG"
+					return result
+	if strict:
+		var reason: String = home_placement_guard.call(spec, result, exclude_rids)
+		if reason != "":
+			result.reason = reason
+			return result
+	result.valid = true
+	result.reason = "OK"
+	return result
 
 func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true, intensity_scale: float = 1.0, custom_id: String = "", surface_type: String = "floor", owned_by_player: bool = false, catalog_item_id: String = "") -> Dictionary:
+	if not contract["items"].has(asset_id) or not library.has_asset(asset_id):
+		return {}
+	if custom_id != "" and by_id.has(custom_id):
+		return {}
 	var item_spec: Dictionary = get_item_spec(asset_id)
 	var lspec = item_spec.get("luminaire", null)
 	var is_luminaire = (lspec is Dictionary) and not lspec.is_empty()
 	seq += 1
 	var uid = custom_id if custom_id != "" else ("%s-%s-%d" % [storage_scope, asset_id.replace("shared_coastal_", "").replace("shared_cove_", ""), seq])
-	if by_id.has(uid):
-		remove(uid)
+	while by_id.has(uid):
+		seq += 1
+		uid = "%s-%s-%d" % [storage_scope, asset_id.replace("shared_coastal_", "").replace("shared_cove_", ""), seq]
 
 	var root = Node3D.new()
 	root.name = "item_" + uid
@@ -244,6 +273,7 @@ func spawn(asset_id: String, at: Vector3, yaw: float = 0.0, enabled: bool = true
 	if is_luminaire:
 		_apply_state(rec)
 	lighting.refresh_reflection_probes()
+	item_changed.emit(uid)
 	return rec
 
 func _bind_luminaire_meshes(node: Node, hints: Array, shade_hint: String, light_col: Color, shade_col: Color, emissive_mats: Array, shade_mats: Array) -> void:
@@ -307,6 +337,7 @@ func move_luminaire(uid: String, at: Vector3, yaw: float = 0.0, surface_type: St
 		if is_instance_valid(rec["colliderBody"]):
 			rec["colliderBody"].collision_layer = (LAYER_ITEMS | LAYER_WALLS) if block_walk else LAYER_ITEMS
 	lighting.refresh_reflection_probes()
+	item_changed.emit(uid)
 	return true
 
 func find_item_at_ray(space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3, max_dist: float = 3.2) -> Dictionary:
@@ -354,6 +385,7 @@ func remove(uid: String) -> bool:
 	by_id.erase(uid)
 	entries.erase(rec)
 	lighting.refresh_reflection_probes()
+	item_changed.emit(uid)
 	return true
 
 func clear_all() -> void:

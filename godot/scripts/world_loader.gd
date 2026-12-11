@@ -58,6 +58,7 @@ var sea_art_a03: Node3D = null
 var g29_bicycle_enabled := false
 var g30_cat_enabled := false
 var core_cat_life_enabled := false
+var home_life_enabled := false
 var core_cat_bowls: Dictionary = {}
 var ocean_s2b_enabled := false
 var ocean_s2b_256 := false
@@ -1244,6 +1245,10 @@ func update_environment_effects(dt: float, camera_pos: Vector3) -> void:
 func _add_cottage_support_surface_colliders(node: Node) -> void:
 	if node is MeshInstance3D and node.mesh != null:
 		var nm = node.name.to_lower()
+		# The imported landscape node's geological shelf is terrain. Its
+		# bounding box spans the whole cottage and is not a furniture support.
+		if home_life_enabled and nm.begins_with("land |"):
+			return
 		var stype = ""
 		if "worktop" in nm or "kitchen work wall" in nm or "counter" in nm or "range" in nm:
 			stype = "counter"

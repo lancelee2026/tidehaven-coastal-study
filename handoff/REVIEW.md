@@ -1,3 +1,15 @@
+# TE-G31 · 私人生活与自由家装 · 开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+新增 7 项商品，总计 12 项。原生复核了五笔支付、家具移动与回收、坐下读书和饮用。跨进程 F9 还原 3 件家具、库存、两碗、居民事实和交通状态，候选关闭保护同一档。猫能选择两种动态锚点并开始自主行走。原实装和清空接近路线的样本均未见完成抓挠或玩具到访。
+
+连续两个宿主 nominal 预检后的同档复测达门槛。 冷却后雨夜 **59.95 FPS / P95 17.923 ms**，动态 **58.96 FPS / P95 18.829 ms**。fair 动态 **49.13 FPS / P95 26.174 ms** 超线，OP-25 发热 P1 OPEN。生产源码 170cacda7a5bbfb17d22ddb5b5e2e962fb57b631。
+
+[完整交接与启动命令](TE-G31_RESUME.md) · [原始数据索引](evidence/g31/index.json)
+
+---
+
 # PERF-THERMAL-01 · 独立 L2 QA 交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

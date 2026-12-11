@@ -358,6 +358,164 @@
       "maxPlaceDistM": 4.2,
       "heldOffsetLocal": null,
       "luminaire": null
+    },
+    "shared_cove_chair": {
+      "assetId": "shared_cove_chair",
+      "label": "旧木餐椅",
+      "category": "furniture",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.365,
+        0.478,
+        0.335
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": "seat",
+      "anchorLocal": [
+        -0.34,
+        0,
+        0.74
+      ],
+      "facingYaw": 2.71
+    },
+    "g31_side_table": {
+      "assetId": "g31_side_table",
+      "label": "海蓝窄边桌",
+      "category": "furniture",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.36,
+        0.275,
+        0.205
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": ""
+    },
+    "g31_tide_book": {
+      "assetId": "g31_tide_book",
+      "label": "《退潮以后》",
+      "category": "reading",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "tabletop",
+        "desk",
+        "shelf",
+        "floor"
+      ],
+      "halfExtentsM": [
+        0.091,
+        0.014,
+        0.121
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": "read"
+    },
+    "g31_lemon_tea": {
+      "assetId": "g31_lemon_tea",
+      "label": "柠檬海盐茶",
+      "category": "consumable",
+      "placeableByPlayer": false,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [],
+      "halfExtentsM": [],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 0.0,
+      "feature": "g31",
+      "use": "drink"
+    },
+    "g31_scratch_board": {
+      "assetId": "g31_scratch_board",
+      "label": "斜面剑麻抓板",
+      "category": "cat_supply",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.162,
+        0.174,
+        0.231
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": "scratch",
+      "anchorLocal": [
+        0,
+        0,
+        0.39
+      ]
+    },
+    "g31_cat_toy": {
+      "assetId": "g31_cat_toy",
+      "label": "蓝浮球与布尾",
+      "category": "cat_supply",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "floor",
+        "porch"
+      ],
+      "halfExtentsM": [
+        0.111,
+        0.061,
+        0.19
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": "toy",
+      "anchorLocal": [
+        0,
+        0,
+        0.43
+      ]
+    },
+    "g31_porch_planter": {
+      "assetId": "g31_porch_planter",
+      "label": "门廊香草盆",
+      "category": "outdoor",
+      "placeableByPlayer": true,
+      "holdableByPlayer": false,
+      "allowedSurfaces": [
+        "porch",
+        "terrain"
+      ],
+      "halfExtentsM": [
+        0.242,
+        0.235,
+        0.201
+      ],
+      "bottomAnchorY": 0.0,
+      "minClearanceM": 0.025,
+      "maxPlaceDistM": 4.2,
+      "feature": "g31",
+      "use": "planter"
     }
   }
 }

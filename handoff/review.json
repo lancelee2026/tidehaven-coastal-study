@@ -1,12 +1,12 @@
 {
-  "task": "PERF-THERMAL-01",
-  "revision": "PERF-THERMAL-01-INDEPENDENT-L2-QA",
+  "task": "TE-G31",
+  "revision": "TE-G31-HOME-LIFE-DEV",
   "status": "PARTIAL",
-  "role": "independent-qa",
+  "role": "development",
   "productionGate": "HOLD",
-  "branch": "te-perf/thermal-01",
-  "sourceCommit": "20a53fcce00e10d151827db01f6b3890a81d4198",
-  "srcDiffLines": 0,
+  "branch": "te-g31/home-life",
+  "sourceCommit": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+  "srcDiffLines": 1214,
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
@@ -15,10 +15,10 @@
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "31a28d3b0b19296bbedf189832a8b1755e6fef7f",
-  "baselineProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselinePublicSnapshot": "c7451b1054eae1a46bc6cb457b54349e362068db",
-  "resume": "handoff/PERF-THERMAL-01_RESUME.md",
+  "baselineLocal": "abdbdbb0c222c957dd7b84074a51c98b78164847",
+  "baselineProductionSource": "20a53fcce00e10d151827db01f6b3890a81d4198",
+  "baselinePublicSnapshot": "4e9b8c777d8f4605ec52ede11b385786a08c9663",
+  "resume": "handoff/TE-G31_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -1401,11 +1401,11 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "PARTIAL",
+    "independentQA": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
     "DEV_GATE": "PARTIAL",
-    "QA_LEVEL": "L2",
-    "QA_STATUS": "PARTIAL",
-    "ENGINEERING_GATE": "READY_TO_ADVANCE",
+    "QA_LEVEL": "L3",
+    "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1414,7 +1414,13 @@
     "CORE-01-C": "PASS",
     "CORE-01-D": "PASS_SCOPED",
     "CORE-01-E": "PASS_SCOPED",
-    "CORE-01-F": "PASS_SCOPED"
+    "CORE-01-F": "PASS_SCOPED",
+    "G31-0": "PASS",
+    "G31-A": "PASS_SCOPED",
+    "G31-B": "PASS_SCOPED",
+    "G31-C": "PASS_SCOPED",
+    "G31-D": "PARTIAL",
+    "G31-E": "PARTIAL"
   },
   "performance": {
     "street-walk": {
@@ -1452,7 +1458,7 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [],
-  "developmentLocalHead": "1fc3e27193c14e14d4b0146a858b6cf9392e8a41",
+  "developmentLocalHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
   "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
   "temporaryP1Attempt": "fff6a24e3eccf08ab8ccfdfbdb1f58858ba04238",
   "temporaryP1Revert": "8965c8b6ea177c7837ed96c53a333715f14a0b9e",
@@ -2803,5 +2809,174 @@
       "remaining": "DIAGNOSED_PARTIAL",
       "coreClosure": "OWNER_APPROVED_TECHNICAL_PARTIAL"
     }
+  },
+  "teG31": {
+    "productionSource": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+    "preHandoffLocalHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
+    "baselineLocal": "abdbdbb0c222c957dd7b84074a51c98b78164847",
+    "baselinePublic": "4e9b8c777d8f4605ec52ede11b385786a08c9663",
+    "branch": "te-g31/home-life",
+    "gates": {
+      "G31-0": "PASS",
+      "G31-A": "PASS_SCOPED",
+      "G31-B": "PASS_SCOPED",
+      "G31-C": "PASS_SCOPED",
+      "G31-D": "PARTIAL",
+      "G31-E": "PARTIAL",
+      "WORKSPACE_GATE": "PASS",
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD"
+    },
+    "workspace": {
+      "productionTree": "HS09-TE-G20",
+      "gitCommonDir": "HS09-T01.6/.git",
+      "githubSnapshotTree": ".hs09-github-snapshot",
+      "worktrees": 3,
+      "treeGiB": 2.0,
+      "availableGiB": 47.68,
+      "remainingGodotAndTelemetry": 0
+    },
+    "newOffers": 7,
+    "totalOffers": 12,
+    "nativeTradeCount": 5,
+    "restore": {
+      "consumableCountAndHistory": true,
+      "coreBowlData": true,
+      "pose_g31_cat_toy": true,
+      "pose_g31_oak_chair": true,
+      "pose_g31_scratch_board": true,
+      "residentFacts": true,
+      "restoreItems": true,
+      "satAfterF9": true,
+      "stoodAfterF9": true,
+      "transport": true
+    },
+    "outdoor": {
+      "fixtureStock": true,
+      "loadedFurnishings": true,
+      "observedPlanter": true,
+      "placedOutdoorPlanter": true,
+      "realPorchWalk": true,
+      "transportPoseAndCargo": true,
+      "walkedIntoPrivateYard": true
+    },
+    "cat": {
+      "clearApproachFound": true,
+      "finishedScratch": false,
+      "loadedFurnishings": true,
+      "realScratchMove": true,
+      "scratchNaturallyUsed": false,
+      "selectedScratch": true
+    },
+    "perfWarm": [
+      {
+        "label": "g31_rain_home",
+        "secs": 31.00734,
+        "fps": 55.0192309304829,
+        "p95": 20.679,
+        "p99": 22.445,
+        "max": 26.152,
+        "gt50": 0,
+        "gt100": 0,
+        "thermal": [
+          "fair"
+        ],
+        "power": [
+          "AC_FULL"
+        ],
+        "enabledLights": 0,
+        "fixtures": true,
+        "placedItems": 7,
+        "newItems": 3,
+        "seat": "living_sofa",
+        "catStateBefore": "sit",
+        "catStateAfter": "roam"
+      },
+      {
+        "label": "g31_dynamic_home_porch",
+        "secs": 31.203468,
+        "fps": 49.1291544901355,
+        "p95": 26.174,
+        "p99": 30.119,
+        "max": 42.004,
+        "gt50": 0,
+        "gt100": 0,
+        "thermal": [
+          "fair"
+        ],
+        "power": [
+          "AC_FULL"
+        ],
+        "enabledLights": 0,
+        "fixtures": true,
+        "placedItems": 7,
+        "newItems": 3,
+        "seat": "",
+        "catStateBefore": "roam",
+        "catStateAfter": "roam"
+      }
+    ],
+    "perfAfterCooling": [
+      {
+        "label": "g31_rain_home",
+        "secs": 31.0093529999999,
+        "fps": 59.94965454455,
+        "p95": 17.923,
+        "p99": 18.655,
+        "max": 19.631,
+        "gt50": 0,
+        "gt100": 0,
+        "thermal": [
+          "nominal"
+        ],
+        "power": [
+          "AC_FULL"
+        ],
+        "enabledLights": 0,
+        "fixtures": true,
+        "placedItems": 7,
+        "newItems": 3,
+        "seat": "living_sofa",
+        "catStateBefore": "sit",
+        "catStateAfter": "roam"
+      },
+      {
+        "label": "g31_dynamic_home_porch",
+        "secs": 31.191704,
+        "fps": 58.9579844692037,
+        "p95": 18.829,
+        "p99": 23.994,
+        "max": 28.061,
+        "gt50": 0,
+        "gt100": 0,
+        "thermal": [
+          "fair",
+          "nominal"
+        ],
+        "power": [
+          "AC_FULL"
+        ],
+        "enabledLights": 0,
+        "fixtures": true,
+        "placedItems": 7,
+        "newItems": 3,
+        "seat": "",
+        "catStateBefore": "roam",
+        "catStateAfter": "rest"
+      }
+    ],
+    "animatedRoute": {
+      "distanceM": 50.7462066411972,
+      "waypoints": 28
+    },
+    "restoreSlotSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+    "evidence": "handoff/evidence/g31/index.json",
+    "requestedReview": "L3",
+    "heat": "P1_OPEN_DIAGNOSED_PARTIAL",
+    "sourcePerformancePassedAfterCooling": true
   }
 }

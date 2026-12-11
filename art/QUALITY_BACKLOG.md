@@ -422,3 +422,7 @@ G17 独立复查。旧黄色斜壁在原机位消失，西向砂岩陡坡顶部�
 - PERF-THERMAL-01 / OP-25 仍 P1 OPEN，开发诊断已记录为 PARTIAL。海窗短窗首轮复核达到原帧时门槛，整机 GPU 忙时为后续线索。SDFGI、FFT、像素方式的功率归因未成立，未改变 60 帧或画质。实测仍有 fair 与电池辅助放电，未见 serious/critical，触感待负责人。ENG-12、RENDER-JITTER-01、SEA-01-LIFECYCLE-EQUIV 和 OP-01..25 原有状态及证据继续有效。[热专项原始证据](../handoff/evidence/perf-thermal-01/)
 
 - PERF-THERMAL-01 / OP-25 保留 P1 OPEN / DIAGNOSED_PARTIAL。独立 L2 QA 复算确认帧时达短窗门槛，监控退出保护已补。后续沿用本条目，复核合法等价 Release/Debug、可靠 GPU 帧时/频率/通道与整机功耗、持续热态和触感，按成熟主线负载评估可选节能档及预算优化。默认 60 FPS 延续，候选 45/30 需体验批准。保留 ENG-12、历史抖动、SEA-01-LIFECYCLE-EQUIV、猫商业许可及 OP-01..25。[独立复算](../handoff/evidence/perf-thermal-01/independent/)
+
+- 2026-12-12，负责人批准 PERF-THERMAL-01 技术 PARTIAL 收口。OP-25 保持 P1 OPEN / DIAGNOSED_PARTIAL，维持 60 FPS 与现行画质，持续热感、等价 Release、GPU 帧时和通道归因继续登记。
+
+- G31 延续 OP-06/08/09/10。真实用品锚点可供猫自主选择，有限原生样本未完成新用品到访。接触、音画、膝上与第一人称手部继续归原编号和 LIFE-ART。fair 动态 P95 超原门槛，关联 PERF-THERMAL-01 / OP-25，维持 P1 OPEN / DIAGNOSED_PARTIAL。

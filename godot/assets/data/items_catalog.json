@@ -158,6 +158,104 @@
       "assetId": "g21_mudflat_crab",
       "license": "CC BY 4.0 ffish.asia / floraZia.com (adapted), see reef asset licenses",
       "version": "1.0.0"
+    },
+    "g31_oak_chair": {
+      "item_id": "g31_oak_chair",
+      "type": "furniture",
+      "name": "旧木餐椅",
+      "description": "杉木色靠背椅。摆好后对准按 C 坐下，也可放在门廊看海。",
+      "stackMax": 3,
+      "shellValue": 3,
+      "placeable": true,
+      "assetId": "shared_cove_chair",
+      "license": "Poly Haven painted_wooden_chair_01 (CC0), inherited props.glb",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "seat"
+    },
+    "g31_side_table": {
+      "item_id": "g31_side_table",
+      "type": "furniture",
+      "name": "海蓝窄边桌",
+      "description": "两层矮边桌，沿墙或门廊摆放。本轮桌面不承载其他可摆放物件。",
+      "stackMax": 3,
+      "shellValue": 4,
+      "placeable": true,
+      "assetId": "g31_side_table",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": ""
+    },
+    "g31_tide_book": {
+      "item_id": "g31_tide_book",
+      "type": "reading",
+      "name": "《退潮以后》",
+      "description": "一册海岸随笔。可从背包反复翻阅，也可摆在书桌上。",
+      "stackMax": 5,
+      "shellValue": 1,
+      "placeable": true,
+      "assetId": "g31_tide_book",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "read"
+    },
+    "g31_lemon_tea": {
+      "item_id": "g31_lemon_tea",
+      "type": "consumable",
+      "name": "柠檬海盐茶",
+      "description": "轻酸带一点咸。打开背包确认后喝掉一杯。",
+      "stackMax": 10,
+      "shellValue": 1,
+      "placeable": false,
+      "assetId": "g31_lemon_tea",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "drink"
+    },
+    "g31_scratch_board": {
+      "item_id": "g31_scratch_board",
+      "type": "cat_supply",
+      "name": "斜面剑麻抓板",
+      "description": "猫可以自主靠近抓板。请给矮端留出空地。",
+      "stackMax": 3,
+      "shellValue": 2,
+      "placeable": true,
+      "assetId": "g31_scratch_board",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "scratch"
+    },
+    "g31_cat_toy": {
+      "item_id": "g31_cat_toy",
+      "type": "cat_supply",
+      "name": "蓝浮球与布尾",
+      "description": "摆在地上后按 E 轻拨，猫有空时可能过来看看。",
+      "stackMax": 5,
+      "shellValue": 1,
+      "placeable": true,
+      "assetId": "g31_cat_toy",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "toy"
+    },
+    "g31_porch_planter": {
+      "item_id": "g31_porch_planter",
+      "type": "outdoor",
+      "name": "门廊香草盆",
+      "description": "釉陶盆种着迷迭香。可在门廊或院里摆放，靠近观察。",
+      "stackMax": 3,
+      "shellValue": 2,
+      "placeable": true,
+      "assetId": "g31_porch_planter",
+      "license": "Project-original G31 geometry or text (MIT)",
+      "version": "1.0.0",
+      "feature": "g31",
+      "use": "planter"
     }
   },
   "groceryOffers": [
@@ -195,6 +293,55 @@
       "reward_qty": 1,
       "cost_shell_value": 7,
       "label": "橡木黄铜落地灯（灯具）"
+    },
+    {
+      "offer_id": "offer_g31_oak_chair",
+      "reward_item_id": "g31_oak_chair",
+      "reward_qty": 1,
+      "cost_shell_value": 3,
+      "label": "旧木餐椅"
+    },
+    {
+      "offer_id": "offer_g31_side_table",
+      "reward_item_id": "g31_side_table",
+      "reward_qty": 1,
+      "cost_shell_value": 4,
+      "label": "海蓝窄边桌"
+    },
+    {
+      "offer_id": "offer_g31_tide_book",
+      "reward_item_id": "g31_tide_book",
+      "reward_qty": 1,
+      "cost_shell_value": 1,
+      "label": "《退潮以后》"
+    },
+    {
+      "offer_id": "offer_g31_lemon_tea",
+      "reward_item_id": "g31_lemon_tea",
+      "reward_qty": 1,
+      "cost_shell_value": 1,
+      "label": "柠檬海盐茶"
+    },
+    {
+      "offer_id": "offer_g31_scratch_board",
+      "reward_item_id": "g31_scratch_board",
+      "reward_qty": 1,
+      "cost_shell_value": 2,
+      "label": "斜面剑麻抓板"
+    },
+    {
+      "offer_id": "offer_g31_cat_toy",
+      "reward_item_id": "g31_cat_toy",
+      "reward_qty": 1,
+      "cost_shell_value": 1,
+      "label": "蓝浮球与布尾"
+    },
+    {
+      "offer_id": "offer_g31_porch_planter",
+      "reward_item_id": "g31_porch_planter",
+      "reward_qty": 1,
+      "cost_shell_value": 2,
+      "label": "门廊香草盆"
     }
   ]
 }

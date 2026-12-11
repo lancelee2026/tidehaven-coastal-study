@@ -51,6 +51,7 @@ var auto_walk_yaw_rate: float = 0.0
 
 # Optional live placement preview ghost
 var preview_mesh: MeshInstance3D
+var preview_home_footprint := false
 var preview_mat_ok: StandardMaterial3D
 var preview_mat_bad: StandardMaterial3D
 
@@ -121,6 +122,23 @@ func init_placement_preview(parent_node: Node3D) -> void:
 	var cyl = CylinderMesh.new()
 	cyl.top_radius = 0.14; cyl.bottom_radius = 0.14; cyl.height = 0.03
 	preview_mesh.mesh = cyl
+	if preview_home_footprint:
+		var tile := BoxMesh.new()
+		tile.size = Vector3(1, .014, 1)
+		preview_mesh.mesh = tile
+		var direction := MeshInstance3D.new()
+		var marker := PrismMesh.new()
+		marker.size = Vector3(.24, .29, .03)
+		direction.mesh = marker
+		direction.rotation.x = PI * .5
+		direction.position = Vector3(0, .019, .30)
+		direction.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		direction.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color("#faf1d8")
+		direction.material_override = mat
+		preview_mesh.add_child(direction)
 	preview_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	preview_mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	preview_mesh.visible = false
@@ -140,6 +158,10 @@ func update_preview(val_result: Dictionary) -> void:
 	if val_result.has("at") and not is_seated:
 		preview_mesh.visible = true
 		preview_mesh.global_position = val_result["at"] + Vector3(0.0, 0.018, 0.0)
+		if preview_home_footprint:
+			var bounds: Vector3 = val_result.get("halfExtents", Vector3(.14, .14, .14))
+			preview_mesh.scale = Vector3(bounds.x * 2.0, 1, bounds.z * 2.0)
+			preview_mesh.rotation.y = float(val_result.get("yaw", 0.0))
 		preview_mesh.material_override = preview_mat_ok if bool(val_result.get("valid", false)) else preview_mat_bad
 	else:
 		preview_mesh.visible = false
@@ -184,13 +206,18 @@ func sit_at(seat: Dictionary) -> void:
 	camera.position = Vector3.ZERO
 	camera.rotation = Vector3.ZERO
 
-func stand_up() -> void:
+func get_pre_seat_position() -> Vector3:
+	return _pre_seat_pos
+
+func stand_up(verified_exit: Vector3 = Vector3.INF) -> void:
 	if not is_seated:
 		return
 	var target_pos = _pre_seat_pos
 	if active_seat.has("standPos"):
 		var sp = active_seat["standPos"]
 		target_pos = Vector3(float(sp[0]), float(sp[1]), float(sp[2]))
+	if verified_exit.is_finite():
+		target_pos = verified_exit
 	is_seated = false
 	active_seat = {}
 	global_position = target_pos

@@ -95,6 +95,9 @@ const LYING_SIZE := Vector3(.30, .14, .62)
 var _lying_shape := BoxShape3D.new()
 var current_anim: String = ""
 var target_anchor: Dictionary = {}
+var _home_toy_request := ""
+var _home_toy_until := 0
+var _home_scratch_visited: Dictionary = {}
 var last_anchor_id: String = ""
 
 # Cooldowns & telemetry
@@ -738,6 +741,59 @@ func _has_lying_space() -> bool:
 			return false
 	return true
 
+func set_home_item_anchor(uid: String, anchor: Dictionary) -> void:
+	for i in range(anchors.size() - 1, -1, -1):
+		if anchors[i].get("homeItem") == uid:
+			anchors.remove_at(i)
+	if target_anchor.get("homeItem") == uid:
+		if state == "roam" or home_item_in_use(uid):
+			_reset_motion_helpers()
+			_pending_anchor_action = ""
+			_living_action = ""
+			_enter_state("idle", 2.0)
+			nav_agent.target_position = global_position
+		target_anchor = {}
+	if _home_toy_request == uid:
+		_home_toy_request = ""
+	_home_scratch_visited.erase(uid)
+	if not anchor.is_empty():
+		anchors.append(anchor)
+
+func home_item_in_use(uid: String) -> bool:
+	return target_anchor.get("homeItem") == uid and (_living_action == "scratch" or
+		_pending_anchor_action in ["scratch", "home_toy"] or (state == "sit" and target_anchor.get("use") == "toy" and state_timer < 4.0))
+
+func notice_home_toy(uid: String) -> bool:
+	for anchor in anchors:
+		if anchor.get("homeItem") == uid and anchor.get("use") == "toy" and can_reach_position(Vector3(
+			anchor.pos[0], anchor.pos[1], anchor.pos[2])):
+			_home_toy_request = uid
+			_home_toy_until = Time.get_ticks_msec() + 45000
+			return true
+	return false
+
+func _try_home_item_visit() -> bool:
+	if not _mature_body_active or not core_life_enabled or roam_cooldown > 0.0:
+		return false
+	if Time.get_ticks_msec() > _home_toy_until:
+		_home_toy_request = ""
+	var rainy: bool = world_loader_ref.lighting.current_weather != "day"
+	for anchor in anchors:
+		var uid: String = str(anchor.get("homeItem", ""))
+		if uid == "" or (rainy and "porch" in anchor.tags):
+			continue
+		var toy: bool = anchor.use == "toy" and uid == _home_toy_request
+		var scratch: bool = anchor.use == "scratch" and _scratch_cooldown <= 0.0 and not _home_scratch_visited.has(uid)
+		if not toy and not scratch:
+			continue
+		if can_reach_position(Vector3(anchor.pos[0], anchor.pos[1], anchor.pos[2])) and _begin_nav_to_anchor(anchor, "roam"):
+			if toy:
+				_home_toy_request = ""
+			else:
+				_home_scratch_visited[uid] = true
+			return true
+	return false
+
 func command_walk_to_anchor(anchor_id: String) -> bool:
 	for a in anchors:
 		if str(a.get("id", "")) == anchor_id:
@@ -764,7 +820,7 @@ func _begin_nav_to_anchor(anchor: Dictionary, mode_state: String) -> bool:
 	if _is_hazard_pos(tp):
 		return false
 	target_anchor = anchor
-	nav_agent.target_desired_distance = 0.12 if anchor.has("bowlKind") else 0.24
+	nav_agent.target_desired_distance = 0.12 if anchor.has("bowlKind") or anchor.has("homeItem") else 0.24
 	nav_agent.target_position = tp
 	stats["pathRequests"] += 1
 	_enter_state(mode_state)
@@ -1344,6 +1400,10 @@ func _complete_anchor_arrival(action_kind: String) -> void:
 		stats["scratchesPlayed"] = int(stats.get("scratchesPlayed", 0)) + 1
 		_play_anim("scratch_vert", 1.0, 0.20, false, true)
 		return
+	if action_kind == "home_toy":
+		stats["homeToyVisits"] = int(stats.get("homeToyVisits", 0)) + 1
+		_enter_state("sit", 4.5)
+		return
 	if action_kind == "bed":
 		_enter_state("sleep" if rng.randf() < 0.65 else "rest")
 		return
@@ -1469,10 +1529,12 @@ func _tick_mature_locomotion(delta: float) -> void:
 			action_kind = "bowl"
 		elif ("scratch_post" in arrived_tags) and _scratch_cooldown <= 0.0 and not _resolve_anim_name("scratch_vert").is_empty():
 			action_kind = "scratch"
+		elif "home_toy" in arrived_tags:
+			action_kind = "home_toy"
 		elif "bed" in arrived_tags:
 			action_kind = "bed"
 		# Natural orientation alignment before prop interaction (ZERO direct rotation.y snap!)
-		if action_kind in ["bowl", "core_bowl", "scratch", "bed", "company"] and target_anchor.has("yaw"):
+		if action_kind in ["bowl", "core_bowl", "scratch", "bed", "company", "home_toy"] and target_anchor.has("yaw"):
 			var desired_yaw := float(target_anchor.get("yaw", rotation.y))
 			if absf(wrapf(desired_yaw - rotation.y, -PI, PI)) > 0.20:
 				_begin_mature_turn(desired_yaw, action_kind)
@@ -1848,6 +1910,8 @@ func _choose_next_autonomous_state() -> void:
 		_enter_state("rest" if roll < 0.45 else "idle")
 		return
 	if core_life_enabled and _start_core_feeding():
+		return
+	if _try_home_item_visit():
 		return
 	if roam_cooldown <= 0.0 and roll < 0.58:
 		var weather = world_loader_ref.lighting.current_weather if (world_loader_ref != null and world_loader_ref.lighting != null) else "day"

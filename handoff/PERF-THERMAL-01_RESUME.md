@@ -89,3 +89,7 @@ DEV_GATE=PARTIAL · QA_LEVEL=L2（建议，待外审） · QA_STATUS=NOT_RUN_PEN
 工作区为唯一生产树 `HS09-TE-G20` 的 `te-perf/thermal-01`、共享主库 `HS09-T01.6/.git`、现有三树，零新增 worktree。根目录约 13.30 GiB，可用约 48 GiB，结束无 Godot/采样残留。公开树 `.hs09-github-snapshot`，私有原件及日志在项目原有忽略证据目录。公开增量无媒体或档案。
 
 未发现新增 P0 或当前阻断 P1，建议技术 PARTIAL 收口。PERF-THERMAL-01 / OP-25 仍 P1 OPEN / DIAGNOSED_PARTIAL。持续热感、等价 Release、可靠 GPU 帧时及通道归因均继续登记，G31 等后续阶段等候总控外审与负责人授权。
+
+## 负责人裁决 · 2026-12-12
+
+G31 点火令批准本轮技术 PARTIAL 收口。PERF-THERMAL-01 / OP-25 保持 P1 OPEN / DIAGNOSED_PARTIAL，继续登记等价 Release、可信 GPU 帧时/分通道归因及长期舒适度。原 L2 QA 记录继续有效。CORE-01 与 S2 的技术 PARTIAL 已获批准。PRODUCT_GATE 和 PRODUCTION_GATE 均为 HOLD。

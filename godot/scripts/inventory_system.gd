@@ -30,12 +30,20 @@ var stats: Dictionary = {
 	"reclaimsCompleted": 0,
 }
 
-func setup() -> void:
+func setup(home_life_enabled: bool = false) -> void:
 	var txt = FileAccess.get_file_as_string(CATALOG_PATH)
 	catalog = JSON.parse_string(txt)
 	assert(catalog is Dictionary and catalog.has("items"), "Invalid items_catalog.json")
 	items_def = catalog["items"]
 	grocery_offers = catalog.get("groceryOffers", [])
+	if home_life_enabled:
+		stats["homeDrinksUsed"] = 0
+	else:
+		items_def = items_def.duplicate()
+		for iid in items_def.keys():
+			if items_def[iid].get("feature") == "g31":
+				items_def.erase(iid)
+		grocery_offers = grocery_offers.filter(func(offer): return items_def.has(offer.reward_item_id))
 	forage_respawn_sec = float(catalog.get("forageRespawnSec", 180.0))
 
 func reset_new_game() -> void:
@@ -76,13 +84,13 @@ func get_item_id_for_asset(asset_id: String) -> String:
 			return str(iid)
 	return ""
 
-func get_placeable_inventory_items() -> Array:
+func get_placeable_inventory_items(include_consumables: bool = false) -> Array:
 	var out: Array = []
 	for iid in stacks.keys():
 		var cnt = int(stacks[iid])
 		if cnt > 0:
 			var d = get_def(str(iid))
-			if bool(d.get("placeable", false)):
+			if bool(d.get("placeable", false)) or (include_consumables and d.get("use") == "drink"):
 				out.append({"item_id": str(iid), "count": cnt, "def": d})
 	out.sort_custom(func(a, b): return str(a["item_id"]) < str(b["item_id"]))
 	return out

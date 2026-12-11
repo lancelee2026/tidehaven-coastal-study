@@ -72,3 +72,9 @@ G22 候选恢复原开放艇的驾驶、摇荡和货仓。灯塔旋转光束与�
 [TE-G18](../handoff/TE-G18_RESUME.md) 独立 QA PARTIAL。WORLD-REEF P0 自然接续 FAIL，候选原朝向右侧仍见床面硬截，已回退 G17 地形并暂停扩张。PLAY-CATCH 手记通过两代实采、重复拒绝、兑换保留、旧档与重启。退出资源告警及原有延期项继续开放。
 
 [G19 隔离世界核心](../handoff/TE-G19_RESUME.md) 独立 QA PARTIAL。bluetime 72c124f 海床算法、两向扩展、分块及生态重建通过。tidehaven 95d766b 的岸线锚点通过，侧向陡壁导致自然岸线 FAIL。正式试玩继续沿用 G18 回退版 520a162，暂停正式整合。
+
+### 2026-12-12 · G31 私人生活与自由家装获准
+
+负责人批准 PERF-THERMAL-01 技术 PARTIAL 收口。OP-25 发热保持 P1 OPEN / DIAGNOSED_PARTIAL。G31 接续 CORE-01 与 S2 的已批准技术 PARTIAL，先做私人小屋家装与生活样板。默认 G18 和 PRODUCT/PRODUCTION HOLD 延续。[G31 接力](../handoff/TE-G31_RESUME.md)
+
+G31 开发候选已验证代表性实兑、家装、坐立、阅读饮用及跨进程恢复。猫用品与热态边界待总控外审，G32 待负责人授权。

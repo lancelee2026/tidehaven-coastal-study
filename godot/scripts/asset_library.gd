@@ -158,6 +158,12 @@ func load_monolithic_world_glb(res_path: String, fixture_emissive_out: Array) ->
 	_configure_cottage_subtree(root, fixture_emissive_out)
 	return root
 
+func register_home_items() -> void:
+	var models: Dictionary = preload("res://scripts/home_item_models.gd").build()
+	for id in models:
+		templates[id] = models[id]
+		_pack_roots.append(models[id])
+
 func has_asset(asset_id: String) -> bool:
 	return templates.has(asset_id)
 

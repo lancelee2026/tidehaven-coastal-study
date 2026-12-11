@@ -395,3 +395,9 @@ CORE-01 锁定源码 `20a53fc`。本地候选新增空/有状态食碗与水碗�
 - PERF-THERMAL-01 实测工具已具备单次独立 phase/abort、PID 校验、5 秒宿主时序、明确缺测与公开原始帧时归档。M4 生产短段雨夜 59.95 FPS / 17.938 ms，浅礁 58.96 FPS / 18.145 ms。整机 GPU 忙时支持考察更新频率，短窗口瓦数受 AppleSmartBattery 读数滞后和热态混杂，零生产改动。[专项接力](../../handoff/PERF-THERMAL-01_RESUME.md)
 
 PERF-THERMAL-01 独立 L2 QA 锁定现行生产源码 `20a53fc`，确认 CORE 已批准技术 PARTIAL，历史 S2 正式样本仍按其验证源码引用。完成独立帧时和遥测复算、nominal 全栈模拟止损及监控缺失夹具复核。短窗帧时达门槛，端到端持续热压、等价 Release、GPU 帧时与细分根因仍待验证。建议技术 PARTIAL 收口。[QA 接力](../../handoff/PERF-THERMAL-01_RESUME.md)
+
+### 2026-12-12 · G31 接续
+
+负责人批准 PERF-THERMAL-01 技术 PARTIAL 收口。OP-25 保持 P1 OPEN / DIAGNOSED_PARTIAL，继续登记等价 Release、可靠 GPU 帧时与长期热感。G31 复用 CORE-01 的物品、交易、行为和存档能力。[基线与验证](../../handoff/TE-G31_RESUME.md)
+
+G31 候选 170cacd 增量提供家具最终姿态、稳定实例、可移动坐席、私人生活交互与候选存档边界。12 项商品。fair 动态 P95 26.174 ms 超过门槛。独立 L3 QA 待外审。[开发证据](../../handoff/TE-G31_RESUME.md)

@@ -11,6 +11,7 @@ class_name LifeLoopUI
 
 signal cargo_transfer_requested(item_id: String, stow: bool)
 signal place_item_requested(item_id: String)
+signal home_item_use_requested(item_id: String)
 signal trade_offer_requested(offer_id: String)
 signal save_game_requested()
 signal load_game_requested()
@@ -24,7 +25,8 @@ signal panel_visibility_changed(any_open: bool)
 
 const CJK_FONT_PATH := "res://assets/fonts/NotoSansSC-Regular.otf"
 
-var inventory: InventorySystem = null
+var inventory: InventorySystem
+var inv_items_scroll: ScrollContainer = null
 var cjk_font: Font = null
 
 var crosshair_dot: ColorRect
@@ -194,7 +196,10 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	inv_items_box = VBoxContainer.new(); inv_items_box.add_theme_constant_override("separation", 8)
 	inv_items_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	ivb.add_child(inv_items_box)
+	if inventory.items_def.has("g31_oak_chair"):
+		inv_items_scroll = _scroll_list(ivb, inv_items_box, 214)
+	else:
+		ivb.add_child(inv_items_box)
 	_build_boat_cargo(ivb)
 
 	var iact = HBoxContainer.new(); iact.add_theme_constant_override("separation", 10)
@@ -237,7 +242,10 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	shop_offers_box = VBoxContainer.new(); shop_offers_box.add_theme_constant_override("separation", 8)
 	shop_offers_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	svb.add_child(shop_offers_box)
+	if inventory.items_def.has("g31_oak_chair"):
+		_scroll_list(svb, shop_offers_box, 352)
+	else:
+		svb.add_child(shop_offers_box)
 	add_child(shop_panel)
 
 	# 8. Formal Product Pause / Main Menu Panel (Esc)
@@ -609,18 +617,31 @@ func _refresh_cargo_ui() -> void:
 	_refresh_cargo_buttons()
 
 
+func _scroll_list(parent: VBoxContainer, rows: VBoxContainer, height: int) -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.y = height
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(scroll)
+	scroll.add_child(rows)
+	return scroll
+
 func refresh_inventory_ui() -> void:
 	if inventory == null or inv_res_label == null: return
 	inv_res_label.text = _format_resource_line()
 	cargo_box.visible = _cargo_capacity > 0
 	inv_place_title.visible = not cargo_box.visible
 	inv_items_box.visible = not cargo_box.visible
+	if inv_items_scroll != null:
+		inv_items_scroll.visible = not cargo_box.visible
 	if cargo_box.visible:
 		_refresh_cargo_ui()
 		return
 	for c in inv_items_box.get_children():
 		inv_items_box.remove_child(c); c.queue_free()
-	var placeables = inventory.get_placeable_inventory_items()
+	var placeables = inventory.get_placeable_inventory_items(true)
 	if placeables.is_empty():
 		var empty_lbl = Label.new()
 		empty_lbl.text = "暂无已兑换的家居物品。可先到海滩拾贝或潜游捕捞，再沿路牌前往海边杂货铺兑换。"
@@ -638,12 +659,24 @@ func refresh_inventory_ui() -> void:
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_style_label(lbl, 14, Color(0.95, 0.94, 0.90))
 		row.add_child(lbl)
-		var btn = Button.new(); btn.text = "选择摆放"; _style_btn(btn, 14)
-		btn.pressed.connect(func():
-			close_all_panels()
-			place_item_requested.emit(iid)
-		)
-		row.add_child(btn)
+		if d.get("use") in ["read", "drink"]:
+			var use_button := Button.new()
+			use_button.text = "阅读" if d.use == "read" else "饮用"
+			_style_btn(use_button, 14)
+			use_button.pressed.connect(func():
+				close_all_panels()
+				home_item_use_requested.emit(iid)
+			)
+			row.add_child(use_button)
+		if d.get("placeable", false):
+			var place_button := Button.new()
+			place_button.text = "选择摆放"
+			_style_btn(place_button, 14)
+			place_button.pressed.connect(func():
+				close_all_panels()
+				place_item_requested.emit(iid)
+			)
+			row.add_child(place_button)
 		inv_items_box.add_child(row)
 
 func refresh_shop_ui() -> void:
@@ -666,6 +699,7 @@ func refresh_shop_ui() -> void:
 		_style_label(lbl, 14, Color(0.95, 0.94, 0.90))
 		row.add_child(lbl)
 		var btn = Button.new()
+		btn.set_meta("offer_id", oid)
 		if can_exact:
 			btn.text = "兑换 (%d值)" % cost
 		elif inventory.get_total_shell_value() >= cost:

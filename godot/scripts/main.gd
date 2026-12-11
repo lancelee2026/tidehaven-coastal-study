@@ -54,6 +54,8 @@ var dev_tools_enabled: bool = false # Strictly FALSE in production (enable only 
 var qa_bridge_enabled: bool = false # Strictly FALSE in production (enable only via qa_bridge feature or --qa-bridge)
 var active_place_item_id: String = "" # When non-empty, player is placing this owned inventory item!
 var active_place_yaw_offset: float = 0.0
+var home_life: RefCounted
+var home_activity_open := false
 var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
 
@@ -87,6 +89,10 @@ func _ready() -> void:
 
 	library = AssetLibraryScript.new()
 	library.initialize()
+	var user_args := OS.get_cmdline_user_args()
+	if "--g31-home-life" in user_args and "--no-g31-home-life" not in user_args:
+		home_life = preload("res://scripts/home_life.gd").new(self)
+		library.register_home_items()
 	assert(library.import_errors.is_empty(), "AssetLibrary import errors: " + str(library.import_errors))
 
 	lighting = LightingEnvironmentScript.new()
@@ -98,6 +104,7 @@ func _ready() -> void:
 	worlds.name = "WorldLoader"
 	add_child(worlds)
 	worlds.setup(library, lighting)
+	worlds.home_life_enabled = home_life != null
 
 	var _s2a_args := OS.get_cmdline_user_args()
 	if "--no-s2a-energy-opt" in _s2a_args:
@@ -115,6 +122,9 @@ func _ready() -> void:
 	luminaires.name = "LuminaireSystem"
 	add_child(luminaires)
 	luminaires.setup(library, lighting)
+	if home_life != null:
+		luminaires.home_placement_guard = home_life.fit_guard
+		luminaires.item_changed.connect(home_life.item_changed)
 
 	audio_env = AudioEnvironmentScript.new()
 	audio_env.name = "AudioEnvironment"
@@ -124,7 +134,7 @@ func _ready() -> void:
 	inventory = InventorySystemScript.new()
 	inventory.name = "InventorySystem"
 	add_child(inventory)
-	inventory.setup()
+	inventory.setup(home_life != null)
 
 	foraging = ShoreForagingScript.new()
 	foraging.name = "ShoreForaging"
@@ -136,6 +146,7 @@ func _ready() -> void:
 	player.world_loader_ref = worlds
 	add_child(player)
 	player.bind_held_flashlight_contract(luminaires)
+	player.preview_home_footprint = home_life != null
 	player.init_placement_preview(self)
 	player.camera.current = true
 
@@ -193,6 +204,9 @@ func _ready() -> void:
 	worlds.ocean_s2b_enabled = worlds.sea_art_a03_enabled and not args.has("--no-ocean-s2b")
 	worlds.ocean_s2b_256 = args.has("--ocean-s2b-256")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
+	if home_life != null and session_path == SAVE_V2_PATH:
+		session_path = "user://tidehaven_g31_candidate_save.json"
+		r01_import_path = "user://tidehaven_g23_r01_candidate_save.json"
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -350,6 +364,8 @@ func mount_cat_for_current_world() -> void:
 	var arch_path := "res://assets/data/cat_archetype_g30.json" if worlds.g30_cat_enabled else CatCompanion.ARCHETYPE_DEFAULT_PATH
 	cat.configure("cottage" if current_world == "town" else current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player, arch_path)
 	cat_companion = cat
+	if home_life != null:
+		home_life.attach_cat()
 
 func _capture_current_world_state() -> void:
 	if current_world == "" or worlds == null or luminaires == null:
@@ -400,6 +416,8 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	current_world = world_name
 	last_story_location = ""
 	active_place_item_id = ""
+	if home_life != null:
+		home_life.clear_edit()
 	_despawn_cat()
 	luminaires.clear_all()
 	luminaires.storage_scope = world_name + "_" + layout_variant
@@ -657,7 +675,13 @@ func _setup_life_ui() -> void:
 	if lighting.supports_upsampling():
 		life_ui.enable_upsampling_setting(lighting.upsampling_enabled, lighting.upsampling_scale)
 		life_ui.upsampling_changed.connect(lighting.set_upsampling_enabled)
+	life_ui.home_item_use_requested.connect(_use_home_inventory_item)
 	life_ui.place_item_requested.connect(func(iid: String):
+		if home_life != null:
+			home_life.clear_edit()
+			if home_life.edit_blocked():
+				_home_feedback(_placement_reason_label("EDIT_BLOCKED"))
+				return
 		active_place_item_id = iid
 		active_place_yaw_offset = 0.0
 		var nm = str(inventory.get_def(iid).get("name", iid))
@@ -714,6 +738,11 @@ func _setup_life_ui() -> void:
 	)
 	life_ui.dialogue_closed.connect(residents.end_dialogue)
 	life_ui.dialogue_closed.connect(_on_story_panel_closed)
+	life_ui.dialogue_closed.connect(func():
+		if home_activity_open:
+			home_activity_open = false
+			_restore_home_activity_input.call_deferred()
+	)
 	life_ui.panel_visibility_changed.connect(func(any_open: bool):
 		residents.process_mode = Node.PROCESS_MODE_DISABLED if life_ui.is_pause_menu_open() else Node.PROCESS_MODE_INHERIT
 		player.ui_input_blocked = any_open
@@ -740,6 +769,8 @@ func _setup_life_ui() -> void:
 		if pause_bike != null and is_instance_valid(pause_bike):
 			pause_bike.set_paused(life_ui.is_pause_menu_open())
 		if any_open:
+			if home_life != null:
+				home_life.clear_edit()
 			player.set_mouse_capture(false)
 	)
 
@@ -754,16 +785,38 @@ func _placement_reason_label(reason: String) -> String:
 		"DISALLOWED_SURFACE": return "这个物品需要别的支撑面"
 		"OVERLAP_OR_CLIPPING": return "附近有物品挡住了"
 		"UNSUPPORTED_OVERHANG": return "请往支撑面中央移"
+		"PRIVATE_HOME_ONLY": return "只能摆在自家室内、门廊或许可的院内位置"
+		"KEEP_PASSAGE_CLEAR": return "请留出门口通道"
+		"KEEP_SEAT_CLEAR": return "请给原有座位留出起身空间"
+		"KEEP_BOWLS_CLEAR": return "请给猫碗留出空间"
+		"NO_SAFE_ACCESS": return "请给座位或猫用品留出安全的落脚点"
+		"EDIT_BLOCKED": return "请站在陆地上，并关闭面板后再布置"
+		"ITEM_OCCUPIED": return "正在使用，请等它空出来"
+		"AIM_AT_OWNED", "NOT_PLAYER_OWNED": return "请对准你摆放的物品"
 		_: return "请另选一个位置"
 
 func _update_contextual_crosshair_and_preview() -> void:
 	var ray = player.get_aim_ray()
 	var space = get_world_3d().direct_space_state
+	if home_life != null and home_life.moving_id != "":
+		var rec: Dictionary = luminaires.by_id.get(home_life.moving_id, {})
+		if rec.is_empty() or home_life.edit_blocked():
+			home_life.clear_edit()
+		else:
+			var move_pose: Dictionary = home_life.preview(ray, rec.assetId, rec.id)
+			player.update_preview(move_pose)
+			var verb: String = "旋转" if home_life.rotate_in_place else "移动"
+			var hint := "[E] 确认%s · [Q] 转 45°" % verb if move_pose.valid else _placement_reason_label(move_pose.reason)
+			life_ui.set_prompt("「%s」 %s · [Esc] 取消" % [luminaires.get_label(rec.assetId), hint])
+			return
 	if active_place_item_id != "":
 		var def = inventory.get_def(active_place_item_id)
 		var aid = str(def.get("assetId", ""))
 		if aid != "":
-			var vr = luminaires.validate_placement(space, ray["origin"], ray["dir"], aid)
+			if home_life != null and home_life.edit_blocked():
+				home_life.clear_edit()
+				return
+			var vr = home_life.preview(ray, aid) if home_life != null else luminaires.validate_placement(space, ray["origin"], ray["dir"], aid)
 			player.update_preview(vr)
 			var nm = str(def.get("name", active_place_item_id))
 			if bool(vr.get("valid", false)):
@@ -814,6 +867,13 @@ func _update_contextual_crosshair_and_preview() -> void:
 	var itarget = luminaires.find_item_at_ray(space, ray["origin"], ray["dir"])
 	if not itarget.is_empty():
 		var lbl = luminaires.get_label(str(itarget["assetId"]))
+		if home_life != null:
+			var item_spec: Dictionary = luminaires.get_item_spec(itarget.assetId)
+			var controls := {"seat": "[C] 落座", "read": "[E] 阅读", "toy": "[E] 轻拨", "planter": "[E] 观察"}
+			var action: String = "[E] 开关" if itarget.isLuminaire else controls.get(item_spec.get("use", ""), "")
+			var edit := " · [G] 移动 · [Q] 旋转 · [Z] 收回" if itarget.ownedByPlayer and not home_life.edit_blocked() else ""
+			life_ui.set_prompt("%s「%s」%s" % [action, lbl, edit])
+			return
 		var own_hint = " · [Z] 收回背包" if bool(itarget.get("ownedByPlayer", false)) else ""
 		if bool(itarget.get("isLuminaire", false)):
 			life_ui.set_prompt("[E] 开关「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
@@ -846,6 +906,8 @@ func execute_trade_offer(offer_id: String) -> Dictionary:
 	return res
 
 func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vector3, simulate_spawn_fail: bool = false) -> Dictionary:
+	if home_life != null and home_life.edit_blocked():
+		return {"ok": false, "reason": "EDIT_BLOCKED", "message": _placement_reason_label("EDIT_BLOCKED")}
 	if player.water_mode != player.WaterMode.LAND:
 		return {"ok": false, "reason": "WATER_PLACEMENT", "message": "请返岸后摆放物品"}
 	if inventory.get_count(item_id) <= 0:
@@ -853,13 +915,13 @@ func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vect
 		return {"ok": false, "reason": "NOT_OWNED_IN_INVENTORY", "message": "背包中没有该物品"}
 	var def = inventory.get_def(item_id)
 	var aid = str(def.get("assetId", ""))
-	if aid == "":
+	if aid == "" or not def.get("placeable", false):
 		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
 		return {"ok": false, "reason": "NOT_PLACEABLE", "message": "该物品不可摆放"}
-	var vr = luminaires.validate_placement(get_world_3d().direct_space_state, ray_origin, ray_dir, aid)
+	var vr = home_life.preview({"origin": ray_origin, "dir": ray_dir}, aid) if home_life != null 		else luminaires.validate_placement(get_world_3d().direct_space_state, ray_origin, ray_dir, aid)
 	if not bool(vr.get("valid", false)):
 		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
-		return {"ok": false, "reason": str(vr.get("reason", "INVALID")), "message": "不可摆放（未扣除背包）: " + str(vr.get("reason", "INVALID"))}
+		return {"ok": false, "reason": str(vr.get("reason", "INVALID")), "message": "未摆放 · " + _placement_reason_label(str(vr.get("reason", "INVALID"))) }
 	# Transactional deduct + spawn with real rollback if spawn fails!
 	var inv_snap = inventory.snapshot_state()
 	var rem = inventory.remove_item(item_id, 1)
@@ -871,8 +933,11 @@ func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vect
 	var init_scale = float(meta.get("intensityScale", 1.0))
 	var custom_id = str(meta.get("instanceId", ""))
 	var rec: Dictionary = {}
+	if home_life != null and not simulate_spawn_fail:
+		custom_id = _home_instance_id(custom_id, aid)
+		simulate_spawn_fail = custom_id == ""
 	if not simulate_spawn_fail:
-		rec = luminaires.spawn(aid, vr["at"], float(vr["yaw"]) + active_place_yaw_offset, init_on, init_scale, custom_id, str(vr["surfaceType"]), true, item_id)
+		rec = luminaires.spawn(aid, vr["at"], float(vr["yaw"]) + (active_place_yaw_offset if home_life == null else 0.0), init_on, init_scale, custom_id, str(vr["surfaceType"]), true, item_id)
 	if rec.is_empty() or not rec.has("id") or not luminaires.by_id.has(str(rec["id"])):
 		inventory.restore_snapshot(inv_snap)
 		inventory.stats["placementsRejected"] = int(inventory.stats["placementsRejected"]) + 1
@@ -881,16 +946,42 @@ func place_owned_item_at_ray(item_id: String, ray_origin: Vector3, ray_dir: Vect
 	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
 	inventory.stats["placementsCompleted"] = int(inventory.stats["placementsCompleted"]) + 1
 	residents.story.record("place", item_id)
-	if inventory.get_count(item_id) <= 0 and active_place_item_id == item_id:
+	if home_life != null:
+		home_life.clear_edit()
+	elif inventory.get_count(item_id) <= 0 and active_place_item_id == item_id:
 		active_place_item_id = ""
 	_refresh_hud_lists()
 	if life_ui != null: life_ui.refresh_inventory_ui()
 	return {"ok": true, "instanceId": rec["id"], "surfaceType": str(vr["surfaceType"]), "remaining": inventory.get_count(item_id), "message": "已摆放「%s」至 %s" % [str(def.get("name", item_id)), str(vr["surfaceType"])]}
 
+func _home_instance_id(reclaimed_id: String, asset_id: String) -> String:
+	var used: Dictionary = luminaires.by_id.duplicate()
+	for world in placed_items_by_world:
+		if world != current_world:
+			for item in placed_items_by_world[world]:
+				used[item.instanceId] = true
+	for list in inventory.stored_instance_meta.values():
+		for meta in list:
+			used[str(meta.get("instanceId", ""))] = true
+	if reclaimed_id != "":
+		return "" if used.has(reclaimed_id) else reclaimed_id
+	var serial: int = luminaires.seq + 1
+	var uid := "%s-%s-%d" % [luminaires.storage_scope, asset_id, serial]
+	while used.has(uid):
+		serial += 1
+		uid = "%s-%s-%d" % [luminaires.storage_scope, asset_id, serial]
+	return uid
+
 func reclaim_placed_item(uid: String) -> Dictionary:
 	if uid == "" or not luminaires.by_id.has(uid):
 		return {"ok": false, "reason": "NOT_FOUND", "message": "未找到目标物品"}
 	var rec = luminaires.by_id[uid]
+	if home_life != null:
+		var blocked: String = home_life.mutable_reason(rec)
+		if blocked.is_empty() and home_life.edit_blocked():
+			blocked = "EDIT_BLOCKED"
+		if not blocked.is_empty():
+			return {"ok": false, "reason": blocked, "message": _placement_reason_label(blocked)}
 	if not bool(rec.get("ownedByPlayer", false)) and not dev_tools_enabled:
 		return {"ok": false, "reason": "NOT_PLAYER_OWNED", "message": "该固定样例物品不可收回"}
 	var iid = str(rec.get("catalogItemId", ""))
@@ -934,6 +1025,8 @@ func _is_valid_vec3_arr(v: Variant) -> bool:
 func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Dictionary:
 	if not (d is Dictionary):
 		return {"valid": false, "reason": "CORRUPTED_JSON_NOT_DICT"}
+	if d.has("homeLife") and (home_life == null or d.homeLife != "g31"):
+		return {"valid": false, "reason": "INCOMPATIBLE_HOME_LIFE"}
 	var sv = str(d.get("schemaVersion", ""))
 	if allow_v1_legacy and sv == "":
 		sv = "1.0.0"
@@ -964,11 +1057,24 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 	var corrected_actors: bool = d.get("townLayout") == WorldLoaderScript.TownScript.R01_SAVE_LAYOUT and not d.get("legacyR01TownState", false)
 	if d.has("residentLife") and not residents.validate(d["residentLife"], corrected_actors):
 		return {"valid": false, "reason": "INVALID_RESIDENT_LIFE"}
+	var seen_ids: Dictionary = {}
+	if d.get("homeLife") == "g31":
+		var inv: Dictionary = d.get("inventory", {})
+		var metadata = inv.get("storedInstanceMeta", {})
+		if not metadata is Dictionary:
+			return {"valid": false, "reason": "INVALID_INSTANCE_METADATA"}
+		for iid in metadata:
+			var records = metadata[iid]
+			if not records is Array or records.size() > int(inv.get("stacks", {}).get(iid, 0)):
+				return {"valid": false, "reason": "INVALID_INSTANCE_METADATA"}
+			for meta in records:
+				if not meta is Dictionary or str(meta.get("instanceId", "")) == "" or seen_ids.has(str(meta.instanceId)):
+					return {"valid": false, "reason": "DUPLICATE_OR_MISSING_STORED_INSTANCE_ID"}
+				seen_ids[str(meta.instanceId)] = true
 	if d.has("placedByWorld"):
 		var pbw = d["placedByWorld"]
 		if not (pbw is Dictionary):
 			return {"valid": false, "reason": "PLACED_BY_WORLD_NOT_DICT"}
-		var seen_ids: Dictionary = {}
 		for wn in pbw.keys():
 			if not (str(wn) in VALID_WORLDS):
 				return {"valid": false, "reason": "INVALID_PLACED_WORLD:" + str(wn)}
@@ -985,6 +1091,16 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 				if seen_ids.has(iid):
 					return {"valid": false, "reason": "DUPLICATE_INSTANCE_ID:" + iid}
 				seen_ids[iid] = true
+				if not luminaires.contract["items"].has(aid):
+					return {"valid": false, "reason": "UNKNOWN_PLACED_ASSET:" + aid}
+				if luminaires.contract["items"][aid].get("feature") == "g31":
+					if home_life == null or not d.has("homeLife"):
+						return {"valid": false, "reason": "INCOMPATIBLE_HOME_LIFE"}
+					var key: String = str(item.get("catalogItemId", ""))
+					if not item.get("ownedByPlayer", false) or inventory.get_def(key).get("assetId") != aid or not library.has_asset(aid):
+						return {"valid": false, "reason": "INVALID_HOME_ITEM_OWNERSHIP:" + iid}
+				if typeof(item.get("yaw")) not in [TYPE_FLOAT, TYPE_INT] or not is_finite(float(item.yaw)):
+					return {"valid": false, "reason": "INVALID_ITEM_YAW:" + iid}
 				var building_id: String = str(item.get("buildingInstanceId", ""))
 				if building_id != "":
 					var buildings: Array = WorldLoaderScript.TownScript.definition()["buildings"]
@@ -1087,6 +1203,11 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	_capture_current_world_state()
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
+	var prev_check := _read_and_validate_save_file(sess_path)
+	var protected_backup: bool = not prev_check.get("ok", false) and FileAccess.file_exists(bak_path) 		and _read_and_validate_save_file(bak_path).get("reason") == "INCOMPATIBLE_HOME_LIFE"
+	if prev_check.get("reason") == "INCOMPATIBLE_HOME_LIFE" or protected_backup:
+		return {"saved": false, "path": sess_path, "reason": "INCOMPATIBLE_HOME_LIFE",
+			"message": "此存档需要开启小屋家装候选，原档保留"}
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
 	var payload = {
 		"schemaVersion": "2.1.0",
@@ -1107,6 +1228,15 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"worldStates": world_states.duplicate(true),
 		"luminaireCount": luminaires.entries.size(),
 	}
+	if home_life != null:
+		payload["homeLife"] = "g31"
+		if player.is_seated and player.active_seat.get("mobile", false):
+			var exit: Vector3 = home_life.mobile_chair_exit()
+			if not exit.is_finite():
+				return {"saved": false, "reason": "UNSAFE_HOME_CHAIR_EXIT", "message": "座椅旁暂无安全落脚点，原档保留"}
+			payload.player.pos = [exit.x, exit.y, exit.z]
+			payload.player.isSeated = false
+			payload.player.seatId = ""
 	if worlds.g23_r01_enabled and player.is_seated and player.active_seat.has("building"):
 		payload.player.pos = player.active_seat.standPos
 		payload.player.isSeated = false
@@ -1137,7 +1267,6 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 
 	# Preserve last verified good primary into .bak BEFORE replacing primary!
 	var backup_updated = false
-	var prev_check = _read_and_validate_save_file(sess_path)
 	if bool(prev_check.get("ok", false)):
 		var bak_res = _atomic_write_verified_json(bak_path, str(prev_check["raw"]))
 		backup_updated = bool(bak_res.get("ok", false))
@@ -1177,6 +1306,8 @@ func _apply_world_placements(world_name: String) -> void:
 	luminaires.apply_serialized_items(placed_items_by_world[world_name])
 
 func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
+	if home_life != null:
+		home_life.clear_edit()
 	var target_world = str(d.get("world", current_world))
 	var legacy_town_layout: bool = worlds.g23_r01_enabled and (d.get("townLayout") != WorldLoaderScript.TownScript.R01_SAVE_LAYOUT
 		or d.get("legacyR01TownState", false))
@@ -1304,6 +1435,8 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 					"message": "已自动迁移旧版存档并生成新版校验存档",
 				}
 		var bak_only = _read_and_validate_save_file(bak_path)
+		if bak_only.get("reason") == "INCOMPATIBLE_HOME_LIFE":
+			return {"loaded": false, "reason": "INCOMPATIBLE_HOME_LIFE", "message": "此备份需要开启小屋家装候选"}
 		if bool(bak_only.get("ok", false)):
 			var apb = _apply_validated_save_dict(bak_only["data"])
 			return {
@@ -1333,7 +1466,11 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 
 	# Case 3: Primary corrupted / truncated / invalid schema -> try verified .bak recovery!
 	var prim_err = str(prim.get("reason", "CORRUPTED_PRIMARY"))
+	if prim_err == "INCOMPATIBLE_HOME_LIFE":
+		return {"loaded": false, "reason": prim_err, "message": "此存档需要开启小屋家装候选，原档保留"}
 	var bak_check = _read_and_validate_save_file(bak_path)
+	if bak_check.get("reason") == "INCOMPATIBLE_HOME_LIFE":
+		return {"loaded": false, "reason": "INCOMPATIBLE_HOME_LIFE", "message": "此备份需要开启小屋家装候选"}
 	if bool(bak_check.get("ok", false)):
 		# Archive broken primary for forensics, restore real historical progress from verified backup!
 		var corrupt_raw = FileAccess.get_file_as_string(sess_path)
@@ -1402,8 +1539,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if life_ui != null and life_ui.any_panel_open():
 				life_ui.close_all_panels()
 				return
-			if active_place_item_id != "":
-				active_place_item_id = ""
+			if active_place_item_id != "" or (home_life != null and home_life.moving_id != ""):
+				if home_life != null:
+					home_life.clear_edit()
+				else:
+					active_place_item_id = ""
 				_set_status("已取消摆放模式")
 				if life_ui != null: life_ui.show_toast("已取消摆放模式")
 				return
@@ -1432,11 +1572,28 @@ func _unhandled_input(event: InputEvent) -> void:
 				if player.bike_riding:
 					if life_ui != null: life_ui.show_toast("请先停车下车后再落座")
 					return
+				if home_life != null:
+					home_life.clear_edit()
+					if player.water_mode != player.WaterMode.LAND:
+						return
 				if player.is_seated:
-					player.stand_up()
+					var exit := Vector3.INF
+					if home_life != null and player.active_seat.get("mobile", false):
+						exit = home_life.mobile_chair_exit()
+						if not exit.is_finite():
+							_home_feedback("起身的位置被挡住了，请稍等")
+							return
+					player.stand_up(exit)
 					_set_status("已起身")
 				else:
-					var seat = worlds.find_nearest_seat(player.global_position)
+					var seat: Dictionary = home_life.aimed_seat(player.get_aim_ray()) if home_life != null else {}
+					if seat.is_empty() and home_life != null:
+						var aimed: Dictionary = home_life.target(player.get_aim_ray())
+						if home_life.seats.has(aimed.get("id", "")):
+							_home_feedback("请靠近木椅，给起身留出一点空间")
+							return
+					if seat.is_empty():
+						seat = worlds.find_nearest_seat(player.global_position)
 					if seat.is_empty():
 						if life_ui != null: life_ui.show_toast("附近无座位（可靠近观海窗榻、沙发或门廊木椅按 C）")
 					else:
@@ -1452,7 +1609,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Z:
 				var ray = player.get_aim_ray()
 				var itarget = luminaires.find_item_at_ray(get_world_3d().direct_space_state, ray["origin"], ray["dir"])
-				var target_uid = str(itarget.get("id", selected_lum_id))
+				var target_uid = str(itarget.get("id", selected_lum_id if home_life == null else ""))
+				if home_life != null and (home_life.moving_id != "" or active_place_item_id != ""):
+					return
 				var rres = reclaim_placed_item(target_uid)
 				_set_status(str(rres.get("message", "")))
 				if life_ui != null: life_ui.show_toast(str(rres.get("message", "")))
@@ -1521,14 +1680,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				if hud_type_opt: hud_type_opt.selected = selected_type_idx
 				_set_status("[开发态] 已选物品: " + luminaires.get_label(luminaires.get_placeable_types()[selected_type_idx]))
 			KEY_P: _action_place_luminaire()
-			KEY_G: _action_move_luminaire()
+			KEY_G:
+				if home_life != null and not dev_tools_enabled:
+					_begin_home_edit(false)
+				else:
+					_action_move_luminaire()
 			KEY_Q:
-				if active_place_item_id != "":
-					active_place_yaw_offset += PI * 0.25
+				if active_place_item_id != "" or (home_life != null and home_life.moving_id != ""):
+					active_place_yaw_offset = wrapf(active_place_yaw_offset + PI * 0.25, -PI, PI)
 					if life_ui != null: life_ui.show_toast("摆放朝向旋转 +45°", 1.2)
+				elif home_life != null and not dev_tools_enabled:
+					_begin_home_edit(true)
 				else:
 					_action_rotate_luminaire()
-			KEY_T: _action_toggle_luminaire()
+			KEY_T:
+				if home_life == null or dev_tools_enabled:
+					_action_toggle_luminaire()
 			KEY_X:
 				if not dev_tools_enabled: return
 				_action_remove_luminaire()
@@ -1585,6 +1752,9 @@ func _action_contextual_interact() -> void:
 	var ray = player.get_aim_ray()
 	var space = get_world_3d().direct_space_state
 	# 1. Confirm placement of active inventory item
+	if home_life != null and home_life.moving_id != "":
+		_confirm_home_edit(ray)
+		return
 	if active_place_item_id != "":
 		var pres = place_owned_item_at_ray(active_place_item_id, ray["origin"], ray["dir"])
 		_set_status(str(pres.get("message", "")))
@@ -1648,6 +1818,9 @@ func _action_contextual_interact() -> void:
 		_set_status(msg)
 		if life_ui != null: life_ui.show_toast(msg, 1.5)
 		return
+	if home_life != null and not itarget.is_empty() and itarget.ownedByPlayer:
+		if _use_placed_home_item(itarget):
+			return
 	# 5. Close unobstructed cat petting
 	if cat_companion != null and is_instance_valid(cat_companion):
 		var bowl: String = cat_companion.find_bowl_target(ray["origin"], ray["dir"])
@@ -1675,6 +1848,95 @@ func _action_contextual_interact() -> void:
 	var dmsg = worlds.toggle_nearest_door_or_window(player.global_position)
 	_set_status(dmsg)
 	if life_ui != null and dmsg != "": life_ui.show_toast(dmsg, 1.8)
+
+func _home_feedback(message: String) -> void:
+	_set_status(message)
+	if life_ui != null:
+		life_ui.show_toast(message)
+
+func _begin_home_edit(rotate_only: bool) -> void:
+	if home_life.edit_blocked():
+		_home_feedback(_placement_reason_label("EDIT_BLOCKED"))
+		return
+	if active_place_item_id != "" or home_life.moving_id != "":
+		return
+	var rec: Dictionary = home_life.target(player.get_aim_ray())
+	var reason: String = home_life.mutable_reason(rec)
+	if not reason.is_empty():
+		_home_feedback(_placement_reason_label(reason))
+		return
+	home_life.moving_id = str(rec.id)
+	home_life.fixed_yaw = rec.root.rotation.y
+	home_life.rotate_in_place = rotate_only
+	active_place_yaw_offset = PI * .25 if rotate_only else 0.0
+
+func _confirm_home_edit(ray: Dictionary) -> Dictionary:
+	var uid: String = home_life.moving_id
+	var rec: Dictionary = luminaires.by_id.get(uid, {})
+	var blocked: String = home_life.mutable_reason(rec)
+	if not blocked.is_empty():
+		_home_feedback(_placement_reason_label(blocked))
+		return {"ok": false, "reason": blocked}
+	var pose: Dictionary = home_life.preview(ray, rec.assetId, uid)
+	if not pose.valid:
+		_home_feedback(_placement_reason_label(pose.reason))
+		return {"ok": false, "reason": pose.reason}
+	luminaires.move_luminaire(uid, pose.at, pose.yaw, pose.surfaceType)
+	placed_items_by_world[current_world] = luminaires.serialize().get("items", [])
+	home_life.clear_edit()
+	_home_feedback("已调整「%s」" % luminaires.get_label(rec.assetId))
+	return {"ok": true, "instanceId": uid}
+
+func _restore_home_activity_input() -> void:
+	if life_ui != null and not life_ui.any_panel_open() and life_ui.visible:
+		player.set_mouse_capture(true)
+
+func _read_home_book() -> void:
+	home_activity_open = true
+	life_ui.present_dialogue("《退潮以后》", "傍晚退潮了。我把雨靴留在门外，免得把沙带进屋。\n\n礁石之间剩着几汪水，倒映着没亮起来的灯。等我走回门廊，猫已经坐在椅脚边。今天没找到特别的贝壳。我坐了一会儿，也觉得够了。",
+		["合上书"], [life_ui.close_all_panels])
+
+func _use_home_inventory_item(iid: String) -> void:
+	if home_life == null or player.water_mode != player.WaterMode.LAND or player.boat_riding or player.bike_riding:
+		_home_feedback("可以回到陆地，找个地方慢慢休息")
+		return
+	if inventory.get_count(iid) <= 0 or life_ui.any_panel_open():
+		return
+	match str(inventory.get_def(iid).get("use", "")):
+		"read":
+			_read_home_book()
+		"drink":
+			home_activity_open = true
+			life_ui.present_dialogue("柠檬海盐茶", "杯沿有一圈细小的盐粒。要现在喝掉这一杯吗？",
+				["喝一杯", "留着以后喝"], [_drink_home_tea.bind(iid), life_ui.close_all_panels])
+
+func _drink_home_tea(iid: String) -> void:
+	if not life_ui.is_dialogue_open() or inventory.get_def(iid).get("use") != "drink":
+		return
+	var result := inventory.remove_item(iid, 1)
+	life_ui.close_all_panels()
+	if result.ok:
+		inventory.stats["homeDrinksUsed"] = int(inventory.stats.get("homeDrinksUsed", 0)) + 1
+		_home_feedback("喝完了一杯海盐茶。柠檬的清香还留在杯口。")
+
+func _use_placed_home_item(rec: Dictionary) -> bool:
+	var spec: Dictionary = luminaires.get_item_spec(rec.assetId)
+	match str(spec.get("use", "")):
+		"read":
+			if life_ui != null:
+				_read_home_book()
+		"toy":
+			var visual: Node3D = rec.root.get_child(0)
+			var tween := visual.create_tween()
+			tween.tween_property(visual, "rotation:z", -.15, .12)
+			tween.tween_property(visual, "rotation:z", 0.0, .22)
+			var noticed: bool = is_instance_valid(cat_companion) and cat_companion.notice_home_toy(rec.id)
+			_home_feedback("浮球晃了几下。等猫有空，也许会过来。" if noticed else "浮球晃了晃。猫现在没法走过来。")
+		"planter":
+			_home_feedback("捻一下迷迭香，指尖留了一点清香。")
+		_:
+			return false
+	return true
 
 func _action_place_luminaire() -> void:
 	if active_place_item_id != "":
