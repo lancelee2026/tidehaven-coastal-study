@@ -1,3 +1,15 @@
+# PERF-THERMAL-01 · 独立 L2 QA 交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+36 份 gzip 独立核对与复算，锁定生产源码 `20a53fcce00e10d151827db01f6b3890a81d4198`，生产目录无差异。雨夜海窗 59.947 FPS / P95 17.938 ms，浅礁 58.961 FPS / P95 18.145 ms。60→30 仅提供排查线索，功率读数滞留且热态不同，未补跑 A/B/A。短探针通过模拟止损，严格启动器已补监控退出保护，原 CORE 档 F9 证据有效。
+
+未发现新增 P0 或当前阻断 P1，建议技术 PARTIAL 收口。持续发热、等价 Release、可靠 GPU 帧时与剩余根因继续保留，等待外审。
+
+[门禁和后续边界](PERF-THERMAL-01_RESUME.md) · [独立证据](evidence/perf-thermal-01/independent/)
+
+---
+
 # PERF-THERMAL-01 · 开发交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

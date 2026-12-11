@@ -1,8 +1,8 @@
 {
   "task": "PERF-THERMAL-01",
-  "revision": "PERF-THERMAL-01-DEVELOPMENT-HANDOFF",
+  "revision": "PERF-THERMAL-01-INDEPENDENT-L2-QA",
   "status": "PARTIAL",
-  "role": "development",
+  "role": "independent-qa",
   "productionGate": "HOLD",
   "branch": "te-perf/thermal-01",
   "sourceCommit": "20a53fcce00e10d151827db01f6b3890a81d4198",
@@ -1403,7 +1403,7 @@
     "windowsAndNativeScale": "NOT_RUN",
     "independentQA": "PARTIAL",
     "DEV_GATE": "PARTIAL",
-    "QA_LEVEL": "L3",
+    "QA_LEVEL": "L2",
     "QA_STATUS": "PARTIAL",
     "ENGINEERING_GATE": "READY_TO_ADVANCE",
     "PRODUCT_GATE": "HOLD",
@@ -2769,8 +2769,8 @@
     "gates": {
       "DEV_GATE": "PARTIAL",
       "QA_LEVEL": "L2",
-      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
       "PRODUCT_GATE": "HOLD",
       "PRODUCTION_GATE": "HOLD",
       "WORKSPACE_GATE": "PASS"
@@ -2781,7 +2781,7 @@
       "THERM-2": "PARTIAL",
       "THERM-3": "ZERO_PRODUCTION_DIFF",
       "THERM-4": "SMOKE_PASS_NO_PRODUCTION_POST",
-      "THERM-5": "READY_FOR_REVIEW"
+      "THERM-5": "INDEPENDENT_QA_HANDOFF"
     },
     "evidence": "handoff/evidence/perf-thermal-01/",
     "workspace": {
@@ -2790,8 +2790,18 @@
       "filteredTree": ".hs09-github-snapshot",
       "existingWorktrees": 3,
       "newWorktrees": 0,
-      "availableGiB": 47,
+      "availableGiB": 48,
       "rootGiB": 13.3
+    },
+    "developmentHead": "5354ba9c604a7256d71b5a4100d74d8bc351fa9e",
+    "developmentPublic": "86092a4d9a381b9a6220dc50fb59b3c551ebb4a3",
+    "independentQa": {
+      "evidence": "handoff/evidence/perf-thermal-01/independent/",
+      "sourceDiffLines": 0,
+      "gzipCompared": 36,
+      "aba": "NOT_RUN",
+      "remaining": "DIAGNOSED_PARTIAL",
+      "coreClosure": "OWNER_APPROVED_TECHNICAL_PARTIAL"
     }
   }
 }

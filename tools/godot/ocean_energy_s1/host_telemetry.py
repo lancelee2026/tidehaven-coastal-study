@@ -11,7 +11,7 @@ S2-A0 upgrades:
   or pmset thermal warning immediately writes abort_file. NOT_AVAILABLE is never treated as nominal.
 - Real OS verification: CurrentCapacity confirmed 0..100% (checked against MaxCapacity==100).
 """
-import json, os, re, signal, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from pathlib import Path
 
 MAX_PLAUSIBLE_WATTS = 200.0
@@ -325,7 +325,6 @@ def main():
     if pid < 0 or (pid == 0 and not 0 < desktop_sec <= 90) or interval <= 0:
         raise SystemExit("invalid telemetry arguments")
 
-    birth = pid_birth(pid) if strict and pid else None
     t0 = time.monotonic()
     cpu0 = time.process_time()
     samples = []
@@ -333,7 +332,6 @@ def main():
     serious_streak = thermal_missing = process_missing = power_missing = 0
     abort_at = None
     stop_reason = None
-    escalated = False
     while True:
         started = time.monotonic()
         if pid and not pid_alive(pid):
@@ -379,14 +377,6 @@ def main():
         })
         if not pid and abort_at is not None:
             break
-        # In strict mode the launcher passes its newly spawned, unmodified child PID.
-        # First give the runner time to record a partial report and shut down cleanly.
-        if strict and pid and abort_at is not None and now - abort_at >= 7.0 and birth and pid_birth(pid) == birth:
-            try:
-                os.kill(pid, signal.SIGKILL if escalated else signal.SIGTERM)
-            except ProcessLookupError:
-                break
-            escalated = True
         time.sleep(max(0.05, started + interval - time.monotonic()))
     if strict and pid and stop_reason is None:
         last_marker = marker_file.read_text().strip() if marker_file.exists() else None

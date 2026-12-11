@@ -1,0 +1,1949 @@
+{
+  "cpuStackPrivateSha256": "85783ef6bf73b3a4353c6555e2a2a669eae3d38e0afff1154bd8ca2e7bed5cec",
+  "production": "20a53fcce00e10d151827db01f6b3890a81d4198",
+  "publicDevelopment": "86092a4d9a381b9a6220dc50fb59b3c551ebb4a3",
+  "gzipHashes": {
+    "desktop.json.gz": {
+      "publishedGzip": "fd380e7dd606557e06b47234a473f324657771c51461ec437acd20023ea613d9",
+      "privateOriginal": "c97664d90f4d5f5861f9d92d1163b883b44d9656bd39c83949023e72583b29ce"
+    },
+    "desktop-matched.json.gz": {
+      "publishedGzip": "6fd3a54da600320b58615b9e8c12a7dc2a58099bacea84f5e3323b5ebe3bc2f2",
+      "privateOriginal": "228995c205c14391dedb42d8857c77b408987552e8d7b0d2a9e79de13af553c3"
+    },
+    "cap-run.json.gz": {
+      "publishedGzip": "6172ebcd23c329853674102bc9438e2a86b4453a4e8970df25af7378183ca3c4",
+      "privateOriginal": "7d35b560024cf83a254cbac362bf941e3b337a4fd15116b6098e979ff328ed23"
+    },
+    "cap-host.json.gz": {
+      "publishedGzip": "f3daaa987310eaa30db059d8b77a49f74f61be717817b0419fa7634e89feef3e",
+      "privateOriginal": "625ad9547da23117e3a7fe3931cc5a0f580f95d57e7e4d5b5a7a6ea9cda046e6"
+    },
+    "cap-gpu.json.gz": {
+      "publishedGzip": "4fd02f7018f933e478eb304b57485a7e5495d29d88100f59c3148ad95d828dcd",
+      "privateOriginal": "32ec3b6b1b80b35d51e81b5c8d67d5665a27bd313b25807bf63372489ed01575"
+    },
+    "cap-frames.json.gz": {
+      "publishedGzip": "f58b55f0612c98ff894f12f436893b8e34718b8ccc6d83ef5a3ca41723d56f24",
+      "privateOriginal": "7d35b560024cf83a254cbac362bf941e3b337a4fd15116b6098e979ff328ed23"
+    },
+    "cpu-run.json.gz": {
+      "publishedGzip": "519e0c3fb061733eae96cf5be06a5691023a9bd3b843aa8473fe8b88069601c0",
+      "privateOriginal": "dea7eab1aec6127248669f15a8865d0eb262831faad086b1e57b040d59399bb1"
+    },
+    "cpu-host.json.gz": {
+      "publishedGzip": "b4d2344fbf3ac532d616477659746aa5d1b429a34aa680820c06215f682395a2",
+      "privateOriginal": "86a3a49203dd739d744df6871f9322158c5050466babc3506c67d3c8bae413b8"
+    },
+    "empty-02-run.json.gz": {
+      "publishedGzip": "2a27a22e569fd21590d35eee6e37bdb92541a4b9da3eb2326ee9282de35c437c",
+      "privateOriginal": "f649aecf5c1f544c12aa1c4a5c1e402d4489355790e4f3d4a66b360027fa2094"
+    },
+    "empty-02-host.json.gz": {
+      "publishedGzip": "7573deb02f73374232f68718a829db967f87f04e29bb7bf86d24f008218b8214",
+      "privateOriginal": "d57632295ba0abfb358e7fa0853e305e79fa861261ed4ddcfdf561f7aac26231"
+    },
+    "empty-02-frames.json.gz": {
+      "publishedGzip": "ad42f6eca5a36715dfeea41739ea38fdb7749093e9bbaea75400acdfe15fcfd0",
+      "privateOriginal": "f649aecf5c1f544c12aa1c4a5c1e402d4489355790e4f3d4a66b360027fa2094"
+    },
+    "empty-run.json.gz": {
+      "publishedGzip": "10b1ba12fee6f9819587b192391dc342c33f1d3ed1946daaffb7014006bf2121",
+      "privateOriginal": "59fa954ef5d48dcf44a020df1c735c38e964504ce44aa35fe0e0714c0d0d6106"
+    },
+    "empty-host.json.gz": {
+      "publishedGzip": "209776086cbcc1faf6ea6d5d15454aaa9f277ea0915e5dd1b5ba7af7fe80a4f5",
+      "privateOriginal": "aff5c55b15f8dffcb52e8b396bd6e51a4766f8aa13398d059a5efe4f6f94da62"
+    },
+    "empty-frames.json.gz": {
+      "publishedGzip": "1f094ffb1c9af37c051d0578864092261ef5fafee0533ef5ba6b500143e28868",
+      "privateOriginal": "59fa954ef5d48dcf44a020df1c735c38e964504ce44aa35fe0e0714c0d0d6106"
+    },
+    "fft-run.json.gz": {
+      "publishedGzip": "ac793598a14b6fc13be522eecfba0178bc4d81ea95a4c15a383a09e0e0e20f1d",
+      "privateOriginal": "d32fb36adadd5dccd87cde25411b9c4c6dbf0c8c0cd09f787b0444c37a1867b2"
+    },
+    "fft-host.json.gz": {
+      "publishedGzip": "cfda01a2b8e5674a7a8ee2fbf1f6006a561d4751ad2448a898a19416bf62cda8",
+      "privateOriginal": "86280368404a14713f59368be27f4a9e2c868bcc66ac9a36323178e9d8c645d8"
+    },
+    "fft-frames.json.gz": {
+      "publishedGzip": "3df2f19bdc3ebb87d2477542a1c6b2d0f8c0f3f70cbc7ced5f448a37402e5959",
+      "privateOriginal": "d32fb36adadd5dccd87cde25411b9c4c6dbf0c8c0cd09f787b0444c37a1867b2"
+    },
+    "gi-run.json.gz": {
+      "publishedGzip": "ea24ec291e5123cee005961ea2c828bb48e39a0b49761348422bb49b66918bf7",
+      "privateOriginal": "671c434ac8bea7d8d8a13a9909cb5c3bad9bf7e87c59f15eb51080a6f8ee8d91"
+    },
+    "gi-host.json.gz": {
+      "publishedGzip": "07eb1ebe00fd23eadd74a32accae7b44c1353c8cfe808f2baa42c7323768c086",
+      "privateOriginal": "a1f45afd172e2d6350bb43af68e2c17ab34df91c397b7d309ad5134f39ce554c"
+    },
+    "gi-frames.json.gz": {
+      "publishedGzip": "1c918fd33e6b945702787b6b6d026fda458ad3066bfae62cc65a1142139b3106",
+      "privateOriginal": "671c434ac8bea7d8d8a13a9909cb5c3bad9bf7e87c59f15eb51080a6f8ee8d91"
+    },
+    "home-02-run.json.gz": {
+      "publishedGzip": "3fece46010efaa50b962132ada969ee44529c9c20534b0871aecefb8e691e5cd",
+      "privateOriginal": "728d41f0ce0ce4346bb4badee8f64c5b657014b3883b24fe545941ad71144a6f"
+    },
+    "home-02-host.json.gz": {
+      "publishedGzip": "c4ee745a6326951bbf8daa53a75b5ff20369b5bd83d9d7fe870605cb8c5c6b06",
+      "privateOriginal": "8444e6ea4f662dbaa246334b56c8ac1d5d2b1ed63f6e8df0508ad3d80fa1060a"
+    },
+    "home-02-frames.json.gz": {
+      "publishedGzip": "e3ac17063d3f4ed17ef9de8dfb7ad92e67e7a0f895f5e9cb00b6f98cbb7bc222",
+      "privateOriginal": "728d41f0ce0ce4346bb4badee8f64c5b657014b3883b24fe545941ad71144a6f"
+    },
+    "home-run.json.gz": {
+      "publishedGzip": "568b8fbdb5bc00463ebdd8fafbf5acdc3377912f3e2426ff9b70ce68eff21492",
+      "privateOriginal": "929ddf43bc453f2a1c20c6246c1bdaf729f0462dd13df8fa07b891ce176e3b75"
+    },
+    "home-host.json.gz": {
+      "publishedGzip": "741f61f72c8c1f82c1f37a5115d1df6afd4cf9c9e3984b442c2b3fe6919b45ad",
+      "privateOriginal": "aff1d9571acf237bc9626313c94fe84a2a2336c2a6f64e16a40c8b5ec2cb830f"
+    },
+    "home-frames.json.gz": {
+      "publishedGzip": "c2b01c0310e4bfcac8b1224b002faa5cf703bd330209d0a5a6835ddea9f00b6c",
+      "privateOriginal": "929ddf43bc453f2a1c20c6246c1bdaf729f0462dd13df8fa07b891ce176e3b75"
+    },
+    "pixels-run.json.gz": {
+      "publishedGzip": "809f85d5654e44d0cd7c61065b43fe7ef37ea5bcdc76a6d93308aaed77ce8649",
+      "privateOriginal": "0a70a86f3917bafa63ecd94bf7f9471dd2c496fe0bf7cc8c61d1b47cc0bd4020"
+    },
+    "pixels-host.json.gz": {
+      "publishedGzip": "f95abc82dcf2d7503f484dccd90244b6c44bd777e7dd0c671a17a9b0da9037cd",
+      "privateOriginal": "f81ed319f3d35ab13c56b9112c67f0e8534281141a37f756bfc9adc84c075635"
+    },
+    "pixels-frames.json.gz": {
+      "publishedGzip": "6efc728935ba13f6eff211e07bae03e1aa3b00851188b9e657486913f33db1a4",
+      "privateOriginal": "0a70a86f3917bafa63ecd94bf7f9471dd2c496fe0bf7cc8c61d1b47cc0bd4020"
+    },
+    "probe-run.json.gz": {
+      "publishedGzip": "db74defded8cceca84eedee471783c7a6dad15a17060485d927e5ff74e3b8f37",
+      "privateOriginal": "50886909375b8fded452051c89e1b39e3f8b87bc8ebcc1d3068b166d017456ed"
+    },
+    "probe-host.json.gz": {
+      "publishedGzip": "03fc218847ee1fed31f2cbc97364fdd04e086714fe34bffb77d67cd3ce7a03fc",
+      "privateOriginal": "07f8474319d349895c5a8401f54cf6999e229528885bdd6f69518081eae28efc"
+    },
+    "reef-run.json.gz": {
+      "publishedGzip": "65a37163111890918fe9f89736885f18c672dd3e3e8bb7c9d6c1cee79eb44b61",
+      "privateOriginal": "eb5d1afdc046fd1ee3c3a0222baf62235698432093684691a3bacafc5cc28411"
+    },
+    "reef-host.json.gz": {
+      "publishedGzip": "8f016586c2e1b878ec16d011f911fa15607a0d4aa1241403bbe2697a1889c23f",
+      "privateOriginal": "37e66138beb3881cf90dc953868c4bbfebfb6df4286bd0a25f2c158a23d30c3e"
+    },
+    "reef-frames.json.gz": {
+      "publishedGzip": "6fa76f4d011222c643c143b540cb2e7e51ac8c5b82ea1f1055e8e70815455502",
+      "privateOriginal": "eb5d1afdc046fd1ee3c3a0222baf62235698432093684691a3bacafc5cc28411"
+    },
+    "smoke-run.json.gz": {
+      "publishedGzip": "14bd1f2344fc98281790b11807669188b095e51b0f5e353f3a2804622a257c69",
+      "privateOriginal": "8ab10e0ed7d7bfd503ca7c2f919756e892ec42aba4748aadca3dc5dd9931a8c6"
+    },
+    "smoke-host.json.gz": {
+      "publishedGzip": "8948b139ceeba39868cf7ac0ae8918bacd81ce27189f9830f8965fb4b2fe86e4",
+      "privateOriginal": "0c885d1f860aa03efe815a9cce2bf01576545b87cacbcc55b07848f6911062f8"
+    }
+  },
+  "smokeCopiedSlotSha256": "cb233a9254abe584f008fcdfd26c958e0e87788536140c47b9fed300509ea0a7",
+  "runs": {
+    "desktop": {
+      "n": 15,
+      "sampleUnixSec": [
+        1797005498.969,
+        1797005504.005,
+        1797005509.009,
+        1797005514.013,
+        1797005519.016,
+        1797005524.019,
+        1797005529.026,
+        1797005534.033,
+        1797005539.038,
+        1797005544.044,
+        1797005549.051,
+        1797005554.051,
+        1797005559.057,
+        1797005564.065,
+        1797005569.068
+      ],
+      "thermal": {
+        "nominal": 15
+      },
+      "powerMode": {
+        "AC_CHARGING": 11,
+        "AC_FULL": 4
+      },
+      "pmsetWarn": 0,
+      "pmsetUnknown": 0,
+      "firstFairSampleOffsetSec": null,
+      "powerW": 16.511,
+      "negativeBatterySamples": 0,
+      "distinctCompletePowerTuples": 2,
+      "longestObservedHoldSamplesAndSec": [
+        11,
+        50.082
+      ],
+      "medianCpuPct": null,
+      "gpuBusyPct": null,
+      "gpuBusyN": 0,
+      "gpuBusySource": "NOT_AVAILABLE",
+      "observerSelfCpuSec": [
+        0.10976
+      ],
+      "observerMaxReadWallSec": 0.056
+    },
+    "desktop-matched": {
+      "n": 15,
+      "sampleUnixSec": [
+        1797005681.88,
+        1797005686.917,
+        1797005691.913,
+        1797005696.932,
+        1797005701.934,
+        1797005706.947,
+        1797005711.952,
+        1797005716.965,
+        1797005721.971,
+        1797005726.982,
+        1797005731.982,
+        1797005736.991,
+        1797005742.004,
+        1797005747.01,
+        1797005752.021
+      ],
+      "thermal": {
+        "nominal": 15
+      },
+      "powerMode": {
+        "AC_FULL": 15
+      },
+      "pmsetWarn": 0,
+      "pmsetUnknown": 0,
+      "firstFairSampleOffsetSec": null,
+      "powerW": 15.48,
+      "negativeBatterySamples": 0,
+      "distinctCompletePowerTuples": 2,
+      "longestObservedHoldSamplesAndSec": [
+        10,
+        45.102
+      ],
+      "medianCpuPct": null,
+      "gpuBusyPct": null,
+      "gpuBusyN": 0,
+      "gpuBusySource": "NOT_AVAILABLE",
+      "observerSelfCpuSec": [
+        0.10085
+      ],
+      "observerMaxReadWallSec": 0.053
+    },
+    "cap": {
+      "runtimeHead": "d58f34edc9b41e242eff1bfebd485e7de9166475",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 55234,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/cap/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "cap30",
+        "--thermal-seconds",
+        "110",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "control_a",
+          "frames": 2113,
+          "frameSeconds": 35.2158,
+          "startUnix": 1797006598.87459,
+          "endUnix": 1797006634.09891,
+          "fps": 60.002,
+          "p95Ms": 17.821,
+          "maxMs": 20.586,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006600.657,
+              1797006605.661,
+              1797006610.663,
+              1797006615.668,
+              1797006620.67,
+              1797006625.678,
+              1797006630.679
+            ],
+            "thermal": {
+              "nominal": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 13.916,
+            "negativeBatterySamples": 1,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              6,
+              25.021
+            ],
+            "medianCpuPct": 46.0,
+            "gpuBusyPct": 98.0,
+            "gpuBusyN": 6,
+            "gpuBusySource": "IOAccelerator adjunct, run PID and phase joined",
+            "observerSelfCpuSec": [
+              0.06617
+            ],
+            "observerMaxReadWallSec": 0.046
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1528,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "diagnostic_cap30",
+          "frames": 1056,
+          "frameSeconds": 35.2002,
+          "startUnix": 1797006638.13207,
+          "endUnix": 1797006673.35927,
+          "fps": 30.0,
+          "p95Ms": 33.883,
+          "maxMs": 34.845,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006640.692,
+              1797006645.704,
+              1797006650.702,
+              1797006655.706,
+              1797006660.705,
+              1797006665.711,
+              1797006670.717
+            ],
+            "thermal": {
+              "fair": 5,
+              "nominal": 2
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 2.56,
+            "powerW": 35.845,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.025
+            ],
+            "medianCpuPct": 33.4,
+            "gpuBusyPct": 84,
+            "gpuBusyN": 7,
+            "gpuBusySource": "IOAccelerator adjunct, run PID and phase joined",
+            "observerSelfCpuSec": [
+              0.12424
+            ],
+            "observerMaxReadWallSec": 0.051
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 2114,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "cpu": {
+      "runtimeHead": "e42495b779633aa969665386e217601d0ded6dff",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 55566,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/cpu/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "profile",
+        "--thermal-seconds",
+        "10",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [],
+      "developmentEligibility": null
+    },
+    "empty-02": {
+      "runtimeHead": "1080538546c7819e9fd3423a2d17206d7c89c56b",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 53476,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/empty-02/slot.json",
+        "--thermal-scene",
+        "empty",
+        "--thermal-mode",
+        "baseline",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "day"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [],
+      "windows": [
+        {
+          "label": "baseline",
+          "frames": 4507,
+          "frameSeconds": 75.1153,
+          "startUnix": 1797005848.04966,
+          "endUnix": 1797005923.18076,
+          "fps": 60.001,
+          "p95Ms": 17.665,
+          "maxMs": 26.369,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 15,
+            "sampleUnixSec": [
+              1797005849.013,
+              1797005854.015,
+              1797005859.016,
+              1797005864.03,
+              1797005869.006,
+              1797005874.044,
+              1797005879.056,
+              1797005884.051,
+              1797005889.078,
+              1797005894.079,
+              1797005899.089,
+              1797005904.095,
+              1797005909.099,
+              1797005914.099,
+              1797005919.111
+            ],
+            "thermal": {
+              "nominal": 15
+            },
+            "powerMode": {
+              "AC_FULL": 15
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 16.886,
+            "negativeBatterySamples": 0,
+            "distinctCompletePowerTuples": 3,
+            "longestObservedHoldSamplesAndSec": [
+              11,
+              50.08
+            ],
+            "medianCpuPct": 13.4,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.1704
+            ],
+            "observerMaxReadWallSec": 0.068
+          },
+          "focusEdges": [
+            true,
+            false
+          ],
+          "directionEdges": [
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": null,
+          "drawCalls": 0,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "empty": {
+      "runtimeHead": "65337d327045ccd1a48988ec41f5736869fb65cc",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 53311,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/empty/slot.json",
+        "--thermal-scene",
+        "empty",
+        "--thermal-mode",
+        "baseline",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "day"
+      ],
+      "exitCode": 3,
+      "stop": "EMPTY_MANIFEST_RUNTIME_TYPE_ERROR",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[String]\"."
+      ],
+      "windows": [
+        {
+          "label": "baseline",
+          "frames": 3541,
+          "frameSeconds": 59.0149,
+          "startUnix": 1797005766.14984,
+          "endUnix": 1797005825.18063,
+          "fps": 60.002,
+          "p95Ms": 17.693,
+          "maxMs": 20.484,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 12,
+            "sampleUnixSec": [
+              1797005767.144,
+              1797005772.158,
+              1797005777.168,
+              1797005782.172,
+              1797005787.186,
+              1797005792.195,
+              1797005797.206,
+              1797005802.214,
+              1797005807.226,
+              1797005812.237,
+              1797005817.243,
+              1797005822.253
+            ],
+            "thermal": {
+              "nominal": 12
+            },
+            "powerMode": {
+              "AC_FULL": 12
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 17.021,
+            "negativeBatterySamples": 0,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.058
+            ],
+            "medianCpuPct": 13.649999999999999,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.1412
+            ],
+            "observerMaxReadWallSec": 0.063
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "eligibility": "REJECTED_FAILED_RUN",
+          "fftCascadeUpdates": null,
+          "drawCalls": 0,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "fft": {
+      "runtimeHead": "f8712a6fc98be050f83affbdb9ce35a5bb4a8511",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 54431,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/fft/slot.json",
+        "--thermal-scene",
+        "reef",
+        "--thermal-mode",
+        "fft_pause",
+        "--thermal-seconds",
+        "110",
+        "--weather",
+        "day"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "control_a",
+          "frames": 2067,
+          "frameSeconds": 35.0542,
+          "startUnix": 1797006292.52482,
+          "endUnix": 1797006327.58931,
+          "fps": 58.966,
+          "p95Ms": 18.15,
+          "maxMs": 23.249,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006294.873,
+              1797006299.878,
+              1797006304.882,
+              1797006309.893,
+              1797006314.892,
+              1797006319.904,
+              1797006324.911
+            ],
+            "thermal": {
+              "nominal": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 14.585,
+            "negativeBatterySamples": 0,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.038
+            ],
+            "medianCpuPct": 40.9,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.06528
+            ],
+            "observerMaxReadWallSec": 0.046
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1731,
+          "drawCalls": 364,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "diagnostic_fft_pause",
+          "frames": 2079,
+          "frameSeconds": 35.2316,
+          "startUnix": 1797006331.616,
+          "endUnix": 1797006366.85581,
+          "fps": 59.009,
+          "p95Ms": 18.031,
+          "maxMs": 28.088,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006334.922,
+              1797006339.931,
+              1797006344.944,
+              1797006349.946,
+              1797006354.955,
+              1797006359.96,
+              1797006364.965
+            ],
+            "thermal": {
+              "nominal": 3,
+              "fair": 4
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 18.33,
+            "powerW": 34.063,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.043
+            ],
+            "medianCpuPct": 43.1,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.11714
+            ],
+            "observerMaxReadWallSec": 0.045
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 0,
+          "drawCalls": 371,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "control_a_return",
+          "frames": 1906,
+          "frameSeconds": 35.1345,
+          "startUnix": 1797006370.85749,
+          "endUnix": 1797006406.00633,
+          "fps": 54.249,
+          "p95Ms": 20.255,
+          "maxMs": 109.597,
+          "longFramesGt": {
+            "50": 1,
+            "100": 1,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006374.989,
+              1797006379.983,
+              1797006384.992,
+              1797006389.994,
+              1797006395.002,
+              1797006400.008,
+              1797006405.011
+            ],
+            "thermal": {
+              "fair": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 4.132,
+            "powerW": 35.973,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              4,
+              15.017
+            ],
+            "medianCpuPct": 36.8,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.17082
+            ],
+            "observerMaxReadWallSec": 0.052
+          },
+          "focusEdges": [
+            true,
+            false
+          ],
+          "directionEdges": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1908,
+          "drawCalls": 369,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "gi": {
+      "runtimeHead": "856415c54343dab924e7ca6661f1ada04ba05b4e",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 54016,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/gi/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "sdfgi",
+        "--thermal-seconds",
+        "110",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "control_a",
+          "frames": 2113,
+          "frameSeconds": 35.219,
+          "startUnix": 1797006131.13788,
+          "endUnix": 1797006166.36871,
+          "fps": 59.996,
+          "p95Ms": 17.626,
+          "maxMs": 20.688,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006134.558,
+              1797006139.564,
+              1797006144.563,
+              1797006149.569,
+              1797006154.573,
+              1797006159.576,
+              1797006164.581
+            ],
+            "thermal": {
+              "nominal": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 35.059,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              4,
+              15.012
+            ],
+            "medianCpuPct": 45.9,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.06538
+            ],
+            "observerMaxReadWallSec": 0.044
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1789,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "diagnostic_sdfgi",
+          "frames": 2113,
+          "frameSeconds": 35.2185,
+          "startUnix": 1797006170.38871,
+          "endUnix": 1797006205.61807,
+          "fps": 59.997,
+          "p95Ms": 18.578,
+          "maxMs": 26.686,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006174.592,
+              1797006179.595,
+              1797006184.598,
+              1797006189.604,
+              1797006194.609,
+              1797006199.613,
+              1797006204.621
+            ],
+            "thermal": {
+              "nominal": 1,
+              "fair": 6
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 9.206,
+            "powerW": 35.059,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.029
+            ],
+            "medianCpuPct": 48.0,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.11698
+            ],
+            "observerMaxReadWallSec": 0.046
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1409,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "control_a_return",
+          "frames": 2096,
+          "frameSeconds": 35.033,
+          "startUnix": 1797006209.63626,
+          "endUnix": 1797006244.68216,
+          "fps": 59.829,
+          "p95Ms": 17.833,
+          "maxMs": 29.129,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006214.628,
+              1797006219.629,
+              1797006224.631,
+              1797006229.635,
+              1797006234.644,
+              1797006239.644,
+              1797006244.65
+            ],
+            "thermal": {
+              "fair": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 4.992,
+            "powerW": 35.506,
+            "negativeBatterySamples": 7,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.022
+            ],
+            "medianCpuPct": 46.3,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.16946
+            ],
+            "observerMaxReadWallSec": 0.047
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ],
+            [
+              0.997252583503723,
+              -0.0689625293016434,
+              -0.0270441025495529
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1976,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "home-02": {
+      "runtimeHead": "e42495b779633aa969665386e217601d0ded6dff",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 55738,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/home-02/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "baseline",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "baseline",
+          "frames": 4506,
+          "frameSeconds": 75.1658,
+          "startUnix": 1797006722.42197,
+          "endUnix": 1797006797.59968,
+          "fps": 59.947,
+          "p95Ms": 17.938,
+          "maxMs": 90.117,
+          "longFramesGt": {
+            "50": 1,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 15,
+            "sampleUnixSec": [
+              1797006725.715,
+              1797006730.74,
+              1797006735.745,
+              1797006740.759,
+              1797006745.76,
+              1797006750.763,
+              1797006755.772,
+              1797006760.779,
+              1797006765.789,
+              1797006770.795,
+              1797006775.806,
+              1797006780.813,
+              1797006785.824,
+              1797006790.828,
+              1797006795.838
+            ],
+            "thermal": {
+              "nominal": 2,
+              "fair": 13
+            },
+            "powerMode": {
+              "AC_FULL": 15
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 13.323,
+            "powerW": 34.924,
+            "negativeBatterySamples": 15,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              10,
+              45.075
+            ],
+            "medianCpuPct": 47.9,
+            "gpuBusyPct": 98,
+            "gpuBusyN": 15,
+            "gpuBusySource": "IOAccelerator in host sampler",
+            "observerSelfCpuSec": [
+              0.13963
+            ],
+            "observerMaxReadWallSec": 0.062
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "eligibility": "BASELINE_OBSERVATION",
+          "fftCascadeUpdates": 3462,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "home": {
+      "runtimeHead": "eb36b7c21e9357ce5997f4f655ae4ce379592d5c",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 53642,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/home/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "baseline",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "baseline",
+          "frames": 4502,
+          "frameSeconds": 75.1317,
+          "startUnix": 1797005941.40843,
+          "endUnix": 1797006016.55074,
+          "fps": 59.921,
+          "p95Ms": 17.984,
+          "maxMs": 23.616,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 15,
+            "sampleUnixSec": [
+              1797005944.201,
+              1797005949.207,
+              1797005954.284,
+              1797005959.219,
+              1797005964.218,
+              1797005969.228,
+              1797005974.233,
+              1797005979.238,
+              1797005984.246,
+              1797005989.242,
+              1797005994.247,
+              1797005999.245,
+              1797006004.254,
+              1797006009.259,
+              1797006014.262
+            ],
+            "thermal": {
+              "nominal": 15
+            },
+            "powerMode": {
+              "AC_FULL": 15
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 34.268,
+            "negativeBatterySamples": 10,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              10,
+              45.034
+            ],
+            "medianCpuPct": 48.6,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.11343
+            ],
+            "observerMaxReadWallSec": 0.113
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.054925762116909,
+              -0.36815619468689,
+              -0.928140223026276
+            ],
+            [
+              -0.703449487686157,
+              -0.625989556312561,
+              -0.33659440279007
+            ]
+          ],
+          "eligibility": "REJECTED_WRONG_CAMERA",
+          "fftCascadeUpdates": 4187,
+          "drawCalls": 989,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": "REJECTED_HOME_CAMERA_FACING_AWAY_FROM_SEA"
+    },
+    "pixels": {
+      "runtimeHead": "f8712a6fc98be050f83affbdb9ce35a5bb4a8511",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 54882,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/pixels/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "native",
+        "--thermal-seconds",
+        "110",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "control_a",
+          "frames": 2113,
+          "frameSeconds": 35.2176,
+          "startUnix": 1797006465.35322,
+          "endUnix": 1797006500.58273,
+          "fps": 59.998,
+          "p95Ms": 17.76,
+          "maxMs": 20.516,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006470.291,
+              1797006475.297,
+              1797006480.302,
+              1797006485.307,
+              1797006490.308,
+              1797006495.314,
+              1797006500.323
+            ],
+            "thermal": {
+              "nominal": 7
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 16.313,
+            "negativeBatterySamples": 0,
+            "distinctCompletePowerTuples": 1,
+            "longestObservedHoldSamplesAndSec": [
+              7,
+              30.032
+            ],
+            "medianCpuPct": 44.9,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.07121
+            ],
+            "observerMaxReadWallSec": 0.045
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 1794,
+          "drawCalls": 512,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        },
+        {
+          "label": "diagnostic_native",
+          "frames": 2091,
+          "frameSeconds": 35.0097,
+          "startUnix": 1797006504.60898,
+          "endUnix": 1797006539.62774,
+          "fps": 59.726,
+          "p95Ms": 17.965,
+          "maxMs": 27.407,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 7,
+            "sampleUnixSec": [
+              1797006505.323,
+              1797006510.33,
+              1797006515.333,
+              1797006520.339,
+              1797006525.343,
+              1797006530.351,
+              1797006535.356
+            ],
+            "thermal": {
+              "nominal": 1,
+              "fair": 6
+            },
+            "powerMode": {
+              "AC_FULL": 7
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": 5.721,
+            "powerW": 36.121,
+            "negativeBatterySamples": 6,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              6,
+              25.026
+            ],
+            "medianCpuPct": 48.2,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.11485
+            ],
+            "observerMaxReadWallSec": 0.044
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ],
+            [
+              0.997252583503723,
+              -0.0689625218510628,
+              -0.0270441006869078
+            ]
+          ],
+          "eligibility": "OBSERVATION_ONLY",
+          "fftCascadeUpdates": 2092,
+          "drawCalls": 491,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "probe": {
+      "runtimeHead": "283e0e949e8b9e41b59b529071ff03819e41e36c",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 53005,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/probe/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "probe",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 3,
+      "stop": "SIMULATED_STOP_MARKER",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [],
+      "developmentEligibility": null
+    },
+    "reef": {
+      "runtimeHead": "eb36b7c21e9357ce5997f4f655ae4ce379592d5c",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 53814,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/reef/slot.json",
+        "--thermal-scene",
+        "reef",
+        "--thermal-mode",
+        "baseline",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "day"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [
+        {
+          "label": "baseline",
+          "frames": 4426,
+          "frameSeconds": 75.0663,
+          "startUnix": 1797006035.19258,
+          "endUnix": 1797006110.26822,
+          "fps": 58.961,
+          "p95Ms": 18.145,
+          "maxMs": 22.781,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0,
+            "250": 0,
+            "1000": 0
+          },
+          "host": {
+            "n": 15,
+            "sampleUnixSec": [
+              1797006039.381,
+              1797006044.386,
+              1797006049.395,
+              1797006054.401,
+              1797006059.398,
+              1797006064.41,
+              1797006069.418,
+              1797006074.418,
+              1797006079.424,
+              1797006084.421,
+              1797006089.434,
+              1797006094.439,
+              1797006099.44,
+              1797006104.448,
+              1797006109.45
+            ],
+            "thermal": {
+              "nominal": 15
+            },
+            "powerMode": {
+              "AC_FULL": 15
+            },
+            "pmsetWarn": 0,
+            "pmsetUnknown": 0,
+            "firstFairSampleOffsetSec": null,
+            "powerW": 35.268,
+            "negativeBatterySamples": 15,
+            "distinctCompletePowerTuples": 2,
+            "longestObservedHoldSamplesAndSec": [
+              10,
+              45.04
+            ],
+            "medianCpuPct": 39.8,
+            "gpuBusyPct": null,
+            "gpuBusyN": 0,
+            "gpuBusySource": "NOT_AVAILABLE",
+            "observerSelfCpuSec": [
+              0.11859
+            ],
+            "observerMaxReadWallSec": 0.047
+          },
+          "focusEdges": [
+            true,
+            true
+          ],
+          "directionEdges": [
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ],
+            [
+              0.918432712554932,
+              -0.0393614023923874,
+              -0.393614023923874
+            ]
+          ],
+          "eligibility": "BASELINE_OBSERVATION",
+          "fftCascadeUpdates": 4323,
+          "drawCalls": 366,
+          "gpuTimerStatus": "NOT_AVAILABLE"
+        }
+      ],
+      "developmentEligibility": null
+    },
+    "smoke": {
+      "runtimeHead": "e42495b779633aa969665386e217601d0ded6dff",
+      "godotVersion": "4.7.2-stable (official)",
+      "pid": 56085,
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/smoke/slot.json",
+        "--thermal-scene",
+        "home",
+        "--thermal-mode",
+        "smoke",
+        "--thermal-seconds",
+        "75",
+        "--weather",
+        "night"
+      ],
+      "exitCode": 0,
+      "stop": "",
+      "manifestErrors": [],
+      "rawDiagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "windows": [],
+      "developmentEligibility": null,
+      "smoke": {
+        "checks": {
+          "bikePosPreserved": true,
+          "bowlRoundTrip": true,
+          "catPresent": true,
+          "inventoryClockContinued": true,
+          "noTransientCatCompany": true,
+          "residentFactsPreserved": true,
+          "restoredInventory": true,
+          "restoredPlaced": true,
+          "visibleFoodRoundTrip": true,
+          "visibleWaterRoundTrip": true
+        },
+        "ownedCups": 1
+      }
+    }
+  }
+}

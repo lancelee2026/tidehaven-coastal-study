@@ -63,6 +63,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -n "$THERMAL_RUN" ]]; then
+  QA_SLOT="${QA_SLOT:-$THERMAL_RUN/slot.json}"
   if [[ "$THERMAL_RUN" != /tmp/* || ! -d "$THERMAL_RUN" || -z "$RUNNER_SCRIPT" || -e "$THERMAL_RUN/host.json" ]]; then
     printf '%s\n' 'Thermal QA requires a fresh /tmp directory and runner.' >&2
     exit 2
@@ -89,6 +90,10 @@ fi
 CMD+=(-- "${FULL_FLAGS[@]}" --g10-qa-slot "$QA_SLOT")
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
   CMD+=("${EXTRA_ARGS[@]}")
+fi
+
+if [[ -n "$THERMAL_RUN" ]]; then
+  exec python3 "$SCRIPT_DIR/thermal_supervisor.py" "$THERMAL_RUN" "$TELEM_INTERVAL" "${CMD[@]}"
 fi
 
 if [[ -n "$TELEM_OUT" ]]; then

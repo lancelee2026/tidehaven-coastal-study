@@ -393,3 +393,5 @@ CORE-01 锁定源码 `20a53fc`。本地候选新增空/有状态食碗与水碗�
 2026-12-12，负责人批准 CORE-01 技术 PARTIAL 收口，沿用独立 L3 证据与 20a53fc 生产源码。性能热负载的历史 S2 和 CORE 样本按各自固定机位记录，承接 [PERF-THERMAL-01](../../handoff/PERF-THERMAL-01_RESUME.md)。
 
 - PERF-THERMAL-01 实测工具已具备单次独立 phase/abort、PID 校验、5 秒宿主时序、明确缺测与公开原始帧时归档。M4 生产短段雨夜 59.95 FPS / 17.938 ms，浅礁 58.96 FPS / 18.145 ms。整机 GPU 忙时支持考察更新频率，短窗口瓦数受 AppleSmartBattery 读数滞后和热态混杂，零生产改动。[专项接力](../../handoff/PERF-THERMAL-01_RESUME.md)
+
+PERF-THERMAL-01 独立 L2 QA 锁定现行生产源码 `20a53fc`，确认 CORE 已批准技术 PARTIAL，历史 S2 正式样本仍按其验证源码引用。完成独立帧时和遥测复算、nominal 全栈模拟止损及监控缺失夹具复核。短窗帧时达门槛，端到端持续热压、等价 Release、GPU 帧时与细分根因仍待验证。建议技术 PARTIAL 收口。[QA 接力](../../handoff/PERF-THERMAL-01_RESUME.md)
