@@ -1,3 +1,15 @@
+# G31 · 独立 L3 QA 交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+锁定生产源码 `170cacda7a5bbfb17d22ddb5b5e2e962fb57b631`，QA 对生产目录零差异。核对 22 次开发记录与 65 份原始 gzip。独立通过真实茶饮交易、最终旋转拒绝、移动取消、所有权、动态座椅、跨进程 F5/F9 与候选关闭主档/备份保护。猫的两碗、普通抚摸与邀请通过。新用品锚点和撤销通过，新增抓挠与玩具到访保持 PARTIAL。
+
+fair 动态 P95 26.174 ms 超 23.012 ms，冷却后动态 18.829 ms，保留失败。未发现新增 P0 或当前阻断 P1，建议技术 PARTIAL 收口，等待总控外审。
+
+[完整裁决与工作区](TE-G31_RESUME.md) · [独立原始证据和谱系](evidence/g31/independent/)
+
+---
+
 # TE-G31 · 私人生活与自由家装 · 开发交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

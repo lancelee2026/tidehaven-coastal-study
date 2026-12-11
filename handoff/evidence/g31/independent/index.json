@@ -1,0 +1,124 @@
+{
+  "contract": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "02a9074bc8c1dac1b7bb336e7fafc84a50b9c9a089b3e1c91694accc4b0daac9",
+      "host": "11dbba69d7207ea9cad6da2576a987d18a7a4aec69e55f5d395f1c6d7ae3e0ac",
+      "supervisor": "7af533005250b2e8f8f4417ed923294c4aa0f0aa8fb7a1e9ac58ab3d46cd89a2",
+      "log": "bcb405cefd0d352f475de0e91919517f8f57146cf459472eec7b72ab19016dc2"
+    },
+    "diagnostics": [
+      "WARNING: 14 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "furnish": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "312c52009d881e6315d97023de1b792d326c2c0312f5bced0bfe243d78018335",
+      "host": "86e7a5268d36c8865c4758a6f08984b0035cf4f3368525a7956df7056d2d387e",
+      "supervisor": "3e08a4076b5ce22213e0af1515070ab79d69401b963bd71258218dcc706fe733",
+      "log": "93b4cdd14458733238f55cc84fc5e9069cf8e1a6d01d48fbe3609dad0c20d472"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "privateF5Sha256": "a6e8df22cf6f5b609d7d532f3cf398d16594d4941d143a96f304c0373a682e41"
+  },
+  "wall-input": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "54e7fd365e00715eaf48e406fd39732d8ba226255b495b58e0c126d9de58d186",
+      "host": "8ae562325f7f9b92df48495bc82e205ce1aca57a2dcd595642f230c6c24b4ca2",
+      "supervisor": "4708ce6c74b3417c63313e1bbb9d295f62f6ea71bf40979969e650f32bf08624",
+      "log": "758a96c8a5a2ff6c258a3c1d3f709914ed42b79daf444f85f59befbba8672976"
+    },
+    "diagnostics": [
+      "WARNING: 14 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "restore": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "9371c824524d34055a90e3af139d898d82f11714dbda37a5851360337ef541fd",
+      "host": "2b2ddd722a1810197898287d60c70177f4ea2051515f292abe87fd564e6e3499",
+      "supervisor": "788c488df6caca486517d2b5f41b457f61322c4f72f03e18a85fb70bd82f85fd",
+      "log": "714639b64152a5a7c01488383f79a4aff0a1736fb24b45349bf5171e99635ffb"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "privateF5Sha256": "19746f5fe2f716cfb60ce223119230b097f8244c52c571c4da4b4723d05719df"
+  },
+  "rollback": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "f8ce86904f5141088f2ae7196874193a232305f40e3ea1e3c60ee0e57746e606",
+      "host": "4b27f06f1251b0ed7a4990d85637e15a8e255989f1eadf68b91f7ce4a91ff9ab",
+      "supervisor": "338eacf73b8252be89286de918cb5131c62063b5136488c7ccf321ecd3172339",
+      "log": "dad67594b5e56bb1297374d1ec120bd374f10063060386eedf38a2724a2da05c"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "trade": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "5cc2bf099bd1c211f1ac051b3eb4942eeceb51fc253bbb6130eba512033a61b5",
+      "host": "18a6366826f79efd1d30207d61e11e12024336cf695fcac720e852b76dd35156",
+      "supervisor": "159b9f650a01bd4d3fca0b53a98869b2d19e9ab178eee9cc0496fc9924edebea",
+      "log": "3fd8cadce46448a2efc38d8f7ad9f4ac1a62edaa3f1d0459c9676fc66fc43895"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "legacy-core": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "caf34e9d34958d079f94e5a5a31dfa07b3741c0486439ec78ce1a9fb957d768b",
+      "host": "8ad6d23716d7ece9af2df36d74c1570402d85c28bbd5fbd2b5945b8e66d36a22",
+      "supervisor": "5d05154bb560d2d4e751b8f90f439b47a7603a8a434a50a144f229d5e3c33964",
+      "log": "5699229a0bea0d9e6838037da3ef614ed7c3fc92b2b89bc287a789dc0dcce571"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "cat-contract": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "adc86e2065fa70d05e79b06fb411e83c7d10b4f0fe0f701094467f5c66367464",
+      "host": "fade3aec34ab9051ea991e0fedac72111ffa41aa6c8e4470f7c1f321c3df504e",
+      "supervisor": "8ef67cff382574670dd459b63010078def010c88b7d5d4165cd283ec873e9c8f",
+      "log": "1365cd5536176fb0773869b7a378301512cbec0cbc671ee126e714000e10c19c"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "post-f5-safety": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "f223f1663e676872a07f24c53c8312a6c00204fe9580c350c4f1cb77c79f023d",
+      "host": "6a1d635358694b4d1875f18a1f17c2af447e6233129bc2f882d87a9303f8d381",
+      "supervisor": "941a7e6f6f86d9ca6415bd0c62997a6a70844a93e759c6c00797a9f93dfbc6ec",
+      "log": "93103f7b35cc858fa9efe90d45c5a61e99a829aeeb9be3d7d871c5b98a0c2b1f"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "companion-entry": {
+    "launcherExit": 0,
+    "sha256OfLocalOriginals": {
+      "run": "16dc12c87fd9586e2880fbe4143f23b91c047834bb4962b61b54ce30c2e7d873",
+      "host": "ac15c2407bd2795fbf6243e0ed04b1db8c0a81174ff6e1b76b862859efc987d4",
+      "supervisor": "147c41419f15138b0457d6f27939d14008bed4eef993d4dbf8bdae4b2cbbe5f3",
+      "log": "bdd1f920b6ab19e87b43352479317860e4dff1d8e73b707ad80fde8216f64a66"
+    },
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  }
+}

@@ -77,4 +77,4 @@ G22 候选恢复原开放艇的驾驶、摇荡和货仓。灯塔旋转光束与�
 
 负责人批准 PERF-THERMAL-01 技术 PARTIAL 收口。OP-25 发热保持 P1 OPEN / DIAGNOSED_PARTIAL。G31 接续 CORE-01 与 S2 的已批准技术 PARTIAL，先做私人小屋家装与生活样板。默认 G18 和 PRODUCT/PRODUCTION HOLD 延续。[G31 接力](../handoff/TE-G31_RESUME.md)
 
-G31 开发候选已验证代表性实兑、家装、坐立、阅读饮用及跨进程恢复。猫用品与热态边界待总控外审，G32 待负责人授权。
+G31 独立 L3 QA 建议技术 PARTIAL 收口。代表性交易、最终姿态、动态座椅、物品守恒、生活操作与存档回退通过受测范围。新猫用品自然到访未完成，fair 动态 P95 26.174 ms 仍超线。待总控外审，G32 待单独授权。[独立 QA](../handoff/TE-G31_RESUME.md)

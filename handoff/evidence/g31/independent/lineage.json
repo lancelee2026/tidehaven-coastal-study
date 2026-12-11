@@ -1,0 +1,1485 @@
+{
+  "production": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+  "checkout": "0308750fe46b4ec54df3df8319a1ca006a9e76fb",
+  "developmentPublic": "4c6116df43072c1b1136f20bca7b01c744892755",
+  "furnishedPrivateSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+  "existingFiveOfferAndItemDefsIdentical": true,
+  "newCatalog": {
+    "g31_oak_chair": {
+      "offer": {
+        "offer_id": "offer_g31_oak_chair",
+        "reward_item_id": "g31_oak_chair",
+        "reward_qty": 1,
+        "cost_shell_value": 3,
+        "label": "\u65e7\u6728\u9910\u6905"
+      },
+      "license": "Poly Haven painted_wooden_chair_01 (CC0), inherited props.glb",
+      "asset": "shared_cove_chair",
+      "use": "seat",
+      "placeable": true,
+      "surfaces": [
+        "floor",
+        "porch"
+      ]
+    },
+    "g31_side_table": {
+      "offer": {
+        "offer_id": "offer_g31_side_table",
+        "reward_item_id": "g31_side_table",
+        "reward_qty": 1,
+        "cost_shell_value": 4,
+        "label": "\u6d77\u84dd\u7a84\u8fb9\u684c"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_side_table",
+      "use": "",
+      "placeable": true,
+      "surfaces": [
+        "floor",
+        "porch"
+      ]
+    },
+    "g31_tide_book": {
+      "offer": {
+        "offer_id": "offer_g31_tide_book",
+        "reward_item_id": "g31_tide_book",
+        "reward_qty": 1,
+        "cost_shell_value": 1,
+        "label": "\u300a\u9000\u6f6e\u4ee5\u540e\u300b"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_tide_book",
+      "use": "read",
+      "placeable": true,
+      "surfaces": [
+        "tabletop",
+        "desk",
+        "shelf",
+        "floor"
+      ]
+    },
+    "g31_lemon_tea": {
+      "offer": {
+        "offer_id": "offer_g31_lemon_tea",
+        "reward_item_id": "g31_lemon_tea",
+        "reward_qty": 1,
+        "cost_shell_value": 1,
+        "label": "\u67e0\u6aac\u6d77\u76d0\u8336"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_lemon_tea",
+      "use": "drink",
+      "placeable": false,
+      "surfaces": []
+    },
+    "g31_scratch_board": {
+      "offer": {
+        "offer_id": "offer_g31_scratch_board",
+        "reward_item_id": "g31_scratch_board",
+        "reward_qty": 1,
+        "cost_shell_value": 2,
+        "label": "\u659c\u9762\u5251\u9ebb\u6293\u677f"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_scratch_board",
+      "use": "scratch",
+      "placeable": true,
+      "surfaces": [
+        "floor",
+        "porch"
+      ]
+    },
+    "g31_cat_toy": {
+      "offer": {
+        "offer_id": "offer_g31_cat_toy",
+        "reward_item_id": "g31_cat_toy",
+        "reward_qty": 1,
+        "cost_shell_value": 1,
+        "label": "\u84dd\u6d6e\u7403\u4e0e\u5e03\u5c3e"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_cat_toy",
+      "use": "toy",
+      "placeable": true,
+      "surfaces": [
+        "floor",
+        "porch"
+      ]
+    },
+    "g31_porch_planter": {
+      "offer": {
+        "offer_id": "offer_g31_porch_planter",
+        "reward_item_id": "g31_porch_planter",
+        "reward_qty": 1,
+        "cost_shell_value": 2,
+        "label": "\u95e8\u5eca\u9999\u8349\u76c6"
+      },
+      "license": "Project-original G31 geometry or text (MIT)",
+      "asset": "g31_porch_planter",
+      "use": "planter",
+      "placeable": true,
+      "surfaces": [
+        "porch",
+        "terrain"
+      ]
+    }
+  },
+  "runs": {
+    "01-first-trade-and-failed-porch": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "dd2645875e305bd55ea0d82c783a313aa4356dcbda6a038f4ecebe70893132b8",
+          "privateJsonSha256": "f1429834603dbb4f29f1b88a4cb785c55b75bdbd998bb45603bf867a05679be6"
+        },
+        "run": {
+          "publicGzipSha256": "2cdedb53998e6a18614e4b42af9d2eeaf5eb1dee93575277c7f353dfd9f1d5e7",
+          "privateJsonSha256": "f088c863b23d70ca12d4ff886bb5ba6288213775659f38c9b3ceaa6a41376fb3"
+        },
+        "supervisor": {
+          "publicGzipSha256": "0397753a4a5da5a33fd0bac954ec57f22997a483ac8730bc99dbd60a73436301",
+          "privateJsonSha256": "02f74b282056717387fc644c70731f42ebccf1600ccfda3184aa11f4ece50c1f"
+        }
+      },
+      "privateLogSha256": "a9fa563cfb1c0c3dd1dbe73c54f6b8ce713e9ab38178ec0609b922b34b0707fb",
+      "pid": 59147,
+      "supervisor": {
+        "gamePid": 59147,
+        "gameBirth": "Sat Dec 12 01:42:06 2026",
+        "gameExit": 1,
+        "loggerPid": 59149,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "6b31301021f9d3b5d2b44d90d48d5d23efe988f4",
+      "productionDiff": [
+        "38\t7\tgodot/scripts/home_life.gd",
+        "3\t2\tgodot/scripts/inventory_system.gd",
+        "2\t1\tgodot/scripts/luminaire_system.gd",
+        "32\t9\tgodot/scripts/main.gd",
+        "6\t1\tgodot/scripts/player_controller.gd",
+        "5\t0\tgodot/scripts/world_loader.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "6b31301021f9d3b5d2b44d90d48d5d23efe988f4",
+      "checks": {
+        "actualCoreF9": true,
+        "groceryDialogue": true,
+        "groceryDoor": true,
+        "harvestFunded": true,
+        "placedPorchChair": false,
+        "shopOpened": true,
+        "trade_g31_cat_toy": true,
+        "trade_g31_lemon_tea": true,
+        "trade_g31_oak_chair": true,
+        "trade_g31_scratch_board": true,
+        "trade_g31_tide_book": true,
+        "twelveOffers": true,
+        "walkedOntoPorch": true
+      },
+      "exit": 1,
+      "inputSha256": "00461e259adcb4f374acf065c78c064446e50d904c8ceba740263e9e3ea69579",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "02-first-contract": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "19dcf06b70644becc31178a35cf6fe329c311d9e6e0833ddd4d2f78875070def",
+          "privateJsonSha256": "58556ff1127f5cd4b7623d3a83314914b0b9a4766a3a314c3e782dc87e4e3631"
+        },
+        "run": {
+          "publicGzipSha256": "6850d35ecfb87e0483d79284a788f2e16d8b0b58c22b7fc01a45bd9b3167c9a6",
+          "privateJsonSha256": "339a9b07b8bfd98c939c797986cdb9698aba6c0bc1f13cca33b162bdbbbf3954"
+        },
+        "supervisor": {
+          "publicGzipSha256": "2519d88abbd2059e8e4b4ee3a388348988a2d7be2d78c87910a653f76032862c",
+          "privateJsonSha256": "4a6610b9e8057f98a46aad4128f81eb276b12a0f631e6f1ed4e1f7971135bffc"
+        }
+      },
+      "privateLogSha256": "fdf49ca66a7b7611d5d43f4c6ca6aae93b1154f6eed8009eb0212d371d399301",
+      "pid": 59320,
+      "supervisor": {
+        "gamePid": 59320,
+        "gameBirth": "Sat Dec 12 01:43:01 2026",
+        "gameExit": 1,
+        "loggerPid": 59322,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "6b31301021f9d3b5d2b44d90d48d5d23efe988f4",
+      "productionDiff": [
+        "38\t7\tgodot/scripts/home_life.gd",
+        "3\t2\tgodot/scripts/inventory_system.gd",
+        "2\t1\tgodot/scripts/luminaire_system.gd",
+        "32\t9\tgodot/scripts/main.gd",
+        "6\t1\tgodot/scripts/player_controller.gd",
+        "5\t0\tgodot/scripts/world_loader.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "6b31301021f9d3b5d2b44d90d48d5d23efe988f4",
+      "checks": {
+        "brokeNoDeduct": true,
+        "cannotBlockDoor": true,
+        "duplicateUid": true,
+        "invalidOffer": true,
+        "noFixedReclaim": true,
+        "rectangularYawChangesFit": false,
+        "registered_g31_cat_toy": true,
+        "registered_g31_oak_chair": true,
+        "registered_g31_porch_planter": true,
+        "registered_g31_scratch_board": true,
+        "registered_g31_side_table": true,
+        "registered_g31_tide_book": true,
+        "tradeFull": true,
+        "tradeGrantRollback": true,
+        "twelveOffers": true,
+        "unownedPlacement": true
+      },
+      "exit": 1,
+      "inputSha256": null,
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "03-trade-and-porch-geometry": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "0450cd69260fa3d47ad26cf58b327e48c4d0e4e576346bd5a3b67a52482a7b32",
+          "privateJsonSha256": "9e9ab192a815a6ff9f0d0111441ae7dc3c0b38628cf7e1aadd48b78a86b0b7f4"
+        },
+        "run": {
+          "publicGzipSha256": "b54a8863f391611e714bbfac4f184c8e51e94260b08a2d4f58282ec9bb8f8279",
+          "privateJsonSha256": "25765bec18b701599602028c497a05cf9d717da6f56ada08daab0b007617b1fd"
+        },
+        "supervisor": {
+          "publicGzipSha256": "f665ac2de563c62254bab83211ab058b4610dab7934f0cb5c015359804e5b032",
+          "privateJsonSha256": "4466396f9e4586e4b70b64741a9a2560fe9e869d78ae19c9ad1001f6f804f974"
+        }
+      },
+      "privateLogSha256": "2fba96403d250badd41d17edf7cf66e3a7d11106e8ab1b457c8d0f7e8a88b5a3",
+      "pid": 59441,
+      "supervisor": {
+        "gamePid": 59441,
+        "gameBirth": "Sat Dec 12 01:43:59 2026",
+        "gameExit": 1,
+        "loggerPid": 59443,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "2b67c083471c839edd0d90eda7a4a5a9ead5f261",
+      "productionDiff": [
+        "38\t7\tgodot/scripts/home_life.gd",
+        "3\t2\tgodot/scripts/inventory_system.gd",
+        "31\t9\tgodot/scripts/main.gd",
+        "6\t1\tgodot/scripts/player_controller.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "2b67c083471c839edd0d90eda7a4a5a9ead5f261",
+      "checks": {
+        "actualCoreF9": true,
+        "groceryDialogue": true,
+        "groceryDoor": true,
+        "harvestFunded": true,
+        "placedPorchChair": false,
+        "shopOpened": true,
+        "tradeCheckpointF5": true,
+        "trade_g31_cat_toy": true,
+        "trade_g31_lemon_tea": true,
+        "trade_g31_oak_chair": true,
+        "trade_g31_scratch_board": true,
+        "trade_g31_tide_book": true,
+        "twelveOffers": true,
+        "walkedOntoPorch": true
+      },
+      "exit": 1,
+      "inputSha256": "00461e259adcb4f374acf065c78c064446e50d904c8ceba740263e9e3ea69579",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "04-startup-failure": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "657d64c5cd93c6349a1a8ba1395f85925ae7d85a5d9e821f83896e4518bdfc45",
+          "privateJsonSha256": "844b1d350ffcff30020fc5ca0d3d9938833a736877419aa8927f925798dbb87d"
+        },
+        "supervisor": {
+          "publicGzipSha256": "a2b9c33291acbe100f6c10deaeb16857473fa1f38eae0fa44aedacaf1c38c14e",
+          "privateJsonSha256": "d72318275a484761f3afa423f8267554592a5253295e31bb358b1d55bb61af6b"
+        }
+      },
+      "privateLogSha256": "4de803c56e00dfa065ed3d7dab101581b4aabdd389217e5384713e2bc9885dfe",
+      "pid": 59652,
+      "supervisor": {
+        "gamePid": 59652,
+        "gameBirth": "Sat Dec 12 01:46:04 2026",
+        "gameExit": -15,
+        "loggerPid": 59654,
+        "loggerExit": -15,
+        "stop": "RUNNER_MAIN_PARSE_FAILURE"
+      },
+      "thermalStop": "RUNNER_MAIN_PARSE_FAILURE",
+      "inheritance": "STARTUP_FAILURE_NO_VERIFIABLE_RUNTIME_HEAD"
+    },
+    "05-chair-first-exit": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "17b6f505f4d0c51e94ddc32f2d02d387aa6c05f89f1a34cd66b84efb2e7cd4df",
+          "privateJsonSha256": "d905f7ecb255d0b71bd7e0dcb5a991a6550658967b66d5ad0e5e6350099917c8"
+        },
+        "run": {
+          "publicGzipSha256": "9d094b39b753e3c794c1aa3de6bde12098d56f88f97936e3990b48a5281f070f",
+          "privateJsonSha256": "bbff2d239bcda4d3a635b40d4602cdd100e716b1d14ea999c0b469b7a01854ed"
+        },
+        "supervisor": {
+          "publicGzipSha256": "c4e84b86d80b0be050047988a7a9b30933dc6ea9c24708ea890ea9339c556b0a",
+          "privateJsonSha256": "4652baa3611aad0b7bad3f84fa619519f8ed87d205e5c2ef1b3a0b804f2415e0"
+        }
+      },
+      "privateLogSha256": "5a9373dbf7bbda260eac7eeea5edec11a021856f8f446389a551aa88c87b8e8b",
+      "pid": 59815,
+      "supervisor": {
+        "gamePid": 59815,
+        "gameBirth": "Sat Dec 12 01:47:07 2026",
+        "gameExit": 1,
+        "loggerPid": 59817,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "275d99ab46d6ea9879b045eb6a03ea20ecbf4005",
+      "productionDiff": [
+        "38\t7\tgodot/scripts/home_life.gd",
+        "15\t6\tgodot/scripts/main.gd",
+        "6\t1\tgodot/scripts/player_controller.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "275d99ab46d6ea9879b045eb6a03ea20ecbf4005",
+      "checks": {
+        "actualTradeF9": true,
+        "cancelPreserves": true,
+        "cancelledDrink": true,
+        "drinkOnce": true,
+        "enteredHome": true,
+        "movedChair": true,
+        "nativeF5": false,
+        "placedChair": true,
+        "placedScratchAndToy": false,
+        "readBook": true,
+        "readRestoresMouseAndSeat": true,
+        "reclaimedChair": true,
+        "replacedSameChair": true,
+        "satInNewChair": true,
+        "stoodSafely": false,
+        "walkedOntoPorch": true
+      },
+      "exit": 1,
+      "inputSha256": "fa0d7ad30e1a3676c8bec56c7e4f8fa7fe101d4d3bd75c028685fd2ce11d46d6",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "06-furnished-route": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "8bfbe56a7c1588dbc7d441b20a18ad6a8794f1a0272564077846271b3dbfdc2a",
+          "privateJsonSha256": "3af390d7c709907533cfbd8f89f0686bc00bd90807791051091a0b20ee330e04"
+        },
+        "run": {
+          "publicGzipSha256": "f3d767611a5f03c2276c02e6d29d9eeb13fcb1e1e412ac9588db4553ec029bf7",
+          "privateJsonSha256": "3b16e21ff2d208eb25a2654fe513559ab1d937097483a55ae337f3fffaab6ebc"
+        },
+        "supervisor": {
+          "publicGzipSha256": "e19d6a31017846c2dac4cad2b4fc6b0214e4725f933e2f8c0d8d0bf329a13d7e",
+          "privateJsonSha256": "8009dea81958be368216b7b4934f296ca14609063624902eaa65bcc90616926e"
+        }
+      },
+      "privateLogSha256": "e1d20a5d17672e5304b76c20f8ff7edf4dfed03933b5579f86d74adf988e95b3",
+      "pid": 59975,
+      "supervisor": {
+        "gamePid": 59975,
+        "gameBirth": "Sat Dec 12 01:48:53 2026",
+        "gameExit": 0,
+        "loggerPid": 59977,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "actualTradeF9": true,
+        "cancelPreserves": true,
+        "cancelledDrink": true,
+        "drinkOnce": true,
+        "enteredHome": true,
+        "movedChair": true,
+        "nativeF5": true,
+        "placedChair": true,
+        "placedScratchAndToy": true,
+        "readBook": true,
+        "readRestoresMouseAndSeat": true,
+        "reclaimedChair": true,
+        "replacedSameChair": true,
+        "satInNewChair": true,
+        "stoodSafely": true,
+        "walkedOntoPorch": true
+      },
+      "exit": 0,
+      "inputSha256": "fa0d7ad30e1a3676c8bec56c7e4f8fa7fe101d4d3bd75c028685fd2ce11d46d6",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "07-first-performance": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "c86454a1fae15e5b8c41168716ad325d6ef67c731d90f9bd06135f4c3c05fd52",
+          "privateJsonSha256": "c7adda8ea5a648864d62e6b2a8e5e2b804ef7df9e900741f04a41ce7d32b52cf"
+        },
+        "run": {
+          "publicGzipSha256": "08186784ec3df6db90f8e94ad131b7b7d3812ecb020407c6cbb876ea0eda0b37",
+          "privateJsonSha256": "cd4f3b850da1ca7dd364fc099fe30160a3460805508f9b0a130377ef76fd0689"
+        },
+        "supervisor": {
+          "publicGzipSha256": "66bbcc167f7954fab97d8e26908cba4fbb404150fa762f0051c768052820345c",
+          "privateJsonSha256": "ea244cdcd265e696a22d5194d3a1a489b8a0b17a53c6d4ce44293a8a3e1f1b84"
+        }
+      },
+      "privateLogSha256": "6dc4fef9a6dde81891951c982d217816f06e57395488bf1c90af3c37a15ce5c0",
+      "pid": 60115,
+      "supervisor": {
+        "gamePid": 60115,
+        "gameBirth": "Sat Dec 12 01:49:48 2026",
+        "gameExit": 1,
+        "loggerPid": 60117,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "52af50edf46bbbb92df0dcf69b774031c32c38c1",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "authenticLoadedFurnishing": true,
+        "dynamicMovement": false,
+        "g31_dynamic_home_porch": true,
+        "g31_rain_home": true,
+        "rainSeat": false
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "08-first-restore": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "dcd80a55494cf68b3aab079b65ff5d85aff0a6cff3270459cf26171a5e957e55",
+          "privateJsonSha256": "a5774f448612e9e05e27835183768f3d0c1acaebd423ca0ffe9ca8a9c18efb5e"
+        },
+        "run": {
+          "publicGzipSha256": "a678830c1f46ddf35804511640b36923c41ef984ab0d98296cc36c0df46265ab",
+          "privateJsonSha256": "c2d01ef1696ee8da4d52143df5263e257073884a806547c8d532b16f1c1411a9"
+        },
+        "supervisor": {
+          "publicGzipSha256": "5fea0bd0fa51b46ea01a34c710789b2c4404996385b66fc739b7ac6d88a48926",
+          "privateJsonSha256": "6de854d015681c79c33e4736eff86cfcd2ed320a30fa0b9420ee31b95619e64f"
+        }
+      },
+      "privateLogSha256": "88e3cd3ac6639712e6c18a1b2d00c5f1d044fc3aa1057449610e2061391c841c",
+      "pid": 60388,
+      "supervisor": {
+        "gamePid": 60388,
+        "gameBirth": "Sat Dec 12 01:51:18 2026",
+        "gameExit": 1,
+        "loggerPid": 60390,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "52af50edf46bbbb92df0dcf69b774031c32c38c1",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "consumableCountAndHistory": true,
+        "coreBowlData": true,
+        "pose_g31_cat_toy": true,
+        "pose_g31_oak_chair": true,
+        "pose_g31_scratch_board": true,
+        "residentFacts": false,
+        "restoreItems": true,
+        "satAfterF9": false,
+        "transport": true
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "09-flag-off": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "b57f282d81057bbe3b53beb13492f3db707eb162bf38b7f459308dd31944a16f",
+          "privateJsonSha256": "f806935f995976e5507ae3ebaa3d7d24d9a370a23657da7f367a3594ba6b8219"
+        },
+        "run": {
+          "publicGzipSha256": "71d45b4168313a39bef0e5c7b006a3a5623cccab4eac273215bc60ec548104b9",
+          "privateJsonSha256": "db8fba9b89a88f94d8036d847657a1180a5481491991a0ad09714136b2cb4ec9"
+        },
+        "supervisor": {
+          "publicGzipSha256": "b47f53a9e4b3aa0476f15cd8651b0ca1907ec87a27e69fa13d531155d29ba3e1",
+          "privateJsonSha256": "ab02dda697cb86e19766dac4a978023d5abfd151f1e7c784394c77ce0834f398"
+        }
+      },
+      "privateLogSha256": "e32ad9f7aa9fc321245d27b4a1e557db714ddbe0ca8a0cb7cb1a60eabb540520",
+      "pid": 60540,
+      "supervisor": {
+        "gamePid": 60540,
+        "gameBirth": "Sat Dec 12 01:51:38 2026",
+        "gameExit": 0,
+        "loggerPid": 60542,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "52af50edf46bbbb92df0dcf69b774031c32c38c1",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "legacyOffers": true,
+        "rejectedF5AndUnchanged": true,
+        "rejectedF9": true
+      },
+      "exit": 0,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "10-placement-contract": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "f028a87cf5ba8115aee984b9f65a366862632b3e62d5e69e15f2e91367a98d43",
+          "privateJsonSha256": "f3f3868bc55a0db5c4ec29c5dfcd4d052f1611143aa98ee86fb299f4eb5d362c"
+        },
+        "run": {
+          "publicGzipSha256": "f09e3e1cdef04f55fda3b5a3b80c0f55b1e5002c3778ea7932c839b23f84a81f",
+          "privateJsonSha256": "d1e5ed935ea374eeddf83061c5c4cccde1bbce0588daf74cd4d253c1e34c4967"
+        },
+        "supervisor": {
+          "publicGzipSha256": "55226700541c3064f0deeab0817ffb08caac6eb64c64898c68fefe3b7ae34066",
+          "privateJsonSha256": "ce213d206e5be4818c0e874b76c845ce49dfbddae5d8ec7ad1070e12b96b0c55"
+        }
+      },
+      "privateLogSha256": "8b190f6e982f872047eb914dafbb3320ab7041418b7714dd85be4bf45e4f91b7",
+      "pid": 60603,
+      "supervisor": {
+        "gamePid": 60603,
+        "gameBirth": "Sat Dec 12 01:51:53 2026",
+        "gameExit": 0,
+        "loggerPid": 60605,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "52af50edf46bbbb92df0dcf69b774031c32c38c1",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "aimMissDoesNotReclaimSelected": true,
+        "brokeNoDeduct": true,
+        "cannotBlockDoor": true,
+        "cannotPlaceUnderwater": true,
+        "duplicateUid": true,
+        "finalYawRejectsAndKeepsItem": true,
+        "fullReclaimLeavesTable": true,
+        "invalidOffer": true,
+        "invalidRotationLeavesTable": true,
+        "noFixedReclaim": true,
+        "rectangularYawChangesFit": true,
+        "registered_g31_cat_toy": true,
+        "registered_g31_oak_chair": true,
+        "registered_g31_porch_planter": true,
+        "registered_g31_scratch_board": true,
+        "registered_g31_side_table": true,
+        "registered_g31_tide_book": true,
+        "sideTableDoesNotStack": true,
+        "spawnFaultRollsBack": true,
+        "stableLifecycle_0": true,
+        "stableLifecycle_1": true,
+        "tradeFull": true,
+        "tradeGrantRollback": true,
+        "twelveOffers": true,
+        "unownedPlacement": true,
+        "unownedTable": true,
+        "validInstanceCount": true,
+        "validTable": true
+      },
+      "exit": 0,
+      "inputSha256": null,
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "11-first-old-core": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "b49b151a00dfe30e1fe2d2103c8f3de13c5ec1c95eef042e01a7aead51a04d36",
+          "privateJsonSha256": "c47d9649fdeb53bb2dc180f2ec01c94fabf537d416c9e474c52103f1b0a233c0"
+        },
+        "run": {
+          "publicGzipSha256": "de388b10817219e3c1a99046e6f10307ac29f14493cca4e4129ef868c57b2ed8",
+          "privateJsonSha256": "8a78bb98eed3bcf0a5da12795e56290d1b26a1401708c6deefde90ea2edf7e34"
+        },
+        "supervisor": {
+          "publicGzipSha256": "7ce4e4ca6651b3765a74c1bc889a2d38f278aa9af4715dc3ff4c77d808ccc7dd",
+          "privateJsonSha256": "1283cec23ab4bf00d5ae83f67fb02df4435be131367040e487893296d8efbd03"
+        }
+      },
+      "privateLogSha256": "0939761b2e937227523e91f65e28c34c550b3277aee2c6b0b4108da800413b51",
+      "pid": 60664,
+      "supervisor": {
+        "gamePid": 60664,
+        "gameBirth": "Sat Dec 12 01:52:11 2026",
+        "gameExit": 1,
+        "loggerPid": 60666,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "be689c30aaedc0233d735ae62add39c9691633c5",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "coreState": true,
+        "oldF9": false
+      },
+      "exit": 1,
+      "inputSha256": "3da95ce25e73d9f8ee1fd5e52536605756dc9d11fa9382815ade13c580931fe2",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "12-old-g29": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "a94c3dfbe46ab48ba64c2a29f0f86701101e657a4bf76be50a0e2d4970cdd91b",
+          "privateJsonSha256": "6f5a3708ba0cd43c7785a011784c1dd05f6d98732b0afb5268a4c7d8e1422fa0"
+        },
+        "run": {
+          "publicGzipSha256": "12e652be4bc884f679a42c6343a492ac8b2fdf6e8e973ecb524807718e1e9fef",
+          "privateJsonSha256": "80aa1d2892dea941721f33487a01f8de9c1fddef108712b486ace3e91a0cb98d"
+        },
+        "supervisor": {
+          "publicGzipSha256": "fd027bda65a5e16c3d191cfbf8ef6b7856164a4a53b194be9900b1fcc19a04ea",
+          "privateJsonSha256": "1a3ec2c0ab862971860f0a5f60bf9c76bc933081e0ffb538c0fa962833b004c4"
+        }
+      },
+      "privateLogSha256": "4c55b095034a3dd17bd83928d99f9b4f7de12ee92d7327edf9f5d1180a834f65",
+      "pid": 60763,
+      "supervisor": {
+        "gamePid": 60763,
+        "gameBirth": "Sat Dec 12 01:52:26 2026",
+        "gameExit": 0,
+        "loggerPid": 60765,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "be689c30aaedc0233d735ae62add39c9691633c5",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "coreState": true,
+        "oldF9": true
+      },
+      "exit": 0,
+      "inputSha256": "b31fdb3a906ae0b1900c55bff99a5e6d0e214e554f5d01b6f2bfd5d0e8a00c8f",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "13-final-performance": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "bf09364285a5ecf9db3eaa522fc162f14a92292847a7a81b18134b38b0974804",
+          "privateJsonSha256": "7dd6e059315081aa91439ca70d06bd3b49fde7af82fe5766a2726bc3da48e876"
+        },
+        "run": {
+          "publicGzipSha256": "fb85a563dd6757d5e845ec8ea2bfaafb12b39459114afe2cbad4763914ff648b",
+          "privateJsonSha256": "509913c07b37e6acb9edbc3bfddab193b0bbdc2bcf1e0f2167d6d92bb2c69a4c"
+        },
+        "supervisor": {
+          "publicGzipSha256": "e478fe2df69d89b3eff8b848d179a2c45946adab825502d61699d58abd508eef",
+          "privateJsonSha256": "db11dc99dc8ee8f2afe7b8d04a281b82f808cb33ad25cdb696feeca003db2e57"
+        }
+      },
+      "privateLogSha256": "458c615c308949ecc638bb30e463a2c72c43044978e9cd73398065db3384a7e1",
+      "pid": 60938,
+      "supervisor": {
+        "gamePid": 60938,
+        "gameBirth": "Sat Dec 12 01:53:57 2026",
+        "gameExit": 0,
+        "loggerPid": 60940,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "c651350fc217cbe26da9df1bb55bdf1116f907a9",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "authenticLoadedFurnishing": true,
+        "dynamicMovement": true,
+        "g31_dynamic_home_porch": true,
+        "g31_rain_home": true,
+        "rainSeat": true
+      },
+      "exit": 0,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "14-final-restore": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "4a160afb7374c337751252eee7e8332021719a2e56bb4ccd983759f961f169cc",
+          "privateJsonSha256": "00a7025a52b5f4a61e1dc477632ccfe7f3f80922f38bcdb4869c66a3ff31df74"
+        },
+        "run": {
+          "publicGzipSha256": "6baea66b808ecf5e7e39c525925ec5bea786e32104df75290fb82264f6891ad5",
+          "privateJsonSha256": "0e23806fee7643532b1da1e6aae66f0c76450d587db63a6b44e6016b392d77cc"
+        },
+        "supervisor": {
+          "publicGzipSha256": "cccd403b91137b541ab0c5fc090598c6faede2464a95b8b0b14b1b273e2be2ca",
+          "privateJsonSha256": "f69d2644e0a4885b11ba4b1be85d67bf781321f49ab74d58af250213b9a95bbb"
+        }
+      },
+      "privateLogSha256": "93c65051906b0f174441f6b083f9e27dacd2959b4d78f8f5ebaa1979692ed863",
+      "pid": 61224,
+      "supervisor": {
+        "gamePid": 61224,
+        "gameBirth": "Sat Dec 12 01:55:26 2026",
+        "gameExit": 1,
+        "loggerPid": 61226,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "c651350fc217cbe26da9df1bb55bdf1116f907a9",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "consumableCountAndHistory": true,
+        "coreBowlData": true,
+        "pose_g31_cat_toy": true,
+        "pose_g31_oak_chair": true,
+        "pose_g31_scratch_board": true,
+        "residentFacts": true,
+        "restoreItems": true,
+        "satAfterF9": false,
+        "transport": true
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "15-final-old-core": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "b31a72a6f46f42f9dbcdea997ffc53e94a4fe3fb8bbbed0bb3d28a029b168b45",
+          "privateJsonSha256": "be7f3e1e35a76fc44720d64ef6d60dde7280a3c99a7f9e5e7808aed0ba1b4a64"
+        },
+        "run": {
+          "publicGzipSha256": "9189ea336214612afcb6f607864e4096d4ec5aaf6bc9960c41b0835b807af8cb",
+          "privateJsonSha256": "1f1dad045aeb7bb094ce6ca94b47fca578c19038dea43366c6b49830b205a080"
+        },
+        "supervisor": {
+          "publicGzipSha256": "94e18b67485cb52f90f2374172c19a07e7afdb0cc28415f38a3e53d79a08f8f7",
+          "privateJsonSha256": "43166a3d84a7ae9f83e9c3e2dd1dc4a27da83d482ff3a9610b4a7dac7a2f8901"
+        }
+      },
+      "privateLogSha256": "dcef498633b240f8d448ac817318e038d89ae87e8cd40a4e56327660bf92e008",
+      "pid": 61322,
+      "supervisor": {
+        "gamePid": 61322,
+        "gameBirth": "Sat Dec 12 01:55:53 2026",
+        "gameExit": 0,
+        "loggerPid": 61324,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "c651350fc217cbe26da9df1bb55bdf1116f907a9",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "coreState": true,
+        "oldBowlState": true,
+        "oldF9": true,
+        "oldPlacements": true
+      },
+      "exit": 0,
+      "inputSha256": "3da95ce25e73d9f8ee1fd5e52536605756dc9d11fa9382815ade13c580931fe2",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "16-cat-observation": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "b9be13ba8c4ccb3e0c74d8bf34ad9092d4b51adb2c4afb83c606d0934e56031b",
+          "privateJsonSha256": "93a07524896944ea9910b008149eb7fdcb6356f8cb4391e9ac0d9044f9ad8919"
+        },
+        "run": {
+          "publicGzipSha256": "c52311557e23ee7415740df2a973e8bde8f42af9c324052481c6ae4574a871c6",
+          "privateJsonSha256": "c479b1753ae9b6870b5a83b4b432423a7cb760c2c3c9ad14de123a4efe85212f"
+        },
+        "supervisor": {
+          "publicGzipSha256": "3f627a178ef0b62026288a1a444a85aa52e6c5f8edf40e5635ed9c996b4cbe11",
+          "privateJsonSha256": "1d1b054397c389ebd075d5295e7695a6259194e53e37d4741ca6dd563064986b"
+        }
+      },
+      "privateLogSha256": "2f6c291ade2e9abf272079557bbb5b18a9f80b896b1883cd26923aac4366faa1",
+      "pid": 61402,
+      "supervisor": {
+        "gamePid": 61402,
+        "gameBirth": "Sat Dec 12 01:56:08 2026",
+        "gameExit": 1,
+        "loggerPid": 61404,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "c651350fc217cbe26da9df1bb55bdf1116f907a9",
+      "productionDiff": [
+        "20\t7\tgodot/scripts/home_life.gd",
+        "5\t0\tgodot/scripts/main.gd"
+      ],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "79781c694e6f54fe24ae7da0e84533cf430dcb9b",
+      "checks": {
+        "anchorsRestored": true,
+        "loadedFurnishings": true,
+        "naturalToyRequest": true,
+        "scratchNaturallyUsed": false,
+        "toyVisitObserved": false
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "CHECK_RELEVANT_DIFF_BEFORE_INHERITING"
+    },
+    "17-locked-restore": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "ee11eb747b7660a0a7d8ed0fb86a97c1d1f4aa9db01397362507eab2cc93062e",
+          "privateJsonSha256": "070ab8bf4697e1f119d6178105b97c016e4b8b42ac8fb3f22aebe8feb48cbb2d"
+        },
+        "run": {
+          "publicGzipSha256": "7be9e1b9ea52951f87755f279176d23b7c82383c7570c89c98ec32237ce23f14",
+          "privateJsonSha256": "20a5fac88a48da72d59434c9695578716916673e73b9a201415e097276a75827"
+        },
+        "supervisor": {
+          "publicGzipSha256": "f2e1a8013028d828068de49469eb4c9337e9572da28a57fb556ae9d90729094c",
+          "privateJsonSha256": "cbc84ce8b1341af480107c65b70df71e62e5d5533866d0d4438ebb0be8b27f9b"
+        }
+      },
+      "privateLogSha256": "e3ce2cc395a37c7b8d5029bf548be3aadd1b4cc03c386474931153ec0ea8b3fd",
+      "pid": 61667,
+      "supervisor": {
+        "gamePid": 61667,
+        "gameBirth": "Sat Dec 12 01:58:36 2026",
+        "gameExit": 0,
+        "loggerPid": 61669,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "f854fb5a5aa2cf60c61fd3c413fd467daca79a28",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "consumableCountAndHistory": true,
+        "coreBowlData": true,
+        "pose_g31_cat_toy": true,
+        "pose_g31_oak_chair": true,
+        "pose_g31_scratch_board": true,
+        "residentFacts": true,
+        "restoreItems": true,
+        "satAfterF9": true,
+        "stoodAfterF9": true,
+        "transport": true
+      },
+      "exit": 0,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE"
+    },
+    "18-porch-and-transit": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "c9525d63fddd3f7f5c6f687959d01b6cff225dc771da6e775b786ee8b9842f21",
+          "privateJsonSha256": "48b022e9eaa87a12a95b955da0454cb5d195af8bf936bfc10460a543a820c3a4"
+        },
+        "run": {
+          "publicGzipSha256": "afe0d20ad96a74c5e64c7cb7e4f7e6f178147b0d7083306a14c9e50bda2012ce",
+          "privateJsonSha256": "2e92dd731d4de7f38b9081c3d7d4183ca448888a38778f7d1d4731307286f9c4"
+        },
+        "supervisor": {
+          "publicGzipSha256": "0119cd389c9ea687c17fef432d4307a584d6bb69f96c269e527a512a99cb24a9",
+          "privateJsonSha256": "4568bd4941a6dff33bddca185d4f1325867755dfa30a8d8a4380ee4c460b9f1a"
+        }
+      },
+      "privateLogSha256": "867905dbc42d272dcd3d9463a7df6f58313dcf7a088e4654d6bdde34c87e0a0e",
+      "pid": 61732,
+      "supervisor": {
+        "gamePid": 61732,
+        "gameBirth": "Sat Dec 12 01:58:54 2026",
+        "gameExit": 1,
+        "loggerPid": 61734,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "f854fb5a5aa2cf60c61fd3c413fd467daca79a28",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "fixtureStock": true,
+        "loadedFurnishings": true,
+        "placedOutdoorPlanter": false,
+        "realPorchWalk": true,
+        "transportPoseAndCargo": true
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE"
+    },
+    "19-clear-scratch-approach": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "7064b7b79d8bd10bb87d29953cdfefa7ed87d1e6112afcbefadc724f076f3fba",
+          "privateJsonSha256": "3b4797a20736d6ee15408461cabb0899e8c86ed6af4b95e51695756b40c90ddf"
+        },
+        "run": {
+          "publicGzipSha256": "c6fdd564498cba09a74f313057ed96bfe5673dee0335f7dcca856b793ea377c5",
+          "privateJsonSha256": "fb1c40cb16b0067e737bcdb54b2e098c526a9db91bd6e9ff0d4591d2d8bf320d"
+        },
+        "supervisor": {
+          "publicGzipSha256": "bbc56a86dd5ed4b9568c24d5d3d60bae6fccc85569e090f3844872c2897589bf",
+          "privateJsonSha256": "3c00431906490e216533410ddfc20500cb320dd741c95e26533e153da5c5bbde"
+        }
+      },
+      "privateLogSha256": "c04bc5a7b456e0b622a21e03802ca10901c7a09fba529fd81b76a063f1a3f90b",
+      "pid": 61812,
+      "supervisor": {
+        "gamePid": 61812,
+        "gameBirth": "Sat Dec 12 01:59:14 2026",
+        "gameExit": 1,
+        "loggerPid": 61814,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "f854fb5a5aa2cf60c61fd3c413fd467daca79a28",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "clearApproachFound": true,
+        "finishedScratch": false,
+        "loadedFurnishings": true,
+        "realScratchMove": true,
+        "scratchNaturallyUsed": false,
+        "selectedScratch": true
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE"
+    },
+    "20-locked-performance": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "a1ddfc7e6fa5e7ccfe152aefff5277bc87321084cd81c01086f7ab19f701bf80",
+          "privateJsonSha256": "156045a5170ebf3c7dcc62778ca06167926fb72120bae3a3a160dc5d7ef5e3af"
+        },
+        "run": {
+          "publicGzipSha256": "a25f7d6428661d6387a13e2b56105cea02bfc07ca4847ca3adc4915a6f608f6d",
+          "privateJsonSha256": "2129993ad4ef4441ad4bc5bcaeb3e9e090c3f516a262e826375698c327094ca1"
+        },
+        "supervisor": {
+          "publicGzipSha256": "da29d17cd4bc342716479d5ab35db6e6c45156cf262c883c22164898836ab123",
+          "privateJsonSha256": "18b780a9407e5723bec92e985c1afe5c3fa972cece958624ebf3e592261a0b2b"
+        }
+      },
+      "privateLogSha256": "6c676fcc582b9c122eaef6c949e6dea7833c70fd3a991a1cd2b9929a58e1f88c",
+      "pid": 62020,
+      "supervisor": {
+        "gamePid": 62020,
+        "gameBirth": "Sat Dec 12 02:00:19 2026",
+        "gameExit": 1,
+        "loggerPid": 62022,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "authenticLoadedFurnishing": true,
+        "dynamicMovement": true,
+        "g31_dynamic_home_porch": false,
+        "g31_rain_home": true,
+        "rainSeat": true
+      },
+      "exit": 1,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "windows": [
+        {
+          "label": "g31_rain_home",
+          "startUnix": 1797012042.33025,
+          "endUnix": 1797012073.35046,
+          "n": 1706,
+          "frameSeconds": 31.00734,
+          "fpsFromFrameSum": 55.01923093048291,
+          "fpsFromTimer": 55.01923093048291,
+          "p95": 20.679,
+          "p99": 22.445,
+          "max": 26.152,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0
+          },
+          "thermal": {
+            "fair": 6
+          },
+          "supply": {
+            "AC_FULL": 6
+          },
+          "sampleUnixSec": [
+            1797012044.675,
+            1797012049.678,
+            1797012054.695,
+            1797012059.701,
+            1797012064.714,
+            1797012069.723
+          ],
+          "pmsetWarnings": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "edges": [
+            {
+              "focused": true,
+              "eye": [
+                -2.75,
+                3.85999965667725,
+                -2.15000009536743
+              ],
+              "direction": [
+                0.996735394001007,
+                -0.0689703077077866,
+                -0.041973352432251
+              ],
+              "seat": "living_sofa",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            },
+            {
+              "focused": true,
+              "eye": [
+                -2.75,
+                3.85999965667725,
+                -2.15000009536743
+              ],
+              "direction": [
+                0.996735394001007,
+                -0.0689703077077866,
+                -0.041973352432251
+              ],
+              "seat": "living_sofa",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            }
+          ],
+          "gpuTimer": "NOT_AVAILABLE",
+          "gate": true
+        },
+        {
+          "label": "g31_dynamic_home_porch",
+          "startUnix": 1797012076.5071,
+          "endUnix": 1797012107.71253,
+          "n": 1533,
+          "frameSeconds": 31.203468,
+          "fpsFromFrameSum": 49.12915449013552,
+          "fpsFromTimer": 49.12915449013552,
+          "p95": 26.174,
+          "p99": 30.119,
+          "max": 42.004,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0
+          },
+          "thermal": {
+            "fair": 6
+          },
+          "supply": {
+            "AC_FULL": 6
+          },
+          "sampleUnixSec": [
+            1797012079.765,
+            1797012084.748,
+            1797012090.118,
+            1797012094.803,
+            1797012099.768,
+            1797012104.775
+          ],
+          "pmsetWarnings": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "edges": [
+            {
+              "focused": true,
+              "eye": [
+                -6.39481210708618,
+                4.32094049453735,
+                -1.07128775119781
+              ],
+              "direction": [
+                -0.978672325611115,
+                -5.22382970213897e-10,
+                0.205427512526512
+              ],
+              "seat": "",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            },
+            {
+              "focused": true,
+              "eye": [
+                -6.47172451019287,
+                4.32094049453735,
+                0.968490660190582
+              ],
+              "direction": [
+                -0.00731852930039167,
+                0.0,
+                -0.999973237514496
+              ],
+              "seat": "",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            }
+          ],
+          "gpuTimer": "NOT_AVAILABLE",
+          "gate": false
+        }
+      ]
+    },
+    "21-private-garden": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "ad4844201ba9e58b6324ef5c2a8e8cced9257d51151ebd6a91179d3b6328b368",
+          "privateJsonSha256": "d9e4e03ce8eafb86239772baa0852c01bd17e0bc2ce6a61bb94c1ed04fba5566"
+        },
+        "run": {
+          "publicGzipSha256": "3afb5be791f3fda3028542bbcdfb2aba3fce2a2bf9951fe65fc4ba19c22149e2",
+          "privateJsonSha256": "bbc1e766950be89c9f066c22eca69e4f6cfd1e7a8791383083b50aecd0289316"
+        },
+        "supervisor": {
+          "publicGzipSha256": "bb7dd4d714ee5e988279b202c52785602085eb8b21ea93ca8b0ebfd199648c1e",
+          "privateJsonSha256": "1ef43ac61bd5ed9046ad33cef2bc1c931f22bb8f443b6a1de132bc6791a176c3"
+        }
+      },
+      "privateLogSha256": "e5a7ca2ed282695d316c8e241e6aff6254a617ea3f0800a7fdb54939c2890523",
+      "pid": 62410,
+      "supervisor": {
+        "gamePid": 62410,
+        "gameBirth": "Sat Dec 12 02:02:50 2026",
+        "gameExit": 0,
+        "loggerPid": 62412,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "fixtureStock": true,
+        "loadedFurnishings": true,
+        "observedPlanter": true,
+        "placedOutdoorPlanter": true,
+        "realPorchWalk": true,
+        "transportPoseAndCargo": true,
+        "walkedIntoPrivateYard": true
+      },
+      "exit": 0,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE"
+    },
+    "22-cooled-locked-performance": {
+      "hashes": {
+        "host": {
+          "publicGzipSha256": "dbfacc88ae5183ea7e1dfd3a59a5d42eff108ae418dd06ce6d89ae1291ae39e6",
+          "privateJsonSha256": "65dfd9c396de249eff98d3bff3c66b4fc236b7a27bea6f84ff7f7f64568277a4"
+        },
+        "run": {
+          "publicGzipSha256": "76b07887c11c3cc3b0ea1efb3bcd930ba52f00604c7e50e9bf246577cd000d65",
+          "privateJsonSha256": "c37d0fb0037e3c0d27b02f1fe9b78ffecaf0e8283afb8f2599793b01fbbae513"
+        },
+        "supervisor": {
+          "publicGzipSha256": "c93ecb130cff509ec1e6121485f10c3694adc65cbda59f68cf566d0bf388696e",
+          "privateJsonSha256": "48871bce4a38c952fef9f57d9d92413e99798c6d004c87ac2db9c34380929af0"
+        }
+      },
+      "privateLogSha256": "36aeaeafddaee95f81a765559ac5a0d40d2dd99c05f164a4faa9f1a30f2fa052",
+      "pid": 62546,
+      "supervisor": {
+        "gamePid": 62546,
+        "gameBirth": "Sat Dec 12 02:03:50 2026",
+        "gameExit": 0,
+        "loggerPid": 62548,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "thermalStop": null,
+      "runtimeHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
+      "productionDiff": [],
+      "actualManifestErrors": [],
+      "sourceClaimAtRun": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "checks": {
+        "authenticLoadedFurnishing": true,
+        "dynamicMovement": true,
+        "g31_dynamic_home_porch": true,
+        "g31_rain_home": true,
+        "rainSeat": true
+      },
+      "exit": 0,
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "windows": [
+        {
+          "label": "g31_rain_home",
+          "startUnix": 1797012250.10589,
+          "endUnix": 1797012281.12661,
+          "n": 1859,
+          "frameSeconds": 31.009353,
+          "fpsFromFrameSum": 59.94965454454983,
+          "fpsFromTimer": 59.94965454455002,
+          "p95": 17.923,
+          "p99": 18.655,
+          "max": 19.631,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0
+          },
+          "thermal": {
+            "nominal": 7
+          },
+          "supply": {
+            "AC_FULL": 7
+          },
+          "sampleUnixSec": [
+            1797012250.456,
+            1797012255.465,
+            1797012260.47,
+            1797012265.478,
+            1797012270.487,
+            1797012275.491,
+            1797012280.498
+          ],
+          "pmsetWarnings": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "edges": [
+            {
+              "focused": true,
+              "eye": [
+                -2.75,
+                3.85999965667725,
+                -2.15000009536743
+              ],
+              "direction": [
+                0.996735394001007,
+                -0.068970300257206,
+                -0.041973352432251
+              ],
+              "seat": "living_sofa",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            },
+            {
+              "focused": true,
+              "eye": [
+                -2.75,
+                3.85999965667725,
+                -2.15000009536743
+              ],
+              "direction": [
+                0.996735394001007,
+                -0.068970300257206,
+                -0.041973352432251
+              ],
+              "seat": "living_sofa",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            }
+          ],
+          "gpuTimer": "NOT_AVAILABLE",
+          "gate": true
+        },
+        {
+          "label": "g31_dynamic_home_porch",
+          "startUnix": 1797012284.18188,
+          "endUnix": 1797012315.37575,
+          "n": 1839,
+          "frameSeconds": 31.191704,
+          "fpsFromFrameSum": 58.95798446920373,
+          "fpsFromTimer": 58.95798446920373,
+          "p95": 18.829,
+          "p99": 23.994,
+          "max": 28.061,
+          "longFramesGt": {
+            "50": 0,
+            "100": 0
+          },
+          "thermal": {
+            "nominal": 2,
+            "fair": 4
+          },
+          "supply": {
+            "AC_FULL": 6
+          },
+          "sampleUnixSec": [
+            1797012285.52,
+            1797012290.523,
+            1797012295.515,
+            1797012300.53,
+            1797012305.538,
+            1797012310.548
+          ],
+          "pmsetWarnings": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "edges": [
+            {
+              "focused": true,
+              "eye": [
+                -6.43138885498047,
+                4.32094049453735,
+                -1.06352162361145
+              ],
+              "direction": [
+                -0.976573169231415,
+                -6.96509905306897e-10,
+                0.215185523033142
+              ],
+              "seat": "",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            },
+            {
+              "focused": true,
+              "eye": [
+                -6.48662090301514,
+                4.32094049453735,
+                1.49754178524017
+              ],
+              "direction": [
+                0.0192512627691031,
+                0.0,
+                0.999814689159393
+              ],
+              "seat": "",
+              "weather": "night",
+              "hearth": true,
+              "placedItems": 7,
+              "newItems": 3,
+              "enabledLights": 0,
+              "cap": 60
+            }
+          ],
+          "gpuTimer": "NOT_AVAILABLE",
+          "gate": true
+        }
+      ]
+    }
+  }
+}

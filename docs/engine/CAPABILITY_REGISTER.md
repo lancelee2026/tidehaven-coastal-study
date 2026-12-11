@@ -401,3 +401,5 @@ PERF-THERMAL-01 独立 L2 QA 锁定现行生产源码 `20a53fc`，确认 CORE �
 负责人批准 PERF-THERMAL-01 技术 PARTIAL 收口。OP-25 保持 P1 OPEN / DIAGNOSED_PARTIAL，继续登记等价 Release、可靠 GPU 帧时与长期热感。G31 复用 CORE-01 的物品、交易、行为和存档能力。[基线与验证](../../handoff/TE-G31_RESUME.md)
 
 G31 候选 170cacd 增量提供家具最终姿态、稳定实例、可移动坐席、私人生活交互与候选存档边界。12 项商品。fair 动态 P95 26.174 ms 超过门槛。独立 L3 QA 待外审。[开发证据](../../handoff/TE-G31_RESUME.md)
+
+G31 独立 QA（`170cacd` 零生产差异）验证真实交易、读书饮茶、Q/E 最终角碰撞、临时障碍后的提交重验、稳定 ID、坐姿安全 F5、跨进程 F9 与关闭候选时主档和备份保护。两碗自主使用、普通抚摸、站姿邀请与动态用品锚点撤销通过，新增自然抓挠/玩具到访保留 PARTIAL。fair 动态超线及 OP-25 保留。建议技术 PARTIAL 收口，产品与发行 HOLD。[G31 QA](../../handoff/TE-G31_RESUME.md)

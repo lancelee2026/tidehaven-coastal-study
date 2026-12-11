@@ -1,12 +1,12 @@
 {
   "task": "TE-G31",
-  "revision": "TE-G31-HOME-LIFE-DEV",
+  "revision": "TE-G31-HOME-LIFE-INDEPENDENT-L3-QA",
   "status": "PARTIAL",
-  "role": "development",
+  "role": "independent-qa",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
   "sourceCommit": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
-  "srcDiffLines": 1214,
+  "srcDiffLines": 0,
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
@@ -1401,11 +1401,11 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "independentQA": "PARTIAL",
     "DEV_GATE": "PARTIAL",
     "QA_LEVEL": "L3",
-    "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "QA_STATUS": "PARTIAL",
+    "ENGINEERING_GATE": "READY_TO_ADVANCE",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -2826,8 +2826,8 @@
       "WORKSPACE_GATE": "PASS",
       "DEV_GATE": "PARTIAL",
       "QA_LEVEL": "L3",
-      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
       "PRODUCT_GATE": "HOLD",
       "PRODUCTION_GATE": "HOLD"
     },
@@ -2977,6 +2977,28 @@
     "evidence": "handoff/evidence/g31/index.json",
     "requestedReview": "L3",
     "heat": "P1_OPEN_DIAGNOSED_PARTIAL",
-    "sourcePerformancePassedAfterCooling": true
+    "sourcePerformancePassedAfterCooling": true,
+    "independentQA": {
+      "productionSource": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "runtimeAndDevelopmentHead": "0308750fe46b4ec54df3df8319a1ca006a9e76fb",
+      "developmentPublic": "4c6116df43072c1b1136f20bca7b01c744892755",
+      "productionDeltaLines": 0,
+      "runsVerified": 22,
+      "gzipVerified": 65,
+      "independentRuntimeRuns": 10,
+      "evidence": "handoff/evidence/g31/independent/",
+      "fairDynamicP95Ms": 26.174,
+      "fairDynamic": "FAIL",
+      "newAutonomousScratchAndToyArrival": "NOT_COMPLETED",
+      "shortComparableAB": "NOT_RUN",
+      "recommendation": "TECHNICAL_PARTIAL_PENDING_EXTERNAL_REVIEW",
+      "workspace": {
+        "worktrees": 3,
+        "addedWorktrees": 0,
+        "rootGiB": 13.3,
+        "availableGiB": 48,
+        "runningGodotOrMonitor": 0
+      }
+    }
   }
 }

@@ -1,0 +1,436 @@
+{
+  "run": {
+    "boundedLifecycle": {
+      "iterations": 2,
+      "nodeDelta": 0,
+      "placedAfter": 5,
+      "placedBefore": 5,
+      "resourceDelta": 0
+    },
+    "checks": {
+      "aimMissDoesNotReclaimSelected": true,
+      "brokeNoDeduct": true,
+      "cannotBlockDoor": true,
+      "cannotPlaceUnderwater": true,
+      "duplicateUid": true,
+      "finalYawRejectsAndKeepsItem": true,
+      "fullReclaimLeavesTable": true,
+      "invalidOffer": true,
+      "invalidRotationLeavesTable": true,
+      "noFixedReclaim": true,
+      "rectangularYawChangesFit": true,
+      "registered_g31_cat_toy": true,
+      "registered_g31_oak_chair": true,
+      "registered_g31_porch_planter": true,
+      "registered_g31_scratch_board": true,
+      "registered_g31_side_table": true,
+      "registered_g31_tide_book": true,
+      "sideTableDoesNotStack": true,
+      "spawnFaultRollsBack": true,
+      "stableLifecycle_0": true,
+      "stableLifecycle_1": true,
+      "tradeFull": true,
+      "tradeGrantRollback": true,
+      "twelveOffers": true,
+      "unownedPlacement": true,
+      "unownedTable": true,
+      "validInstanceCount": true,
+      "validTable": true
+    },
+    "doorBoundary": "KEEP_PASSAGE_CLEAR",
+    "exitCode": 0,
+    "fixtureRelocations": [],
+    "footprints": [
+      {
+        "asset": "shared_cove_chair",
+        "halfExtents": [
+          0.365,
+          0.478,
+          0.335
+        ],
+        "item": "g31_oak_chair",
+        "surfaces": [
+          "floor",
+          "porch"
+        ]
+      },
+      {
+        "asset": "g31_side_table",
+        "halfExtents": [
+          0.36,
+          0.275,
+          0.205
+        ],
+        "item": "g31_side_table",
+        "surfaces": [
+          "floor",
+          "porch"
+        ]
+      },
+      {
+        "asset": "g31_tide_book",
+        "halfExtents": [
+          0.091,
+          0.014,
+          0.121
+        ],
+        "item": "g31_tide_book",
+        "surfaces": [
+          "tabletop",
+          "desk",
+          "shelf",
+          "floor"
+        ]
+      },
+      {
+        "asset": "g31_scratch_board",
+        "halfExtents": [
+          0.162,
+          0.174,
+          0.231
+        ],
+        "item": "g31_scratch_board",
+        "surfaces": [
+          "floor",
+          "porch"
+        ]
+      },
+      {
+        "asset": "g31_cat_toy",
+        "halfExtents": [
+          0.111,
+          0.061,
+          0.19
+        ],
+        "item": "g31_cat_toy",
+        "surfaces": [
+          "floor",
+          "porch"
+        ]
+      },
+      {
+        "asset": "g31_porch_planter",
+        "halfExtents": [
+          0.242,
+          0.235,
+          0.201
+        ],
+        "item": "g31_porch_planter",
+        "surfaces": [
+          "porch",
+          "terrain"
+        ]
+      }
+    ],
+    "manifest": {
+      "adapter": "Apple M4 (Apple9)",
+      "architecture": "arm64",
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/contract/slot.json",
+        "--g31-home-life",
+        "--g31-source",
+        "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+        "--g31-check",
+        "contract"
+      ],
+      "bike": true,
+      "bowls": 2,
+      "cameraPos": [
+        -5.04,
+        4.32,
+        -0.92
+      ],
+      "candidateOn": true,
+      "cap": 60,
+      "catClips": 51,
+      "catG30Active": true,
+      "cmdlineUserArgs": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated>/contract/slot.json",
+        "--g31-home-life",
+        "--g31-source",
+        "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+        "--g31-check",
+        "contract"
+      ],
+      "core": true,
+      "currentWorld": "<null>",
+      "debugBuild": true,
+      "driver": "metal",
+      "energyOptEnabled": true,
+      "g12SpaceEnabled": true,
+      "g20Coast": true,
+      "g22Boating": true,
+      "g23R01": true,
+      "g23Town": true,
+      "g24CoastLife": true,
+      "g25SeaLife": true,
+      "g26ReefHabitat": true,
+      "g27Dive": true,
+      "g28Wreck": true,
+      "g29Bicycle": true,
+      "g30Cat": true,
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "lightingEnergyOptEnabled": true,
+      "maxFpsCap": 60,
+      "method": "forward_plus",
+      "model": "Mac16,13",
+      "os": "macOS",
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "pid": 64001,
+      "playerPos": [
+        -5.04,
+        2.68,
+        -0.92
+      ],
+      "productionSourceSha": "170cacda7a5bbfb17d22ddb5b5e2e962fb57b631",
+      "quality": "medium",
+      "scale": 0.769999980926514,
+      "scalingMode": 2,
+      "screenRefreshHz": 60.0,
+      "seaArtA01": true,
+      "seaArtA02": true,
+      "seaArtA03": true,
+      "sessionIsIsolated": true,
+      "sessionPath": "<isolated>/contract/slot.json",
+      "sourceSha": "0308750fe46b4ec54df3df8319a1ca006a9e76fb",
+      "upsamplingEnabled": true,
+      "upsamplingScale": 0.77,
+      "version": "4.7.2-stable (official)",
+      "viewportScaling3dMode": 2,
+      "viewportScaling3dScale": 0.77,
+      "viewportSize": [
+        1920,
+        1080
+      ],
+      "vsync": 1,
+      "vsyncMode": 1,
+      "weather": "day",
+      "window": [
+        1920,
+        1080
+      ],
+      "world": "town",
+      "worldIdentity": {
+        "a02NodePresent": true,
+        "a03NodePresent": true,
+        "appCurrentWorld": "town",
+        "boatNodePresent": true,
+        "g20StreamPresent": true,
+        "g25NodePresent": true,
+        "g26NodePresent": true,
+        "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+        "oceanS2bPresent": true,
+        "reefWaterNodePresent": true,
+        "townNodePresent": true
+      }
+    },
+    "manifestErrors": [],
+    "mode": "contract",
+    "scene": "g31_home",
+    "stop": "",
+    "windows": [],
+    "yawFixture": [
+      "(-7.7, 4.0, 0.8)",
+      "OVERLAP_OR_CLIPPING:CottageWallColliders",
+      "OVERLAP_OR_CLIPPING:CottageWallColliders"
+    ]
+  },
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 64001,
+    "thermalAbortTriggered": null,
+    "sampleCount": 4,
+    "samples": [
+      {
+        "tSec": 0.045,
+        "unixSec": 1797014975.908,
+        "phase": "init",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00588,
+        "readWallSec": 0.045,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 4.5,
+        "deviceGpuBusy": {
+          "devicePct": 43,
+          "rendererPct": 42,
+          "tilerPct": 43
+        },
+        "systemPowerInApiW": 18.081,
+        "systemLoadApiW": 18.081,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.049,
+        "unixSec": 1797014980.912,
+        "phase": "cold_start",
+        "elapsedSinceSampleSec": 5.004,
+        "observerCpuSec": 0.01126,
+        "readWallSec": 0.044,
+        "godotCpuPct": 65.6,
+        "godotRssMiB": 521.5,
+        "deviceGpuBusy": {
+          "devicePct": 33,
+          "rendererPct": 29,
+          "tilerPct": 30
+        },
+        "systemPowerInApiW": 18.081,
+        "systemLoadApiW": 18.081,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 10.06,
+        "unixSec": 1797014985.922,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.011,
+        "observerCpuSec": 0.01855,
+        "readWallSec": 0.05,
+        "godotCpuPct": 59.4,
+        "godotRssMiB": 950.5,
+        "deviceGpuBusy": {
+          "devicePct": 93,
+          "rendererPct": 92,
+          "tilerPct": 92
+        },
+        "systemPowerInApiW": 18.081,
+        "systemLoadApiW": 18.081,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 15.069,
+        "unixSec": 1797014990.931,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.009,
+        "observerCpuSec": 0.02531,
+        "readWallSec": 0.054,
+        "godotCpuPct": 56.1,
+        "godotRssMiB": 930.0,
+        "deviceGpuBusy": {
+          "devicePct": 94,
+          "rendererPct": 93,
+          "tilerPct": 93
+        },
+        "systemPowerInApiW": 18.081,
+        "systemLoadApiW": 18.081,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 64001,
+    "gameBirth": "Sat Dec 12 02:49:35 2026",
+    "gameExit": 0,
+    "loggerPid": 64003,
+    "loggerExit": -15,
+    "stop": null
+  }
+}
