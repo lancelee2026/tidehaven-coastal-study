@@ -87,12 +87,12 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh \
 | G32-0 | PASS | 基线矩阵、clip 实况、双路线源缺陷实证、旧档 SHA |
 | G32-A | PASS | 三人 ID / 角色 / 模型 / 许可 / 旧任务不变；三点解析、接地 ≤0.06 m、门与路线同源 |
 | G32-B | PASS | 缩短停留切片三人各到达并离开 3 点，阻塞 0.0，不同步 |
-| G32-C | **PARTIAL** | 定稿复跑 R 输入未送达（`wetRequested=day`）；同源码早前一次 8/8 通过，两次均保留 |
+| G32-C | **PARTIAL** | 定稿复跑 R 输入未送达（`wetRequested=day`）；早前一次 8/8 通过发生在 `a9dd2e1`（非定稿 SHA）。两次之间 `weather`/`shelter` 相关行零改动（`git diff a9dd2e1 f6aa192 -- godot/scripts/resident_life.gd` 无命中），其余 +34/−22 属校验与上报 |
 | G32-D | PASS | 语境行、零位移、商店照常、关闭回原语义点；陈汐原任务选项保留 |
 | G32-E | PASS | v3 写读、新进程恢复、双候选关闭与仅日程关闭各自拒读拒写、主档 SHA 不变 |
 | G32-F | PASS | 三层有界、离返两次生命周期、转换 6+6、位移 0.0、家中 0 近层 |
 | 性能 | PASS（有界短窗） | 家内两窗 54.8 / 56.5 FPS，P95 20.282 / 20.235 ms；镇中 59.3 FPS，P95 18.916 ms |
-| WORKSPACE_GATE | PASS | 3 棵 Git 工作树（生产树 2.0 GiB，可用约 48 GiB），无残留 Godot / supervisor；公开过滤快照树 `.hs09-github-snapshot` 停在上轮 G31 QA `6f23a2d`，本轮未推送 |
+| WORKSPACE_GATE | PASS | 3 棵 Git 工作树（生产树 2.0 GiB，可用约 48 GiB），无残留 Godot / supervisor；公开过滤快照已推送至 `te-g31/home-life` @ `91cdd47`，匿名哈希 5 项 + 2 份证据全通过 |
 
 ### 性能两窗（定稿源码）
 
@@ -104,7 +104,9 @@ M4 16 GB、Godot 4.7.2 Debug、Forward+ Metal、1920×1080 Medium / FSR2 0.77（
 | 家内动态 | 31.12 | 56.5 | 20.235 / 22.412 / 91.936 | 实走 9.63 m / 4 航点，含一次 91.9 ms 长帧 |
 | 镇中走动 | 31.08 | 59.3 | 18.916 / 25.550 / 47.300 | 实走 13.72 m / 2 航点，三人 near，含一次真实对话 |
 
-阈值 FPS ≥45、P95 ≤23.012 ms。热态无法取证，不引用 G31 fair 结论。**热机复跑记录（保留，不掩盖）**：同一源码连续运行后家内动态窗曾为 47.0 FPS / P95 24.659 ms（超线），该次原始文件已被定稿窗口覆盖，数值如实登记，说明本机型短窗对机温敏感，与 OP-25 一致。
+阈值 FPS ≥45、P95 ≤23.012 ms。热态无法取证，不引用 G31 fair 结论。窗口标签沿 G22 惯例写作「雨夜」，引擎只有 `day/overcast/night`，实测 `weather=night`，无独立雨态。
+
+**热机复跑记录（保留，不掩盖）**：家内动态窗曾为 47.0 FPS / P95 24.659 ms（p99 26.193 / max 28.549，`distanceM=0.0`，即该窗玩家实际未移动）。该次运行=源码 `4f70437`、04:06:44 启动的 `perf_home`，其 `run.json` 已被 04:18–04:19 定稿窗口同名覆盖；**逐帧序列与 PID 不可复算**，仅存当日 04:10:03 终端摘要文字。数值如实登记，说明本机型短窗对机温敏感，与 OP-25 一致。
 
 ## 未完成 / 待外审
 
@@ -112,7 +114,16 @@ M4 16 GB、Godot 4.7.2 Debug、Forward+ Metal、1920×1080 Medium / FSR2 0.77（
 - 人工观感（居民日常生活自然度、雨避行为观感、远景停留）未签收，归 LIFE-ART。
 - 长时间热稳态、等价 Release、可靠 GPU 帧时继续归 PERF-THERMAL-01 / OP-25（P1 OPEN / DIAGNOSED_PARTIAL），本轮不重开。
 - 产品门与发行门 HOLD；未启动独立 QA、G33/G34、能效专项、ENV-ART、发行入口切换。
+- 早期运行证据仍有 26 份 `run.json` 留在 `/tmp/tidehaven-g32-*/`（含 weather 8/8 @ `a9dd2e1`、pid 75143、03:43:21；audit 两次含 `supervisor.json` 与 `host.json`），属临时目录，系统重启即失效。本轮 `evidence/g32/` 只归档定稿源码 `f6aa192` 的 12 条，早期通过记录**未进入索引**。
 
-公开过滤快照本轮**未更新、未推送**：G32 增量需先做许可过滤与匿名哈希核验，并在外审后由负责人决定是否公开。私有存档、试用猫媒体与本机日志一律留在本地许可区。
+## 公开快照（第一次许可过滤交接）
+
+- 公开仓 `github.com/lancelee2026/tidehaven-coastal-study`，既有分支 `te-g31/home-life`，基线 `6f23a2d`（G31 QA）。
+- 本轮提交 `91cdd470e8a0ec35dcca4dd855d3a02c4bcedf44`，29 文件 +2593/−183；生产源码增量 6 文件与 `f6aa192` 逐字节一致（匿名比对通过）。
+- 过滤：仅 `.gd` / `.json` / `.md` / 证据 `.gz`；无试用猫模型与媒体、无私有存档、无凭据、无缓存、无还原包。`.gitignore` 既有 `cat_domestic_tabby.glb` 规则未动。
+- 匿名核验：`resident_life.gd`、`TE-G32_RESUME.md`、`evidence/g32/index.json`、`life_runner.gd`、`CAPABILITY_REGISTER.md`、两份证据 `.gz`、`review.json` 的 SHA256 全部与本地一致。
+- 误推说明：首次推送误用 `HEAD:main`，在远端新建了一个同名分支；已确认远端默认分支为 `checkpoint/t01.6.2-pre-asset-library`，随即 `--delete main` 复原，未改写任何历史、未强推、未触碰既有分支标签。
+
+私有存档、试用猫媒体与本机日志始终留在本地许可区。
 
 [证据索引](evidence/g32/index.json)
