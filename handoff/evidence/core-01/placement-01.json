@@ -1,0 +1,140 @@
+{
+  "checks": {
+    "introSkippedOrAlreadySeen": true,
+    "loadedActualExchange": true,
+    "nativeSave": true,
+    "ownershipConservedOnPlacement": false,
+    "playerAtCottage": true,
+    "selectedCup": true
+  },
+  "input": "GODOT_INPUT_EVENTS",
+  "manifest": {
+    "bicyclePresent": true,
+    "bowlCount": 2,
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catBodyActive": true,
+    "catClipCount": 51,
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--core-01",
+      "--g10-qa-slot",
+      "<isolated-dir>/placement.json.slot",
+      "--qa-mode",
+      "placement",
+      "--qa-tag",
+      "placement-01",
+      "--out-dir",
+      "<isolated-dir>"
+    ],
+    "coreCatLife": true,
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "pid": 49008,
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "quality": "medium",
+    "renderingDriver": "metal",
+    "renderingMethod": "forward_plus",
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "<isolated-dir>/placement.json.slot",
+    "sourceSha": "c349715d2229bf06d00f6134f17002d16768979e",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "currentWorld": "town",
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "manifestErrors": [],
+  "mode": "placement",
+  "pass": false,
+  "placementRejectedAims": [
+    {
+      "aim": "(-6.25, 3.48, -4.61)",
+      "reason": "SURFACE_TOO_STEEP_OR_WALL"
+    },
+    {
+      "aim": "(-3.6, 3.1, -3.85)",
+      "reason": "SURFACE_TOO_STEEP_OR_WALL"
+    },
+    {
+      "aim": "(-3.42, 3.1, -3.78)",
+      "reason": "SURFACE_TOO_STEEP_OR_WALL"
+    }
+  ],
+  "restoredStartOffsetM": 0.0,
+  "slotInput": "Unmodified F5 from the preceding development run",
+  "exitLogSummary": [
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ]
+}

@@ -57,6 +57,8 @@ const SeaArtA03Script = preload("res://scripts/sea_art_a03.gd")
 var sea_art_a03: Node3D = null
 var g29_bicycle_enabled := false
 var g30_cat_enabled := false
+var core_cat_life_enabled := false
+var core_cat_bowls: Dictionary = {}
 var ocean_s2b_enabled := false
 var ocean_s2b_256 := false
 var ocean_s2b: Node = null
@@ -157,6 +159,7 @@ func clear_all() -> void:
 	hearth_light = null
 	sea_window_open = false
 	seating_spots.clear()
+	core_cat_bowls.clear()
 	outdoors_summary.clear()
 	door_nav_links.clear()
 	active_cat_anchors.clear()
@@ -1985,14 +1988,15 @@ func _build_cottage_navigation(bld_root: Node3D, def: Dictionary) -> void:
 		active_cat_anchors.append({"id": "cat_scratch_spot", "pos": [-2.05, fy, -1.42], "yaw": PI, "tags": ["indoor", "scratch_post"]})
 		active_cat_anchors.append({"id": "cat_bed_spot", "pos": [-5.85, fy, -3.15], "yaw": -0.65, "tags": ["indoor", "hearth", "bed"]})
 		_mount_g30_cat_props(nav_root, fy)
+		if core_cat_life_enabled:
+			active_cat_anchors.append({"id": "core_sofa_companion", "pos": [-3.85, fy, -2.65],
+				"tags": ["indoor", "companion"], "seatId": "living_sofa"})
 	active_cat_hazards = [
 		{"center": Vector3(-8.81, fy, -5.83), "radius": 0.72, "label": "hearth_firebox"},
 	]
 
 func _mount_g30_cat_props(parent_node: Node3D, fy: float) -> void:
 	var props_path := "res://assets/glb/cat_g30_props_local.glb"
-	if not (ResourceLoader.exists(props_path) or FileAccess.file_exists(props_path)):
-		return
 	var props_scene: Node3D = null
 	if ResourceLoader.exists(props_path):
 		var packed = ResourceLoader.load(props_path)
@@ -2003,7 +2007,7 @@ func _mount_g30_cat_props(parent_node: Node3D, fy: float) -> void:
 		var st := GLTFState.new()
 		if doc.append_from_buffer(FileAccess.get_file_as_bytes(props_path), "", st) == OK:
 			props_scene = doc.generate_scene(st)
-	if props_scene == null:
+	if props_scene == null and not core_cat_life_enabled:
 		return
 	var holder := Node3D.new()
 	holder.name = "G30CatCozyProps"
@@ -2014,6 +2018,8 @@ func _mount_g30_cat_props(parent_node: Node3D, fy: float) -> void:
 		"CatBed": {"pos": Vector3(-5.85, fy, -3.15), "yaw": -0.65},
 	}
 	for cname in placements.keys():
+		if props_scene == null:
+			break
 		var src_n := props_scene.find_child(cname, true, false)
 		if src_n is Node3D:
 			src_n.get_parent().remove_child(src_n)
@@ -2021,7 +2027,61 @@ func _mount_g30_cat_props(parent_node: Node3D, fy: float) -> void:
 			src_n.position = placements[cname]["pos"]
 			src_n.rotation = Vector3(0.0, float(placements[cname]["yaw"]), 0.0)
 			holder.add_child(src_n)
-	props_scene.queue_free()
+			if core_cat_life_enabled and cname == "CatBed":
+				# Calibrate the center cushion to the existing floor-supported sleep anchor.
+				src_n.scale.y = 0.65
+				src_n.position.y -= 0.075
+	if core_cat_life_enabled:
+		_mount_core_cat_bowls(holder, fy)
+	if props_scene != null:
+		props_scene.queue_free()
+
+
+func _mount_core_cat_bowls(holder: Node3D, floor_y: float) -> void:
+	var authored := holder.get_node_or_null("CatBowls")
+	for spec in [
+		["food", "Bowl_1", -7.63, 0.069, Color("#98754e")],
+		["water", "Bowl_2", -7.27, 0.060, Color("#6ab6da")],
+	]:
+		var kind: String = spec[0]
+		var at := Vector3(spec[2], floor_y, -1.04)
+		var bowl := authored.get_node_or_null(NodePath(spec[1])) as MeshInstance3D if authored != null else null
+		if bowl != null:
+			bowl.reparent(holder, false)
+			bowl.position = at
+		else:
+			_make_cat_bowl_mesh(holder, at + Vector3.UP * 0.019, 0.083, 0.038,
+				Color("#705a43") if kind == "food" else Color("#4f6c75"))
+			_make_cat_bowl_mesh(holder, at + Vector3.UP * 0.043, 0.080, 0.010,
+				Color("#dbc8ae") if kind == "food" else Color("#8ba8b8"))
+		var contents := _make_cat_bowl_mesh(holder, at + Vector3.UP * 0.036, spec[3],
+			0.016 if kind == "food" else 0.005, spec[4])
+		contents.name = "FoodPortion" if kind == "food" else "WaterSurface"
+		contents.visible = false
+		core_cat_bowls[kind] = contents
+		var approach := at + Vector3(0.0, 0.0, -0.34)
+		active_cat_anchors.append({"id": "core_cat_" + kind, "pos": [approach.x, approach.y, approach.z],
+			"yaw": PI, "tags": ["core_bowl"], "bowlKind": kind})
+	if authored != null:
+		authored.queue_free()
+
+
+func _make_cat_bowl_mesh(holder: Node3D, at: Vector3, radius: float, height: float, color: Color) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 20
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.85 if height > 0.01 else 0.2
+	var visual := MeshInstance3D.new()
+	visual.mesh = mesh
+	visual.material_override = material
+	visual.position = at
+	holder.add_child(visual)
+	return visual
+
 
 func _build_town_building_navigation(root: Node3D, def: Dictionary, instance_id: String) -> void:
 	var portal_x: float = def["region"]["portal"][0]

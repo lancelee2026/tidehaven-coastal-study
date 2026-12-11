@@ -1,11 +1,11 @@
 {
-  "task": "TE-OCEAN-ENERGY-01-S2-L3-QA",
-  "revision": "TE-OCEAN-ENERGY-01-S2-FINAL-INDEPENDENT-L3-QA-HANDOFF",
-  "status": "READY_TO_ADVANCE",
-  "role": "independent_l3_qa_s2_ocean_energy",
+  "task": "CORE-01",
+  "revision": "CORE-01-DEVELOPMENT-HANDOFF",
+  "status": "PARTIAL",
+  "role": "development",
   "productionGate": "HOLD",
-  "branch": "te-ocean-energy/s2b-ocean",
-  "sourceCommit": "18f0673549c76159bc0996bb7adc2266c89b1c71",
+  "branch": "te-core/core-01",
+  "sourceCommit": "20a53fcce00e10d151827db01f6b3890a81d4198",
   "srcDiffLines": 0,
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -15,10 +15,10 @@
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "23b902aa8cc3ceab246246892885551d9ff3df12",
+  "baselineLocal": "7b149de5743ce279783025b32532118f95a626c5",
   "baselineProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselinePublicSnapshot": "1dc3ab649d96c023b221284ffa2802f3c36a46cb",
-  "resume": "handoff/TE-OCEAN-ENERGY-01_RESUME.md",
+  "baselinePublicSnapshot": "6c6fe64876025d5c698045de837eef27c7a42c49",
+  "resume": "handoff/CORE-01_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -504,9 +504,9 @@
   "trackBSourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
-  "render": "M4 Metal Forward+, G12-A, Medium, FSR2 0.77, 1920x1080 (AC Power, lowpowermode=0)",
-  "playtestOptIn": "D=$(mktemp -d /tmp/g30.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g30-cat-companion --g10-qa-slot \"$D/slot.json\"",
-  "playtestFallback": "D=$(mktemp -d /tmp/g29.XXXXXX) && /Applications/Godot.app/Contents/MacOS/Godot --path \"/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20/godot\" --resolution 1920x1080 -- --world town --quality medium --upsampling fsr2-77 --g12-space --g20-coast --g22-boating --g23-town --g23-r01 --g24-coast-life --g25-sea-life --g26-reef-habitat --g27-dive-experience --g28-wreck-interior --sea-art-a01 --sea-art-a02 --sea-art-a03 --g29-bicycle-transit --g10-qa-slot \"$D/slot.json\"",
+  "render": "Godot 4.7.2 Forward+ Metal, Apple M4, Medium, 1920x1080 / 1478x832 FSR2 0.77, 60 cap VSync",
+  "playtestOptIn": "bash tools/godot/ocean_energy_s1/run_fullstack.sh",
+  "playtestFallback": "bash tools/godot/ocean_energy_s1/run_fullstack.sh -- --no-core-01",
   "teG30CatCompanion": {
     "devGate": "PASS",
     "ownerPlaytestStatus": "OWNER_PLAYTEST_ACCEPTED_FROZEN",
@@ -1401,7 +1401,20 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "PARTIAL"
+    "independentQA": "PARTIAL",
+    "DEV_GATE": "PARTIAL",
+    "QA_LEVEL": "L3",
+    "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "WORKSPACE_GATE": "PASS",
+    "CORE-01-A": "PARTIAL",
+    "CORE-01-B": "PASS",
+    "CORE-01-C": "PASS",
+    "CORE-01-D": "PASS_SCOPED",
+    "CORE-01-E": "PASS_SCOPED",
+    "CORE-01-F": "PASS_SCOPED"
   },
   "performance": {
     "street-walk": {
@@ -1439,11 +1452,11 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/screenshots/te-g23-v3-qa/01-seam-original.jpg",
-    "handoff/screenshots/te-g23-v3-qa/02-coastal-commute.jpg",
-    "handoff/screenshots/te-g23-v3-qa/03-saltwind-street.jpg",
-    "handoff/screenshots/te-g23-v3-qa/04-tide-station.jpg",
-    "handoff/screenshots/te-g23-v3-qa/05-rain-cottage.jpg"
+    "handoff/screenshots/core-01/01-intertidal-harvest.jpg",
+    "handoff/screenshots/core-01/02-boat-before-dive.jpg",
+    "handoff/screenshots/core-01/03-freedive-harvest.jpg",
+    "handoff/screenshots/core-01/04-saltwind-arrival.jpg",
+    "handoff/screenshots/core-01/05-grocery-exchange.jpg"
   ],
   "developmentLocalHead": "b529c75542ab0aec262e017118b27a00b94cf4c3",
   "developmentPublicSnapshot": "5205ecbf3656a819070bd80f81da17b8965c098b",
@@ -2683,5 +2696,42 @@
       }
     },
     "ledgerDoc": "docs/engine/TE-G30-ASSET-INTEGRATION.md"
+  },
+  "core01": {
+    "gates": {
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS"
+    },
+    "verification": {
+      "CORE-01-A": "PARTIAL",
+      "CORE-01-B": "PASS",
+      "CORE-01-C": "PASS",
+      "CORE-01-D": "PASS_SCOPED",
+      "CORE-01-E": "PASS_SCOPED",
+      "CORE-01-F": "PASS_SCOPED"
+    },
+    "independentQaPending": true,
+    "s2ClosedWithOwnerApproval": true,
+    "inputEvidence": "handoff/evidence/core-01/",
+    "publicBranch": "te-core/core-01",
+    "priorProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
+    "workspace": {
+      "productionTree": "HS09-TE-G20",
+      "sharedGitDirectory": "HS09-T01.6/.git",
+      "publicSnapshotTree": ".hs09-github-snapshot",
+      "uniqueArchive": "_ARCHIVE/historical-unique-20261209",
+      "trackedWorktrees": 3,
+      "newWorktrees": 0,
+      "cleanAtHandoff": true,
+      "freeDiskGiB": 49,
+      "workspaceGiBBaseline": 13.19,
+      "workspaceGiBAtEvidenceCommit": 13.29,
+      "runningGodotOrBlenderAtPreHandoff": false
+    }
   }
 }

@@ -524,3 +524,7 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh --runner "$RUNNER" -- --s2b-mo
 | **E04 自然动态路线** | 30 s | **59.57** | 16.60 | **20.655**（`<=33.3` **PASS**） | `60.85 ms` / `1` / **`0` / `0`** | 177 | 2,343.4 | 原生键鼠 `x=4.84→80.22 m`，[E04 JSON](evidence/te-ocean-energy-01/s2-l3-qa/e04_route_30s_qa.json) · [Host](evidence/te-ocean-energy-01/s2-l3-qa/e04_route_30s_qa_host.json) |
 
 - **历史长帧与未关闭项诚实保留**：保留 S2-B 开发版 E01 首分 `1041.537 ms` 记录、`RENDER-JITTER-01`（P0 间歇未复现）、`PERF-THERMAL-01`（无风扇长时热舒适度 P1 计划态，本轮未做全引擎深度热归因）、`ENG-12`（退出 `7 Texture RID`）、`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0 发行阻断）及全部 `OP-01..OP-25` 品质待办；负责人主观海洋 `8/10` 签收仍 `NOT_RUN`。独立 QA 至此完成并停止，等待研发总控外审与负责人裁决（未启动 `CORE-01`、`PERF-THERMAL-01` 或 G31）。
+
+## 14. 负责人决定（2026-12-11）
+
+S2 联合专项以技术 PARTIAL 收口，ENGINEERING_GATE=READY_TO_ADVANCE，产品和发行 HOLD。锁定源码与既有 L3 证据按第 13 节保留，承接阶段为 [CORE-01](CORE-01_RESUME.md)。保留旧报告中的历史裁决过程及验证限制。

@@ -29,6 +29,7 @@ FULL_FLAGS=(
   --sea-art-a03
   --g29-bicycle-transit
   --g30-cat-companion
+  --core-01
 )
 
 RUNNER_SCRIPT=""

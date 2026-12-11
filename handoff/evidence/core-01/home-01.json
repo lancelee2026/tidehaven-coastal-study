@@ -1,0 +1,234 @@
+{
+  "bowlUses": {
+    "food": 1,
+    "water": 1
+  },
+  "catStats": {
+    "anchorYawSnaps": 0,
+    "avoidanceTriggers": 0,
+    "blockedPathReplans": 0,
+    "chirpsPlayed": 1,
+    "distanceWalkedM": 2.648,
+    "eatDrinksPlayed": 2,
+    "groomsPlayed": 0,
+    "homecomingsTriggered": 0,
+    "lateralSlideRejects": 0,
+    "pathRequests": 3,
+    "petAccepted": 0,
+    "petAttempts": 0,
+    "petRejected": 0,
+    "scratchesPlayed": 0,
+    "stateTransitions": 13,
+    "stretchesPlayed": 0,
+    "stuckRecoveries": 0,
+    "turnMidClipSwitches": 0,
+    "turnsInPlace": 5,
+    "visitedAnchors": {
+      "core_cat_food": 1,
+      "core_cat_water": 1,
+      "living_rug_center": 2
+    },
+    "visitedStates": {
+      "approach": 1,
+      "idle": 3,
+      "lie_down": 2,
+      "rest": 1,
+      "roam": 2,
+      "sit": 1,
+      "sleep": 1,
+      "stand_up": 2
+    }
+  },
+  "catTrace": [
+    {
+      "anchor": "living_rug_center",
+      "position": "(-5.15, 2.68, -2.25)",
+      "state": "sit"
+    },
+    {
+      "anchor": "living_rug_center",
+      "position": "(-5.15, 2.68, -2.25)",
+      "state": "stand_up"
+    },
+    {
+      "anchor": "living_rug_center",
+      "position": "(-5.15, 2.68, -2.25)",
+      "state": "roam"
+    },
+    {
+      "anchor": "core_cat_food",
+      "position": "(-7.5271, 2.68, -1.416098)",
+      "state": "idle"
+    },
+    {
+      "anchor": "core_cat_food",
+      "position": "(-7.5271, 2.68, -1.416098)",
+      "state": "roam"
+    },
+    {
+      "anchor": "core_cat_water",
+      "position": "(-7.379666, 2.68, -1.395398)",
+      "state": "idle"
+    },
+    {
+      "anchor": "core_cat_water",
+      "position": "(-7.379666, 2.68, -1.395398)",
+      "state": "lie_down"
+    },
+    {
+      "anchor": "core_cat_water",
+      "position": "(-7.379666, 2.68, -1.395398)",
+      "state": "sleep"
+    },
+    {
+      "anchor": "core_cat_water",
+      "position": "(-7.379666, 2.68, -1.395398)",
+      "state": "stand_up"
+    },
+    {
+      "anchor": "core_cat_water",
+      "position": "(-7.379666, 2.68, -1.395398)",
+      "state": "rest"
+    }
+  ],
+  "checks": {
+    "adjacentSofaCompany": false,
+    "bowlsEmpty": true,
+    "introSkippedOrAlreadySeen": true,
+    "newBowlFieldSaved": false,
+    "playerFilledFood": true,
+    "playerFilledWater": true,
+    "repeatFillHasNoCost": true,
+    "satOnSofa": true,
+    "stoodUpSafely": false,
+    "usedFoodAutonomously": true,
+    "usedWaterAutonomously": true,
+    "walkToBowls": true,
+    "walkToSofa": true
+  },
+  "input": "GODOT_INPUT_EVENTS",
+  "lastWalkBlock": {
+    "player": "(-2.75, 2.71, -2.15)",
+    "target": [
+      -7.15,
+      -1.85
+    ]
+  },
+  "manifest": {
+    "bicyclePresent": true,
+    "bowlCount": 2,
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catBodyActive": true,
+    "catClipCount": 51,
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--core-01",
+      "--g10-qa-slot",
+      "<isolated-dir>/home.json",
+      "--qa-mode",
+      "home",
+      "--qa-tag",
+      "home-01",
+      "--out-dir",
+      "<isolated-dir>"
+    ],
+    "coreCatLife": true,
+    "currentWorld": "<null>",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "pid": 45607,
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "quality": "medium",
+    "renderingDriver": "metal",
+    "renderingMethod": "forward_plus",
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "<isolated-dir>/home.json",
+    "sourceSha": "315d04214712ded4fdae269194789d82b11b2107",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "currentWorld": "town",
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "manifestErrors": [],
+  "mode": "home",
+  "observed": {},
+  "pass": false,
+  "savedCat": {},
+  "start": "(-5.03, 2.68, -0.92)",
+  "exitLogSummary": [
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+    "WARNING: 7 RIDs of type \"Texture\" were leaked."
+  ]
+}

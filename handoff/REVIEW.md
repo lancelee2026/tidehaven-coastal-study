@@ -1,3 +1,17 @@
+# CORE-01 · 开发候选交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+源码 `20a53fcce00e10d151827db01f6b3890a81d4198`，开发分支 `te-core/core-01`。S2 已按负责人决定以技术 PARTIAL 收口。CORE-01 开发自测以 Godot 键鼠输入和实际隔离档串联。
+
+- 家中可以添粮添水，猫各自主用过一次。已验证猫主动求陪伴及轻叫。沙发路径曾看到猫到达邻位，现有证据还未覆盖就坐后稳定接受抚摸及退出。
+- 小屋出门实采海螺、潜捕活扇贝、回同一艇返泊，再骑同一辆自行车往返盐风街。海螺换得陶杯。已在餐桌通过 I/E 摆放陶杯碟。Z 回收后可再次摆放，杯的所有权保持一份。同一实际生活档另起进程 F9 恢复摆放、资源和居民事实。
+- 林岚与杂货铺可选对话已实际触发。新旧档分进程读取，雨夜与骑行短性能均达到对应门槛。
+
+[试玩、回退与 A–F 结果](CORE-01_RESUME.md) · [测量和事件](evidence/core-01/) · [五张实拍](screenshots/core-01/)。待研发总控外审后决定独立 QA。
+
+---
+
 # TE-OCEAN-ENERGY-01 · S2 最终联合独立 L3 QA 交接（S2-A / S2-B / S2-B-R01 · 零生产改码验证 `18f06735`）
 
 **`DEV_GATE: PASS（继承开发锁定源码 18f06735）` · `QA_LEVEL: L3` · `QA_STATUS: PARTIAL_PASS（QA-0/A/B/C 全部技术门禁通过，零 P0/当前阻断 P1，保留既定技术边界与历史开放项）` · `ENGINEERING_GATE: READY_TO_ADVANCE（建议技术 PARTIAL 收口并交还 CORE-01 主线）` · `PRODUCT_GATE: HOLD` · `PRODUCTION_GATE: HOLD` · `WORKSPACE_GATE: PASS` · 独立 QA 完成并停止，等待 ChatGPT 研发总控外审与负责人 Lance 裁决（严禁自动启动 CORE-01、PERF-THERMAL-01、G31 或切换默认世界）**

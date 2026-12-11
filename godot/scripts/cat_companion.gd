@@ -36,6 +36,19 @@ var _pending_duration := -1.0
 var _lying_available := false
 var _audio_paused := false
 var g30_enabled := false
+var core_life_enabled := false
+var bowl_portions := {"food": false, "water": false}
+var _feeding_kind := ""
+var _core_social_timer := 0.0
+var _company_cooldown := 0.0
+var _company_mode := ""
+var _company_anchor: Dictionary = {}
+var _company_arrived := false
+var _company_waiting := false
+var _company_starts := 0
+var _company_visits := 0
+var _company_exits := 0
+var _bowl_uses := {"food": 0, "water": 0}
 var g30_sleep_asset_status: String = "DISABLED"
 var _mature_body_active := false
 var _belly_lying_available := false
@@ -674,6 +687,11 @@ func _enter_state(next: String, duration_override: float = -1.0, restoring: bool
 				_play_anim("idle", 1.0, 0.26, _mature_body_active)
 		"sit":
 			_play_anim("sit", 1.0, 0.26, _mature_body_active)
+			if _company_arrived and not _company_waiting:
+				_company_waiting = true
+				_company_visits += 1
+				if _company_mode == "standing":
+					_play_chirp_if_ready()
 		"rest":
 			if _mature_body_active:
 				_play_anim(_lie_key("loop"), 1.0, 0.24, true)
@@ -746,6 +764,7 @@ func _begin_nav_to_anchor(anchor: Dictionary, mode_state: String) -> bool:
 	if _is_hazard_pos(tp):
 		return false
 	target_anchor = anchor
+	nav_agent.target_desired_distance = 0.12 if anchor.has("bowlKind") else 0.24
 	nav_agent.target_position = tp
 	stats["pathRequests"] += 1
 	_enter_state(mode_state)
@@ -808,6 +827,135 @@ func pet_focus() -> Vector3:
 	return global_position + Vector3.UP * (0.075 if _is_lying() else 0.22)
 
 
+func find_bowl_target(eye: Vector3, direction: Vector3) -> String:
+	if not core_life_enabled or player_ref.is_seated:
+		return ""
+	var best_kind := ""
+	var best_dot := 0.97
+	for kind in world_loader_ref.core_cat_bowls:
+		var bowl: MeshInstance3D = world_loader_ref.core_cat_bowls[kind]
+		var to_bowl := bowl.global_position - eye
+		var facing := to_bowl.normalized().dot(direction)
+		if to_bowl.length() <= 2.15 and facing > best_dot and _core_clear_view(eye, bowl.global_position):
+			best_kind = kind
+			best_dot = facing
+	return best_kind
+
+
+func bowl_prompt(kind: String) -> String:
+	if bowl_portions[kind]:
+		return "[E] 食碗（有粮）" if kind == "food" else "[E] 水碗（有水）"
+	return "[E] 添猫粮（食碗空）" if kind == "food" else "[E] 倒清水（水碗空）"
+
+
+func refill_bowl(kind: String) -> String:
+	if bowl_portions[kind]:
+		return "食碗里还有粮" if kind == "food" else "水碗里还有水"
+	_set_bowl_portion(kind, true)
+	_eat_drink_cooldown = minf(_eat_drink_cooldown, 3.0)
+	return "给猫咪添好了粮" if kind == "food" else "给猫咪倒好了清水"
+
+
+func _set_bowl_portion(kind: String, present: bool) -> void:
+	bowl_portions[kind] = present
+	var visual: MeshInstance3D = world_loader_ref.core_cat_bowls.get(kind)
+	if is_instance_valid(visual):
+		visual.visible = present
+
+
+func pet_prompt() -> String:
+	if _company_waiting:
+		return "[E] 轻抚身边的猫咪" if _company_mode == "seat" else "[E] 回应猫咪的亲近"
+	return "[E] 轻抚海边狸花猫"
+
+
+func _core_clear_view(from: Vector3, to: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1, [get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _core_update_company(delta: float) -> void:
+	_core_social_timer += delta
+	if _core_social_timer < 0.25:
+		return
+	_company_cooldown = maxf(0.0, _company_cooldown - _core_social_timer)
+	_core_social_timer = 0.0
+	if not is_instance_valid(player_ref):
+		return
+	var eye: Vector3 = player_ref.camera.global_position
+	var seated: bool = player_ref.is_seated
+	if not _company_mode.is_empty():
+		var expected_seat := str(_company_anchor.get("seatId", ""))
+		var at: Vector3 = Vector3(_company_anchor.pos[0], _company_anchor.pos[1], _company_anchor.pos[2])
+		var still_available := (
+			str(player_ref.active_seat.get("id", "")) == expected_seat
+			and eye.distance_to(at) < 2.55
+			and _core_clear_view(eye, at + Vector3.UP * 0.20)
+		)
+		var expected_states := ["lie_down", "sit"] if _company_arrived else ["stand_up", "approach"]
+		if not still_available or state not in expected_states:
+			if not _company_waiting and state in ["stand_up", "approach"]:
+				_enter_state("idle", 3.0)
+			_end_core_company()
+		return
+	if _company_cooldown > 0.0 or state not in ["idle", "sit"] or not _living_action.is_empty() or _posture_pet_playing:
+		return
+	if player_ref.water_mode != player_ref.WaterMode.LAND or player_ref.boat_riding or player_ref.bike_riding:
+		return
+	if eye.distance_to(pet_focus()) > (6.0 if seated else 4.6):
+		return
+	if not seated and not _core_clear_view(eye, pet_focus()):
+		return
+	var chosen: Dictionary = {}
+	var nearest := 2.05
+	for anchor in anchors:
+		if seated:
+			if str(anchor.get("seatId", "")) != str(player_ref.active_seat.get("id", "")):
+				continue
+		elif "indoor" not in anchor.tags or anchor.has("seatId") or anchor.has("bowlKind") or "bed" in anchor.tags:
+			continue
+		var goal := Vector3(anchor.pos[0], anchor.pos[1], anchor.pos[2])
+		var goal_focus := goal + Vector3.UP * 0.22
+		var distance := eye.distance_to(goal_focus)
+		if distance < nearest and distance > 1.2 and _core_clear_view(eye, goal_focus) and can_reach_position(goal):
+			chosen = anchor
+			nearest = distance
+	if chosen.is_empty():
+		_company_cooldown = 4.0
+		return
+	var target := chosen.duplicate()
+	target["tags"] = ["core_company"]
+	target["yaw"] = atan2(float(target.pos[0]) - eye.x, float(target.pos[2]) - eye.z)
+	if _begin_nav_to_anchor(target, "approach"):
+		_company_mode = "seat" if seated else "standing"
+		_company_anchor = target
+		_company_cooldown = 32.0
+		_company_starts += 1
+
+
+func _end_core_company() -> void:
+	if not _company_mode.is_empty():
+		_company_exits += 1
+	_company_mode = ""
+	_company_anchor = {}
+	_company_arrived = false
+	_company_waiting = false
+
+
+func _start_core_feeding() -> bool:
+	if not _mature_body_active or _eat_drink_cooldown > 0.0:
+		return false
+	for anchor in anchors:
+		var kind := str(anchor.get("bowlKind", ""))
+		if not bowl_portions.get(kind, false):
+			continue
+		var at := Vector3(anchor.pos[0], anchor.pos[1], anchor.pos[2])
+		if can_reach_position(at) and _begin_nav_to_anchor(anchor, "roam"):
+			_eat_drink_cooldown = 10.0 # Bound retries if a path becomes blocked.
+			return true
+	return false
+
+
 func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: bool = true) -> Dictionary:
 	stats["petAttempts"] += 1
 	var beh: Dictionary = archetype.get("behavior", {})
@@ -834,6 +982,9 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 			if hit_d < dist - 0.14:
 				stats["petRejected"] += 1
 				return {"accepted": false, "reason": "OCCLUDED", "blocker": str(occ_hit["collider"].name), "message": "隔着墙壁或家具无法轻抚，绕到正面再试试"}
+	if core_life_enabled and (_living_action.begins_with("eat_") or (state == "roam" and target_anchor.has("bowlKind"))):
+		stats["petRejected"] += 1
+		return {"accepted": false, "reason": "USING_BOWL", "message": "猫咪正去用碗，等它一下"}
 	if state in ["lie_down", "stand_up"]:
 		stats["petRejected"] += 1
 		return {"accepted": false, "reason": "CHANGING_POSTURE", "message": "猫咪在换姿势，等它一下"}
@@ -846,6 +997,8 @@ func try_pet(player_eye: Vector3, player_look_dir: Vector3, allow_sleep_ignore: 
 		return {"accepted": false, "reason": "SLEEPING_IGNORED", "message": "猫咪还在安静地睡着"}
 
 	# Accepted gentle petting reaction!
+	if _company_waiting:
+		_end_core_company()
 	stats["petAccepted"] += 1
 	pet_cooldown = float(beh.get("petCooldownSec", 3.2))
 	if not _audio_paused and purr_audio.stream != null and not purr_audio.playing:
@@ -895,6 +1048,8 @@ func _physics_process(delta: float) -> void:
 	_eat_drink_cooldown = max(0.0, _eat_drink_cooldown - delta)
 	_scratch_cooldown = max(0.0, _scratch_cooldown - delta)
 	state_timer += delta
+	if core_life_enabled:
+		_core_update_company(delta)
 
 	# Distance LOD throttling for non-moving AI decisions
 	var dist_to_player = 3.0
@@ -943,7 +1098,13 @@ func _physics_process(delta: float) -> void:
 				_living_action = "eat_loop"
 				_living_loop_timer = 0.0
 				_living_loop_duration = rng.randf_range(5.0, 8.5)
-				var eat_clip := "eat" if rng.randf() < 0.55 else "drink"
+				var eat_clip: String
+				if core_life_enabled:
+					eat_clip = "eat" if _feeding_kind == "food" else "drink"
+					_set_bowl_portion(_feeding_kind, false)
+					_bowl_uses[_feeding_kind] += 1
+				else:
+					eat_clip = "eat" if rng.randf() < 0.55 else "drink"
 				_play_anim(eat_clip, 1.0, 0.18, false, true)
 			return
 		elif _living_action == "eat_loop":
@@ -1004,7 +1165,7 @@ func _physics_process(delta: float) -> void:
 						return
 
 	# Check if player sat down nearby -> match generic semantic seat tags (ZERO hardcoded furniture IDs!)
-	if state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated and dist_to_player < 5.0:
+	if not core_life_enabled and state in ["idle", "sit"] and roam_cooldown <= 0.0 and player_ref != null and is_instance_valid(player_ref) and player_ref.is_seated and dist_to_player < 5.0:
 		companion_check_timer += delta
 		if companion_check_timer > 3.5:
 			companion_check_timer = 0.0
@@ -1162,10 +1323,17 @@ func _tick_mature_turn(delta: float) -> void:
 			_complete_anchor_arrival(pact)
 
 func _complete_anchor_arrival(action_kind: String) -> void:
-	if action_kind == "bowl" and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
+	var bowl_kind := str(target_anchor.get("bowlKind", ""))
+	if action_kind == "company" and not _company_mode.is_empty():
+		_company_arrived = true
+		_enter_state("sit", 9.0)
+		return
+	var core_bowl_ready: bool = action_kind == "core_bowl" and bowl_portions.get(bowl_kind, false)
+	if (core_bowl_ready or (action_kind == "bowl" and not core_life_enabled and _eat_drink_cooldown <= 0.0)) and not _resolve_anim_name("eat_start").is_empty():
 		_enter_state("idle", 14.0)
 		_living_action = "eat_start"
-		_eat_drink_cooldown = float(archetype.get("behavior", {}).get("eatDrinkCooldownSec", 55.0))
+		_feeding_kind = bowl_kind
+		_eat_drink_cooldown = 11.0 if core_life_enabled else float(archetype.get("behavior", {}).get("eatDrinkCooldownSec", 55.0))
 		stats["eatDrinksPlayed"] = int(stats.get("eatDrinksPlayed", 0)) + 1
 		_play_anim("eat_start", 1.0, 0.20, false, true)
 		return
@@ -1293,14 +1461,18 @@ func _tick_mature_locomotion(delta: float) -> void:
 			stats["visitedAnchors"][last_anchor_id] = int(stats["visitedAnchors"].get(last_anchor_id, 0)) + 1
 		roam_cooldown = float(archetype.get("behavior", {}).get("roamCooldownSec", 6.0))
 		var action_kind := "arrive_post"
-		if ("bowl" in arrived_tags) and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
+		if "core_bowl" in arrived_tags and dist_goal < 0.28:
+			action_kind = "core_bowl"
+		elif "core_company" in arrived_tags:
+			action_kind = "company"
+		elif not core_life_enabled and ("bowl" in arrived_tags) and _eat_drink_cooldown <= 0.0 and not _resolve_anim_name("eat_start").is_empty():
 			action_kind = "bowl"
 		elif ("scratch_post" in arrived_tags) and _scratch_cooldown <= 0.0 and not _resolve_anim_name("scratch_vert").is_empty():
 			action_kind = "scratch"
 		elif "bed" in arrived_tags:
 			action_kind = "bed"
 		# Natural orientation alignment before prop interaction (ZERO direct rotation.y snap!)
-		if action_kind in ["bowl", "scratch", "bed"] and target_anchor.has("yaw"):
+		if action_kind in ["bowl", "core_bowl", "scratch", "bed", "company"] and target_anchor.has("yaw"):
 			var desired_yaw := float(target_anchor.get("yaw", rotation.y))
 			if absf(wrapf(desired_yaw - rotation.y, -PI, PI)) > 0.20:
 				_begin_mature_turn(desired_yaw, action_kind)
@@ -1675,10 +1847,12 @@ func _choose_next_autonomous_state() -> void:
 	if state == "sleep":
 		_enter_state("rest" if roll < 0.45 else "idle")
 		return
+	if core_life_enabled and _start_core_feeding():
+		return
 	if roam_cooldown <= 0.0 and roll < 0.58:
 		var weather = world_loader_ref.lighting.current_weather if (world_loader_ref != null and world_loader_ref.lighting != null) else "day"
 		var pref = ""
-		if _mature_body_active and _eat_drink_cooldown <= 0.0 and rng.randf() < 0.22:
+		if not core_life_enabled and _mature_body_active and _eat_drink_cooldown <= 0.0 and rng.randf() < 0.22:
 			pref = "bowl"
 		elif _mature_body_active and _scratch_cooldown <= 0.0 and rng.randf() < 0.18:
 			pref = "scratch_post"
@@ -1702,7 +1876,7 @@ func _choose_next_autonomous_state() -> void:
 		_enter_state("idle")
 
 func serialize() -> Dictionary:
-	return {
+	var data := {
 		"catId": cat_id,
 		"archetypeId": str(archetype.get("archetypeId", "domestic_tabby_cat")),
 		"worldScope": world_scope,
@@ -1713,12 +1887,23 @@ func serialize() -> Dictionary:
 		"lastAnchorId": last_anchor_id,
 		"petAcceptedCount": int(stats["petAccepted"]),
 	}
+	if core_life_enabled:
+		data["bowlPortions"] = bowl_portions.duplicate()
+	return data
 
 func deserialize(d: Dictionary) -> bool:
 	if d.is_empty():
 		return false
 	if str(d.get("worldScope", "")) != world_scope:
 		return false
+	if core_life_enabled:
+		var saved: Variant = d.get("bowlPortions", {})
+		for kind in bowl_portions:
+			var portion: Variant = saved.get(kind) if saved is Dictionary else null
+			_set_bowl_portion(kind, portion is bool and portion)
+		_end_core_company()
+		_company_cooldown = 8.0
+		_feeding_kind = ""
 	var p_arr = d.get("pos", null)
 	if p_arr is Array and p_arr.size() == 3:
 		var cand = Vector3(float(p_arr[0]), float(p_arr[1]), float(p_arr[2]))

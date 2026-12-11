@@ -189,6 +189,7 @@ func _ready() -> void:
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
 	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
 	worlds.g30_cat_enabled = worlds.g29_bicycle_enabled and args.has("--g30-cat-companion")
+	worlds.core_cat_life_enabled = worlds.g30_cat_enabled and args.has("--core-01") and not args.has("--no-core-01")
 	worlds.ocean_s2b_enabled = worlds.sea_art_a03_enabled and not args.has("--no-ocean-s2b")
 	worlds.ocean_s2b_256 = args.has("--ocean-s2b-256")
 	lighting.set_sea_art_a01_enabled(worlds.sea_art_a01_enabled)
@@ -344,6 +345,7 @@ func mount_cat_for_current_world() -> void:
 	var cat = CatCompanionScene.instantiate()
 	cat.name = "CatCompanion_" + current_world
 	cat.g30_enabled = worlds.g30_cat_enabled
+	cat.core_life_enabled = worlds.core_cat_life_enabled and current_world in ["cottage", "town"]
 	add_child(cat)
 	var arch_path := "res://assets/data/cat_archetype_g30.json" if worlds.g30_cat_enabled else CatCompanion.ARCHETYPE_DEFAULT_PATH
 	cat.configure("cottage" if current_world == "town" else current_world, worlds.active_cat_anchors, worlds.active_cat_hazards, worlds, player, arch_path)
@@ -819,9 +821,13 @@ func _update_contextual_crosshair_and_preview() -> void:
 			life_ui.set_prompt("「%s」%s · [G] 移动 · [Q] 旋转" % [lbl, own_hint])
 		return
 	if cat_companion != null and is_instance_valid(cat_companion):
+		var bowl: String = cat_companion.find_bowl_target(ray["origin"], ray["dir"])
+		if not bowl.is_empty():
+			life_ui.set_prompt(cat_companion.bowl_prompt(bowl))
+			return
 		var to_c = cat_companion.pet_focus() - ray["origin"]
 		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
-			life_ui.set_prompt("[E] 轻抚海边狸花猫")
+			life_ui.set_prompt(cat_companion.pet_prompt())
 			return
 	life_ui.set_prompt("")
 
@@ -1644,6 +1650,12 @@ func _action_contextual_interact() -> void:
 		return
 	# 5. Close unobstructed cat petting
 	if cat_companion != null and is_instance_valid(cat_companion):
+		var bowl: String = cat_companion.find_bowl_target(ray["origin"], ray["dir"])
+		if not bowl.is_empty():
+			var bowl_message: String = cat_companion.refill_bowl(bowl)
+			_set_status(bowl_message)
+			if life_ui != null: life_ui.show_toast(bowl_message)
+			return
 		var to_c = cat_companion.pet_focus() - ray["origin"]
 		if to_c.length() <= 2.10 and ray["dir"].normalized().dot(to_c.normalized()) >= 0.58:
 			var pres = cat_companion.try_pet(ray["origin"], ray["dir"])
