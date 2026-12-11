@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "v2",
+  "intervalSec": 5.0,
+  "thermalAbortTriggered": null,
+  "note": "systemPowerInApiW / systemLoadApiW / batteryPowerSignedApiW are macOS AppleSmartBattery OS API readings (NOT an external wall wattmeter and NOT game-exclusive wattage). AC charging and battery discharge are separated via powerMode and batteryChargeApiW/batteryDischargeApiW; unsigned 64-bit negatives are decoded as signed i64 and >200W outliers are filtered. SoC/ambient temperatures and GPU frame time are NOT_AVAILABLE without sudo/Metal timer.",
+  "sampleCount": 2,
+  "samples": [
+    {
+      "tSec": 0.0,
+      "phase": "init",
+      "godotCpuPct": 0.0,
+      "godotRssMiB": 35.5,
+      "systemPowerInApiW": 34.204,
+      "systemLoadApiW": 36.134,
+      "batteryPowerSignedApiW": -1.93,
+      "batteryChargeApiW": 0.0,
+      "batteryDischargeApiW": 1.93,
+      "powerMode": "AC_CHARGING",
+      "batteryCapacityPct": 100,
+      "outliersFiltered": [],
+      "thermalState": "nominal",
+      "thermalStateRaw": 0,
+      "pmsetThermWarn": false
+    },
+    {
+      "tSec": 5.1,
+      "phase": "init",
+      "godotCpuPct": 56.8,
+      "godotRssMiB": 690.0,
+      "systemPowerInApiW": 34.204,
+      "systemLoadApiW": 36.134,
+      "batteryPowerSignedApiW": -1.93,
+      "batteryChargeApiW": 0.0,
+      "batteryDischargeApiW": 1.93,
+      "powerMode": "AC_CHARGING",
+      "batteryCapacityPct": 100,
+      "outliersFiltered": [],
+      "thermalState": "nominal",
+      "thermalStateRaw": 0,
+      "pmsetThermWarn": false
+    }
+  ],
+  "godotPidFromPairedRuntimeManifest": 51392
+}

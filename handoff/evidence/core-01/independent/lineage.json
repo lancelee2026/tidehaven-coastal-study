@@ -1,0 +1,262 @@
+{
+  "production": "20a53fcce00e10d151827db01f6b3890a81d4198",
+  "developmentLocalHead": "1fc3e27193c14e14d4b0146a858b6cf9392e8a41",
+  "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
+  "priorS2QAPublicSnapshot": "6c6fe64876025d5c698045de837eef27c7a42c49",
+  "preCoreProductionDiff": [
+    {
+      "path": "godot/scripts/cat_companion.gd",
+      "added": 193,
+      "removed": 8
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "added": 13,
+      "removed": 1
+    },
+    {
+      "path": "godot/scripts/world_loader.gd",
+      "added": 64,
+      "removed": 4
+    }
+  ],
+  "developmentHeadProductionDiff": [],
+  "developmentPublicChangedSourceFilesMatch": true,
+  "sourceShaSemantics": "Historical manifest.sourceSha is the checked-out runtime HEAD. Compare godot/ with the production commit before inheriting individual checks.",
+  "originalChecksAndStatusMatchPublished": true,
+  "evidence": {
+    "company-01-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "company-01.json",
+      "publicEvidenceSha256": "b4d7157ea89dad14539af805ef74e5c950b29fe58e1203f9eca7f825ebd96374",
+      "originalHash": "0d90680f17ff0bf0c6eee387651eba2f437dddfbe902a10b2ea87ef6e6ced59b"
+    },
+    "company-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "a484de1da3e06276fefb12b0a79616179dbf1a7f",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 48614,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "fe922ab516e406d68061ba5d724442eb425b852b3c90798500245d0d0d354736",
+      "originalHash": "6bab65b1a4f3e433f0a8a9676dfd77ce5b08e189f22c6cc996082af8d9f22615"
+    },
+    "home-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "315d04214712ded4fdae269194789d82b11b2107",
+      "productionDiff": [
+        {
+          "path": "godot/scripts/cat_companion.gd",
+          "added": 21,
+          "removed": 9
+        }
+      ],
+      "runtimePass": false,
+      "runtimePid": 45607,
+      "inheritance": "REVIEW_SLICE_PRODUCTION_CHANGED",
+      "publicEvidenceSha256": "b2a320d7842e3a0215006f65efc578cdb06f9e7f69fac670795ec4e842468fa3",
+      "originalHash": "d1fca93a6d0857724bdd11897c4d8f34f0adb5aeb3b3bff27a79080a32b4091d"
+    },
+    "home-02-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "home-02.json",
+      "publicEvidenceSha256": "93e53925558e4345cec0fea112426b4d178b1f93ec0d5ac2c2c60d4e4edf1931",
+      "originalHash": "3b3d1f66198a4c2757d72522c73e71e1132652c092799bcea42a468cf7291245"
+    },
+    "home-02.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "b163f1dd4b88acd67bdb5f77a7faaf1f70da4b2c",
+      "productionDiff": [
+        {
+          "path": "godot/scripts/cat_companion.gd",
+          "added": 17,
+          "removed": 7
+        }
+      ],
+      "runtimePass": false,
+      "runtimePid": 46093,
+      "inheritance": "REVIEW_SLICE_PRODUCTION_CHANGED",
+      "publicEvidenceSha256": "c5f273d8aaf98e03ab4b804c6fafe23c4efb56d75aef3af7c453b81e067032e0",
+      "originalHash": "11ea0cd988c01ea7f99dfefb769d8f09fea8989258b2a96913e5683ba588040b"
+    },
+    "placement-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "c349715d2229bf06d00f6134f17002d16768979e",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 49008,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "aced24eaede337bbfd0cd2f0e23b7b92dbd6bad989c8681a95bd250b4938ed43",
+      "originalHash": "daebcbf9e57121abddd213b0abfb9b635571f92e31e58e8c8ec4bafb9b5f1819"
+    },
+    "placement-side.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "c349715d2229bf06d00f6134f17002d16768979e",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 49139,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "b193719f88696de6deae7f32b6e3d9ef9ae38532332e23bcdbf5d4c5ef20743e",
+      "originalHash": "ba4a9e3054dea852099bdda5ccba7a747e58a8e3abfcfd0974e7d4e118cadb07"
+    },
+    "rain-01-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "rain-01.json",
+      "publicEvidenceSha256": "19697a110cfb898edd07af6088b36f52e82cf9f361510296855113236d0ca04f",
+      "originalHash": "b585c49e04ee2cd1fe4589e8ec4123b3bd1b447e5266111a2e6455c11289e3ab"
+    },
+    "rain-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 47661,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "1505bebbcff8cbd8a67b101db2d1843a8bf1ae65adc53c203061b439c8451e77",
+      "originalHash": "14ba0b12a1ab859ba42d02d6bc3060c75a44d71531b6a62d3fe451ceafdc83bc"
+    },
+    "restore-cup-side.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "c349715d2229bf06d00f6134f17002d16768979e",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 49176,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "e8fe0b3704dd2c4f0659ed9799ae27f620ead899a2865fdb452bbde708b3e886",
+      "originalHash": "840a20f4d6f1ba0b1674053af87cedba105a416f27fa4efb439b53fc09ba7809"
+    },
+    "restore-g29-02.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 47582,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "d1d4d675ccddda75f9e3419ad5f9b0c86e8c2f568b4fcd40b7ba679f3289230e",
+      "originalHash": "c14adbdf27870168c3164bf10517352acd917306ad082ddefb2f9f19bf8655a6"
+    },
+    "restore-g29.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 46515,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "fbe89854803e29dfa7f26307d425fa2f52a5918d45cb05511be207ecfbb7b31e",
+      "originalHash": "d97cdc60c36885016479588c36ebcdb31960d32ecbd99de65ae6c6ea23e8134b"
+    },
+    "restore-life.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "a484de1da3e06276fefb12b0a79616179dbf1a7f",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 48460,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "02004db2fc5862d361c544e31994bcbf7c97757a3b6dd4f57ef734ec37a0a270",
+      "originalHash": "9ffa490b90131f96474f1b4b8160b143e4bc0b7a796ee9846ddc7f128eeba024"
+    },
+    "restore-new-02.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 47526,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "556b6e9fa212f2162ea92a4682aca6d3478d63cf16f90849e07a5f1af4071e97",
+      "originalHash": "6f18cdc0f562c8cd784d9e9c331310cfb55f899c7e598cf1ed851346991defa3"
+    },
+    "restore-new.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 46478,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "7c2568b379d09daab710175292f38b430b6fbf871631de628ba6dfb3b490f0d8",
+      "originalHash": "3b1c8ee8f7261a69ac71e92dfef8f60b41e3079516db64b6237f63b1b3f95488"
+    },
+    "restore-route.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 47623,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "e38d1a90149d7a58dc1a498f451c2f548a898bdb0da8d53f3ec1c4349960da8c",
+      "originalHash": "388d970140d43af0e19f686137daf3989bb68884b29bcd8a72bdccdfd94c4c41"
+    },
+    "rollback-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 47846,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "2913432595175fcc7e2da270c58be6f54331fb63e710bc2b085923fe0d03a0d2",
+      "originalHash": "21e7258165df1d7d46e38bc15c434d46655ae96feb06225e97f47b5f472c9a79"
+    },
+    "shore-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 46586,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "5a51bcad8023d5db7d18279e973ed52f5b6cb27042021f918c7ebbaf1aa040ba",
+      "originalHash": "2daf22762fae843a3b8a0b9458bd4293fcb0e65c51799186c589aecf367422a7"
+    },
+    "town-01-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "town-01.json",
+      "publicEvidenceSha256": "126b3b428237b8bdcb0f59fddd291d62659397b3b182ee9094b61d7879bd8987",
+      "originalHash": "0d168dba2843271840c8fd9b5278b8a8f7394139b6adf9a8574603906aa6a16d"
+    },
+    "town-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 46965,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "5875b4df1f3f3b05f79e6fb8c87fd4bd7ffc71923d9885c0b291bf2ad5734b84",
+      "originalHash": "4458c3b41d711221ac7174a1c00c5df61e3bd76205c5ec15fb73ef2c1c9a35db"
+    },
+    "town-02-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "town-02.json",
+      "publicEvidenceSha256": "7e38c18ade035a2eed80abeba9d872d49279fc60e1b6161e18801f674b3e5f4c",
+      "originalHash": "6c76181fa4d107a6cc36d5bd4feb3156c9297018d3a3a430dbb97d1aa990a2f5"
+    },
+    "town-02.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": false,
+      "runtimePid": 47894,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "7fdc9ae41f27ee172761c7135964d9d8d3224623ae283b05ef92adbe89f04e95",
+      "originalHash": "9d3d5e41fa9d57b7f9574a9b9fd21fa470ba419ff8641b9871d52be35e2b885c"
+    },
+    "voyage-01-host.json": {
+      "kind": "HOST_TELEMETRY_WITHOUT_OWN_MANIFEST",
+      "pairedRun": "voyage-01.json",
+      "publicEvidenceSha256": "aad10bf69e52058018ec45af8dad7ccdf28dda9a323b0a43cae81797bd807401",
+      "originalHash": "b99dd55c39f500e7dccb102321011ec37720da61e334e866669fe9a4b7978d11"
+    },
+    "voyage-01.json": {
+      "kind": "GODOT_RUNTIME",
+      "runtimeHead": "20a53fcce00e10d151827db01f6b3890a81d4198",
+      "productionDiff": [],
+      "runtimePass": true,
+      "runtimePid": 46652,
+      "inheritance": "ELIGIBLE_AT_RECORDED_SCOPE",
+      "publicEvidenceSha256": "b39e3978712e122d3cc4907ce17677f34396a574814f4c7481e13ad4966adc17",
+      "originalHash": "3136e315fd8a6fc3803309fa9c586fc13ae1bce3a5a742eeb2db5992f7dde4a8"
+    }
+  },
+  "privateSlotProvenance": {
+    "postTradePrePlacementSha256": "922482c77e1033db8bc954fd510109640eed102326068f4c06920c1110b8ad53",
+    "legacyG29Sha256": "b31fdb3a906ae0b1900c55bff99a5e6d0e214e554f5d01b6f2bfd5d0e8a00c8f",
+    "source": "Unmodified development F5 from town-02 after real trade and return, and original pre-CORE G29 F5. Only copies were loaded by independent QA."
+  }
+}

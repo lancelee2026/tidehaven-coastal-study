@@ -1,3 +1,17 @@
+# CORE-01 · 独立 L3 QA 交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+零生产改码，固定源码 `20a53fcce00e10d151827db01f6b3890a81d4198`，运行 HEAD `1fc3e27193c14e14d4b0146a858b6cf9392e8a41`。未发现新增 P0 或当前阻断 P1，建议技术 PARTIAL 收口，待研发总控和负责人裁决。
+
+- 两碗添满、重复无损和自主吃喝均实测。主动邀请可接受、可不回应并自行退出，普通 B 抚摸通过。沙发样板一次完成全链，一次未出现可回应窗口，猫窝接触观感仍待签收。
+- 继承赶海、潜捕返同船和 438.23 m 自行车往返，以及实际交易和可选故事。独立验证非法摆放、餐桌摆放、回收、重摆与 F9 后陶杯碟始终一份，旧档与候选回退通过所测范围。
+- 继承雨夜与骑行短性能。两段均达门槛，雨夜夜景含自主活动，未形成稳定坐姿陪伴。长期热专项与 G31 保持待启动。
+
+[范围、A–F 与工作区](CORE-01_RESUME.md#2026-12-11--有界独立-l3-qa) · [独立证据](evidence/core-01/independent/) · [开发公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/commit/f98b79935dfb5b1df8b871b645cee0a742e4758c)
+
+---
+
 # CORE-01 · 开发候选交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**

@@ -1,0 +1,152 @@
+{
+  "home": {
+    "thermalPreflight": 0,
+    "exitCode": 1,
+    "runnerSha256": "c7b2a26a990e82741b1319b84fdd819c903405e110f634fae00699fa7007cb25",
+    "rawEventSha256": "f2691f4e1da3b3671518b5f495d0440181832022f15d030e359d4e401e521e65",
+    "rawHostSha256": "e9f7d8bdefc66ec063918bf57aadd6d8361837c54dd08c96e710ce15fbfcb1bd",
+    "pid": 50958,
+    "rawPass": false,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "company-ignore": {
+    "thermalPreflight": 0,
+    "runnerSha256": "fea9b2b4b16dd85d68c7a8294377bf4e9f1dced6a88637f0901d697f5f1d2cb2",
+    "exitCode": 1,
+    "rawEventSha256": "d2d194aa08d19d952137cf07df839e3a877a9159f06a7ec926c11e673067ec15",
+    "rawHostSha256": "c2c78b96d9ad48bb8361fbfc42158f1f3e79d63cd903c0585c37586482b2161d",
+    "pid": 51234,
+    "rawPass": false,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "company-respond": {
+    "thermalPreflight": 0,
+    "runnerSha256": "9208252d34d4eb2ac3f9494e4b763c47ab615e3673db540b55160fddda4817eb",
+    "exitCode": 1,
+    "rawEventSha256": "d7f311598fda009993473155446a0d53618468ce64e92c94be6e3108d3215fec",
+    "rawHostSha256": "f35973c8afcce8b400e7b80bb2149bed31d7cc693add624ec445e40ed65f8452",
+    "pid": 51392,
+    "rawPass": false,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "SCRIPT ERROR: Invalid access to property or key 'text' on a base object of type 'Nil'.",
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "classification": "TEST_HARNESS_ERROR_STATUS_HUD_ABSENT"
+  },
+  "placement": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "e5e91448ee2541ccb1ec3343e2129690006b1d61cb966eea51f97d5e652d668c",
+    "rawHostSha256": "2d81ea832fcfb74bc2bf346b1433ec0f95eacf2ba8271e52b5b8ef72d4f6d198",
+    "pid": 51529,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "restore-cup": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "66c0d7e000fe04f9be8b64554b6c6a8b566c8f0ab7353bb5a8b97c973924b076",
+    "rawHostSha256": "c45f703e56dcddbe0a903a91bd1763b32a0fe0416bf0e2c1992af6124488c95f",
+    "pid": 51574,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "rollback": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "6fba8c86dc570c08a6b1d0b63552b11e3d34afc3b4d4cf1932490bf550c442ad",
+    "rawHostSha256": "b8dfa45cefcfd6968312567f23c4aec1035db05ead8604bd00f59cd18e4d8888",
+    "pid": 51639,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "restore-old": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "09f20af2127b6d126d124c17c1e4497b5a60a9da1c9ca8918a95758957c2f6c4",
+    "rawHostSha256": "c589c670f974db5d9ce0b6669547349a0c7973b4ab8a1e529878b61bb435072a",
+    "pid": 51684,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "company-respond-02": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "ebbd66a54f580e37bcf44a13ce0c7821b2b0d95e1c49f43e92cd2b585d7f870f",
+    "rawHostSha256": "ad0767b5c2361ea9a1b6c0d3489092da2883f8efc1250e5d989339e931956c5f",
+    "pid": 51712,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "home-clear": {
+    "thermalPreflight": 0,
+    "runnerSha256": "7bf69c7ac5657bbe4451ceb7dd90a6ffed74c6335cc94f0730b793c7352003d5",
+    "exitCode": 0,
+    "rawEventSha256": "5553299e54bd05db2cc74a98c718f8850d956ac65538be4293c4ce51dbef5595",
+    "rawHostSha256": "d6992cbe7249880b6d0806e64a9b2a006de732906c24262e88a630097d610058",
+    "pid": 51774,
+    "rawPass": true,
+    "thermalStates": [
+      "nominal"
+    ],
+    "thermalWarnings": 0,
+    "engineDiagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ]
+  },
+  "postPlacementF5": {
+    "privateOnly": true,
+    "sha256": "3da95ce25e73d9f8ee1fd5e52536605756dc9d11fa9382815ade13c580931fe2"
+  }
+}

@@ -1,5 +1,7 @@
 # CORE-01 · 自由生活核心玩法闭环
 
+现行裁决见本文末尾的独立 L3 QA。前段保留接管与开发原始记录。
+
 ## C0 接管与施工依据
 
 2026-12-11，Lance 发送点火令并要求执行。S2 联合专项按负责人批准以技术 PARTIAL 收口（ENGINEERING_GATE=READY_TO_ADVANCE）。独立 L3 在生产源码 `18f0673549c76159bc0996bb7adc2266c89b1c71` 上验证，零生产代码差异。本轮从其干净的本地 QA HEAD `7b149de5743ce279783025b32532118f95a626c5` 原地创建 `te-core/core-01`。原开发与 QA 公开快照固定在 `1dc3ab64` 和 `6c6fe648`，匿名 raw 交接均返回 HTTP 200。
@@ -64,3 +66,34 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh --slot "$slot_dir/slot.json"
 - 生产树 `HS09-TE-G20`，阶段分支 `te-core/core-01`。共享 Git 主库为兄弟目录 `HS09-T01.6/.git`，共 3 个现有 worktree。公开过滤树为 `.hs09-github-snapshot`，历史独有归档保存在 `_ARCHIVE/historical-unique-20261209`。本轮工作区占用与正式清洁状态见 review.json。
 - 含猫许可原件、长日志和完整测试档只留本地忽略目录 `handoff/g30_trial_evidence/core-01/`。公开 JSON 只保留安全状态子集、测试事件和计数，隔离目录路径已经匿名化。
 - G31 保留膝上陪伴、真实手部、完整家装和更多用品；G32/G33/G34 及集中美术按既有路线排期。PERF-THERMAL-01 与猫商业许可原门禁继续有效。
+
+## 2026-12-11 · 有界独立 L3 QA
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+
+### QA-0 · 固定生产源码与试验环境
+
+- 生产源码 `20a53fcce00e10d151827db01f6b3890a81d4198`。接管与独立运行 HEAD `1fc3e27193c14e14d4b0146a858b6cf9392e8a41`，分支 `te-core/core-01`。开发公开快照 [f98b7993](https://github.com/lancelee2026/tidehaven-coastal-study/commit/f98b79935dfb5b1df8b871b645cee0a742e4758c)。相对上轮 S2 只变更 `cat_companion.gd`、`world_loader.gd`、`main.gd`，共 +270/−13，三份源码的公开开发版与生产 SHA 字节一致。独立 QA 的 `godot/` 差异为零。
+- 逐份对开发运行 HEAD 执行 `git diff <evidence-HEAD> 20a53fc -- godot/`，核对本地原始结果和公开原件的检查值与总结果。`home-01`、`home-02` 的猫脚本有差异。尤其 `home-02` 之后改为坐定才提供回应，旧的单次拒绝缺原因记录，不能用新结果反推；该段由新测覆盖。`company-01`、`placement-side`、`restore-cup-side` 等中间 HEAD 的生产差异为零。原 `company-01` 离开检查未通过，不能判断是否曾跨过退出距离。原 `town-01` 回程失败、`town-02` 整体失败和早期摆放/读档失败均保留。[逐份谱系和原始哈希](evidence/core-01/independent/lineage.json)
+- 统一全栈启动器逐进程做 manifest 先验校验。实际为 Apple M4 / Godot 4.7.2 / Forward+ Metal，town 根节点、G12、G20–G30、SEA-ART A01–A03、S2-A/B 均实际开启。1920×1080 Medium、FSR2 0.77（1478×832）、60 cap、VSync，加载 51 段猫动作及两碗。回退同入口使用独立副本，CORE 关闭，两碗退出。原始日志含历史 UID 文本路径回退警告与既有退出 7 Texture RID 警告。逐进程 5 秒 PID 热遥测，critical 或热告警即停、连续两次 serious 即停。[原生输入与热态索引](evidence/core-01/independent/runs.json)
+
+### A–F 独立裁决
+
+| 门禁 | 状态 | 证据及范围 |
+|---|---|---|
+| CORE-01-A 猫咪 | PARTIAL | 新档真实 E 补两碗，重复添满不扣库存；离开厨房后自主吃、喝各一次，消耗与可见度同步。站立邀请有轻叫，等待不回应可自行结束，E 可接受；冷却后普通 B 抚摸通过。两次有界沙发观察中，一次未等到可回应窗口，一次 C 落座、猫自主坐定、B 接受、C 起身退出。成功时座位 `living_sofa`，距离 1.68 m、无遮挡；保留相邻样板稳定性及猫窝接触观感待签收。 [两碗与走位复测](evidence/core-01/independent/home-clear.json) · [不回应退出](evidence/core-01/independent/company-ignore.json) · [主动 E 与普通 B](evidence/core-01/independent/company-respond-02.json)。 |
+| CORE-01-B 采集与交通 | PASS（继承） | E 赶海海螺 0→1，F5 接续出海，Ctrl 自由潜、E 实获活扇贝 0→1，游回同艇返泊；同车往返 438.23 m（去程 220.98 m），保留首次回程失败。只继承 [赶海](evidence/core-01/shore-01.json)、[航行](evidence/core-01/voyage-01.json)、[最终往返](evidence/core-01/town-02.json) 的实测通过部分。 |
+| CORE-01-C 交易与所有权 | PASS | 独立核对实际杂货铺 UI 取消不扣费与成交账本（海螺×1，2 值，换陶杯碟×1；活扇贝×1 保留）。在原交易返家 F5 的未修改副本上，I/E 朝无支撑处实际提交，拒绝 `NO_SURFACE_HIT_OUT_OF_RANGE`。真实餐桌摆放、Z 回收、重新摆放，库存 / 世界实例依次 1/0 → 1/0 → 0/1 → 1/0 → 0/1，`total_owned=1`。[实际交易](evidence/core-01/town-02.json) · [独立摆放复核](evidence/core-01/independent/placement.json) |
+| CORE-01-D 可选故事 | PASS_SCOPED（继承及新档复核） | 从实际跳过序章、可选林岚对话与杂货铺避风段落进入并退出，无样板物品奖励。独立 F9 核对原居民 facts；历史 G09/G10 全矩阵沿用。[实际对话](evidence/core-01/town-02.json) · [事实恢复](evidence/core-01/independent/restore-cup.json) |
+| CORE-01-E 存档与回退 | PASS_SCOPED | 文件副本经真实 F5 后退出，新进程 F9 恢复餐桌陶杯碟实例 `town_default-stoneware-9`、位置、库存、居民 facts、猫 ID 和碗可见状态、自行车 ID/位置/朝向；旧 G29 副本两碗默认空。独立 `--no-core-01` 读候选副本后仍可出门，G30 51 动作保留，CORE 字段和交互退出。旧版重存会丢新字段；未覆盖用碗动作中途 F5/F9。[候选重启](evidence/core-01/independent/restore-cup.json) · [G29](evidence/core-01/independent/restore-old.json) · [回退](evidence/core-01/independent/rollback.json) |
+| CORE-01-F 短性能 | PASS_SCOPED（继承） | 雨夜 30.06 s / 59.14 FPS / P95 18.470 ms / 0 帧 >50 ms；实骑 30.02 s / 59.50 FPS / P95 21.114 ms / 1 帧 >50 ms（峰值 54.929 ms，实骑 128.22 m、区块加载 +235）。两段 AC_FULL，nominal/fair，未触发热止损。GPU 帧时全零，标 NOT_AVAILABLE。[雨夜](evidence/core-01/rain-01.json) · [雨夜热态](evidence/core-01/rain-01-host.json) · [实骑](evidence/core-01/town-01.json) · [实骑热态](evidence/core-01/town-01-host.json) |
+
+- 雨夜以 C 落座，猫有自主活动及猫窝到访，整段无稳定坐姿陪伴。`manifest.cameraPos` 是启动机位，采样机位为沙发；初载壁炉配置 `startOn=true`，驱动未切换壁炉或灯具。采样时实际灯具开关和活动阴影数未记录，DC 不与 S2 雨夜横比。保留原始帧序列；短性能未补跑。
+- 独立输入为 Godot 键鼠事件，交易档副本源于真实 F5。非法摆位用真实 E，无库存、猫状态、位置、剧情或随机状态注入。第一次站姿回应驱动读取了空 HUD，属于测试驱动报错；保留原始失败，第二次用实际接受计数、姿态及动作观测通过。第一次家庭观察停在厨房，猫到达食碗锚点但两碗仍满；普通 B 恰遇起坐过渡，拒绝前后无视线阻挡。后续复测见 A 门禁。猫窝视觉接触、负责人音画、Windows、原生比例及长期热稳定性仍待验证。
+- 未发现新的 P0 或当前阶段阻断 P1，建议 CORE-01 技术 PARTIAL 收口。`OP-06/08/09/10` 的品质和后续玩法按唯一质量台账保留。历史 `RENDER-JITTER-01`、`ENG-12`、`SEA-01-LIFECYCLE-EQUIV`、`OP-01..25`、GTM 猫商业许可 P0 保持现有状态。PERF-THERMAL-01 仍 P1 OPEN / PLANNED_NOT_STARTED，排在 CORE-01 后、G31 前。
+
+### 工作区与许可
+
+生产树 `HS09-TE-G20`，共享主库在兄弟目录 `HS09-T01.6/.git`，公开树为 `.hs09-github-snapshot`。原有 3 个 Git worktree，临时完整工作树 0 个，RC2-FINAL 历史脏项原样保留。归档 `_ARCHIVE/historical-unique-20261209` 存在。交接磁盘约 13.30 GiB（WSL 基准 13.19 GiB），Mac 可用约 49 GiB。已核对本轮进程退出与正式树清洁；精确交接锚点随 Git 提交和外审链接提供。
+
+原始运行 JSON、日志及 QA 的 F5 副本保存在本地忽略的 `handoff/g30_trial_evidence/core-01/independent/`。公开增量白名单仅放行交接、台账、匿名运行事件、遥测和 QA 驱动。猫资产仍为 AUTHORIZED_TRIAL，本轮公开增量无媒体。第二次过滤公开交接后停等研发总控外审和负责人裁决。

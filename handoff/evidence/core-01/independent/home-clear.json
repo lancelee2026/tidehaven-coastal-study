@@ -1,0 +1,690 @@
+{
+  "afterStanding": {
+    "anchor": "core_cat_water",
+    "cat": "(-7.166166, 2.68, -1.418796)",
+    "cooldown": 0.0,
+    "distanceM": 4.4963846206665,
+    "exits": 2,
+    "eye": "(-3.1, 4.320859, -2.709118)",
+    "hitCollider": "",
+    "hitDistanceM": -1.0,
+    "lookDot": 0.810792088508606,
+    "mode": "",
+    "player": "(-3.1, 2.680859, -2.709118)",
+    "seatId": "",
+    "state": "idle",
+    "visits": 2,
+    "waiting": false
+  },
+  "bowlTrace": [
+    {
+      "action": "",
+      "anchor": "living_rug_center",
+      "clip": "CatSimple_Sit_loop_1",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "sit",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "living_rug_center",
+      "clip": "CatSimple_Sit_end",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "stand_up",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "living_rug_center",
+      "clip": "CatSimple_Turn_R_IP",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "living_rug_center",
+      "clip": "CatSimple_Walk_F_IP",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_Turn_L_IP",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "eat_start",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_EatDrink_start",
+      "portions": {
+        "food": true,
+        "water": true
+      },
+      "state": "idle",
+      "uses": {
+        "food": 0,
+        "water": 0
+      },
+      "visibleFood": true,
+      "visibleWater": true
+    },
+    {
+      "action": "eat_loop",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_Eating",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "eat_end",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_EatDrink_end",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_Idle_2",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_Turn_L_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "approach",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_food",
+      "clip": "CatSimple_Walk_F_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "approach",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Walk_F_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "approach",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Turn_R_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "approach",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Sit_start",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "lie_down",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Sit_loop_2",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "sit",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Caress_sit",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "sit",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Scratching",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "sit",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Sit_loop_4",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "sit",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Sit_end",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "stand_up",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Turn180_R_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_sofa_companion",
+      "clip": "CatSimple_Walk_F_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_water",
+      "clip": "CatSimple_Walk_F_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "",
+      "anchor": "core_cat_water",
+      "clip": "CatSimple_Turn_L_IP",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "roam",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "eat_start",
+      "anchor": "core_cat_water",
+      "clip": "CatSimple_EatDrink_start",
+      "portions": {
+        "food": false,
+        "water": true
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 0
+      },
+      "visibleFood": false,
+      "visibleWater": true
+    },
+    {
+      "action": "eat_loop",
+      "anchor": "core_cat_water",
+      "clip": "CatSimple_Drinking",
+      "portions": {
+        "food": false,
+        "water": false
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 1
+      },
+      "visibleFood": false,
+      "visibleWater": false
+    },
+    {
+      "action": "eat_end",
+      "anchor": "core_cat_water",
+      "clip": "CatSimple_EatDrink_end",
+      "portions": {
+        "food": false,
+        "water": false
+      },
+      "state": "idle",
+      "uses": {
+        "food": 1,
+        "water": 1
+      },
+      "visibleFood": false,
+      "visibleWater": false
+    }
+  ],
+  "bowlsAfterFill": {
+    "action": "",
+    "anchor": "living_rug_center",
+    "clip": "CatSimple_Sit_loop_1",
+    "portions": {
+      "food": true,
+      "water": true
+    },
+    "state": "sit",
+    "uses": {
+      "food": 0,
+      "water": 0
+    },
+    "visibleFood": true,
+    "visibleWater": true
+  },
+  "bowlsAtStart": {
+    "action": "",
+    "anchor": "living_rug_center",
+    "clip": "CatSimple_Turn180_R_IP",
+    "portions": {
+      "food": false,
+      "water": false
+    },
+    "state": "approach",
+    "uses": {
+      "food": 0,
+      "water": 0
+    },
+    "visibleFood": false,
+    "visibleWater": false
+  },
+  "catStats": {
+    "anchorYawSnaps": 0,
+    "avoidanceTriggers": 0,
+    "blockedPathReplans": 0,
+    "chirpsPlayed": 1,
+    "distanceWalkedM": 9.467,
+    "eatDrinksPlayed": 2,
+    "groomsPlayed": 1,
+    "homecomingsTriggered": 0,
+    "lateralSlideRejects": 0,
+    "pathRequests": 4,
+    "petAccepted": 1,
+    "petAttempts": 1,
+    "petRejected": 0,
+    "scratchesPlayed": 0,
+    "stateTransitions": 13,
+    "stretchesPlayed": 0,
+    "stuckRecoveries": 0,
+    "turnMidClipSwitches": 0,
+    "turnsInPlace": 7,
+    "visitedAnchors": {
+      "core_cat_food": 1,
+      "core_cat_water": 1,
+      "core_sofa_companion": 1,
+      "living_rug_center": 2
+    },
+    "visitedStates": {
+      "approach": 2,
+      "idle": 3,
+      "lie_down": 2,
+      "roam": 2,
+      "sit": 2,
+      "stand_up": 2
+    }
+  },
+  "checks": {
+    "clearedTheKitchen": true,
+    "foodFilled": true,
+    "foodRepeatConserved": true,
+    "foodUsedAutonomouslyOnce": true,
+    "freshBowlsEmpty": true,
+    "introSkippedOrAlreadySeen": true,
+    "satAwayFromBowls": true,
+    "seatPetAccepted": true,
+    "stoodAndReleasedCompany": true,
+    "walkedToBowls": true,
+    "waterFilled": true,
+    "waterRepeatConserved": true,
+    "waterUsedAutonomouslyOnce": true
+  },
+  "input": "GODOT_INPUT_EVENTS",
+  "manifest": {
+    "bicyclePresent": true,
+    "bowlCount": 2,
+    "cameraPos": [
+      -5.04,
+      4.32,
+      -0.92
+    ],
+    "catBodyActive": true,
+    "catClipCount": 51,
+    "catG30Active": true,
+    "cmdlineUserArgs": [
+      "--world",
+      "town",
+      "--quality",
+      "medium",
+      "--upsampling",
+      "fsr2-77",
+      "--g12-space",
+      "--g20-coast",
+      "--g22-boating",
+      "--g23-town",
+      "--g23-r01",
+      "--g24-coast-life",
+      "--g25-sea-life",
+      "--g26-reef-habitat",
+      "--g27-dive-experience",
+      "--g28-wreck-interior",
+      "--sea-art-a01",
+      "--sea-art-a02",
+      "--sea-art-a03",
+      "--g29-bicycle-transit",
+      "--g30-cat-companion",
+      "--core-01",
+      "--g10-qa-slot",
+      "<isolated-dir>/home-clear-slot.json",
+      "--qa-mode",
+      "home",
+      "--qa-tag",
+      "home-clear",
+      "--out-dir",
+      "<isolated-dir>",
+      "--core-qa-clear-kitchen"
+    ],
+    "coreCatLife": true,
+    "currentWorld": "town",
+    "energyOptEnabled": true,
+    "g12SpaceEnabled": true,
+    "g20Coast": true,
+    "g22Boating": true,
+    "g23R01": true,
+    "g23Town": true,
+    "g24CoastLife": true,
+    "g25SeaLife": true,
+    "g26ReefHabitat": true,
+    "g27Dive": true,
+    "g28Wreck": true,
+    "g29Bicycle": true,
+    "g30Cat": true,
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "lightingEnergyOptEnabled": true,
+    "maxFpsCap": 60,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "pid": 51774,
+    "playerPos": [
+      -5.04,
+      2.68,
+      -0.92
+    ],
+    "productionSourceSha": "20a53fcce00e10d151827db01f6b3890a81d4198",
+    "quality": "medium",
+    "renderingDriver": "metal",
+    "renderingMethod": "forward_plus",
+    "seaArtA01": true,
+    "seaArtA02": true,
+    "seaArtA03": true,
+    "sessionPath": "<isolated-dir>/home-clear-slot.json",
+    "sourceSha": "1fc3e27193c14e14d4b0146a858b6cf9392e8a41",
+    "upsamplingEnabled": true,
+    "upsamplingScale": 0.77,
+    "viewportScaling3dMode": 2,
+    "viewportScaling3dScale": 0.77,
+    "viewportSize": [
+      1920,
+      1080
+    ],
+    "vsyncMode": 1,
+    "weather": "day",
+    "worldIdentity": {
+      "a02NodePresent": true,
+      "a03NodePresent": true,
+      "appCurrentWorld": "town",
+      "boatNodePresent": true,
+      "currentWorld": "town",
+      "g20StreamPresent": true,
+      "g25NodePresent": true,
+      "g26NodePresent": true,
+      "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+      "oceanS2bPresent": true,
+      "reefWaterNodePresent": true,
+      "townNodePresent": true
+    }
+  },
+  "manifestErrors": [],
+  "mode": "home",
+  "pass": true,
+  "seatObservation": {
+    "anchor": "core_cat_water",
+    "cat": "(-7.166166, 2.68, -1.418796)",
+    "cooldown": 0.0,
+    "distanceM": 4.57807588577271,
+    "exits": 2,
+    "eye": "(-2.75, 3.86, -2.15)",
+    "hitCollider": "",
+    "hitDistanceM": -1.0,
+    "lookDot": 0.831867754459381,
+    "mode": "",
+    "player": "(-2.75, 2.71, -2.15)",
+    "seatId": "living_sofa",
+    "state": "idle",
+    "visits": 2,
+    "waiting": false
+  },
+  "seatPet": {
+    "accepted": true,
+    "after": {
+      "anchor": "core_sofa_companion",
+      "cat": "(-4.054967, 2.68, -2.581219)",
+      "cooldown": 22.1333333333334,
+      "distanceM": 1.67645120620728,
+      "exits": 2,
+      "eye": "(-2.75, 3.86, -2.15)",
+      "hitCollider": "",
+      "hitDistanceM": -1.0,
+      "lookDot": 0.999909400939941,
+      "mode": "",
+      "player": "(-2.75, 2.71, -2.15)",
+      "seatId": "living_sofa",
+      "state": "sit",
+      "visits": 2,
+      "waiting": false
+    },
+    "attempts": 1,
+    "before": {
+      "anchor": "core_sofa_companion",
+      "cat": "(-4.054967, 2.68, -2.581219)",
+      "cooldown": 22.4,
+      "distanceM": 1.67645120620728,
+      "exits": 1,
+      "eye": "(-2.75, 3.86, -2.15)",
+      "hitCollider": "",
+      "hitDistanceM": -1.0,
+      "lookDot": 0.999909400939941,
+      "mode": "seat",
+      "player": "(-2.75, 2.71, -2.15)",
+      "seatId": "living_sofa",
+      "state": "sit",
+      "visits": 2,
+      "waiting": true
+    },
+    "clip": "CatSimple_Caress_sit",
+    "status": "",
+    "toast": "认识这里的人"
+  }
+}
