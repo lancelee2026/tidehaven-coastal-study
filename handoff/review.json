@@ -1,12 +1,12 @@
 {
-  "task": "TE-G33-A",
-  "revision": "TE-G33-A-STORY-PRODUCTION-v2.0",
+  "task": "TE-UIUX-READABILITY-01",
+  "revision": "OP-02",
   "status": "READY_FOR_REVIEW",
   "role": "developer",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
-  "sourceCommit": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
-  "srcDiffLines": 729,
+  "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+  "srcDiffLines": 250,
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
@@ -15,10 +15,10 @@
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "f1ba988c31d264eff0ee3fba75da7a86904d0e74",
-  "baselineProductionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
-  "baselinePublicSnapshot": "c21119aef31aef56b78fbe0b2bd7638d617db072",
-  "resume": "handoff/TE-G33_RESUME.md",
+  "baselineLocal": "480141fbffc4ee43c54d7008e9de8a4abe98f8eb",
+  "baselineProductionSource": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+  "baselinePublicSnapshot": "00da82420620062584d962eaccbfe74780f7b946",
+  "resume": "handoff/TE-UIUX-READABILITY-01_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -1772,7 +1772,7 @@
     "windowsAndNativeScale": "NOT_RUN",
     "independentQA": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
     "DEV_GATE": "PASS_SCOPED",
-    "QA_LEVEL": "L3",
+    "QA_LEVEL": "L2",
     "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
     "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
@@ -3379,7 +3379,7 @@
     }
   },
   "productGate": "HOLD",
-  "evidenceIndex": "handoff/evidence/g33/a/index.json",
+  "evidenceIndex": "handoff/evidence/uiux/readability-01/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -3813,5 +3813,52 @@
     },
     "humanMouseAndNarrative": "NOT_RUN",
     "recommendation": "TECHNICAL_PARTIAL_PENDING_EXTERNAL_REVIEW"
+  },
+  "g33ATechnicalClosure": {
+    "approval": "APPROVED_PARTIAL",
+    "qaStatus": "PARTIAL",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "publicQa": "00da82420620062584d962eaccbfe74780f7b946"
+  },
+  "uiuxReadability01": {
+    "gates": {
+      "DEV_GATE": "PASS_SCOPED",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "productionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+    "productionPath": "godot/scripts/life_loop_ui.gd",
+    "runtimeHeads": [
+      "02e381789be9be99f93bbdab34e54ca6e49d749b",
+      "f7c7ae72ee39ca82153ecc30c45358656f37c84f",
+      "92ac2cc4c46abc393f84e6977a441815961030ce"
+    ],
+    "launches": 3,
+    "launchBudget": 3,
+    "firstRunFailedChecks": 5,
+    "targetedRunsPassed": [
+      73,
+      7
+    ],
+    "humanReadability": "NOT_RUN",
+    "independentQa": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "verifiedStoryFields": 132,
+    "userSavePathsCompared": 8,
+    "display": [
+      "1920x1080",
+      "1280x720"
+    ],
+    "g33AR01": "NOT_STARTED",
+    "g33B": "NOT_AUTHORIZED",
+    "g34": "NOT_STARTED",
+    "compareRef": "https://github.com/lancelee2026/tidehaven-coastal-study/compare/00da82420620062584d962eaccbfe74780f7b946...te-g31%2Fhome-life",
+    "evidence": "handoff/evidence/uiux/readability-01/index.json"
   }
 }

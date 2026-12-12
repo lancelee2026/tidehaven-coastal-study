@@ -94,3 +94,5 @@ G33-B 尚未授权。老陈／潮声鱼铺 `saltwind_fish_shop`、小岚／石�
 [独立证据索引](evidence/g33/independent/index.json) · [开发谱系与短窗复算](evidence/g33/independent/development-audit.json)
 
 受测范围未确认新增当前 P0/P1，建议技术 PARTIAL 收口，等待研发总控外审和负责人裁决。G33-B、G34、能效及美术阶段仍待单独授权。
+
+总控已批准 G33-A 技术 PARTIAL 收口，独立 QA PARTIAL、工程 READY_TO_ADVANCE、产品与发行 HOLD。人工鼠标与对白观感仍待签收。批准提前调度 OP-02。[可读性开发交接](TE-UIUX-READABILITY-01_RESUME.md)

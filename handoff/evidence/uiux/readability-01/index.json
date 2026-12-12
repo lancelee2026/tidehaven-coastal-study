@@ -1,0 +1,165 @@
+{
+  "productionBaseline": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+  "productionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+  "productionPaths": [
+    "godot/scripts/life_loop_ui.gd"
+  ],
+  "role": "development",
+  "launchBudget": 3,
+  "runs": [
+    {
+      "file": "01-first-development-review.json.gz",
+      "sha256": "bef945ad6308988ee569df36141ef9b72e4928a06b6576d8df3e458ebb33fdca",
+      "runtimeHead": "02e381789be9be99f93bbdab34e54ca6e49d749b",
+      "runnerSha256": "aea01654482a036da6aa2a2899f047050379f8df866be93234993e799ddb3fb8",
+      "usesFixtureSave": false,
+      "generatedIsolatedSaveSha256": "ce66a195a8a50d9db24057090f012434e8f7d8d4415ee4b9ebb3560453adb3e6",
+      "pid": 26071,
+      "birth": "Sun Dec 13 00:28:22 2026",
+      "hostSamples": 10,
+      "thermal": [
+        "nominal"
+      ],
+      "exit": 1,
+      "stop": null,
+      "checks": 70,
+      "failed": [
+        "1080_keyboardFocusAndEnter",
+        "720_keyboardFocusAndEnter",
+        "720_menuHelpPointer",
+        "tradePointer",
+        "walkMoved"
+      ],
+      "walk": {
+        "distanceM": 6.57895696163177,
+        "waypoints": 1,
+        "secs": 16.085135,
+        "fps": 59.9932795093109,
+        "frameMs": {
+          "max": 24.358,
+          "mean": 16.669,
+          "n": 965,
+          "p50": 16.704,
+          "p95": 18.641,
+          "p99": 20.133
+        },
+        "gpuTimer": "NOT_AVAILABLE",
+        "framesOver33_333": 0,
+        "thermalSamples": [
+          "nominal",
+          "nominal",
+          "nominal"
+        ]
+      }
+    },
+    {
+      "file": "02-final-both-window-sizes.json.gz",
+      "sha256": "6a015d21c78537c28ece6dd0d8fa07defd75627bf02843e2c169a12cdfa31fff",
+      "runtimeHead": "f7c7ae72ee39ca82153ecc30c45358656f37c84f",
+      "runnerSha256": "b49eb51ba06fb8fc1d732f141c485f21a5a8ac2809e73fa61c5d3b42a6cff8ca",
+      "usesFixtureSave": false,
+      "generatedIsolatedSaveSha256": "b56581ad6d58908f17dcbdce46b47797a49a3441a3b614d611030ac2dce07219",
+      "pid": 26382,
+      "birth": "Sun Dec 13 00:31:03 2026",
+      "hostSamples": 11,
+      "thermal": [
+        "nominal"
+      ],
+      "exit": 0,
+      "stop": null,
+      "checks": 73,
+      "failed": [],
+      "walk": {
+        "distanceM": 9.3167952299118,
+        "waypoints": 2,
+        "secs": 18.649781,
+        "fps": 60.0007045659142,
+        "frameMs": {
+          "max": 26.75,
+          "mean": 16.666,
+          "n": 1119,
+          "p50": 16.675,
+          "p95": 18.593,
+          "p99": 19.924
+        },
+        "gpuTimer": "NOT_AVAILABLE",
+        "framesOver33_333": 0,
+        "thermalSamples": [
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal"
+        ]
+      }
+    },
+    {
+      "file": "03-compact-water-prompt.json.gz",
+      "sha256": "198c447e36de5e32f3ba88f3d058812e30b3b142fc5ced0de8cb6e7423ffff99",
+      "runtimeHead": "92ac2cc4c46abc393f84e6977a441815961030ce",
+      "runnerSha256": "a9911243e4e86c6683464da02e2bcc6243b8b3460937f4b96266aeffaad43c48",
+      "usesFixtureSave": false,
+      "generatedIsolatedSaveSha256": null,
+      "pid": 26584,
+      "birth": "Sun Dec 13 00:32:20 2026",
+      "hostSamples": 2,
+      "thermal": [
+        "nominal"
+      ],
+      "exit": 0,
+      "stop": null,
+      "checks": 7,
+      "failed": []
+    }
+  ],
+  "userSlotsCompared": 8,
+  "userSlotsExisting": 1,
+  "userSlotsUnchanged": true,
+  "protectedSha256": {
+    "docs/story/CHAPTER01-NARRATIVE-SCRIPT.md": "742aca87e3a8257b2cb2ef3e16d062b8ea4b3e1c3d3504575dad4e87f93d7da3",
+    "godot/assets/data/g33_town_story.json": "e9d7654b7c130a7653aa9707cbd3e5a989deae278e386f2166a4acedf725719f",
+    "godot/assets/data/coastal_story.json": "37f4477f4008a4385c845ce33bdab432b8d32c5fd17b40181395edb27cba73eb",
+    "godot/assets/data/resident_dialogue.json": "01d1e56ea31f788a7ca37e0ed169983a06958893fe0b281414d1c4a7c6c750eb",
+    "godot/assets/data/residents.json": "1e2cd3689a962872452bd553c40e0f9c93ee1170f4fba72eb620815afe1b8064",
+    "godot/scripts/coastal_story.gd": "128f5d05fa2bb42115ee5d2f575ea1054e81e560a38aa76bb13017c4f982f4b9",
+    "godot/scripts/main.gd": "19535aea9a48ca999e43538112fbefb97f48fb170a164815f83a123ddc8eaaba",
+    "godot/scripts/resident_life.gd": "037a5eeb61df9778045197155541eeaa0e15d504ac81c8851e6b031da39c7ae2",
+    "godot/scripts/inventory_system.gd": "414d54288ee870060294bf1b48462f01e5f9fc0aebadfe0f6ce1ccb3dc4fb728",
+    "godot/project.godot": "d706280ea7a525ca22b17b89cc7d8bd66b004bf58d0394e4004bbbdd54dae351"
+  },
+  "approvedStoryFields": 132,
+  "preflight": {
+    "path": "non-godot-preflight.json",
+    "sha256": "396afed5e6874e085d610bad28656e7e01bf1a7026b7108315efb1685bf16a1b"
+  },
+  "fontMeasurements": {
+    "path": "measured-fonts.json",
+    "sha256": "af6f95e7d34c63b40959beceba857adcf831ecef7ae77477f759b15e2401cb70"
+  },
+  "beforeScreenshot": "handoff/evidence/g33/a/01-lan-entry.jpg",
+  "images": {
+    "1080-lan-after.jpg": {
+      "run": "02",
+      "sha256": "4c963c75cfd2eea56dfd22cd4e1bdffd2426ae1cf5371932bba089367779b5c5"
+    },
+    "1080-shop-after.jpg": {
+      "run": "02",
+      "sha256": "cc71c2a88f4702b3185f2e470fac5e2f85b5cedc78adcf6d807786a5840bf451"
+    },
+    "1080-rain-night.jpg": {
+      "run": "02",
+      "sha256": "0bd87b55c9f876ade7b539c002eae27fd1f88d7f5b0e73cde45d30234a4ada30"
+    },
+    "720-longest.jpg": {
+      "run": "02",
+      "sha256": "f60a5596819e73449ed5085e955793ab8d85bd2322385bcc0fa57a1c8c1f8676"
+    },
+    "720-menu.jpg": {
+      "run": "02",
+      "sha256": "a7e07a852473d6714f1aaeedc0f1d9226cede0a97052f3b40451760d39a1b97b"
+    },
+    "720-underwater.jpg": {
+      "run": "03",
+      "sha256": "d62003cc5194545d263c269c6133e3b43f762754e46c59dadef0481efbc2911b"
+    }
+  }
+}

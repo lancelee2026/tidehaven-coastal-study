@@ -1,0 +1,168 @@
+{
+  "display": {
+    "1080": {
+      "contentScaleMode": 0,
+      "displayDpiReported": 266,
+      "displayScale": 2.0,
+      "fsr2Mode": 2,
+      "fsr2Scale": 0.769999980926514,
+      "maxFps": 60,
+      "root": [
+        1920.0,
+        1080.0
+      ],
+      "stretch": [
+        1.0,
+        1.0
+      ],
+      "texturePixelsPerUiUnit": [
+        1.0,
+        1.0
+      ],
+      "viewport": [
+        1920.0,
+        1080.0
+      ],
+      "viewportTexture": [
+        1920.0,
+        1080.0
+      ],
+      "viewportToScreen": [
+        1.0,
+        1.0
+      ],
+      "vsync": 1,
+      "window": [
+        1920.0,
+        1080.0
+      ]
+    },
+    "720": {
+      "contentScaleMode": 0,
+      "displayDpiReported": 266,
+      "displayScale": 2.0,
+      "fsr2Mode": 2,
+      "fsr2Scale": 0.769999980926514,
+      "maxFps": 60,
+      "root": [
+        1280.0,
+        720.0
+      ],
+      "stretch": [
+        1.0,
+        1.0
+      ],
+      "texturePixelsPerUiUnit": [
+        1.0,
+        1.0
+      ],
+      "viewport": [
+        1280.0,
+        720.0
+      ],
+      "viewportTexture": [
+        1280.0,
+        720.0
+      ],
+      "viewportToScreen": [
+        1.0,
+        1.0
+      ],
+      "vsync": 1,
+      "window": [
+        1280.0,
+        720.0
+      ]
+    }
+  },
+  "actualThemeFontSizes": {
+    "1080": {
+      "title": {
+        "fontSize": 30,
+        "samples": 13
+      },
+      "reading": {
+        "fontSize": 25,
+        "samples": 4
+      },
+      "action": {
+        "fontSize": 23,
+        "samples": 100,
+        "minimumButtonHeight": 43.0
+      },
+      "prompt": {
+        "fontSize": 23,
+        "samples": 4
+      },
+      "body": {
+        "fontSize": 21,
+        "samples": 69
+      },
+      "support": {
+        "fontSize": 19,
+        "samples": 14
+      }
+    },
+    "720": {
+      "title": {
+        "fontSize": 24,
+        "samples": 13
+      },
+      "reading": {
+        "fontSize": 20,
+        "samples": 4
+      },
+      "action": {
+        "fontSize": 18,
+        "samples": 100,
+        "minimumButtonHeight": 35.0
+      },
+      "prompt": {
+        "fontSize": 18,
+        "samples": 1
+      },
+      "body": {
+        "fontSize": 18,
+        "samples": 70
+      },
+      "support": {
+        "fontSize": 16,
+        "samples": 12
+      }
+    }
+  },
+  "baselineLogicalFontSizes": {
+    "title": [
+      19,
+      23
+    ],
+    "reading": [
+      17
+    ],
+    "action": [
+      14,
+      15
+    ],
+    "prompt": [
+      15,
+      16
+    ],
+    "body": [
+      13,
+      18
+    ],
+    "support": [
+      13,
+      14
+    ]
+  },
+  "mappingNote": "UI to viewport texture and Godot screen-coordinate scales were recorded separately from the OS HiDPI scale.",
+  "dialoguePanelWidth": {
+    "1080": 900.0,
+    "720": 720.0
+  },
+  "cargoPopupFontSize": {
+    "1080": 23,
+    "720": 18
+  }
+}

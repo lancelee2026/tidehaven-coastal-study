@@ -24,6 +24,14 @@ signal volume_changed(vol: float, muted: bool)
 signal panel_visibility_changed(any_open: bool)
 
 const CJK_FONT_PATH := "res://assets/fonts/NotoSansSC-Regular.otf"
+# Each pair is the logical font size at compact (720p) and standard (1080p) UI heights.
+enum TextRole { TITLE, READING, ACTION, PROMPT, BODY, SUPPORT }
+const FONT_SIZES := {
+	TextRole.TITLE: Vector2i(24, 30), TextRole.READING: Vector2i(20, 25),
+	TextRole.ACTION: Vector2i(18, 23), TextRole.PROMPT: Vector2i(18, 23),
+	TextRole.BODY: Vector2i(18, 21), TextRole.SUPPORT: Vector2i(16, 19),
+}
+const ROLE_META := &"life_text_role"
 
 var inventory: InventorySystem
 var inv_items_scroll: ScrollContainer = null
@@ -73,6 +81,9 @@ var settings_mute_chk: CheckBox
 var help_text: Label
 
 var _has_save: bool = false
+var _ui_height := 1080.0
+var _dialogue_body: ScrollContainer
+var _dialogue_reading: VBoxContainer
 
 func _make_panel_style(bg: Color, border: Color, radius: int = 10, pad_h: int = 16, pad_v: int = 12) -> StyleBoxFlat:
 	var sb = StyleBoxFlat.new()
@@ -86,21 +97,87 @@ func _make_panel_style(bg: Color, border: Color, radius: int = 10, pad_h: int = 
 	sb.content_margin_bottom = pad_v
 	return sb
 
-func _style_label(lbl: Label, sz: int = 15, col: Color = Color(0.95, 0.94, 0.91)) -> void:
+func _standard_fraction() -> float:
+	return clampf((_ui_height - 720.0) / 360.0, 0.0, 1.0)
+
+func _apply_text_size(control: Control, role: TextRole) -> void:
+	var pair: Vector2i = FONT_SIZES[role]
+	var fraction := _standard_fraction()
+	var font_size := roundi(lerpf(pair.x, pair.y, fraction))
+	control.add_theme_font_size_override("font_size", font_size)
+	if control is Button:
+		control.custom_minimum_size.y = roundi(lerpf(34.0, 43.0, fraction))
+	if control is OptionButton:
+		var popup: PopupMenu = control.get_popup()
+		popup.add_theme_font_size_override("font_size", font_size)
+		popup.add_theme_constant_override("v_separation", roundi(lerpf(8.0, 12.0, fraction)))
+
+func _style_label(lbl: Label, role: TextRole = TextRole.BODY, col: Color = Color(0.95, 0.94, 0.91)) -> void:
 	if cjk_font != null:
 		lbl.add_theme_font_override("font", cjk_font)
-	lbl.add_theme_font_size_override("font_size", sz)
+	lbl.set_meta(ROLE_META, role)
+	_apply_text_size(lbl, role)
 	lbl.add_theme_color_override("font_color", col)
+	lbl.add_theme_constant_override("line_spacing", 4)
 
-func _style_btn(btn: Button, sz: int = 15) -> void:
+func _style_btn(btn: Button) -> void:
 	if cjk_font != null:
 		btn.add_theme_font_override("font", cjk_font)
-	btn.add_theme_font_size_override("font_size", sz)
+	btn.set_meta(ROLE_META, TextRole.ACTION)
+	_apply_text_size(btn, TextRole.ACTION)
+
+func _center_size(panel: PanelContainer, preferred: Vector2) -> void:
+	if not is_instance_valid(panel):
+		return
+	var viewport := get_viewport().get_visible_rect().size
+	var fraction := _standard_fraction()
+	var half_width := minf(preferred.x * lerpf(.84, 1.0, fraction), viewport.x - 48.0) * .5
+	var half_height := minf(preferred.y, viewport.y * .89) * .5
+	panel.offset_left = -half_width
+	panel.offset_right = half_width
+	panel.offset_top = -half_height
+	panel.offset_bottom = half_height
+
+func _layout_for_viewport() -> void:
+	var viewport := get_viewport().get_visible_rect().size
+	if _ui_height != viewport.y:
+		_ui_height = viewport.y
+		for node in find_children("*", "Control", true, false):
+			var control := node as Control
+			if control.has_meta(ROLE_META):
+				_apply_text_size(control, control.get_meta(ROLE_META))
+	_center_size(inv_panel, Vector2(880, 764))
+	_center_size(shop_panel, Vector2(1000, 796))
+	_center_size(menu_panel, Vector2(800, 754))
+	_center_size(journal_panel, Vector2(800, 670))
+	var prompt_half := minf(viewport.x * .44, 480.0)
+	prompt_panel.offset_left = -prompt_half
+	prompt_panel.offset_right = prompt_half
+	var toast_half := minf(viewport.x * .41, 475.0)
+	toast_panel.offset_left = -toast_half
+	toast_panel.offset_right = toast_half
+	_fit_dialogue_body.call_deferred()
+
+func _fit_dialogue_body() -> void:
+	if not is_instance_valid(_dialogue_body):
+		return
+	var viewport := get_viewport().get_visible_rect().size
+	var fraction := _standard_fraction()
+	var half_width := minf(lerpf(720.0, 900.0, fraction), viewport.x - 48.0) * .5
+	var bottom := lerpf(24.0, 44.0, fraction)
+	var body_limit := maxf(56.0, viewport.y * .67 - dialogue_name.get_combined_minimum_size().y - dialogue_choices.get_combined_minimum_size().y - 48.0)
+	var reading_height := minf(body_limit, _dialogue_reading.get_combined_minimum_size().y)
+	_dialogue_body.custom_minimum_size.y = reading_height
+	dialogue_panel.offset_left = -half_width
+	dialogue_panel.offset_right = half_width
+	dialogue_panel.offset_bottom = -bottom
+	dialogue_panel.offset_top = -bottom - reading_height - dialogue_name.get_combined_minimum_size().y - dialogue_choices.get_combined_minimum_size().y - 46.0
 
 func setup(p_inventory: InventorySystem, initial_quality: String = "medium", initial_vol: float = 0.85, initial_muted: bool = false, has_save: bool = false) -> void:
 	inventory = p_inventory
 	_has_save = has_save
 	layer = 20
+	_ui_height = get_viewport().get_visible_rect().size.y
 	if ResourceLoader.exists(CJK_FONT_PATH):
 		var f = ResourceLoader.load(CJK_FONT_PATH)
 		if f is Font:
@@ -123,12 +200,12 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	top_bar_panel = PanelContainer.new()
 	top_bar_panel.add_theme_stylebox_override("panel", soft_pill)
 	top_bar_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	top_bar_panel.offset_left = -270; top_bar_panel.offset_right = -16
+	top_bar_panel.offset_left = -340; top_bar_panel.offset_right = -16
 	top_bar_panel.offset_top = 14; top_bar_panel.offset_bottom = 52
 	top_bar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_bar_label = Label.new()
 	top_bar_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_style_label(top_bar_label, 14, Color(0.95, 0.94, 0.90))
+	_style_label(top_bar_label, TextRole.SUPPORT, Color(0.95, 0.94, 0.90))
 	top_bar_label.text = "海边小屋 · 晴   [Esc] 菜单"
 	top_bar_panel.add_child(top_bar_label)
 	add_child(top_bar_panel)
@@ -138,12 +215,14 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	prompt_panel.add_theme_stylebox_override("panel", soft_pill)
 	prompt_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt_panel.offset_left = -300; prompt_panel.offset_right = 300
-	prompt_panel.offset_top = -72; prompt_panel.offset_bottom = -30
+	prompt_panel.offset_top = -72; prompt_panel.offset_bottom = -24
+	prompt_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	prompt_panel.visible = false
 	prompt_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompt_label = Label.new()
+	prompt_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(prompt_label, 16, Color(0.99, 0.97, 0.91))
+	_style_label(prompt_label, TextRole.PROMPT, Color(0.99, 0.97, 0.91))
 	prompt_panel.add_child(prompt_label)
 	add_child(prompt_panel)
 
@@ -152,12 +231,13 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	toast_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.11, 0.22, 0.24, 0.92), Color(0.65, 0.85, 0.82, 0.45), 14, 18, 9))
 	toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	toast_panel.offset_left = -310; toast_panel.offset_right = 310
-	toast_panel.offset_top = 24; toast_panel.offset_bottom = 66
+	toast_panel.offset_top = 62; toast_panel.offset_bottom = 110
 	toast_panel.visible = false
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_label = Label.new()
+	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(toast_label, 15, Color(0.96, 0.99, 0.96))
+	_style_label(toast_label, TextRole.PROMPT, Color(0.96, 0.99, 0.96))
 	toast_panel.add_child(toast_label)
 	add_child(toast_panel)
 
@@ -173,40 +253,38 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	var ihdr = HBoxContainer.new()
 	var ititle = Label.new(); ititle.text = "海边随身背包"; ititle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_label(ititle, 19, Color(0.98, 0.95, 0.86))
+	_style_label(ititle, TextRole.TITLE, Color(0.98, 0.95, 0.86))
 	ihdr.add_child(ititle)
 	var journal := Button.new()
 	journal.text = "潜海手记 [J]"
-	_style_btn(journal, 14)
+	_style_btn(journal)
 	journal.pressed.connect(func(): journal_requested.emit())
 	ihdr.add_child(journal)
-	var iclose = Button.new(); iclose.text = "关闭 [Esc]"; _style_btn(iclose, 14)
+	var iclose = Button.new(); iclose.text = "关闭 [Esc]"; _style_btn(iclose)
 	iclose.pressed.connect(close_all_panels)
 	ihdr.add_child(iclose)
 	ivb.add_child(ihdr)
 
 	inv_res_label = Label.new(); inv_res_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(inv_res_label, 14, Color(0.86, 0.93, 0.92))
+	_style_label(inv_res_label, TextRole.BODY, Color(0.86, 0.93, 0.92))
 	ivb.add_child(inv_res_label)
 	ivb.add_child(HSeparator.new())
 
 	inv_place_title = Label.new()
 	inv_place_title.text = "已拥有的家居物品（选择后对准地面/桌面按 E 摆放 · Q 旋转 · Z 收回）："
-	_style_label(inv_place_title, 14, Color(0.92, 0.90, 0.84))
+	inv_place_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_style_label(inv_place_title, TextRole.SUPPORT, Color(0.92, 0.90, 0.84))
 	ivb.add_child(inv_place_title)
 
 	inv_items_box = VBoxContainer.new(); inv_items_box.add_theme_constant_override("separation", 8)
 	inv_items_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if inventory.items_def.has("g31_oak_chair"):
-		inv_items_scroll = _scroll_list(ivb, inv_items_box, 214)
-	else:
-		ivb.add_child(inv_items_box)
+	inv_items_scroll = _scroll_list(ivb, inv_items_box, 88)
 	_build_boat_cargo(ivb)
 
 	var iact = HBoxContainer.new(); iact.add_theme_constant_override("separation", 10)
-	var b_save = Button.new(); b_save.text = "保存进度 [F5]"; _style_btn(b_save, 14)
+	var b_save = Button.new(); b_save.text = "保存进度 [F5]"; _style_btn(b_save)
 	b_save.pressed.connect(func(): save_game_requested.emit())
-	var b_load = Button.new(); b_load.text = "读取上次存档 [F9]"; _style_btn(b_load, 14)
+	var b_load = Button.new(); b_load.text = "读取上次存档 [F9]"; _style_btn(b_load)
 	b_load.pressed.connect(func(): load_game_requested.emit())
 	iact.add_child(b_save); iact.add_child(b_load)
 	ivb.add_child(iact)
@@ -224,29 +302,26 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	var shdr = HBoxContainer.new()
 	var stitle = Label.new(); stitle.text = "海边杂货铺 · 拾物等价兑换柜台"; stitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_label(stitle, 19, Color(0.98, 0.95, 0.86))
+	_style_label(stitle, TextRole.TITLE, Color(0.98, 0.95, 0.86))
 	shdr.add_child(stitle)
-	var sclose = Button.new(); sclose.text = "离开柜台 [Esc]"; _style_btn(sclose, 14)
+	var sclose = Button.new(); sclose.text = "离开柜台 [Esc]"; _style_btn(sclose)
 	sclose.pressed.connect(close_all_panels)
 	shdr.add_child(sclose)
 	svb.add_child(shdr)
 
 	shop_res_label = Label.new(); shop_res_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(shop_res_label, 14, Color(0.84, 0.94, 0.92))
+	_style_label(shop_res_label, TextRole.BODY, Color(0.84, 0.94, 0.92))
 	svb.add_child(shop_res_label)
 	var srule = Label.new()
 	srule.text = "兑换规则：等价精确凑齐对应贝壳值即可兑换（扇贝/海玻璃=1，海螺=2），面额凑不齐绝不多扣。"
 	srule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(srule, 13, Color(0.80, 0.84, 0.82))
+	_style_label(srule, TextRole.SUPPORT, Color(0.80, 0.84, 0.82))
 	svb.add_child(srule)
 	svb.add_child(HSeparator.new())
 
 	shop_offers_box = VBoxContainer.new(); shop_offers_box.add_theme_constant_override("separation", 8)
 	shop_offers_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if inventory.items_def.has("g31_oak_chair"):
-		_scroll_list(svb, shop_offers_box, 352)
-	else:
-		svb.add_child(shop_offers_box)
+	_scroll_list(svb, shop_offers_box, 88)
 	add_child(shop_panel)
 
 	# 8. Formal Product Pause / Main Menu Panel (Esc)
@@ -256,30 +331,35 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	menu_panel.offset_left = -285; menu_panel.offset_right = 285
 	menu_panel.offset_top = -270; menu_panel.offset_bottom = 270
 	menu_panel.visible = false
-	var mvb = VBoxContainer.new(); mvb.add_theme_constant_override("separation", 10)
-	menu_panel.add_child(mvb)
+	var menu_frame := VBoxContainer.new()
+	menu_frame.add_theme_constant_override("separation", 10)
+	menu_panel.add_child(menu_frame)
+	var mvb := VBoxContainer.new()
+	mvb.add_theme_constant_override("separation", 10)
 
 	var mtitle = Label.new(); mtitle.text = "海下拾光 · 海边小屋"; mtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(mtitle, 22, Color(0.99, 0.96, 0.88))
-	mvb.add_child(mtitle)
+	_style_label(mtitle, TextRole.TITLE, Color(0.99, 0.96, 0.88))
+	menu_frame.add_child(mtitle)
+	_scroll_list(menu_frame, mvb, 88)
 
 	var msub = Label.new(); msub.text = "没有任务打卡，按自己的节奏看海、赶海、布置小屋、陪猫听雨。"
+	msub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(msub, 13, Color(0.80, 0.86, 0.86))
+	_style_label(msub, TextRole.SUPPORT, Color(0.80, 0.86, 0.86))
 	mvb.add_child(msub)
 	mvb.add_child(HSeparator.new())
 
-	var btn_resume = Button.new(); btn_resume.text = "继续海边生活 [Esc]"; _style_btn(btn_resume, 15)
+	var btn_resume = Button.new(); btn_resume.text = "继续海边生活 [Esc]"; _style_btn(btn_resume)
 	btn_resume.pressed.connect(close_all_panels)
 	mvb.add_child(btn_resume)
 
 	var row_save = HBoxContainer.new(); row_save.add_theme_constant_override("separation", 8)
-	var btn_msave = Button.new(); btn_msave.text = "保存进度"; btn_msave.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(btn_msave, 14)
+	var btn_msave = Button.new(); btn_msave.text = "保存进度"; btn_msave.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(btn_msave)
 	btn_msave.pressed.connect(func(): save_game_requested.emit())
-	menu_continue_btn = Button.new(); menu_continue_btn.text = "读取存档"; menu_continue_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(menu_continue_btn, 14)
+	menu_continue_btn = Button.new(); menu_continue_btn.text = "读取存档"; menu_continue_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(menu_continue_btn)
 	menu_continue_btn.disabled = not _has_save
 	menu_continue_btn.pressed.connect(func(): load_game_requested.emit())
-	var btn_new = Button.new(); btn_new.text = "开始新体验"; btn_new.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(btn_new, 14)
+	var btn_new = Button.new(); btn_new.text = "开始新体验"; btn_new.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _style_btn(btn_new)
 	btn_new.pressed.connect(func(): new_game_requested.emit())
 	row_save.add_child(btn_msave); row_save.add_child(menu_continue_btn); row_save.add_child(btn_new)
 	mvb.add_child(row_save)
@@ -288,7 +368,7 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	# Settings: Quality, Volume, Mute, Onboarding Guide Toggle
 	var row_q = HBoxContainer.new(); row_q.add_theme_constant_override("separation", 10)
-	var qlbl = Label.new(); qlbl.text = "画面档位："; _style_label(qlbl, 14)
+	var qlbl = Label.new(); qlbl.text = "画面档位："; _style_label(qlbl, TextRole.BODY)
 	var quality_group := ButtonGroup.new()
 	row_q.add_child(qlbl)
 	var tier_labels := {"low":"省电", "medium":"平衡", "high":"高画质"}
@@ -297,20 +377,20 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 		button.text = tier_labels[tier]
 		button.toggle_mode = true
 		button.button_group = quality_group
-		_style_btn(button, 14)
+		_style_btn(button)
 		button.pressed.connect(func(): quality_changed.emit(tier))
 		quality_buttons[tier] = button
 		row_q.add_child(button)
 	mvb.add_child(row_q)
 	upsampling_setting = CheckButton.new()
 	upsampling_setting.hide()
-	_style_btn(upsampling_setting, 14)
+	_style_btn(upsampling_setting)
 	upsampling_setting.toggled.connect(func(enabled: bool): upsampling_changed.emit(enabled))
 	mvb.add_child(upsampling_setting)
 	set_quality_display(initial_quality)
 
 	var row_v = HBoxContainer.new(); row_v.add_theme_constant_override("separation", 10)
-	var vlbl = Label.new(); vlbl.text = "环境音量："; _style_label(vlbl, 14)
+	var vlbl = Label.new(); vlbl.text = "环境音量："; _style_label(vlbl, TextRole.BODY)
 	settings_vol_slider = HSlider.new(); settings_vol_slider.min_value = 0.0; settings_vol_slider.max_value = 1.0; settings_vol_slider.step = 0.05
 	settings_vol_slider.value = initial_vol; settings_vol_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_vol_slider.value_changed.connect(func(val: float): volume_changed.emit(val, settings_mute_chk.button_pressed))
@@ -321,11 +401,11 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 
 	var help_button := Button.new()
 	help_button.text = "操作指引"
-	_style_btn(help_button, 14)
+	_style_btn(help_button)
 	mvb.add_child(help_button)
 	help_text = Label.new()
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_label(help_text, 14, Color(0.85, 0.90, 0.89))
+	_style_label(help_text, TextRole.BODY, Color(0.85, 0.90, 0.89))
 	help_text.text = ("WASD 行走或游泳 · Shift 慢跑 · 鼠标环视\n"
 		+ "Ctrl 下潜 · 空格上浮 · N 切换水肺 · Y 面镜边\n"
 		+ "E 互动/拾取/骑车(院侧) · B 车铃 · I 背包 · J 手记\n"
@@ -335,14 +415,16 @@ func setup(p_inventory: InventorySystem, initial_quality: String = "medium", ini
 	help_button.pressed.connect(func(): help_text.visible = not help_text.visible)
 	mvb.add_child(help_text)
 
-	menu_status_label = Label.new(); menu_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_style_label(menu_status_label, 13, Color(0.75, 0.90, 0.85))
+	menu_status_label = Label.new(); menu_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; menu_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_style_label(menu_status_label, TextRole.SUPPORT, Color(0.75, 0.90, 0.85))
 	mvb.add_child(menu_status_label)
 
-	var btn_quit = Button.new(); btn_quit.text = "退出游戏"; _style_btn(btn_quit, 14)
+	var btn_quit = Button.new(); btn_quit.text = "退出游戏"; _style_btn(btn_quit)
 	btn_quit.pressed.connect(func(): quit_game_requested.emit())
 	mvb.add_child(btn_quit)
 	add_child(menu_panel)
+	get_viewport().size_changed.connect(_layout_for_viewport)
+	_layout_for_viewport()
 
 func enable_upsampling_setting(enabled: bool, scale: float) -> void:
 	upsampling_setting.text = "FSR 2 上采样（实验 · 3D %d%%）" % roundi(scale * 100.0)
@@ -366,24 +448,27 @@ func present_dialogue(speaker: String, line: String, labels: Array[String], call
 		add_child(dialogue_panel)
 		dialogue_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 		dialogue_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		dialogue_panel.offset_left = -300
-		dialogue_panel.offset_right = 300
-		dialogue_panel.offset_bottom = -44
 		var content := VBoxContainer.new()
 		content.add_theme_constant_override("separation", 8)
 		dialogue_panel.add_child(content)
 		dialogue_name = Label.new()
-		_style_label(dialogue_name, 19, Color(0.98,0.89,0.70))
+		_style_label(dialogue_name, TextRole.TITLE, Color(0.98,0.89,0.70))
 		content.add_child(dialogue_name)
+		_dialogue_reading = VBoxContainer.new()
+		_dialogue_reading.add_theme_constant_override("separation", 6)
+		_dialogue_body = _scroll_list(content, _dialogue_reading, 0)
+		_dialogue_body.size_flags_vertical = Control.SIZE_FILL
 		dialogue_context = Label.new()
-		_style_label(dialogue_context, 14, Color(0.72, 0.82, 0.82))
+		_style_label(dialogue_context, TextRole.SUPPORT, Color(0.72, 0.82, 0.82))
 		dialogue_context.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		content.add_child(dialogue_context)
+		_dialogue_reading.add_child(dialogue_context)
 		dialogue_text = Label.new()
-		_style_label(dialogue_text, 17)
+		_style_label(dialogue_text, TextRole.READING)
 		dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		content.add_child(dialogue_text)
+		_dialogue_reading.add_child(dialogue_text)
+		_dialogue_reading.minimum_size_changed.connect(_fit_dialogue_body, CONNECT_DEFERRED)
 		dialogue_choices = VBoxContainer.new()
+		dialogue_choices.add_theme_constant_override("separation", 6)
 		content.add_child(dialogue_choices)
 	dialogue_name.text = speaker
 	dialogue_context.text = context
@@ -396,10 +481,13 @@ func present_dialogue(speaker: String, line: String, labels: Array[String], call
 		var option := Button.new()
 		option.text = labels[index]
 		option.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_style_btn(option, 15)
+		_style_btn(option)
 		option.pressed.connect(callbacks[index])
 		dialogue_choices.add_child(option)
+	_dialogue_body.scroll_vertical = 0
+	_fit_dialogue_body()
 	dialogue_panel.show()
+	_fit_dialogue_body.call_deferred()
 	if dialogue_choices.get_child_count() > 0:
 		dialogue_choices.get_child(0).grab_focus()
 	panel_visibility_changed.emit(true)
@@ -441,10 +529,11 @@ func _clear_journal() -> void:
 		journal_panel.queue_free()
 		journal_panel = null
 
-func _entry(parent: Control, caption: String, size_px: int, tint: Color) -> Label:
+func _entry(parent: Control, caption: String, role: TextRole, tint: Color) -> Label:
 	var line := Label.new()
 	line.text = caption
-	_style_label(line, size_px, tint)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_style_label(line, role, tint)
 	parent.add_child(line)
 	return line
 
@@ -458,11 +547,8 @@ func toggle_journal(data: Dictionary) -> void:
 	journal_panel = PanelContainer.new()
 	journal_panel.add_theme_stylebox_override("panel", _make_panel_style(Color("#12272df5"), Color("#739c9966"), 14, 28, 22))
 	journal_panel.set_anchors_preset(Control.PRESET_CENTER)
-	journal_panel.offset_left = -250
-	journal_panel.offset_right = 250
-	journal_panel.offset_top = -200
-	journal_panel.offset_bottom = 200
 	add_child(journal_panel)
+	_center_size(journal_panel, Vector2(800, 670))
 	var ink := Color("#fff1ce")
 	var sea := Color("#9edbd1")
 	var quiet := Color("#bdcecd")
@@ -471,35 +557,39 @@ func toggle_journal(data: Dictionary) -> void:
 	journal_panel.add_child(page)
 	var header := HBoxContainer.new()
 	page.add_child(header)
-	_entry(header, "潜海手记", 23, ink).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := _entry(header, "潜海手记", TextRole.TITLE, ink)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var close := Button.new()
 	close.text = "合上 [J / Esc]"
-	_style_btn(close, 14)
+	_style_btn(close)
 	close.pressed.connect(close_all_panels)
 	header.add_child(close)
 	page.add_child(HSeparator.new())
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(scroll)
 	var entries := VBoxContainer.new()
 	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	entries.add_theme_constant_override("separation", 10)
 	scroll.add_child(entries)
-	_entry(entries, "沿途发现", 16, sea)
+	_entry(entries, "沿途发现", TextRole.BODY, sea)
 	if data.sites.is_empty():
-		_entry(entries, "下次潜水时，看看礁石后面有什么。", 16, quiet)
+		_entry(entries, "下次潜水时，看看礁石后面有什么。", TextRole.BODY, quiet)
 	for site in data.sites:
-		_entry(entries, site, 18, ink)
+		_entry(entries, site, TextRole.BODY, ink)
 	entries.add_child(HSeparator.new())
-	_entry(entries, "水下渔获    ·    累计 %d 件" % data.total, 16, sea)
+	_entry(entries, "水下渔获    ·    累计 %d 件" % data.total, TextRole.BODY, sea)
 	if data.counts.is_empty():
-		_entry(entries, "还没有带回渔获。", 16, quiet)
+		_entry(entries, "还没有带回渔获。", TextRole.BODY, quiet)
 	for item in data.counts:
 		var row := HBoxContainer.new()
 		entries.add_child(row)
-		_entry(row, inventory.get_def(item).name, 18, ink).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_entry(row, "× %d" % data.counts[item], 17, quiet)
-	_entry(page, "兑换后仍保留记录。旧存档只计入有记录的采获。", 14, quiet)
+		_entry(row, inventory.get_def(item).name, TextRole.BODY, ink).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var quantity := _entry(row, "× %d" % data.counts[item], TextRole.BODY, quiet)
+		quantity.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_entry(page, "兑换后仍保留记录。旧存档只计入有记录的采获。", TextRole.SUPPORT, quiet)
 	panel_visibility_changed.emit(true)
 
 func any_panel_open() -> bool:
@@ -570,9 +660,10 @@ func _build_boat_cargo(parent: VBoxContainer) -> void:
 	cargo_box.add_theme_constant_override("separation", 8)
 	parent.add_child(cargo_box)
 	cargo_title = Label.new()
-	_style_label(cargo_title)
+	_style_label(cargo_title, TextRole.BODY)
 	cargo_box.add_child(cargo_title)
 	cargo_pick = OptionButton.new()
+	cargo_pick.fit_to_longest_item = true
 	_style_btn(cargo_pick)
 	if cjk_font != null:
 		cargo_pick.get_popup().add_theme_font_override("font", cjk_font)
@@ -585,6 +676,7 @@ func _build_boat_cargo(parent: VBoxContainer) -> void:
 	cargo_take = Button.new()
 	cargo_take.text = "取回 1 件"
 	for button in [cargo_put, cargo_take]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_style_btn(button)
 		actions.add_child(button)
 	cargo_put.pressed.connect(func(): cargo_transfer_requested.emit(_cargo_selection(), true))
@@ -654,7 +746,7 @@ func refresh_inventory_ui() -> void:
 		var empty_lbl = Label.new()
 		empty_lbl.text = "暂无已兑换的家居物品。可先到海滩拾贝或潜游捕捞，再沿路牌前往海边杂货铺兑换。"
 		empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_style_label(empty_lbl, 14, Color(0.76, 0.80, 0.80))
+		_style_label(empty_lbl, TextRole.BODY, Color(0.76, 0.80, 0.80))
 		inv_items_box.add_child(empty_lbl)
 		return
 	for p in placeables:
@@ -665,12 +757,12 @@ func refresh_inventory_ui() -> void:
 		lbl.text = "%s ×%d  (%s)" % [str(d.get("name", iid)), int(p["count"]), str(d.get("description", ""))]
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_style_label(lbl, 14, Color(0.95, 0.94, 0.90))
+		_style_label(lbl, TextRole.BODY, Color(0.95, 0.94, 0.90))
 		row.add_child(lbl)
 		if d.get("use") in ["read", "drink"]:
 			var use_button := Button.new()
 			use_button.text = "阅读" if d.use == "read" else "饮用"
-			_style_btn(use_button, 14)
+			_style_btn(use_button)
 			use_button.pressed.connect(func():
 				close_all_panels()
 				home_item_use_requested.emit(iid)
@@ -679,7 +771,7 @@ func refresh_inventory_ui() -> void:
 		if d.get("placeable", false):
 			var place_button := Button.new()
 			place_button.text = "选择摆放"
-			_style_btn(place_button, 14)
+			_style_btn(place_button)
 			place_button.pressed.connect(func():
 				close_all_panels()
 				place_item_requested.emit(iid)
@@ -704,7 +796,7 @@ func refresh_shop_ui() -> void:
 		lbl.text = "%s — 需 %d 贝壳值\n%s" % [str(o.get("label", rid)), cost, str(rdef.get("description", ""))]
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_style_label(lbl, 14, Color(0.95, 0.94, 0.90))
+		_style_label(lbl, TextRole.BODY, Color(0.95, 0.94, 0.90))
 		row.add_child(lbl)
 		var btn = Button.new()
 		btn.set_meta("offer_id", oid)
@@ -714,7 +806,7 @@ func refresh_shop_ui() -> void:
 			btn.text = "需零钱凑%d" % cost
 		else:
 			btn.text = "拾物不足"
-		_style_btn(btn, 14)
+		_style_btn(btn)
 		btn.pressed.connect(func(): trade_offer_requested.emit(oid))
 		row.add_child(btn)
 		shop_offers_box.add_child(row)
