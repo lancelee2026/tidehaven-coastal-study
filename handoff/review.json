@@ -1,6 +1,6 @@
 {
   "task": "TE-G32",
-  "revision": "TE-G32-R01-E-POSE-CLOSURE",
+  "revision": "TE-G32-R01-E2-FROZEN-RUNTIME-VERIFY",
   "status": "PARTIAL",
   "role": "developer",
   "productionGate": "HOLD",
@@ -1774,7 +1774,7 @@
     "DEV_GATE": "PARTIAL",
     "QA_LEVEL": "L3",
     "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-    "ENGINEERING_GATE": "HOLD",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1790,13 +1790,14 @@
     "G31-C": "PASS_SCOPED",
     "G31-D": "PARTIAL",
     "G31-E": "PARTIAL",
-    "RUNTIME_GATE": "ATTESTED_DIAGNOSIS_ONLY",
+    "RUNTIME_GATE": "ATTESTED",
     "R01-0": "PASS_SCOPED",
     "R01-A": "PASS_SCOPED",
-    "R01-B": "FAIL_PENDING_FIXED_RUNTIME",
+    "R01-B": "PASS_SCOPED",
     "R01-C": "PASS_SCOPED",
     "R01-D": "PARTIAL",
-    "R01-E-POSE": "BLOCKED_RUNTIME_RECHECK"
+    "R01-E-POSE": "PASS_SCOPED",
+    "R01-E2": "PASS_SCOPED"
   },
   "performance": {
     "street-walk": {
@@ -3676,5 +3677,30 @@
     "fixtureSHA256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
     "geometrySupportedUnoccupied": true,
     "evidence": "handoff/evidence/g32/r01/pose_closure/index.json"
+  },
+  "teG32R01E2": {
+    "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+    "runtimeHead": "87a6254c8edb2fcc653ea46ad91c29a7afcf01ba",
+    "baselinePublic": "c423c34dfb408496d6db1f7ecf44d20798f121d3",
+    "gates": {
+      "DEV_GATE": "PARTIAL",
+      "R01-E2": "PASS_SCOPED",
+      "R01-E-POSE": "PASS_SCOPED",
+      "R01-B": "PASS_SCOPED",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "launches": 2,
+    "launchLimit": 3,
+    "originalInputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+    "freshOutputAndSecondInputSha256": "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73",
+    "allThreeActorsZeroP0HorizontalError": true,
+    "realSaveFingerprintsUnchanged": true,
+    "evidence": "handoff/evidence/g32/r01/pose_closure_e2/index.json"
   }
 }

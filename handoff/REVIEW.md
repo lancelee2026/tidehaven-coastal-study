@@ -1,3 +1,15 @@
+# TE-G32-R01-E2 · 固定候选定点实机交接
+
+**DEV_GATE=PARTIAL · R01-E2=PASS_SCOPED · ENGINEERING_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+原档 F9 与新 F5 跨进程 F9 均通过。三名居民同步 P0 水平误差均为 0，支撑与胶囊、朝向和日程字段有效。陈汐两次均连续走向 index 5，接地进入工作状态。真实档指纹未变。只运行必要的 2 次 Godot，固定源码 `bda9662e323b0d08b3d926436147e8f6b273bdf4`。
+
+两次验证覆盖同布局 v3、已挂载城镇居民和两份实档。跨场景未挂载→挂载、门状态跨世界顺序、无安全点时 F9 提示与存档一致性，以及临时角色碰撞仍待定向 QA。R01-D 的座椅、拒读拒写、避雨、分层和短窗继续按旧源码范围引用。G31 fair FAIL、OP-25 P1 OPEN、家内动态覆盖不足和镇区短窗 NOT_RUN 保留。
+
+[接力详情](TE-G32_RESUME.md) · [监督与实机证据](evidence/g32/r01/pose_closure_e2/index.json)
+
+---
+
 # TE-G32-R01-E · 居民位置连续性开发交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED_DIAGNOSIS_ONLY**

@@ -1,5 +1,27 @@
 # TE-G32 · 小镇居民自主生活
 
+## R01-E2 · 固定候选原档与跨进程复验
+
+**DEV_GATE=PARTIAL · R01-E2=PASS_SCOPED · ENGINEERING_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+固定源码 `bda9662e323b0d08b3d926436147e8f6b273bdf4`，E2 的 godot/ 增量为零。运行 HEAD `87a6254c8edb2fcc653ea46ad91c29a7afcf01ba`，启动 2/3 次，全程 strict 5 秒采样、210 秒上限、M4 / Metal Forward+ / 1920×1080 Medium FSR2 0.77 / 60 cap + VSync。进程 PID 与出生时间独立，采样均为 nominal / AC_FULL，无热中止。验证结束后原生进程已清，保持既有 3 棵工作树。真实主档、G31/G32 候选及备份共 6 路径存在性和 SHA256 前后一致，原 07 源档哈希未变。
+
+| 验证 | PID | F9 同步耗时（ms） | 三人最大 P0 XZ 误差（m） | 最大 P0 支撑差（m） | 陈汐接地到达半径（m） | 完整宿主样本 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01-original-f9-and-f5 | 59201 | 5.410 | 0.000 | 0.000756 | 0.302540 | 3 |
+| 02-independent-f9 | 59527 | 4.734 | 0.000 | 0.000756 | 0.302540 | 3 |
+
+- 原 07 F9 三人同步 P0 带支撑且胶囊无重叠。yaw 与保存高度误差在浮点精度内，target、phase、point、dwell 与原档相符。三人各保留四个首批物理步，陈汐接续原 index 5 并接地进入 work。
+- 在陈汐实际 travel、target 5、dwell 0 时用 F5 另存隔离文件。原 07 SHA256 为 `4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6`。F5 新文件 SHA256 为 `b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73`，实际由第二个进程作为输入使用。
+- 新进程 F9 重复通过相同门槛，文件及备份状态未变，无 .corrupt。家具 UID、位置与角度、库存、猫碗、关系、任务、故事事实、舟车位置与船仓字段在两轮均通过。空中无支撑负控拒绝局部恢复且不变更角色。
+- 测试驱动增量明确记录保存高度差、实际支撑差、关系和 F5 精确脚点。沿用其余 P0、首步和到达阈值，未设置演员位置、目标、速度或碰撞。
+
+两次验证覆盖同布局 v3、已挂载城镇居民和两份实档。跨场景未挂载→挂载、门状态跨世界顺序、无安全点时 F9 提示与存档一致性，以及临时角色碰撞仍待定向 QA。R01-D 的座椅、拒读拒写、避雨、分层和短窗继续按旧源码范围引用。G31 fair FAIL、OP-25 P1 OPEN、家内动态覆盖不足和镇区短窗 NOT_RUN 保留。
+
+[本轮运行索引](evidence/g32/r01/pose_closure_e2/index.json)含启动时刻、退出、PID / birth、runner SHA256、档位衔接 SHA256 与监督遥测。原始隔离档和完整引擎日志仅留本机。可申请总控审核独立 L3 QA。产品和生产保持 HOLD。
+
+---
+
 ## R01-E · 居民跨进程位置连续性
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED_DIAGNOSIS_ONLY**

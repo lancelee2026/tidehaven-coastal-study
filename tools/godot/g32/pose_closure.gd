@@ -36,9 +36,11 @@ func _restore_slice() -> void:
 		row["p0"] = _actor_sample(actor)
 		row["p0Geometry"] = geometry
 		row["p0HorizontalErrorM"] = _xz_distance(actor.global_position, _point(original.at))
+		row["p0SavedHeightErrorM"] = absf(actor.global_position.y - float(original.at[1]))
+		row["p0SupportGapM"] = absf(actor.global_position.y - float(geometry.supportAt[1])) if geometry.supported else null
 		row["p0YawErrorRad"] = absf(wrapf(actor.rotation.y - float(original.yaw), -PI, PI))
 		row["p0PhysicsFrame"] = Engine.get_physics_frames()
-		checks["p0_" + id] = checks.trueF9Synchronous and row.p0HorizontalErrorM <= .10 and row.p0YawErrorRad <= .26 and geometry.supported and geometry.unoccupied
+		checks["p0_" + id] = checks.trueF9Synchronous and row.p0HorizontalErrorM <= .10 and row.p0YawErrorRad <= .26 and row.p0SavedHeightErrorM <= .10 and geometry.supported and geometry.unoccupied
 		checks["state_" + id] = int(actor.phase) == int(original.phase) and int(actor.target) == int(original.target) and actor._stop().id == original.point and absf(actor.dwell - float(original.dwell)) <= .001
 		row["postPhysics"] = []
 	_key(KEY_F9, false)
@@ -102,6 +104,7 @@ func _restore_slice() -> void:
 	checks.furniture = mounted_items.size() == saved_items.size() and saved_items.all(func(item):
 		return mounted_items.any(func(placed): return _same_placed_item(placed, item)))
 	checks.catBowls = app.cat_companion.bowl_portions == input.cat.bowlPortions
+	checks.priorRelationships = app.residents.relationships == input.residentLife.relationships
 	checks.priorFactsAndTasks = input.residentLife.story.facts.keys().all(func(id): return app.residents.story.facts.has(id)) and app.residents.progress == input.residentLife.quests
 	var ship: Dictionary = input.worldStates.town.get("coastalBoat", {})
 	var bike: Dictionary = input.worldStates.town.get("coastalBicycle", {})
@@ -191,7 +194,9 @@ func _save_traveller_copy(original_slot: String, fisher: CharacterBody3D) -> boo
 	var written := _fixture_json(path)
 	var resident: Dictionary = written.get("residentLife", {}).get("poses", {}).get("bay_fisher", {})
 	var valid: bool = (written.get("residentSchedule") == "g32" and app.validate_save_payload(written).get("valid", false)
-		and int(resident.get("target", -1)) == 5 and float(resident.get("dwell", -1.0)) == 0.0)
+		and int(written.get("residentLife", {}).get("version", 0)) == 3
+		and int(resident.get("target", -1)) == 5 and float(resident.get("dwell", -1.0)) == 0.0
+		and _point(resident.at).distance_to(_point(before.at)) <= .001)
 	_data.restoreEvidence["freshSave"] = {"sha256": FileAccess.get_sha256(path) if FileAccess.file_exists(path) else "",
 		"beforeF5": before, "savedFisher": resident, "validatedFile": valid,
 		"input": "native F5 while walking after original F9; separate isolated output slot"}

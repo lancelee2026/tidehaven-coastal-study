@@ -1,0 +1,152 @@
+{
+  "schema": "g32-r01-e2-frozen-pose-v1",
+  "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+  "launches": 2,
+  "limit": 3,
+  "preflight": [
+    {
+      "file": "preflight.host.json.gz",
+      "sha256": "bf05139127a703c3241538f23360f00aae995358ae91dc505a203201dd055c1c",
+      "originalSha256": "08cfbcb14d2ff7b536f372d91c7c52b2dfd8e19b6b3c5f1d8e6b830b8266181b"
+    },
+    {
+      "file": "preflight.supervisor.json.gz",
+      "sha256": "4d2345e7f5813f9e067793677cedb596622c114202384649df4f447a04693585",
+      "originalSha256": "5feb8703a09c0a24b2c7e025403e04195653d2f442ceabb2eed95f75b80c5f49"
+    }
+  ],
+  "runs": [
+    {
+      "case": "01-original-f9-and-f5",
+      "id": "tidehaven-g32-r01.restore.4NfSbp",
+      "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "runtimeHead": "87a6254c8edb2fcc653ea46ad91c29a7afcf01ba",
+      "runnerSha256": "aedd8513e9b51037f83bb51ec5cc58bc2044e0e6cec6a9f45d7eab92297af3b7",
+      "inputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+      "outputSha256": "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73",
+      "pid": 59201,
+      "birth": "Sat Dec 12 19:58:20 2026",
+      "gameExit": 0,
+      "exit": 0,
+      "thermalStop": null,
+      "completeHostSamples": 3,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "thermalWarning": false,
+      "startedUtc": "2026-12-12T11:58:19Z",
+      "endedUtc": "2026-12-12T11:58:33Z",
+      "checks": {
+        "airbornePosRefusesLocalRecovery": true,
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "freshF5WhileMoving": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": true,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "priorRelationships": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "transport": true,
+        "trueF9Synchronous": true
+      },
+      "manifestErrors": [],
+      "parseErrors": [],
+      "files": [
+        {
+          "file": "01-original-f9-and-f5.run.json.gz",
+          "sha256": "bc51fae1877b60f5830dd5bf095e57475f1882eee8979ba97ef923eb9a1b3de6",
+          "originalSha256": "a241f137ca36505cc98c85bc2efa549e70ad5ee0ffee6a7979374265897e0294"
+        },
+        {
+          "file": "01-original-f9-and-f5.host.json.gz",
+          "sha256": "b7e475d90252ff34f7d4fcca4462eafc0adf2a413030c742dd728dd3d1a5d90b",
+          "originalSha256": "1c13452027d34cf21cca6c22796a59aca1db19d2145982d096ee83d2266eab53"
+        },
+        {
+          "file": "01-original-f9-and-f5.supervisor.json.gz",
+          "sha256": "62b0d627fdb899e1215f9b96d8be391b22f627f345ca72ceaaef698eb159d86d",
+          "originalSha256": "81331c336f828bad38af6354563489271d349526bc79cefdbb20d936a18bd107"
+        }
+      ]
+    },
+    {
+      "case": "02-independent-f9",
+      "id": "tidehaven-g32-r01.restore.KT0Dni",
+      "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "runtimeHead": "87a6254c8edb2fcc653ea46ad91c29a7afcf01ba",
+      "runnerSha256": "aedd8513e9b51037f83bb51ec5cc58bc2044e0e6cec6a9f45d7eab92297af3b7",
+      "inputSha256": "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73",
+      "outputSha256": null,
+      "pid": 59527,
+      "birth": "Sat Dec 12 19:59:04 2026",
+      "gameExit": 0,
+      "exit": 0,
+      "thermalStop": null,
+      "completeHostSamples": 3,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "thermalWarning": false,
+      "startedUtc": "2026-12-12T11:59:03Z",
+      "endedUtc": "2026-12-12T11:59:16Z",
+      "checks": {
+        "airbornePosRefusesLocalRecovery": true,
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": true,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "priorRelationships": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "transport": true,
+        "trueF9Synchronous": true
+      },
+      "manifestErrors": [],
+      "parseErrors": [],
+      "files": [
+        {
+          "file": "02-independent-f9.run.json.gz",
+          "sha256": "7af2a114dd89ebb2e75402af9b09c9b76e562fc4b546ebe74fa676f8f9b3d1d1",
+          "originalSha256": "99658f1a3fcc627740eb8396b2e0dd380f63c17cf77e77dfead82fbc923c7c5b"
+        },
+        {
+          "file": "02-independent-f9.host.json.gz",
+          "sha256": "390e9d3b39e6c9c3a7d0f38654bb59c41c333a38a08c03f51c9695d21ab4a018",
+          "originalSha256": "d3c2e9f02a311a02b42289d44faaa7cde247d8a080e163e748d419342fc9e82f"
+        },
+        {
+          "file": "02-independent-f9.supervisor.json.gz",
+          "sha256": "68e25566b0d7520a2bed620314197582855bab152aa2da6bd03469b0c65b04f1",
+          "originalSha256": "b403cc329b9bb08056495eaf23d0c2e86d3e5950874569c5e49178911e3ce5c2"
+        }
+      ]
+    }
+  ],
+  "note": "Public JSON reports redact local absolute path values. Private run directories preserve raw logs and isolated saves."
+}
