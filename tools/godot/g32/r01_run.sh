@@ -24,6 +24,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --on|--g32-off|--both-off) CANDIDATES="${1#--}"; shift ;;
     --pose-closure) RUNNER="pose_closure.gd"; shift ;;
+    --g33-story-check) RUNNER="../g33/story_runner.gd"; shift ;;
     --source) SOURCE="$2"; shift 2 ;;
     --fixture) FIXTURE="$2"; shift 2 ;;
     --) shift; EXTRA+=("$@"); break ;;

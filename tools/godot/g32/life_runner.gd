@@ -64,9 +64,7 @@ func _run() -> void:
 		await _finish_thermal(2)
 		return
 	_expected_telemetry = true
-	if app.life_ui.is_dialogue_open():
-		await _tap(KEY_ESCAPE)
-	await _capture_mouse()
+	await _before_check()
 	match _mode:
 		"life": await _life()
 		"life_fast": await _life_fast()
@@ -86,8 +84,16 @@ func _run() -> void:
 				await _tiers()
 		"perf_home": await _perf_home()
 		"perf_town": await _perf_town()
-		_: checks.unknownMode = false
+		_: await _extra_check()
 	await _finish_thermal(3 if not _stop.is_empty() else (1 if checks.values().has(false) else 0))
+
+func _before_check() -> void:
+	if app.life_ui.is_dialogue_open():
+		await _tap(KEY_ESCAPE)
+	await _capture_mouse()
+
+func _extra_check() -> void:
+	checks.unknownMode = false
 
 func _runtime_errors(m: Dictionary) -> Array[String]:
 	var errors: Array[String] = []

@@ -1,0 +1,44 @@
+{
+  "description": "File-level comparison of the isolated G32 source and the new F5 G33 output. Timestamp, simulated time and pose progression differ as observed.",
+  "observedChangedPaths": [
+    "inventory.simulatedSeconds",
+    "residentLife.poses",
+    "residentLife.schedules",
+    "savedAtUnix",
+    "townStory"
+  ],
+  "unchangedTopLevelKeys": [
+    "audio",
+    "cat",
+    "doors",
+    "fixturesEnabled",
+    "hearthEnabled",
+    "homeLife",
+    "luminaireCount",
+    "placedByWorld",
+    "player",
+    "qualityTier",
+    "residentSchedule",
+    "schemaVersion",
+    "seaWindowOpen",
+    "townLayout",
+    "weather",
+    "world",
+    "worldStates"
+  ],
+  "unchangedInventoryKeys": [
+    "collectedForage",
+    "renewable",
+    "stacks",
+    "stats",
+    "storedInstanceMeta"
+  ],
+  "unchangedResidentKeys": [
+    "quests",
+    "relationships",
+    "story",
+    "version"
+  ],
+  "allOtherPathsEqual": true,
+  "marker": "g33"
+}

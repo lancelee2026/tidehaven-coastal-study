@@ -1,0 +1,206 @@
+{
+  "stage": "G33-A",
+  "role": "development verification",
+  "strictRuns": [
+    {
+      "id": "01-semantic-start",
+      "status": "SEMANTIC_COMPILE_FAILED",
+      "source": "1e412514ca85661c153be367449b86f9f5084058",
+      "runtimeHead": "d7602c076a22b2473508581095bbe302394eac09",
+      "runnerSha256": "b10a8bb5103c019dd297193b8d8f55bd070502052b3515e15e18d02d6dbb79b9",
+      "stagedInputSha256": null,
+      "producedSlotSha256": null,
+      "gamePid": 17648,
+      "pidBirth": "Sat Dec 12 23:50:46 2026",
+      "pidMatches": true,
+      "exit": 2,
+      "stop": null,
+      "hostSamples": 1,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [],
+      "runtimeErrors": [
+        "G32_SCENE_DID_NOT_INITIALIZE"
+      ],
+      "publicFile": "01-semantic-start.json.gz",
+      "publicFileSha256": "e55024d6fa71a9f22906a5cc95de038e70a7e87a9cf1389b27207a79659e924d"
+    },
+    {
+      "id": "02-dialogue-pointer",
+      "status": "POINTER_PATH_PARTIAL",
+      "source": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runtimeHead": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runnerSha256": "b10a8bb5103c019dd297193b8d8f55bd070502052b3515e15e18d02d6dbb79b9",
+      "stagedInputSha256": null,
+      "producedSlotSha256": "5da82e179dd1761c386187a94e4163efa541681894c9de60eed84a6712b45446",
+      "gamePid": 17916,
+      "pidBirth": "Sat Dec 12 23:51:18 2026",
+      "pidMatches": true,
+      "exit": 1,
+      "stop": null,
+      "hostSamples": 5,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [
+        "photoCross",
+        "threeDone",
+        "zhouChoose",
+        "zhouComplete",
+        "zhouCross",
+        "zhouEcho",
+        "zhouEnd",
+        "zhouFirst"
+      ],
+      "runtimeErrors": [],
+      "publicFile": "02-dialogue-pointer.json.gz",
+      "publicFileSha256": "5a9c14dfe95850c3387ac1abf2daa590e2d4713ab42ff0549158361d7426b11e"
+    },
+    {
+      "id": "03-dialogue-reward",
+      "status": "COMPLETED",
+      "source": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runtimeHead": "8dc41b6468c0e458b51e96c2b5c8efc581c22d01",
+      "runnerSha256": "d8a6d6b644bbdbd7a9aa0f1eca32399dff860c85e7c095f1ff93dfd7856c4213",
+      "stagedInputSha256": null,
+      "producedSlotSha256": "e699e4de9d5c900ae0f81efa8fb6715303a8525bbb21fdd77832c8cd289b1cb1",
+      "gamePid": 18770,
+      "pidBirth": "Sat Dec 12 23:53:54 2026",
+      "pidMatches": true,
+      "exit": 0,
+      "stop": null,
+      "hostSamples": 6,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [],
+      "runtimeErrors": [],
+      "publicFile": "03-dialogue-reward.json.gz",
+      "publicFileSha256": "91c1286bfef80656db694690ea507e0908e81ba638834453f675ccb0ab3a8078"
+    },
+    {
+      "id": "04-f9-import-endings",
+      "status": "COMPLETED",
+      "source": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runtimeHead": "8dc41b6468c0e458b51e96c2b5c8efc581c22d01",
+      "runnerSha256": "d8a6d6b644bbdbd7a9aa0f1eca32399dff860c85e7c095f1ff93dfd7856c4213",
+      "stagedInputSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6",
+      "producedSlotSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6",
+      "gamePid": 19180,
+      "pidBirth": "Sat Dec 12 23:54:42 2026",
+      "pidMatches": true,
+      "exit": 0,
+      "stop": null,
+      "hostSamples": 4,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [],
+      "runtimeErrors": [],
+      "publicFile": "04-f9-import-endings.json.gz",
+      "publicFileSha256": "c2c3f763a3744f577b319df4976e2b8c7796cfb112859fbde1b9c5ab98005328"
+    },
+    {
+      "id": "05-off-guard",
+      "status": "COMPLETED",
+      "source": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runtimeHead": "8dc41b6468c0e458b51e96c2b5c8efc581c22d01",
+      "runnerSha256": "d8a6d6b644bbdbd7a9aa0f1eca32399dff860c85e7c095f1ff93dfd7856c4213",
+      "stagedInputSha256": "e699e4de9d5c900ae0f81efa8fb6715303a8525bbb21fdd77832c8cd289b1cb1",
+      "producedSlotSha256": "e699e4de9d5c900ae0f81efa8fb6715303a8525bbb21fdd77832c8cd289b1cb1",
+      "gamePid": 19502,
+      "pidBirth": "Sat Dec 12 23:55:18 2026",
+      "pidMatches": true,
+      "exit": 0,
+      "stop": null,
+      "hostSamples": 2,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [],
+      "runtimeErrors": [],
+      "publicFile": "05-off-guard.json.gz",
+      "publicFileSha256": "e0823a72466b879ca3baf056904db2d3f2560ef99fc47416a939e504096b6c36"
+    },
+    {
+      "id": "06-town-walk",
+      "status": "COMPLETED",
+      "source": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+      "runtimeHead": "8dc41b6468c0e458b51e96c2b5c8efc581c22d01",
+      "runnerSha256": "d8a6d6b644bbdbd7a9aa0f1eca32399dff860c85e7c095f1ff93dfd7856c4213",
+      "stagedInputSha256": null,
+      "producedSlotSha256": null,
+      "gamePid": 19741,
+      "pidBirth": "Sat Dec 12 23:55:40 2026",
+      "pidMatches": true,
+      "exit": 0,
+      "stop": null,
+      "hostSamples": 10,
+      "thermalStates": [
+        "nominal"
+      ],
+      "failedChecks": [],
+      "runtimeErrors": [],
+      "performance": [
+        {
+          "label": "g32_town_walk",
+          "secs": 31.016501,
+          "fps": 60.0003204745758,
+          "frameMs": {
+            "max": 24.385,
+            "mean": 16.667,
+            "n": 1861,
+            "p50": 16.697,
+            "p95": 18.971,
+            "p99": 19.941
+          },
+          "gpuTimerStatus": "NOT_AVAILABLE",
+          "framesOver23_012Ms": 4,
+          "framesOver33_333Ms": 0
+        }
+      ],
+      "townWalk": {
+        "distanceM": 13.7034659385681,
+        "waypoints": 2
+      },
+      "publicFile": "06-town-walk.json.gz",
+      "publicFileSha256": "29187ba0c141969a1d0a88673a6d28269498dcafb97b9cb01a5e52224c4b46e7"
+    }
+  ],
+  "userSavePresenceAndHashesUnchanged": true,
+  "userSlotsChecked": 8,
+  "userFilesPresent": 1,
+  "screenshots": {
+    "01-lan-entry.jpg": {
+      "caption": "林岚 · 真实 E 打开与新入口",
+      "sha256": "87902f337827b32f13b7b8e13bd8d415104840bd1e5201aa080f1da27b845da3"
+    },
+    "02-zhou-cross-echo.jpg": {
+      "caption": "周砚 · 完成后的林岚回声",
+      "sha256": "d61ef1250750b3f45fb56ccd48f9d822a9bc57da8f4e15b3a50ccde12fa021ba"
+    },
+    "03-chen-resident-echo.jpg": {
+      "caption": "陈汐 · 记录选择回声与可关闭项",
+      "sha256": "fad5d93617a10adb279f130343f213ed57f481004b371e810cd8e3a9c7dcbdd4"
+    }
+  },
+  "preflight": {
+    "file": "preflight.json",
+    "sha256": "ea78569c242cc9c774d28026a00fe34ea8ceb28cbdb78215e6d704bdd734dbc2"
+  },
+  "preflight-stop": {
+    "file": "preflight-stop.json",
+    "sha256": "232d41d30e4175159fb5767e7700de0f82e98047ce06f0a6300c0e1e10c0e009"
+  },
+  "scriptSha256": "742aca87e3a8257b2cb2ef3e16d062b8ea4b3e1c3d3504575dad4e87f93d7da3",
+  "textFields": {
+    "path": "text-fields.json",
+    "sha256": "65b59d65ef5f0e8c697d76666ef01be0bea666471f8087c378bb1c0e9bf4e7f8",
+    "fieldCount": 132
+  },
+  "oldImportInvariantDiff": {
+    "path": "import-field-invariants.json",
+    "sha256": "01fbfc0020df28b21a8d2a6a80686cdec28c4666d110bd9cd1def96dd8ef156a"
+  }
+}

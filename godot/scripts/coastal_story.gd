@@ -10,6 +10,7 @@ var chapter := 0
 var intro := "pending"
 var ending_seen := false
 var change_title := ""
+var ending_fallback := ""
 
 func setup() -> void:
 	var source: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -19,6 +20,30 @@ func setup() -> void:
 	data = source
 	for key in data.trackedEvents:
 		tracked[key] = true
+
+func apply_town_story_text(overlay: Dictionary) -> bool:
+	var updated := data.duplicate(true)
+	updated.introduction.merge(overlay.introduction, true)
+	updated.ending.merge(overlay.ending, true)
+	if overlay.chapterTitles.size() != updated.chapters.size() or not overlay.get("endingFallback") is String or overlay.endingFallback.is_empty():
+		return false
+	for i in updated.chapters.size():
+		updated.chapters[i].title = overlay.chapterTitles[i]
+	if not is_valid_definition(updated):
+		return false
+	data = updated
+	ending_fallback = overlay.endingFallback
+	return true
+
+func ending_card() -> Dictionary:
+	if ending_fallback == "":
+		return data.ending
+	for resident in ["cafe_keeper", "grocery_keeper", "bay_fisher"]:
+		if not facts.has("talk:" + resident):
+			var card: Dictionary = data.ending.duplicate()
+			card.text = ending_fallback
+			return card
+	return data.ending
 
 static func event_key_is_valid(key: Variant) -> bool:
 	if not key is String:

@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "story": {
+    "introduction": {
+      "title": "搬到海边",
+      "text": "公司引入自动化系统后，我原来负责的工作被合并了，部门也要调整。离职以后，我没有急着找下一份工作。手里的积蓄还够生活一阵，我就带着猫搬到了海边的小屋。\n\n以前学过潜水，一直没多少机会下水。以后有空就去海里看看，累了就回家。",
+      "read": "开始海边生活",
+      "skip": "跳过序章"
+    },
+    "ending": {
+      "title": "在潮湾镇",
+      "text": "我已经认识了林岚、周砚和陈汐。以后来镇上换东西、问海湾的情况，或者只是找人聊几句，都知道该找谁了。",
+      "close": "继续游戏"
+    },
+    "chapterTitles": [
+      "熟悉这里",
+      "认识镇上的人",
+      "新的日常"
+    ],
+    "endingFallback": "小屋、海边和镇上的街道，以后都可以随时再去。"
+  },
+  "legacyNodes": {
+    "cafe_greeting": {
+      "text": "你好，我叫林岚，在镇上开咖啡馆。你刚搬来这附近吗？",
+      "labels": [
+        "镇上还有谁？",
+        "我先去逛逛"
+      ],
+      "familiarText": "又见面了。今天来镇上逛逛？"
+    },
+    "cafe_street": {
+      "text": "周砚在镇上开杂货铺，你想换些生活用品可以去找他。陈汐常在潮讯站附近，想问浅礁的事可以找他。",
+      "labels": [
+        "谢谢，我去看看"
+      ]
+    },
+    "grocery_greeting": {
+      "text": "你好，我是周砚。这里的杂货可以用海边采集到的东西来换。想换什么，先看看清单。",
+      "labels": [
+        "看看兑换清单",
+        "你和林岚认识很久了吗？",
+        "今天先不换"
+      ],
+      "familiarText": "来啦。要不要看看有什么家里用得上的东西？"
+    },
+    "fisher_greeting": {
+      "text": "你好，我叫陈汐，平时在这片海湾打鱼，也在潮讯站记些海况。你对浅礁感兴趣吗？",
+      "labels": [
+        "聊聊浅礁",
+        "说说浅礁的收获",
+        "聊聊上次的浅礁",
+        "今天只想看海"
+      ],
+      "familiarText": "又见面了。今天想聊聊浅礁，还是来看看海？"
+    },
+    "fisher_offer": {
+      "text": "你要是哪天去浅礁采集，带回冠螺或者刺参之后，可以来跟我说一声。东西你自己留着，我只是想知道那片礁现在还有什么。",
+      "labels": [
+        "好，采到后再来告诉你",
+        "我先随便逛逛"
+      ]
+    },
+    "fisher_return": {
+      "text": "要是已经采到过冠螺或者刺参，就告诉我。之前采到的也算，不用特地再跑一趟，更不用把东西交给我。",
+      "labels": [
+        "我之前采到过，跟你说说",
+        "下次再聊"
+      ]
+    },
+    "fisher_reward": {
+      "text": "谢谢你告诉我。这只小杯子送给你吧，我以前在码头喝茶用的。",
+      "labels": [
+        "谢谢，回头见"
+      ]
+    },
+    "fisher_done": {
+      "text": "上次你告诉我的浅礁收获，我还记得。今天要是有别的发现，也欢迎来聊。",
+      "labels": [
+        "回头见"
+      ]
+    },
+    "grocery_neighbors": {
+      "text": "认识一阵了。她刚开店的时候，我们就打过交道。她有时来我这儿找点东西，我也会去她那里喝咖啡。",
+      "labels": [
+        "原来是这样"
+      ]
+    }
+  },
+  "contexts": {
+    "cafe_keeper": {
+      "work": "我平时就在店里忙。",
+      "rest": "门廊那边有时能吹到海风。",
+      "observe": "这条路上来来往往的人挺多。",
+      "wet": "下雨了，有话可以等到了屋里再聊。",
+      "dry": "晴天在店外站会儿也不错。"
+    },
+    "grocery_keeper": {
+      "work": "有要换的东西可以问我。",
+      "rest": "我没事时会在店门口站会儿。",
+      "observe": "这条坡道以前常用来运货。",
+      "wet": "雨天路滑，走路注意点。"
+    },
+    "bay_fisher": {
+      "observe": "岸上就能看见海湾里不少动静。",
+      "work": "我平时会在潮讯站整理海况记录。",
+      "rest": "潮讯站里面风没那么大。",
+      "wet": "这种天气我一般不会出海。"
+    }
+  },
+  "questSuccess": "获得手工海盐釉陶杯碟，已保存进度。",
+  "relationshipStories": {
+    "cafe_keeper": {
+      "first": [
+        "g33_lan_shop",
+        "g33_lan_delivery"
+      ],
+      "done": "g33_lan_done"
+    },
+    "grocery_keeper": {
+      "first": [
+        "g33_zhou_box",
+        "g33_zhou_coffee"
+      ],
+      "done": "g33_zhou_done"
+    },
+    "bay_fisher": {
+      "first": [
+        "g33_chen_cause",
+        "g33_chen_record"
+      ],
+      "done": "g33_chen_done"
+    }
+  },
+  "entryChoices": {
+    "cafe_greeting": [
+      {
+        "label": "这间咖啡馆开了多久？",
+        "when": "story_new",
+        "next": "g33_lan_opening"
+      },
+      {
+        "label": "接着聊聊你开店的事",
+        "when": "story_pending",
+        "tag": "g33_lan_shop",
+        "next": "g33_lan_shop_reply"
+      },
+      {
+        "label": "接着聊聊送错的货",
+        "when": "story_pending",
+        "tag": "g33_lan_delivery",
+        "next": "g33_lan_delivery_reply"
+      },
+      {
+        "label": "聊聊你开店第一周的事",
+        "when": "story_done",
+        "next": "g33_lan_opening_echo"
+      }
+    ],
+    "grocery_greeting": [
+      {
+        "label": "在镇上做生意有什么不方便的？",
+        "when": "story_new",
+        "next": "g33_zhou_delivery"
+      },
+      {
+        "label": "接着聊聊送错的货",
+        "when": "story_pending",
+        "tag": "g33_zhou_box",
+        "next": "g33_zhou_box_reply"
+      },
+      {
+        "label": "接着聊聊你和林岚",
+        "when": "story_pending",
+        "tag": "g33_zhou_coffee",
+        "next": "g33_zhou_coffee_reply"
+      },
+      {
+        "label": "聊聊上次说的那箱杯子",
+        "when": "story_done",
+        "next": "g33_zhou_delivery_echo"
+      }
+    ],
+    "fisher_greeting": [
+      {
+        "label": "你在潮讯站都记些什么？",
+        "when": "story_new",
+        "next": "g33_chen_log"
+      },
+      {
+        "label": "接着聊聊那天为什么没出海",
+        "when": "story_pending",
+        "tag": "g33_chen_cause",
+        "next": "g33_chen_cause_reply"
+      },
+      {
+        "label": "接着聊聊你的记录",
+        "when": "story_pending",
+        "tag": "g33_chen_record",
+        "next": "g33_chen_record_reply"
+      },
+      {
+        "label": "再聊聊你的海况记录",
+        "when": "story_done",
+        "next": "g33_chen_log_echo"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "g33_lan_opening",
+      "speaker": "cafe_keeper",
+      "text": "开了有一阵了。刚开店那会儿，我连附近的店主都不认识。开张第一周订的一箱杯子还送错了，差点没赶上开门。",
+      "choices": [
+        {
+          "label": "你当初怎么想到开咖啡馆？",
+          "setTag": "g33_lan_shop",
+          "next": "g33_lan_shop_reply"
+        },
+        {
+          "label": "杯子送到哪儿去了？",
+          "setTag": "g33_lan_delivery",
+          "next": "g33_lan_delivery_reply"
+        },
+        {
+          "label": "改天再聊。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_lan_shop_reply",
+      "speaker": "cafe_keeper",
+      "text": "我以前就在别人的店里工作，后来想自己试试。选地方的时候看了好几间，最后看中这里的窗户。开起来才知道，最费时间的不是煮咖啡，是进货、打扫和算账。那箱杯子就是头一回进货出的岔子。",
+      "choices": [
+        {
+          "label": "后来找到了吗？",
+          "next": "g33_lan_opening_end"
+        },
+        {
+          "label": "下回再聊。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_lan_delivery_reply",
+      "speaker": "cafe_keeper",
+      "text": "送到了周砚的杂货铺。送货的人把两家的地址弄混了。我打电话问了半天，最后还是周砚先发现货单上写着咖啡馆的名字。",
+      "choices": [
+        {
+          "label": "后来怎么拿回来的？",
+          "next": "g33_lan_opening_end"
+        },
+        {
+          "label": "下回再聊。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_lan_opening_end",
+      "speaker": "cafe_keeper",
+      "text": "周砚把货收在店里，我过去搬回来的。后来我给他送了两杯咖啡，当是谢礼。结果他说他一个人喝不完，又给我退回来一杯。我们就是那时候认识的。",
+      "choices": [
+        {
+          "label": "原来你们是这么认识的。回头见。",
+          "setTag": "g33_lan_done",
+          "effect": "close"
+        },
+        {
+          "label": "我先去忙了。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_lan_opening_echo",
+      "speaker": "cafe_keeper",
+      "text": "上次跟你聊开店的事，我倒是想起来，第一次自己订货的时候，连一箱有多少只杯子都没问清。",
+      "choices": [
+        {
+          "label": "周砚也会来你的店里吗？",
+          "when": "knows_resident",
+          "resident": "grocery_keeper",
+          "next": "g33_lan_zhou_echo"
+        },
+        {
+          "label": "我先去逛逛。",
+          "effect": "close"
+        }
+      ],
+      "textByTag": {
+        "g33_lan_shop": "上次跟你聊开店的事，我倒是想起来，第一次自己订货的时候，连一箱有多少只杯子都没问清。",
+        "g33_lan_delivery": "上次那箱杯子的事还挺好笑。现在我订货都会把店名写在地址后面，免得再麻烦周砚。"
+      }
+    },
+    {
+      "id": "g33_lan_zhou_echo",
+      "speaker": "cafe_keeper",
+      "text": "会啊。他忙完偶尔会来喝一杯。他不太喜欢甜的，每回都叫我少放糖。有时候我还没来得及问，他自己就先提醒了。",
+      "choices": [
+        {
+          "label": "那我记住了。回头见。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_zhou_delivery",
+      "speaker": "grocery_keeper",
+      "text": "最怕送货赶上下雨。有一次送货的人把一只纸箱搁我门口，我搬进来才发现不是我的货。箱子不轻，还占了半个过道。后来一看货单，是咖啡馆的杯子。",
+      "choices": [
+        {
+          "label": "那你怎么找到收件人的？",
+          "setTag": "g33_zhou_box",
+          "next": "g33_zhou_box_reply"
+        },
+        {
+          "label": "你和林岚是那时候认识的吗？",
+          "setTag": "g33_zhou_coffee",
+          "next": "g33_zhou_coffee_reply"
+        },
+        {
+          "label": "先不聊了。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_zhou_box_reply",
+      "speaker": "grocery_keeper",
+      "text": "货单上有店名和电话。我联系了她，把箱子留在店里等她来拿。纸箱底已经有点湿了，我没敢直接往外拖，怕杯子掉出来摔了。",
+      "choices": [
+        {
+          "label": "那箱杯子没摔坏吧？",
+          "next": "g33_zhou_delivery_end"
+        },
+        {
+          "label": "下回再说。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_zhou_coffee_reply",
+      "speaker": "grocery_keeper",
+      "text": "差不多。之前知道隔壁街新开了家店，但没打过招呼。她来搬箱子的时候一个劲道谢，其实也就接了个电话、腾了块地方的事。",
+      "choices": [
+        {
+          "label": "后来还有什么来往吗？",
+          "next": "g33_zhou_delivery_end"
+        },
+        {
+          "label": "下回再说。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_zhou_delivery_end",
+      "speaker": "grocery_keeper",
+      "text": "没摔坏，她拿回去以后说都好好的。后来她送了两杯咖啡过来，我退了一杯，一个人哪喝得完两杯啊。",
+      "choices": [
+        {
+          "label": "哈哈，原来是这样。回头见。",
+          "setTag": "g33_zhou_done",
+          "effect": "close"
+        },
+        {
+          "label": "我先走了。",
+          "effect": "close"
+        }
+      ],
+      "textByTag": {
+        "g33_zhou_box": "没摔坏，她拿回去以后说都好好的。后来她送了两杯咖啡过来，我退了一杯，一个人哪喝得完两杯啊。",
+        "g33_zhou_coffee": "她后来送了两杯咖啡来谢我，我退了一杯。之后我偶尔去她那儿喝咖啡，有时她也来我这儿找日用品。慢慢就熟了。"
+      }
+    },
+    {
+      "id": "g33_zhou_delivery_echo",
+      "speaker": "grocery_keeper",
+      "text": "那箱杯子以后，送到我这里的货，我都会先看一眼店名。自己那份弄丢了也麻烦。",
+      "choices": [
+        {
+          "label": "看看兑换清单。",
+          "effect": "shop"
+        },
+        {
+          "label": "你常去林岚那里吗？",
+          "when": "knows_resident",
+          "resident": "cafe_keeper",
+          "next": "g33_zhou_lan_echo"
+        },
+        {
+          "label": "今天先不换。",
+          "effect": "close"
+        }
+      ],
+      "textByTag": {
+        "g33_zhou_box": "那箱杯子以后，送到我这里的货，我都会先看一眼店名。自己那份弄丢了也麻烦。",
+        "g33_zhou_coffee": "林岚那家店现在我挺熟的。上回她问我要不要加糖，我说少一点，她给我直接做了不加糖的。也行，我本来就不太爱喝甜的。"
+      }
+    },
+    {
+      "id": "g33_zhou_lan_echo",
+      "speaker": "grocery_keeper",
+      "text": "忙完有空就去。她做生意也不容易，店里的事得一个人操心。我过去坐坐，有时候就聊聊镇上的事。",
+      "choices": [
+        {
+          "label": "改天见。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_log",
+      "speaker": "bay_fisher",
+      "text": "主要记哪天出去、看到什么、海面大概是什么情况。以前我有次清早准备出海，走到码头发现天气不太对，最后空着手回去了。那天的记录也和往常不一样。",
+      "choices": [
+        {
+          "label": "那天遇到什么情况了？",
+          "setTag": "g33_chen_cause",
+          "next": "g33_chen_cause_reply"
+        },
+        {
+          "label": "没出海的日子也要记吗？",
+          "setTag": "g33_chen_record",
+          "next": "g33_chen_record_reply"
+        },
+        {
+          "label": "我先去看海。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_cause_reply",
+      "speaker": "bay_fisher",
+      "text": "那天雾大，远一点的地方都看不清。我本来还想着等等看，后来风也起来了，就决定不去了。鱼没打到，带的午饭倒是在家吃完了。",
+      "choices": [
+        {
+          "label": "那天最后记了什么？",
+          "next": "g33_chen_log_end"
+        },
+        {
+          "label": "下回再聊。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_record_reply",
+      "speaker": "bay_fisher",
+      "text": "也记。那天我人已经到了码头，没出去是因为雾太大，后来又起风了。要是不写下来，隔几个月再翻本子，我可记不清是没出海，还是出海没打到鱼。",
+      "choices": [
+        {
+          "label": "那你是怎么写的？",
+          "next": "g33_chen_log_end"
+        },
+        {
+          "label": "下回再聊。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_log_end",
+      "speaker": "bay_fisher",
+      "text": "我就写了“有雾，风大，未出海”。就这几个字。后来查以前哪几天没出去，还真翻到过那一页。",
+      "choices": [
+        {
+          "label": "明白了，难怪你连没出海的日子也记。回头见。",
+          "setTag": "g33_chen_done",
+          "effect": "close"
+        },
+        {
+          "label": "我先去别处看看。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_log_echo",
+      "speaker": "bay_fisher",
+      "text": "又见面了。上次跟你聊过我在码头折回家的那天。后来我出门前一般会多看看天气。",
+      "choices": [
+        {
+          "label": "我之前采到过浅礁的东西。",
+          "when": "reef_known",
+          "next": "g33_chen_reef_echo"
+        },
+        {
+          "label": "镇上的店主也会来问海况吗？",
+          "when": "knows_neighbor",
+          "next": "g33_chen_neighbors_echo"
+        },
+        {
+          "label": "今天只想看看海。",
+          "effect": "close"
+        }
+      ],
+      "textByTag": {
+        "g33_chen_cause": "又见面了。上次跟你聊过我在码头折回家的那天。后来我出门前一般会多看看天气。",
+        "g33_chen_record": "上次聊过我的海况记录。以前记得比较随意，现在想找哪天的情况，翻本子就方便多了。"
+      }
+    },
+    {
+      "id": "g33_chen_reef_echo",
+      "speaker": "bay_fisher",
+      "text": "哦，你已经在浅礁采到过东西了。那片礁我也常去。东西可以自己留着，也可以拿去周砚那里换生活用品，不用特地送给我。",
+      "choices": [
+        {
+          "label": "知道了，回头见。",
+          "effect": "close"
+        }
+      ]
+    },
+    {
+      "id": "g33_chen_neighbors_echo",
+      "speaker": "bay_fisher",
+      "text": "会。林岚有时候问海上风大不大，周砚收货也要看天气。不过我只能告诉他们我实际看见的情况，明天什么样，我也说不准。",
+      "choices": [
+        {
+          "label": "好，下回再聊。",
+          "effect": "close"
+        }
+      ]
+    }
+  ]
+}

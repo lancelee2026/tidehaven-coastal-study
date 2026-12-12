@@ -1,0 +1,84 @@
+{
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 16432,
+    "thermalAbortTriggered": null,
+    "sampleCount": 2,
+    "samples": [
+      {
+        "tSec": 0.055,
+        "unixSec": 1797090410.831,
+        "phase": "non_godot_preflight",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00484,
+        "readWallSec": 0.055,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 14.8,
+        "deviceGpuBusy": {
+          "devicePct": 45,
+          "rendererPct": 44,
+          "tilerPct": 45
+        },
+        "systemPowerInApiW": 24.449,
+        "systemLoadApiW": 21.174,
+        "batteryPowerSignedApiW": 3.275,
+        "batteryChargeApiW": 3.275,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": true,
+        "fullyCharged": false,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_CHARGING",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.08,
+        "unixSec": 1797090415.856,
+        "phase": "non_godot_preflight",
+        "elapsedSinceSampleSec": 5.025,
+        "observerCpuSec": 0.01885,
+        "readWallSec": 0.078,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 14.8,
+        "deviceGpuBusy": {
+          "devicePct": 41,
+          "rendererPct": 40,
+          "tilerPct": 41
+        },
+        "systemPowerInApiW": 24.449,
+        "systemLoadApiW": 21.174,
+        "batteryPowerSignedApiW": 3.275,
+        "batteryChargeApiW": 3.275,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": true,
+        "fullyCharged": false,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_CHARGING",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 16432,
+    "gameBirth": "Sat Dec 12 23:46:50 2026",
+    "gameExit": 0,
+    "loggerPid": 16434,
+    "loggerExit": -15,
+    "stop": null
+  }
+}

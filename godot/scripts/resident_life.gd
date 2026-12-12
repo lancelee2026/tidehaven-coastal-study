@@ -6,6 +6,8 @@ const Story = preload("res://scripts/coastal_story.gd")
 const Actor = preload("res://scripts/resident_actor.gd")
 const SPEC_PATH := "res://assets/data/residents.json"
 const GRAPH_PATH := "res://assets/data/resident_dialogue.json"
+const TOWN_STORY_PATH := "res://assets/data/g33_town_story.json"
+const TOWN_STORY_CONDITIONS := ["story_new", "story_pending", "story_done", "knows_neighbor", "reef_known"]
 const EFFECTS := ["", "close", "shop", "accept", "claim"]
 const CONDITIONS := ["", "available", "active", "ready", "completed", "knows_resident"]
 const ACTIVITIES := ["work", "rest", "observe", "shelter"]
@@ -36,6 +38,7 @@ var schedule_enabled := false
 var schedule_requested := false
 var story := Story.new()
 var relationship_tags: Array[String] = ["met"]
+var town_stories: Dictionary = {}
 var tiers: Dictionary = {}
 var tier_counts := {"near": 0, "mid": 0, "far": 0, "transitions": 0, "physicsOn": 0, "physicsOff": 0,
 	"animationPaused": 0, "resumes": 0, "logicTicks": 0}
@@ -46,7 +49,10 @@ func setup(scene_host: Node3D) -> void:
 	story.setup()
 	var residents: Variant = _read(SPEC_PATH)
 	var graph: Variant = _read(GRAPH_PATH)
-	if residents is Dictionary and graph is Dictionary and verify_definitions(residents, graph):
+	var definitions_ok := residents is Dictionary and graph is Dictionary
+	if definitions_ok and host.town_story_enabled:
+		definitions_ok = _apply_town_story(residents, graph, _read(TOWN_STORY_PATH))
+	if definitions_ok and verify_definitions(residents, graph):
 		available = true
 		if host.worlds.g23_r01_enabled:
 			var correction: Dictionary = host.worlds.TownScript.correction_definition()
@@ -80,6 +86,37 @@ func setup(scene_host: Node3D) -> void:
 
 func _read(path: String) -> Variant:
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+func _apply_town_story(residents: Dictionary, graph: Dictionary, overlay: Variant) -> bool:
+	if not overlay is Dictionary or overlay.get("version") != 1:
+		return false
+	for row in graph.nodes:
+		if not overlay.legacyNodes.has(row.id):
+			return false
+		var patch: Dictionary = overlay.legacyNodes[row.id]
+		if row.choices.size() != patch.labels.size() or row.has("familiarText") != patch.has("familiarText"):
+			return false
+		row.text = patch.text
+		if row.has("familiarText"):
+			row.familiarText = patch.familiarText
+		for i in row.choices.size():
+			row.choices[i].label = patch.labels[i]
+		row.choices.append_array(overlay.entryChoices.get(row.id, []))
+	for resident in residents.residents:
+		var replacements: Dictionary = overlay.contexts.get(resident.id, {}).duplicate()
+		for line in resident.get("life", {}).get("contextLines", []):
+			for key in replacements.keys():
+				if line.has(key):
+					line.text = replacements[key]
+					replacements.erase(key)
+		if not replacements.is_empty():
+			return false
+	for quest in graph.quests:
+		if quest.id == "first_reef_visit":
+			quest.rewardText = overlay.questSuccess
+	graph.nodes.append_array(overlay.nodes)
+	town_stories = overlay.relationshipStories
+	return story.apply_town_story_text(overlay.story)
 
 func _index(records: Variant) -> Dictionary:
 	var indexed := {}
@@ -145,9 +182,23 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 			return false
 		if tag != "" and tag not in tags:
 			tags.append(tag)
+	for speaker in town_stories:
+		var state: Dictionary = town_stories[speaker]
+		if not candidate_specs.has(speaker) or not state.get("first") is Array or state.first.size() != 2 or not state.has("done"):
+			return false
+		for tag in state.first + [state.done]:
+			if not tag is String or not tag.is_valid_identifier() or not tag.begins_with("g33_") or tag in tags:
+				return false
+			tags.append(tag)
 	for row in candidate_nodes.values():
 		if not candidate_specs.has(row.get("speaker")) or not row.get("text") is String or not row.get("choices") is Array or row["choices"].is_empty():
 			return false
+		var speaker: String = row.speaker
+		var story_state: Dictionary = town_stories.get(speaker, {})
+		if row.has("textByTag"):
+			var lines: Variant = row.textByTag
+			if story_state.is_empty() or not lines is Dictionary or lines.size() != 2 or not story_state.first.all(func(tag): return lines.get(tag) is String and not lines[tag].is_empty()):
+				return false
 		var labels := {}
 		for choice in row["choices"]:
 			if not choice is Dictionary or not choice.get("label") is String or labels.has(choice.get("label")):
@@ -156,13 +207,22 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 			var next = choice.get("next", "")
 			var effect = choice.get("effect", "")
 			var condition = choice.get("when", "")
-			if effect not in EFFECTS or condition not in CONDITIONS or (effect in ["", "accept", "claim"] and next == ""):
+			var story_condition: bool = condition in TOWN_STORY_CONDITIONS and not story_state.is_empty()
+			if effect not in EFFECTS or (condition not in CONDITIONS and not story_condition) or (effect in ["", "accept", "claim"] and next == ""):
 				return false
 			if next != "" and (not candidate_nodes.has(next) or candidate_nodes[next].get("speaker") != row["speaker"]):
 				return false
 			if condition == "knows_resident" and not candidate_specs.has(choice.get("resident")):
 				return false
-			if effect in ["accept", "claim"] or condition not in ["", "knows_resident"]:
+			if condition == "story_pending" and choice.get("tag") not in story_state.first:
+				return false
+			if choice.has("setTag"):
+				if story_state.is_empty() or condition != "" or not row.id.begins_with("g33_"):
+					return false
+				var tag: Variant = choice.setTag
+				if (effect == "close" and tag != story_state.done) or (effect == "" and tag not in story_state.first) or effect not in ["", "close"]:
+					return false
+			if effect in ["accept", "claim"] or (not story_condition and condition not in ["", "knows_resident"]):
 				var quest_id = choice.get("quest")
 				if not candidate_quests.has(quest_id) or candidate_quests[quest_id].get("giver") != row["speaker"]:
 					return false
@@ -446,7 +506,7 @@ func end_dialogue() -> void:
 	active_id = ""
 	active_node = ""
 
-## Read-only daily context for the dialogue seam (G33 reads it; this round only shows it).
+## Read-only daily context for the dialogue seam.
 ## Precedence: wet outdoors, then the current activity, then a covered rest, then weather.
 func context_for(id: String) -> String:
 	if not actors.has(id):
@@ -492,8 +552,34 @@ func _shown(choice: Dictionary) -> bool:
 		return true
 	if condition == "knows_resident":
 		return relationships.has(choice["resident"])
+	if condition in TOWN_STORY_CONDITIONS:
+		var state: Dictionary = town_stories[active_id]
+		var tags: Array = relationships[active_id]
+		var done: bool = state.done in tags
+		match condition:
+			"story_new":
+				return not done and not state.first.any(func(tag): return tag in tags)
+			"story_pending":
+				return not done and choice.tag in tags
+			"story_done":
+				return done
+			"knows_neighbor":
+				return relationships.has("cafe_keeper") or relationships.has("grocery_keeper")
+			"reef_known":
+				return _phase("first_reef_visit") == "completed" or quests["first_reef_visit"].evidence.any(_has_event)
 	var id: String = choice["quest"]
 	return _ready_for_claim(id) if condition == "ready" else _phase(id) == condition
+
+func _record_story_choice(tag: String) -> bool:
+	var state: Dictionary = town_stories[active_id]
+	var tags: Array = relationships[active_id]
+	if state.done in tags:
+		return false
+	var has_first: bool = state.first.any(func(first): return first in tags)
+	if (tag == state.done) != has_first:
+		return false
+	tags.append(tag)
+	return true
 
 func _render() -> void:
 	var spec: Dictionary = specs[active_id]
@@ -505,10 +591,15 @@ func _render() -> void:
 			labels.append(choice["label"])
 			options.append(_choose.bind(active_node, choice))
 	var line: String = row.get("familiarText", row["text"]) if known_before else row["text"]
-	host.life_ui.present_dialogue(spec["name"] + " · " + spec["role"], line, labels, options, context_for(active_id))
+	for tag in relationships[active_id]:
+		line = row.get("textByTag", {}).get(tag, line)
+	var context := context_for(active_id) if town_stories.is_empty() or active_node == spec.dialogue else ""
+	host.life_ui.present_dialogue(spec["name"] + " · " + spec["role"], line, labels, options, context)
 
 func _choose(from_node: String, choice: Dictionary) -> void:
-	if active_node != from_node or not _shown(choice):
+	if active_node != from_node or not nodes[from_node].choices.has(choice) or not _shown(choice):
+		return
+	if choice.has("setTag") and not _record_story_choice(choice.setTag):
 		return
 	var effect: String = choice.get("effect", "")
 	var id: String = choice.get("quest", "")
@@ -589,6 +680,36 @@ func serialize() -> Dictionary:
 			out["schedules"] = rows
 	return out
 
+static func has_town_story_tags(value: Variant) -> bool:
+	if not value is Dictionary or not value.get("relationships") is Dictionary:
+		return false
+	for tags in value.relationships.values():
+		if tags is Array and tags.any(func(tag): return tag is String and tag.begins_with("g33_")):
+			return true
+	return false
+
+func valid_town_story_tags(value: Variant) -> bool:
+	if not has_town_story_tags(value):
+		return true
+	for id in value.relationships:
+		var tags: Variant = value.relationships[id]
+		if not tags is Array:
+			continue
+		var state: Dictionary = town_stories.get(id, {})
+		var own: Array = state.first + [state.done] if not state.is_empty() else []
+		var seen := {}
+		for tag in tags:
+			if tag is String and tag.begins_with("g33_"):
+				if tag not in own or seen.has(tag):
+					return false
+				seen[tag] = true
+		if seen.is_empty():
+			continue
+		var selected: int = state.first.filter(func(tag): return seen.has(tag)).size()
+		if selected > 1 or (seen.has(state.done) and selected != 1):
+			return false
+	return true
+
 ## Accepts v1/v2 saves unchanged. A v3 save only parses when this candidate owns the life data.
 func validate(value: Variant, corrected_layout := false) -> bool:
 	if not value is Dictionary or float(value.get("version", 0)) not in [1.0, 2.0, 3.0]:
@@ -610,6 +731,8 @@ func validate(value: Variant, corrected_layout := false) -> bool:
 				return _invalid("VAL")
 		elif not tags is Array or not "met" in tags or not tags.all(func(tag): return tag in relationship_tags) or tags.size() > relationship_tags.size():
 			return _invalid("VAL")
+	if not valid_town_story_tags(value):
+		return _invalid("VAL")
 	for id in value.quests:
 		var record = value.quests[id]
 		if not quests.has(id) or not record is Dictionary or record.get("phase") not in ["active", "completed"] or not value.relationships.has(quests[id]["giver"]):

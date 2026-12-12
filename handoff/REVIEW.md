@@ -1,3 +1,15 @@
+# G33-A · 小镇故事开发交接
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+固定源码 `c6bb1c9908336355a0c2c63fb66bb70ae1a227e2`。原生输入完成林岚、周砚和陈汐的三条可选故事。林岚未完成分支经 F5 → 独立进程 F9 恢复，旧交易入口、浅礁任务和唯一赠杯通过定向复验。G33-off 主备档保持指纹且提示拒绝，8 个真实存档路径未变化。31.017 秒镇区实走 13.70 米，60.00 FPS，P95 18.971 ms。6 次受监督启动，保留首轮类型错误和第二轮自动指针失败。人工鼠标、语气和音画签收待验，G33-B 与 G34 保持待授权。
+
+[完整接力与试玩](TE-G33_RESUME.md) · [运行证据](evidence/g33/a/index.json) · [文案核对](evidence/g33/a/text-fields.json)
+
+---
+
+> G32 技术 PARTIAL 已由总控批准收口。独立 L3 QA 为 PARTIAL，工程 READY_TO_ADVANCE，产品和发行 HOLD。固定生产 bda9662，独立公开 c21119a。历史失败与 OP-25 继续保留。
+
 # G32 · 独立 L3 QA
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
