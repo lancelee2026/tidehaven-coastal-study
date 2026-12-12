@@ -27,6 +27,10 @@ var meters := 0.0
 var shelter_point := Vector3.INF
 var shelter_index := -1
 var sheltering := false
+# R01: reaching a shelter is a fact about the body, not about the waypoint index.
+var shelter_arrived := false
+var shelter_legs := 0
+var resume_travelling := false
 var activity_seconds := 0.0
 var weather_hold := 0.0
 var resume_phase := 0
@@ -71,6 +75,7 @@ func setup(spec: Dictionary, resolved: Array[Dictionary], loader: Node3D, observ
 	if schedule:
 		phase = 0
 		target = int(stops[0].index)
+		walk_goal = target
 		dwell = float(stops[0].dwell)
 		rotation.y = float(stops[0].lookYaw)
 	else:
@@ -135,7 +140,9 @@ func _physics_process(delta: float) -> void:
 			blocked = 0.0
 			recovery = 3.0
 			if schedule:
-				_begin_walk(walk_goal)
+				# Blocked recovery keeps the original G32 escape: it may step past an
+				# unreached waypoint. Ordinary turns below never do.
+				_begin_walk(walk_goal, true)
 			else:
 				direction *= -1
 				target = clampi(target + direction, 0, route.size() - 1)
@@ -161,13 +168,35 @@ func _resume_stop() -> void:
 	activity_seconds = 0.0
 
 ## One corridor step at a time: never a straight line to a distant target.
-func _begin_walk(goal: int) -> void:
+## The next waypoint is only re-aimed from a waypoint the body has really reached, so a
+## turn in the middle of a leg cannot cut a corner off the surveyed corridor. The one
+## exception is turning back towards the side the body came from, which stays on the leg.
+## `skip_unreached` is reserved for blocked recovery.
+func _begin_walk(goal: int, skip_unreached := false) -> void:
+	var previous_goal := walk_goal
 	walk_goal = clampi(goal, 0, route.size() - 1)
-	if target != walk_goal:
+	if skip_unreached or _at_route_point(target):
+		if target != walk_goal:
+			target = target + (1 if walk_goal > target else -1)
+	elif target != previous_goal and (previous_goal < target) == (walk_goal < target):
 		target = target + (1 if walk_goal > target else -1)
 	target = clampi(target, 0, route.size() - 1)
 
-## G32 shelter walks the resolved corridor. It never steps straight at a shelter point.
+func _reach() -> float:
+	# A semantic stop is satisfied by standing at its anchor; counters and sills keep
+	# the capsule ~0.25 m away, so the schedule needs a slightly wider arrival radius.
+	return 0.32 if schedule else 0.18
+
+func _at_route_point(index: int) -> bool:
+	var along := route[clampi(index, 0, route.size() - 1)] - global_position
+	along.y = 0.0
+	return along.length() < _reach()
+
+## G32 shelter walks the resolved corridor and never steps straight at a shelter point.
+## R01: "sheltered" means the body stands grounded inside the arrival radius of the
+## shelter anchor, with every leg of the corridor really walked. The target index
+## alone is not an arrival: a resident whose next waypoint already is the shelter
+## keeps walking the last leg instead of freezing where it is.
 func _seek_shelter(delta: float) -> bool:
 	if shelter_index < 0:
 		return false
@@ -176,20 +205,30 @@ func _seek_shelter(delta: float) -> bool:
 	if weather_hold < WEATHER_HOLD:
 		if sheltering:
 			sheltering = false
+			shelter_arrived = false
 			_resume_stop()
 		return false
 	if not sheltering:
 		sheltering = true
+		shelter_arrived = false
+		shelter_legs = 0
+		# Remember the stop that was interrupted; it is resumed when the rain ends.
+		resume_phase = phase
 		shelter_point = route[shelter_index]
 		_begin_walk(shelter_index)
-	state = "shelter"
-	if target != shelter_index:
+	if _at_route_point(shelter_index):
+		# Inside the arrival radius: only a grounded body counts as sheltered.
+		shelter_arrived = is_on_floor()
 		dwell = 0.0
-		_move_toward_route(delta)
+		state = "shelter"
+		rotation.y = lerp_angle(rotation.y, float(_record_at(shelter_index).get("lookYaw", rotation.y)), minf(delta * 7.0, 1.0))
+		_play(&"Idle")
 		return true
+	# A blocked recovery still runs in the rain; the shelter request simply outlives it.
+	if recovery > 0.0:
+		return false
 	dwell = 0.0
-	rotation.y = lerp_angle(rotation.y, float(_record_at(shelter_index).get("lookYaw", rotation.y)), minf(delta * 7.0, 1.0))
-	_play(&"Idle")
+	_move_toward_route(delta)
 	return true
 
 func _play_activity(stop: int, delta: float) -> void:
@@ -207,11 +246,12 @@ func _move_toward_route(delta: float) -> void:
 	var dest := clampi(target, 0, route.size() - 1)
 	var along := route[dest] - global_position
 	along.y = 0.0
-	# A semantic stop is satisfied by standing at its anchor; counters and sills keep
-	# the capsule ~0.25 m away, so the schedule needs a slightly wider arrival radius.
-	var reach := 0.32 if schedule else 0.18
+	# A semantic stop is satisfied by standing at its anchor (see _reach()).
+	var reach := _reach()
 	if along.length() < reach:
 		if schedule:
+			if sheltering:
+				shelter_legs += 1
 			if dest == walk_goal:
 				if sheltering:
 					dwell = 0.0
@@ -255,13 +295,24 @@ func context() -> Dictionary:
 		"indoor": bool(stop.get("indoor", false)), "shelter": bool(stop.get("shelter", false)),
 		"wet": world.lighting.current_weather != "day" if world != null else false}
 
+## The dialogue seam calls this instead of setting `talking` directly.
+func begin_talk() -> void:
+	# A leg in progress must survive the conversation; it is not a finished stop.
+	resume_travelling = schedule and dwell <= 0.0
+	talking = true
+
 func resume_activity() -> void:
 	talking = false
 	blocked = 0.0
 	recovery = 0.0
 	if schedule:
-		dwell = maxf(dwell, 0.6)
-		state = str(_stop().get("activity", "activity"))
+		if resume_travelling:
+			# Still walking (or sheltering): keep the leg, never count the stop as reached.
+			dwell = 0.0
+		else:
+			dwell = maxf(dwell, 0.6)
+		state = str(_stop().get("activity", "activity")) if dwell > 0.0 else "travel"
+		resume_travelling = false
 
 func snapshot() -> Dictionary:
 	var out := {"at": [position.x,position.y,position.z], "yaw":rotation.y,"target":target,"direction":direction,"dwell":maxf(dwell, 0.0)}
@@ -285,6 +336,9 @@ func restore(saved: Dictionary) -> void:
 	blocked = 0.0
 	recovery = 0.0
 	sheltering = false
+	shelter_arrived = false
+	shelter_legs = 0
+	resume_travelling = false
 	weather_hold = 0.0
 	if schedule:
 		phase = _phase_for_point(str(saved.get("point", "")))
@@ -293,8 +347,13 @@ func restore(saved: Dictionary) -> void:
 		if saved.has("phase") and int(saved.phase) >= 0 and int(saved.phase) < stops.size():
 			phase = int(saved.phase)
 		if dwell <= 0.0:
-			dwell = 0.35
-		state = str(_stop().get("activity", "activity"))
+			# R01: a saved traveller resumes its leg towards the stop recorded in `phase`.
+			# It is not placed at a stop, given a dwell or counted as arrived.
+			walk_goal = clampi(int(stops[phase].index), 0, route.size() - 1)
+			state = "travel"
+		else:
+			walk_goal = target
+			state = str(_stop().get("activity", "activity"))
 		_play(&"Idle")
 
 func _phase_for_point(point_id: String) -> int:

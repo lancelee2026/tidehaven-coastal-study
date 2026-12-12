@@ -1018,6 +1018,9 @@ func reclaim_placed_item(uid: String) -> Dictionary:
 	return {"ok": true, "item_id": iid, "instanceId": uid, "count": inventory.get_count(iid), "message": "已将「%s」收回背包（保留原属性）" % str(inventory.get_def(iid).get("name", iid))}
 
 const SAVE_V2_PATH := "user://tidehaven_save_v2.json"
+# A valid save that belongs to a candidate which is off is refused as incompatible,
+# never archived as damaged and never overwritten (G31 rule, extended to G32).
+const INCOMPATIBLE_REASONS := ["INCOMPATIBLE_HOME_LIFE", "INCOMPATIBLE_RESIDENT_SCHEDULE"]
 const SUPPORTED_SCHEMAS := ["2.0.0", "2.1.0"]
 const VALID_WORLDS := ["cottage", "grocery", "cafe", "lab", "coexist", "town"]
 const VALID_WEATHERS := ["day", "overcast", "night"]
@@ -1039,6 +1042,11 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 	if d.has("homeLife") and (home_life == null or d.homeLife != "g31"):
 		return {"valid": false, "reason": "INCOMPATIBLE_HOME_LIFE"}
 	if d.has("residentSchedule") and (not resident_schedule_enabled or d.residentSchedule != "g32"):
+		return {"valid": false, "reason": "INCOMPATIBLE_RESIDENT_SCHEDULE"}
+	# A version-3 resident section is owned by the resident schedule candidate even when
+	# its marker is missing: refuse it as incompatible instead of treating it as damaged.
+	var resident_version: Variant = d.residentLife.get("version", 0) if d.get("residentLife") is Dictionary else 0
+	if not resident_schedule_enabled and typeof(resident_version) in [TYPE_INT, TYPE_FLOAT] and float(resident_version) == 3.0:
 		return {"valid": false, "reason": "INCOMPATIBLE_RESIDENT_SCHEDULE"}
 	var sv = str(d.get("schemaVersion", ""))
 	if allow_v1_legacy and sv == "":
@@ -1212,18 +1220,21 @@ func _atomic_write_verified_json(dst_path: String, json_str: String, simulate_wr
 		return {"ok": false, "reason": "POST_COMMIT_VERIFY_FAILED:" + str(post_ver.get("reason", ""))}
 	return {"ok": true}
 
+func _incompatible_message(reason: String, backup: bool = false) -> String:
+	if reason == "INCOMPATIBLE_RESIDENT_SCHEDULE":
+		return "此备份需要开启居民日程候选" if backup else "此存档需要开启居民日程候选，原档保留"
+	return "此备份需要开启小屋家装候选" if backup else "此存档需要开启小屋家装候选，原档保留"
+
 func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dictionary:
 	_capture_current_world_state()
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var prev_check := _read_and_validate_save_file(sess_path)
-	var incompatible_reasons := ["INCOMPATIBLE_HOME_LIFE", "INCOMPATIBLE_RESIDENT_SCHEDULE"]
 	var primary_reason := str(prev_check.get("reason", ""))
-	var protected_backup: bool = not prev_check.get("ok", false) and FileAccess.file_exists(bak_path) 		and str(_read_and_validate_save_file(bak_path).get("reason", "")) in incompatible_reasons
-	if primary_reason in incompatible_reasons or protected_backup:
-		var blocked: String = primary_reason if primary_reason in incompatible_reasons else "INCOMPATIBLE_RESIDENT_SCHEDULE"
-		return {"saved": false, "path": sess_path, "reason": blocked,
-			"message": "此存档需要开启对应候选，原档保留"}
+	var backup_reason := str(_read_and_validate_save_file(bak_path).get("reason", "")) if not prev_check.get("ok", false) and FileAccess.file_exists(bak_path) else ""
+	if primary_reason in INCOMPATIBLE_REASONS or backup_reason in INCOMPATIBLE_REASONS:
+		var blocked: String = primary_reason if primary_reason in INCOMPATIBLE_REASONS else backup_reason
+		return {"saved": false, "path": sess_path, "reason": blocked, "message": _incompatible_message(blocked)}
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
 	var payload = {
 		"schemaVersion": "2.1.0",
@@ -1246,8 +1257,8 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	}
 	if home_life != null:
 		payload["homeLife"] = "g31"
-	if resident_schedule_enabled:
-		payload["residentSchedule"] = "g32"
+		# G31 guard, independent of the resident schedule candidate: a mobile chair only
+		# saves behind a real safe standing spot, otherwise the save is refused.
 		if player.is_seated and player.active_seat.get("mobile", false):
 			var exit: Vector3 = home_life.mobile_chair_exit()
 			if not exit.is_finite():
@@ -1255,6 +1266,9 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 			payload.player.pos = [exit.x, exit.y, exit.z]
 			payload.player.isSeated = false
 			payload.player.seatId = ""
+	# The G32 marker is set on its own; it never gates the home-life guard above.
+	if resident_schedule_enabled:
+		payload["residentSchedule"] = "g32"
 	if worlds.g23_r01_enabled and player.is_seated and player.active_seat.has("building"):
 		payload.player.pos = player.active_seat.standPos
 		payload.player.isSeated = false
@@ -1453,8 +1467,9 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 					"message": "已自动迁移旧版存档并生成新版校验存档",
 				}
 		var bak_only = _read_and_validate_save_file(bak_path)
-		if bak_only.get("reason") == "INCOMPATIBLE_HOME_LIFE":
-			return {"loaded": false, "reason": "INCOMPATIBLE_HOME_LIFE", "message": "此备份需要开启小屋家装候选"}
+		if str(bak_only.get("reason", "")) in INCOMPATIBLE_REASONS:
+			var why: String = str(bak_only.get("reason", ""))
+			return {"loaded": false, "reason": why, "message": _incompatible_message(why, true)}
 		if bool(bak_only.get("ok", false)):
 			var apb = _apply_validated_save_dict(bak_only["data"])
 			return {
@@ -1484,11 +1499,13 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 
 	# Case 3: Primary corrupted / truncated / invalid schema -> try verified .bak recovery!
 	var prim_err = str(prim.get("reason", "CORRUPTED_PRIMARY"))
-	if prim_err == "INCOMPATIBLE_HOME_LIFE":
-		return {"loaded": false, "reason": prim_err, "message": "此存档需要开启小屋家装候选，原档保留"}
+	# Incompatible is not damaged: the file is kept, nothing is archived as .corrupt.
+	if prim_err in INCOMPATIBLE_REASONS:
+		return {"loaded": false, "reason": prim_err, "message": _incompatible_message(prim_err)}
 	var bak_check = _read_and_validate_save_file(bak_path)
-	if bak_check.get("reason") == "INCOMPATIBLE_HOME_LIFE":
-		return {"loaded": false, "reason": "INCOMPATIBLE_HOME_LIFE", "message": "此备份需要开启小屋家装候选"}
+	if str(bak_check.get("reason", "")) in INCOMPATIBLE_REASONS:
+		var why: String = str(bak_check.get("reason", ""))
+		return {"loaded": false, "reason": why, "primaryError": prim_err, "message": _incompatible_message(why, true)}
 	if bool(bak_check.get("ok", false)):
 		# Archive broken primary for forensics, restore real historical progress from verified backup!
 		var corrupt_raw = FileAccess.get_file_as_string(sess_path)

@@ -1,6 +1,50 @@
 # TE-G32 · 小镇居民自主生活
 
-**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+**R01（2026-12-12）当前状态：DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**
+
+R01 固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相对 G32 `f6aa192` 增量 3 文件 +133/−39：`main.gd`、`resident_actor.gd`、`resident_life.gd`），测试驱动提交 `b17ad67`。下方 G32 首轮正文保留为历史记录，与本节冲突处以本节为准。
+
+## R01 · 公共契约补正（开发自检，非独立 QA）
+
+**本轮 Godot 启动 0 次（上限 8，含 headless / 失败 / 中断）。** 宿主策略拒绝 `ps`（`lstart` / `%cpu` / `rss` 均 `operation not permitted`），严格监督所需的 PID+birth 与进程采样不可得；`thermalState`（nominal）、电源、`kill(pid,0)` 可读。按令不使用无监督 fallback，`RUNTIME_GATE=BLOCKED_HOST_POLICY`，所有实机项 `NOT_RUN`。补正仅为静态修改 + 非 Godot 静态检查，故 `ENGINEERING_GATE=HOLD`。
+
+| 项 | 事实 |
+| --- | --- |
+| 基线 | 生产树 `HS09-TE-G20`，分支 `te-g31/home-life`，开工 HEAD `03b11bb6eca8956b96fce808079dd388d7e12a99` 且干净；共享对象库 `HS09-T01.6/.git`；3 棵既有工作树，零新增 |
+| 证据保全 | `/tmp/tidehaven-g32-*/` 与 `/tmp/g32` 现存 123 文件（2,674,310 B）逐文件 SHA256 后只读复制到本地忽略区 `handoff/g30_trial_evidence/g32/r01_private_raw/`（含 `PRESERVATION_MANIFEST.json`）；原件未动 |
+| 天气 8/8 原件 | `/tmp/tidehaven-g32-weather.pOTlpp/run.json` 存在并已保全：源码 `a9dd2e1d0e20382f01c2caefb432af5d545f92d5`、PID 75143（manifest 自报，`pidAttested=false`）、03:43:21、8/8、无宿主遥测。判 `UNATTESTED_SHORT_WINDOW` 且**判据无效**（`target == shelterIndex`），不可继承为到达证据 |
+| 启动数对账 | 磁盘可见 37 个带产物的启动目录（35 份 `run.json` + 2 个仅有 host/supervisor）；报告的 65 次中 28 次在上述目录无产物，记 `UNKNOWN`，未重跑。原索引 12 条 / 14 份 gzip，解压后与 `/tmp/g32` 定稿原件逐份 SHA 一致；01 为 G31 QA HEAD 上的只读审计，不是 G32 测试 |
+| 热机 47 FPS | 仅存终端摘要文字，逐帧与 PID 遗失，`REPORTED_ONLY`，原 `run.json` 已被同名覆盖 |
+| 三段性能 | P95 20.282 / 20.235 / 18.916 ms 无宿主热监督，统一改标 `UNATTESTED_SHORT_WINDOW`，不是受监督 PASS |
+| 积分 | `UNKNOWN`（Agent 不可见） |
+
+### 已修（静态，全部 `NOT_RUN`）
+
+- **A1** `save_session_state`：G31 动态座椅 F5 安全 guard 重新回到 `home_life != null` 之下，`residentSchedule` 标记单独设置，不再依赖 G32 候选。
+- **A2** 主档 / 备份统一不兼容语义：`INCOMPATIBLE_HOME_LIFE` 与 `INCOMPATIBLE_RESIDENT_SCHEDULE` 在拒写、缺主档读备份、主档无效读备份三条路径一致拒绝，给出真实 reason 与对应提示；不兼容档不再归档为 `.corrupt`。缺 marker 的 v3 居民段在候选关闭时按不兼容处理。
+- **B1** 避雨到达改为身体事实：接地且位于遮蔽锚点 0.32 m 到达半径内才算避雨，`shelter_legs` 记录实际走过的走廊段数；目标 index 不再等于到达。中途转向不再跳过未到达的 waypoint；`resume_phase` 在进入避雨时捕获，雨停回到被打断的活动点；雨中阻塞恢复可以执行。天气信号沿用 `lighting.set_weather` 的既有雨强度耦合（day 0 / overcast 0.36 / night 0.95），不是代理。
+- **B2** near / mid / far 各自幂等：mid 物理保持开启，far→mid 不再留下一具冻结的身体。
+- **B3** 日程行与位姿按同一解析路线长度校验（陈汐走廊解析为 6 点，原表 5 点，原实现在陈汐前往 `r01.marker` 时拒绝 F5）；途中的居民在对话结束与读档后继续走向目标，不再被记为已到达；未新增存档必需字段，v1/v2/v3 读取路径不变。
+- **驱动** `life_runner.gd` 删除 `--g32-out` 无监督 fallback（无严格监督目录即退出）；避雨判据改为身体状态，归途在中景带停靠以真实经过 far→mid。新增 `tools/godot/g32/r01_run.sh`：每次唯一 `mktemp` 目录、要求已提交的干净源码、只走 `--thermal-run`。
+
+完整逐条审查表（含 8 项额外发现与保留项）：[static-review.json](evidence/g32/r01/static-review.json)。
+
+### 未施工（PARTIAL，登记待办）
+
+远区逻辑节流；避雨进出防抖不对称（2 s 进、首帧出）；中景 `speed_scale=0` 期间骨骼冻结而身体可滑行；v3 行内 point 与 phase 的矛盾交叉校验；非 QA 路径下切换候选时不导入对方候选档且无提示（原 G32 隔离设计，提请总控确认）。有效主档 + 不兼容备份时备份被正常滚动覆盖，与 G31 语义一致，未改。
+
+### 待验证（宿主 `ps` 可用后，经 `r01_run.sh`，仍受 8 次上限）
+
+| 序 | 组合 | 命令（均 `tools/godot/g32/r01_run.sh <mode> …`） | 状态 |
+| --- | --- | --- | --- |
+| 1 | G31 on / G32 off：座椅堵塞与清除、F5 安全 | `rollback --g32-off --fixture <G32 槽>`；座椅安全复用 `tools/godot/g31/safety_qa.gd` + 真实 C/F5 | NOT_RUN |
+| 2 | 两者 on：避雨最后一段、恢复原活动点、far→mid→near | `weather`；`tiers`（中景站位可用 `-- --g32-mid-stand x,z` 覆盖） | NOT_RUN |
+| 3 | 活动中 F5 → 新进程 F9（含途中居民） | `save`，再 `restore --fixture <save 输出槽>` | NOT_RUN |
+| 4 | 候选关闭主 / 备份矩阵其余组合 | 现有 `rollback` 仅覆盖「G32 槽 + 候选全关」与「仅关 G32」，其余组合未建夹具 | NOT_RUN |
+
+旧 8/8、G32-E/F 通过记录均不作为上述各项的通过证据。
+
+---
 
 固定生产源码 `f6aa192c9576aa5fbf1f635ed5fa12582ead7682`（`godot/` 相对 G31 `170cacda` 增量 6 文件 618 增 / 116 删），基础为 G31 生产源码 `170cacda7a5bbfb17d22ddb5b5e2e962fb57b631` 与 G31 QA HEAD `039c5d6706c04293f742d10f21fff69da25023b0`。唯一生产树 `HS09-TE-G20`，共享 Git 对象库 `HS09-T01.6/.git`。
 
@@ -36,7 +80,7 @@
 
 只用 `current_weather != "day"` 作坏天气，2 s 防抖（`WEATHER_HOLD`）。避雨沿解析走廊逐点步行回 `shelterAt`，不直线冲刺。
 
-**本轮定稿复跑 PARTIAL**：R 键输入未送达，`wetRequested` 仍为 `day`，避雨链路未触发（`wetWeather / shelterUsesRoute / everyResidentSheltered=false`）。同一生产源码（`4f70437`，`godot/` 与 `f6aa192` 零差异）早前一次同模式运行为 8/8 通过：先离宅→切阴雨→沿走廊步行避雨（单步最大 0.65 m < 1.0，非瞬移）→转晴恢复（`everyResidentResumed=true`）。两次运行都保留在证据里，不以一次通过覆盖一次未触发。
+**本轮定稿复跑 PARTIAL**：R 键输入未送达，`wetRequested` 仍为 `day`，避雨链路未触发（`wetWeather / shelterUsesRoute / everyResidentSheltered=false`），属 `TEST_INVALID`。**R01 更正**：早前一次 8/8 通过的运行源码是 `a9dd2e1d0e20382f01c2caefb432af5d545f92d5`，不是同源码——其 `godot/` 相对 `f6aa192` 在 `resident_life.gd` 有 +34/−22（校验诊断、一个计数器、一个上报字段；`resident_actor.gd` 逐字节相同），且 8/8 的判据是 `target == shelterIndex`，不能证明实际到达。该原件未入原索引，R01 已保全并单列于 [evidence/g32/r01](evidence/g32/r01/index.json)。两次运行都保留，不以一次通过覆盖一次未触发。
 
 ## G32-D · 对话
 
@@ -76,9 +120,9 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh \
 ```
 
 - `--g32-check`：`life | life_fast | weather | talk | save | restore | rollback | tiers | perf_home | perf_town`。
-- 隔离槽必须位于 `--g32-out` 目录内（`slot.json`），否则 manifest 报 `DISPLAY_OR_SLOT_MISMATCH`。
+- 隔离槽必须位于监督运行目录内（`slot.json`），否则 manifest 报 `DISPLAY_OR_SLOT_MISMATCH`。
 - 回退：把 `--g32-resident-life` 换成 `--no-g32-resident-life`（同时关闭家装用 `--no-g31-home-life`）。
-- 本机宿主 `ps` 被策略阻断，严格 supervisor 只能走 `--g32-out` 无监督模式，报告如实写 `hostTelemetry: NOT_AVAILABLE_PS_BLOCKED_BY_HOST_POLICY`，**不冒充热态**。
+- **R01 更正**：原先「`ps` 被阻断，严格 supervisor 只能走 `--g32-out` 无监督模式」的做法已撤销，属工程违规而非允许的 fallback。现只能经 `tools/godot/g32/r01_run.sh <mode>` 启动（唯一 `mktemp` 目录 + `--thermal-run`），无监督启动一律拒绝。宿主 `ps` 仍被策略阻断时结果为 `RUNTIME_GATE=BLOCKED_HOST_POLICY`，不启动。
 
 ## 门禁
 
@@ -87,11 +131,11 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh \
 | G32-0 | PASS | 基线矩阵、clip 实况、双路线源缺陷实证、旧档 SHA |
 | G32-A | PASS | 三人 ID / 角色 / 模型 / 许可 / 旧任务不变；三点解析、接地 ≤0.06 m、门与路线同源 |
 | G32-B | PASS | 缩短停留切片三人各到达并离开 3 点，阻塞 0.0，不同步 |
-| G32-C | **PARTIAL** | 定稿复跑 R 输入未送达（`wetRequested=day`）；早前一次 8/8 通过发生在 `a9dd2e1`（非定稿 SHA）。两次之间 `weather`/`shelter` 相关行零改动（`git diff a9dd2e1 f6aa192 -- godot/scripts/resident_life.gd` 无命中），其余 +34/−22 属校验与上报 |
+| G32-C | **PARTIAL → R01 FAIL（静态已修，待验）** | 定稿复跑 R 输入未送达（`wetRequested=day`）；早前一次 8/8 发生在 `a9dd2e1`（非定稿 SHA），且判据是目标 index 而非实际到达。R01 静态修复最后一段与恢复，实机 `NOT_RUN` |
 | G32-D | PASS | 语境行、零位移、商店照常、关闭回原语义点；陈汐原任务选项保留 |
-| G32-E | PASS | v3 写读、新进程恢复、双候选关闭与仅日程关闭各自拒读拒写、主档 SHA 不变 |
-| G32-F | PASS | 三层有界、离返两次生命周期、转换 6+6、位移 0.0、家中 0 近层 |
-| 性能 | PASS（有界短窗） | 家内两窗 54.8 / 56.5 FPS，P95 20.282 / 20.235 ms；镇中 59.3 FPS，P95 18.916 ms |
+| G32-E | R01 更正：**FAIL（静态已修，待验）** | 原记 PASS。R01 静态审查确认：陈汐前往 `r01.marker` 时 F5 被拒；候选关闭时不兼容主档被当作损坏档；G31 座椅 guard 被跳过。均已静态修复，实机 `NOT_RUN` |
+| G32-F | R01 更正：**PARTIAL** | 原记 PASS。far→mid 未恢复物理；原离返实测未在中景带停靠，不能证明该转换。已静态修复，实机 `NOT_RUN` |
+| 性能 | R01 更标 `UNATTESTED_SHORT_WINDOW` | 原记 PASS（有界短窗）。三窗均无宿主热监督与 PID 佐证 |
 | WORKSPACE_GATE | PASS | 3 棵 Git 工作树（生产树 2.0 GiB，可用约 48 GiB），无残留 Godot / supervisor；公开过滤快照已推送至 `te-g31/home-life` @ `91cdd47`，匿名哈希 5 项 + 2 份证据全通过 |
 
 ### 性能两窗（定稿源码）
@@ -114,7 +158,7 @@ M4 16 GB、Godot 4.7.2 Debug、Forward+ Metal、1920×1080 Medium / FSR2 0.77（
 - 人工观感（居民日常生活自然度、雨避行为观感、远景停留）未签收，归 LIFE-ART。
 - 长时间热稳态、等价 Release、可靠 GPU 帧时继续归 PERF-THERMAL-01 / OP-25（P1 OPEN / DIAGNOSED_PARTIAL），本轮不重开。
 - 产品门与发行门 HOLD；未启动独立 QA、G33/G34、能效专项、ENV-ART、发行入口切换。
-- 早期运行证据仍有 26 份 `run.json` 留在 `/tmp/tidehaven-g32-*/`（含 weather 8/8 @ `a9dd2e1`、pid 75143、03:43:21；audit 两次含 `supervisor.json` 与 `host.json`），属临时目录，系统重启即失效。本轮 `evidence/g32/` 只归档定稿源码 `f6aa192` 的 12 条，早期通过记录**未进入索引**。
+- 早期运行证据：R01 已把 `/tmp/tidehaven-g32-*/` 与 `/tmp/g32` 现存 123 份文件保全到本地忽略区（系统重启不再丢失），其中 3 组小型必要记录脱敏核对后进入公开 `evidence/g32/r01/`。早期通过记录仍不进入原索引，也不作为通过证据。
 
 ## 公开快照（第一次许可过滤交接）
 

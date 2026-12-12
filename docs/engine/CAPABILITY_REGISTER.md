@@ -411,3 +411,7 @@ G32 在 G31 候选之上给三名镇居民一份统一「解析后 waypoint」�
 天气只用 `current_weather != "day"` 作坏天气并加 2 s 防抖，避雨沿解析走廊逐点步行。对话沿用原 E 与原文案，仅加一行状态语境。存档升到 `residentLife.version=3` + `residentSchedule:"g32"`；两个候选关闭、以及仅关闭居民日程两种情形各自拒读拒写，真实主档 SHA 未变。分层 near/mid/far（30/26、60/54 滞回，`Web=0`）以离返 100 m 两次有限生命周期验证，转换 6+6、远→近位移 0 m、家中近层 0 人。有界短窗家内 54.8/56.5 FPS（P95 20.282/20.235 ms）、镇中 59.3 FPS（P95 18.916 ms）。
 
 天气响应本轮复跑 R 输入未送达，登记 PARTIAL；人工观感归 LIFE-ART；OP-25 与 PERF-THERMAL-01 维持 P1 OPEN / DIAGNOSED_PARTIAL。产品和发行 HOLD，独立 QA 待外审。[G32 接力](../../handoff/TE-G32_RESUME.md)
+
+### 2026-12-12 · G32-R01 公共契约补正（静态，待验）
+
+生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`。恢复 G31 动态座椅 F5 guard 的独立性；主档 / 备份对家装与居民日程两类不兼容档统一拒读拒写；避雨到达改为接地 + 锚点半径的身体事实，归位到被打断的活动点；far→mid 恢复物理；日程行与位姿按同一解析路线长度校验；途中居民在对话与读档后继续赶路。测试驱动删除无监督 fallback。宿主 `ps` 被策略阻断，本轮 Godot 启动 0 次，全部实机项 `NOT_RUN`，`ENGINEERING_GATE=HOLD`；G32-C / G32-E 改判静态确认 FAIL（已修待验），G32-F 改判 PARTIAL。角色、故事、交易、美术、海洋、猫、交通、G31 家装、默认画质与 G18 默认入口未改。[G32 接力](../../handoff/TE-G32_RESUME.md)

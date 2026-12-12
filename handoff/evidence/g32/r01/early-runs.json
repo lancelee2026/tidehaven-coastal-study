@@ -1,0 +1,97 @@
+[
+ {
+  "id": "r01-early-weather-8of8-a9dd2e1",
+  "evidenceKind": "EARLY_G32_RUN_PRESERVED",
+  "runtimeSourceSha": "a9dd2e1d0e20382f01c2caefb432af5d545f92d5",
+  "pidSelfReported": 75143,
+  "pidAttested": false,
+  "stop": null,
+  "exitCode": 0,
+  "hostTelemetry": "NOT_AVAILABLE_PS_BLOCKED_BY_HOST_POLICY",
+  "thermalState": null,
+  "supervised": false,
+  "checks": {
+   "dryStart": true,
+   "everyResidentResumed": true,
+   "everyResidentSheltered": true,
+   "leftShelterFirst": true,
+   "noTeleportToShelter": true,
+   "shelterUsesRoute": true,
+   "weatherBackToDay": true,
+   "wetWeather": true
+  },
+  "verdict": "UNATTESTED_SHORT_WINDOW",
+  "inheritable": false,
+  "reports": [
+   {
+    "file": "early-weather-8of8-a9dd2e1.run.json.gz",
+    "sha256": "18c024414e9c248b4533e264698de0715e88c9e3f1ef52ba5babef1391ae0593",
+    "originalSha256": "d8dd5b101ddd27b36bfbf483f53239dd22c6db18389a0b33e7dc93414d65a62f"
+   }
+  ]
+ },
+ {
+  "id": "r01-early-supervised-abort-pid-sample-lost",
+  "evidenceKind": "EARLY_G32_RUN_PRESERVED",
+  "runtimeSourceSha": "4ecdfe664ed57691897d43b28f4600d73d6ce18b",
+  "pidSelfReported": 71149,
+  "pidAttested": null,
+  "stop": "PID_SAMPLE_LOST",
+  "exitCode": 2,
+  "hostTelemetry": null,
+  "thermalState": null,
+  "supervised": true,
+  "checks": {},
+  "verdict": "BLOCKED_SUPERVISOR_PID_SAMPLE_LOST",
+  "inheritable": false,
+  "reports": [
+   {
+    "file": "early-supervised-abort-pid-sample-lost.run.json.gz",
+    "sha256": "4cb1322da4ac6880a164d7815790bd3a2213163d9061018f6fd8866259c1068d",
+    "originalSha256": "ba99408e20189a5ea8954b8a71c233cad4d33c5626994e713c316c367a844c58"
+   },
+   {
+    "file": "early-supervised-abort-pid-sample-lost.supervisor.json.gz",
+    "sha256": "47775f1216a3e2af2582f5a7676d52de2fcf893e73b59b1293d9103e799b5ac4",
+    "originalSha256": "e9240145506c1b92ba0023a3727927cd33215a7557f7048fab03fb1c3ef3b5d5"
+   },
+   {
+    "file": "early-supervised-abort-pid-sample-lost.host.json.gz",
+    "sha256": "6bb54569c6c129910cbebb244aae44e0dfb3a11248638d4c48f2a3d11568df84",
+    "originalSha256": "1abbbcdc6d781aaf338ff5b09f2de956f959666065dfc55b9793da951a82ca20"
+   }
+  ]
+ },
+ {
+  "id": "r01-early-life-fail-ground",
+  "evidenceKind": "EARLY_G32_RUN_PRESERVED",
+  "runtimeSourceSha": "16662b32950f6ccfa840e95bbfaa462ff8f07e6c",
+  "pidSelfReported": 72085,
+  "pidAttested": false,
+  "stop": null,
+  "exitCode": 1,
+  "hostTelemetry": "NOT_AVAILABLE_PS_BLOCKED_BY_HOST_POLICY",
+  "thermalState": null,
+  "supervised": false,
+  "checks": {
+   "allMounted": true,
+   "allPointsOnGround": false,
+   "eachReachedThreePoints": false,
+   "eachReachedTwoPoints": false,
+   "indoorEach": true,
+   "lifePointsResolved": true,
+   "residentsNotSynchronised": true,
+   "shelterEach": true,
+   "threeStopsEach": true
+  },
+  "verdict": "FAIL",
+  "inheritable": false,
+  "reports": [
+   {
+    "file": "early-life-fail-ground.run.json.gz",
+    "sha256": "67a2f4a5c8d676b45712457c825377ece1836def6facd32f738ca539f914b5b6",
+    "originalSha256": "35a7c91dd6b8bc7c60d89beda3865dd0aa8dd48bcf03a29e9ee9adb0aa0b4fac"
+   }
+  ]
+ }
+]

@@ -4,21 +4,18 @@ extends "../perf_thermal_01/runner.gd"
 
 const CURATED := ["cafe_keeper", "grocery_keeper", "bay_fisher"]
 var trace_rows: Array = []
-var _unsupervised := false
 var trace_seen: Dictionary = {}
 
 func _run() -> void:
 	_thermal_dir = OS.get_environment("TIDEHAVEN_THERM_RUN_DIR")
-	# The strict supervisor needs `ps` for PID birth/CPU. This host blocks `ps` by policy
-	# (operation not permitted), so an explicit unsupervised /tmp output directory is allowed.
-	# It never claims thermal state; the report records the missing host attestation.
+	# R01 (2026-12-12): supervision is fail-closed. The former `--g32-out` unsupervised
+	# fallback (unmonitored runs without PID birth or thermal attestation) is withdrawn;
+	# its evidence version stays in Git at f6aa192. Outside the strict supervisor
+	# (run_fullstack.sh --thermal-run) nothing starts, and `--g32-out` grants nothing.
 	if not _thermal_dir.begins_with("/tmp/"):
-		_thermal_dir = _arg("--g32-out", "")
-		_unsupervised = _thermal_dir.begins_with("/tmp/")
-		if not _unsupervised or _thermal_dir.is_empty():
-			printerr("G32_OUTPUT_DIRECTORY_REQUIRED")
-			quit(2)
-			return
+		printerr("G32_SUPERVISION_REQUIRED: launch through run_fullstack.sh --thermal-run <fresh /tmp dir>")
+		quit(2)
+		return
 	_mode = _arg("--g32-check", "life")
 	_thermal_scene = "g32_resident_life"
 	_set_marker("cold_start")
@@ -58,16 +55,12 @@ func _run() -> void:
 		return
 	_set_marker("setup")
 	await _pause(2.0)
-	if _unsupervised:
-		_data["hostTelemetry"] = "NOT_AVAILABLE_PS_BLOCKED_BY_HOST_POLICY"
-		_data["thermalState"] = null
-		_data["pidAttested"] = false
-	elif not _awaited_good_host():
+	# R01: no unsupervised branch. A missing, mismatched or unattested host sample stops the run.
+	if not _awaited_good_host():
 		_data.manifestErrors.append("HOST_NOT_READY_OR_PID_MISMATCH")
 		await _finish_thermal(2)
 		return
-	else:
-		_expected_telemetry = true
+	_expected_telemetry = true
 	if app.life_ui.is_dialogue_open():
 		await _tap(KEY_ESCAPE)
 	await _capture_mouse()
@@ -120,7 +113,12 @@ func _row(id: String) -> Dictionary:
 		"state": str(actor.state), "dwell": snapped(float(actor.dwell), 0.01), "talking": bool(actor.talking),
 		"arrivals": int(actor.arrivals), "meters": snapped(float(actor.meters), 0.02),
 		"pos": _vec(actor.global_position), "tier": str(app.residents.tiers.get(id, "unset")),
-		"shelter": bool(actor.sheltering), "clip": str(actor.animation.current_animation) if actor.animation != null else ""}
+		"shelter": bool(actor.sheltering), "clip": str(actor.animation.current_animation) if actor.animation != null else "",
+		# R01: arrival is a body fact (grounded inside the anchor radius), never the index alone.
+		"sheltered": bool(actor.shelter_arrived), "legs": int(actor.shelter_legs),
+		"grounded": actor.is_on_floor(), "resumePhase": int(actor.resume_phase),
+		"onFloorDist": snapped(Vector2(actor.global_position.x - actor.route[int(actor.shelter_index)].x,
+			actor.global_position.z - actor.route[int(actor.shelter_index)].z).length(), 0.01) if int(actor.shelter_index) >= 0 else -1.0}
 
 func _snapshot_all() -> Dictionary:
 	var out := {}
@@ -351,7 +349,7 @@ func _weather() -> void:
 				continue
 			var row := _row(id)
 			shelters[id] = row
-			if not (bool(row.shelter) and int(actor.target) == int(actor.shelter_index)):
+			if not (bool(row.shelter) and bool(row.sheltered) and bool(row.grounded)):
 				done = false
 			var now: Vector3 = actor.global_position
 			if last.has(id):
@@ -364,9 +362,13 @@ func _weather() -> void:
 	_data["weather"]["shelters"] = shelters
 	_data["weather"]["shelterWalk"] = {"samples": samples, "maxStep": samples.reduce(func(a, b): return maxf(float(a), float(b.step)), 0.0)}
 	c.everyResidentSheltered = CURATED.all(func(id): return bool(shelters.get(id, {}).get("shelter", false)))
+	# R01: the body must really be on the anchor (grounded, inside the 0.32 m arrival
+	# radius) and at least one corridor leg must have been walked to get there. The old
+	# predicate shared the production blind spot (`target == shelterIndex`).
 	c.shelterUsesRoute = CURATED.all(func(id):
-		var actor = _actor(id)
-		return actor != null and int(actor.target) == int(actor.shelter_index))
+		var row: Dictionary = shelters.get(id, {})
+		return int(row.get("legs", 0)) >= 1 and bool(row.get("sheltered", false)) and bool(row.get("grounded", false)) \
+			and int(row.get("target", -1)) == int(_actor(id).shelter_index) and float(row.get("onFloorDist", -1.0)) <= 0.32)
 	c.noTeleportToShelter = float(_data["weather"].shelterWalk.maxStep) < 1.0
 	_data["weather"]["walkedToShelter"] = CURATED.all(func(id): return float(_actor(id).meters) > meters[id] + 0.5)
 	_set_marker("weather_clear")
@@ -390,6 +392,9 @@ func _weather() -> void:
 		await _pause(0.5)
 	_data["weather"]["resumed"] = resumed
 	c.everyResidentResumed = CURATED.all(func(id): return not bool(resumed.get(id, {}).get("shelter", true)))
+	# R01: the rain must end on the stop it interrupted, not on stop 0 for everyone.
+	c.resumedToInterruptedPhase = CURATED.all(func(id):
+		return int(resumed.get(id, {}).get("phase", -1)) == int(resumed.get(id, {}).get("resumePhase", -2)))
 	c.weatherBackToDay = app.lighting.current_weather == "day"
 	_data["weather"]["end"] = str(app.lighting.current_weather)
 	_data["weather"]["schedule"] = app.residents.schedule_report()
@@ -762,12 +767,34 @@ func _tiers() -> void:
 	c.tierAnimationFrozenMid = _tier_animation_paused(far, "mid")
 	c.tierAnimationFrozenFar = _tier_animation_paused(far, "far")
 	var after_leave := _transition_count(far)
+	var far_tick := Time.get_ticks_msec()
+
+	# R01: the return trip stops in the mid band, so far -> mid is really crossed. This is
+	# the transition that used to leave physics off. The stand lies on the walked line and
+	# can be moved by `--g32-mid-stand x,z` after a survey; the check itself is unchanged.
+	var mid_x := far_x + (near_x - far_x) * 0.48
+	var mid_z := far_z + (near_z - far_z) * 0.48
+	var mid_arg := _arg("--g32-mid-stand", "")
+	if not mid_arg.is_empty() and mid_arg.contains(","):
+		mid_x = float(mid_arg.get_slice(",", 0))
+		mid_z = float(mid_arg.get_slice(",", 1))
+	var walked_mid := await _walk_player(mid_x, mid_z, 1.2, 45.0)
+	var landed_mid: Dictionary = app.residents.schedule_report()
+	var mid_tick := Time.get_ticks_msec()
+	_data["tiers"]["walkedMid"] = walked_mid
+	_data["tiers"]["midStand"] = _vec(cam.global_position)
+	_data["tiers"]["landedMid"] = landed_mid
+	await _pause(1.5)
+	var mid: Dictionary = app.residents.schedule_report()
+	_data["tiers"]["mid"] = mid
+	c.tierAllMidFromFar = _tier_of(mid, "mid") == 3
+	c.tierPhysicsOnMidFromFar = _tier_physics(mid, "mid", true)
+	c.tierAnimationFrozenMidFromFar = _tier_animation_paused(mid, "mid")
 
 	var walked_back := await _walk_player(near_x, near_z, 1.2, 45.0)
 	_data["tiers"]["walkedBack"] = walked_back
 	_data["tiers"]["standBack"] = _vec(cam.global_position)
-	# Sample the instant the player is back: anyone who was frozen far away must still be
-	# exactly where the walker left them.
+	# Sample the instant the player is back.
 	var landed: Dictionary = app.residents.schedule_report()
 	await _pause(1.5)
 	var back: Dictionary = app.residents.schedule_report()
@@ -778,15 +805,19 @@ func _tiers() -> void:
 	c.tierAnimationResumed = _tier_animation_paused(back, "near") == false
 	var after_return := _transition_count(back)
 	_data["tiers"]["transitions"] = {"start": start_transitions, "afterLeave": after_leave,
-		"afterReturn": after_return}
+		"afterMid": _transition_count(mid), "afterReturn": after_return}
 	# Bounded: one round trip may pass through mid twice per resident, never a busy loop.
 	c.tierLifecycleBounded = after_leave - start_transitions <= 6 and after_return - after_leave <= 6
-	# Coming back must not teleport anyone: the pose the walker left is the pose it resumes.
+	# No teleport: while frozen far away nobody moves; once mid keeps physics on (R01) a
+	# resident may legitimately walk, so the bound is walking distance over the elapsed
+	# time at the fastest schedule speed (1.18 m/s), not an exact stand-still.
 	var drift := 0.0
+	var elapsed: float = float(maxi(mid_tick - far_tick, 0)) / 1000.0
 	for id in CURATED:
 		var a: Array = far.tiers.get(id, {}).get("pos", [])
-		var b: Array = landed.tiers.get(id, {}).get("pos", [])
+		var b: Array = landed_mid.tiers.get(id, {}).get("pos", [])
 		if a.size() == 3 and b.size() == 3:
 			drift = maxf(drift, Vector3(a[0], a[1], a[2]).distance_to(Vector3(b[0], b[1], b[2])))
-	_data["tiers"]["farToBackDrift"] = snapped(drift, 0.01)
-	c.tierNoTeleportOnReturn = drift <= 1.5
+	var bound: float = 1.18 * elapsed + 1.0
+	_data["tiers"]["farToMidDrift"] = {"meters": snapped(drift, 0.01), "elapsedSec": snapped(elapsed, 0.01), "bound": snapped(bound, 0.01)}
+	c.tierNoTeleportOnReturn = drift <= bound

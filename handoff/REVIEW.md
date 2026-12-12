@@ -1,6 +1,22 @@
+# TE-G32-R01 · 公共契约补正 · 开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**
+
+固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相对 G32 `f6aa192` 增量 3 文件 +133/−39）。本轮 Godot 启动 0 次：宿主策略拒绝 `ps`，严格监督的 PID+birth 与进程采样不可得，按令不走无监督 fallback，以下全部为静态补正 + 非 Godot 静态解析，实机项 `NOT_RUN`，因此 `ENGINEERING_GATE=HOLD`。
+
+- **已修**：G31 动态座椅 F5 guard 不再依赖 G32 候选；主档 / 备份对两类不兼容档统一拒读拒写并给出真实 reason，不再归档为 `.corrupt`；避雨到达改为接地 + 锚点半径的身体事实，中途转向不跳 waypoint，雨停回到被打断的活动点；far→mid 恢复物理；日程行与位姿同源校验（陈汐前往 `r01.marker` 时 F5 被拒）；途中居民在对话与读档后继续赶路。
+- **驱动**：删除 `--g32-out` 无监督 fallback，新增唯一目录 + 严格监督启动器 `tools/godot/g32/r01_run.sh`。
+- **证据保全**：现存 123 份早期 G32 临时证据已 SHA256 并复制到本地忽略区；天气 8/8 原件（`a9dd2e1`、PID 75143）存在，判 `UNATTESTED_SHORT_WINDOW` 且判据无效。
+- **保留 / 更正**：G32-C、G32-E 改判静态确认 FAIL（已修待验），G32-F 改判 PARTIAL，三段性能改标 `UNATTESTED_SHORT_WINDOW`；G31 fair 动态 26.174 ms FAIL、OP-25 / PERF-THERMAL-01 P1 OPEN、ENG-12、RENDER-JITTER-01、OP-01..25、猫用品 / LIFE-ART 与 GTM 猫商业许可 P0 均不变。
+- **未施工（PARTIAL）**：远区节流、避雨防抖对称性、中景滑行观感、point/phase 交叉校验、非 QA 路径候选切换提示。
+
+[完整接力与待验命令](TE-G32_RESUME.md) · [R01 证据索引](evidence/g32/r01/index.json) · [逐条审查表](evidence/g32/r01/static-review.json)
+
+---
+
 # TE-G32 · 小镇居民自主生活 · 开发交接
 
-**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD（R01 更正，原 READY_FOR_REVIEW）· PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
 
 固定生产源码 `f6aa192c9576aa5fbf1f635ed5fa12582ead7682`，`godot/` 相对 G31 `170cacda` 增量 6 文件 618 增 / 116 删。三人（林岚 / 周砚 / 陈汐）保留原名、ID、关系、旧任务与模型许可，各得 3 个真实活动点（工作 / 休息 / 观察 / 避雨），校验、运行、回档共用同一份解析后 waypoint，修掉 G32-0 实测的「门元数据与行走点列不同源」缺陷（陈汐 44 点 vs 6 点）。
 

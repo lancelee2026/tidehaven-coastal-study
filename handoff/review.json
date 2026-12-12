@@ -1,11 +1,11 @@
 {
   "task": "TE-G32",
-  "revision": "TE-G32-RESIDENT-LIFE-DEV",
+  "revision": "TE-G32-R01-CONTRACT-CORRECTION",
   "status": "PARTIAL",
   "role": "developer",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
-  "sourceCommit": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+  "sourceCommit": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
   "srcDiffLines": 618,
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -1773,8 +1773,8 @@
     "independentQA": "PARTIAL",
     "DEV_GATE": "PARTIAL",
     "QA_LEVEL": "L3",
-    "QA_STATUS": "PARTIAL",
-    "ENGINEERING_GATE": "READY_TO_ADVANCE",
+    "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "ENGINEERING_GATE": "HOLD",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1789,7 +1789,13 @@
     "G31-B": "PASS_SCOPED",
     "G31-C": "PASS_SCOPED",
     "G31-D": "PARTIAL",
-    "G31-E": "PARTIAL"
+    "G31-E": "PARTIAL",
+    "RUNTIME_GATE": "BLOCKED_HOST_POLICY",
+    "R01-0": "PASS_SCOPED",
+    "R01-A": "PARTIAL",
+    "R01-B": "PARTIAL",
+    "R01-C": "PASS_SCOPED",
+    "R01-D": "BLOCKED"
   },
   "performance": {
     "street-walk": {
@@ -3377,7 +3383,7 @@
     "devGate": "PARTIAL",
     "qaLevel": "L3",
     "qaStatus": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-    "engineeringGate": "READY_FOR_REVIEW",
+    "engineeringGate": "HOLD",
     "productGate": "HOLD",
     "productionGate": "HOLD",
     "workspaceGate": "PASS",
@@ -3521,6 +3527,93 @@
       "energy special study",
       "ENV-ART",
       "release or default-entry switch"
-    ]
+    ],
+    "r01": {
+      "stage": "G32_R01_CONTRACT_CORRECTION",
+      "date": "2026-12-12",
+      "productionSource": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "driverCommit": "b17ad67",
+      "baselineG32ProductionSource": "f6aa192c9576aa5fbf1f635ed5fa12582ead7682",
+      "baselineLocalHead": "03b11bb6eca8956b96fce808079dd388d7e12a99",
+      "baselinePublicSnapshot": "5bda5fdf8d58bc02c38d7039d06b984f2e54afac",
+      "prodFilesChanged": 3,
+      "prodLinesAdded": 133,
+      "prodLinesRemoved": 39,
+      "godotLaunches": {
+        "used": 0,
+        "limit": 8,
+        "failed": 0,
+        "aborted": 0,
+        "headless": 0
+      },
+      "runtimeGate": "BLOCKED_HOST_POLICY",
+      "runtimeGateFact": "ps lstart/%cpu/rss: operation not permitted (host policy); thermalState nominal, power and kill(pid,0) readable; strict supervisor cannot attest PID+birth",
+      "evidencePreserved": {
+        "files": 123,
+        "bytes": 2674310,
+        "privateArea": "handoff/g30_trial_evidence/g32/r01_private_raw/ (git-ignored)",
+        "originalsTouched": false
+      },
+      "earlyWeatherRun": {
+        "present": true,
+        "source": "a9dd2e1d0e20382f01c2caefb432af5d545f92d5",
+        "pidSelfReported": 75143,
+        "checks": "8/8",
+        "verdict": "UNATTESTED_SHORT_WINDOW",
+        "criterionValid": false,
+        "inheritable": false
+      },
+      "launchLedgerReconciliation": {
+        "launchDirectoriesWithArtifacts": 37,
+        "runJson": 35,
+        "reportedLaunches": 65,
+        "withoutArtifactsInEnumeratedDirs": 28,
+        "status": "UNKNOWN",
+        "notRerun": true
+      },
+      "g32IndexCheck": {
+        "entries": 12,
+        "gzipFiles": 14,
+        "allIndexShaOk": true,
+        "allByteIdenticalToFinalTmpRuns": true,
+        "entry01IsG31QaHeadAudit": true
+      },
+      "relabelled": {
+        "G32-C": "FAIL_STATIC_CONFIRMED_FIXED_NOT_RUN",
+        "G32-E": "FAIL_STATIC_CONFIRMED_FIXED_NOT_RUN",
+        "G32-F": "PARTIAL",
+        "performance": "UNATTESTED_SHORT_WINDOW"
+      },
+      "fixedStatic": [
+        "A1 home chair F5 guard independent of G32",
+        "A2 unified incompatible refusal for primary and backup",
+        "A2 version-3 without marker is incompatible, not damaged",
+        "B1 shelter arrival by grounded body on anchor + walked legs",
+        "B1 mid-leg turn keeps unreached waypoint",
+        "B1 resume_phase captured",
+        "B1 blocked recovery runs in rain",
+        "B2 idempotent tiers, far->mid physics on",
+        "B3 schedule rows and poses share resolved route size",
+        "B3 travellers continue after dialogue and restore",
+        "driver fail-closed"
+      ],
+      "notBuilt": [
+        "far-tier throttle",
+        "symmetric shelter debounce",
+        "mid-band sliding look",
+        "point/phase cross-check",
+        "candidate switch notice outside QA slot"
+      ],
+      "openItemsUnchanged": [
+        "OP-25 P1 OPEN",
+        "PERF-THERMAL-01 P1 OPEN; G31 fair dynamic 26.174 ms FAIL",
+        "ENG-12",
+        "RENDER-JITTER-01",
+        "OP-01..25",
+        "cat supplies / LIFE-ART",
+        "GTM cat commercial licence P0"
+      ],
+      "credits": "UNKNOWN"
+    }
   }
 }

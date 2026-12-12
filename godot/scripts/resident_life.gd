@@ -433,7 +433,7 @@ func begin_dialogue(id: String) -> void:
 	if not known_before:
 		relationships[id] = ["met"]
 	story.record("talk", id)
-	actors[id].talking = true
+	actors[id].begin_talk()
 	_render()
 
 func end_dialogue() -> void:
@@ -620,10 +620,10 @@ func validate(value: Variant, corrected_layout := false) -> bool:
 		for key in ["target", "direction", "yaw", "dwell"]:
 			if typeof(record.get(key)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(record[key])):
 				return _invalid("VAL")
-		var point_count: int = r01_fisher_route_size if corrected_layout and id == "bay_fisher" else specs[id].route.size()
+		var point_count: int = _route_point_count(str(id), corrected_layout)
 		if record.target < 0 or record.target >= point_count or record.target != int(record.target) or absf(float(record.direction)) != 1.0 or record.dwell < 0 or record.dwell > 600:
 			return _invalid("VAL")
-	if int(value.version) == 3 and not _validate_schedules(value.schedules):
+	if int(value.version) == 3 and not _validate_schedules(value.schedules, corrected_layout):
 		return _invalid("VAL")
 	return true
 
@@ -631,7 +631,13 @@ func _invalid(tag: String) -> bool:
 	push_warning("RESIDENT_LIFE_INVALID:" + tag)
 	return false
 
-func _validate_schedules(rows: Dictionary) -> bool:
+## One resolved route size for restored poses and schedule rows alike. The corrected R01
+## fisher corridor has six resolved points while the raw table still lists five, so a
+## row bound to the raw table refused every save made while the fisher heads for r01.marker.
+func _route_point_count(id: String, corrected_layout: bool) -> int:
+	return r01_fisher_route_size if corrected_layout and id == "bay_fisher" else specs[id].route.size()
+
+func _validate_schedules(rows: Dictionary, corrected_layout := false) -> bool:
 	for id in rows:
 		var row: Variant = rows[id]
 		if not specs.has(id) or not life.has(id) or not row is Dictionary:
@@ -646,8 +652,9 @@ func _validate_schedules(rows: Dictionary) -> bool:
 			return _invalid("SCHEDULE_PHASE:%s:%s" % [str(id), str(phase_value)])
 		var route_value: Variant = row.get("index")
 		var route_index: int = int(route_value) if typeof(route_value) in [TYPE_INT, TYPE_FLOAT] else -1
-		if route_index < 0 or route_index >= specs[id].route.size() or float(route_value) != float(route_index):
-			return _invalid("SCHEDULE_INDEX:%s:%s/%d" % [str(id), str(route_value), specs[id].route.size()])
+		var route_size: int = _route_point_count(str(id), corrected_layout)
+		if route_index < 0 or route_index >= route_size or float(route_value) != float(route_index):
+			return _invalid("SCHEDULE_INDEX:%s:%s/%d" % [str(id), str(route_value), route_size])
 		if typeof(row.get("dwell")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(row.get("dwell"))) or float(row.get("dwell")) < 0.0 or float(row.get("dwell")) > 600.0:
 			return _invalid("SCHEDULE_DWELL:%s:%s" % [str(id), str(row.get("dwell"))])
 	return true
@@ -684,11 +691,16 @@ func pose_from_schedule(id: String, records: Array[Dictionary]) -> Dictionary:
 	var index := clampi(int(row.get("index", records.size() - 1)), 0, records.size() - 1)
 	var at: Vector3 = records[index].world + Vector3.UP * 0.06
 	return {"at": [at.x, at.y, at.z], "yaw": float(records[index].get("lookYaw", 0.0)), "target": index,
-		"direction": 1, "dwell": maxf(float(row.get("dwell", 0.0)), 0.4),
+	# R01: no minimum dwell. A saved traveller (dwell 0) keeps walking instead of being
+	# credited with the stop it was heading for.
+		"direction": 1, "dwell": maxf(float(row.get("dwell", 0.0)), 0.0),
 		"point": str(row.get("point", "")), "phase": int(row.get("phase", 0))}
 
-## Bounded layer switch: near keeps full physics and animation; mid pauses the skeleton;
-## far stops locomotion and leaves the resident standing where it really is.
+## Bounded layer switch, idempotent per tier: near = full physics and animation;
+## mid = physics kept, skeleton paused; far = physics stopped, skeleton paused.
+## Each tier sets its own target state, so it never depends on the tier before it
+## (R01: far -> mid used to leave the body frozen). far leaves the resident standing
+## where it really is; a frozen far tier is not a background schedule.
 func _process(_delta: float) -> void:
 	if not schedule_enabled or actors.is_empty() or host.player == null or host.life_ui == null:
 		return
@@ -732,6 +744,10 @@ func _apply_tier(actor: CharacterBody3D, id: String, tier: String) -> void:
 			if actor.animation != null:
 				actor.animation.speed_scale = 1.0
 		"mid":
+			if not actor.is_physics_processing():
+				actor.set_physics_process(true)
+				tier_counts.physicsOn = int(tier_counts.physicsOn) + 1
+				tier_counts.resumes = int(tier_counts.resumes) + 1
 			if actor.animation != null and actor.animation.speed_scale != 0.0:
 				actor.animation.speed_scale = 0.0
 				tier_counts.animationPaused = int(tier_counts.animationPaused) + 1
@@ -753,6 +769,8 @@ func schedule_report() -> Dictionary:
 			"phase": int(actor.phase), "target": int(actor.target), "walkGoal": int(actor.walk_goal),
 			"dwell": snapped(float(actor.dwell), 0.01), "state": str(actor.state),
 			"shelterIndex": int(actor.shelter_index), "sheltering": bool(actor.sheltering),
+		"shelterArrived": bool(actor.shelter_arrived), "shelterLegs": int(actor.shelter_legs),
+		"resumePhase": int(actor.resume_phase), "grounded": actor.is_on_floor(),
 			"arrivals": int(actor.arrivals), "meters": snapped(float(actor.meters), 0.01),
 			"clip": str(actor.animation.current_animation) if actor.animation != null else "",
 			"physics": actor.is_physics_processing(),
