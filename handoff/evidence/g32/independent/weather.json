@@ -1,0 +1,1412 @@
+{
+  "run": {
+    "checks": {
+      "dryStart": true,
+      "everyResidentResumed": true,
+      "everyResidentSheltered": true,
+      "leftShelterFirst": true,
+      "noTeleportToShelter": true,
+      "resumedToInterruptedPhase": true,
+      "shelterUsesRoute": true,
+      "weatherBackToDay": true,
+      "wetWeather": true
+    },
+    "dwellFixture": {
+      "factor": 0.14,
+      "note": "dwell only; production speed 1.06-1.18 m/s and collision untouched",
+      "stops": {
+        "bay_fisher": [
+          {
+            "fixture": 3.6,
+            "id": "r01.street.0",
+            "original": 26.0
+          },
+          {
+            "fixture": 2.8,
+            "id": "r01.landing",
+            "original": 20.0
+          },
+          {
+            "fixture": 6.3,
+            "id": "r01.marker",
+            "original": 45.0
+          }
+        ],
+        "cafe_keeper": [
+          {
+            "fixture": 4.8,
+            "id": "cafe.counter",
+            "original": 34.0
+          },
+          {
+            "fixture": 3.4,
+            "id": "cafe.porch",
+            "original": 24.0
+          },
+          {
+            "fixture": 2.5,
+            "id": "cafe.apron",
+            "original": 18.0
+          }
+        ],
+        "grocery_keeper": [
+          {
+            "fixture": 5.6,
+            "id": "grocery.counter",
+            "original": 40.0
+          },
+          {
+            "fixture": 3.1,
+            "id": "grocery.porch",
+            "original": 22.0
+          },
+          {
+            "fixture": 2.2,
+            "id": "grocery.apron",
+            "original": 16.0
+          }
+        ]
+      }
+    },
+    "exitCode": 0,
+    "fixtureRelocations": [
+      {
+        "label": "same stand as the life traces",
+        "position": [
+          -28.0,
+          7.4580454826355,
+          -205.0
+        ]
+      }
+    ],
+    "manifest": {
+      "adapter": "Apple M4 (Apple9)",
+      "architecture": "arm64",
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "weather",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4"
+      ],
+      "bike": true,
+      "bowls": 2,
+      "cameraPos": [
+        -5.04,
+        4.32,
+        -0.92
+      ],
+      "candidateOn": true,
+      "cap": 60,
+      "catClips": 51,
+      "catG30Active": true,
+      "cmdlineUserArgs": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "weather",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4"
+      ],
+      "core": true,
+      "currentWorld": "<null>",
+      "debugBuild": true,
+      "driver": "metal",
+      "energyOptEnabled": true,
+      "g12SpaceEnabled": true,
+      "g20Coast": true,
+      "g22Boating": true,
+      "g23R01": true,
+      "g23Town": true,
+      "g24CoastLife": true,
+      "g25SeaLife": true,
+      "g26ReefHabitat": true,
+      "g27Dive": true,
+      "g28Wreck": true,
+      "g29Bicycle": true,
+      "g30Cat": true,
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "lightingEnergyOptEnabled": true,
+      "maxFpsCap": 60,
+      "method": "forward_plus",
+      "model": "Mac16,13",
+      "os": "macOS",
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "pid": 64300,
+      "playerPos": [
+        -5.04,
+        2.68,
+        -0.92
+      ],
+      "productionSourceSha": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "quality": "medium",
+      "residentSchedule": true,
+      "scale": 0.769999980926514,
+      "scalingMode": 2,
+      "screenRefreshHz": 60.0,
+      "seaArtA01": true,
+      "seaArtA02": true,
+      "seaArtA03": true,
+      "sessionIsIsolated": true,
+      "sessionPath": "<isolated-path>",
+      "sourceSha": "a9b56ad231b8ae164268b98a3fd17de14af47e57",
+      "upsamplingEnabled": true,
+      "upsamplingScale": 0.77,
+      "version": "4.7.2-stable (official)",
+      "viewportScaling3dMode": 2,
+      "viewportScaling3dScale": 0.77,
+      "viewportSize": [
+        1920,
+        1080
+      ],
+      "vsync": 1,
+      "vsyncMode": 1,
+      "weather": "day",
+      "window": [
+        1920,
+        1080
+      ],
+      "world": "town",
+      "worldIdentity": {
+        "a02NodePresent": true,
+        "a03NodePresent": true,
+        "appCurrentWorld": "town",
+        "boatNodePresent": true,
+        "g20StreamPresent": true,
+        "g25NodePresent": true,
+        "g26NodePresent": true,
+        "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+        "oceanS2bPresent": true,
+        "reefWaterNodePresent": true,
+        "townNodePresent": true
+      }
+    },
+    "manifestErrors": [],
+    "mode": "weather",
+    "scene": "g32_resident_life",
+    "stop": "",
+    "weather": {
+      "beforeRain": {
+        "bay_fisher": {
+          "activity": "observe",
+          "arrivals": 0,
+          "clip": "Walk",
+          "dwell": 0.0,
+          "goal": 0,
+          "grounded": true,
+          "legs": 0,
+          "meters": 0.82,
+          "onFloorDist": 0.83,
+          "phase": 0,
+          "point": "r01.street.0",
+          "pos": [
+            -24.42,
+            7.9,
+            -187.7
+          ],
+          "resumePhase": 0,
+          "shelter": false,
+          "sheltered": false,
+          "state": "travel",
+          "talking": false,
+          "target": 4,
+          "tier": "near",
+          "yaw": -1.03516626358032
+        },
+        "cafe_keeper": {
+          "activity": "rest",
+          "arrivals": 0,
+          "clip": "Walk",
+          "dwell": 0.0,
+          "goal": 3,
+          "grounded": true,
+          "legs": 0,
+          "meters": 0.78,
+          "onFloorDist": 0.74,
+          "phase": 1,
+          "point": "cafe.porch",
+          "pos": [
+            -31.66,
+            6.78,
+            -223.66
+          ],
+          "resumePhase": 0,
+          "shelter": false,
+          "sheltered": false,
+          "state": "travel",
+          "talking": false,
+          "target": 1,
+          "tier": "near",
+          "yaw": 1.21766567230225
+        },
+        "grocery_keeper": {
+          "activity": "rest",
+          "arrivals": 0,
+          "clip": "Walk",
+          "dwell": 0.0,
+          "goal": 3,
+          "grounded": true,
+          "legs": 0,
+          "meters": 0.98,
+          "onFloorDist": 0.96,
+          "phase": 1,
+          "point": "grocery.porch",
+          "pos": [
+            -24.74,
+            6.92,
+            -219.28
+          ],
+          "resumePhase": 0,
+          "shelter": false,
+          "sheltered": false,
+          "state": "travel",
+          "talking": false,
+          "target": 1,
+          "tier": "near",
+          "yaw": -1.23682510852814
+        }
+      },
+      "end": "day",
+      "observedUnfinishedFinalLegM": {
+        "bay_fisher": 2.16180109977722,
+        "cafe_keeper": 0.925470948219299,
+        "grocery_keeper": 1.79155087471008
+      },
+      "resumed": {
+        "bay_fisher": {
+          "activity": "observe",
+          "arrivals": 0,
+          "clip": "Walk",
+          "dwell": 0.0,
+          "goal": 0,
+          "grounded": true,
+          "legs": 2,
+          "meters": 16.34,
+          "onFloorDist": 4.3,
+          "phase": 0,
+          "point": "r01.street.0",
+          "pos": [
+            -27.86,
+            8.34,
+            -187.04
+          ],
+          "resumePhase": 0,
+          "shelter": false,
+          "sheltered": false,
+          "state": "travel",
+          "talking": false,
+          "target": 3,
+          "tier": "near",
+          "yaw": -1.5509307384491
+        },
+        "cafe_keeper": {
+          "activity": "rest",
+          "arrivals": 2,
+          "clip": "Idle",
+          "dwell": 1.91,
+          "goal": 3,
+          "grounded": true,
+          "legs": 2,
+          "meters": 7.46,
+          "onFloorDist": 2.37,
+          "phase": 1,
+          "point": "cafe.porch",
+          "pos": [
+            -30.88,
+            6.76,
+            -221.92
+          ],
+          "resumePhase": 1,
+          "shelter": false,
+          "sheltered": false,
+          "state": "rest",
+          "talking": false,
+          "target": 3,
+          "tier": "near",
+          "yaw": 0.173742204904556
+        },
+        "grocery_keeper": {
+          "activity": "rest",
+          "arrivals": 2,
+          "clip": "Idle",
+          "dwell": 2.53,
+          "goal": 3,
+          "grounded": true,
+          "legs": 2,
+          "meters": 10.06,
+          "onFloorDist": 3.14,
+          "phase": 1,
+          "point": "grocery.porch",
+          "pos": [
+            -26.0,
+            6.9,
+            -217.24
+          ],
+          "resumePhase": 1,
+          "shelter": false,
+          "sheltered": false,
+          "state": "rest",
+          "talking": false,
+          "target": 3,
+          "tier": "near",
+          "yaw": -0.211117818951607
+        }
+      },
+      "schedule": {
+        "counts": {
+          "animationPaused": 3,
+          "far": 3,
+          "logicTicks": 1336,
+          "mid": 0,
+          "near": 3,
+          "physicsOff": 3,
+          "physicsOn": 3,
+          "resumes": 3,
+          "transitions": 6
+        },
+        "resolved": {
+          "bay_fisher": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          },
+          "cafe_keeper": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          },
+          "grocery_keeper": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          }
+        },
+        "tiers": {
+          "bay_fisher": {
+            "activity": "observe",
+            "animationSpeed": 1.0,
+            "arrivals": 0,
+            "clip": "Walk",
+            "dwell": 0.0,
+            "grounded": true,
+            "meters": 16.35,
+            "phase": 0,
+            "physics": true,
+            "point": "r01.street.0",
+            "pos": [
+              -27.86,
+              8.34,
+              -187.04
+            ],
+            "resumePhase": 0,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 5,
+            "shelterLegs": 2,
+            "sheltering": false,
+            "state": "travel",
+            "target": 3,
+            "tier": "near",
+            "walkGoal": 0
+          },
+          "cafe_keeper": {
+            "activity": "rest",
+            "animationSpeed": 1.0,
+            "arrivals": 2,
+            "clip": "Idle",
+            "dwell": 1.91,
+            "grounded": true,
+            "meters": 7.45,
+            "phase": 1,
+            "physics": true,
+            "point": "cafe.porch",
+            "pos": [
+              -30.88,
+              6.76,
+              -221.92
+            ],
+            "resumePhase": 1,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 0,
+            "shelterLegs": 2,
+            "sheltering": false,
+            "state": "rest",
+            "target": 3,
+            "tier": "near",
+            "walkGoal": 3
+          },
+          "grocery_keeper": {
+            "activity": "rest",
+            "animationSpeed": 1.0,
+            "arrivals": 2,
+            "clip": "Idle",
+            "dwell": 2.53,
+            "grounded": true,
+            "meters": 10.06,
+            "phase": 1,
+            "physics": true,
+            "point": "grocery.porch",
+            "pos": [
+              -26.0,
+              6.9,
+              -217.24
+            ],
+            "resumePhase": 1,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 0,
+            "shelterLegs": 2,
+            "sheltering": false,
+            "state": "rest",
+            "target": 3,
+            "tier": "near",
+            "walkGoal": 3
+          }
+        }
+      },
+      "shelterWalk": {
+        "maxStep": 0.65,
+        "samples": [
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.98,
+              6.76,
+              -222.14
+            ],
+            "step": 0.55,
+            "t": 0.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.74,
+              6.92,
+              -218.2
+            ],
+            "step": 0.53,
+            "t": 0.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -26.06,
+              7.9,
+              -187.1
+            ],
+            "step": 0.6,
+            "t": 0.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.88,
+              6.76,
+              -221.94
+            ],
+            "step": 0.24,
+            "t": 1.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.88,
+              6.9,
+              -217.68
+            ],
+            "step": 0.55,
+            "t": 1.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -26.66,
+              7.94,
+              -187.06
+            ],
+            "step": 0.6,
+            "t": 1.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.88,
+              6.76,
+              -221.94
+            ],
+            "step": 0.0,
+            "t": 1.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -26.0,
+              6.9,
+              -217.24
+            ],
+            "step": 0.44,
+            "t": 1.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -27.2,
+              8.14,
+              -187.06
+            ],
+            "step": 0.57,
+            "t": 1.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.88,
+              6.76,
+              -221.94
+            ],
+            "step": 0.0,
+            "t": 2.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -26.0,
+              6.9,
+              -217.24
+            ],
+            "step": 0.0,
+            "t": 2.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -27.74,
+              8.32,
+              -187.04
+            ],
+            "step": 0.57,
+            "t": 2.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.88,
+              6.76,
+              -221.94
+            ],
+            "step": 0.0,
+            "t": 2.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -26.0,
+              6.9,
+              -217.24
+            ],
+            "step": 0.0,
+            "t": 2.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -28.34,
+              8.32,
+              -187.04
+            ],
+            "step": 0.61,
+            "t": 2.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -30.96,
+              6.76,
+              -222.06
+            ],
+            "step": 0.15,
+            "t": 3.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.98,
+              6.9,
+              -217.38
+            ],
+            "step": 0.14,
+            "t": 3.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -28.94,
+              8.32,
+              -187.02
+            ],
+            "step": 0.61,
+            "t": 3.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -31.1,
+              6.78,
+              -222.58
+            ],
+            "step": 0.54,
+            "t": 3.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.88,
+              6.9,
+              -217.9
+            ],
+            "step": 0.53,
+            "t": 3.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -29.56,
+              8.3,
+              -187.0
+            ],
+            "step": 0.61,
+            "t": 3.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -31.24,
+              6.78,
+              -223.12
+            ],
+            "step": 0.57,
+            "t": 4.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.78,
+              6.92,
+              -218.44
+            ],
+            "step": 0.54,
+            "t": 4.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -29.24,
+              8.3,
+              -187.0
+            ],
+            "step": 0.31,
+            "t": 4.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -31.52,
+              6.78,
+              -223.44
+            ],
+            "step": 0.42,
+            "t": 4.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -25.46,
+              6.92,
+              -218.78
+            ],
+            "step": 0.47,
+            "t": 4.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -28.64,
+              8.32,
+              -187.0
+            ],
+            "step": 0.61,
+            "t": 4.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -31.82,
+              6.78,
+              -223.68
+            ],
+            "step": 0.39,
+            "t": 5.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.96,
+              6.92,
+              -219.0
+            ],
+            "step": 0.55,
+            "t": 5.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -28.02,
+              8.34,
+              -187.0
+            ],
+            "step": 0.61,
+            "t": 5.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.26,
+            "t": 5.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.44,
+              6.92,
+              -219.2
+            ],
+            "step": 0.55,
+            "t": 5.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -27.42,
+              8.22,
+              -187.0
+            ],
+            "step": 0.62,
+            "t": 5.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 6.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.39,
+            "t": 6.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -26.8,
+              7.98,
+              -187.0
+            ],
+            "step": 0.65,
+            "t": 6.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 6.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 6.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -26.18,
+              7.92,
+              -187.0
+            ],
+            "step": 0.61,
+            "t": 6.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 7.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 7.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -25.64,
+              7.9,
+              -187.16
+            ],
+            "step": 0.58,
+            "t": 7.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 8.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 8.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -25.08,
+              7.9,
+              -187.42
+            ],
+            "step": 0.61,
+            "t": 8.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 8.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 8.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -24.54,
+              7.9,
+              -187.7
+            ],
+            "step": 0.61,
+            "t": 8.5
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 9.0
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 9.0
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -24.0,
+              7.9,
+              -187.98
+            ],
+            "step": 0.61,
+            "t": 9.0
+          },
+          {
+            "id": "cafe_keeper",
+            "pos": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "step": 0.0,
+            "t": 9.5
+          },
+          {
+            "id": "grocery_keeper",
+            "pos": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "step": 0.0,
+            "t": 9.5
+          },
+          {
+            "id": "bay_fisher",
+            "pos": [
+              -23.98,
+              7.9,
+              -187.98
+            ],
+            "step": 0.02,
+            "t": 9.5
+          }
+        ]
+      },
+      "shelters": {
+        "bay_fisher": {
+          "activity": "observe",
+          "arrivals": 0,
+          "body": {
+            "anchor": [
+              -23.7,
+              7.96,
+              -188.12
+            ],
+            "at": [
+              -23.98,
+              7.9,
+              -187.98
+            ],
+            "distanceM": 0.313095211982727,
+            "grounded": true,
+            "heightErrorM": 0.0595402717590332
+          },
+          "clip": "Idle",
+          "dwell": 0.0,
+          "goal": 5,
+          "grounded": true,
+          "legs": 2,
+          "meters": 12.22,
+          "onFloorDist": 0.31,
+          "phase": 0,
+          "point": "r01.street.0",
+          "pos": [
+            -23.98,
+            7.9,
+            -187.98
+          ],
+          "resumePhase": 0,
+          "shelter": true,
+          "sheltered": true,
+          "state": "shelter",
+          "talking": false,
+          "target": 5,
+          "tier": "near",
+          "yaw": 1.5811767578125
+        },
+        "cafe_keeper": {
+          "activity": "rest",
+          "arrivals": 1,
+          "body": {
+            "anchor": [
+              -32.38,
+              6.78,
+              -223.76
+            ],
+            "at": [
+              -32.08,
+              6.78,
+              -223.72
+            ],
+            "distanceM": 0.308136701583862,
+            "grounded": true,
+            "heightErrorM": 0.000942230224609375
+          },
+          "clip": "Idle",
+          "dwell": 0.0,
+          "goal": 0,
+          "grounded": true,
+          "legs": 2,
+          "meters": 5.08,
+          "onFloorDist": 0.31,
+          "phase": 1,
+          "point": "cafe.porch",
+          "pos": [
+            -32.08,
+            6.78,
+            -223.72
+          ],
+          "resumePhase": 1,
+          "shelter": true,
+          "sheltered": true,
+          "state": "shelter",
+          "talking": false,
+          "target": 0,
+          "tier": "near",
+          "yaw": 0.173736408352852
+        },
+        "grocery_keeper": {
+          "activity": "rest",
+          "arrivals": 1,
+          "body": {
+            "anchor": [
+              -23.8,
+              6.92,
+              -219.48
+            ],
+            "at": [
+              -24.1,
+              6.92,
+              -219.4
+            ],
+            "distanceM": 0.309470236301422,
+            "grounded": true,
+            "heightErrorM": 0.000100612640380859
+          },
+          "clip": "Idle",
+          "dwell": 0.0,
+          "goal": 0,
+          "grounded": true,
+          "legs": 2,
+          "meters": 6.82,
+          "onFloorDist": 0.31,
+          "phase": 1,
+          "point": "grocery.porch",
+          "pos": [
+            -24.1,
+            6.92,
+            -219.4
+          ],
+          "resumePhase": 1,
+          "shelter": true,
+          "sheltered": true,
+          "state": "shelter",
+          "talking": false,
+          "target": 0,
+          "tier": "near",
+          "yaw": -0.210235729813576
+        }
+      },
+      "start": "day",
+      "walkedToShelter": true,
+      "wetRequested": "overcast"
+    },
+    "windows": []
+  },
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 64300,
+    "thermalAbortTriggered": null,
+    "sampleCount": 6,
+    "samples": [
+      {
+        "tSec": 0.039,
+        "unixSec": 1797077592.377,
+        "phase": "init",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00456,
+        "readWallSec": 0.039,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 35.6,
+        "deviceGpuBusy": {
+          "devicePct": 41,
+          "rendererPct": 40,
+          "tilerPct": 41
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.044,
+        "unixSec": 1797077597.382,
+        "phase": "cold_start",
+        "elapsedSinceSampleSec": 5.005,
+        "observerCpuSec": 0.00915,
+        "readWallSec": 0.039,
+        "godotCpuPct": 59.9,
+        "godotRssMiB": 715.6,
+        "deviceGpuBusy": {
+          "devicePct": 39,
+          "rendererPct": 29,
+          "tilerPct": 30
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 10.061,
+        "unixSec": 1797077602.398,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.017,
+        "observerCpuSec": 0.01565,
+        "readWallSec": 0.051,
+        "godotCpuPct": 60.1,
+        "godotRssMiB": 886.0,
+        "deviceGpuBusy": {
+          "devicePct": 84,
+          "rendererPct": 83,
+          "tilerPct": 83
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 15.075,
+        "unixSec": 1797077607.413,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.014,
+        "observerCpuSec": 0.02357,
+        "readWallSec": 0.061,
+        "godotCpuPct": 53.5,
+        "godotRssMiB": 910.8,
+        "deviceGpuBusy": {
+          "devicePct": 86,
+          "rendererPct": 85,
+          "tilerPct": 85
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 20.082,
+        "unixSec": 1797077612.419,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.007,
+        "observerCpuSec": 0.03172,
+        "readWallSec": 0.062,
+        "godotCpuPct": 50.5,
+        "godotRssMiB": 904.3,
+        "deviceGpuBusy": {
+          "devicePct": 84,
+          "rendererPct": 83,
+          "tilerPct": 83
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 25.09,
+        "unixSec": 1797077617.427,
+        "phase": "weather_clear",
+        "elapsedSinceSampleSec": 5.008,
+        "observerCpuSec": 0.03936,
+        "readWallSec": 0.065,
+        "godotCpuPct": 49.1,
+        "godotRssMiB": 877.4,
+        "deviceGpuBusy": {
+          "devicePct": 84,
+          "rendererPct": 84,
+          "tilerPct": 84
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 64300,
+    "gameBirth": "Sat Dec 12 20:13:12 2026",
+    "gameExit": 0,
+    "loggerPid": 64302,
+    "loggerExit": 0,
+    "stop": null
+  }
+}

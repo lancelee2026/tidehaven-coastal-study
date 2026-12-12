@@ -1,0 +1,930 @@
+{
+  "runtime": [
+    {
+      "label": "safety",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 34891,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "01-safety.run.json.gz",
+          "sha256": "e912a74886312b6c71ce65a1b515157b996516a837b5ff1e6d2bb76d436ea860",
+          "localRawSha256": "3644ffb103754935520a7ce3c1168b115963f6685d61c5c944ca86f945524614"
+        },
+        {
+          "file": "01-safety.host.json.gz",
+          "sha256": "b05eb22cf76c79a56fdbdff464c459e3e527c9e74c8a020f8b041b681f39f79a",
+          "localRawSha256": "b2e967422469786b476239027e471012dbde02c86dc775e7198c547800e3b40e"
+        },
+        {
+          "file": "01-safety.supervisor.json.gz",
+          "sha256": "4163821502b6db06f163dbb48711b041ed21f3013499d22577e0849dcdfbc096",
+          "localRawSha256": "dad62200897031caad729a912186bff2e5f01ea7a8b41dfeab4bd19fc36471c5"
+        }
+      ],
+      "checks": {
+        "backup_only": true,
+        "blockedChairCAndF5": true,
+        "chairLoaded": true,
+        "clearChairC": true,
+        "clearChairF5": true,
+        "compatible_recovery": true,
+        "corrupt_primary": true,
+        "keyedRejection": true,
+        "primary": true,
+        "satInChair": true,
+        "v3_no_marker": true
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "rollback",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 35266,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "02-rollback.run.json.gz",
+          "sha256": "91bd25575aa60b551d2f265a403db088b0dfbceee0414ffa148480375e21ca1f",
+          "localRawSha256": "9d37cb675fe40b3c4309e895566ccc1303b524a6001ce4e49005dde22711f186"
+        },
+        {
+          "file": "02-rollback.host.json.gz",
+          "sha256": "ec600444b3bcd27ba8ac28391d7ae6a71657d50fb0dfe8dbcbea2fe32b4089a0",
+          "localRawSha256": "079b204e87fe0bd170be8c26fcf0ffe007847666d363253b3560ed653e0211e5"
+        },
+        {
+          "file": "02-rollback.supervisor.json.gz",
+          "sha256": "78c59375d0b94ab92bcc5e19c4851223f9584103aaa09754fe9200e303d552dc",
+          "localRawSha256": "b7fec312952ad2e5ffdcd2bf4fafdc84933c88ef0e127dd6dd331fba78c722c2"
+        }
+      ],
+      "checks": {
+        "backup_only": true,
+        "compatible_recovery": true,
+        "corrupt_primary": true,
+        "keyedRejection": true,
+        "primary": true,
+        "v3_no_marker": true
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "weather",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 35430,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "03-weather.run.json.gz",
+          "sha256": "78b213007c4bd6b83ba1a90f1c5aa0a650f493b9be1f8b8231e4d3b5776d1469",
+          "localRawSha256": "0f26eb404118730093acaa22bb2dc9c139b24394eaa5c60b8a44cb3e8740aaa5"
+        },
+        {
+          "file": "03-weather.host.json.gz",
+          "sha256": "3364c98258c85ef97f26d0396cbe0b29b5f52ed17e2f182df3bf027053c75484",
+          "localRawSha256": "a989e6b6844ea9bf8b4b5b6ce8eacddb994225cc8fec2140ff43793e9235e515"
+        },
+        {
+          "file": "03-weather.supervisor.json.gz",
+          "sha256": "c01600fb00eced0dc4f82151e1c0854dd08ee0731f81eb390d8b082105725e0a",
+          "localRawSha256": "893a0e1ffbee4c066d58ddfbdc771410b5b315752bba48fe406aeba4853e5e1c"
+        }
+      ],
+      "checks": {
+        "dryStart": true,
+        "everyResidentResumed": true,
+        "everyResidentSheltered": true,
+        "leftShelterFirst": true,
+        "noTeleportToShelter": true,
+        "resumedToInterruptedPhase": true,
+        "shelterUsesRoute": true,
+        "weatherBackToDay": true,
+        "wetWeather": true
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "tiers",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 35681,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "04-tiers.run.json.gz",
+          "sha256": "ce565fc93992a0695d38a90758c7bec06a6f2a792bd56e3905e713c516476795",
+          "localRawSha256": "69ef0324969f147817ec92999c9ed2934e88fd5a3e837e7e3da2f0933ee629f8"
+        },
+        {
+          "file": "04-tiers.host.json.gz",
+          "sha256": "6c0ff9f8d6406b2577aa703882f8786c126623a4effc1e597ad9a93595c267e3",
+          "localRawSha256": "5b3dea900b918498c0384890f70923f10d41cc1c26508053a27b41a78cc07106"
+        },
+        {
+          "file": "04-tiers.supervisor.json.gz",
+          "sha256": "44a48aff23cb5c45de6cba1eacc95092872ab6c80f38852067df5c17b85eb823",
+          "localRawSha256": "18c4eb4d035b881baaa83e3e650e6b8cf964b25a159126b086869b2602f200bd"
+        }
+      ],
+      "checks": {
+        "routeActuallyWalked": false,
+        "tierAllMidFromFar": false,
+        "tierAllPushedOut": false,
+        "tierAnimationFrozenFar": true,
+        "tierAnimationFrozenMid": true,
+        "tierAnimationFrozenMidFromFar": true,
+        "tierAnimationResumed": true,
+        "tierLifecycleBounded": true,
+        "tierNearEmptyAway": false,
+        "tierNearRestored": true,
+        "tierNearStart": true,
+        "tierNoTeleportOnReturn": true,
+        "tierPhysicsBackOn": true,
+        "tierPhysicsOffFar": true,
+        "tierPhysicsOnMid": true,
+        "tierPhysicsOnMidFromFar": true,
+        "tierPhysicsOnWhenNear": true
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "save",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 36473,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "05-save.run.json.gz",
+          "sha256": "d0e8a89202fc6e9668eb92e0546a6fb890cc21f86cc8bf76effc5cca07d63d36",
+          "localRawSha256": "e4eef195a1c6b5cf8288bc2aeb5ed49a859fec7c195f2d54b281661eb1250c5a"
+        },
+        {
+          "file": "05-save.host.json.gz",
+          "sha256": "459ed22b2ca6b4395cd18f1e87bab50ec74dad8863ddcb0300c8de6c0acb0f81",
+          "localRawSha256": "e32320bff71d87b91bd043b6ce25841f494a2f25e7471c7431a5b08a988b0b12"
+        },
+        {
+          "file": "05-save.supervisor.json.gz",
+          "sha256": "15c333cdc775a2e9ce441dac6bcb3e18707368a56d80f0d40ebbb4a0bc6b813a",
+          "localRawSha256": "2ed1f545e47d9e71e5fc752e6a01ce85854b90e86e243347f39161f41bb80071"
+        }
+      ],
+      "checks": {
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "observedFisherOnIndex5": false
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "perf_home",
+      "head": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "pid": 37266,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "files": [
+        {
+          "file": "06-perf_home.run.json.gz",
+          "sha256": "aa8f10c8a525506aa7eb9581922415ea65af01ecfba2382fbe7ffb1b8ad8a921",
+          "localRawSha256": "141998bce4a5144d9f8a6a625f46bc1c68ce5f3716347283ec0af60427aa55e4"
+        },
+        {
+          "file": "06-perf_home.host.json.gz",
+          "sha256": "1dba0f956150ada339c6e2903b7c7eb8669d2e241754fcca48ca77c66d9c8873",
+          "localRawSha256": "7612131442d7d140c39556ed152ee7ad98d9347e8105db61b4a6b8a5d72b4819"
+        },
+        {
+          "file": "06-perf_home.supervisor.json.gz",
+          "sha256": "e807ed9d3597b301fde1d4123c7043ae377d9cba629057b11ab563dd06ececd3",
+          "localRawSha256": "052f3aee12dac3817d2b79ba70975a120544955c9dac509fedac873233516321"
+        }
+      ],
+      "checks": {
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "g31ResidentCountKept": true,
+        "g32_home_rain_far": true,
+        "g32_home_rain_walk": true,
+        "homeDistrictDormant": true,
+        "homeDynamicActuallyMoved": false,
+        "homeLoaded": true
+      },
+      "pose": null,
+      "windows": [
+        {
+          "label": "g32_home_rain_far",
+          "startUnix": 1797071718.69571,
+          "endUnix": 1797071749.72356,
+          "n": 1777,
+          "seconds": 31.013852999999997,
+          "fps": 57.296976289917936,
+          "p95": 19.214,
+          "p99": 20.428,
+          "max": 22.072,
+          "gt50": 0,
+          "gt100": 0,
+          "ge1000": 0,
+          "gpuTimer": "NOT_AVAILABLE",
+          "focused": [
+            true,
+            true
+          ],
+          "thermal": {
+            "nominal": 6
+          },
+          "power": {
+            "AC_FULL": 6
+          },
+          "times": [
+            1797071721.205,
+            1797071726.204,
+            1797071731.215,
+            1797071736.214,
+            1797071741.22,
+            1797071746.235
+          ]
+        },
+        {
+          "label": "g32_home_rain_walk",
+          "startUnix": 1797071749.75888,
+          "endUnix": 1797071780.85563,
+          "n": 1855,
+          "seconds": 31.081476,
+          "fps": 59.681850372871615,
+          "p95": 18.164,
+          "p99": 20.556,
+          "max": 25.947,
+          "gt50": 0,
+          "gt100": 0,
+          "ge1000": 0,
+          "gpuTimer": "NOT_AVAILABLE",
+          "focused": [
+            true,
+            true
+          ],
+          "thermal": {
+            "nominal": 6
+          },
+          "power": {
+            "AC_FULL": 6
+          },
+          "times": [
+            1797071751.224,
+            1797071756.243,
+            1797071761.252,
+            1797071766.261,
+            1797071771.275,
+            1797071776.282
+          ]
+        }
+      ]
+    },
+    {
+      "label": "save_and_tiers",
+      "head": "2747d8a9ee9051b191ea4a536ac4994034e3eaaf",
+      "pid": 37847,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "5cb900336af9995a9b0650ebffc10f45cd21a4c5940e9da8f340cf9cbbf4efd1",
+      "files": [
+        {
+          "file": "07-save_and_tiers.run.json.gz",
+          "sha256": "a878a98bf10356c87dc0c58c61c9c40ed441170c42101170b769e95e54b5e08a",
+          "localRawSha256": "b2fb665a5b6f539bf8df24a2658563176b55ab9fe361ae2d5605a645aeaa480e"
+        },
+        {
+          "file": "07-save_and_tiers.host.json.gz",
+          "sha256": "75e930a07944c28b0e1cc752fcff3de8c4cdccea5b212708eefc94fa8c0f8b4a",
+          "localRawSha256": "95cf92a5ef032e4a39bff13edf6ef41ea83c1f34ca94d890282e7f29981d2425"
+        },
+        {
+          "file": "07-save_and_tiers.supervisor.json.gz",
+          "sha256": "d69cf051f854d3a94e6fe708781cd954e7e88c93e13702b84468d36d7855a3f5",
+          "localRawSha256": "7e8cdf7a6775b9dfdc241ed3546f68c7f2e8a3296c7cdfdfbb42c6e02001d378"
+        }
+      ],
+      "checks": {
+        "allFarReached": true,
+        "farToMidPhysics": true,
+        "freshF5": true,
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "midToNearAnimated": true,
+        "observedFisherOnIndex5": true,
+        "originalBackup": true,
+        "residentMotionAfterReturn": true,
+        "roadBack": true,
+        "roadOutbound": true,
+        "savedMovingFisher": true
+      },
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "restore",
+      "head": "2747d8a9ee9051b191ea4a536ac4994034e3eaaf",
+      "pid": 38556,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t6\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "5cb900336af9995a9b0650ebffc10f45cd21a4c5940e9da8f340cf9cbbf4efd1",
+      "files": [
+        {
+          "file": "08-restore.run.json.gz",
+          "sha256": "2888e169037d8c55affb52126d6660e6ec8e0ba0cc138a8713ed28dea02f993b",
+          "localRawSha256": "24bb14597165441120f08767619763f90c3abf463238b17ed5565fd0778dd961"
+        },
+        {
+          "file": "08-restore.host.json.gz",
+          "sha256": "e44150a9966fec5d42747d0303771f00c08dcd200b2ad1badbed13a2e06944a8",
+          "localRawSha256": "d01a4b34f4c7aa220f90ac6582991977740035f2ae61fe1277826e560d404b1f"
+        },
+        {
+          "file": "08-restore.supervisor.json.gz",
+          "sha256": "6ecc1905da179f2435d966d7477de86725220705648e8ba4ed119ea987232e9f",
+          "localRawSha256": "7fcd6a0e6b41a36b3b1c1d4bbea46253617fd6352f00b00af00fa3bde71c5923"
+        }
+      ],
+      "checks": {
+        "actualF9": true,
+        "fisherContinuedIndex5": true,
+        "legacyBowls": true,
+        "legacyFacts": true,
+        "legacyFurniture": true,
+        "legacyInventory": true,
+        "noTeleportOnRestore": false,
+        "posesMatchSlot": false
+      },
+      "pose": null,
+      "windows": []
+    }
+  ],
+  "pose_closure": [
+    {
+      "label": "01-diagnosis",
+      "head": "88d826a4b6f9ce256ea9fa4734bd38d2d22e0000",
+      "pid": 48166,
+      "diff": [
+        "7\t1\tgodot/scripts/main.gd",
+        "43\t13\tgodot/scripts/resident_actor.gd",
+        "11\t7\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "a6791faa9ec7f2e505be9ec422b1f84cc9860a0129f48143f9e5d6bf5a38ec1f",
+      "files": [
+        {
+          "file": "01-diagnosis.run.json.gz",
+          "sha256": "ffc8b1e31e7d389227baf2ac4bb46909051b29c717752699926d0d11c4813f4c",
+          "rawSha256": "af5dbfb89c8af7957390e646ea135c049cd3028bc819c48e2a0d02d77014002f"
+        },
+        {
+          "file": "01-diagnosis.host.json.gz",
+          "sha256": "103fc3753b96fc2b41bebab7adbf4dfd50d213326470f77d636d940ac5a502f6",
+          "rawSha256": "f0fe577651d5be46f7647079b76b32d3668a3791b9583a1a08dcef56ffe537a4"
+        },
+        {
+          "file": "01-diagnosis.supervisor.json.gz",
+          "sha256": "379e7f87dbe23eef7a5c61cc6026e9589e04ddb6d70680ca8a34aa859d54d734",
+          "rawSha256": "51c805683cf73611285ccb668dbdc818c1393cb579b7d259709f5448fa586728"
+        }
+      ],
+      "checks": {
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": false,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "trueF9Synchronous": true
+      },
+      "pose": {
+        "bay_fisher": {
+          "p0XZ": 0.9506168365478018,
+          "p0Y": 0.03266143798828036,
+          "p0Yaw": 0.0,
+          "supportGap": 0.06498813629150035,
+          "overlaps": [
+            "saltwind_tide_hall_entry_collision"
+          ],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0625020358379114,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0197503673335011,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.019814761233658613,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "cafe_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.0007557868957501768,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "grocery_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.00040292739867986427,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01766678517976182,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.017666785179790187,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01766678517976182,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "fisherArrival": {
+          "gap": 0.30939079634142636,
+          "grounded": true,
+          "state": "work"
+        }
+      },
+      "windows": []
+    },
+    {
+      "label": "02-locked-old",
+      "head": "4b4ba90f56f8c99b9679b4df76eee742d3b97e2d",
+      "pid": null,
+      "diff": [
+        "1\t1\tgodot/scripts/main.gd",
+        "1\t1\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "a9c77a6fc082885db91bff634adbbd9334c0f799326f2125a45cc331f7d3e32e",
+      "files": [
+        {
+          "file": "02-locked-old.host.json.gz",
+          "sha256": "ba67351b553f08a73c82de67dc65878f2e3f5df7ca13e4b81d3c642cb28d5c80",
+          "rawSha256": "29836cdffaaf8c17c9310fd0235d75a7524b3f4f2b564421f8da3259452b312f"
+        },
+        {
+          "file": "02-locked-old.supervisor.json.gz",
+          "sha256": "1ee741c91f4cdba5e103753f69d66a080030cfdb57f81077e6915be817edf58b",
+          "rawSha256": "f0bc9d62eb7f8639d23ef509436aad971d1e8e6e1f9449d387b7462e991acca8"
+        }
+      ],
+      "checks": null,
+      "pose": null,
+      "windows": []
+    },
+    {
+      "label": "03-locked-old-and-save",
+      "head": "8aee8b87135a884b739a053ef2c55e56f3cdd436",
+      "pid": null,
+      "diff": [
+        "1\t1\tgodot/scripts/main.gd",
+        "1\t1\tgodot/scripts/resident_life.gd"
+      ],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "631202d77877ce8d9f69443b71660faa617b63a7499e2089bc352f5e456435c8",
+      "files": [
+        {
+          "file": "03-locked-old-and-save.run.json.gz",
+          "sha256": "bcf6e6450c5828e36311b56ac86047db9392de0fb682ef7a69a756b2c4ebc4f3",
+          "rawSha256": "6beb82cb5d28b6dd221a3ff010e65887bfe46c7c3fc3f0e309035ba4f5000e3a"
+        },
+        {
+          "file": "03-locked-old-and-save.host.json.gz",
+          "sha256": "55b52675e0abed53d046c3fb77e99fccf12d97b4fb950a4b9ca1478e3eeac241",
+          "rawSha256": "65653085a06f696eecfdac2b85b9db335e9681da0645c1974c7a8acd66cc121a"
+        },
+        {
+          "file": "03-locked-old-and-save.supervisor.json.gz",
+          "sha256": "dc7ca9a8bd4d46296d843a553c2fa64bf3f1b729f2cafa28bd3adfed28462b5a",
+          "rawSha256": "5a18ba7f248824dd6e39a5fd9fceb82daa71602c7e318762a7453e89c8a014a0"
+        }
+      ],
+      "checks": {},
+      "pose": null,
+      "windows": []
+    }
+  ],
+  "pose_closure_e2": [
+    {
+      "label": "01-original-f9-and-f5",
+      "head": "87a6254c8edb2fcc653ea46ad91c29a7afcf01ba",
+      "pid": 59201,
+      "diff": [],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "aedd8513e9b51037f83bb51ec5cc58bc2044e0e6cec6a9f45d7eab92297af3b7",
+      "files": [
+        {
+          "file": "01-original-f9-and-f5.run.json.gz",
+          "sha256": "bc51fae1877b60f5830dd5bf095e57475f1882eee8979ba97ef923eb9a1b3de6",
+          "originalSha256": "a241f137ca36505cc98c85bc2efa549e70ad5ee0ffee6a7979374265897e0294"
+        },
+        {
+          "file": "01-original-f9-and-f5.host.json.gz",
+          "sha256": "b7e475d90252ff34f7d4fcca4462eafc0adf2a413030c742dd728dd3d1a5d90b",
+          "originalSha256": "1c13452027d34cf21cca6c22796a59aca1db19d2145982d096ee83d2266eab53"
+        },
+        {
+          "file": "01-original-f9-and-f5.supervisor.json.gz",
+          "sha256": "62b0d627fdb899e1215f9b96d8be391b22f627f345ca72ceaaef698eb159d86d",
+          "originalSha256": "81331c336f828bad38af6354563489271d349526bc79cefdbb20d936a18bd107"
+        }
+      ],
+      "checks": {
+        "airbornePosRefusesLocalRecovery": true,
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "freshF5WhileMoving": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": true,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "priorRelationships": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "transport": true,
+        "trueF9Synchronous": true
+      },
+      "pose": {
+        "bay_fisher": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.00034713745117009864,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01966691139586181,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.019666911395307112,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01966691139586181,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "cafe_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.0007557868957501768,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "grocery_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.00040292739867986427,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01766678517976182,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.017666785179790187,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01766678517976182,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "fisherArrival": {
+          "gap": 0.3025401348135325,
+          "grounded": true,
+          "state": "work"
+        },
+        "freshF5": {
+          "poseError": 0.0,
+          "sha256": "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73",
+          "target": 5.0,
+          "dwell": 0.0
+        }
+      },
+      "windows": []
+    },
+    {
+      "label": "02-independent-f9",
+      "head": "87a6254c8edb2fcc653ea46ad91c29a7afcf01ba",
+      "pid": 59527,
+      "diff": [],
+      "rawHashesVerified": [
+        "run",
+        "host",
+        "supervisor"
+      ],
+      "runnerSha256": "aedd8513e9b51037f83bb51ec5cc58bc2044e0e6cec6a9f45d7eab92297af3b7",
+      "files": [
+        {
+          "file": "02-independent-f9.run.json.gz",
+          "sha256": "7af2a114dd89ebb2e75402af9b09c9b76e562fc4b546ebe74fa676f8f9b3d1d1",
+          "originalSha256": "99658f1a3fcc627740eb8396b2e0dd380f63c17cf77e77dfead82fbc923c7c5b"
+        },
+        {
+          "file": "02-independent-f9.host.json.gz",
+          "sha256": "390e9d3b39e6c9c3a7d0f38654bb59c41c333a38a08c03f51c9695d21ab4a018",
+          "originalSha256": "d3c2e9f02a311a02b42289d44faaa7cde247d8a080e163e748d419342fc9e82f"
+        },
+        {
+          "file": "02-independent-f9.supervisor.json.gz",
+          "sha256": "68e25566b0d7520a2bed620314197582855bab152aa2da6bd03469b0c65b04f1",
+          "originalSha256": "b403cc329b9bb08056495eaf23d0c2e86d3e5950874569c5e49178911e3ce5c2"
+        }
+      ],
+      "checks": {
+        "airbornePosRefusesLocalRecovery": true,
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": true,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "priorRelationships": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "transport": true,
+        "trueF9Synchronous": true
+      },
+      "pose": {
+        "bay_fisher": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.00034713745117009864,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.019666911395319966,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.019666911395848953,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.019666911395323138,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "cafe_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.0007557868957501768,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "grocery_keeper": {
+          "p0XZ": 0.0,
+          "p0Y": 0.0,
+          "p0Yaw": 0.0,
+          "supportGap": 0.00040292739867986427,
+          "overlaps": [],
+          "steps": [
+            {
+              "observed": 0.0,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.017666785179762744,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.01766678517885457,
+              "limit": 0.09966666666666667
+            },
+            {
+              "observed": 0.017666785179762744,
+              "limit": 0.09966666666666667
+            }
+          ]
+        },
+        "fisherArrival": {
+          "gap": 0.3025401348135325,
+          "grounded": true,
+          "state": "work"
+        }
+      },
+      "windows": []
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "run": {
+    "checks": {
+      "crossDiskUnchanged": true,
+      "crossP0_bay_fisher": true,
+      "crossP0_cafe_keeper": true,
+      "crossP0_grocery_keeper": true,
+      "crossState_bay_fisher": true,
+      "crossState_cafe_keeper": true,
+      "crossState_grocery_keeper": true,
+      "faultInputsNotOverwritten": true,
+      "faultResavesActualPose": true,
+      "fixtureUnmountedTown": true,
+      "nativeF9RemountedTown": true,
+      "noAirborneTeleport": true,
+      "restoredDoorStates": true,
+      "trueF9Synchronous": true
+    },
+    "crossP0": {
+      "bay_fisher": {
+        "disk": {
+          "activity": "work",
+          "at": [
+            -25.6713638305664,
+            7.8962082862854,
+            -187.120361328125
+          ],
+          "direction": -1.0,
+          "dwell": 0.0,
+          "phase": 2.0,
+          "point": "r01.marker",
+          "sheltering": false,
+          "target": 5.0,
+          "yaw": 1.97550189495087
+        },
+        "geometry": {
+          "capsuleOverlaps": [],
+          "supportAt": [
+            -25.6713638305664,
+            7.89586114883423,
+            -187.120361328125
+          ],
+          "supportBody": "@StaticBody3D@1979",
+          "supportNormal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "supported": true,
+          "unoccupied": true
+        },
+        "p0": {
+          "at": [
+            -25.6713638305664,
+            7.8962082862854,
+            -187.120361328125
+          ],
+          "dwell": 0.0,
+          "goal": 5,
+          "local": [
+            -25.6713638305664,
+            7.8962082862854,
+            -187.120361328125
+          ],
+          "phase": 2,
+          "physicsFrame": 127,
+          "point": "r01.marker",
+          "state": "travel",
+          "target": 5,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 1.97550189495087
+        }
+      },
+      "cafe_keeper": {
+        "disk": {
+          "activity": "work",
+          "at": [
+            -32.2191390991211,
+            6.77700614929199,
+            -223.732849121094
+          ],
+          "direction": 1.0,
+          "dwell": 9.20000000000067,
+          "phase": 0.0,
+          "point": "cafe.counter",
+          "sheltering": false,
+          "target": 0.0,
+          "yaw": 0.173736587166786
+        },
+        "geometry": {
+          "capsuleOverlaps": [],
+          "supportAt": [
+            -32.2191352844238,
+            6.77625036239624,
+            -223.732833862305
+          ],
+          "supportBody": "GroundFloorCollider",
+          "supportNormal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "supported": true,
+          "unoccupied": true
+        },
+        "p0": {
+          "at": [
+            -32.2191390991211,
+            6.77700614929199,
+            -223.732849121094
+          ],
+          "dwell": 9.20000000000067,
+          "goal": 0,
+          "local": [
+            -32.2191390991211,
+            6.77700614929199,
+            -223.732849121094
+          ],
+          "phase": 0,
+          "physicsFrame": 127,
+          "point": "cafe.counter",
+          "state": "work",
+          "target": 0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.173736587166786
+        }
+      },
+      "grocery_keeper": {
+        "disk": {
+          "activity": "rest",
+          "at": [
+            -25.7815132141113,
+            6.92395067214966,
+            -218.060134887695
+          ],
+          "direction": -1.0,
+          "dwell": 0.0,
+          "phase": 1.0,
+          "point": "grocery.porch",
+          "sheltering": false,
+          "target": 3.0,
+          "yaw": -0.290073812007904
+        },
+        "geometry": {
+          "capsuleOverlaps": [],
+          "supportAt": [
+            -25.7815132141113,
+            6.92354774475098,
+            -218.060134887695
+          ],
+          "supportBody": "GroundFloorCollider",
+          "supportNormal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "supported": true,
+          "unoccupied": true
+        },
+        "p0": {
+          "at": [
+            -25.7815132141113,
+            6.92395067214966,
+            -218.060134887695
+          ],
+          "dwell": 0.0,
+          "goal": 3,
+          "local": [
+            -25.7815132141113,
+            6.92395067214966,
+            -218.060134887695
+          ],
+          "phase": 1,
+          "physicsFrame": 127,
+          "point": "grocery.porch",
+          "state": "travel",
+          "target": 3,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": -0.290073812007904
+        }
+      }
+    },
+    "crossWorldFixture": {
+      "from": "town",
+      "mode": "API travel fixture, then native F9",
+      "mountedResidents": [],
+      "worldBeforeF9": "cottage"
+    },
+    "doorsAfterNativeF9": {
+      "actual": {
+        "cafe_wharf.door.2.40.2.40": true,
+        "cottage_bedroom_door": true,
+        "cottage_front_door": true,
+        "grocery_harbor.door.-2.40.2.40": true,
+        "grocery_harbor.door.1.20.-1.20": true
+      },
+      "expected": {
+        "cafe_wharf.door.2.40.2.40": true,
+        "cottage_bedroom_door": true,
+        "cottage_front_door": true,
+        "grocery_harbor.door.-2.40.2.40": true,
+        "grocery_harbor.door.1.20.-1.20": true
+      }
+    },
+    "exitCode": 0,
+    "manifest": {
+      "adapter": "Apple M4 (Apple9)",
+      "architecture": "arm64",
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+        "--g32-check",
+        "restore",
+        "--pose-input-sha",
+        "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73"
+      ],
+      "bike": true,
+      "bowls": 2,
+      "cameraPos": [
+        -5.04,
+        4.32,
+        -0.92
+      ],
+      "candidateOn": true,
+      "cap": 60,
+      "catClips": 51,
+      "catG30Active": true,
+      "cmdlineUserArgs": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+        "--g32-check",
+        "restore",
+        "--pose-input-sha",
+        "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73"
+      ],
+      "core": true,
+      "currentWorld": "<null>",
+      "debugBuild": true,
+      "driver": "metal",
+      "energyOptEnabled": true,
+      "g12SpaceEnabled": true,
+      "g20Coast": true,
+      "g22Boating": true,
+      "g23R01": true,
+      "g23Town": true,
+      "g24CoastLife": true,
+      "g25SeaLife": true,
+      "g26ReefHabitat": true,
+      "g27Dive": true,
+      "g28Wreck": true,
+      "g29Bicycle": true,
+      "g30Cat": true,
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "lightingEnergyOptEnabled": true,
+      "maxFpsCap": 60,
+      "method": "forward_plus",
+      "model": "Mac16,13",
+      "os": "macOS",
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "pid": 65515,
+      "playerPos": [
+        -5.04,
+        2.68,
+        -0.92
+      ],
+      "productionSourceSha": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "quality": "medium",
+      "residentSchedule": true,
+      "scale": 0.769999980926514,
+      "scalingMode": 2,
+      "screenRefreshHz": 60.0,
+      "seaArtA01": true,
+      "seaArtA02": true,
+      "seaArtA03": true,
+      "sessionIsIsolated": true,
+      "sessionPath": "<isolated-path>",
+      "sourceSha": "a9b56ad231b8ae164268b98a3fd17de14af47e57",
+      "upsamplingEnabled": true,
+      "upsamplingScale": 0.77,
+      "version": "4.7.2-stable (official)",
+      "viewportScaling3dMode": 2,
+      "viewportScaling3dScale": 0.77,
+      "viewportSize": [
+        1920,
+        1080
+      ],
+      "vsync": 1,
+      "vsyncMode": 1,
+      "weather": "day",
+      "window": [
+        1920,
+        1080
+      ],
+      "world": "town",
+      "worldIdentity": {
+        "a02NodePresent": true,
+        "a03NodePresent": true,
+        "appCurrentWorld": "town",
+        "boatNodePresent": true,
+        "g20StreamPresent": true,
+        "g25NodePresent": true,
+        "g26NodePresent": true,
+        "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+        "oceanS2bPresent": true,
+        "reefWaterNodePresent": true,
+        "townNodePresent": true
+      }
+    },
+    "manifestErrors": [],
+    "mode": "restore",
+    "noSafePoint": {
+      "geometry": {
+        "capsuleOverlaps": [],
+        "supportAt": [
+          -25.6713638305664,
+          7.89586114883423,
+          -187.120361328125
+        ],
+        "supportBody": "@StaticBody3D@1979",
+        "supportNormal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "supported": true,
+        "unoccupied": true
+      },
+      "inputAt": [
+        -25.6713638305664,
+        11.8962082862854,
+        -187.120361328125
+      ],
+      "post": {
+        "at": [
+          -25.6713638305664,
+          7.8962082862854,
+          -187.120361328125
+        ],
+        "dwell": 0.0,
+        "goal": 5,
+        "local": [
+          -25.6713638305664,
+          7.8962082862854,
+          -187.120361328125
+        ],
+        "phase": 2,
+        "physicsFrame": 127,
+        "point": "r01.marker",
+        "state": "travel",
+        "target": 5,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 1.97550189495087
+      },
+      "pre": {
+        "at": [
+          -25.6713638305664,
+          7.8962082862854,
+          -187.120361328125
+        ],
+        "dwell": 0.0,
+        "goal": 5,
+        "local": [
+          -25.6713638305664,
+          7.8962082862854,
+          -187.120361328125
+        ],
+        "phase": 2,
+        "physicsFrame": 127,
+        "point": "r01.marker",
+        "state": "travel",
+        "target": 5,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 1.97550189495087
+      },
+      "resavedFisher": {
+        "activity": "work",
+        "at": [
+          -25.6713638305664,
+          7.8962082862854,
+          -187.120361328125
+        ],
+        "direction": -1.0,
+        "dwell": 0.0,
+        "phase": 2.0,
+        "point": "r01.marker",
+        "sheltering": false,
+        "target": 5.0,
+        "yaw": 1.97550189495087
+      },
+      "scope": "synthetic +4m only, native F9, F5 to separate slot",
+      "toast": "已恢复存档进度",
+      "unchangedHashes": true
+    },
+    "scene": "g32_resident_life",
+    "stop": "",
+    "windows": []
+  },
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 65515,
+    "thermalAbortTriggered": null,
+    "sampleCount": 3,
+    "samples": [
+      {
+        "tSec": 0.045,
+        "unixSec": 1797077749.966,
+        "phase": "init",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00583,
+        "readWallSec": 0.045,
+        "godotCpuPct": 4.3,
+        "godotRssMiB": 35.6,
+        "deviceGpuBusy": {
+          "devicePct": 37,
+          "rendererPct": 37,
+          "tilerPct": 37
+        },
+        "systemPowerInApiW": 31.239,
+        "systemLoadApiW": 31.618,
+        "batteryPowerSignedApiW": -0.379,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.379,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.046,
+        "unixSec": 1797077754.967,
+        "phase": "cold_start",
+        "elapsedSinceSampleSec": 5.001,
+        "observerCpuSec": 0.01058,
+        "readWallSec": 0.041,
+        "godotCpuPct": 47.8,
+        "godotRssMiB": 663.6,
+        "deviceGpuBusy": {
+          "devicePct": 32,
+          "rendererPct": 25,
+          "tilerPct": 26
+        },
+        "systemPowerInApiW": 31.239,
+        "systemLoadApiW": 31.618,
+        "batteryPowerSignedApiW": -0.379,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.379,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 10.063,
+        "unixSec": 1797077759.984,
+        "phase": "setup",
+        "elapsedSinceSampleSec": 5.017,
+        "observerCpuSec": 0.0176,
+        "readWallSec": 0.053,
+        "godotCpuPct": 55.6,
+        "godotRssMiB": 1017.4,
+        "deviceGpuBusy": {
+          "devicePct": 69,
+          "rendererPct": 67,
+          "tilerPct": 67
+        },
+        "systemPowerInApiW": 31.239,
+        "systemLoadApiW": 31.618,
+        "batteryPowerSignedApiW": -0.379,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.379,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 65515,
+    "gameBirth": "Sat Dec 12 20:15:49 2026",
+    "gameExit": 0,
+    "loggerPid": 65517,
+    "loggerExit": 0,
+    "stop": null
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "cross-corrected": {
+    "exit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "crossDiskUnchanged": true,
+      "crossP0_bay_fisher": true,
+      "crossP0_cafe_keeper": true,
+      "crossP0_grocery_keeper": true,
+      "crossState_bay_fisher": true,
+      "crossState_cafe_keeper": true,
+      "crossState_grocery_keeper": true,
+      "faultInputsNotOverwritten": true,
+      "faultResavesActualPose": true,
+      "fixtureUnmountedTown": true,
+      "nativeF9RemountedTown": true,
+      "noAirborneTeleport": true,
+      "restoredDoorStates": true,
+      "trueF9Synchronous": true
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "83d7fa5f4426cc4c8fefa1bcefe12f5e8b76216d035e7e7139c58e9e7494c285",
+      "host": "fff487f9cd89eb1778a3881e5af59b5edbb193c88047f243ef45114dc433832a",
+      "supervisor": "331cb85aaafe888a2cd8ac4e9c84a68b35a674fd87273084291fb7fc49bfc497"
+    },
+    "rawLogSha256": "9bfd92e5c2e7270095c71fa05e68d58c87906ef3c0f1e14ef75a86f1bb045003",
+    "diagnostics": [
+      "WARNING: RESIDENT_RESTORE_NO_LOCAL_SUPPORT:bay_fisher",
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "256dfd5853b328f0bf5b18174eb4825b44cb22c7357165524ad899357460dec0  tools/godot/g32/qa/boundaries.gd\n",
+    "hostSampleCount": 3,
+    "supervisorStop": null
+  },
+  "cross": {
+    "exit": 1,
+    "manifestErrors": [],
+    "checks": {
+      "correctInput": true,
+      "fixtureUnmountedTown": true,
+      "nativeF9RemountedTown": false
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "8ad4e9168d4cbedd0332428fa3012d6857d1efee387602063c8dc221b87d9da5",
+      "host": "790b6b280301c05e48fa94e3193eff3ff0faf92fcbb50e0f037e23711554bdf3",
+      "supervisor": "4405359af8ed25e7971294b6e50d39b0f65327bef3a52a8693568a84a02a58d7"
+    },
+    "rawLogSha256": "9c2ee833fc3b5e68cecbc0b1d7727cdbfe7c1308a88a827fb66389b31e618bbf",
+    "diagnostics": [
+      "SCRIPT ERROR: Invalid call. Nonexistent function 'restore_ground_pose' in base 'Nil'.",
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "05d2bae2adf3fd85cf3d175d1b20352432d40be2bf7256ca7c34a43e281b4071  tools/godot/g32/qa/boundaries.gd\n",
+    "hostSampleCount": 3,
+    "supervisorStop": null
+  },
+  "perf_town": {
+    "exit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "g32_town_walk": true,
+      "townDialogueClosed": true,
+      "townDialogueOpened": true,
+      "townResidents": true,
+      "townResidentsLived": true
+    },
+    "pose": null,
+    "windows": [
+      {
+        "label": "g32_town_walk",
+        "startUnix": 1797077715.74532,
+        "endUnix": 1797077746.77554,
+        "n": 1861,
+        "seconds": 31.017319999999998,
+        "fps": 59.99873618997386,
+        "p95": 18.809,
+        "p99": 19.84,
+        "max": 25.862,
+        "gt50": 0,
+        "gt100": 0,
+        "ge1000": 0,
+        "gpuTimer": "NOT_AVAILABLE",
+        "focused": [
+          true,
+          true
+        ],
+        "thermal": {
+          "nominal": 6
+        },
+        "power": {
+          "AC_FULL": 6
+        },
+        "times": [
+          1797077720.756,
+          1797077725.777,
+          1797077730.77,
+          1797077735.79,
+          1797077740.784,
+          1797077745.784
+        ]
+      }
+    ],
+    "originalReportHashes": {
+      "run": "51907a2f2a4bfbed1dc4416373bead464ec41203e7a00542360982b9c9f2f336",
+      "host": "8b464fae51a5dc0a0eb46e48ecd47d7d5c439b6d32481ecee788ad9842f51c07",
+      "supervisor": "c52f967a9fa1ef97914dbb72ed69c3a5ab11f6ca015032f59037dee8db848f2a"
+    },
+    "rawLogSha256": "38e3fae80fce7600315d4f61e46cd3f556e59ab34d36661ac495ef0fce8b86fd",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.perf_town.MWchFP\nmode=perf_town candidates=on\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:15:00Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=40f71fd2ced129df80bba39164c4c7cc1126dd1808d18e11d5387ee37d94ffb9\n",
+    "hostSampleCount": 10,
+    "supervisorStop": null
+  },
+  "pose": {
+    "exit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "airbornePosRefusesLocalRecovery": true,
+      "boundedFirstPhysics": true,
+      "boundedFisherSteps": true,
+      "catBowls": true,
+      "correctInput": true,
+      "diskUnchanged": true,
+      "fisherArrivedGrounded": true,
+      "fisherResumedOriginalLeg": true,
+      "furniture": true,
+      "inventory": true,
+      "p0_bay_fisher": true,
+      "p0_cafe_keeper": true,
+      "p0_grocery_keeper": true,
+      "priorFactsAndTasks": true,
+      "priorRelationships": true,
+      "state_bay_fisher": true,
+      "state_cafe_keeper": true,
+      "state_grocery_keeper": true,
+      "transport": true,
+      "trueF9Synchronous": true
+    },
+    "pose": {
+      "bay_fisher": {
+        "p0XZ": 0.0,
+        "p0Y": 0.0,
+        "p0Yaw": 0.0,
+        "supportGap": 0.00034713745117009864,
+        "overlaps": [],
+        "steps": [
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.019666911395319966,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.019666911395848953,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.019666911395323138,
+            "limit": 0.09966666666666667
+          }
+        ]
+      },
+      "cafe_keeper": {
+        "p0XZ": 0.0,
+        "p0Y": 0.0,
+        "p0Yaw": 0.0,
+        "supportGap": 0.0007557868957501768,
+        "overlaps": [],
+        "steps": [
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          }
+        ]
+      },
+      "grocery_keeper": {
+        "p0XZ": 0.0,
+        "p0Y": 0.0,
+        "p0Yaw": 0.0,
+        "supportGap": 0.00040292739867986427,
+        "overlaps": [],
+        "steps": [
+          {
+            "observed": 0.0,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.017666785179762744,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.01766678517885457,
+            "limit": 0.09966666666666667
+          },
+          {
+            "observed": 0.017666785179762744,
+            "limit": 0.09966666666666667
+          }
+        ]
+      },
+      "fisherArrival": {
+        "gap": 0.3025401348135325,
+        "grounded": true,
+        "state": "work"
+      }
+    },
+    "windows": [],
+    "originalReportHashes": {
+      "run": "d32a4bdd64fcb20a42f161d6074287f7af90193b88a9c3a0b7e4c4dc942305cf",
+      "host": "286063399241a014fce37fd48206164ce65b24ca735b79147e1919eba2738ccf",
+      "supervisor": "3755fe10d16990443f051538d3dcf89c86ecddd33116451bc7bd55298840a938"
+    },
+    "rawLogSha256": "211acbab6fec91564ecd249b80bdae2de3225fecc3d9747b6d4d51368c53cf51",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.restore.goaIp2\nmode=restore candidates=on\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:11:42Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=aedd8513e9b51037f83bb51ec5cc58bc2044e0e6cec6a9f45d7eab92297af3b7\ninput_sha256=b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73\n",
+    "hostSampleCount": 3,
+    "supervisorStop": null
+  },
+  "rollback": {
+    "exit": 1,
+    "manifestErrors": [],
+    "checks": {
+      "validRollbackFixtures": false
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "7dc5161b0b026a2c7fddef5eaacb4275a457d694a4a352da2ee06c90f73f95b2",
+      "host": "17aa17d00dae16a84c264ca58e0e8a285369b0ff4eb51024a8d317494d671c3f",
+      "supervisor": "db722b23029387ee5769352ff5733c473d77d9a6bb53f203e05c16c8749a2447"
+    },
+    "rawLogSha256": "b4fe1248428876a8e4b0c4d87b637710ec6926bf7da295da826718e3512d1d76",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.rollback.8fjbQl\nmode=rollback candidates=both-off\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:12:06Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=40f71fd2ced129df80bba39164c4c7cc1126dd1808d18e11d5387ee37d94ffb9\n",
+    "hostSampleCount": 2,
+    "supervisorStop": null
+  },
+  "safety": {
+    "exit": 1,
+    "manifestErrors": [],
+    "checks": {
+      "blockedChairCAndF5": true,
+      "chairLoaded": true,
+      "clearChairC": true,
+      "clearChairF5": true,
+      "satInChair": true,
+      "validRollbackFixtures": false
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "281f2a751ecc6b1da0760e58f652a5df4f22d8b68db5d94680a407e923b52d02",
+      "host": "93c3efa350ea5b57776a25828be7aeea514d86ff3b288c79d96033dbc20c4475",
+      "supervisor": "db1ce5906423ed072c899526211c57e8408222d102b366af8536452a9b44bdb5"
+    },
+    "rawLogSha256": "e25eb853e032a6823a0be4912b870050ccc71b6cd873f000b74be3c821a73032",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.safety.sxKjx2\nmode=safety candidates=g32-off\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:11:56Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=40f71fd2ced129df80bba39164c4c7cc1126dd1808d18e11d5387ee37d94ffb9\ninput_sha256=31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5\n",
+    "hostSampleCount": 2,
+    "supervisorStop": null
+  },
+  "tiers": {
+    "exit": 1,
+    "manifestErrors": [],
+    "checks": {
+      "allFarReached": true,
+      "farToMidPhysics": true,
+      "midToNearAnimated": true,
+      "residentMotionAfterReturn": false,
+      "roadBack": true,
+      "roadOutbound": true
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "77e8778ca06cbde38b1e34c8149d94fbf6d069186b33e223bf0ea40c97c5047f",
+      "host": "abee5f585a91b0987160566eb611dbfb6ad975005a36a1f0d86fc364e3e9361c",
+      "supervisor": "c3cdea542bfbc3cee478e8939aa4d57cf1577604da26d415659c63e17f2249e1"
+    },
+    "rawLogSha256": "5233cf55b087aa4f286fcf346e3c0e5bc5777ae3a2a4ea35ce0b4e6b8a4187cd",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.tiers.AdHZjc\nmode=tiers candidates=on\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:13:42Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=40f71fd2ced129df80bba39164c4c7cc1126dd1808d18e11d5387ee37d94ffb9\n",
+    "hostSampleCount": 16,
+    "supervisorStop": null
+  },
+  "weather": {
+    "exit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "dryStart": true,
+      "everyResidentResumed": true,
+      "everyResidentSheltered": true,
+      "leftShelterFirst": true,
+      "noTeleportToShelter": true,
+      "resumedToInterruptedPhase": true,
+      "shelterUsesRoute": true,
+      "weatherBackToDay": true,
+      "wetWeather": true
+    },
+    "pose": null,
+    "windows": [],
+    "originalReportHashes": {
+      "run": "3e8c80d35ae34639d5b81452cde6d1e50a5a3eb082ffa0c7dac762b42d3d89e6",
+      "host": "7aabab7fdfd29df6fe4dc69ac5b14a19e03e36a7d66a6e81664602adf18fa20d",
+      "supervisor": "dd0a002abf86ab221e798bbf9f693a3c77acdd4c036a7ffc251578cec2d958eb"
+    },
+    "rawLogSha256": "015e7bbfd2ea1d4fe0e462ad6b82915d596be71cc9a87b616fe6fdf13dcea4ac",
+    "diagnostics": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "launch": "run_id=tidehaven-g32-r01.weather.Y6q1Ji\nmode=weather candidates=on\nsource=bda9662e323b0d08b3d926436147e8f6b273bdf4 runtime_head=a9b56ad231b8ae164268b98a3fd17de14af47e57 started=2026-12-12T12:13:12Z\nsupervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\nrunner_sha256=40f71fd2ced129df80bba39164c4c7cc1126dd1808d18e11d5387ee37d94ffb9\n",
+    "hostSampleCount": 6,
+    "supervisorStop": null
+  }
+}

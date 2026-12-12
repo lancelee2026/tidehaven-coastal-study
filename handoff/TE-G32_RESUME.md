@@ -1,5 +1,7 @@
 # TE-G32 · 小镇居民自主生活
 
+现行独立裁决见文末。以下开发记录保留。
+
 ## R01-E2 · 固定候选原档与跨进程复验
 
 **DEV_GATE=PARTIAL · R01-E2=PASS_SCOPED · ENGINEERING_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
@@ -271,3 +273,39 @@ M4 16 GB、Godot 4.7.2 Debug、Forward+ Metal、1920×1080 Medium / FSR2 0.77（
 私有存档、试用猫媒体与本机日志始终留在本地许可区。
 
 [证据索引](evidence/g32/index.json)
+
+## 独立 L3 QA · 锁定 bda9662
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+生产源码 `bda9662e323b0d08b3d926436147e8f6b273bdf4`，实际开发交接和本轮运行 checkout `a9b56ad231b8ae164268b98a3fd17de14af47e57`，E2 开发运行 HEAD `87a6254c8edb2fcc653ea46ad91c29a7afcf01ba`。开发公开 [ff5844b](https://github.com/lancelee2026/tidehaven-coastal-study/commit/ff5844bd733e3dad0648f09d62ba63b949f8ef6d)。相对 c423c34 的 16 文件增量与本次独立 QA 的生产目录 diff 均为零。真实主档、两候选与各备份六档的存在性与哈希前后一致。原有三树、共享主库 `HS09-T01.6/.git`，约 13.32 GiB、可用约 45 GiB，无新增 worktree 和残留运行。实际使用 8/8 次严格监督 Godot 启动，包含测试夹具失败。
+
+| 切片 | 独立裁决 | 证据与范围 |
+|---|---|---|
+| QA-0 | PASS_SCOPED | 复核上游三索引及对应 gzip、可取得的私有哈希、运行 HEAD/diff、runner SHA、PID、宿主相位与六档指纹。非 Godot 监督先验通过，再使用 M4/Metal Forward+ 全栈、1080p Medium FSR2 .77、60/VSync、严格 5s/210s。原三人 ID 与角色保持，模型使用现有 Idle/Walk/Talk 等，Think 仅林岚，Sit/Work 缺失。 |
+| QA-A | PARTIAL | G31 on/G32 off 真实隔离档 C/F5，阻挡时拒绝起身/保存、清障后通过。新保护矩阵的两次组合在准备阶段未认可夹具，未执行矩阵，按两次止损；R01-D 同负控的拒读、拒写、兼容备份恢复及真实按键证据在拒读写 gate 未变范围继承。不能把新版成功 F9 的应用链推定为旧档所有字段均已独立复验。自动奖励回滚、全套 v1/v2 迁移 NOT_RUN。 |
+| QA-B | PARTIAL | 实际 R 触发 day → overcast → day，玩家起点与缩短 dwell 明确标注。三人各真实走完避雨末段，接地距锚点约 .308–.313 m，均恢复原被打断 phase。镇区短窗前用真实 E 与周砚对话并退出。林岚在生产参数镇区窗实际移动 2.7 m 并到达一次。 生产停留全周期、全员多语境、全部商店/任务入口与临时阻挡后的路线恢复未全测。 |
+| QA-C | PASS_SCOPED / 降级提示 PARTIAL | 独立真实 E2 新档副本 F9 同步 P0 三人 XZ 为 0，距离和朝向、支撑与穿透、四个初始物理采样及陈汐实际继续到达通过。E2 的旧档原 F5→新进程 F9 链由原件复算继承，新轮未写自然 travel F5。town 的店铺为连续地图内嵌柜台；独立切到单独小屋只用 API 夹具。随后真实 F9 回 town，三人跨挂载 P0 XZ 都为 0、支撑/日程通过，保存门状态匹配。首次跨场景驱动误用已卸载 town，保留原错误；第 8 次修正先 F9 后测量。+4 m 故障档实测保留陈汐安全现位、原文件不变、另槽 F5 与现位一致；引擎报无支撑，玩家仍收到通用成功提示。临时角色碰撞及受控近处纠偏未独立验证。 |
+| QA-D | PARTIAL | 独立实走两向道路，三人各观察到约 30/26、60/54 m 滞回，far 停物理、mid 恢复物理但骨骼暂停、near 恢复动画。回近区后两秒移动判据未成立，保留失败，未由此推断永久卡住。独立镇区走动 31.017 s、13.70 m（2 个路点）、59.999 FPS / P95 18.809 ms / P99 19.840 / max 25.862，无 >50 ms，逐样 nominal / AC_FULL，首末有焦点，GPU 帧时缺测。 家内沿用 R01-D 静态 57.297 FPS / P95 19.214 ms，动态 59.682 FPS / P95 18.164 ms 仅 9.58 m，低于 12 m，独立补窗未执行。原 G31 fair 动态 P95 26.174 ms FAIL 保留，OP-25 / PERF-THERMAL-01 仍 P1 OPEN / DIAGNOSED_PARTIAL。 |
+
+独立 E2 复算从磁盘和同步 P0 坐标提取，开发两次 P0 高度及 XZ 误差、yaw 误差均为 0，最大支撑差 0.000756 m，陈汐接地距锚点 0.302540 m。开发实际 travel F5 的脚点误差 0，target=5、dwell=0，另一个进程确实读取相同哈希。独立 F9 复跑入口如下，私有档仅用本机哈希匹配原件，启动器会另建隔离副本。
+
+```sh
+bash tools/godot/g32/r01_run.sh restore --pose-closure \
+  --fixture "$verified_e2_f5" \
+  --source bda9662e323b0d08b3d926436147e8f6b273bdf4 \
+  --pose-input-sha b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73
+```
+
+受监督的本地试玩可使用同一正式树的 canonical 入口，使用全新 `/tmp` 目录与相应 QA runner，复跑默认不切 G18、不覆盖用户进度。执行令内的 API/故障夹具仅用于验证跨场景和不可能档案。公开仅过滤事件、统计、可复算工具及增量文档。历史 R01 的中景滑行、远区逻辑节流、ENG-12、RENDER-JITTER-01、猫用品及许可、OP-01..25 均保留。受测合法存档和通路未发现新增 P0 或当前阻断 P1，建议技术 PARTIAL 收口。停等总控外审与负责人，G33/G34、能效与美术建设均待另行授权。
+
+[独立证据索引](evidence/g32/independent/index.json) · [开发谱系与复算](evidence/g32/independent/development-audit.json) · [宿主预检与六档一致性](evidence/g32/independent/preflight.json)
+
+### 本机候选试玩
+
+在 `HS09-TE-G20` 使用新存档槽，按需要复制已核验的本地候选档到该槽后用 F9。以下是人工试玩入口，自动 QA 使用上面的受监督命令。
+
+```sh
+play_dir="$(mktemp -d /tmp/tidehaven-g32-play.XXXXXX)"
+bash tools/godot/ocean_energy_s1/run_fullstack.sh --slot "$play_dir/slot.json" --g31-home-life --g32-resident-life
+```

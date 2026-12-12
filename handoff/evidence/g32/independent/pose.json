@@ -1,0 +1,1372 @@
+{
+  "run": {
+    "checks": {
+      "airbornePosRefusesLocalRecovery": true,
+      "boundedFirstPhysics": true,
+      "boundedFisherSteps": true,
+      "catBowls": true,
+      "correctInput": true,
+      "diskUnchanged": true,
+      "fisherArrivedGrounded": true,
+      "fisherResumedOriginalLeg": true,
+      "furniture": true,
+      "inventory": true,
+      "p0_bay_fisher": true,
+      "p0_cafe_keeper": true,
+      "p0_grocery_keeper": true,
+      "priorFactsAndTasks": true,
+      "priorRelationships": true,
+      "state_bay_fisher": true,
+      "state_cafe_keeper": true,
+      "state_grocery_keeper": true,
+      "transport": true,
+      "trueF9Synchronous": true
+    },
+    "exitCode": 0,
+    "manifest": {
+      "adapter": "Apple M4 (Apple9)",
+      "architecture": "arm64",
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "restore",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+        "--g32-g31-fixture",
+        "<isolated-path>",
+        "--pose-input-sha",
+        "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73"
+      ],
+      "bike": true,
+      "bowls": 2,
+      "cameraPos": [
+        -5.04,
+        4.32,
+        -0.92
+      ],
+      "candidateOn": true,
+      "cap": 60,
+      "catClips": 51,
+      "catG30Active": true,
+      "cmdlineUserArgs": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "restore",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+        "--g32-g31-fixture",
+        "<isolated-path>",
+        "--pose-input-sha",
+        "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73"
+      ],
+      "core": true,
+      "currentWorld": "<null>",
+      "debugBuild": true,
+      "driver": "metal",
+      "energyOptEnabled": true,
+      "g12SpaceEnabled": true,
+      "g20Coast": true,
+      "g22Boating": true,
+      "g23R01": true,
+      "g23Town": true,
+      "g24CoastLife": true,
+      "g25SeaLife": true,
+      "g26ReefHabitat": true,
+      "g27Dive": true,
+      "g28Wreck": true,
+      "g29Bicycle": true,
+      "g30Cat": true,
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "lightingEnergyOptEnabled": true,
+      "maxFpsCap": 60,
+      "method": "forward_plus",
+      "model": "Mac16,13",
+      "os": "macOS",
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "pid": 63576,
+      "playerPos": [
+        -5.04,
+        2.68,
+        -0.92
+      ],
+      "productionSourceSha": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "quality": "medium",
+      "residentSchedule": true,
+      "scale": 0.769999980926514,
+      "scalingMode": 2,
+      "screenRefreshHz": 60.0,
+      "seaArtA01": true,
+      "seaArtA02": true,
+      "seaArtA03": true,
+      "sessionIsIsolated": true,
+      "sessionPath": "<isolated-path>",
+      "sourceSha": "a9b56ad231b8ae164268b98a3fd17de14af47e57",
+      "upsamplingEnabled": true,
+      "upsamplingScale": 0.77,
+      "version": "4.7.2-stable (official)",
+      "viewportScaling3dMode": 2,
+      "viewportScaling3dScale": 0.77,
+      "viewportSize": [
+        1920,
+        1080
+      ],
+      "vsync": 1,
+      "vsyncMode": 1,
+      "weather": "day",
+      "window": [
+        1920,
+        1080
+      ],
+      "world": "town",
+      "worldIdentity": {
+        "a02NodePresent": true,
+        "a03NodePresent": true,
+        "appCurrentWorld": "town",
+        "boatNodePresent": true,
+        "g20StreamPresent": true,
+        "g25NodePresent": true,
+        "g26NodePresent": true,
+        "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+        "oceanS2bPresent": true,
+        "reefWaterNodePresent": true,
+        "townNodePresent": true
+      }
+    },
+    "manifestErrors": [],
+    "mode": "restore",
+    "restoreEvidence": {
+      "actors": {
+        "bay_fisher": {
+          "disk": {
+            "activity": "work",
+            "at": [
+              -25.6713638305664,
+              7.8962082862854,
+              -187.120361328125
+            ],
+            "direction": -1.0,
+            "dwell": 0.0,
+            "phase": 2.0,
+            "point": "r01.marker",
+            "sheltering": false,
+            "target": 5.0,
+            "yaw": 1.97550189495087
+          },
+          "legacyCorrection": [
+            -25.6713638305664,
+            7.96086120605469,
+            -187.120361328125
+          ],
+          "legacyCorrectionDelta": [
+            0.0,
+            0.0646529197692871,
+            0.0
+          ],
+          "legacyLot": {
+            "halfSizeXZ": [
+              3.2,
+              2.25
+            ],
+            "id": "saltwind_tide_hall",
+            "insideInset": true,
+            "local": [
+              -0.120361328125,
+              0.000347137451171875,
+              1.67136383056641
+            ]
+          },
+          "p0": {
+            "at": [
+              -25.6713638305664,
+              7.8962082862854,
+              -187.120361328125
+            ],
+            "dwell": 0.0,
+            "goal": 5,
+            "local": [
+              -25.6713638305664,
+              7.8962082862854,
+              -187.120361328125
+            ],
+            "phase": 2,
+            "physicsFrame": 69,
+            "point": "r01.marker",
+            "state": "travel",
+            "target": 5,
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": 1.97550189495087
+          },
+          "p0Geometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -25.6713638305664,
+              7.89586114883423,
+              -187.120361328125
+            ],
+            "supportBody": "@StaticBody3D@632",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "p0HorizontalErrorM": 0.0,
+          "p0PhysicsFrame": 69,
+          "p0SavedHeightErrorM": 0.0,
+          "p0SupportGapM": 0.000347137451171875,
+          "p0YawErrorRad": 3.33066907387547e-15,
+          "postPhysics": [
+            {
+              "at": [
+                -25.6713638305664,
+                7.8962082862854,
+                -187.120361328125
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 5,
+              "local": [
+                -25.6713638305664,
+                7.8962082862854,
+                -187.120361328125
+              ],
+              "phase": 2,
+              "physicsFrame": 70,
+              "point": "r01.marker",
+              "previousPhysicsFrame": 69,
+              "slide": [
+                {
+                  "collider": "@StaticBody3D@632",
+                  "depth": 0.000956058502197266,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0,
+              "target": 5,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 1.97550189495087
+            },
+            {
+              "at": [
+                -25.6538238525391,
+                7.8962082862854,
+                -187.129257202148
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 5,
+              "local": [
+                -25.6538238525391,
+                7.8962082862854,
+                -187.129257202148
+              ],
+              "phase": 2,
+              "physicsFrame": 71,
+              "point": "r01.marker",
+              "previousPhysicsFrame": 70,
+              "slide": [
+                {
+                  "collider": "@StaticBody3D@632",
+                  "depth": 0.000128269195556641,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0196669120341539,
+              "target": 5,
+              "velocity": [
+                1.05242776870728,
+                0.0,
+                -0.533662438392639
+              ],
+              "yaw": 1.98303711414337
+            },
+            {
+              "at": [
+                -25.6362838745117,
+                7.8962082862854,
+                -187.138153076172
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 5,
+              "local": [
+                -25.6362838745117,
+                7.8962082862854,
+                -187.138153076172
+              ],
+              "phase": 2,
+              "physicsFrame": 72,
+              "point": "r01.marker",
+              "previousPhysicsFrame": 71,
+              "slide": [
+                {
+                  "collider": "@StaticBody3D@632",
+                  "depth": 0.000128269195556641,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0196669120341539,
+              "target": 5,
+              "velocity": [
+                1.05242824554443,
+                0.0,
+                -0.533661723136902
+              ],
+              "yaw": 1.98969316482544
+            },
+            {
+              "at": [
+                -25.6187438964844,
+                7.8962082862854,
+                -187.147048950195
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 5,
+              "local": [
+                -25.6187438964844,
+                7.8962082862854,
+                -187.147048950195
+              ],
+              "phase": 2,
+              "physicsFrame": 73,
+              "point": "r01.marker",
+              "previousPhysicsFrame": 72,
+              "slide": [
+                {
+                  "collider": "@StaticBody3D@632",
+                  "depth": 0.000128269195556641,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0196669120341539,
+              "target": 5,
+              "velocity": [
+                1.0524286031723,
+                0.0,
+                -0.53366094827652
+              ],
+              "yaw": 1.99557256698608
+            }
+          ],
+          "savedGeometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -25.6713638305664,
+              7.89586114883423,
+              -187.120361328125
+            ],
+            "supportBody": "@StaticBody3D@632",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "schedule": {
+            "dwell": 0.0,
+            "index": 5.0,
+            "phase": 2.0,
+            "point": "r01.marker"
+          }
+        },
+        "cafe_keeper": {
+          "disk": {
+            "activity": "work",
+            "at": [
+              -32.2191390991211,
+              6.77700614929199,
+              -223.732849121094
+            ],
+            "direction": 1.0,
+            "dwell": 9.20000000000067,
+            "phase": 0.0,
+            "point": "cafe.counter",
+            "sheltering": false,
+            "target": 0.0,
+            "yaw": 0.173736587166786
+          },
+          "legacyCorrection": [
+            -32.2191390991211,
+            6.77700614929199,
+            -223.732849121094
+          ],
+          "legacyCorrectionDelta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "legacyLot": {},
+          "p0": {
+            "at": [
+              -32.2191390991211,
+              6.77700614929199,
+              -223.732849121094
+            ],
+            "dwell": 9.20000000000067,
+            "goal": 0,
+            "local": [
+              -32.2191390991211,
+              6.77700614929199,
+              -223.732849121094
+            ],
+            "phase": 0,
+            "physicsFrame": 69,
+            "point": "cafe.counter",
+            "state": "work",
+            "target": 0,
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": 0.173736587166786
+          },
+          "p0Geometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -32.2191352844238,
+              6.77625036239624,
+              -223.732833862305
+            ],
+            "supportBody": "GroundFloorCollider",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "p0HorizontalErrorM": 0.0,
+          "p0PhysicsFrame": 69,
+          "p0SavedHeightErrorM": 1.77635683940025e-15,
+          "p0SupportGapM": 0.000755786895751953,
+          "p0YawErrorRad": 1.94289029309402e-16,
+          "postPhysics": [
+            {
+              "at": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "dwell": 9.20000000000067,
+              "floor": true,
+              "goal": 0,
+              "local": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "phase": 0,
+              "physicsFrame": 70,
+              "point": "cafe.counter",
+              "previousPhysicsFrame": 69,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 0.000163078308105469,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "work",
+              "stepXZ": 0.0,
+              "target": 0,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 0.173736587166786
+            },
+            {
+              "at": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "dwell": 9.183333333334,
+              "floor": true,
+              "goal": 0,
+              "local": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "phase": 0,
+              "physicsFrame": 71,
+              "point": "cafe.counter",
+              "previousPhysicsFrame": 70,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 7.53402709960938e-05,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "work",
+              "stepXZ": 0.0,
+              "target": 0,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 0.173736572265625
+            },
+            {
+              "at": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "dwell": 9.16666666666734,
+              "floor": true,
+              "goal": 0,
+              "local": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "phase": 0,
+              "physicsFrame": 72,
+              "point": "cafe.counter",
+              "previousPhysicsFrame": 71,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 7.53402709960938e-05,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "work",
+              "stepXZ": 0.0,
+              "target": 0,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 0.173736572265625
+            },
+            {
+              "at": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "dwell": 9.15000000000067,
+              "floor": true,
+              "goal": 0,
+              "local": [
+                -32.2191390991211,
+                6.77700614929199,
+                -223.732849121094
+              ],
+              "phase": 0,
+              "physicsFrame": 73,
+              "point": "cafe.counter",
+              "previousPhysicsFrame": 72,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 7.53402709960938e-05,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "work",
+              "stepXZ": 0.0,
+              "target": 0,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 0.173736572265625
+            }
+          ],
+          "savedGeometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -32.2191352844238,
+              6.77625036239624,
+              -223.732833862305
+            ],
+            "supportBody": "GroundFloorCollider",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "schedule": {
+            "dwell": 9.20000000000067,
+            "index": 0.0,
+            "phase": 0.0,
+            "point": "cafe.counter"
+          }
+        },
+        "grocery_keeper": {
+          "disk": {
+            "activity": "rest",
+            "at": [
+              -25.7815132141113,
+              6.92395067214966,
+              -218.060134887695
+            ],
+            "direction": -1.0,
+            "dwell": 0.0,
+            "phase": 1.0,
+            "point": "grocery.porch",
+            "sheltering": false,
+            "target": 3.0,
+            "yaw": -0.290073812007904
+          },
+          "legacyCorrection": [
+            -25.7815132141113,
+            6.92395067214966,
+            -218.060134887695
+          ],
+          "legacyCorrectionDelta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "legacyLot": {},
+          "p0": {
+            "at": [
+              -25.7815132141113,
+              6.92395067214966,
+              -218.060134887695
+            ],
+            "dwell": 0.0,
+            "goal": 3,
+            "local": [
+              -25.7815132141113,
+              6.92395067214966,
+              -218.060134887695
+            ],
+            "phase": 1,
+            "physicsFrame": 69,
+            "point": "grocery.porch",
+            "state": "travel",
+            "target": 3,
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": -0.290073812007904
+          },
+          "p0Geometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -25.7815132141113,
+              6.92354774475098,
+              -218.060134887695
+            ],
+            "supportBody": "GroundFloorCollider",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "p0HorizontalErrorM": 0.0,
+          "p0PhysicsFrame": 69,
+          "p0SavedHeightErrorM": 1.77635683940025e-15,
+          "p0SupportGapM": 0.000402927398681641,
+          "p0YawErrorRad": 5.55111512312578e-17,
+          "postPhysics": [
+            {
+              "at": [
+                -25.7815132141113,
+                6.92395067214966,
+                -218.060134887695
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 3,
+              "local": [
+                -25.7815132141113,
+                6.92395067214966,
+                -218.060134887695
+              ],
+              "phase": 1,
+              "physicsFrame": 70,
+              "point": "grocery.porch",
+              "previousPhysicsFrame": 69,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 0.000163078308105469,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0,
+              "target": 3,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": -0.290073812007904
+            },
+            {
+              "at": [
+                -25.7861061096191,
+                6.92395067214966,
+                -218.043075561523
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 3,
+              "local": [
+                -25.7861061096191,
+                6.92395067214966,
+                -218.043075561523
+              ],
+              "phase": 1,
+              "physicsFrame": 71,
+              "point": "grocery.porch",
+              "previousPhysicsFrame": 70,
+              "slide": [
+                {
+                  "collider": "GroundFloorCollider",
+                  "depth": 0.000121116638183594,
+                  "normal": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "state": "travel",
+              "stepXZ": 0.0176667850464582,
+              "target": 3,
+              "velocity": [
+                -0.275607824325562,
+                0.0,
+                1.02354300022125
+              ],
+              "yaw": -0.286918669939041
+            },
+            {
+              "at": [
+                -25.790699005127,
+                6.92395067214966,
+                -218.026016235352
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 3,
+              "local": [
+                -25.790699005127,
+                6.92395067214966,
+                -218.026016235352
+              ],
+              "phase": 1,
+              "physicsFrame": 72,
+              "point": "grocery.porch",
+              "previousPhysicsFrame": 71,
+              "slide": [],
+              "state": "travel",
+              "stepXZ": 0.0176667850464582,
+              "target": 3,
+              "velocity": [
+                -0.275608390569687,
+                0.0,
+                1.02354288101196
+              ],
+              "yaw": -0.284131675958633
+            },
+            {
+              "at": [
+                -25.7952919006348,
+                6.91968297958374,
+                -218.00895690918
+              ],
+              "dwell": 0.0,
+              "floor": true,
+              "goal": 3,
+              "local": [
+                -25.7952919006348,
+                6.91968297958374,
+                -218.00895690918
+              ],
+              "phase": 1,
+              "physicsFrame": 73,
+              "point": "grocery.porch",
+              "previousPhysicsFrame": 72,
+              "slide": [],
+              "state": "travel",
+              "stepXZ": 0.0176667850464582,
+              "target": 3,
+              "velocity": [
+                -0.275608986616135,
+                0.0,
+                1.02354276180267
+              ],
+              "yaw": -0.28166988492012
+            }
+          ],
+          "savedGeometry": {
+            "capsuleOverlaps": [],
+            "supportAt": [
+              -25.7815132141113,
+              6.92354774475098,
+              -218.060134887695
+            ],
+            "supportBody": "GroundFloorCollider",
+            "supportNormal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "supported": true,
+            "unoccupied": true
+          },
+          "schedule": {
+            "dwell": 0.0,
+            "index": 3.0,
+            "phase": 1.0,
+            "point": "grocery.porch"
+          }
+        }
+      },
+      "fisherWalk": {
+        "samples": [
+          {
+            "actor": {
+              "at": [
+                -25.4433441162109,
+                7.8962082862854,
+                -187.23600769043
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -25.4433441162109,
+                7.8962082862854,
+                -187.23600769043
+              ],
+              "phase": 2,
+              "physicsFrame": 82,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05243289470673,
+                0.0,
+                -0.533652484416962
+              ],
+              "yaw": 2.02720928192139
+            },
+            "dt": 0.123,
+            "goalGapM": 1.9546560049057,
+            "grounded": true,
+            "stepM": 0.196669116616249
+          },
+          {
+            "actor": {
+              "at": [
+                -25.2679443359375,
+                7.8962082862854,
+                -187.324966430664
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -25.2679443359375,
+                7.8962082862854,
+                -187.324966430664
+              ],
+              "phase": 2,
+              "physicsFrame": 92,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05243813991547,
+                0.0,
+                -0.533642172813416
+              ],
+              "yaw": 2.03635334968567
+            },
+            "dt": 0.195,
+            "goalGapM": 1.75798678398132,
+            "grounded": true,
+            "stepM": 0.196669116616249
+          },
+          {
+            "actor": {
+              "at": [
+                -25.0750045776367,
+                7.8962082862854,
+                -187.422821044922
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -25.0750045776367,
+                7.8962082862854,
+                -187.422821044922
+              ],
+              "phase": 2,
+              "physicsFrame": 103,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05244541168213,
+                0.0,
+                -0.533627808094025
+              ],
+              "yaw": 2.03911447525024
+            },
+            "dt": 0.169,
+            "goalGapM": 1.54165077209473,
+            "grounded": true,
+            "stepM": 0.216336026787758
+          },
+          {
+            "actor": {
+              "at": [
+                -24.8820648193359,
+                7.8962082862854,
+                -187.52067565918
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -24.8820648193359,
+                7.8962082862854,
+                -187.52067565918
+              ],
+              "phase": 2,
+              "physicsFrame": 114,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05245506763458,
+                0.0,
+                -0.533608794212341
+              ],
+              "yaw": 2.03980731964111
+            },
+            "dt": 0.196,
+            "goalGapM": 1.32531476020813,
+            "grounded": true,
+            "stepM": 0.216336026787758
+          },
+          {
+            "actor": {
+              "at": [
+                -24.6891040802002,
+                7.8962082862854,
+                -187.618530273438
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -24.6891040802002,
+                7.8962082862854,
+                -187.618530273438
+              ],
+              "phase": 2,
+              "physicsFrame": 125,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05246424674988,
+                0.0,
+                -0.533590614795685
+              ],
+              "yaw": 2.03997159004211
+            },
+            "dt": 0.169,
+            "goalGapM": 1.10896003246307,
+            "grounded": true,
+            "stepM": 0.216354742646217
+          },
+          {
+            "actor": {
+              "at": [
+                -24.4961433410645,
+                7.8962082862854,
+                -187.716384887695
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -24.4961433410645,
+                7.8962082862854,
+                -187.716384887695
+              ],
+              "phase": 2,
+              "physicsFrame": 136,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05247735977173,
+                0.0,
+                -0.533564686775208
+              ],
+              "yaw": 2.03999757766724
+            },
+            "dt": 0.183,
+            "goalGapM": 0.892605304718018,
+            "grounded": true,
+            "stepM": 0.216354742646217
+          },
+          {
+            "actor": {
+              "at": [
+                -24.3031826019287,
+                7.8962082862854,
+                -187.814239501953
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -24.3031826019287,
+                7.8962082862854,
+                -187.814239501953
+              ],
+              "phase": 2,
+              "physicsFrame": 147,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05249869823456,
+                0.0,
+                -0.53352278470993
+              ],
+              "yaw": 2.03997921943665
+            },
+            "dt": 0.184,
+            "goalGapM": 0.676250576972961,
+            "grounded": true,
+            "stepM": 0.216354742646217
+          },
+          {
+            "actor": {
+              "at": [
+                -24.110221862793,
+                7.8962082862854,
+                -187.912094116211
+              ],
+              "dwell": 0.0,
+              "goal": 5,
+              "local": [
+                -24.110221862793,
+                7.8962082862854,
+                -187.912094116211
+              ],
+              "phase": 2,
+              "physicsFrame": 158,
+              "point": "r01.marker",
+              "state": "travel",
+              "target": 5,
+              "velocity": [
+                1.05253899097443,
+                0.0,
+                -0.533442974090576
+              ],
+              "yaw": 2.03992915153503
+            },
+            "dt": 0.183,
+            "goalGapM": 0.459895819425583,
+            "grounded": true,
+            "stepM": 0.216354742646217
+          },
+          {
+            "actor": {
+              "at": [
+                -23.9698791503906,
+                7.8962082862854,
+                -187.983261108398
+              ],
+              "dwell": 44.9666666666667,
+              "goal": 5,
+              "local": [
+                -23.9698791503906,
+                7.8962082862854,
+                -187.983261108398
+              ],
+              "phase": 2,
+              "physicsFrame": 169,
+              "point": "r01.marker",
+              "state": "work",
+              "target": 5,
+              "velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw": 1.93661904335022
+            },
+            "dt": 0.183,
+            "goalGapM": 0.302540123462677,
+            "grounded": true,
+            "stepM": 0.157355710864067
+          }
+        ],
+        "startGapM": 2.1513249874115,
+        "targetAt": [
+          -23.7000007629395,
+          7.95586109161377,
+          -188.119995117188
+        ]
+      },
+      "inputSha256": "b9b2340b2db247711899060bd745cea192e17d6d2595ce2bd3a710eb88abed73",
+      "physicsFrameAtInput": 69,
+      "physicsTPS": 60,
+      "restoreCallAndSolverTrace": [],
+      "syncF9Usec": 5822,
+      "unsupportedProbe": {
+        "accepted": false,
+        "at": [
+          -23.9698791503906,
+          11.8962078094482,
+          -187.983261108398
+        ],
+        "label": "read-only unsupported candidate, 4 m above actor"
+      }
+    },
+    "scene": "g32_resident_life",
+    "stop": "",
+    "windows": []
+  },
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 63576,
+    "thermalAbortTriggered": null,
+    "sampleCount": 3,
+    "samples": [
+      {
+        "tSec": 0.042,
+        "unixSec": 1797077502.371,
+        "phase": "init",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00549,
+        "readWallSec": 0.042,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 4.5,
+        "deviceGpuBusy": {
+          "devicePct": 47,
+          "rendererPct": 46,
+          "tilerPct": 47
+        },
+        "systemPowerInApiW": 21.937,
+        "systemLoadApiW": 21.937,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.051,
+        "unixSec": 1797077507.38,
+        "phase": "cold_start",
+        "elapsedSinceSampleSec": 5.009,
+        "observerCpuSec": 0.01131,
+        "readWallSec": 0.046,
+        "godotCpuPct": 71.0,
+        "godotRssMiB": 519.7,
+        "deviceGpuBusy": {
+          "devicePct": 33,
+          "rendererPct": 28,
+          "tilerPct": 29
+        },
+        "systemPowerInApiW": 21.937,
+        "systemLoadApiW": 21.937,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 10.061,
+        "unixSec": 1797077512.39,
+        "phase": "r01e_f9",
+        "elapsedSinceSampleSec": 5.01,
+        "observerCpuSec": 0.01783,
+        "readWallSec": 0.051,
+        "godotCpuPct": 57.4,
+        "godotRssMiB": 962.1,
+        "deviceGpuBusy": {
+          "devicePct": 86,
+          "rendererPct": 85,
+          "tilerPct": 85
+        },
+        "systemPowerInApiW": 21.937,
+        "systemLoadApiW": 21.937,
+        "batteryPowerSignedApiW": 0.0,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.0,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 63576,
+    "gameBirth": "Sat Dec 12 20:11:42 2026",
+    "gameExit": 0,
+    "loggerPid": 63578,
+    "loggerExit": -15,
+    "stop": null
+  }
+}

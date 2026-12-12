@@ -1,0 +1,1269 @@
+{
+  "run": {
+    "checks": {
+      "allFarReached": true,
+      "farToMidPhysics": true,
+      "midToNearAnimated": true,
+      "residentMotionAfterReturn": false,
+      "roadBack": true,
+      "roadOutbound": true
+    },
+    "exitCode": 1,
+    "fixtureRelocations": [
+      {
+        "label": "district start; walked road based on G29 commute",
+        "position": [
+          -28.0,
+          7.4580454826355,
+          -205.0
+        ]
+      }
+    ],
+    "manifest": {
+      "adapter": "Apple M4 (Apple9)",
+      "architecture": "arm64",
+      "argv": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "tiers",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4"
+      ],
+      "bike": true,
+      "bowls": 2,
+      "cameraPos": [
+        -5.04,
+        4.32,
+        -0.92
+      ],
+      "candidateOn": true,
+      "cap": 60,
+      "catClips": 51,
+      "catG30Active": true,
+      "cmdlineUserArgs": [
+        "--world",
+        "town",
+        "--quality",
+        "medium",
+        "--upsampling",
+        "fsr2-77",
+        "--g12-space",
+        "--g20-coast",
+        "--g22-boating",
+        "--g23-town",
+        "--g23-r01",
+        "--g24-coast-life",
+        "--g25-sea-life",
+        "--g26-reef-habitat",
+        "--g27-dive-experience",
+        "--g28-wreck-interior",
+        "--sea-art-a01",
+        "--sea-art-a02",
+        "--sea-art-a03",
+        "--g29-bicycle-transit",
+        "--g30-cat-companion",
+        "--core-01",
+        "--g10-qa-slot",
+        "<isolated-path>",
+        "--g31-home-life",
+        "--g32-resident-life",
+        "--g32-check",
+        "tiers",
+        "--g32-source",
+        "bda9662e323b0d08b3d926436147e8f6b273bdf4"
+      ],
+      "core": true,
+      "currentWorld": "<null>",
+      "debugBuild": true,
+      "driver": "metal",
+      "energyOptEnabled": true,
+      "g12SpaceEnabled": true,
+      "g20Coast": true,
+      "g22Boating": true,
+      "g23R01": true,
+      "g23Town": true,
+      "g24CoastLife": true,
+      "g25SeaLife": true,
+      "g26ReefHabitat": true,
+      "g27Dive": true,
+      "g28Wreck": true,
+      "g29Bicycle": true,
+      "g30Cat": true,
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "lightingEnergyOptEnabled": true,
+      "maxFpsCap": 60,
+      "method": "forward_plus",
+      "model": "Mac16,13",
+      "os": "macOS",
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "pid": 64516,
+      "playerPos": [
+        -5.04,
+        2.68,
+        -0.92
+      ],
+      "productionSourceSha": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+      "quality": "medium",
+      "residentSchedule": true,
+      "scale": 0.769999980926514,
+      "scalingMode": 2,
+      "screenRefreshHz": 60.0,
+      "seaArtA01": true,
+      "seaArtA02": true,
+      "seaArtA03": true,
+      "sessionIsIsolated": true,
+      "sessionPath": "<isolated-path>",
+      "sourceSha": "a9b56ad231b8ae164268b98a3fd17de14af47e57",
+      "upsamplingEnabled": true,
+      "upsamplingScale": 0.77,
+      "version": "4.7.2-stable (official)",
+      "viewportScaling3dMode": 2,
+      "viewportScaling3dScale": 0.77,
+      "viewportSize": [
+        1920,
+        1080
+      ],
+      "vsync": 1,
+      "vsyncMode": 1,
+      "weather": "day",
+      "window": [
+        1920,
+        1080
+      ],
+      "world": "town",
+      "worldIdentity": {
+        "a02NodePresent": true,
+        "a03NodePresent": true,
+        "appCurrentWorld": "town",
+        "boatNodePresent": true,
+        "g20StreamPresent": true,
+        "g25NodePresent": true,
+        "g26NodePresent": true,
+        "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+        "oceanS2bPresent": true,
+        "reefWaterNodePresent": true,
+        "townNodePresent": true
+      }
+    },
+    "manifestErrors": [],
+    "mode": "tiers",
+    "scene": "g32_resident_life",
+    "stop": "",
+    "tierRoad": {
+      "nearAfter": {
+        "counts": {
+          "animationPaused": 6,
+          "far": 6,
+          "logicTicks": 4086,
+          "mid": 6,
+          "near": 6,
+          "physicsOff": 6,
+          "physicsOn": 6,
+          "resumes": 6,
+          "transitions": 18
+        },
+        "resolved": {
+          "bay_fisher": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          },
+          "cafe_keeper": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          },
+          "grocery_keeper": {
+            "complete": true,
+            "matched": 3,
+            "points": 3,
+            "resolved": 6
+          }
+        },
+        "tiers": {
+          "bay_fisher": {
+            "activity": "work",
+            "animationSpeed": 1.0,
+            "arrivals": 0,
+            "clip": "Idle",
+            "dwell": 201.1,
+            "grounded": true,
+            "meters": 0.0,
+            "phase": 2,
+            "physics": true,
+            "point": "r01.marker",
+            "pos": [
+              -23.7,
+              7.9,
+              -188.12
+            ],
+            "resumePhase": 0,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 5,
+            "shelterLegs": 0,
+            "sheltering": false,
+            "state": "work",
+            "target": 5,
+            "tier": "near",
+            "walkGoal": 5
+          },
+          "cafe_keeper": {
+            "activity": "work",
+            "animationSpeed": 1.0,
+            "arrivals": 0,
+            "clip": "Think",
+            "dwell": 0.77,
+            "grounded": true,
+            "meters": 0.0,
+            "phase": 0,
+            "physics": true,
+            "point": "cafe.counter",
+            "pos": [
+              -32.38,
+              6.78,
+              -223.76
+            ],
+            "resumePhase": 0,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 0,
+            "shelterLegs": 0,
+            "sheltering": false,
+            "state": "work",
+            "target": 0,
+            "tier": "near",
+            "walkGoal": 0
+          },
+          "grocery_keeper": {
+            "activity": "work",
+            "animationSpeed": 1.0,
+            "arrivals": 0,
+            "clip": "Idle",
+            "dwell": 4.05,
+            "grounded": true,
+            "meters": 0.24,
+            "phase": 0,
+            "physics": true,
+            "point": "grocery.counter",
+            "pos": [
+              -24.04,
+              6.92,
+              -219.52
+            ],
+            "resumePhase": 0,
+            "schedule": true,
+            "shelterArrived": false,
+            "shelterIndex": 0,
+            "shelterLegs": 0,
+            "sheltering": false,
+            "state": "work",
+            "target": 0,
+            "tier": "near",
+            "walkGoal": 0
+          }
+        }
+      },
+      "stops": [
+        {
+          "at": [
+            -29.7,
+            8.16,
+            -198.06
+          ],
+          "point": [
+            -29.7999992370605,
+            -197.600006103516
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.58,
+            8.3,
+            -187.42
+          ],
+          "point": [
+            -30.6000003814697,
+            -187.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -29.66,
+            8.16,
+            -183.22
+          ],
+          "point": [
+            -29.5499992370605,
+            -182.800003051758
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -29.96,
+            8.06,
+            -178.5
+          ],
+          "point": [
+            -30.0,
+            -178.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.58,
+            7.9,
+            -171.94
+          ],
+          "point": [
+            -30.6499996185303,
+            -171.5
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.06,
+            8.14,
+            -165.42
+          ],
+          "point": [
+            -30.0,
+            -165.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -31.12,
+            8.86,
+            -156.48
+          ],
+          "point": [
+            -31.2000007629395,
+            -156.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -34.34,
+            9.62,
+            -145.46
+          ],
+          "point": [
+            -34.5,
+            -145.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -37.02,
+            10.12,
+            -133.44
+          ],
+          "point": [
+            -37.0999984741211,
+            -133.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -37.64,
+            10.0,
+            -121.48
+          ],
+          "point": [
+            -37.7000007629395,
+            -121.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -37.14,
+            10.12,
+            -132.58
+          ],
+          "point": [
+            -37.0999984741211,
+            -133.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -34.62,
+            9.68,
+            -144.56
+          ],
+          "point": [
+            -34.5,
+            -145.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -31.34,
+            8.86,
+            -155.58
+          ],
+          "point": [
+            -31.2000007629395,
+            -156.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.04,
+            8.18,
+            -164.54
+          ],
+          "point": [
+            -30.0,
+            -165.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.6,
+            7.9,
+            -171.1
+          ],
+          "point": [
+            -30.6499996185303,
+            -171.5
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.06,
+            8.06,
+            -177.52
+          ],
+          "point": [
+            -30.0,
+            -178.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -29.58,
+            8.1,
+            -182.34
+          ],
+          "point": [
+            -29.5499992370605,
+            -182.800003051758
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -30.48,
+            8.28,
+            -186.52
+          ],
+          "point": [
+            -30.6000003814697,
+            -187.0
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -29.84,
+            8.16,
+            -197.2
+          ],
+          "point": [
+            -29.7999992370605,
+            -197.600006103516
+          ],
+          "reached": true
+        },
+        {
+          "at": [
+            -28.12,
+            7.7,
+            -204.54
+          ],
+          "point": [
+            -28.0,
+            -205.0
+          ],
+          "reached": true
+        }
+      ],
+      "transitions": [
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 30.0809478759766,
+          "elapsedS": 0.016,
+          "from": "near",
+          "id": "cafe_keeper",
+          "physics": true,
+          "pos": [
+            -32.38,
+            6.78,
+            -223.76
+          ],
+          "stepM": 0.0,
+          "tMs": 12865,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 30.050386428833,
+          "elapsedS": 0.017,
+          "from": "near",
+          "id": "grocery_keeper",
+          "physics": true,
+          "pos": [
+            -24.04,
+            6.92,
+            -219.52
+          ],
+          "stepM": 0.0,
+          "tMs": 14116,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 60.0809288024902,
+          "elapsedS": 0.015,
+          "from": "mid",
+          "id": "cafe_keeper",
+          "physics": false,
+          "pos": [
+            -32.38,
+            6.78,
+            -223.76
+          ],
+          "stepM": 0.0,
+          "tMs": 24765,
+          "to": "far"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 60.0760917663574,
+          "elapsedS": 0.014,
+          "from": "mid",
+          "id": "grocery_keeper",
+          "physics": false,
+          "pos": [
+            -24.04,
+            6.92,
+            -219.52
+          ],
+          "stepM": 0.0,
+          "tMs": 26132,
+          "to": "far"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 30.0608234405518,
+          "elapsedS": 0.018,
+          "from": "near",
+          "id": "bay_fisher",
+          "physics": true,
+          "pos": [
+            -23.7,
+            7.9,
+            -188.12
+          ],
+          "stepM": 0.0,
+          "tMs": 26450,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 60.0654602050781,
+          "elapsedS": 0.017,
+          "from": "mid",
+          "id": "bay_fisher",
+          "physics": false,
+          "pos": [
+            -23.7,
+            7.9,
+            -188.12
+          ],
+          "stepM": 0.0,
+          "tMs": 37616,
+          "to": "far"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 53.943244934082,
+          "elapsedS": 0.017,
+          "from": "far",
+          "id": "bay_fisher",
+          "physics": true,
+          "pos": [
+            -23.7,
+            7.9,
+            -188.12
+          ],
+          "stepM": 0.0,
+          "tMs": 46516,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 1.0,
+          "distanceToCamera": 25.9405002593994,
+          "elapsedS": 0.016,
+          "from": "mid",
+          "id": "bay_fisher",
+          "physics": true,
+          "pos": [
+            -23.7,
+            7.9,
+            -188.12
+          ],
+          "stepM": 0.0,
+          "tMs": 56633,
+          "to": "near"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 53.9198837280273,
+          "elapsedS": 0.018,
+          "from": "far",
+          "id": "grocery_keeper",
+          "physics": true,
+          "pos": [
+            -24.04,
+            6.92,
+            -219.52
+          ],
+          "stepM": 0.0,
+          "tMs": 57983,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 0.0,
+          "distanceToCamera": 53.9233016967773,
+          "elapsedS": 0.018,
+          "from": "far",
+          "id": "cafe_keeper",
+          "physics": true,
+          "pos": [
+            -32.38,
+            6.78,
+            -223.76
+          ],
+          "stepM": 0.0,
+          "tMs": 59335,
+          "to": "mid"
+        },
+        {
+          "animationSpeed": 1.0,
+          "distanceToCamera": 25.9092388153076,
+          "elapsedS": 0.016,
+          "from": "mid",
+          "id": "grocery_keeper",
+          "physics": true,
+          "pos": [
+            -24.04,
+            6.92,
+            -219.52
+          ],
+          "stepM": 0.0,
+          "tMs": 68916,
+          "to": "near"
+        },
+        {
+          "animationSpeed": 1.0,
+          "distanceToCamera": 25.9435653686523,
+          "elapsedS": 0.019,
+          "from": "mid",
+          "id": "cafe_keeper",
+          "physics": true,
+          "pos": [
+            -32.38,
+            6.78,
+            -223.76
+          ],
+          "stepM": 0.0,
+          "tMs": 70451,
+          "to": "near"
+        }
+      ]
+    },
+    "windows": []
+  },
+  "host": {
+    "schemaVersion": "v2",
+    "intervalSec": 5.0,
+    "pid": 64516,
+    "thermalAbortTriggered": null,
+    "sampleCount": 16,
+    "samples": [
+      {
+        "tSec": 0.043,
+        "unixSec": 1797077622.722,
+        "phase": "init",
+        "elapsedSinceSampleSec": null,
+        "observerCpuSec": 0.00526,
+        "readWallSec": 0.043,
+        "godotCpuPct": 0.0,
+        "godotRssMiB": 35.6,
+        "deviceGpuBusy": {
+          "devicePct": 57,
+          "rendererPct": 56,
+          "tilerPct": 57
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 5.043,
+        "unixSec": 1797077627.722,
+        "phase": "cold_start",
+        "elapsedSinceSampleSec": 5.0,
+        "observerCpuSec": 0.00953,
+        "readWallSec": 0.038,
+        "godotCpuPct": 47.7,
+        "godotRssMiB": 661.6,
+        "deviceGpuBusy": {
+          "devicePct": 38,
+          "rendererPct": 30,
+          "tilerPct": 30
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 10.062,
+        "unixSec": 1797077632.741,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.019,
+        "observerCpuSec": 0.01755,
+        "readWallSec": 0.052,
+        "godotCpuPct": 68.9,
+        "godotRssMiB": 891.2,
+        "deviceGpuBusy": {
+          "devicePct": 90,
+          "rendererPct": 89,
+          "tilerPct": 89
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 15.075,
+        "unixSec": 1797077637.754,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.013,
+        "observerCpuSec": 0.02471,
+        "readWallSec": 0.06,
+        "godotCpuPct": 54.7,
+        "godotRssMiB": 874.2,
+        "deviceGpuBusy": {
+          "devicePct": 94,
+          "rendererPct": 93,
+          "tilerPct": 93
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 20.078,
+        "unixSec": 1797077642.757,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.003,
+        "observerCpuSec": 0.03235,
+        "readWallSec": 0.058,
+        "godotCpuPct": 50.3,
+        "godotRssMiB": 879.4,
+        "deviceGpuBusy": {
+          "devicePct": 95,
+          "rendererPct": 94,
+          "tilerPct": 94
+        },
+        "systemPowerInApiW": 31.626,
+        "systemLoadApiW": 32.412,
+        "batteryPowerSignedApiW": -0.786,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 0.786,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 25.078,
+        "unixSec": 1797077647.757,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.0,
+        "observerCpuSec": 0.03927,
+        "readWallSec": 0.053,
+        "godotCpuPct": 49.5,
+        "godotRssMiB": 851.8,
+        "deviceGpuBusy": {
+          "devicePct": 95,
+          "rendererPct": 95,
+          "tilerPct": 95
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 30.079,
+        "unixSec": 1797077652.757,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.001,
+        "observerCpuSec": 0.04612,
+        "readWallSec": 0.048,
+        "godotCpuPct": 65.9,
+        "godotRssMiB": 854.2,
+        "deviceGpuBusy": {
+          "devicePct": 97,
+          "rendererPct": 97,
+          "tilerPct": 97
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 35.095,
+        "unixSec": 1797077657.774,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.016,
+        "observerCpuSec": 0.05419,
+        "readWallSec": 0.059,
+        "godotCpuPct": 51.5,
+        "godotRssMiB": 854.2,
+        "deviceGpuBusy": {
+          "devicePct": 96,
+          "rendererPct": 96,
+          "tilerPct": 96
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 40.109,
+        "unixSec": 1797077662.788,
+        "phase": "tier_road_outbound",
+        "elapsedSinceSampleSec": 5.014,
+        "observerCpuSec": 0.06386,
+        "readWallSec": 0.069,
+        "godotCpuPct": 41.9,
+        "godotRssMiB": 665.2,
+        "deviceGpuBusy": {
+          "devicePct": 96,
+          "rendererPct": 96,
+          "tilerPct": 96
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 45.114,
+        "unixSec": 1797077667.793,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 5.005,
+        "observerCpuSec": 0.07249,
+        "readWallSec": 0.068,
+        "godotCpuPct": 59.1,
+        "godotRssMiB": 560.9,
+        "deviceGpuBusy": {
+          "devicePct": 90,
+          "rendererPct": 90,
+          "tilerPct": 90
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 50.113,
+        "unixSec": 1797077672.792,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 4.999,
+        "observerCpuSec": 0.08056,
+        "readWallSec": 0.063,
+        "godotCpuPct": 51.6,
+        "godotRssMiB": 561.2,
+        "deviceGpuBusy": {
+          "devicePct": 89,
+          "rendererPct": 89,
+          "tilerPct": 89
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 55.111,
+        "unixSec": 1797077677.789,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 4.998,
+        "observerCpuSec": 0.08833,
+        "readWallSec": 0.059,
+        "godotCpuPct": 49.7,
+        "godotRssMiB": 561.9,
+        "deviceGpuBusy": {
+          "devicePct": 88,
+          "rendererPct": 87,
+          "tilerPct": 87
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 60.116,
+        "unixSec": 1797077682.795,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 5.005,
+        "observerCpuSec": 0.09623,
+        "readWallSec": 0.059,
+        "godotCpuPct": 53.8,
+        "godotRssMiB": 562.8,
+        "deviceGpuBusy": {
+          "devicePct": 86,
+          "rendererPct": 85,
+          "tilerPct": 86
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 65.126,
+        "unixSec": 1797077687.805,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 5.01,
+        "observerCpuSec": 0.10421,
+        "readWallSec": 0.064,
+        "godotCpuPct": 51.1,
+        "godotRssMiB": 549.0,
+        "deviceGpuBusy": {
+          "devicePct": 88,
+          "rendererPct": 87,
+          "tilerPct": 87
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 70.126,
+        "unixSec": 1797077692.805,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 5.0,
+        "observerCpuSec": 0.11137,
+        "readWallSec": 0.059,
+        "godotCpuPct": 49.4,
+        "godotRssMiB": 549.7,
+        "deviceGpuBusy": {
+          "devicePct": 86,
+          "rendererPct": 86,
+          "tilerPct": 86
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      {
+        "tSec": 75.132,
+        "unixSec": 1797077697.811,
+        "phase": "tier_road_return",
+        "elapsedSinceSampleSec": 5.006,
+        "observerCpuSec": 0.11886,
+        "readWallSec": 0.06,
+        "godotCpuPct": 54.9,
+        "godotRssMiB": 549.7,
+        "deviceGpuBusy": {
+          "devicePct": 83,
+          "rendererPct": 83,
+          "tilerPct": 83
+        },
+        "systemPowerInApiW": 34.031,
+        "systemLoadApiW": 39.26,
+        "batteryPowerSignedApiW": -5.229,
+        "batteryChargeApiW": 0.0,
+        "batteryDischargeApiW": 5.229,
+        "externalConnected": true,
+        "isCharging": false,
+        "fullyCharged": true,
+        "batteryCapacityPct": 100,
+        "batteryCapacityRaw": 100,
+        "batteryMaxCapacityRaw": 100,
+        "powerMode": "AC_FULL",
+        "outliersFiltered": [],
+        "thermalStateRaw": 0,
+        "thermalState": "nominal",
+        "pmsetThermWarn": false,
+        "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    ],
+    "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+  },
+  "supervisor": {
+    "gamePid": 64516,
+    "gameBirth": "Sat Dec 12 20:13:42 2026",
+    "gameExit": 1,
+    "loggerPid": 64518,
+    "loggerExit": -15,
+    "stop": null
+  }
+}

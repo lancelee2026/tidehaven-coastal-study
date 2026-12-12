@@ -3702,5 +3702,38 @@
     "allThreeActorsZeroP0HorizontalError": true,
     "realSaveFingerprintsUnchanged": true,
     "evidence": "handoff/evidence/g32/r01/pose_closure_e2/index.json"
+  },
+  "teG32IndependentQA": {
+    "gates": {
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+    "developmentAndRuntimeHead": "a9b56ad231b8ae164268b98a3fd17de14af47e57",
+    "developmentPublic": "ff5844bd733e3dad0648f09d62ba63b949f8ef6d",
+    "godotDiffLines": 0,
+    "evidence": "handoff/evidence/g32/independent/index.json",
+    "launches": 8,
+    "launchLimit": 8,
+    "slices": {
+      "QA-0": "PASS_SCOPED",
+      "QA-A": "PARTIAL",
+      "QA-B": "PARTIAL",
+      "QA-C": "PASS_SCOPED_DEGRADATION_NOTICE_PARTIAL",
+      "QA-D": "PARTIAL"
+    },
+    "workspace": {
+      "registeredWorktrees": 3,
+      "newWorktrees": 0,
+      "freeDiskGiB": 45,
+      "sixSavePathsUnchanged": true
+    },
+    "recommendation": "TECHNICAL_PARTIAL_PENDING_EXTERNAL_REVIEW"
   }
 }

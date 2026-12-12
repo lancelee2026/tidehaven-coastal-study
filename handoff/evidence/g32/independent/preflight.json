@@ -1,0 +1,129 @@
+{
+  "report": {
+    "host": {
+      "schemaVersion": "v2",
+      "intervalSec": 5.0,
+      "pid": 63404,
+      "thermalAbortTriggered": null,
+      "sampleCount": 3,
+      "samples": [
+        {
+          "tSec": 0.048,
+          "unixSec": 1797077471.641,
+          "phase": "preflight",
+          "elapsedSinceSampleSec": null,
+          "observerCpuSec": 0.00486,
+          "readWallSec": 0.048,
+          "godotCpuPct": 0.0,
+          "godotRssMiB": 14.7,
+          "deviceGpuBusy": {
+            "devicePct": 40,
+            "rendererPct": 40,
+            "tilerPct": 40
+          },
+          "systemPowerInApiW": 21.937,
+          "systemLoadApiW": 21.937,
+          "batteryPowerSignedApiW": 0.0,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 0.0,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 5.079,
+          "unixSec": 1797077476.672,
+          "phase": "preflight",
+          "elapsedSinceSampleSec": 5.031,
+          "observerCpuSec": 0.01571,
+          "readWallSec": 0.073,
+          "godotCpuPct": 0.0,
+          "godotRssMiB": 14.7,
+          "deviceGpuBusy": {
+            "devicePct": 47,
+            "rendererPct": 46,
+            "tilerPct": 47
+          },
+          "systemPowerInApiW": 21.937,
+          "systemLoadApiW": 21.937,
+          "batteryPowerSignedApiW": 0.0,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 0.0,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 10.083,
+          "unixSec": 1797077481.677,
+          "phase": "preflight",
+          "elapsedSinceSampleSec": 5.004,
+          "observerCpuSec": 0.02695,
+          "readWallSec": 0.073,
+          "godotCpuPct": 0.0,
+          "godotRssMiB": 14.7,
+          "deviceGpuBusy": {
+            "devicePct": 45,
+            "rendererPct": 44,
+            "tilerPct": 45
+          },
+          "systemPowerInApiW": 21.937,
+          "systemLoadApiW": 21.937,
+          "batteryPowerSignedApiW": 0.0,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 0.0,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      ],
+      "note": "AppleSmartBattery system API readings, in W, not wall power or game-exclusive power. Signed battery power is retained. Host CPU % is process CPU as reported by ps; RSS in MiB."
+    },
+    "supervisor": {
+      "gamePid": 63404,
+      "gameBirth": "Sat Dec 12 20:11:11 2026",
+      "gameExit": 0,
+      "loggerPid": 63406,
+      "loggerExit": -15,
+      "stop": null
+    }
+  },
+  "sixSaveNamesUnchanged": true,
+  "activeProjectSaveFingerprints": {
+    "tidehaven_save_v2.json": [
+      "2ee30d2dcfef6fd9bedca6d0e3f8fd20133771f1485a4c4bd385f69ca967e78a"
+    ],
+    "tidehaven_save_v2.json.bak": [],
+    "tidehaven_g31_candidate_save.json": [],
+    "tidehaven_g31_candidate_save.json.bak": [],
+    "tidehaven_g32_candidate_save.json": [],
+    "tidehaven_g32_candidate_save.json.bak": []
+  }
+}
