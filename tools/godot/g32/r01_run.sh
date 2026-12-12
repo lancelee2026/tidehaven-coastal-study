@@ -19,9 +19,11 @@ CANDIDATES="on"
 FIXTURE=""
 SOURCE="2766cd86d328fb7c8b44feb95f26f3c1e0b671d7"
 EXTRA=()
+RUNNER="life_runner.gd"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --on|--g32-off|--both-off) CANDIDATES="${1#--}"; shift ;;
+    --pose-closure) RUNNER="pose_closure.gd"; shift ;;
     --source) SOURCE="$2"; shift 2 ;;
     --fixture) FIXTURE="$2"; shift 2 ;;
     --) shift; EXTRA+=("$@"); break ;;
@@ -63,13 +65,13 @@ SLOT="$RUN_DIR/slot.json"
   printf 'mode=%s candidates=%s\n' "$MODE" "$CANDIDATES"
   printf 'source=%s runtime_head=%s started=%s\n' "$SOURCE" "$RUNTIME_HEAD" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'supervisor=strict thermal-run (logger + supervisor, 5 s, <=210 s)\n'
-  printf 'runner_sha256=%s\n' "$(shasum -a 256 "$ROOT/tools/godot/g32/life_runner.gd" | cut -d' ' -f1)"
+  printf 'runner_sha256=%s\n' "$(shasum -a 256 "$ROOT/tools/godot/g32/$RUNNER" | cut -d' ' -f1)"
   if [[ -n "$FIXTURE" ]]; then printf 'input_sha256=%s\n' "$(shasum -a 256 "$SLOT" | cut -d' ' -f1)"; fi
 } > "$RUN_DIR.launch.txt"
 
 set +e
 bash "$ROOT/tools/godot/ocean_energy_s1/run_fullstack.sh" \
-  --runner "$ROOT/tools/godot/g32/life_runner.gd" --thermal-run "$RUN_DIR" --slot "$SLOT" \
+  --runner "$ROOT/tools/godot/g32/$RUNNER" --thermal-run "$RUN_DIR" --slot "$SLOT" \
   -- "${FLAGS[@]}" --g32-check "$MODE" --g32-source "$SOURCE" \
   ${FIX_ARGS[@]+"${FIX_ARGS[@]}"} ${EXTRA[@]+"${EXTRA[@]}"} > "$RUN_DIR.stdout.log" 2>&1
 RC=$?

@@ -5,6 +5,8 @@ extends CharacterBody3D
 const BODY_LAYER := 32
 const PLAYERS_AND_WORLD := 1 | 4 | BODY_LAYER
 const WEATHER_HOLD := 2.0
+const RESTORE_SUPPORT_REACH_M := 0.10
+const RESTORE_RECOVERY_REACH_M := 1.20
 var specification: Dictionary
 var route: Array[Vector3] = []
 var records: Array[Dictionary] = []
@@ -14,6 +16,7 @@ var phase := 0
 var world: Node3D
 var player: Node3D
 var animation: AnimationPlayer
+var body_collider: CollisionShape3D
 var visual: Node3D
 var target := 0
 var direction := 1
@@ -45,13 +48,13 @@ func setup(spec: Dictionary, resolved: Array[Dictionary], loader: Node3D, observ
 	world = loader
 	player = observer
 	name = str(spec["id"])
-	var body := CollisionShape3D.new()
+	body_collider = CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.21
 	capsule.height = 1.62
-	body.shape = capsule
-	body.position.y = capsule.height * 0.5
-	add_child(body)
+	body_collider.shape = capsule
+	body_collider.position.y = capsule.height * 0.5
+	add_child(body_collider)
 	collision_layer = BODY_LAYER
 	collision_mask = PLAYERS_AND_WORLD
 	floor_snap_length = 0.38
@@ -323,10 +326,18 @@ func snapshot() -> Dictionary:
 		out["sheltering"] = sheltering
 	return out
 
-func restore(saved: Dictionary) -> void:
+func restore(saved: Dictionary, preserve_supported_pose := false) -> void:
 	var feet := Vector3(float(saved.at[0]),float(saved.at[1]),float(saved.at[2]))
 	if world.town != null:
-		feet = world.town.restore_ground_pose(feet)
+		if preserve_supported_pose:
+			feet = _recover_current_layout_feet(feet)
+			if not feet.is_finite():
+				# Keep the mounted actor and its current activity if no safe local
+				# recovery exists. Do not send it across the district to an anchor.
+				push_warning("RESIDENT_RESTORE_NO_LOCAL_SUPPORT:" + str(name))
+				return
+		else:
+			feet = world.town.restore_ground_pose(feet)
 	position = feet
 	rotation.y = float(saved.yaw)
 	target = clampi(int(saved.target), 0, route.size() - 1)
@@ -355,6 +366,32 @@ func restore(saved: Dictionary) -> void:
 			walk_goal = target
 			state = str(_stop().get("activity", "activity"))
 		_play(&"Idle")
+
+func _recover_current_layout_feet(feet: Vector3) -> Vector3:
+	var supported := _supported_restore_feet(feet)
+	if supported.is_finite():
+		return supported
+	var nearby: Vector3 = world.town.restore_ground_pose(feet)
+	if nearby.distance_to(feet) <= RESTORE_RECOVERY_REACH_M:
+		return _supported_restore_feet(nearby)
+	return Vector3.INF
+
+func _supported_restore_feet(feet: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var vertical := Vector3.UP * RESTORE_SUPPORT_REACH_M
+	var ray := PhysicsRayQueryParameters3D.create(feet + vertical, feet - vertical, 1, [get_rid()])
+	var floor_hit := space.intersect_ray(ray)
+	if floor_hit.is_empty() or floor_hit.normal.y < cos(floor_max_angle):
+		return Vector3.INF
+	# A tiny lift in the overlap query allows floor contact. Only structural
+	# colliders inform save recovery; a passing player/resident is transient.
+	var supported := Vector3(feet.x, maxf(feet.y, floor_hit.position.y), feet.z)
+	var capsule := PhysicsShapeQueryParameters3D.new()
+	capsule.shape = body_collider.shape
+	capsule.transform = Transform3D(global_basis, supported + global_basis * body_collider.position + Vector3.UP * .01)
+	capsule.collision_mask = 1
+	capsule.exclude = [get_rid()]
+	return supported if space.intersect_shape(capsule, 1).is_empty() else Vector3.INF
 
 func _phase_for_point(point_id: String) -> int:
 	if point_id.is_empty():

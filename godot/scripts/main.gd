@@ -1375,7 +1375,11 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		life_ui.close_all_panels()
 	last_story_location = ""
 	ending_still_seconds = 0.0
-	residents.restore(d.get("residentLife", {}), legacy_town_layout)
+	var resident_data: Dictionary = d.get("residentLife", {})
+	var restore_current_residents: bool = (d.get("residentSchedule") == "g32" and d.get("townLayout") == WorldLoaderScript.TownScript.R01_SAVE_LAYOUT
+		and not legacy_town_layout and int(resident_data.get("version", 0)) == 3 and target_world == "town")
+	if not restore_current_residents:
+		residents.restore(resident_data, legacy_town_layout)
 	if d.has("qualityTier"):
 		lighting.set_quality_tier(str(d["qualityTier"]))
 		if life_ui != null: life_ui.set_quality_display(lighting.quality_tier)
@@ -1389,6 +1393,8 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		worlds.sea_window_open = bool(d["seaWindowOpen"])
 	if d.has("doors") and d["doors"] is Dictionary and worlds.is_cottage_active:
 		worlds.apply_doors_state_dict(d["doors"])
+	if restore_current_residents:
+		residents.restore(resident_data, false, true)
 	if d.has("audio") and d["audio"] is Dictionary:
 		audio_env.apply_state_dict(d["audio"])
 	player.clear_boat_mode()

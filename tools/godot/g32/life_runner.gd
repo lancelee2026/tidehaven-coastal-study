@@ -32,6 +32,7 @@ func _run() -> void:
 	await scene_changed
 	app = current_scene
 	if app == null or app.get("residents") == null:
+		app = null
 		_data = {"manifestErrors": ["G32_SCENE_DID_NOT_INITIALIZE"], "windows": [], "checks": checks}
 		await _finish_thermal(2)
 		return

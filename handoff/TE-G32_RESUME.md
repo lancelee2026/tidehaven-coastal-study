@@ -1,5 +1,39 @@
 # TE-G32 · 小镇居民自主生活
 
+## R01-E · 居民跨进程位置连续性
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED_DIAGNOSIS_ONLY**
+
+候选生产源码 `bda9662e323b0d08b3d926436147e8f6b273bdf4`，提交前记录的工作 HEAD `bda9662e323b0d08b3d926436147e8f6b273bdf4`。唯一正式树 HS09-TE-G20，共享对象库 HS09-T01.6/.git，Git 树 3 棵，运行结束后可用 46.92 GiB。主档、G31/G32 候选及各备份共 6 个路径前后存在性及 SHA256 一致。07 原始 F5 SHA256 为 `4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6`，全程使用隔离副本。
+
+### 根因与实机测量
+
+旧版以建筑边界和室内缩进判断地面恢复。陈汐保存的潮讯站门槛点在大厅边界内，但在室内缩进带以外。F9 内两次 restore 都从同一个磁盘位置计算同一干燥外缘，因此位移未累加，却在下一物理帧前已横移 **0.950617 m**。F9 同步返回耗时 6.58 ms，同一物理帧内观测到 P0。原点支撑面高度与脚点仅差 0.000347 m，支撑面法线向上，实际胶囊无重叠。下一物理采样水平位移为 0.000 m，之后才有恢复行走和坡面碰撞。原 08 的 0.888 m 读数是同步外移后又开始往回走的结果。
+
+| Resident | 磁盘→P0 水平偏移 | P0 锚点 / phase / target / dwell |
+| --- | ---: | --- |
+| 林岚 | 0.000000 m | cafe.counter / 0 / 0 / 9.417 s |
+| 周砚 | 0.000000 m | grocery.porch / 1 / 3 / 0 s |
+| 陈汐 | 0.950617 m | r01.marker / 2 / 5 / 0 s |
+
+### 候选补正与边界
+
+同布局 v3 且 G32 已启用时，加载在应用保存的门状态后检查居民实际脚下支撑和胶囊空间。支撑成立时保持 XZ，必要时对 Y 作小幅向上对齐。无支撑或穿透时只采用 1.20 m 内且通过同一物理检查的旧地形返回点，无有效恢复点时保留已挂载角色当前姿态与行为。合并同一次 F9 的位姿与日程数据，保留 yaw、phase、target、dwell 及行走目标。旧版档、旧布局与旧咖啡馆门廊继续走既有迁移路径。当前修改仅涉及 main.gd、resident_life.gd、resident_actor.gd 的加载链。未用修订后源码重跑旧保护矩阵、天气、分层、性能或独立 QA。
+
+本轮 3/4 次 Godot 启动。第一次是仅记录输入、修正和赋值的诊断提交 `88d826a`，原缺陷已复现。第二次遇到测试脚本多行表达式语法错误。第三次遇到生产脚本对布尔条件的类型推断错误，由监督器回收。两处均已修正，最终 5 个 GDScript 文件通过离线语法解析，shell 通过 bash -n。连续两次启动未完成实机复核，按止损保留 1 次未使用。最终候选尚未经 Godot 语义编译或 F9 运行验证，原档复验与新 F5→独立 F9 仍是开项。初轮源码哈希与最终候选哈希分别列在运行记录。
+
+| 次数 | 模式 | 退出 | 宿主完整样本 | 结论 |
+| --- | --- | ---: | ---: | --- |
+| 1 | 原行为＋定点诊断 | 1 | 3 | 复现 P0 外移，归因成立 |
+| 2 | 修复候选原 F9 档 | 1 | 1 | 测试脚本解析失败，未进入 F9 |
+| 3 | 修复候选原 F9 并准备新 F5 | 3 | 13 | 生产脚本初始化失败，由 supervisor 回收 |
+
+生产 / 产品 HOLD，L3 独立 QA 待总控。R01-D 已通过的验证按原源码范围引用。G31 fair FAIL、G32 家内动态覆盖不足、镇区短窗未跑以及 OP-25/PERF-THERMAL-01 P1 OPEN 保留。候选及默认入口沿现行参数。下一次获准验证时用 canonical strict wrapper，传入 `restore --pose-closure --source bda9662e323b0d08b3d926436147e8f6b273bdf4`、原 07 隔离档以及 `-- --pose-input-sha <SHA> --pose-save-copy`，只有首轮复核通过才使用新的独立 F5 输出做 F9。
+
+[位置连续性证据索引](evidence/g32/r01/pose_closure/index.json)含只读几何计算、热监督前置、三个进程的 PID/出生时间和过滤后的诊断数据。完整日志、实际存档和试用素材留本机许可隔离区。
+
+---
+
 **GLM 静态交接历史状态（2026-12-12）：DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**
 
 R01 固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相对 G32 `f6aa192` 增量 3 文件 +133/−39：`main.gd`、`resident_actor.gd`、`resident_life.gd`），测试驱动提交 `b17ad67`。下方 G32 首轮正文保留为历史记录，与本节冲突处以本节为准。

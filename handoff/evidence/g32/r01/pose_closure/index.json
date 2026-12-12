@@ -1,0 +1,179 @@
+{
+  "schema": "g32-r01-e-pose-closure-v1",
+  "launches": 3,
+  "limit": 4,
+  "productionSource": "bda9662e323b0d08b3d926436147e8f6b273bdf4",
+  "base": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+  "diagnosticSource": "88d826a4b6f9ce256ea9fa4734bd38d2d22e0000",
+  "preflightAndGeometry": [
+    {
+      "file": "offline-geometry.json.gz",
+      "sha256": "def43e6721bf540714f1aeec67eaeb88cece8b05137583d41609280ebbc105f1",
+      "rawSha256": "bbb778af3c6dce45ed7fa8063b1bd64fd5cf15bf4e5c86fe65093efa2f5a06f5"
+    },
+    {
+      "file": "preflight.host.json.gz",
+      "sha256": "ae507285c2b23c2fa58158a2c36548e5513ec8bcbcfebac00d5b5cd716bcea93",
+      "rawSha256": "1ea689ca3ef884d600db4335f261b3cf4da72efd5a61471ea1ea1a944d58f61d"
+    },
+    {
+      "file": "preflight.supervisor.json.gz",
+      "sha256": "e187f80ebd0dac391ddd3fdefeb030e036134392ef0f9534ee9d1a55bf81950d",
+      "rawSha256": "5c453db7a87468a0669e23cdbef9622835710f8bc84b8a581390c0f556b19839"
+    }
+  ],
+  "runs": [
+    {
+      "case": "01-diagnosis",
+      "runId": "tidehaven-g32-r01.restore.0xjAjZ",
+      "mode": "restore",
+      "productionSource": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "instrumentedSource": "88d826a4b6f9ce256ea9fa4734bd38d2d22e0000",
+      "runtimeHead": "88d826a4b6f9ce256ea9fa4734bd38d2d22e0000",
+      "runnerSha256": "a6791faa9ec7f2e505be9ec422b1f84cc9860a0129f48143f9e5d6bf5a38ec1f",
+      "inputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+      "pid": 48166,
+      "birth": "Sat Dec 12 19:16:22 2026",
+      "gameExit": 1,
+      "supervisorStop": null,
+      "completeHostSamples": 3,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "startedUtc": "2026-12-12T11:16:22Z",
+      "endedUtc": "2026-12-12T11:16:37Z",
+      "exit": 1,
+      "checks": {
+        "boundedFirstPhysics": true,
+        "boundedFisherSteps": true,
+        "catBowls": true,
+        "correctInput": true,
+        "diskUnchanged": true,
+        "fisherArrivedGrounded": true,
+        "fisherResumedOriginalLeg": true,
+        "furniture": true,
+        "inventory": true,
+        "p0_bay_fisher": false,
+        "p0_cafe_keeper": true,
+        "p0_grocery_keeper": true,
+        "priorFactsAndTasks": true,
+        "state_bay_fisher": true,
+        "state_cafe_keeper": true,
+        "state_grocery_keeper": true,
+        "trueF9Synchronous": true
+      },
+      "manifestErrors": [],
+      "parseErrors": [],
+      "files": [
+        {
+          "file": "01-diagnosis.run.json.gz",
+          "sha256": "ffc8b1e31e7d389227baf2ac4bb46909051b29c717752699926d0d11c4813f4c",
+          "rawSha256": "af5dbfb89c8af7957390e646ea135c049cd3028bc819c48e2a0d02d77014002f"
+        },
+        {
+          "file": "01-diagnosis.host.json.gz",
+          "sha256": "103fc3753b96fc2b41bebab7adbf4dfd50d213326470f77d636d940ac5a502f6",
+          "rawSha256": "f0fe577651d5be46f7647079b76b32d3668a3791b9583a1a08dcef56ffe537a4"
+        },
+        {
+          "file": "01-diagnosis.supervisor.json.gz",
+          "sha256": "379e7f87dbe23eef7a5c61cc6026e9589e04ddb6d70680ca8a34aa859d54d734",
+          "rawSha256": "51c805683cf73611285ccb668dbdc818c1393cb579b7d259709f5448fa586728"
+        }
+      ]
+    },
+    {
+      "case": "02-locked-old",
+      "runId": "tidehaven-g32-r01.restore.6I174i",
+      "mode": "restore",
+      "productionSource": "321e285750973bf8b51395f2afd122ab8ef389f9",
+      "instrumentedSource": null,
+      "runtimeHead": "4b4ba90f56f8c99b9679b4df76eee742d3b97e2d",
+      "runnerSha256": "a9c77a6fc082885db91bff634adbbd9334c0f799326f2125a45cc331f7d3e32e",
+      "inputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+      "pid": 48972,
+      "birth": "Sat Dec 12 19:18:54 2026",
+      "gameExit": 1,
+      "supervisorStop": null,
+      "completeHostSamples": 1,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "startedUtc": "2026-12-12T11:18:54Z",
+      "endedUtc": "2026-12-12T11:18:57Z",
+      "exit": 1,
+      "checks": {},
+      "manifestErrors": [],
+      "parseErrors": [
+        "Expected closing \")\" after call arguments."
+      ],
+      "files": [
+        {
+          "file": "02-locked-old.host.json.gz",
+          "sha256": "ba67351b553f08a73c82de67dc65878f2e3f5df7ca13e4b81d3c642cb28d5c80",
+          "rawSha256": "29836cdffaaf8c17c9310fd0235d75a7524b3f4f2b564421f8da3259452b312f"
+        },
+        {
+          "file": "02-locked-old.supervisor.json.gz",
+          "sha256": "1ee741c91f4cdba5e103753f69d66a080030cfdb57f81077e6915be817edf58b",
+          "rawSha256": "f0bc9d62eb7f8639d23ef509436aad971d1e8e6e1f9449d387b7462e991acca8"
+        }
+      ]
+    },
+    {
+      "case": "03-locked-old-and-save",
+      "runId": "tidehaven-g32-r01.restore.Y7sJ9r",
+      "mode": "restore",
+      "productionSource": "321e285750973bf8b51395f2afd122ab8ef389f9",
+      "instrumentedSource": null,
+      "runtimeHead": "8aee8b87135a884b739a053ef2c55e56f3cdd436",
+      "runnerSha256": "631202d77877ce8d9f69443b71660faa617b63a7499e2089bc352f5e456435c8",
+      "inputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+      "pid": 49572,
+      "birth": "Sat Dec 12 19:20:47 2026",
+      "gameExit": -15,
+      "supervisorStop": "R01E_INITIALIZATION_PARSE_FAILURE",
+      "completeHostSamples": 13,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "startedUtc": "2026-12-12T11:20:47Z",
+      "endedUtc": "2026-12-12T11:21:51Z",
+      "exit": 3,
+      "checks": {},
+      "manifestErrors": [
+        "G32_SCENE_DID_NOT_INITIALIZE"
+      ],
+      "parseErrors": [
+        "Cannot infer the type of \"restore_current_residents\" variable because the value doesn't have a set type."
+      ],
+      "files": [
+        {
+          "file": "03-locked-old-and-save.run.json.gz",
+          "sha256": "bcf6e6450c5828e36311b56ac86047db9392de0fb682ef7a69a756b2c4ebc4f3",
+          "rawSha256": "6beb82cb5d28b6dd221a3ff010e65887bfe46c7c3fc3f0e309035ba4f5000e3a"
+        },
+        {
+          "file": "03-locked-old-and-save.host.json.gz",
+          "sha256": "55b52675e0abed53d046c3fb77e99fccf12d97b4fb950a4b9ca1478e3eeac241",
+          "rawSha256": "65653085a06f696eecfdac2b85b9db335e9681da0645c1974c7a8acd66cc121a"
+        },
+        {
+          "file": "03-locked-old-and-save.supervisor.json.gz",
+          "sha256": "dc7ca9a8bd4d46296d843a553c2fa64bf3f1b729f2cafa28bd3adfed28462b5a",
+          "rawSha256": "5a18ba7f248824dd6e39a5fd9fceb82daa71602c7e318762a7453e89c8a014a0"
+        }
+      ]
+    }
+  ],
+  "note": "Gzip reports remove local absolute path values; original logs and isolated saves remain in the local trial area."
+}

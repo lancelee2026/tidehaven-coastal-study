@@ -369,15 +369,18 @@ func _shelter_index(id: String, records: Array[Dictionary]) -> int:
 			return index
 	return -1
 
-func _restore_mounted_pose(town: Node3D, id: String, actor: CharacterBody3D, saved: Dictionary, migrate_layout: bool) -> void:
+func _restore_mounted_pose(town: Node3D, id: String, actor: CharacterBody3D, saved: Dictionary, migrate_layout: bool,
+		preserve_supported_pose := false) -> void:
 	var pose := _migrated_r01_pose(town, id, saved, actor.route) if migrate_layout else saved
-	pose = _migrate_retired_rest(town, id, actor, pose)
-	actor.restore(pose)
+	var preserve: bool = preserve_supported_pose and not migrate_layout and actor.schedule
+	if not preserve:
+		pose = _migrate_retired_rest(town, id, actor, pose)
 	if schedules.has(id) and actor.schedule:
 		var row: Dictionary = schedules[id]
-		actor.restore({"at": pose.at, "yaw": pose.yaw, "target": int(row.get("index", pose.target)),
+		pose = {"at": pose.at, "yaw": pose.yaw, "target": int(row.get("index", pose.target)),
 			"direction": pose.direction, "dwell": float(row.get("dwell", pose.dwell)),
-			"point": str(row.get("point", "")), "phase": int(row.get("phase", 0))})
+			"point": str(row.get("point", "")), "phase": int(row.get("phase", 0))}
+	actor.restore(pose, preserve)
 
 ## A G31-era save can restore a full porch dwell on the retired cafe door axis.
 func _migrate_retired_rest(town: Node3D, id: String, actor: CharacterBody3D, pose: Dictionary) -> Dictionary:
@@ -665,7 +668,7 @@ func _life_ids(id: String) -> Dictionary:
 		out[str(point.id)] = true
 	return out
 
-func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
+func restore(saved: Dictionary, migrate_r01_poses := false, preserve_supported_pose := false) -> void:
 	reset()
 	relationships = saved.get("relationships", {}).duplicate(true)
 	for id in relationships:
@@ -679,7 +682,8 @@ func restore(saved: Dictionary, migrate_r01_poses := false) -> void:
 	for id in actors:
 		var actor = actors[id]
 		if poses.has(id):
-			_restore_mounted_pose(host.worlds.town, id, actor, poses[id], migrate_r01_poses)
+			_restore_mounted_pose(host.worlds.town, id, actor, poses[id], migrate_r01_poses,
+				preserve_supported_pose and int(saved.get("version", 0)) == 3)
 			poses[id] = actor.snapshot()
 		else:
 			var anchor: int = actor.route.size() - 1 if migrate_r01_poses and id == "bay_fisher" else 0

@@ -1,3 +1,13 @@
+# TE-G32-R01-E · 居民位置连续性开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED_DIAGNOSIS_ONLY**
+
+基线复现中，真实 F9 同步返回时陈汐已被旧布局地面纠偏横移 **0.950617 m**。磁盘脚点有物理支撑，胶囊无重叠。同布局 v3 的候选补正已提交。后续两次受监督启动分别遇到测试脚本语法和生产脚本类型推断错误，均已修正，最终候选的实机验收待复核。三次启动中的诊断结果与启动失败均留证据。
+
+[完整接力](TE-G32_RESUME.md) · [位置连续性证据](evidence/g32/r01/pose_closure/index.json)
+
+---
+
 # TE-G32-R01-D · 受监督开发验证交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
