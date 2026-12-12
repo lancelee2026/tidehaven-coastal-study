@@ -17,6 +17,7 @@ R01 固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相
 | 热机 47 FPS | 仅存终端摘要文字，逐帧与 PID 遗失，`REPORTED_ONLY`，原 `run.json` 已被同名覆盖 |
 | 三段性能 | P95 20.282 / 20.235 / 18.916 ms 无宿主热监督，统一改标 `UNATTESTED_SHORT_WINDOW`，不是受监督 PASS |
 | 积分 | `UNKNOWN`（Agent 不可见） |
+| 宿主异常（未解） | 推送后在本 Agent 沙箱内，本地 Git 对本轮新提交的对象查找间歇性失败（`bad object` / `could not get object info`，数十秒窗口交替；同一命令内 Python 可直接读取并解压该 loose 对象）。原因 `UNKNOWN`（`ps` 被阻断，无法枚举进程）。不影响已推送的公开快照：20 个增量文件已匿名 HTTP + SHA256 全量核对 |
 
 ### 已修（静态，全部 `NOT_RUN`）
 
@@ -43,6 +44,13 @@ R01 固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相
 | 4 | 候选关闭主 / 备份矩阵其余组合 | 现有 `rollback` 仅覆盖「G32 槽 + 候选全关」与「仅关 G32」，其余组合未建夹具 | NOT_RUN |
 
 旧 8/8、G32-E/F 通过记录均不作为上述各项的通过证据。
+
+### 公开快照（R01 补正开发交接，非 QA 快照）
+
+- 公开仓 `github.com/lancelee2026/tidehaven-coastal-study`，既有分支 `te-g31/home-life`，基线 `5bda5fdf8d58bc02c38d7039d06b984f2e54afac`（`91cdd47→5bda5fd` 仅 `TE-G32_RESUME.md`）；远端默认分支仍为 `checkpoint/t01.6.2-pre-asset-library`，未创建或删除任何分支标签，未强推。
+- R01 公开提交 `824ba43caa3953e8d923f3633188c81a4ecf58b4`，20 文件 +1038/−84：`.gd` 4、`.sh` 1、`.md` 6、`.json` 4、证据 `.gz` 5。生产源码 3 个 `.gd` 与锁定生产提交 `2766cd86` 逐字节一致。
+- 过滤：无试用猫模型与媒体、无私有存档、无原始私有日志、无凭据、无缓存；新增内容不含本地绝对路径。公开的 3 组早期记录为 gzip 字节等价衍生品，原件与映射表留在本地忽略区。
+- 匿名核验：20 个文件逐一经匿名 HTTP 取回并与本地生产文件 SHA256 比对，20/20 一致。
 
 ---
 
