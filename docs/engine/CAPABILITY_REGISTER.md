@@ -436,4 +436,4 @@ G33-A 独立 QA 固定 `c6bb1c9`，零生产差异。周砚对侧、实际换茶
 
 ### UIUX-READABILITY-01 · 正式界面字号和布局
 
-固定源码 `05ec513`，正式 UI 根据实际 viewport 更新字号、对话宽度和滚动区域。1080p 对话正文／选项 25／23，720p 20／18，两个实测窗口的 UI 到纹理像素均为 1:1。原生 E、鼠标、键盘、Esc、合法兑换和隔离 F5/F9 通过定向开发复验。18.650 秒镇区短窗平均 60.00 FPS，P95 18.593 ms。GPU 帧时缺测。L2 与人工可读性待验。[实测](../../handoff/evidence/uiux/readability-01/index.json)
+固定源码 `05ec513`，正式 UI 根据实际 viewport 更新字号、对话宽度和滚动区域。1080p 对话正文／选项 25／23，720p 20／18，两个实测窗口的 UI 到纹理像素均为 1:1。原生 E、鼠标、键盘、Esc、合法兑换和隔离 F5/F9 通过定向开发复验。18.650 秒镇区短窗平均 60.00 FPS，P95 18.593 ms。GPU 帧时缺测。独立 L2 技术 PARTIAL。双向 resize、隔离交易及原档保护实测，静音复选框仍为 16 px，人工可读性与实鼠待签收。[独立 QA](../../handoff/evidence/uiux/readability-01/independent/index.json)[实测](../../handoff/evidence/uiux/readability-01/index.json)

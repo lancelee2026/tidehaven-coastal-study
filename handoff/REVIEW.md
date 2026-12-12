@@ -1,8 +1,18 @@
+# UIUX-READABILITY-01 · 独立 L2 QA
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+生产源码 `05ec513ba4017bc22575fd17a347e5cbdecfa703` 与定稿零差异。两次受监督运行覆盖实际 1080p/720p、打开的对话双向缩放、720p 两段序章与四选项、原生交易及隔离 F5/F9。背包与兑换列表实际滚轮到末项，末项激活留待核验。静音复选框可切换，仍为 16 px，记入 OP-02。两次运行无热止损，8 条真实档与备份路径一致。独立复算开发短窗 60.000705 FPS、P95 18.593 ms。人工观看距离、实鼠与 G33-off 运行待验。建议技术 PARTIAL 收口，等待研发总控外审。
+
+[交接与隔离试玩](TE-UIUX-READABILITY-01_RESUME.md) · [独立运行、开发核对与图证](evidence/uiux/readability-01/independent/index.json)
+
+---
+
 # UIUX-READABILITY-01 · OP-02 可读性开发交接
 
 **DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
 
-固定源码 `05ec513ba4017bc22575fd17a347e5cbdecfa703`，实测 1080p 正文 25／选项 23，720p 正文 20／选项 18。最长对白、4 个可见选项、滚动、键盘焦点及世界重捕获通过。实机成交余额 3→2、柠檬海盐茶 0→1；隔离 F5/F9 与真实档指纹通过。三次受监督运行，保留首次 5 项失败；后两轮 73 项与 7 项通过。产品人工签收与独立 L2 待验。
+固定源码 `05ec513ba4017bc22575fd17a347e5cbdecfa703`，实测 1080p 正文 25／选项 23，720p 正文 20／选项 18。最长对白、4 个可见选项、滚动、键盘焦点及世界重捕获通过。实机成交余额 3→2、柠檬海盐茶 0→1；隔离 F5/F9 与真实档指纹通过。三次受监督运行，保留首次 5 项失败；后两轮 73 项与 7 项通过。开发提交时产品人工签收与独立 L2 待验。
 
 [交接与隔离试玩](TE-UIUX-READABILITY-01_RESUME.md) · [运行与图证](evidence/uiux/readability-01/index.json)
 

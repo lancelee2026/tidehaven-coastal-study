@@ -1,6 +1,6 @@
 # UIUX-READABILITY-01 · OP-02 界面可读性
 
-**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
 
 负责人授权提前修复 OP-02「文字太小看不清」。G33-A 技术 PARTIAL 已批准收口。此前独立 L3 的鼠标、真实兑换、续聊及存档保护按原证据引用；实际采集冠螺或刺参的正例仍未覆盖。旧人工对白观感留待签收。[G33-A 交接](TE-G33_RESUME.md)
 
@@ -41,4 +41,31 @@ bash tools/godot/ocean_energy_s1/run_fullstack.sh --slot "$play_dir/slot.json" \
 
 将 `--resolution` 改为 `1280x720` 可直接对照小窗。开发复跑使用 `tools/godot/uiux/run_readability.sh 05ec513ba4017bc22575fd17a347e5cbdecfa703`，默认两种尺寸，追加 `--720` 可定向跑启动和水下提示。两个模式均沿用严格监督、唯一输出目录和隔离槽。
 
-待负责人实际观看距离下签收可读性，独立 L2 待授权。更小窗口、Windows 与其他显示器尚未实测。全量 UIUX、G33-A R01、G33-B 和 G34 等待各自授权。
+待负责人在实际观看距离下签收可读性及实鼠操作。更小窗口、Windows 与其他显示器尚未实测。全量 UIUX、G33-A R01、G33-B 和 G34 等待各自授权。
+
+## 独立 L2 QA · 2026-12-13
+
+开发公开快照 `4d51591c44ce97942867482b2bbf6bef8b01123e`，两次 QA 运行 HEAD `2113763ea5910c36ea78bbd7df21f89f82654630`。生产源码与定稿零差异，原始三次开发运行、gzip、驱动、PID/birth、隔离档与热监督数据核对通过。开发首次五项失败留证。独立复算第二次开发镇区短窗为 1,119 帧、18.649781 秒、9.317 m、60.000705 FPS、P95 18.593 ms、P99 19.924 ms、最大 26.750 ms，四个同窗热样本均 nominal。GPU 计时缺测。历史性能和画面留项按原判定。
+
+独立 QA 启动 2/2。M4 Metal Forward+、Medium、FSR2 .77、VSync、60 FPS 上限，严格监督间隔 5 秒、硬限 210 秒。PID 27295（8 个热样本）与 27545（5 个）正常退出，采样均为 AC_FULL / nominal。两次 77/77、30/30 项驱动断言通过，8 个真实档及备份路径的存在性和已有文件哈希一致。运行原件、启动参数、私有槽及完整截图保存在 Git 忽略证据目录。
+
+- 1080→720→1080 实际窗口、可见 viewport 与纹理映射均核实。720p 冷启动独立显示两段序章和两个按钮。87 字林岚对白通过原生指针进入实际节点，周砚 4 项同时完整可见；末项原生点击和方向键／回车分别有状态证据。保持同一已创建对话的 720→1080→720 正文 20→25→20、选项 18→23→18、宽 720→900→720。关闭后重建控件布局、Esc 与世界点击重捕获通过。
+- 实际滚轮令双尺寸背包和兑换列表到达末项，末项文字及按钮均在可视区。用三件合法目录资源，经原 E 和原生鼠标交易，贝壳值 3→2、茶 0→1、成交计数 0→1。末项本身未点。帮助展开后全文与菜单底部按钮可见，手记冠螺夹具和末条说明可见，两者在实测尺寸下没有溢出可滚范围。货仓显示夹具下拉打开，720p 两项、18 px、32/32；跨船转移沿用原验收范围。
+- 静音复选框双尺寸都实测为默认 16 px，仍未接入统一文本角色。鼠标切换和恢复通过；单独的音量听感未验。作为 OP-02 P2 留项。F5 得到带 G33 标记和背包的真实隔离文件，F9 走读取入口并回报恢复，未另外制造偏离状态以独立验证回滚。跨进程存档兼容沿用 G33/G32 已验范围。
+- 独立抽看 720p 序章、最长对白和 1080p 兑换末项，字号与边界相符。公开两张已有许可场景的实拍。含住宅内景的序章原图留本地。水下提示继承开发 720p 原件。G33 关闭时新版 UI 仍为共享实现，关闭态运行、特殊 DPI、Windows、720p 以下及人工观看距离与实鼠留待验证。
+
+有界技术结论 PARTIAL，建议 ENGINEERING_GATE=READY_TO_ADVANCE，本轮无新增 P0 或当前阻断 P1。OP-02 继续 OPEN 待负责人签收，产品与生产均 HOLD。G33-A 技术 PARTIAL 和 OP-25、G31 fair 动态 P95 26.174 ms FAIL、家内动态、ENG-12、RENDER-JITTER-01 保留。WORKSPACE_GATE=PASS，沿用既有三棵工作树，未新增工作树，磁盘约 45 GiB 可用。
+
+[独立 QA 索引与公开证据](evidence/uiux/readability-01/independent/index.json) · [相对开发公开快照](https://github.com/lancelee2026/tidehaven-coastal-study/compare/4d51591c44ce97942867482b2bbf6bef8b01123e...te-g31%2Fhome-life)
+
+独立监督复验命令，模式 `both` 对应 1920×1080 和 `independent_readability.gd`，模式 `720` 对应 1280×720 和 `independent_compact.gd`。复验时使用已验证的宿主热采样助手。
+
+```sh
+qa_dir="$(mktemp -d /tmp/tidehaven-uiux-independent.XXXXXX)"
+export TIDEHAVEN_THERM_HELPER=/tmp/tidehaven-thermal-01/check_thermal
+TIDEHAVEN_THERM_TIMEOUT=210 bash tools/godot/ocean_energy_s1/run_fullstack.sh \
+  --thermal-run "$qa_dir" --runner "$PWD/tools/godot/uiux/independent_readability.gd" \
+  --slot "$qa_dir/slot.json" --resolution 1920x1080 -- \
+  --g31-home-life --g32-resident-life --g33-town-story --g32-check uiux_readability \
+  --g32-source 05ec513ba4017bc22575fd17a347e5cbdecfa703 --ui-layout-only both
+```

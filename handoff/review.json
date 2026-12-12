@@ -1,8 +1,8 @@
 {
   "task": "TE-UIUX-READABILITY-01",
   "revision": "OP-02",
-  "status": "READY_FOR_REVIEW",
-  "role": "developer",
+  "status": "PARTIAL",
+  "role": "independent-qa",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
   "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
@@ -1770,11 +1770,11 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "independentQA": "PARTIAL",
     "DEV_GATE": "PASS_SCOPED",
     "QA_LEVEL": "L2",
-    "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "QA_STATUS": "PARTIAL",
+    "ENGINEERING_GATE": "READY_TO_ADVANCE",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -3826,8 +3826,8 @@
     "gates": {
       "DEV_GATE": "PASS_SCOPED",
       "QA_LEVEL": "L2",
-      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
-      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
       "PRODUCT_GATE": "HOLD",
       "PRODUCTION_GATE": "HOLD",
       "WORKSPACE_GATE": "PASS",
@@ -3848,7 +3848,7 @@
       7
     ],
     "humanReadability": "NOT_RUN",
-    "independentQa": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+    "independentQa": "PARTIAL",
     "verifiedStoryFields": 132,
     "userSavePathsCompared": 8,
     "display": [
@@ -3859,6 +3859,43 @@
     "g33B": "NOT_AUTHORIZED",
     "g34": "NOT_STARTED",
     "compareRef": "https://github.com/lancelee2026/tidehaven-coastal-study/compare/00da82420620062584d962eaccbfe74780f7b946...te-g31%2Fhome-life",
-    "evidence": "handoff/evidence/uiux/readability-01/index.json"
+    "evidence": "handoff/evidence/uiux/readability-01/index.json",
+    "independentEvidence": "handoff/evidence/uiux/readability-01/independent/index.json"
+  },
+  "uiuxReadability01IndependentQA": {
+    "developmentPublic": "4d51591c44ce97942867482b2bbf6bef8b01123e",
+    "runtimeHead": "2113763ea5910c36ea78bbd7df21f89f82654630",
+    "productionDiffLines": 0,
+    "approvedStoryFields": 132,
+    "launches": 2,
+    "launchBudget": 2,
+    "checksPerRun": [
+      77,
+      30
+    ],
+    "isolatedF5F9Feedback": true,
+    "userSavePathsCompared": 8,
+    "userSavePathsUnchanged": true,
+    "evidence": "handoff/evidence/uiux/readability-01/independent/index.json",
+    "newP0": 0,
+    "newBlockingP1": 0,
+    "op02": "OPEN_TECHNICAL_PARTIAL_PENDING_HUMAN",
+    "muteCheckboxFontPx": [
+      16,
+      16
+    ],
+    "g33OffRuntime": "NOT_RUN",
+    "fpsRecomputed": 60.00070456591421,
+    "p95MsRecomputed": 18.593,
+    "gates": {
+      "DEV_GATE": "PASS_SCOPED",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    }
   }
 }
