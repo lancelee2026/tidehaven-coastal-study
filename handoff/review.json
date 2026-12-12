@@ -3786,5 +3786,32 @@
     ],
     "playtestUsesIsolatedSlot": true,
     "compareRef": "https://github.com/lancelee2026/tidehaven-coastal-study/compare/c21119aef31aef56b78fbe0b2bd7638d617db072...te-g31%2Fhome-life"
+  },
+  "teG33AIndependentQA": {
+    "productionSource": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
+    "runtimeAndDevelopmentHead": "ff193993c78b677dee33210d6a99038b3ab93bcc",
+    "developmentPublic": "044a93933e14101fc5297e24d3e9c72d06cc70b0",
+    "launches": 5,
+    "launchLimit": 6,
+    "prodAndScriptDiffLines": 0,
+    "evidence": "handoff/evidence/g33/independent/index.json",
+    "gates": {
+      "DEV_GATE": "PASS_SCOPED",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "slices": {
+      "QA-0": "PASS_SCOPED",
+      "QA-A": "PARTIAL",
+      "QA-B": "PASS_SCOPED",
+      "QA-C": "PASS_SCOPED_INHERITED"
+    },
+    "humanMouseAndNarrative": "NOT_RUN",
+    "recommendation": "TECHNICAL_PARTIAL_PENDING_EXTERNAL_REVIEW"
   }
 }

@@ -1,0 +1,231 @@
+{
+  "off": {
+    "exit": 0,
+    "file": "off.json.gz",
+    "sha256": "4d3b92ceaea3ab267a09925376e5c7b7a6f507243ec4d1c874b42a78df87f053",
+    "meta": {
+      "runnerSha256": "33e88bcaa13bb96c1ac7b8fc68afb05fbe0f2936ff8082485eadb2f523dd452b",
+      "inputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "rawReportSha256": {
+        "run": "917cf733d319d924cfa4d09e5841c88b77c96054a095140c7e80badf1f37ba21",
+        "host": "130bd7740ab1a5f9cb6bb98859d6505ff1c9cae967431149150777402eeba931",
+        "supervisor": "816e3a20cd5b599a7fd5278a2a4ba896c2ad1ba1cac353fa91e982235f9e556d"
+      },
+      "rawLogSha256": "8f15fbd007ff29d1dd1bae4d259d1d173fde14354ecbb00e203dd32fb3856b0e",
+      "outputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "diagnostics": [
+        "ERROR: Parse JSON failed. Error at line 0: Expected '}'",
+        "ERROR: Parse JSON failed. Error at line 0: Expected '}'",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "checks": {
+      "offNativeBackup": true,
+      "offNativePrimary": true,
+      "offOriginalData": true,
+      "off_backup_only": true,
+      "off_corrupt_primary": true,
+      "off_unmarked_primary": true,
+      "off_valid_old_primary_new_backup": true
+    }
+  },
+  "play-confirm": {
+    "exit": 0,
+    "file": "play-confirm.json.gz",
+    "sha256": "fea65a29af84c5827359343d52e50cd9fd42a03185355ffaf2f9a8c8a1fd1b05",
+    "meta": {
+      "runnerSha256": "33e88bcaa13bb96c1ac7b8fc68afb05fbe0f2936ff8082485eadb2f523dd452b",
+      "inputSlotSha256": "00461e259adcb4f374acf065c78c064446e50d904c8ceba740263e9e3ea69579",
+      "rawReportSha256": {
+        "run": "81cf25ecc78e5701dce73384e64042d5d0e3a5e7228071c21c3fd4539f2503de",
+        "host": "50a7293565e509651dfa688f901734ed51c325812cbb66b6ea794bd32013434b",
+        "supervisor": "0d979e97a86b0fb60e0fd45287bc691ac09d53ef3688f381317dea1120fa21fd"
+      },
+      "rawLogSha256": "abcbb9e78b700d76eae82b74b8f32f02d51c6fdee6cebfc809611f4a23e00cce",
+      "outputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "diagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "checks": {
+      "authenticWallet": true,
+      "boxEchoText": true,
+      "chenDone": true,
+      "chenE": true,
+      "chenFirst": true,
+      "chenOpposite": true,
+      "correctResume": true,
+      "crossEcho": true,
+      "echoE": true,
+      "echoPointer": true,
+      "explicitDone": true,
+      "greetingHasNoStoryTags": true,
+      "lanE": true,
+      "lanFirst": true,
+      "lanOpposite": true,
+      "nativeEAfterShopEsc": true,
+      "nativePendingF5": true,
+      "otherSide": true,
+      "pendingE": true,
+      "pendingEscape": true,
+      "pointerFinishPage": true,
+      "pointerOpensExchange": true,
+      "realTrade": true,
+      "shopEsc": true,
+      "storyPointerAfterShop": true,
+      "worldClickRecaptures": true,
+      "zhouGreeting": true,
+      "zhouReopen": true
+    },
+    "photos": {
+      "qa-zhou-echo.jpg": "dacbbb165aea82ebb77ff57b189efe264d13f55524e22f0811d3ec497414f13c",
+      "qa-lan-shop.jpg": "8e53bc5f0f77769a65299bea7dff19d4be048595e1de91befadd9148a32f6ba7"
+    }
+  },
+  "play": {
+    "exit": 1,
+    "file": "play.json.gz",
+    "sha256": "5111a089c476b97aeeba8703de7c8e73626db3d50131e3e531b0a243bf93212a",
+    "meta": {
+      "runnerSha256": "d82ed29387c679f1e2f349ea217463027785a1049eb173934c65e9d7347c8147",
+      "inputSlotSha256": "00461e259adcb4f374acf065c78c064446e50d904c8ceba740263e9e3ea69579",
+      "rawReportSha256": {
+        "run": "affeb7535cae2bd02a9f39d09473b34ca2270f4f8524c87012950adaf488d72a",
+        "host": "b78989b46c31c7fad19985f392b8e9ad4fcf14771737bae2ad569f2ee1efed1a",
+        "supervisor": "3f38272f5426cb2ba9c5cac9a756811265aeef5492815de994df69411422fe92"
+      },
+      "rawLogSha256": "617979d421f31716bfb598c0de941b9da331719fec9e6eebe6da1704c2143c46",
+      "outputSlotSha256": "9b7d76998146779b04d65717469fea50540ffe19607165175f0f79b1adb26dfd",
+      "diagnostics": [
+        "SCRIPT ERROR: Invalid call. Nonexistent function 'get_children' in base 'Nil'.",
+        "SCRIPT ERROR: Invalid access to property or key 'title' on a base object of type 'Dictionary'.",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "checks": {
+      "authenticWallet": true,
+      "boxEchoText": true,
+      "chenE": true,
+      "chenFirst": true,
+      "chenOpposite": true,
+      "correctResume": true,
+      "crossEcho": true,
+      "echoE": true,
+      "echoPointer": true,
+      "explicitDone": true,
+      "greetingHasNoStoryTags": true,
+      "lanE": true,
+      "lanFirst": true,
+      "lanOpposite": true,
+      "nativeEAfterShopEsc": true,
+      "nativePendingF5": true,
+      "otherSide": true,
+      "pendingE": true,
+      "pendingEscape": true,
+      "pointerFinishPage": true,
+      "pointerOpensExchange": true,
+      "realTrade": true,
+      "shopEsc": false,
+      "storyPointerAfterShop": true,
+      "zhouGreeting": true,
+      "zhouReopen": true
+    }
+  },
+  "replay-fields": {
+    "exit": 1,
+    "file": "replay-fields.json.gz",
+    "sha256": "5e810d0335589deb2cb1f1af8c9976ae7d18ac7cdc079f3f0aa2ca55a7cbe14c",
+    "meta": {
+      "runnerSha256": "024217050249b1e6a11efb3b4017a6f0f33f85fceac3c4fe13a9149907718d41",
+      "inputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "rawReportSha256": {
+        "run": "595da53bb85a497d237f4a592aaf3034f44b48c31dd96f960465da2de0dd2111",
+        "host": "5bd985ffe9780c1b03fdd4bcd61e56c43159019f05b37d3d1d54250fcffe3a6e",
+        "supervisor": "1ced1ea5ac946d2f2d4320e9f033e40827c6fec60421f62077398bf4a82aff1d"
+      },
+      "rawLogSha256": "21bd97c591693b2afceb99e83ef3156a8793912ec04cd5da96078362bc7c3b98",
+      "outputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "diagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "checks": {
+      "boxEchoText": true,
+      "chenDone": true,
+      "chenE": true,
+      "chenFirst": true,
+      "chenOpposite": true,
+      "correctResume": true,
+      "crossEcho": true,
+      "echoE": true,
+      "echoPointer": true,
+      "endingClosed_fallback": true,
+      "endingClosed_supported": true,
+      "ending_fallback": true,
+      "ending_supported": true,
+      "exactPriorF5": true,
+      "explicitDone": true,
+      "fileKept": true,
+      "finishNeedsChoice": true,
+      "keyboardSample": true,
+      "lanE": true,
+      "lanFirst": true,
+      "lanOpposite": true,
+      "mutuallyExclusiveTags": true,
+      "noEndingReplay": true,
+      "noUnsupportedReefClaim": false,
+      "pendingE": true,
+      "pendingTagsRead": true,
+      "pointerFinishPage": true,
+      "priorFacts": true,
+      "priorFactsRemain": true,
+      "priorInventoryAndQuest": true,
+      "priorItemsAndTags": true,
+      "priorRead": true,
+      "priorSave": true
+    }
+  },
+  "replay": {
+    "exit": 1,
+    "file": "replay.json.gz",
+    "sha256": "8fa8b6fe5a353764c1f2f3ec068bac702f0ac628bb85fd3eb5bede07a4f9efb3",
+    "meta": {
+      "runnerSha256": "33e88bcaa13bb96c1ac7b8fc68afb05fbe0f2936ff8082485eadb2f523dd452b",
+      "inputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "rawReportSha256": {
+        "run": "67d6e0026a596473989429fa80966f28a1dbfe9974fa2f30ed33ed5e0a05657d",
+        "host": "b27929c787a74071ff4a0b1379554584887b43a644501550321c634246e712d4",
+        "supervisor": "e5efd33dfdf69f6e44b85a5ae883b1e6f26aa204e96c19919a6b29cca56be497"
+      },
+      "rawLogSha256": "441a837a51526625f42c72d83137e590e2a141f90a93fa589bbef21e46f4be46",
+      "outputSlotSha256": "c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71",
+      "diagnostics": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "checks": {
+      "boxEchoText": true,
+      "correctResume": true,
+      "echoE": true,
+      "echoPointer": true,
+      "endingClosed_fallback": true,
+      "endingClosed_supported": true,
+      "ending_fallback": true,
+      "ending_supported": true,
+      "exactPriorF5": true,
+      "explicitDone": true,
+      "fileKept": true,
+      "finishNeedsChoice": true,
+      "mutuallyExclusiveTags": true,
+      "noEndingReplay": true,
+      "pendingE": true,
+      "pendingTagsRead": true,
+      "pointerFinishPage": true,
+      "priorFacts": true,
+      "priorInventoryAndQuest": false,
+      "priorItemsAndTags": true,
+      "priorRead": true,
+      "priorSave": true
+    }
+  }
+}

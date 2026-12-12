@@ -1,4 +1,6 @@
-# G33-A 小镇故事开发交接
+# G33-A 小镇故事交接
+
+现行独立裁决见文末，开发记录保留。
 
 **DEV_GATE=PASS_SCOPED · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
 
@@ -65,3 +67,30 @@ python3 tools/godot/g33/story_data.py
 ## 待研发与产品签收
 
 G33-B 尚未授权。老陈／潮声鱼铺 `saltwind_fish_shop`、小岚／石阶修理铺 `stone_steps_repair`、阿禾／海玻璃手作工坊 `sea_glass_studio` 保留独立身份和位置。后续需确认可进入路径、碰撞、驻点与演员资源许可，鱼铺收购、修理和摄影手作需有经批准的真实功能才接玩家文案。第 6 节及 E00–E07 扩展仍处剧本规划。G34 未启动。独立 L3 与产品人工验收待外审授权。
+
+## G33-A · 独立 L3 QA 裁决
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L3 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+固定生产源码 `c6bb1c9908336355a0c2c63fb66bb70ae1a227e2`。实际开发交接及独立运行 checkout `ff193993c78b677dee33210d6a99038b3ab93bcc`，开发最终运行 `8dc41b6468c0e458b51e96c2b5c8efc581c22d01`。开发公开 [044a939](https://github.com/lancelee2026/tidehaven-coastal-study/commit/044a93933e14101fc5297e24d3e9c72d06cc70b0)，相对 G32 公共基线 31 文件，4 个生产文件与锁定源码一致。本次 `godot/` 与批准剧本差异均为零，132 决策及文本字段只读比较逐项匹配。
+
+| 独立切片 | 裁决 | 证据与边界 |
+|---|---|---|
+| QA-0 谱系 | PASS_SCOPED | 6 份开发 gzip 逐份验证公开/原件/PID/runner SHA。保留 01 类型启动失败与 02 指针未通过。开发 pending `5c46fd3c…` 与 completed `e699e4de…` 分别核对原件。非 Godot 进程独立核验 CPU/RSS、PID/birth、nominal、供电与退出；模拟止损沿用相同严格监督的已验开发记录。 |
+| QA-A 交互与剧情 | PARTIAL | 周砚 E→兑换→Esc→E→故事点击走通。真实旧 CORE 收获的余额 3 换 1 杯 G31 柠檬茶，余额 2；玩家放置在合法对话起点以缩短路程。Esc 释放 UI 阻挡，仍显示指针，普通左键点击世界恢复捕获。周砚反侧 `g33_zhou_box` 原生注入指针完成，含无首选问候、首选后退出再聊、明确结束、分支回声、认识林岚后的交叉回声。另有林岚、陈汐反侧入口与选择；陈汐反侧完成。指针断言要求实际 UI/节点/tag 或账目变化，输入轨迹保留，无键盘补救。单独 KEYBOARD_ONLY 入口通过。两张 1080p 玩家镜头样本可读，最长文本、最多选项全覆盖和人工鼠标/观感待签收。 |
+| QA-B 存档 | PASS_SCOPED | 周砚首选未完结的真实新 F5 SHA256 `c6448c29bc38e76e06b28727e7c8a3317a924f1556932f04b64d235b8dad3b71`，另起进程按 F9 使用同一字节，真实 E 续同一分支并完成。旧库存、元数据、任务与事实逐项核对。G32 只读导入副本与 F5 新槽通过，保持旧库存/关系/任务/布置；正常/备选结尾与已看不重播用标记夹具独立复验。G33-off 原生主档、仅备份 F9/F5 拒读拒写，哈希一致；坏主档、无标记新标签、有效旧档加新备份经 API 矩阵受保护。 |
+| QA-C 性能 | PASS_SCOPED（继承） | 复算最终源码 1861 帧、31.0165 s、实走 13.70 m，60.000 FPS / P95 18.971 / P99 19.941 / Max 24.385 ms（`floor((n−1)×p)`），无 >50 ms。首末有焦点；7 个对齐宿主样本 nominal / AC_CHARGING，GPU 帧时缺测。未追加正式短窗。 |
+
+陈汐的独立样本中，浅礁回声未向不具备指定证据的档案开放。该档来自真正浅礁扇贝采集，扇贝已用于换茶；扇贝并不满足旧任务限定的冠螺或海参采集事实。独立未取得满足条件的真实正例，旧任务唯一赠杯、保留采集物及重复领取拒绝沿用开发的「采集 API 夹具 + 实际 UI」证据。未新跑潜捕。
+
+### 保留的失败与未测
+
+- 5/6 次受监督启动。首轮夹具读取了未创建的序章控件，并误将 Esc 后立即捕获作为必需行为。后续驱动先检查控件，明确验证普通世界左键重新捕获，故事选项仍全部走指针。第一次跨进程库存聚合断言把行内 JSON 浮点数与整数直接比较；定向复测保留两侧原始数值，实际数量、元数据、旧任务和事实相同。最后一次针对浅礁缺证的辅助断言仍要求扇贝留在背包，因此该断言失败，真实回声选项列表保留。以上原件不覆盖。
+- 本轮继承固定开发序章与文本证据，人工鼠标、语言观感和完整交互覆盖为 NOT_RUN。新增短窗未见必要，保留 G31 fair P95 26.174 ms FAIL、家内动态不足、OP-25 P1 OPEN、ENG-12、RENDER-JITTER-01、G32 留项及猫许可 P0。
+- 槽指纹核对八个名称，实际存在一份，与先前本地开发基准 SHA 一致，运行只使用副本。正式树 HS09-TE-G20、共享主库 HS09-T01.6/.git 及既有三树，约 45 GiB 可用，无新增树或残留 Godot/监控。原报告与档保留私有许可目录，公开仅保留脱敏工具、事件、哈希及核过的两张居民画面。
+
+复跑沿用上方人工试玩入口和受监督启动器。独立驱动为 `tools/godot/g33/independent.gd`，在 `run_fullstack.sh --thermal-run <fresh-dir> --runner <独立驱动绝对路径>` 后使用 `-- --g31-home-life --g32-resident-life --g33-town-story --g32-check g33_play --g32-source c6bb1c9908336355a0c2c63fb66bb70ae1a227e2`。只预置已核验的 `slot.json` 副本。
+
+[独立证据索引](evidence/g33/independent/index.json) · [开发谱系与短窗复算](evidence/g33/independent/development-audit.json)
+
+受测范围未确认新增当前 P0/P1，建议技术 PARTIAL 收口，等待研发总控外审和负责人裁决。G33-B、G34、能效及美术阶段仍待单独授权。
