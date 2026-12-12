@@ -1,0 +1,459 @@
+{
+  "schema": "g32-r01-d-runtime-v1",
+  "launchLimit": 8,
+  "launches": 8,
+  "runs": [
+    {
+      "ordinal": 1,
+      "id": "tidehaven-g32-r01.safety.jR1mmf",
+      "mode": "safety",
+      "candidates": "g32-off",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:29:47Z",
+      "endUtc": "2026-12-12T10:30:02Z",
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "exit": 0,
+      "actualPid": 34891,
+      "birth": "Sat Dec 12 18:29:47 2026",
+      "stop": null,
+      "completeHostSamples": 3,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "backup_only": true,
+        "blockedChairCAndF5": true,
+        "chairLoaded": true,
+        "clearChairC": true,
+        "clearChairF5": true,
+        "compatible_recovery": true,
+        "corrupt_primary": true,
+        "keyedRejection": true,
+        "primary": true,
+        "satInChair": true,
+        "v3_no_marker": true
+      },
+      "files": [
+        {
+          "file": "01-safety.run.json.gz",
+          "sha256": "e912a74886312b6c71ce65a1b515157b996516a837b5ff1e6d2bb76d436ea860",
+          "localRawSha256": "3644ffb103754935520a7ce3c1168b115963f6685d61c5c944ca86f945524614"
+        },
+        {
+          "file": "01-safety.host.json.gz",
+          "sha256": "b05eb22cf76c79a56fdbdff464c459e3e527c9e74c8a020f8b041b681f39f79a",
+          "localRawSha256": "b2e967422469786b476239027e471012dbde02c86dc775e7198c547800e3b40e"
+        },
+        {
+          "file": "01-safety.supervisor.json.gz",
+          "sha256": "4163821502b6db06f163dbb48711b041ed21f3013499d22577e0849dcdfbc096",
+          "localRawSha256": "dad62200897031caad729a912186bff2e5f01ea7a8b41dfeab4bd19fc36471c5"
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "id": "tidehaven-g32-r01.rollback.2Wu6Ws",
+      "mode": "rollback",
+      "candidates": "both-off",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:30:29Z",
+      "endUtc": "2026-12-12T10:30:39Z",
+      "inputSha256": null,
+      "exit": 0,
+      "actualPid": 35266,
+      "birth": "Sat Dec 12 18:30:29 2026",
+      "stop": null,
+      "completeHostSamples": 2,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "backup_only": true,
+        "compatible_recovery": true,
+        "corrupt_primary": true,
+        "keyedRejection": true,
+        "primary": true,
+        "v3_no_marker": true
+      },
+      "files": [
+        {
+          "file": "02-rollback.run.json.gz",
+          "sha256": "91bd25575aa60b551d2f265a403db088b0dfbceee0414ffa148480375e21ca1f",
+          "localRawSha256": "9d37cb675fe40b3c4309e895566ccc1303b524a6001ce4e49005dde22711f186"
+        },
+        {
+          "file": "02-rollback.host.json.gz",
+          "sha256": "ec600444b3bcd27ba8ac28391d7ae6a71657d50fb0dfe8dbcbea2fe32b4089a0",
+          "localRawSha256": "079b204e87fe0bd170be8c26fcf0ffe007847666d363253b3560ed653e0211e5"
+        },
+        {
+          "file": "02-rollback.supervisor.json.gz",
+          "sha256": "78c59375d0b94ab92bcc5e19c4851223f9584103aaa09754fe9200e303d552dc",
+          "localRawSha256": "b7fec312952ad2e5ffdcd2bf4fafdc84933c88ef0e127dd6dd331fba78c722c2"
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "id": "tidehaven-g32-r01.weather.iOgUez",
+      "mode": "weather",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:30:39Z",
+      "endUtc": "2026-12-12T10:31:09Z",
+      "inputSha256": null,
+      "exit": 0,
+      "actualPid": 35430,
+      "birth": "Sat Dec 12 18:30:39 2026",
+      "stop": null,
+      "completeHostSamples": 6,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "dryStart": true,
+        "everyResidentResumed": true,
+        "everyResidentSheltered": true,
+        "leftShelterFirst": true,
+        "noTeleportToShelter": true,
+        "resumedToInterruptedPhase": true,
+        "shelterUsesRoute": true,
+        "weatherBackToDay": true,
+        "wetWeather": true
+      },
+      "files": [
+        {
+          "file": "03-weather.run.json.gz",
+          "sha256": "78b213007c4bd6b83ba1a90f1c5aa0a650f493b9be1f8b8231e4d3b5776d1469",
+          "localRawSha256": "0f26eb404118730093acaa22bb2dc9c139b24394eaa5c60b8a44cb3e8740aaa5"
+        },
+        {
+          "file": "03-weather.host.json.gz",
+          "sha256": "3364c98258c85ef97f26d0396cbe0b29b5f52ed17e2f182df3bf027053c75484",
+          "localRawSha256": "a989e6b6844ea9bf8b4b5b6ce8eacddb994225cc8fec2140ff43793e9235e515"
+        },
+        {
+          "file": "03-weather.supervisor.json.gz",
+          "sha256": "c01600fb00eced0dc4f82151e1c0854dd08ee0731f81eb390d8b082105725e0a",
+          "localRawSha256": "893a0e1ffbee4c066d58ddfbdc771410b5b315752bba48fe406aeba4853e5e1c"
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "id": "tidehaven-g32-r01.tiers.pnV621",
+      "mode": "tiers",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:31:10Z",
+      "endUtc": "2026-12-12T10:33:10Z",
+      "inputSha256": null,
+      "exit": 1,
+      "actualPid": 35681,
+      "birth": "Sat Dec 12 18:31:10 2026",
+      "stop": null,
+      "completeHostSamples": 24,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "routeActuallyWalked": false,
+        "tierAllMidFromFar": false,
+        "tierAllPushedOut": false,
+        "tierAnimationFrozenFar": true,
+        "tierAnimationFrozenMid": true,
+        "tierAnimationFrozenMidFromFar": true,
+        "tierAnimationResumed": true,
+        "tierLifecycleBounded": true,
+        "tierNearEmptyAway": false,
+        "tierNearRestored": true,
+        "tierNearStart": true,
+        "tierNoTeleportOnReturn": true,
+        "tierPhysicsBackOn": true,
+        "tierPhysicsOffFar": true,
+        "tierPhysicsOnMid": true,
+        "tierPhysicsOnMidFromFar": true,
+        "tierPhysicsOnWhenNear": true
+      },
+      "files": [
+        {
+          "file": "04-tiers.run.json.gz",
+          "sha256": "ce565fc93992a0695d38a90758c7bec06a6f2a792bd56e3905e713c516476795",
+          "localRawSha256": "69ef0324969f147817ec92999c9ed2934e88fd5a3e837e7e3da2f0933ee629f8"
+        },
+        {
+          "file": "04-tiers.host.json.gz",
+          "sha256": "6c0ff9f8d6406b2577aa703882f8786c126623a4effc1e597ad9a93595c267e3",
+          "localRawSha256": "5b3dea900b918498c0384890f70923f10d41cc1c26508053a27b41a78cc07106"
+        },
+        {
+          "file": "04-tiers.supervisor.json.gz",
+          "sha256": "44a48aff23cb5c45de6cba1eacc95092872ab6c80f38852067df5c17b85eb823",
+          "localRawSha256": "18c4eb4d035b881baaa83e3e650e6b8cf964b25a159126b086869b2602f200bd"
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "id": "tidehaven-g32-r01.save.CpplSC",
+      "mode": "save",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:33:10Z",
+      "endUtc": "2026-12-12T10:35:00Z",
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "exit": 1,
+      "actualPid": 36473,
+      "birth": "Sat Dec 12 18:33:10 2026",
+      "stop": null,
+      "completeHostSamples": 22,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "observedFisherOnIndex5": false
+      },
+      "files": [
+        {
+          "file": "05-save.run.json.gz",
+          "sha256": "d0e8a89202fc6e9668eb92e0546a6fb890cc21f86cc8bf76effc5cca07d63d36",
+          "localRawSha256": "e4eef195a1c6b5cf8288bc2aeb5ed49a859fec7c195f2d54b281661eb1250c5a"
+        },
+        {
+          "file": "05-save.host.json.gz",
+          "sha256": "459ed22b2ca6b4395cd18f1e87bab50ec74dad8863ddcb0300c8de6c0acb0f81",
+          "localRawSha256": "e32320bff71d87b91bd043b6ce25841f494a2f25e7471c7431a5b08a988b0b12"
+        },
+        {
+          "file": "05-save.supervisor.json.gz",
+          "sha256": "15c333cdc775a2e9ce441dac6bcb3e18707368a56d80f0d40ebbb4a0bc6b813a",
+          "localRawSha256": "2ed1f545e47d9e71e5fc752e6a01ce85854b90e86e243347f39161f41bb80071"
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "id": "tidehaven-g32-r01.perf_home.DUBgjQ",
+      "mode": "perf_home",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "6204c7f5cb058ff99aa2d714f92d7a697c57846c",
+      "runnerSha256": "db1032536527af6d4db00fca901423b935d629976289ec1a2c4beb5503e2e19b",
+      "startedUtc": "2026-12-12T10:35:01Z",
+      "endUtc": "2026-12-12T10:36:23Z",
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "exit": 1,
+      "actualPid": 37266,
+      "birth": "Sat Dec 12 18:35:01 2026",
+      "stop": null,
+      "completeHostSamples": 17,
+      "thermalStates": [
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "g31ResidentCountKept": true,
+        "g32_home_rain_far": true,
+        "g32_home_rain_walk": true,
+        "homeDistrictDormant": true,
+        "homeDynamicActuallyMoved": false,
+        "homeLoaded": true
+      },
+      "files": [
+        {
+          "file": "06-perf_home.run.json.gz",
+          "sha256": "aa8f10c8a525506aa7eb9581922415ea65af01ecfba2382fbe7ffb1b8ad8a921",
+          "localRawSha256": "141998bce4a5144d9f8a6a625f46bc1c68ce5f3716347283ec0af60427aa55e4"
+        },
+        {
+          "file": "06-perf_home.host.json.gz",
+          "sha256": "1dba0f956150ada339c6e2903b7c7eb8669d2e241754fcca48ca77c66d9c8873",
+          "localRawSha256": "7612131442d7d140c39556ed152ee7ad98d9347e8105db61b4a6b8a5d72b4819"
+        },
+        {
+          "file": "06-perf_home.supervisor.json.gz",
+          "sha256": "e807ed9d3597b301fde1d4123c7043ae377d9cba629057b11ab563dd06ececd3",
+          "localRawSha256": "052f3aee12dac3817d2b79ba70975a120544955c9dac509fedac873233516321"
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "id": "tidehaven-g32-r01.save_and_tiers.oE3T1C",
+      "mode": "save_and_tiers",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "2747d8a9ee9051b191ea4a536ac4994034e3eaaf",
+      "runnerSha256": "5cb900336af9995a9b0650ebffc10f45cd21a4c5940e9da8f340cf9cbbf4efd1",
+      "startedUtc": "2026-12-12T10:36:25Z",
+      "endUtc": "2026-12-12T10:38:07Z",
+      "inputSha256": "31fd33fc29869073833260edb3971dcb29d920b9fff3729e3463caa961601db5",
+      "exit": 0,
+      "actualPid": 37847,
+      "birth": "Sat Dec 12 18:36:25 2026",
+      "stop": null,
+      "completeHostSamples": 21,
+      "thermalStates": [
+        "fair",
+        "nominal"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "allFarReached": true,
+        "farToMidPhysics": true,
+        "freshF5": true,
+        "g31CatBowlsKept": true,
+        "g31DoorsKept": true,
+        "g31FixtureReadable": true,
+        "g31FurnitureKept": true,
+        "g31InventoryKept": true,
+        "midToNearAnimated": true,
+        "observedFisherOnIndex5": true,
+        "originalBackup": true,
+        "residentMotionAfterReturn": true,
+        "roadBack": true,
+        "roadOutbound": true,
+        "savedMovingFisher": true
+      },
+      "files": [
+        {
+          "file": "07-save_and_tiers.run.json.gz",
+          "sha256": "a878a98bf10356c87dc0c58c61c9c40ed441170c42101170b769e95e54b5e08a",
+          "localRawSha256": "b2fb665a5b6f539bf8df24a2658563176b55ab9fe361ae2d5605a645aeaa480e"
+        },
+        {
+          "file": "07-save_and_tiers.host.json.gz",
+          "sha256": "75e930a07944c28b0e1cc752fcff3de8c4cdccea5b212708eefc94fa8c0f8b4a",
+          "localRawSha256": "95cf92a5ef032e4a39bff13edf6ef41ea83c1f34ca94d890282e7f29981d2425"
+        },
+        {
+          "file": "07-save_and_tiers.supervisor.json.gz",
+          "sha256": "d69cf051f854d3a94e6fe708781cd954e7e88c93e13702b84468d36d7855a3f5",
+          "localRawSha256": "7e8cdf7a6775b9dfdc241ed3546f68c7f2e8a3296c7cdfdfbb42c6e02001d378"
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "id": "tidehaven-g32-r01.restore.Nf9zgK",
+      "mode": "restore",
+      "candidates": "on",
+      "source": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+      "runtimeHead": "2747d8a9ee9051b191ea4a536ac4994034e3eaaf",
+      "runnerSha256": "5cb900336af9995a9b0650ebffc10f45cd21a4c5940e9da8f340cf9cbbf4efd1",
+      "startedUtc": "2026-12-12T10:38:07Z",
+      "endUtc": "2026-12-12T10:38:21Z",
+      "inputSha256": "4e10d2c8e77100e97e9e6866c59a4e3688c5d5bfcb98e09ef227862cca863dc6",
+      "exit": 1,
+      "actualPid": 38556,
+      "birth": "Sat Dec 12 18:38:07 2026",
+      "stop": null,
+      "completeHostSamples": 3,
+      "thermalStates": [
+        "fair"
+      ],
+      "manifestErrors": [],
+      "checks": {
+        "actualF9": true,
+        "fisherContinuedIndex5": true,
+        "legacyBowls": true,
+        "legacyFacts": true,
+        "legacyFurniture": true,
+        "legacyInventory": true,
+        "noTeleportOnRestore": false,
+        "posesMatchSlot": false
+      },
+      "files": [
+        {
+          "file": "08-restore.run.json.gz",
+          "sha256": "2888e169037d8c55affb52126d6660e6ec8e0ba0cc138a8713ed28dea02f993b",
+          "localRawSha256": "24bb14597165441120f08767619763f90c3abf463238b17ed5565fd0778dd961"
+        },
+        {
+          "file": "08-restore.host.json.gz",
+          "sha256": "e44150a9966fec5d42747d0303771f00c08dcd200b2ad1badbed13a2e06944a8",
+          "localRawSha256": "d01a4b34f4c7aa220f90ac6582991977740035f2ae61fe1277826e560d404b1f"
+        },
+        {
+          "file": "08-restore.supervisor.json.gz",
+          "sha256": "6ecc1905da179f2435d966d7477de86725220705648e8ba4ed119ea987232e9f",
+          "localRawSha256": "7fcd6a0e6b41a36b3b1c1d4bbea46253617fd6352f00b00af00fa3bde71c5923"
+        }
+      ]
+    }
+  ],
+  "probeRuns": [
+    {
+      "case": "missing_exit_marker",
+      "files": [
+        {
+          "file": "preflight-missing_exit_marker.host.json.gz",
+          "sha256": "bbc3b8e36db8c9506c1c0363bafed5de85aa882b1500d437dc68d5db0f866646",
+          "localRawSha256": "173543f1b7a5b7d26c5410dd519483832d40b1bd77608a4be2494a27e0323f75"
+        },
+        {
+          "file": "preflight-missing_exit_marker.supervisor.json.gz",
+          "sha256": "b20ffd8603afa4350b660badeaf3e683f204b353bd6c417cd6159a5b21d08c7f",
+          "localRawSha256": "ae537ca4067063dd6f180bf1f8f06a7cf9738cbe2d6323740fff86757ae5feb9"
+        }
+      ]
+    },
+    {
+      "case": "normal_exit",
+      "files": [
+        {
+          "file": "preflight-normal_exit.host.json.gz",
+          "sha256": "5660bcb1ed181894cb6c330f83179f6ef079fa4658843d80e65562e2c8a27a35",
+          "localRawSha256": "82f6d889fb296ea14e1efe8a49f4868cf32348c58ed12e92e26b7ba0764767d3"
+        },
+        {
+          "file": "preflight-normal_exit.supervisor.json.gz",
+          "sha256": "d85f45abca078f5e1c7e21dacce75ff12f09bdf548887620f9900467a1dab475",
+          "localRawSha256": "49c02c46783c6dbebee3c42c5c9404f372f29335f9fce132964aa6dcacca57e7"
+        }
+      ]
+    },
+    {
+      "case": "simulated_stop",
+      "files": [
+        {
+          "file": "preflight-simulated_stop.host.json.gz",
+          "sha256": "64d66165c9c526ef4f7294cf4832a9e78fb680e05fd884468f95e3952a687bc5",
+          "localRawSha256": "4ccf8399e62b9ea55d8343bfe556177d56bff3b317b62c32740de35eff1252f4"
+        },
+        {
+          "file": "preflight-simulated_stop.supervisor.json.gz",
+          "sha256": "11fb547266f46b822267948cd33a573f900a2704bf5ad00c1b7e58284cb7ec82",
+          "localRawSha256": "2b4d98991be4fcb7e28fd70ce8ee06a0bfd9d0a9f5d0e2dcdc4ffe54d17631de"
+        }
+      ]
+    }
+  ],
+  "note": "Public gzip files are JSON diagnostics with local absolute paths redacted. The unaltered diagnostics, engine output and isolated slots stay in the local trial evidence directory."
+}

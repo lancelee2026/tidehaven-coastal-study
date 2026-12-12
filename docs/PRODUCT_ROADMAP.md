@@ -86,3 +86,5 @@ G31 独立 L3 QA 建议技术 PARTIAL 收口。代表性交易、最终姿态、
 开发自测 PARTIAL：天气响应一次未触发输入（PARTIAL），其余切片通过；有界短窗达门槛。默认 G18 入口与 PRODUCT/PRODUCTION HOLD 不变，独立 QA 待外审，G33 及能效专项未启动。[G32 接力](../handoff/TE-G32_RESUME.md)
 
 2026-12-12 R01 更正：外审确认 G32 存在公共存档契约回退（G31 座椅 guard 被跳过、不兼容主档被当损坏档）与无监督测试违规，G32-C / G32-E 改判静态确认 FAIL（已修待验）、G32-F 改判 PARTIAL。R01 已做静态补正（生产源码 `2766cd86`），但宿主 `ps` 被策略阻断、Godot 启动 0 次，`ENGINEERING_GATE=HOLD`、`RUNTIME_GATE=BLOCKED_HOST_POLICY`。居民生活三大支柱的既有内容（三名居民、各三个活动点、旧故事与交易）保留；独立 L3 QA 与 G33 均未授权。
+
+G32-R01-D 完成受监督定向验证，原生档案保护及身体避雨证据已补。工程 HOLD，等待总控裁决，G33 待授权。[G32 接力](../handoff/TE-G32_RESUME.md)

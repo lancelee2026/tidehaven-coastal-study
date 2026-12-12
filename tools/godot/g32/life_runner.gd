@@ -12,7 +12,7 @@ func _run() -> void:
 	# fallback (unmonitored runs without PID birth or thermal attestation) is withdrawn;
 	# its evidence version stays in Git at f6aa192. Outside the strict supervisor
 	# (run_fullstack.sh --thermal-run) nothing starts, and `--g32-out` grants nothing.
-	if not _thermal_dir.begins_with("/tmp/"):
+	if OS.get_environment("TIDEHAVEN_THERM_STRICT") != "1" or not _thermal_dir.begins_with("/tmp/"):
 		printerr("G32_SUPERVISION_REQUIRED: launch through run_fullstack.sh --thermal-run <fresh /tmp dir>")
 		quit(2)
 		return
@@ -54,7 +54,9 @@ func _run() -> void:
 		await _finish_thermal(2)
 		return
 	_set_marker("setup")
-	await _pause(2.0)
+	var host_deadline := Time.get_ticks_msec() + 9000
+	while not _awaited_good_host() and Time.get_ticks_msec() < host_deadline and _stop.is_empty():
+		await _pause(.25)
 	# R01: no unsupervised branch. A missing, mismatched or unattested host sample stops the run.
 	if not _awaited_good_host():
 		_data.manifestErrors.append("HOST_NOT_READY_OR_PID_MISMATCH")
@@ -72,7 +74,15 @@ func _run() -> void:
 		"save": await _save_slice()
 		"restore": await _restore_slice()
 		"rollback": await _rollback()
+		"safety":
+			await _chair_safety()
+			await _rollback()
 		"tiers": await _tiers()
+		"save_and_tiers":
+			await _save_slice()
+			_write_report()
+			if _stop.is_empty():
+				await _tiers()
 		"perf_home": await _perf_home()
 		"perf_town": await _perf_town()
 		_: checks.unknownMode = false
@@ -87,13 +97,13 @@ func _runtime_errors(m: Dictionary) -> Array[String]:
 		errors.append("FIXED_PRODUCTION_SOURCE_MISMATCH")
 	if m.world != "town" or m.driver != "metal" or m.method != "forward_plus" or "M4" not in m.adapter:
 		errors.append("WORLD_OR_RENDERER_MISMATCH")
-	if absf(float(m.scale) - .77) > .01 or int(m.cap) != 60 or m.quality != "medium" or not m.sessionIsIsolated:
+	if m.window != [1920, 1080] or int(m.vsync) != DisplayServer.VSYNC_ENABLED or int(m.scalingMode) != Viewport.SCALING_3D_MODE_FSR2 or absf(float(m.scale) - .77) > .01 or int(m.cap) != 60 or m.quality != "medium" or not m.sessionIsIsolated:
 		errors.append("DISPLAY_OR_SLOT_MISMATCH")
 	if not m.g23Town or not m.g23R01 or not m.core or m.catClips != 51:
 		errors.append("FULL_STACK_MISMATCH")
-	if _mode != "rollback" and (not m.candidateOn or not m.residentSchedule):
+	if _mode not in ["rollback", "safety"] and (not m.candidateOn or not m.residentSchedule):
 		errors.append("RESIDENT_SCHEDULE_NOT_ACTIVE")
-	if _mode == "rollback" and (m.candidateOn or m.residentSchedule):
+	if _mode in ["rollback", "safety"] and (m.candidateOn or m.residentSchedule):
 		errors.append("CANDIDATE_STILL_ON")
 	return errors
 
@@ -108,7 +118,7 @@ func _row(id: String) -> Dictionary:
 	if actor == null:
 		return {}
 	var stop: Dictionary = actor._stop() if actor.schedule else {}
-	return {"point": str(stop.get("id", "")), "activity": str(stop.get("activity", "")),
+	return {"yaw": actor.rotation.y, "point": str(stop.get("id", "")), "activity": str(stop.get("activity", "")),
 		"phase": int(actor.phase), "target": int(actor.target), "goal": int(actor.walk_goal),
 		"state": str(actor.state), "dwell": snapped(float(actor.dwell), 0.01), "talking": bool(actor.talking),
 		"arrivals": int(actor.arrivals), "meters": snapped(float(actor.meters), 0.02),
@@ -302,6 +312,17 @@ func _walk_player(x: float, z: float, tolerance := 0.4, seconds := 9.0) -> bool:
 	await _aim(Vector3(x, cam.global_position.y, z))
 	return await _move_toward_xz(pilot, cam, Vector3(x, 0, z), tolerance, seconds, false)
 
+func _shelter_body(actor: Node3D) -> Dictionary:
+	var anchor: Vector3 = actor.route[int(actor.shelter_index)]
+	var delta: Vector3 = actor.global_position - anchor
+	return {"distanceM": Vector2(delta.x, delta.z).length(), "heightErrorM": absf(delta.y),
+		"grounded": actor.is_on_floor(), "at": _vec(actor.global_position), "anchor": _vec(anchor)}
+
+func _outside_shelter(actor: Node3D) -> bool:
+	if actor == null:
+		return false
+	return _shelter_body(actor).distanceM > .52
+
 func _weather() -> void:
 	var c := checks
 	await _fixture_at(-28.0, -205.0, "same stand as the life traces")
@@ -319,7 +340,7 @@ func _weather() -> void:
 		var away := true
 		for id in CURATED:
 			var actor := _actor(id)
-			if actor == null or int(actor.target) == int(actor.shelter_index):
+			if not _outside_shelter(actor):
 				away = false
 		if away:
 			break
@@ -327,16 +348,22 @@ func _weather() -> void:
 	_data["weather"]["beforeRain"] = _snapshot_all()
 	c.leftShelterFirst = CURATED.all(func(id):
 		var actor = _actor(id)
-		return actor != null and int(actor.target) != int(actor.shelter_index))
+		return _outside_shelter(actor))
 	if not c.leftShelterFirst:
 		return
 	var meters := {}
+	var interrupted := {}
 	for id in CURATED:
 		meters[id] = float(_actor(id).meters)
+		interrupted[id] = int(_actor(id).phase)
 	await _tap(KEY_R)
 	await _pause(1.0)
 	_data["weather"]["wetRequested"] = str(app.lighting.current_weather)
-	c.wetWeather = app.lighting.current_weather != "day"
+	c.wetWeather = app.lighting.current_weather == "overcast"
+	if not c.wetWeather:
+		_data["testInvalid"] = "R_DID_NOT_SWITCH_DAY_TO_OVERCAST"
+		return
+	var final_legs := {}
 	var shelters := {}
 	var samples: Array = []
 	var last: Dictionary = {}
@@ -348,8 +375,12 @@ func _weather() -> void:
 			if actor == null:
 				continue
 			var row := _row(id)
+			var body := _shelter_body(actor)
+			row["body"] = body
 			shelters[id] = row
-			if not (bool(row.shelter) and bool(row.sheltered) and bool(row.grounded)):
+			if int(actor.target) == int(actor.shelter_index) and body.distanceM > .32:
+				final_legs[id] = maxf(float(final_legs.get(id, 0.0)), body.distanceM)
+			if not (bool(row.shelter) and body.grounded and body.heightErrorM <= .15 and body.distanceM <= .32):
 				done = false
 			var now: Vector3 = actor.global_position
 			if last.has(id):
@@ -367,8 +398,9 @@ func _weather() -> void:
 	# predicate shared the production blind spot (`target == shelterIndex`).
 	c.shelterUsesRoute = CURATED.all(func(id):
 		var row: Dictionary = shelters.get(id, {})
-		return int(row.get("legs", 0)) >= 1 and bool(row.get("sheltered", false)) and bool(row.get("grounded", false)) \
-			and int(row.get("target", -1)) == int(_actor(id).shelter_index) and float(row.get("onFloorDist", -1.0)) <= 0.32)
+		var body: Dictionary = row.get("body", {})
+		return float(final_legs.get(id, 0.0)) > .32 and bool(body.get("grounded", false)) and float(body.get("heightErrorM", INF)) <= .15 and float(body.get("distanceM", INF)) <= .32 and float(_actor(id).meters) > meters[id] + .2)
+	_data["weather"]["observedUnfinishedFinalLegM"] = final_legs
 	c.noTeleportToShelter = float(_data["weather"].shelterWalk.maxStep) < 1.0
 	_data["weather"]["walkedToShelter"] = CURATED.all(func(id): return float(_actor(id).meters) > meters[id] + 0.5)
 	_set_marker("weather_clear")
@@ -394,7 +426,7 @@ func _weather() -> void:
 	c.everyResidentResumed = CURATED.all(func(id): return not bool(resumed.get(id, {}).get("shelter", true)))
 	# R01: the rain must end on the stop it interrupted, not on stop 0 for everyone.
 	c.resumedToInterruptedPhase = CURATED.all(func(id):
-		return int(resumed.get(id, {}).get("phase", -1)) == int(resumed.get(id, {}).get("resumePhase", -2)))
+		return int(resumed.get(id, {}).get("phase", -1)) == int(interrupted.get(id, -2)))
 	c.weatherBackToDay = app.lighting.current_weather == "day"
 	_data["weather"]["end"] = str(app.lighting.current_weather)
 	_data["weather"]["schedule"] = app.residents.schedule_report()
@@ -471,77 +503,248 @@ func _press_button(panel: Control, label_part: String) -> bool:
 			return true
 	return false
 
+func _point(v: Array) -> Vector3:
+	return Vector3(v[0], v[1], v[2])
+
 func _save_slice() -> void:
-	var c := checks
-	var wait := Time.get_ticks_msec() + 25000
-	while Time.get_ticks_msec() < wait and _stop.is_empty():
-		var moving := false
-		for id in CURATED:
-			var actor = _actor(id)
-			if actor != null and (str(actor.state) == "travel" or float(actor.meters) > 0.0):
-				moving = true
-		if moving:
-			break
-		await _pause(0.4)
+	var imported: Dictionary = _fixture_json(app.session_path)
+	if imported.is_empty() or imported.get("homeLife") != "g31":
+		checks.validG31Fixture = false
+		return
+	await _tap(KEY_F9)
+	_check_g31_import()
+	await _capture_mouse()
+	await _fixture_at(-28.0, -205.0, "player stand inside resident physics range for F5")
+	_data["fixtureRelocations"] = travel_fixtures
+	_data["dwellFixture"] = _shorten_dwells(.12)
+	_set_marker("save_wait_fisher_leg")
+	var fisher := _actor("bay_fisher")
+	_data["fisherDwellFixture"] = {"importedRemainingSec": fisher.dwell, "capSec": 4.0}
+	fisher.dwell = minf(float(fisher.dwell), 4.0)
+	var deadline := Time.get_ticks_msec() + 65000
+	var before: Vector3 = fisher.global_position
+	var available := false
+	while Time.get_ticks_msec() < deadline and _stop.is_empty():
+		var target_index: int = int(fisher.target)
+		if int(fisher.walk_goal) == 5 and target_index == 5 and fisher.dwell <= 0.0 and fisher.state == "travel":
+			var to_target: Vector3 = fisher.route[5] - fisher.global_position
+			if Vector2(to_target.x, to_target.z).length() > .38 and fisher.global_position.distance_to(before) > .035:
+				available = true
+				break
+		before = fisher.global_position
+		await _pause(.18)
+	checks.observedFisherOnIndex5 = available
 	_data["beforeSave"] = _snapshot_all()
-	await _tap_key(KEY_F5)
-	await _pause(1.2)
-	c.savedWhileActive = FileAccess.file_exists(app.session_path)
-	_data["saveToast"] = app.life_ui.toast_label.text if app.life_ui.toast_label != null else ""
-	_data["sessionPath"] = app.session_path
-	_data["slotSha256"] = FileAccess.get_sha256(app.session_path) if c.savedWhileActive else null
-	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(app.session_path)) if c.savedWhileActive else {}
-	_data["savedSchedule"] = saved.get("residentSchedule")
-	_data["savedResidentLifeVersion"] = saved.get("residentLife", {}).get("version")
-	_data["savedSchedules"] = saved.get("residentLife", {}).get("schedules", {})
-	c.markedAsG32 = saved.get("residentSchedule") == "g32"
-	c.schedulePersisted = not _data["savedSchedules"].is_empty()
+	if not available:
+		return
+	var old := FileAccess.get_sha256(app.session_path)
+	await _tap(KEY_F5)
+	var sha := FileAccess.get_sha256(app.session_path)
+	var saved: Dictionary = _fixture_json(app.session_path)
+	var life: Dictionary = saved.get("residentLife", {})
+	var pose: Dictionary = life.get("poses", {}).get("bay_fisher", {})
+	checks.freshF5 = not sha.is_empty() and sha != old and saved.get("residentSchedule") == "g32"
+	checks.savedMovingFisher = int(pose.get("target", -1)) == 5 and float(pose.get("dwell", -1)) == 0.0
+	checks.originalBackup = FileAccess.get_sha256(app.session_path + ".bak") == old
+	_data["saveProof"] = {"beforeSha256": old, "slotSha256": sha, "toast": app.life_ui.toast_label.text,
+		"fisher": pose, "residentVersion": life.get("version"), "validatedFile": app.validate_save_payload(saved).get("valid", false)}
 
 func _restore_slice() -> void:
-	var c := checks
-	if not FileAccess.file_exists(app.session_path):
-		c.inputSlotPresent = false
+	var input: Dictionary = _fixture_json(app.session_path)
+	if input.get("residentSchedule") != "g32":
+		checks.validG32Fixture = false
 		return
-	var input: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(app.session_path))
-	_data["inputSlotSha256"] = FileAccess.get_sha256(app.session_path)
-	_data["inputSchedules"] = input.get("residentLife", {}).get("schedules", {})
-	c.inputSlotPresent = true
-	await _tap_key(KEY_F9)
-	await _pause(1.5)
-	_data["afterRestore"] = _snapshot_all()
-	_data["afterRestoreSchedule"] = app.residents.schedule_report()
-	var restored: Dictionary = _data.afterRestore
-	var ok := true
-	for id in _data.inputSchedules:
-		var saved: Dictionary = _data.inputSchedules[id]
-		var row: Dictionary = restored.get(id, {})
-		if str(row.get("point", "")) != str(saved.get("point", "")):
-			ok = false
-	c.semanticPointRestored = ok
-	c.threeActorsAfterRestore = app.residents.actors.size() == 3
-	c.posesMatchSlot = CURATED.all(func(id): return not _row(id).is_empty())
-	c.noTeleportOnRestore = CURATED.all(func(id):
-		var actor = _actor(id)
-		return actor != null and float(actor.dwell) >= 0.0)
+	var poses: Dictionary = input.get("residentLife", {}).get("poses", {})
+	if not CURATED.all(func(id): return poses.has(id) and poses[id].has("phase")):
+		checks.validG32Fixture = false
+		return
+	var base_sha := FileAccess.get_sha256(app.session_path)
+	var begin := Time.get_ticks_msec()
+	# _tap sends F9 and waits one physics frame. Capture the pose before a
+	# long render wait can conflate the import and post-load walking.
+	await _tap(KEY_F9)
+	var loaded_at := Time.get_ticks_msec()
+	var audit := {}
+	var positions_ok := true
+	for id in CURATED:
+		var actor := _actor(id)
+		var saved: Dictionary = poses[id]
+		var at := _point(saved.at)
+		var corrected: Vector3 = app.worlds.town.restore_ground_pose(at)
+		var here: Vector3 = actor.global_position
+		var xz := Vector2(here.x - at.x, here.z - at.z).length()
+		var dy := absf(here.y - corrected.y)
+		var yaw_error := absf(wrapf(actor.rotation.y - float(saved.yaw), -PI, PI))
+		var matches: bool = xz <= .10 and dy <= .10 and yaw_error <= .26 and int(actor.phase) == int(saved.phase) and int(actor.target) == int(saved.target) and _row(id).point == saved.point
+		positions_ok = positions_ok and matches
+		audit[id] = {"savedAt": _vec(at), "loadedAt": _vec(here), "xzErrorM": xz, "heightErrorM": dy,
+			"groundCorrectionY": corrected.y - at.y, "yawErrorRad": yaw_error, "phaseMatch": int(actor.phase) == int(saved.phase),
+			"targetMatch": int(actor.target) == int(saved.target), "pointMatch": _row(id).point == saved.point}
+	checks.actualF9 = app.life_ui.toast_label.text.contains("已恢复") and FileAccess.get_sha256(app.session_path) == base_sha
+	checks.posesMatchSlot = positions_ok
+	var fisher := _actor("bay_fisher")
+	var fisher_from: Vector3 = fisher.global_position
+	var goal: Vector3 = fisher.route[5]
+	var first := _row("bay_fisher")
+	var samples: Array = []
+	var previous := fisher_from
+	var previous_ms := loaded_at
+	var continuous := true
+	for poll in 15:
+		await _pause(.2)
+		var now := Time.get_ticks_msec()
+		var next: Vector3 = fisher.global_position
+		var step := Vector2(next.x - previous.x, next.z - previous.z).length()
+		var dt := (now - previous_ms) / 1000.0
+		continuous = continuous and step <= 1.18 * dt + .08
+		samples.append({"dt": dt, "step": step, "pos": _vec(next), "state": fisher.state, "target": fisher.target})
+		previous = next
+		previous_ms = now
+	var start_gap := Vector2(fisher_from.x - goal.x, fisher_from.z - goal.z).length()
+	var end_gap := Vector2(previous.x - goal.x, previous.z - goal.z).length()
+	checks.fisherContinuedIndex5 = int(poses.bay_fisher.target) == 5 and first.state == "travel" and float(first.dwell) == 0.0 and start_gap - end_gap >= .12
+	checks.noTeleportOnRestore = continuous and positions_ok
+	var stacks: Dictionary = input.get("inventory", {}).get("stacks", {})
+	checks.legacyInventory = stacks.size() == app.inventory.stacks.size() and stacks.keys().all(func(id): return int(stacks[id]) == app.inventory.get_count(id))
+	checks.legacyFacts = app.residents.story.facts == input.residentLife.story.facts
+	checks.legacyFurniture = app.luminaires.entries.size() == int(input.luminaireCount)
+	checks.legacyBowls = app.cat_companion.bowl_portions == input.cat.bowlPortions
+	_data["restoreProof"] = {"inputSha256": base_sha, "f9SampleDelayMs": loaded_at - begin, "poses": audit,
+		"travel": samples, "fisherTargetDistanceBefore": start_gap, "fisherTargetDistanceAfter": end_gap}
+
+func _fingerprints(path: String) -> Array:
+	var result: Array = []
+	for f in [path, path + ".bak", path + ".corrupt"]:
+		result.append(FileAccess.get_sha256(f) if FileAccess.file_exists(f) else null)
+	return result
+
+func _serialize_case(path: String, value: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(value)
+	f.close()
+	return true
+
+func _state_fingerprint() -> Array:
+	return [app.current_world, app.lighting.current_weather, app.inventory.stacks.duplicate(),
+		app.residents.relationships.duplicate(true), app.residents.progress.duplicate(true), pilot.global_position]
 
 func _rollback() -> void:
-	var c := checks
-	var present := FileAccess.file_exists(app.session_path)
-	var before: Variant = FileAccess.get_sha256(app.session_path) if present else null
-	_data["g32Slot"] = {"path": app.session_path, "sha256Before": before,
-		"residentSchedule": JSON.parse_string(FileAccess.get_file_as_string(app.session_path)).get("residentSchedule") if present else null,
-		"schemaVersion": JSON.parse_string(FileAccess.get_file_as_string(app.session_path)).get("schemaVersion") if present else null}
-	c.candidateOff = not app.residents.schedule_enabled
-	await _tap_key(KEY_F9)
-	await _pause(1.2)
-	_data["refusal"] = {"toast": app.life_ui.toast_label.text if app.life_ui.toast_label != null else ""}
-	c.refusedG32Slot = app.residents.actors.size() == 3 and app.residents.schedule_enabled == false
-	await _tap_key(KEY_F5)
-	await _pause(1.0)
-	var after: Variant = FileAccess.get_sha256(app.session_path) if FileAccess.file_exists(app.session_path) else null
-	_data["g32Slot"]["sha256After"] = after
-	c.f5KeptOriginal = after == before
-	_data["statusAfterRollback"] = {"weather": str(app.lighting.current_weather), "world": str(app.current_world)}
+	var g32 := _fixture_json(_arg("--r01-g32-fixture", ""))
+	var legacy := _fixture_json(_arg("--r01-legacy-fixture", ""))
+	if g32.get("residentSchedule") != "g32" or legacy.is_empty() or not app.validate_save_payload(legacy).get("valid", false):
+		checks.validRollbackFixtures = false
+		return
+	_set_marker("rollback_contracts")
+	var no_marker := g32.duplicate(true)
+	no_marker.erase("residentSchedule")
+	var expected := "INCOMPATIBLE_RESIDENT_SCHEDULE"
+	var matrix := {}
+	for case in ["primary", "backup_only", "corrupt_primary", "v3_no_marker", "compatible_recovery"]:
+		var path := _thermal_dir.path_join("case_" + case + ".json")
+		var prepared := true
+		var case_g32 := g32.duplicate(true)
+		if app.home_life == null:
+			case_g32.erase("homeLife")
+		var stripped := no_marker.duplicate(true)
+		if app.home_life == null:
+			stripped.erase("homeLife")
+		match case:
+			"primary":
+				prepared = _serialize_case(path, JSON.stringify(case_g32)) and _serialize_case(path + ".bak", JSON.stringify(legacy))
+			"backup_only":
+				prepared = _serialize_case(path + ".bak", JSON.stringify(case_g32))
+			"corrupt_primary":
+				prepared = _serialize_case(path, "{") and _serialize_case(path + ".bak", JSON.stringify(case_g32))
+			"v3_no_marker":
+				prepared = _serialize_case(path, JSON.stringify(stripped))
+			"compatible_recovery":
+				prepared = _serialize_case(path, "{") and _serialize_case(path + ".bak", JSON.stringify(legacy))
+		if not prepared:
+			checks["testInvalid_" + case] = false
+			continue
+		var before := _fingerprints(path)
+		var state := _state_fingerprint()
+		var load_r: Dictionary = app.load_session_state(path)
+		if case == "compatible_recovery":
+			checks[case] = load_r.get("loaded", false) and load_r.get("recoveredFromBackup", false) and FileAccess.get_sha256(path + ".corrupt") == before[0]
+			matrix[case] = {"recovered": checks[case], "primaryError": load_r.get("primaryError")}
+			continue
+		var save_r: Dictionary = app.save_session_state(path)
+		var after := _fingerprints(path)
+		checks[case] = load_r.get("reason") == expected and save_r.get("reason") == expected and before == after and _state_fingerprint() == state and after[2] == null
+		matrix[case] = {"before": before, "after": after, "readReason": load_r.get("reason"), "writeReason": save_r.get("reason")}
+	var key_path := _thermal_dir.path_join("key_slot.json")
+	var keyed := g32.duplicate(true)
+	if app.home_life == null:
+		keyed.erase("homeLife")
+	_serialize_case(key_path, JSON.stringify(keyed))
+	var previous: String = app.session_path
+	app.session_path = key_path
+	var key_before := _fingerprints(key_path)
+	var key_state := _state_fingerprint()
+	await _tap(KEY_F9)
+	var read_toast: String = app.life_ui.toast_label.text
+	await _tap(KEY_F5)
+	var write_toast: String = app.life_ui.toast_label.text
+	app.session_path = previous
+	checks.keyedRejection = not read_toast.is_empty() and read_toast.contains("居民日程") and write_toast.contains("居民日程") and key_before == _fingerprints(key_path) and _state_fingerprint().slice(0, 5) == key_state.slice(0, 5)
+	_data["rollbackProof"] = {"apiCases": matrix, "keyReadToast": read_toast, "keyWriteToast": write_toast}
+
+func _chair_safety() -> void:
+	await _tap(KEY_F9)
+	var chair: Dictionary = {}
+	for item in app.luminaires.entries:
+		if item.catalogItemId == "g31_oak_chair":
+			chair = item
+			break
+	checks.chairLoaded = not chair.is_empty()
+	if chair.is_empty():
+		return
+	await _capture_mouse()
+	await _aim(chair.root.global_position + Vector3.UP * .40)
+	await _tap(KEY_C)
+	checks.satInChair = pilot.active_seat.get("id") == chair.id
+	if not checks.satInChair:
+		return
+	# Reuse the G31 safety fixture geometry. These colliders affect only the
+	# isolated seated check and are removed before the clean F5 sample.
+	var point := _point(pilot.active_seat.standPos)
+	var center: Vector3 = chair.root.global_position
+	var positions: Array[Vector3] = [point, pilot.get_pre_seat_position()]
+	for angle: float in [.64, -.64, 1.18, -1.18]:
+		positions.append(center + (point - center).rotated(Vector3.UP, angle))
+	var blockers: Array = []
+	for at in positions:
+		var body := StaticBody3D.new()
+		body.collision_layer = LuminaireSystem.LAYER_ITEMS
+		body.collision_mask = 0
+		var collider := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(.38, 1.5, .38)
+		collider.shape = box
+		body.add_child(collider)
+		app.add_child(body)
+		body.global_position = at + Vector3.UP * .75
+		blockers.append(body)
+	await _pause(.25)
+	var slot: String = app.session_path
+	var baseline := _fingerprints(slot)
+	var api: Dictionary = app.save_session_state(slot)
+	await _tap(KEY_F5)
+	var blocked_toast: String = app.life_ui.toast_label.text
+	await _tap(KEY_C)
+	checks.blockedChairCAndF5 = pilot.is_seated and api.get("reason") == "UNSAFE_HOME_CHAIR_EXIT" and blocked_toast.contains("安全落脚点") and _fingerprints(slot) == baseline
+	for body in blockers:
+		body.queue_free()
+	await _pause(.3)
+	await _tap(KEY_F5)
+	var saved := _fixture_json(slot)
+	checks.clearChairF5 = FileAccess.get_sha256(slot) != baseline[0] and FileAccess.get_sha256(slot + ".bak") == baseline[0] and not saved.get("player", {}).get("isSeated", true)
+	await _tap(KEY_C)
+	checks.clearChairC = not pilot.is_seated
+	_data["chairSafety"] = {"blockedReason": api.get("reason"), "blockedToast": blocked_toast, "backupInitiallyPresent": baseline[1] != null}
 
 func _fixture_json(path: String) -> Dictionary:
 	if path.is_empty() or not FileAccess.file_exists(path):
@@ -580,7 +783,7 @@ func _check_g31_import() -> void:
 		"residents": app.residents.actors.size(), "homeLife": str(fx.get("homeLife", ""))}
 	c.g31FixtureReadable = true
 	c.g31FurnitureKept = app.luminaires.entries.size() == int(fx.get("luminaireCount", -1))
-	c.g31InventoryKept = live_total == fx_total and live_stacks.keys() == fx_stacks.keys()
+	c.g31InventoryKept = live_total == fx_total and live_stacks.size() == fx_stacks.size() and fx_stacks.keys().all(func(id): return int(live_stacks.get(id, -1)) == int(fx_stacks[id]))
 	c.g31CatBowlsKept = live_bowls == fx_bowls and not live_bowls.is_empty()
 	c.g31DoorsKept = live_doors == fx_doors
 
@@ -629,6 +832,7 @@ func _perf_home() -> void:
 		_move_during_perf()
 		await _window("g32_home_rain_walk", 31.0)
 	_data["homeDynamic"] = {"distanceM": sim_distance, "waypoints": sim_points}
+	c.homeDynamicActuallyMoved = sim_distance >= 12 and sim_points >= 4
 	for row in _data.windows:
 		checks[row.label] = row.secs >= 30.0 and row.fps >= 45.0 and row.frameMs.p95 <= 23.012
 
@@ -638,7 +842,7 @@ var sim_points := 0
 
 func _move_during_perf(points: Array = []) -> void:
 	if points.is_empty():
-		points = [Vector3(-3.0, 0, -1.5), Vector3(-6.2, 0, -1.0), Vector3(-6.4, 0, 2.2), Vector3(-3.2, 0, 2.0)]
+		points = [Vector3(-6.48, 0, -1.07), Vector3(-6.48, 0, 1.65), Vector3(-6.48, 0, 2.55), Vector3(-6.48, 0, .65)]
 	while Time.get_ticks_msec() < sim_until and _stop.is_empty():
 		for point in points:
 			var before: Vector3 = pilot.global_position
@@ -714,110 +918,66 @@ func _perf_town() -> void:
 	for row in _data.windows:
 		checks[row.label] = row.secs >= 30.0 and row.fps >= 45.0 and row.frameMs.p95 <= 23.012
 
-func _tier_of(report: Dictionary, tier: String) -> int:
-	var n := 0
-	for id in CURATED:
-		if str(report.tiers.get(id, {}).get("tier", "")) == tier:
-			n += 1
-	return n
-
-func _tier_physics(report: Dictionary, tier: String, expected: bool) -> bool:
-	for id in CURATED:
-		var row: Dictionary = report.tiers.get(id, {})
-		if str(row.get("tier", "")) == tier and bool(row.get("physics", not expected)) != expected:
-			return false
-	return true
-
-func _tier_animation_paused(report: Dictionary, tier: String) -> bool:
-	for id in CURATED:
-		var row: Dictionary = report.tiers.get(id, {})
-		if str(row.get("tier", "")) == tier and absf(float(row.get("animationSpeed", -1.0))) > 0.001:
-			return false
-	return true
-
-func _transition_count(report: Dictionary) -> int:
-	return int(report.get("counts", {}).get("transitions", 0))
-
-## Walk the player away from the district so the tier switch is real, then come back.
-## Two bounded lifecycle rounds: leave (near -> mid/far) and return (mid/far -> near).
 func _tiers() -> void:
-	var c := checks
-	var near_x := -28.0
-	var near_z := -205.0
-	var far_x := -37.7
-	var far_z := -121.0
-	await _fixture_at(near_x, near_z, "the stand the life traces use, inside 30 m of all three")
-	var before: Dictionary = app.residents.schedule_report()
-	_data["tiers"] = {"near": before}
-	c.tierNearStart = _tier_of(before, "near") == 3
-	c.tierPhysicsOnWhenNear = _tier_physics(before, "near", true)
-	var start_transitions := _transition_count(before)
-
-	# A real walk out of the district, sprinting the whole way, so the switch is distance-driven.
-	var walked_out := await _walk_player(far_x, far_z, 1.2, 45.0)
-	_data["tiers"]["walkedOut"] = walked_out
-	_data["tiers"]["standFar"] = _vec(cam.global_position)
-	await _pause(1.5)
-	var far: Dictionary = app.residents.schedule_report()
-	_data["tiers"]["far"] = far
-	c.tierNearEmptyAway = _tier_of(far, "near") == 0
-	c.tierAllPushedOut = _tier_of(far, "mid") + _tier_of(far, "far") == 3
-	c.tierPhysicsOnMid = _tier_physics(far, "mid", true)
-	c.tierPhysicsOffFar = _tier_physics(far, "far", false)
-	c.tierAnimationFrozenMid = _tier_animation_paused(far, "mid")
-	c.tierAnimationFrozenFar = _tier_animation_paused(far, "far")
-	var after_leave := _transition_count(far)
-	var far_tick := Time.get_ticks_msec()
-
-	# R01: the return trip stops in the mid band, so far -> mid is really crossed. This is
-	# the transition that used to leave physics off. The stand lies on the walked line and
-	# can be moved by `--g32-mid-stand x,z` after a survey; the check itself is unchanged.
-	var mid_x := far_x + (near_x - far_x) * 0.48
-	var mid_z := far_z + (near_z - far_z) * 0.48
-	var mid_arg := _arg("--g32-mid-stand", "")
-	if not mid_arg.is_empty() and mid_arg.contains(","):
-		mid_x = float(mid_arg.get_slice(",", 0))
-		mid_z = float(mid_arg.get_slice(",", 1))
-	var walked_mid := await _walk_player(mid_x, mid_z, 1.2, 45.0)
-	var landed_mid: Dictionary = app.residents.schedule_report()
-	var mid_tick := Time.get_ticks_msec()
-	_data["tiers"]["walkedMid"] = walked_mid
-	_data["tiers"]["midStand"] = _vec(cam.global_position)
-	_data["tiers"]["landedMid"] = landed_mid
-	await _pause(1.5)
-	var mid: Dictionary = app.residents.schedule_report()
-	_data["tiers"]["mid"] = mid
-	c.tierAllMidFromFar = _tier_of(mid, "mid") == 3
-	c.tierPhysicsOnMidFromFar = _tier_physics(mid, "mid", true)
-	c.tierAnimationFrozenMidFromFar = _tier_animation_paused(mid, "mid")
-
-	var walked_back := await _walk_player(near_x, near_z, 1.2, 45.0)
-	_data["tiers"]["walkedBack"] = walked_back
-	_data["tiers"]["standBack"] = _vec(cam.global_position)
-	# Sample the instant the player is back.
-	var landed: Dictionary = app.residents.schedule_report()
-	await _pause(1.5)
-	var back: Dictionary = app.residents.schedule_report()
-	_data["tiers"]["landed"] = landed
-	_data["tiers"]["back"] = back
-	c.tierNearRestored = _tier_of(back, "near") == 3
-	c.tierPhysicsBackOn = _tier_physics(back, "near", true)
-	c.tierAnimationResumed = _tier_animation_paused(back, "near") == false
-	var after_return := _transition_count(back)
-	_data["tiers"]["transitions"] = {"start": start_transitions, "afterLeave": after_leave,
-		"afterMid": _transition_count(mid), "afterReturn": after_return}
-	# Bounded: one round trip may pass through mid twice per resident, never a busy loop.
-	c.tierLifecycleBounded = after_leave - start_transitions <= 6 and after_return - after_leave <= 6
-	# No teleport: while frozen far away nobody moves; once mid keeps physics on (R01) a
-	# resident may legitimately walk, so the bound is walking distance over the elapsed
-	# time at the fastest schedule speed (1.18 m/s), not an exact stand-still.
-	var drift := 0.0
-	var elapsed: float = float(maxi(mid_tick - far_tick, 0)) / 1000.0
+	await _fixture_at(-28.0, -205.0, "district start; walked road based on G29 commute")
+	_data["fixtureRelocations"] = travel_fixtures
+	_data["tierRoad"] = {"stops": [], "transitions": []}
+	_set_marker("tier_road_outbound")
+	var points := [Vector2(-29.8, -197.6), Vector2(-30.6, -187.0), Vector2(-29.55, -182.8),
+		Vector2(-30.0, -178.0), Vector2(-30.65, -171.5), Vector2(-30.0, -165.0),
+		Vector2(-31.2, -156.0), Vector2(-34.5, -145.0), Vector2(-37.1, -133.0), Vector2(-37.7, -121.0)]
+	var track := {}
 	for id in CURATED:
-		var a: Array = far.tiers.get(id, {}).get("pos", [])
-		var b: Array = landed_mid.tiers.get(id, {}).get("pos", [])
-		if a.size() == 3 and b.size() == 3:
-			drift = maxf(drift, Vector3(a[0], a[1], a[2]).distance_to(Vector3(b[0], b[1], b[2])))
-	var bound: float = 1.18 * elapsed + 1.0
-	_data["tiers"]["farToMidDrift"] = {"meters": snapped(drift, 0.01), "elapsedSec": snapped(elapsed, 0.01), "bound": snapped(bound, 0.01)}
-	c.tierNoTeleportOnReturn = drift <= bound
+		track[id] = {"tier": str(app.residents.tiers.get(id)), "position": _actor(id).global_position,
+			"time": Time.get_ticks_msec(), "observed": {}}
+	var sampler := func():
+		for id in CURATED:
+			var actor := _actor(id)
+			var state: Dictionary = track[id]
+			var tier: String = str(app.residents.tiers.get(id, ""))
+			var at: Vector3 = actor.global_position
+			var now := Time.get_ticks_msec()
+			if tier != state.tier:
+				var entry := {"id": id, "from": state.tier, "to": tier, "tMs": now,
+					"distanceToCamera": at.distance_to(cam.global_position), "physics": actor.is_physics_processing(),
+					"animationSpeed": actor.animation.speed_scale, "stepM": at.distance_to(state.position),
+					"elapsedS": (now - int(state.time)) / 1000.0, "pos": _vec(at)}
+				_data.tierRoad.transitions.append(entry)
+				state.observed[state.tier + ">" + tier] = entry
+			state.tier = tier
+			state.position = at
+			state.time = now
+	process_frame.connect(sampler)
+	var walked := await _follow_tier_road(points)
+	checks.roadOutbound = walked
+	checks.allFarReached = CURATED.all(func(id):
+		return track[id].tier == "far" and not _actor(id).is_physics_processing())
+	if walked:
+		_set_marker("tier_road_return")
+		points.pop_back()
+		points.reverse()
+		points.append(Vector2(-28.0, -205.0))
+		checks.roadBack = await _follow_tier_road(points)
+		await _pause(.35)
+	process_frame.disconnect(sampler)
+	checks.farToMidPhysics = CURATED.all(func(id):
+		var row: Dictionary = track[id].observed.get("far>mid", {})
+		return (row.get("physics", false) and absf(float(row.get("animationSpeed", -1.0))) < .001
+			and float(row.get("stepM", INF)) <= 1.18 * float(row.get("elapsedS", 0.0)) + .10))
+	checks.midToNearAnimated = CURATED.all(func(id):
+		var row: Dictionary = track[id].observed.get("mid>near", {})
+		return row.get("physics", false) and absf(float(row.get("animationSpeed", 0.0)) - 1.0) < .001)
+	var on_return: Dictionary = app.residents.schedule_report()
+	await _pause(2.0)
+	var later: Dictionary = app.residents.schedule_report()
+	checks.residentMotionAfterReturn = CURATED.any(func(id): return float(later.tiers[id].meters) > float(on_return.tiers[id].meters) + .1)
+	_data.tierRoad["nearAfter"] = later
+
+func _follow_tier_road(points: Array) -> bool:
+	for point: Vector2 in points:
+		await _aim(Vector3(point.x, cam.global_position.y, point.y))
+		var reached := await _move_toward_xz(pilot, cam, Vector3(point.x, 0, point.y), .55, 10.0, false)
+		_data.tierRoad.stops.append({"point": [point.x, point.y], "reached": reached, "at": _vec(pilot.global_position)})
+		if not reached or not _stop.is_empty():
+			return false
+	return true

@@ -1,6 +1,6 @@
 {
   "task": "TE-G32",
-  "revision": "TE-G32-R01-CONTRACT-CORRECTION",
+  "revision": "TE-G32-R01-D-RUNTIME-CLOSURE",
   "status": "PARTIAL",
   "role": "developer",
   "productionGate": "HOLD",
@@ -1790,12 +1790,12 @@
     "G31-C": "PASS_SCOPED",
     "G31-D": "PARTIAL",
     "G31-E": "PARTIAL",
-    "RUNTIME_GATE": "BLOCKED_HOST_POLICY",
+    "RUNTIME_GATE": "ATTESTED",
     "R01-0": "PASS_SCOPED",
-    "R01-A": "PARTIAL",
-    "R01-B": "PARTIAL",
+    "R01-A": "PASS_SCOPED",
+    "R01-B": "FAIL",
     "R01-C": "PASS_SCOPED",
-    "R01-D": "BLOCKED"
+    "R01-D": "PARTIAL"
   },
   "performance": {
     "street-walk": {
@@ -3615,5 +3615,38 @@
       ],
       "credits": "UNKNOWN"
     }
+  },
+  "teG32R01Runtime": {
+    "productionSource": "2766cd86d328fb7c8b44feb95f26f3c1e0b671d7",
+    "preHandoffLocalHead": "2747d8a9ee9051b191ea4a536ac4994034e3eaaf",
+    "baselinePublic": "277ae1a1b104f3bb25afa6c4b95b9a3ea141be9b",
+    "gates": {
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "NOT_RUN_PENDING_EXTERNAL_REVIEW",
+      "ENGINEERING_GATE": "HOLD",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED",
+      "R01-0": "PASS_SCOPED",
+      "R01-A": "PASS_SCOPED",
+      "R01-B": "FAIL",
+      "R01-C": "PASS_SCOPED",
+      "R01-D": "PARTIAL"
+    },
+    "launches": 8,
+    "launchLimit": 8,
+    "saveFingerprintsUnchanged": true,
+    "worktrees": 3,
+    "freeGiB": 46.92,
+    "moves": {
+      "weather": true,
+      "farMidNear": true,
+      "fisherCrossProcess": false
+    },
+    "homeWindow": false,
+    "townWindow": "NOT_RUN",
+    "evidence": "handoff/evidence/g32/r01/runtime/index.json"
   }
 }

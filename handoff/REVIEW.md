@@ -1,3 +1,15 @@
+# TE-G32-R01-D · 受监督开发验证交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+生产源码 2766cd86d328fb7c8b44feb95f26f3c1e0b671d7。8/8 次受监督启动。阻断级存档保护和三居民避雨最后一段已实测。按实走道路观察三人各自 far→mid→near，far 关物理，mid 恢复物理且动画速率为 0，near 恢复速率。全程各过渡间未越位。陈汐走向 index 5 时 F5 新写 v3，独立 F9 恢复同一目标和 phase 后继续行走。首个采样延迟 104 ms，水平偏移 0.888 m，高度相对地面校正差 0.119 m，位置连续性 FAIL。旧通用地面恢复有合法边缘纠偏路径，本次未证明该点属于获准纠偏。保持生产源码和原始记录供定点复核。
+
+家内雨夜静态帧时达门槛。动态有真实位移，距离未到本轮运行器的覆盖值，镇区正式短窗待验证。发热保持 P1 OPEN。
+
+[接力与复跑](TE-G32_RESUME.md) · [运行、退出和遥测索引](evidence/g32/r01/runtime/index.json)
+
+---
+
 # TE-G32-R01 · 公共契约补正 · 开发交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**

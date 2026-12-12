@@ -1,8 +1,44 @@
 # TE-G32 · 小镇居民自主生活
 
-**R01（2026-12-12）当前状态：DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**
+**GLM 静态交接历史状态（2026-12-12）：DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=BLOCKED_HOST_POLICY**
 
 R01 固定生产源码 `2766cd86d328fb7c8b44feb95f26f3c1e0b671d7`（`godot/` 相对 G32 `f6aa192` 增量 3 文件 +133/−39：`main.gd`、`resident_actor.gd`、`resident_life.gd`），测试驱动提交 `b17ad67`。下方 G32 首轮正文保留为历史记录，与本节冲突处以本节为准。
+
+## R01-D · Codex 受监督运行接力
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN_PENDING_EXTERNAL_REVIEW · ENGINEERING_GATE=HOLD · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+固定生产源码 2766cd86d328fb7c8b44feb95f26f3c1e0b671d7，与接力起点的 godot/ 内容相同。本轮修改测试驱动与 wrapper，保留第一轮的直线受阻和旧档停留未结束证据。全部 8 次已用，停止追加原生运行。接力起点 4634a4d，编制交接前本地 HEAD 2747d8a9ee9051b191ea4a536ac4994034e3eaaf。共享对象库 HS09-T01.6/.git，既有 3 棵工作树，可用 46.92 GiB。抽验原本地保全样本 3 份及公开基线的 5 个关键文件，原 123 件保全目录沿用。真实主档及 G31/G32 候选、备份共 6 项的存在性和可读项 SHA256 前后一致。
+
+普通工具沙箱的 ps 仍受限，随后在获授权原生环境以非 Godot 睡眠进程核验出生时间、CPU/RSS、nominal 热态、电源与系统告警。退出标记缺失的负控触发 PID_ENDED_BEFORE_RECORDED_EXIT。补齐正常协议后正常退出，模拟止损由监督器回收。全部 Godot 用唯一目录和 canonical thermal-run，5 秒采样、210 秒单次上限，无 headless/import 开销。
+
+- 存档保护为 PASS_SCOPED。G31 开、G32 关时，实物椅堵住后 C/F5 拒绝且主档不变，清障后站姿可保存。两套候选组合验证旧版坏档合法恢复及 G32 不兼容的主档、仅备份、坏主档配 G32 备份、缺 G32 标记 v3。代表 F9/F5 真输入及 API reason 均留证据。
+- 天气用 R 键从 day 切到 overcast，再回到 day。三人身体接地，锚点水平距离为 bay_fisher 0.313 m, cafe_keeper 0.308 m, grocery_keeper 0.309 m。采样观察到未到达时继续走最后一段，晴天恢复各自中断的 phase。
+- 按实走道路观察三人各自 far→mid→near，far 关物理，mid 恢复物理且动画速率为 0，near 恢复速率。全程各过渡间未越位。
+- 陈汐走向 index 5 时 F5 新写 v3，独立 F9 恢复同一目标和 phase 后继续行走。首个采样延迟 104 ms，水平偏移 0.888 m，高度相对地面校正差 0.119 m，位置连续性 FAIL。旧通用地面恢复有合法边缘纠偏路径，本次未证明该点属于获准纠偏。保持生产源码和原始记录供定点复核。
+- G31 副本的屋内家具、猫碗、背包与门状态核对通过的范围见运行索引。启动命令沿现有全栈入口，打开候选用 --g31-home-life --g32-resident-life，回退用 --no-g32-resident-life。复跑用 bash tools/godot/g32/r01_run.sh，档案使用隔离副本。
+
+| 启动 | 运行 | 候选 | PID | 退出 | 完整宿主样本 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | tidehaven-g32-r01.safety.jR1mmf | g32-off | 34891 | 0 | 3 |
+| 2 | tidehaven-g32-r01.rollback.2Wu6Ws | both-off | 35266 | 0 | 2 |
+| 3 | tidehaven-g32-r01.weather.iOgUez | on | 35430 | 0 | 6 |
+| 4 | tidehaven-g32-r01.tiers.pnV621 | on | 35681 | 1 | 24 |
+| 5 | tidehaven-g32-r01.save.CpplSC | on | 36473 | 1 | 22 |
+| 6 | tidehaven-g32-r01.perf_home.DUBgjQ | on | 37266 | 1 | 17 |
+| 7 | tidehaven-g32-r01.save_and_tiers.oE3T1C | on | 37847 | 0 | 21 |
+| 8 | tidehaven-g32-r01.restore.Nf9zgK | on | 38556 | 1 | 3 |
+
+家内短窗使用 M4 Forward+ Metal 1920×1080 Medium FSR2 .77，60 FPS / VSync。窗内结果见下表。动态路径累计 9.58 m，本轮运行器的动态覆盖判据为 12 m，帧时结果与路线覆盖分别登记。镇区另测受预算限制，保持 NOT_RUN。v1 居民段兼容、双开时的完整堵椅重复矩阵、雨中临时障碍以及镇区可交互性复核未跑。未开展独立 QA、Windows、人工音画或长期热态。G31 fair 动态 FAIL 和旧 G32 无监督历史样本沿原判。OP-25 / PERF-THERMAL-01 仍为 P1 OPEN / DIAGNOSED_PARTIAL。
+
+| 窗口 | 秒 | FPS | P95 / P99 / Max（ms） | 结果 |
+| --- | ---: | ---: | --- | --- |
+| g32_home_rain_far | 31.01 | 57.30 | 19.214 / 20.428 / 22.072 | PASS |
+| g32_home_rain_walk | 31.08 | 59.68 | 18.164 / 20.556 / 25.947 | PARTIAL · 帧时达线，路线不足 |
+
+[原生运行与监督索引](evidence/g32/r01/runtime/index.json)记录锁定源码、运行 HEAD、runner SHA、时刻与宿主。完整日志和隔离档留本机许可区。范围包括 G32-R01 开发自测。待总控裁决是否进入独立 L3 QA，G33 待授权。
+
+---
 
 ## R01 · 公共契约补正（开发自检，非独立 QA）
 
