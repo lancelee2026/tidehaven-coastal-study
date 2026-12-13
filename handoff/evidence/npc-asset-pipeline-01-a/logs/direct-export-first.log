@@ -1,0 +1,28 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: <BLENDER_BUILD_ROOT>/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.303  blend            | Read blend: "<EXPERIMENT_DIR>/mpfb-probe.blend"
+<EXPERIMENT_DIR>/direct-export.py:95: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  eye_mat.use_nodes = True
+Traceback (most recent call last):
+  File "<EXPERIMENT_DIR>/direct-export.py", line 111, in <module>
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Modifier cannot be applied to a mesh with shape keys
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Applied modifier was not first, result may not be as expected
+Error: Modifier cannot be applied to a mesh with shape keys
+
+Error: script failed, file: '<EXPERIMENT_DIR>/direct-export.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+OBJ import of 'male_worksuit01.obj' took 2.52 ms
+OBJ import of 'shoes05.obj' took 0.68 ms
+OBJ import of 'short03.obj' took 0.51 ms
+OBJ import of 'low-poly.obj' took 0.17 ms
+
+Blender quit

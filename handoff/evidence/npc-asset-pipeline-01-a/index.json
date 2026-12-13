@@ -1,0 +1,117 @@
+{
+  "task": "NPC-ASSET-PIPELINE-01-A",
+  "handoff": "NPC-ASSET-PIPELINE-01-A-HANDOFF-CORRECTION",
+  "date": "2026-12-13",
+  "snapshotRole": "filtered-development",
+  "publicBranch": "te-g31/home-life",
+  "previousPublicCommit": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
+  "productionLocalHead": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
+  "priorLockedProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+  "gates": {
+    "DEV_GATE": "READY_FOR_REVIEW",
+    "QA_LEVEL": "L1",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "PARTIAL",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "WORKSPACE_GATE": "PASS"
+  },
+  "experimentRerun": false,
+  "technicalStatus": "PARTIAL",
+  "productionCodeChanged": false,
+  "runtime": "NOT_RUN",
+  "qualifiedLaoChenImages": 0,
+  "qualifiedImageGate": "BLOCKED",
+  "diagnosticViewType": "Blender Cycles offline, DEBUG_SURVEY_CAMERA",
+  "diagnosticViews": {
+    "front": {
+      "path": "diagnostic-ortho/DEBUG_SURVEY_CAMERA_front.png",
+      "referenceFrame": "orthographic_front",
+      "width": 640,
+      "height": 640,
+      "originalSha256": "6c1f1c6419f0d22e7e22cdeca2db6ba2abc34994a467f3e350286c730da916bd",
+      "publicSha256": "79a3442ca49919b79374c97b77f65e909ea4e9e9bd36023e75a10cde91123ed1",
+      "idatSha256": "8aeb92ad523d11844464344552927dc1912e92638a57f800f2ad4874daccb533",
+      "rgbPixelsSha256": "7ce881a2599c3d7fbf58551aa1c25124ee6607372be074525bcf5183b50bb6d4",
+      "metadataRemoved": [
+        "PNG tEXt File (local path)"
+      ]
+    },
+    "back": {
+      "path": "diagnostic-ortho/DEBUG_SURVEY_CAMERA_back.png",
+      "referenceFrame": "orthographic_back",
+      "width": 640,
+      "height": 640,
+      "originalSha256": "7417b825e9217df4b3b18a6a6cb98252b29fb692276f71728a34a59d4219c5aa",
+      "publicSha256": "ed8335120c6fddadbf325aa706644fb34ed47d50d30be6a2e7b6166f246ec499",
+      "idatSha256": "b36302fa6183fae46b9d222f897410c2b72690daaef95eb209ff8b010e3c845e",
+      "rgbPixelsSha256": "0f55d4a6570ce5fda6371b877c4ed91e421d1ec68fb15d6fb992f151cfbe4bb0",
+      "metadataRemoved": [
+        "PNG tEXt File (local path)"
+      ]
+    },
+    "left": {
+      "path": "diagnostic-ortho/DEBUG_SURVEY_CAMERA_left.png",
+      "referenceFrame": "orthographic_left",
+      "width": 640,
+      "height": 640,
+      "originalSha256": "171a11b4419665a456c5608103e3c28c751417cc949f07c56774d373f772a1e4",
+      "publicSha256": "00bedd0259781c1f04cb22961ab79d61b3c6c48b1ce0f85e7c275e1eff092c61",
+      "idatSha256": "e4ebbf10bbbf89e6083445c8cb3aa866ac5773a53adaeb84877ea255b9f49497",
+      "rgbPixelsSha256": "f6f8c2f4522cdd7b401f9a7238034379b8de51e376dfb65ede619678423f1903",
+      "metadataRemoved": [
+        "PNG tEXt File (local path)"
+      ]
+    },
+    "right": {
+      "path": "diagnostic-ortho/DEBUG_SURVEY_CAMERA_right.png",
+      "referenceFrame": "orthographic_right",
+      "width": 640,
+      "height": 640,
+      "originalSha256": "cc1e954465650e91a43659b8d3563061ff2f9178eb99bdec4d30f1d6bcb7cc15",
+      "publicSha256": "bc79ca0e6c3118a83faa245e7245d00e4f9cfc4d2ca0019138060498c4a6ed93",
+      "idatSha256": "f1dbade7e3bc29be8d49a82e6f798aff58117c4d05a83e52b5045e269a6d7bdc",
+      "rgbPixelsSha256": "eafa5f3a591cd5ad89fcde89956b737f2c042a153c8c95f4bd104b73854fba47",
+      "metadataRemoved": [
+        "PNG tEXt File (local path)"
+      ]
+    }
+  },
+  "costEstimate": {
+    "currency": "CNY",
+    "rateAssumptionPerHour": 200,
+    "personHours": [
+      24,
+      44
+    ],
+    "estimate": [
+      4800,
+      8800
+    ]
+  },
+  "resume": "handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md",
+  "report": "REPORT.md",
+  "toolAndLicense": "TOOL-AND-LICENSE.md",
+  "evidenceGuide": "EVIDENCE.md",
+  "originalHashes": "original-evidence-SHA256.txt",
+  "publicHashes": "public-SHA256.txt",
+  "localOnly": "LOCAL-ONLY.json",
+  "sourceToPublic": "publication-mapping.json",
+  "measurements": "data/mpfb-direct-measurements.json",
+  "glbVerification": "data/raw-glb-and-png-verification.json",
+  "workspace": {
+    "productionTree": "HS09-TE-G20",
+    "branch": "te-g31/home-life",
+    "productionStatus": "clean",
+    "sharedGitDirectory": "HS09-T01.6/.git",
+    "publicSnapshotTree": ".hs09-github-snapshot",
+    "controlledArchive": "_ARCHIVE/NPC-ASSET-PIPELINE-01-A-private",
+    "newFullWorktrees": 0,
+    "rootKiBBefore": 13984072,
+    "rootKiBAfterLocalArchiveBeforePublish": 14099508,
+    "availableKiBAfterLocalArchiveBeforePublish": 47600000,
+    "publicEvidenceImageBytes": 1415645,
+    "publicationLimitMiB": 5,
+    "snapshotBudgetAudit": "staged, after links and manifests; verification recorded locally"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "files": [
+    {
+      "name": "NPC-ASSET-PIPELINE-01-A-EVIDENCE.zip",
+      "bytes": 1471401,
+      "sha256": "2bdb29cf2adeea9fe92f6be291e52b276ec0aeaa088b22e9ed0da3416b91bfbe",
+      "reason": "Contains unfiltered logs, source paths and raw PNG metadata.",
+      "verificationScope": "Original local evidence bundle, integrity and all 43 entries checked."
+    },
+    {
+      "name": "mpfb-probe.blend",
+      "bytes": 1613711,
+      "sha256": "481d0917c615c639ab6f1ce1468571ed0f98db3485df7b53758026d5cb211fbf",
+      "reason": "Editable third-party-derived geometry and local session metadata.",
+      "verificationScope": "Original parameterized mesh and template rig reference."
+    },
+    {
+      "name": "mpfb-dressed-proxy.blend",
+      "bytes": 20738476,
+      "sha256": "7ae5e4a715746753d6d82e474bcfd55bca5a85e770c39d09e38a3633800831f5",
+      "reason": "Embedded third-party textures and authoring data. Public review uses renders/data.",
+      "verificationScope": "Single dressed rig and all four offline camera transforms."
+    },
+    {
+      "name": "mpfb-dressed-proxy.glb",
+      "bytes": 19647072,
+      "sha256": "d5b82ff44e8f6ee05a7a4fa0f52c612cdcb3d9e62b78d0f2ec2aa7931d5d057c",
+      "reason": "Embedded texture bundle and diagnostic binary excluded from the lean public handoff.",
+      "verificationScope": "5 mesh nodes, 53 joints, 28,912 triangles, 6 embedded images. Raw static checks and two scene roundtrips."
+    },
+    {
+      "name": "mpfb-v2.0.18.zip",
+      "bytes": 45956992,
+      "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+      "reason": "Upstream distributable dependency. Pin the upstream archive instead of mirroring it.",
+      "verificationScope": "Exact extension package used for native Blender installation."
+    },
+    {
+      "name": "blender-default-bone-helper-source.txt",
+      "bytes": 1464,
+      "sha256": "a3e44298375f2e755622693c9f92d136c3094b143e6de41b3154d716304c8d80",
+      "reason": "Upstream source extract with installation path. Public reproduction points to upstream source.",
+      "verificationScope": "Identifies Icosphere as a Blender importer bone display helper."
+    },
+    {
+      "name": "workspace-before.txt",
+      "bytes": 1910,
+      "sha256": "f7522c31840ca1921689477371be8286aea76981c04bd59a2dd29e8125bfc637",
+      "reason": "Raw shell output contains host filesystem paths.",
+      "verificationScope": "Pre-experiment production HEAD and tree status."
+    },
+    {
+      "name": "workspace-after.txt",
+      "bytes": 2134,
+      "sha256": "05846a38de86056eb0ce3586f223e6302ce5c258afd779c6186d437fda669420",
+      "reason": "Raw shell output contains host filesystem paths.",
+      "verificationScope": "Post-experiment production HEAD and corroborating input hashes."
+    },
+    {
+      "name": "archive-SHA256.txt",
+      "bytes": 9493,
+      "sha256": "e39d229f14517ae8d6a831980ad50d12b190ce597822872580efbfe8398240f7",
+      "reason": "Private archive inventory, including controlled input and asset subsets.",
+      "verificationScope": "Covers copied local evidence, raw PNGs, 3D artifacts, original inputs and exact selected upstream files."
+    },
+    {
+      "name": "LaoChen_TPose_front.png",
+      "bytes": 328589,
+      "sha256": "8adfb506d438d2a9e20425985f519632fce0b404510a3024d14e5e6cc54a017a",
+      "reason": "User reference only. No public redistribution approval.",
+      "verificationScope": "Source fingerprint, consumed read-only in the original feasibility pass."
+    },
+    {
+      "name": "Weathered Coastal Worker Reference Sheet.png",
+      "bytes": 1848014,
+      "sha256": "d0486564d2958ff579b52269198f7827679becc92f7a9fb1492c3151d4b92656",
+      "reason": "User reference only. No public redistribution approval.",
+      "verificationScope": "Source fingerprint, consumed read-only in the original feasibility pass."
+    },
+    {
+      "name": "Sac-Little-Prince-3D-Workflow-Notes.md",
+      "bytes": 9087,
+      "sha256": "9d9d5398b422caafb582f50578201fea6701b95295c8a158bfb371a145c92702",
+      "reason": "User reference only. No public redistribution approval.",
+      "verificationScope": "Source fingerprint, consumed read-only in the original feasibility pass."
+    },
+    {
+      "name": "Tidehaven-G33B-NARRATIVE-SCRIPT-v0.3.md",
+      "bytes": 35438,
+      "sha256": "3108da19bca54be6b94a748a27945d89d7f13df3ced982d6b9f33e0855e4ef2f",
+      "reason": "User reference only. No public redistribution approval.",
+      "verificationScope": "Source fingerprint, consumed read-only in the original feasibility pass."
+    },
+    {
+      "name": "diagnostic-ortho/back.png",
+      "bytes": 357369,
+      "sha256": "7417b825e9217df4b3b18a6a6cb98252b29fb692276f71728a34a59d4219c5aa",
+      "reason": "Original contains embedded private path.",
+      "verificationScope": "Original offline render. Final view copies have identical decoded RGB pixels and IDAT bytes."
+    },
+    {
+      "name": "diagnostic-ortho/front.png",
+      "bytes": 367087,
+      "sha256": "6c1f1c6419f0d22e7e22cdeca2db6ba2abc34994a467f3e350286c730da916bd",
+      "reason": "Original contains embedded private path.",
+      "verificationScope": "Original offline render. Final view copies have identical decoded RGB pixels and IDAT bytes."
+    },
+    {
+      "name": "diagnostic-ortho/left.png",
+      "bytes": 344401,
+      "sha256": "171a11b4419665a456c5608103e3c28c751417cc949f07c56774d373f772a1e4",
+      "reason": "Original contains embedded private path.",
+      "verificationScope": "Original offline render. Final view copies have identical decoded RGB pixels and IDAT bytes."
+    },
+    {
+      "name": "diagnostic-ortho/right.png",
+      "bytes": 347136,
+      "sha256": "cc1e954465650e91a43659b8d3563061ff2f9178eb99bdec4d30f1d6bcb7cc15",
+      "reason": "Original contains embedded private path.",
+      "verificationScope": "Original offline render. Final view copies have identical decoded RGB pixels and IDAT bytes."
+    },
+    {
+      "name": "diagnostic-ortho-first/back.png",
+      "bytes": 357369,
+      "sha256": "b5196db95b865946afdc8a96613f9c7678ae2e2c3b57f79004811e6ddaa22e0a",
+      "reason": "Earlier diagnostic capture contains embedded private path and duplicates the final coverage.",
+      "verificationScope": "Earlier renderer output retained for local lineage and failure diagnosis."
+    },
+    {
+      "name": "diagnostic-ortho-first/front.png",
+      "bytes": 367087,
+      "sha256": "2c2c7f1211546a0e50e102398ccc06caafd0a314feea2480dae8e11c731b5cc2",
+      "reason": "Earlier diagnostic capture contains embedded private path and duplicates the final coverage.",
+      "verificationScope": "Earlier renderer output retained for local lineage and failure diagnosis."
+    },
+    {
+      "name": "diagnostic-ortho-first/left.png",
+      "bytes": 344401,
+      "sha256": "13bfad46074c237ea6edff1d8269f2aae0c3abb2971bcd1a2e139fd2f8b5d556",
+      "reason": "Earlier diagnostic capture contains embedded private path and duplicates the final coverage.",
+      "verificationScope": "Earlier renderer output retained for local lineage and failure diagnosis."
+    },
+    {
+      "name": "diagnostic-ortho-first/right.png",
+      "bytes": 347136,
+      "sha256": "8ecbfd89639389afd7aab05d2a6e4ba778f157da75824388ade7e802acc52448",
+      "reason": "Earlier diagnostic capture contains embedded private path and duplicates the final coverage.",
+      "verificationScope": "Earlier renderer output retained for local lineage and failure diagnosis."
+    }
+  ],
+  "assetSubsetInventory": "data/makehuman-used-assets-sha.txt"
+}

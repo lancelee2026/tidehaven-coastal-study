@@ -1,0 +1,134 @@
+{
+  "original_image": {
+    "file": "LaoChen_TPose_front.png",
+    "sha256": "8adfb506d438d2a9e20425985f519632fce0b404510a3024d14e5e6cc54a017a",
+    "dimensions_px": [
+      620,
+      592
+    ],
+    "landmarks_px": {
+      "top_of_hair_y": 19,
+      "chin_y_approx": 100,
+      "boot_sole_y": 582,
+      "fingertips_x": [
+        76,
+        539
+      ],
+      "apron_hem_y": [
+        421,
+        424
+      ],
+      "apparent_wrist_y": [
+        144,
+        145
+      ]
+    },
+    "method": "Manual approximate reads on supplied front image; origin top-left; hair and boots included.",
+    "span_px": 463,
+    "height_px": 563,
+    "span_over_height": 0.822380106571936,
+    "body_heights_per_head": 6.950617283950617,
+    "occluded_or_unavailable": [
+      "hip joints",
+      "knee centres",
+      "crotch and inseam",
+      "hand/foot depth",
+      "other viewpoints",
+      "physical height"
+    ],
+    "backdrop": "Gray gradient, floor grid and contact shadow visible."
+  },
+  "rocketbox": {
+    "cafe_keeper": {
+      "runtime_sha256": "8645b483791127c48ea96f64d91002192e1f12fd743420c2d0c1f6df39699c71",
+      "hash_matches_manifest": true,
+      "pinned_source": "https://github.com/memoriesrohit/avatar-studio/blob/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/mei_casual.glb",
+      "bytes": 5595012,
+      "triangles": 9648,
+      "skins": [
+        80
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Wave",
+        "Talk",
+        "Drink",
+        "Think"
+      ]
+    },
+    "grocery_keeper": {
+      "runtime_sha256": "8f391f44223628436cfa62e58cc0f36062efab5e635978d2951c157c28639f1d",
+      "hash_matches_manifest": true,
+      "pinned_source": "https://github.com/memoriesrohit/avatar-studio/blob/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/luca_smart.glb",
+      "bytes": 3994088,
+      "triangles": 7354,
+      "skins": [
+        80
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Wave",
+        "Talk",
+        "Drink"
+      ]
+    },
+    "bay_fisher": {
+      "runtime_sha256": "9c352d9e913b7de9d35b283ecb76504f2c0d1a210553f41b12b315a5979d6fbd",
+      "hash_matches_manifest": true,
+      "pinned_source": "https://github.com/memoriesrohit/avatar-studio/blob/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/ethan_casual.glb",
+      "bytes": 4642944,
+      "triangles": 8054,
+      "skins": [
+        80
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Wave",
+        "Talk",
+        "Drink"
+      ]
+    }
+  },
+  "system_stats_probes": {
+    "8188": [
+      7,
+      "curl: (7) Failed to connect to 127.0.0.1 port 8188 after 0 ms: Couldn't connect to server"
+    ],
+    "8000": [
+      7,
+      "curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server"
+    ]
+  },
+  "safetensors": {
+    "tensor_count": 1128,
+    "key_sample": [
+      "lora_te1_text_model_encoder_layers_0_mlp_fc1.alpha",
+      "lora_te1_text_model_encoder_layers_0_mlp_fc1.lora_down.weight",
+      "lora_te1_text_model_encoder_layers_0_mlp_fc1.lora_up.weight",
+      "lora_te1_text_model_encoder_layers_0_mlp_fc2.alpha",
+      "lora_te1_text_model_encoder_layers_0_mlp_fc2.lora_down.weight",
+      "lora_te1_text_model_encoder_layers_0_mlp_fc2.lora_up.weight",
+      "lora_te1_text_model_encoder_layers_0_self_attn_k_proj.alpha",
+      "lora_te1_text_model_encoder_layers_0_self_attn_k_proj.lora_down.weight",
+      "lora_te1_text_model_encoder_layers_0_self_attn_k_proj.lora_up.weight",
+      "lora_te1_text_model_encoder_layers_0_self_attn_out_proj.alpha"
+    ],
+    "file_access": "local only, header inspected without loading weights"
+  },
+  "imagegen_api_fields": [
+    "prompt",
+    "num_last_images_to_include",
+    "referenced_image_paths",
+    "transparent_background"
+  ],
+  "generation_requests_made": 0,
+  "path_check_summary": {
+    "MakeHuman + ComfyUI + Draw Things application probes": "absent at inspected locations",
+    "historical ComfyUI temporary environment": "absent at inspected locations",
+    "Blender 5.3 normal-user extension directory": "no installed MPFB found in initial scan",
+    "model cache": "no matched confirmed image-generation + pose-control stack"
+  }
+}

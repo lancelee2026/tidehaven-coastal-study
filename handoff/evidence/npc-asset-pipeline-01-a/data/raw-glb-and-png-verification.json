@@ -1,0 +1,133 @@
+{
+  "file": "mpfb-dressed-proxy.glb",
+  "glb_sha256": "d5b82ff44e8f6ee05a7a4fa0f52c612cdcb3d9e62b78d0f2ec2aa7931d5d057c",
+  "bytes": 19647072,
+  "glb_mesh_nodes": 5,
+  "skins": 1,
+  "joints": 53,
+  "triangles": 28912,
+  "images_embedded": 6,
+  "bounds_xyz_m": [
+    [
+      -0.8726666569709778,
+      0.8726666569709778
+    ],
+    [
+      -0.1989329308271408,
+      0.12764866650104523
+    ],
+    [
+      -0.016091328114271164,
+      1.736695647239685
+    ]
+  ],
+  "bounds_max_axis_delta_m": 2.9802322387695312e-08,
+  "blender_import_helper": "Icosphere appears in Blender-created scene, absent from GLB; importer source adds it as a bone shape.",
+  "measured_images": {
+    "front": {
+      "sha256": "6c1f1c6419f0d22e7e22cdeca2db6ba2abc34994a467f3e350286c730da916bd",
+      "portrait_bbox_px_threshold4": [
+        54,
+        52,
+        587,
+        588
+      ],
+      "projected_expected_px": [
+        54.044437408447266,
+        52.90882110595703,
+        585.9555816650391,
+        587.0915460586548
+      ],
+      "border_max_channel_difference": 4,
+      "within_2_levels": false,
+      "background_rgb": [
+        96,
+        96,
+        95
+      ],
+      "resolution_px": [
+        640,
+        640
+      ]
+    },
+    "back": {
+      "sha256": "7417b825e9217df4b3b18a6a6cb98252b29fb692276f71728a34a59d4219c5aa",
+      "portrait_bbox_px_threshold4": [
+        54,
+        52,
+        587,
+        588
+      ],
+      "projected_expected_px": [
+        54.044270515441895,
+        52.90882110595703,
+        585.9553909301758,
+        587.0915651321411
+      ],
+      "border_max_channel_difference": 4,
+      "within_2_levels": false,
+      "background_rgb": [
+        96,
+        96,
+        95
+      ],
+      "resolution_px": [
+        640,
+        640
+      ]
+    },
+    "left": {
+      "sha256": "171a11b4419665a456c5608103e3c28c751417cc949f07c56774d373f772a1e4",
+      "portrait_bbox_px_threshold4": [
+        259,
+        53,
+        360,
+        588
+      ],
+      "projected_expected_px": [
+        259.3728828430176,
+        52.90870666503906,
+        358.9025115966797,
+        587.0914173126221
+      ],
+      "border_max_channel_difference": 4,
+      "within_2_levels": false,
+      "background_rgb": [
+        96,
+        95,
+        95
+      ],
+      "resolution_px": [
+        640,
+        640
+      ]
+    },
+    "right": {
+      "sha256": "cc1e954465650e91a43659b8d3563061ff2f9178eb99bdec4d30f1d6bcb7cc15",
+      "portrait_bbox_px_threshold4": [
+        280,
+        52,
+        381,
+        588
+      ],
+      "projected_expected_px": [
+        281.0974884033203,
+        52.90870666503906,
+        380.62713623046875,
+        587.0914173126221
+      ],
+      "border_max_channel_difference": 4,
+      "within_2_levels": false,
+      "background_rgb": [
+        96,
+        95,
+        95
+      ],
+      "resolution_px": [
+        640,
+        640
+      ]
+    }
+  },
+  "mirrored_side_pixels_equal": false
+}

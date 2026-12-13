@@ -1,0 +1,21 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: <BLENDER_BUILD_ROOT>/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+23:17:21 | INFO: Data are loaded, start creating Blender stuff
+23:17:21 | INFO: Blender create Mesh node base
+23:17:21 | INFO: Blender create Mesh node low-poly
+23:17:21 | INFO: Blender create Mesh node male_worksuit01
+23:17:21 | INFO: Blender create Mesh node shoes05
+23:17:21 | INFO: Blender create Mesh node short03
+23:17:21 | INFO: glTF import finished in 0.06s
+Traceback (most recent call last):
+  File "<EXPERIMENT_DIR>/roundtrip.py", line 25, in <module>
+    assert len(meshes)==5 and all(m["skinned"] and m["uv_layers"] for m in skin.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '<EXPERIMENT_DIR>/roundtrip.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

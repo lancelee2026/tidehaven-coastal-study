@@ -1,0 +1,73 @@
+{
+  "armatures": 1,
+  "bones": 53,
+  "bone_heads_max_axis_delta_m": 5.140900611877441e-07,
+  "bone_head_axis_deltas_m": {
+    "head": 3.5762786865234375e-07,
+    "neck_01": 2.384185791015625e-07,
+    "pelvis": 6.05359673500061e-09,
+    "upperarm_l": 1.1920928955078125e-07,
+    "lowerarm_l": 1.1920928955078125e-07,
+    "hand_l": 1.7881393432617188e-07,
+    "middle_03_l": 2.384185791015625e-07,
+    "thigh_l": 5.960464477539063e-08,
+    "calf_l": 2.980232238769531e-07,
+    "foot_l": 4.76837158203125e-07,
+    "ball_l": 4.3958425521850586e-07,
+    "upperarm_r": 1.1920928955078125e-07,
+    "lowerarm_r": 1.1920928955078125e-07,
+    "hand_r": 1.7881393432617188e-07,
+    "middle_03_r": 2.384185791015625e-07,
+    "thigh_r": 5.960464477539063e-08,
+    "calf_r": 2.980232238769531e-07,
+    "foot_r": 5.140900611877441e-07,
+    "ball_r": 4.721805453300476e-07
+  },
+  "meshes": {
+    "MPFB_Base": {
+      "vertices": 9377,
+      "uv_layers": 1,
+      "skinned": true
+    },
+    "MPFB_Base.low-poly": {
+      "vertices": 96,
+      "uv_layers": 1,
+      "skinned": true
+    },
+    "MPFB_Base.male_worksuit01": {
+      "vertices": 3962,
+      "uv_layers": 1,
+      "skinned": true
+    },
+    "MPFB_Base.shoes05": {
+      "vertices": 1738,
+      "uv_layers": 1,
+      "skinned": true
+    },
+    "MPFB_Base.short03": {
+      "vertices": 1034,
+      "uv_layers": 1,
+      "skinned": true
+    },
+    "Icosphere": {
+      "vertices": 42,
+      "uv_layers": 1,
+      "skinned": false
+    }
+  },
+  "dressed_bounds_m": [
+    [
+      -0.9510578513145447,
+      0.9510578513145447
+    ],
+    [
+      -0.9999999403953552,
+      0.9999999403953552
+    ],
+    [
+      -1.0,
+      1.7366957664489746
+    ]
+  ],
+  "dressed_bounds_max_axis_delta_m": 0.9839086662977934
+}
