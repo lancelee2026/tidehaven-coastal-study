@@ -454,3 +454,16 @@ G32 技术 PARTIAL 已由总控批准收口。独立 L3 QA 为 PARTIAL，工程 
 P2 OPEN，归 LIFE-ART。Lance 于 2026-12-14 批准 NPC-ASSET-PIPELINE-01-A 技术 PARTIAL 收口。G33-B 暂用经许可与骨架检查的原装 Rocketbox。老陈 Gardener 的面相偏离原画，小满亮色饰边仍显眼，阿禾外观待签收。阶段接受仅覆盖外观差距；发行候选前统一复审六人的东亚沿海生活气质、自然成年比例、轻度日韩半写实方向、脸部年龄、发型、职业工装、专属动作、材质近景可信度、统一动画及性能预算。排除幼态、大眼和 Q 版。合法商业或原创路线均可候选，先核商用与隐私、拓扑、蒙皮、动作、性能和成本。采购须批准。
 
 MPFB 既有验证为 1.730 m 身高、1.745 m 臂展、四个正交视角、53 关节及 28,912 三角面 GLB。合格成品 0/4 BLOCKED，动画及实机 NOT_RUN，保留两次回读断言失败与导出警告。单人 24–44 人时为估算。原画及原件见受控归档 `_ARCHIVE/NPC-ASSET-PIPELINE-01-A-private`。[固定实验交接](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f6e5078f84aef1d538eaa8f67d6014e1bd474f19/handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md)
+
+
+### LIGHT-ART-G33B-SHOPS-01 · 盐风街三店照明
+
+P2 OPEN，归 LIGHT-ART。总控首次外审发现，独立 QA 在 `04234fb5`、1080p Forward+ Metal 晴天复现。潮声鱼铺与石阶修理铺面部和陈设细节过暗，阿禾工作角侧光偏橙、面部呈色不自然。三处固定灯运行中均存在，实测白昼能量为零，全局固定灯设置已启用。道路进出及原生 E 均通过，当前为非阻断。LIGHT-ART 集中制作时再验证晴雨、材质、自然采光和现有灯预算。[实机与灯状态](../handoff/evidence/g33b/independent/index.json)
+
+### ENV-ART-G33B-SHOPS-01 · 盐风街三店职业陈设
+
+P2 OPEN，归 ENV-ART。总控首次外审发现，独立 QA 在 `04234fb5`、1080p Forward+ Metal 的三个晴天店内视角复现。鱼铺箱柜、修理铺工作区域及阿禾工作面轮廓简化，近看辨识职业细节有限。三店陈设确实挂载，门道进出、E 和离返加载通过，当前为非阻断。ENV-ART 集中制作时复审职业信息、支撑、碰撞和近景效果。[三个店内视角](../handoff/evidence/g33b/independent/index.json)
+
+### G33B-SAVE-BACKUP-NOTICE-01 · 仅损坏备份时的提示
+
+P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保留不可解析的备份时，F9 提示暂无进度，F5 建立有效主档并保留坏备份。行为沿用主档缺失时的保存分支，现场未发现可恢复进度被覆盖。下次存档提示专项复审，区分新开局与损坏备份并保留取证文件。[原生 F5/F9 与原件哈希](../handoff/evidence/g33b/independent/index.json)

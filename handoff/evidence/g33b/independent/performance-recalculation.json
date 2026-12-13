@@ -1,0 +1,28 @@
+{
+  "frames": 1804,
+  "elapsedWallSec": 30.130420207977295,
+  "frameSumSec": 30.118133,
+  "fps": 59.89747106834278,
+  "p95Ms": 19.593,
+  "maxMs": 37.259,
+  "p95NearestRankMs": 19.619,
+  "traveledM": 68.653950959444,
+  "observedTiers": [
+    "mid",
+    "near"
+  ],
+  "routeSamples": 62,
+  "thermals": [
+    "nominal"
+  ],
+  "powerModes": [
+    "AC_FULL"
+  ],
+  "gpuTimer": "NA",
+  "constraints": {
+    "fpsMin": 45,
+    "p95MsMax": 23.012
+  },
+  "pid": 41281,
+  "birth": "Mon Dec 14 01:17:47 2026"
+}

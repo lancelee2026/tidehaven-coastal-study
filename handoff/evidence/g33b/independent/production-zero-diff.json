@@ -1,0 +1,17 @@
+{
+  "lockedSource": "04234fb5953398f9cb9930455310acd90738c4e4",
+  "developmentLocalHead": "26a20e5a5b3f53a4a06f4e52973b09164e4aa429",
+  "scope": [
+    "godot/",
+    "docs/story/"
+  ],
+  "command": "git diff --binary 04234fb5953398f9cb9930455310acd90738c4e4 -- godot docs/story",
+  "scopeDiffBytes": 0,
+  "scopeDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gitStatusScoped": "",
+  "beforeStatus": {
+    "production": "clean",
+    "publishedCheckout": "clean"
+  },
+  "newWorktrees": 0
+}

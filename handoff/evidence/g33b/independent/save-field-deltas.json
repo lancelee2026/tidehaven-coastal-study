@@ -1,0 +1,227 @@
+{
+  "import_old_pending": {
+    "aSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6",
+    "bSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0",
+    "aBytes": 6900,
+    "bBytes": 8476,
+    "aMarker": "g33",
+    "bMarker": "g33b",
+    "aQuests": 0,
+    "aItemStackKinds": 0,
+    "aRelationships": 1,
+    "aStoryFacts": 4,
+    "newActors": [
+      "craft_keeper",
+      "fish_shopkeeper",
+      "repair_keeper"
+    ],
+    "newScheduleKeys": [
+      "craft_keeper",
+      "fish_shopkeeper",
+      "repair_keeper"
+    ],
+    "newActorsNotMet": true,
+    "delta": [
+      {
+        "field": "/inventory/simulatedSeconds",
+        "change": "modified",
+        "numericDelta": 0.32508544444444
+      },
+      {
+        "field": "/residentLife/poses/bay_fisher/dwell",
+        "change": "modified",
+        "numericDelta": -0.28333333333296196
+      },
+      {
+        "field": "/residentLife/poses/cafe_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.283333333333303
+      },
+      {
+        "field": "/residentLife/poses/cafe_keeper/yaw",
+        "change": "modified",
+        "numericDelta": -0.20364013314247098
+      },
+      {
+        "field": "/residentLife/poses/craft_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/poses/fish_shopkeeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/poses/grocery_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.283333333333303
+      },
+      {
+        "field": "/residentLife/poses/repair_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/bay_fisher/dwell",
+        "change": "modified",
+        "numericDelta": -0.28333333333296196
+      },
+      {
+        "field": "/residentLife/schedules/cafe_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.283333333333303
+      },
+      {
+        "field": "/residentLife/schedules/craft_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/fish_shopkeeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/grocery_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.283333333333303
+      },
+      {
+        "field": "/residentLife/schedules/repair_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/savedAtUnix",
+        "change": "modified",
+        "numericDelta": 91195
+      },
+      {
+        "field": "/townStory",
+        "change": "modified",
+        "numericDelta": null
+      }
+    ],
+    "playerDeltaXYZM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "playerDistanceM": 0.0
+  },
+  "import_rich": {
+    "aSha256": "e699e4de9d5c900ae0f81efa8fb6715303a8525bbb21fdd77832c8cd289b1cb1",
+    "bSha256": "b20627bc0de33d4c01e99a2ead62c8ef940f7d5978e8656fe3ffd5491888c80d",
+    "aBytes": 7718,
+    "bBytes": 9286,
+    "aMarker": "g33",
+    "bMarker": "g33b",
+    "aQuests": 1,
+    "aItemStackKinds": 2,
+    "aRelationships": 3,
+    "aStoryFacts": 6,
+    "newActors": [
+      "craft_keeper",
+      "fish_shopkeeper",
+      "repair_keeper"
+    ],
+    "newScheduleKeys": [
+      "craft_keeper",
+      "fish_shopkeeper",
+      "repair_keeper"
+    ],
+    "newActorsNotMet": true,
+    "delta": [
+      {
+        "field": "/inventory/simulatedSeconds",
+        "change": "modified",
+        "numericDelta": 0.32521366666667006
+      },
+      {
+        "field": "/player/pos",
+        "change": "modified",
+        "numericDelta": null
+      },
+      {
+        "field": "/residentLife/poses/bay_fisher/dwell",
+        "change": "modified",
+        "numericDelta": -0.31666666666700394
+      },
+      {
+        "field": "/residentLife/poses/bay_fisher/yaw",
+        "change": "modified",
+        "numericDelta": 2.48141348361969
+      },
+      {
+        "field": "/residentLife/poses/cafe_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.31666666666659893
+      },
+      {
+        "field": "/residentLife/poses/cafe_keeper/yaw",
+        "change": "modified",
+        "numericDelta": -1.4901160999558627e-08
+      },
+      {
+        "field": "/residentLife/poses/craft_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/poses/fish_shopkeeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/poses/grocery_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.3166666666666025
+      },
+      {
+        "field": "/residentLife/poses/grocery_keeper/yaw",
+        "change": "modified",
+        "numericDelta": 1.4901160999558627e-08
+      },
+      {
+        "field": "/residentLife/poses/repair_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/bay_fisher/dwell",
+        "change": "modified",
+        "numericDelta": -0.31666666666700394
+      },
+      {
+        "field": "/residentLife/schedules/cafe_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.31666666666659893
+      },
+      {
+        "field": "/residentLife/schedules/craft_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/fish_shopkeeper",
+        "change": "added"
+      },
+      {
+        "field": "/residentLife/schedules/grocery_keeper/dwell",
+        "change": "modified",
+        "numericDelta": -0.3166666666666025
+      },
+      {
+        "field": "/residentLife/schedules/repair_keeper",
+        "change": "added"
+      },
+      {
+        "field": "/savedAtUnix",
+        "change": "modified",
+        "numericDelta": 91493
+      },
+      {
+        "field": "/townStory",
+        "change": "modified",
+        "numericDelta": null
+      }
+    ],
+    "playerDeltaXYZM": [
+      0.0,
+      -0.001,
+      0.0
+    ],
+    "playerDistanceM": 0.001000000000000334
+  }
+}

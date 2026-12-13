@@ -441,3 +441,7 @@ G33-A 独立 QA 固定 `c6bb1c9`，零生产差异。周砚对侧、实际换茶
 ### G33-B 阶段资产和文本接续
 
 负责人批准以成熟 Rocketbox 资产恢复主体生产。三个独立资源及旧三人的指纹经静态核对，继承 Gate 0 裁剪、80 关节及 Idle/Walk/Talk；当前 Godot 导入与动态证据待验证。六人最终美术归既有唯一台账的 LIFE-ART-NPC-COHERENCE-01。冻结 v0.3 以原字节归档，以 2026-12-14 正式执行令记录批准事实。[定稿](../story/Tidehaven-G33B-NARRATIVE-SCRIPT-v0.3.md) · [Gate 0 证据](../../handoff/evidence/g33b/gate0-static.json)
+
+### G33-B 独立 L2 验证
+
+锁定 `04234fb5`，保存按 L3 严格度。两种历史 A 进度只读导入，独立 B 跨进程恢复，A/off 主备拒绝、真实十路径保护均取得独立实机证据。三店双向与 E、代表分支、旧交易、六人避雨和三层离返加载实测；雨夜 30 秒正式门槛通过。现行 QA / ENGINEERING 为 PARTIAL，PRODUCT / PRODUCTION 为 HOLD。人工美术与存档提示留项见唯一质量待办。[独立证据](../../handoff/evidence/g33b/independent/index.json)

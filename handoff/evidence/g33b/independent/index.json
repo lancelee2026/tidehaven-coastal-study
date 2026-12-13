@@ -1,0 +1,697 @@
+{
+  "productionSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+  "developmentSnapshot": "f0868c35c558544b89b99561006adbe62aa66781",
+  "scope": "independent L2, save boundaries L3",
+  "cases": {
+    "host_policy_initial": {
+      "checks": null,
+      "manifestErrors": null,
+      "gameExit": -6,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 0,
+          "localSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "host.json": {
+          "localBytes": 1364,
+          "localSha256": "91b9d760cb40b6cb2b4b84465f6edd1d8db2e8bc6e243e7d3b508e4b3bc81f33",
+          "public": "host_policy_initial-host.json.gz",
+          "publicGzipSha256": "dd680f28d3cb8312d2bfa8b486a8a9ed6a5e9bdb0c648cab26dc0b7e1c4fb9c0",
+          "publicInflatedSha256": "91b9d760cb40b6cb2b4b84465f6edd1d8db2e8bc6e243e7d3b508e4b3bc81f33"
+        },
+        "supervisor.json": {
+          "localBytes": 120,
+          "localSha256": "6f2205bbb6ca589bc11911a3eb2f10361337e3eb836b942ca0e1dae96f004d20",
+          "public": "host_policy_initial-supervisor.json.gz",
+          "publicGzipSha256": "a028a1b0a59b57f93ec77183524d4497fc9da4dcf7fef5d2bb66affc1e474308",
+          "publicInflatedSha256": "6f2205bbb6ca589bc11911a3eb2f10361337e3eb836b942ca0e1dae96f004d20"
+        }
+      }
+    },
+    "import_old_pending": {
+      "checks": {
+        "aStoryOnDisk": true,
+        "bDisk": true,
+        "importReadOnly": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "72d974fadf52396a12a107cdd1281a5d6157de220fe169ac833fedede9798d37"
+        },
+        "host.json": {
+          "localBytes": 3452,
+          "localSha256": "72cb5c3d742c804938badbf922c29e9ad858e7751dac3a32154baec5e936d5ec",
+          "public": "import_old_pending-host.json.gz",
+          "publicGzipSha256": "50e50f99035b741d8d221bdcb25e0454308377bed9b923cfa13239936b093b88",
+          "publicInflatedSha256": "72cb5c3d742c804938badbf922c29e9ad858e7751dac3a32154baec5e936d5ec"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 8257,
+          "localSha256": "bfa46fafd855735b626011d18bf2c2bdca639f71c369f7e2b4142dc5ce120452",
+          "public": "import_old_pending-run.json.gz",
+          "publicGzipSha256": "61cdfa2e858045fda646d12983ddc708c4c0bbe81107f89f1796fd52d10e2976",
+          "publicInflatedSha256": "c430b462361526b3d3c24562df3b7667f7a456d096c2cc546d839598d1298c98"
+        },
+        "slot.json": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "706f31f73bbfcab8ea28efd53072eb601848d9dee0a54a2ea208eb14cf312b76",
+          "public": "import_old_pending-supervisor.json.gz",
+          "publicGzipSha256": "4a094e05bfd9310af6321f9b18f529ba0abecb224e56403bd2ae538bedbed8cf",
+          "publicInflatedSha256": "706f31f73bbfcab8ea28efd53072eb601848d9dee0a54a2ea208eb14cf312b76"
+        }
+      }
+    },
+    "b_restart_backups": {
+      "checks": {
+        "atomicFailurePreservesPair": true,
+        "bothCorruptPreserved": true,
+        "f9NoFileWrites": true,
+        "missingMarkerFilesPreserved": true,
+        "positionAndWeatherDeviation": true,
+        "restartRestored": true,
+        "validBackupF9": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 158351,
+          "localSha256": "90efbe0733ee2edb858e1b8e8d273fdfc258df2402ae5c4314a6b4e6dff9b39a"
+        },
+        "host.json": {
+          "localBytes": 4492,
+          "localSha256": "16d7e0af7ea2f17a086cee49ccc0751c8c4fb36a8ba768c58b5981bc4ce40b06",
+          "public": "b_restart_backups-host.json.gz",
+          "publicGzipSha256": "ed5f572a1b9a143108db2f1bc3ae7a9e5220ba3641cb8adf83cbd67b0db36a4d",
+          "publicInflatedSha256": "16d7e0af7ea2f17a086cee49ccc0751c8c4fb36a8ba768c58b5981bc4ce40b06"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 28121,
+          "localSha256": "8de2df94aff52da372ad981ec6d08dc182010e61e44b51ad98874ff9c8ea4f6d",
+          "public": "b_restart_backups-run.json.gz",
+          "publicGzipSha256": "6494d0adb3853e01bda6af71e6b101979f40edb8362680bf00face3c63865a5f",
+          "publicInflatedSha256": "b6f6a47006f3c2d4790c89212ec3fade0d8dd1136fd43dacb14299ddf4118410"
+        },
+        "slot.json": {
+          "localBytes": 5364,
+          "localSha256": "cbb2cd6c16b6553fc5339ade3365669f5a66d87737457c2afe7d9829ddcbc89c"
+        },
+        "slot.json.bak": {
+          "localBytes": 17,
+          "localSha256": "ec152f9c08d3135c50df75cb947e92afeb12f552fe52a2ed403351bc4a9e5b84"
+        },
+        "slot.json.bak.qa-valid-backup": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "slot.json.qa-backup-only-created": {
+          "localBytes": 8476,
+          "localSha256": "413d5f3071b0e662e5d5dad29ec79493bd454d1dc60ac9e318e81aa62f4ab92a"
+        },
+        "slot.json.qa-broken-primary": {
+          "localBytes": 18,
+          "localSha256": "481687256a2119969937ea932d914506de12c25b059c960db863eb467bab1bcb"
+        },
+        "slot.json.qa-valid-primary": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "fc9484d3b3ba0f552d2b173dce2ec43fec7b57ccd628eb4836e0e2e7ef2365c9",
+          "public": "b_restart_backups-supervisor.json.gz",
+          "publicGzipSha256": "6e829f8a31a4b9a1422451b0f9be11582a2b6f74e23f2bc3a1f4d9f95dda8c02",
+          "publicInflatedSha256": "fc9484d3b3ba0f552d2b173dce2ec43fec7b57ccd628eb4836e0e2e7ef2365c9"
+        }
+      }
+    },
+    "wrapper_prelaunch_no_godot": {
+      "checks": null,
+      "manifestErrors": null,
+      "gameExit": null,
+      "stop": null,
+      "evidence": {
+        "slot.json": {
+          "localBytes": 6900,
+          "localSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6"
+        }
+      }
+    },
+    "mixed": {
+      "checks": {
+        "mixedPreserved": true,
+        "mixedReadsOnlyA": true,
+        "olderPreserved": true,
+        "olderPreserved.bak": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155687,
+          "localSha256": "c32c54bb0e96ff8ab2672ae93c4f427a93d65c9efb1af0d63fabde5016ff59b7"
+        },
+        "host.json": {
+          "localBytes": 2405,
+          "localSha256": "f7946008e0936461b2feb68d04eb903991d3b87e48a032c0a330f99eb7d5943f",
+          "public": "mixed-host.json.gz",
+          "publicGzipSha256": "c0a9a43281f028202bcc3007159682295c190767638ae3f2432d4bf3efef8ac3",
+          "publicInflatedSha256": "f7946008e0936461b2feb68d04eb903991d3b87e48a032c0a330f99eb7d5943f"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 14053,
+          "localSha256": "dbe9a88bf724819485b7337bfac30289fadfd8feff68d6cdfe29e6e951ff6dc2",
+          "public": "mixed-run.json.gz",
+          "publicGzipSha256": "f10501b0046a1a64c0975d2e37125a399908ba1e7100b7310534001936cf4452",
+          "publicInflatedSha256": "8653630ed6c14cab91feb99353edfb4f1625b1aa1acbb7744563f37a980f1d28"
+        },
+        "slot.json.bak": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "slot.json.bak.qa-older-": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "slot.json.qa-older-": {
+          "localBytes": 6900,
+          "localSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6"
+        },
+        "slot.json.qa-older-.bak": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "supervisor.json": {
+          "localBytes": 139,
+          "localSha256": "773169c40e1057d193de51a0e6c8919a5d1a7e5c233b07f5b1cda5cccd203b2b",
+          "public": "mixed-supervisor.json.gz",
+          "publicGzipSha256": "8d94837d44282626f3aacb1aa9b09960adcd6971a8c24e195077d2d298507d2e",
+          "publicInflatedSha256": "773169c40e1057d193de51a0e6c8919a5d1a7e5c233b07f5b1cda5cccd203b2b"
+        }
+      }
+    },
+    "off": {
+      "checks": {
+        "mixedPreserved": true,
+        "olderPreserved": true,
+        "olderPreserved.bak": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155687,
+          "localSha256": "6053edd1d1d0e1009d115f46a5546aabd719413ea5d8c5775bab2a8dd2801777"
+        },
+        "host.json": {
+          "localBytes": 2409,
+          "localSha256": "3ccf21210a7d9e02e3b6b521895c4db31f9b4945209128328d12c39c1deca286",
+          "public": "off-host.json.gz",
+          "publicGzipSha256": "bea4882619c42fa8adc4c9c764b840903b3b8a5956afa683c843b3481950b234",
+          "publicInflatedSha256": "3ccf21210a7d9e02e3b6b521895c4db31f9b4945209128328d12c39c1deca286"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 13672,
+          "localSha256": "b315ccf792afa8a2990f7e87110f0d469f646ae160c29147b4c5a6475ac658de",
+          "public": "off-run.json.gz",
+          "publicGzipSha256": "d807680fd14731137f9dbcab2ba37da5cc88b58154828b6445d2fd36bd0ed692",
+          "publicInflatedSha256": "e71c703890c13b0c36f7c3142033e2b52e4a8bbd3e9c88cad567b4d35554436b"
+        },
+        "slot.json.bak": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "slot.json.bak.qa-older-": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "slot.json.qa-older-": {
+          "localBytes": 6900,
+          "localSha256": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6"
+        },
+        "slot.json.qa-older-.bak": {
+          "localBytes": 8476,
+          "localSha256": "a9b903b8774bdced7f90b88566193b4c3da0a61452950d40365e290f044f11d0"
+        },
+        "supervisor.json": {
+          "localBytes": 139,
+          "localSha256": "31457fc2c5e6ff2bee1fb4d408fc8646b2bc71696a98cc228683e1c7f86bf67a",
+          "public": "off-supervisor.json.gz",
+          "publicGzipSha256": "b52be3ed222fecb0c4ab47dd563478a2ea8c7757d7de8e97f8b274f336993669",
+          "publicInflatedSha256": "31457fc2c5e6ff2bee1fb4d408fc8646b2bc71696a98cc228683e1c7f86bf67a"
+        }
+      }
+    },
+    "shops": {
+      "checks": {
+        "api_badIndex": true,
+        "api_badPhase": true,
+        "api_badPoint": true,
+        "api_crossTag": true,
+        "api_doneWithoutBranch": true,
+        "api_duplicateTag": true,
+        "api_illegalTag": true,
+        "api_legalUnmet": true,
+        "api_twoBranches": true,
+        "api_unknownResident": true,
+        "api_wrongMarker": true,
+        "craft_keeper_route": false,
+        "craft_keeper_story": true,
+        "fish_shopkeeper_route": false,
+        "fish_shopkeeper_story": true,
+        "repair_keeper_route": false,
+        "repair_keeper_story": true,
+        "storySave": true
+      },
+      "manifestErrors": [],
+      "gameExit": 1,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 161526,
+          "localSha256": "5fb2156daa919eb6b2358c44d03edf6f5e7b2bbbf5db24d2d1a3906e25c36d14"
+        },
+        "craft_keeper.jpg": {
+          "localBytes": 137662,
+          "localSha256": "9caef1ef8b23fa10a74b54d9f40b9da2ffbc396d913c6d1399896e1ce2844eed"
+        },
+        "fish_shopkeeper.jpg": {
+          "localBytes": 85814,
+          "localSha256": "71827ef3e6166daec38654ab7fe5d6b5d8499c65d2f59cd1c907d14a8cb7f2b3"
+        },
+        "host.json": {
+          "localBytes": 12970,
+          "localSha256": "388fa89f0e576f7e2b78f507b7b91cb2178b73d6cb7f969b7ee9eb02e1dcf620",
+          "public": "shops-host.json.gz",
+          "publicGzipSha256": "630ade23cb871592b18de4a5556c54ad7f31454df62458f7a693af6e2fd3552b",
+          "publicInflatedSha256": "388fa89f0e576f7e2b78f507b7b91cb2178b73d6cb7f969b7ee9eb02e1dcf620"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "repair_keeper.jpg": {
+          "localBytes": 106492,
+          "localSha256": "9ee300a8bba046491a7469521bedbcd8d5a1ac8c2e9b3e8aeffa98a9b972f8bc"
+        },
+        "run.json": {
+          "localBytes": 21104,
+          "localSha256": "280ed47b34c68395b74a5de83cd5074ac52979c6d04742bd3ab70ada86074de9",
+          "public": "shops-run.json.gz",
+          "publicGzipSha256": "fd3cac6874dcf5c9ddfeeab178c62781591f725e1807f804a211b0ae3fec01cb",
+          "publicInflatedSha256": "2ee89183e6f0de06217e77705f687e9f214392311683c7dd9befb5b6f86f0bb7"
+        },
+        "slot.json": {
+          "localBytes": 8807,
+          "localSha256": "b8288917e49c2ef612c6f2899f32f93dc94d89fe1e7ea569989a26cee74beb46"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "e5b6f275e12d44e6b58803ee72168faa27c8c7e2f07aac348811e3498b3af9f9",
+          "public": "shops-supervisor.json.gz",
+          "publicGzipSha256": "cf831c51855047aca6b192ef502f974590d7d3a88d4016611555e138eeb04f9c",
+          "publicInflatedSha256": "e5b6f275e12d44e6b58803ee72168faa27c8c7e2f07aac348811e3498b3af9f9"
+        }
+      }
+    },
+    "keyboard": {
+      "checks": {
+        "neighborLine": true,
+        "neighborLocked": true,
+        "neighborUnlocked": true,
+        "realNeighborE": true,
+        "reopenRepair": true,
+        "stagedRepairE": true,
+        "story": true,
+        "worldControl": false
+      },
+      "manifestErrors": [],
+      "gameExit": 1,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "a8763cceb7c41a60f68eb584b7dab435347353ba5665d0d52fe7731238e3487b"
+        },
+        "host.json": {
+          "localBytes": 4499,
+          "localSha256": "24d62564a2e2aa383587bd1c821ee9903bc2677a709d3fb03e812ce707b2e976",
+          "public": "keyboard-host.json.gz",
+          "publicGzipSha256": "065dbde01a3553c32a6bbab28f68c4fab8923d8181e1267578b5b48ca0f00243",
+          "publicInflatedSha256": "24d62564a2e2aa383587bd1c821ee9903bc2677a709d3fb03e812ce707b2e976"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "repair-720-keyboard.jpg": {
+          "localBytes": 89547,
+          "localSha256": "e0b90b361576a32a98bc4407cb6fffb92661686b0435db9a0e3206c3f1c48520"
+        },
+        "run.json": {
+          "localBytes": 7434,
+          "localSha256": "45f5d1894a1bf772665b1742e00463890e723baf7fb6b2d6b4b723d0f2e85517",
+          "public": "keyboard-run.json.gz",
+          "publicGzipSha256": "3bc0c38f1112bec8fbaa26397f555a6fb24681f347840cad46aa6d469fd4738f",
+          "publicInflatedSha256": "f01c8acf36dd0dc42b6f37230fca43802ae5307e9f605fad52ff809adc6a7ace"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "ed4a8b0aa87c6846f1b328706779a431e5fb730537a716e7be143f2959cf73bc",
+          "public": "keyboard-supervisor.json.gz",
+          "publicGzipSha256": "4cc16b4a22be0da6ebf804c784369202472673f15cc74641517469c2b56d47e4",
+          "publicInflatedSha256": "ed4a8b0aa87c6846f1b328706779a431e5fb730537a716e7be143f2959cf73bc"
+        }
+      }
+    },
+    "performance": {
+      "checks": {
+        "movingFullStack": true,
+        "performance": true,
+        "prerequisites": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "989785e17b10667cfb44567acf62549a779554604f258049ebf76226d95eee98"
+        },
+        "host.json": {
+          "localBytes": 9824,
+          "localSha256": "4f0a590d27a21858fef9a8c036201f0e864118bc42404e801f861d3788c898ac",
+          "public": "performance-host.json.gz",
+          "publicGzipSha256": "e80fd7d53ccb26dcacd015bc2d0937f2edc44b19f3f6ae584969aaf992c85443",
+          "publicInflatedSha256": "4f0a590d27a21858fef9a8c036201f0e864118bc42404e801f861d3788c898ac"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 162148,
+          "localSha256": "ee309a6706ef3a91c043a77c629c205b2e7dff1514023df308f986e0ba983fed",
+          "public": "performance-run.json.gz",
+          "publicGzipSha256": "ab6bc7191246c7e333a2f8df5bb532d94833660748ab19504ebef50e1d83c64c",
+          "publicInflatedSha256": "b466a5f2d37034ade444d2e5e2fd3ffc4dcc426f1b9402e589bc25f61e79f62b"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "037550b3a5a083c7bfcb1335643c07116e316b6a64216751d22626132873b285",
+          "public": "performance-supervisor.json.gz",
+          "publicGzipSha256": "54d7fb2106852be4122280b0dab24b69974c094c1f57d616d442936019887e0e",
+          "publicInflatedSha256": "037550b3a5a083c7bfcb1335643c07116e316b6a64216751d22626132873b285"
+        }
+      }
+    },
+    "import_rich": {
+      "checks": {
+        "aStoryOnDisk": true,
+        "bDisk": true,
+        "importReadOnly": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "fca1a7f6fae34162ed21be8d4bb29b6b2b6048a14c10fc461519942907fd43cf"
+        },
+        "host.json": {
+          "localBytes": 3441,
+          "localSha256": "4d9240e6195929e186048c3fb1c88f517a6ab3e186b372014e05f8d5d6cf11c0",
+          "public": "import_rich-host.json.gz",
+          "publicGzipSha256": "2a3648b2093992aa67ef45b0d1c97aefeb22e4518be671743cf946d7e8e482a1",
+          "publicInflatedSha256": "4d9240e6195929e186048c3fb1c88f517a6ab3e186b372014e05f8d5d6cf11c0"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 8586,
+          "localSha256": "7c0278b39f5cc5f4f426f01e4817757111c6d3736542d382dbcdca67d36bf9f4",
+          "public": "import_rich-run.json.gz",
+          "publicGzipSha256": "adbe57b273a0863b05c051ac4eb12b7652465ba0a70c7ccffa8e7d7599c2b762",
+          "publicInflatedSha256": "7d7fe1ab72357a4ff8f85958c2cd970c4a7a58100cbfb5aaa0f7e76db305a7f6"
+        },
+        "slot.json": {
+          "localBytes": 9286,
+          "localSha256": "b20627bc0de33d4c01e99a2ead62c8ef940f7d5978e8656fe3ffd5491888c80d"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "2aee0f3121bf753c47c974fbf2664290f0db1559b4ff87a7491c70bd3200525f",
+          "public": "import_rich-supervisor.json.gz",
+          "publicGzipSha256": "117e91a1ec428e244f9aa58228b5daee5c6b0bafa496eb563c86ae8aec3851d4",
+          "publicInflatedSha256": "2aee0f3121bf753c47c974fbf2664290f0db1559b4ff87a7491c70bd3200525f"
+        }
+      }
+    },
+    "progress": {
+      "checks": {
+        "actualResidentChange": true,
+        "recoveredB": true,
+        "sixDistinctSchedules": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "93ca51858006c8f31e9f21a3950e127c24d9ce08e5e508b8feafb3f30bdd1cc0"
+        },
+        "host.json": {
+          "localBytes": 3444,
+          "localSha256": "23f33dfc0609b4005fc2e58614ba130305d1be0332963f11f58fd3a8e1ad54c6",
+          "public": "progress-host.json.gz",
+          "publicGzipSha256": "914ad162e8171f4b5c2a337eacadf46b4a006fba2ec271e7050486bccbdbf8f2",
+          "publicInflatedSha256": "23f33dfc0609b4005fc2e58614ba130305d1be0332963f11f58fd3a8e1ad54c6"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 10680,
+          "localSha256": "e415e15c243202f685207b5086ad295401d1a8426617e4f00d469fc60f6f332a",
+          "public": "progress-run.json.gz",
+          "publicGzipSha256": "8db47d0fef876e9d9c13e2759f23099c669f8883b31799bc0b6dc0ac654cb26a",
+          "publicInflatedSha256": "00d8bf17593c7c0ef678a9b3601f8a217e1995851997d59a35d89f5e6f78f9b1"
+        },
+        "slot.json": {
+          "localBytes": 8807,
+          "localSha256": "b8288917e49c2ef612c6f2899f32f93dc94d89fe1e7ea569989a26cee74beb46"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "d5f9a0b3021d4678d6aea5e386f3e6cfc7e21fcef43eb50b3938b893057f44f0",
+          "public": "progress-supervisor.json.gz",
+          "publicGzipSha256": "f9b0a2dcceae7862fc3e5a9b4ab2d99ac90ad48b1d9f61a1e50c3db772b77b23",
+          "publicInflatedSha256": "d5f9a0b3021d4678d6aea5e386f3e6cfc7e21fcef43eb50b3938b893057f44f0"
+        }
+      }
+    },
+    "trade": {
+      "checks": {
+        "exactActualExchange": true,
+        "exchangeOpen": true,
+        "oldNativeE": true,
+        "shopClosed": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "7c902137774755d730a080a650b801568a129a46526710436908a5b85ceb30c9"
+        },
+        "host.json": {
+          "localBytes": 3444,
+          "localSha256": "0e48957dea8c6308963830118cc587b5ef3be073fbfaf9c33a6430658dc38c89",
+          "public": "trade-host.json.gz",
+          "publicGzipSha256": "e9416878917820e11ed490fb2e1dc51b739020521cd6aa248479b7eaedf746d2",
+          "publicInflatedSha256": "0e48957dea8c6308963830118cc587b5ef3be073fbfaf9c33a6430658dc38c89"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 4036,
+          "localSha256": "490970634a48c45bc223e95d9089828740d76a693399d7c866a9f21b01ac02f7",
+          "public": "trade-run.json.gz",
+          "publicGzipSha256": "7c952b3dfd674df35feff861691dd3f5340da1faaaec5149ce9620826488bdb0",
+          "publicInflatedSha256": "add317f537fa104375a87452d9398df0aae41f09052986c7407b1985a1264586"
+        },
+        "slot.json": {
+          "localBytes": 9286,
+          "localSha256": "b20627bc0de33d4c01e99a2ead62c8ef940f7d5978e8656fe3ffd5491888c80d"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "6eef2f839b710806779c7fce6c3a56bae189547370c6978608103aab74222bd0",
+          "public": "trade-supervisor.json.gz",
+          "publicGzipSha256": "6cc1e9fe18d6bdca7fd256beb26651a5d0733abb1e7fad85ea1b3c137871c709",
+          "publicInflatedSha256": "6eef2f839b710806779c7fce6c3a56bae189547370c6978608103aab74222bd0"
+        }
+      }
+    },
+    "routes": {
+      "checks": {
+        "craft_keeper_route": true,
+        "fish_shopkeeper_route": true,
+        "repair_keeper_route": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "657db4cd919c88891e1ca60ebf1e88218e6bd1fc11b22a053209360225d98734"
+        },
+        "craft_keeper.jpg": {
+          "localBytes": 138255,
+          "localSha256": "dc3918887398720342454db73d332dc05cffd76fef4edb0d76a0c30784545f66"
+        },
+        "fish_shopkeeper.jpg": {
+          "localBytes": 85697,
+          "localSha256": "de4f1d162048c737dc1233978f0130077c377de592e5dbf6795adb267ad9a643"
+        },
+        "host.json": {
+          "localBytes": 7729,
+          "localSha256": "fc76cb045270861e5fc5aade7c2d1da713f9e0d9dd9986f45756dea044568e50",
+          "public": "routes-host.json.gz",
+          "publicGzipSha256": "ab714e25bf2443a15174242527de04f6c3cecd77bba7a88ecbc4730446f2b327",
+          "publicInflatedSha256": "fc76cb045270861e5fc5aade7c2d1da713f9e0d9dd9986f45756dea044568e50"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "repair_keeper.jpg": {
+          "localBytes": 107226,
+          "localSha256": "e30de9ef8a07bcaf37fe5e86b57bceef29ba305feb97510c21b84fc7f6931064"
+        },
+        "run.json": {
+          "localBytes": 5141,
+          "localSha256": "4a40af5faef99c7cc9a12e1687cb599c40d29a09e0cb63edad5f4c690a7eb2eb",
+          "public": "routes-run.json.gz",
+          "publicGzipSha256": "86de60d189e945076080ae766e37714e53e0c2c79503fc7761199fa1dc680856",
+          "publicInflatedSha256": "3adf16d205193e5fe221e0e4de82bbbf9a71ac9562d1c4a0698d8330e263e1ef"
+        },
+        "supervisor.json": {
+          "localBytes": 141,
+          "localSha256": "d7772a11dcc0d16be1e882544d847baad2e3f60fc8c66ce7d7656a5971602c40",
+          "public": "routes-supervisor.json.gz",
+          "publicGzipSha256": "747432bd74dcc055e47c52e928967e2e1a742861cb5fc9c56d885fb6f115ebeb",
+          "publicInflatedSha256": "d7772a11dcc0d16be1e882544d847baad2e3f60fc8c66ce7d7656a5971602c40"
+        }
+      }
+    },
+    "weather": {
+      "checks": {
+        "allThreeRelease": true,
+        "allThreeRemount": true,
+        "midTierObserved": true,
+        "sixLeaveShelterMode": true,
+        "sixRainPhysical": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "stop": null,
+      "evidence": {
+        "console.log": {
+          "localBytes": 155695,
+          "localSha256": "bc7c7b5acb472dc1e63ab01838803a321ca8959e9d1c057a9bd90313c9533474"
+        },
+        "host.json": {
+          "localBytes": 16317,
+          "localSha256": "383f5ba85d57ee8f27bd4bf9f09c7bc2cad92ec9579def093e40fdea8559f90c",
+          "public": "weather-host.json.gz",
+          "publicGzipSha256": "e01be805a04913325712810a95cebb9642c5fd1bbd213cc07ccc4d4ae104516d",
+          "publicInflatedSha256": "383f5ba85d57ee8f27bd4bf9f09c7bc2cad92ec9579def093e40fdea8559f90c"
+        },
+        "phase": {
+          "localBytes": 4,
+          "localSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        },
+        "run.json": {
+          "localBytes": 84407,
+          "localSha256": "a0c86b6eab5bbda3f63eb3f7ecdca0adce08ea2e53beaff95d86e80f05410922",
+          "public": "weather-run.json.gz",
+          "publicGzipSha256": "7d44f41e5b141d17497851ad1bf5a6f0f5445044d3d32fce794c011c74feefd0",
+          "publicInflatedSha256": "d494cc22fc5bd553f51b2509e835b6ca0e42a0723d115d060c8f7265091923e0"
+        },
+        "supervisor.json": {
+          "localBytes": 139,
+          "localSha256": "96c7fede7e3f87e60c37efcd6f8e8afbc56c87cf6cbfcff2881890cb6eb0ba9f",
+          "public": "weather-supervisor.json.gz",
+          "publicGzipSha256": "1fcc0c702ae376ec55e8c34c686ee8d916475d31702956445032af95e1cc805f",
+          "publicInflatedSha256": "96c7fede7e3f87e60c37efcd6f8e8afbc56c87cf6cbfcff2881890cb6eb0ba9f"
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "fish-shop": {
+      "path": "fish-shop.jpg",
+      "sha256": "71827ef3e6166daec38654ab7fe5d6b5d8499c65d2f59cd1c907d14a8cb7f2b3",
+      "camera": "player.camera"
+    },
+    "repair-shop": {
+      "path": "repair-shop.jpg",
+      "sha256": "9ee300a8bba046491a7469521bedbcd8d5a1ac8c2e9b3e8aeffa98a9b972f8bc",
+      "camera": "player.camera"
+    },
+    "craft-studio": {
+      "path": "craft-studio.jpg",
+      "sha256": "9caef1ef8b23fa10a74b54d9f40b9da2ffbc396d913c6d1399896e1ce2844eed",
+      "camera": "player.camera"
+    },
+    "repair-keyboard-720": {
+      "path": "repair-keyboard-720.jpg",
+      "sha256": "e0b90b361576a32a98bc4407cb6fffb92661686b0435db9a0e3206c3f1c48520",
+      "camera": "player.camera"
+    }
+  },
+  "static": "static.json",
+  "saveFieldComparison": "save-field-deltas.json",
+  "realSaves": "real-save-fingerprints.json",
+  "performance": "performance-recalculation.json",
+  "productionProof": "production-zero-diff.json",
+  "filter": "Private save bytes, private models, local absolute paths and consoles stay local. SHA256 maps identify preserved originals."
+}
