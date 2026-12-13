@@ -31,6 +31,7 @@ var reef_water = null
 var g22_boating_enabled := false
 var g23_town_enabled := false
 var g23_r01_enabled := false
+var g33b_shops_enabled := false
 var g24_coast_life_enabled := false
 const CoastLifeScript = preload("res://scripts/coast_life.gd")
 var coast_life: Node3D = null
@@ -211,6 +212,7 @@ func mount_town() -> Dictionary:
 	town.name = "CoastalTown"
 	town.sea_art_a02_enabled = sea_art_a02_enabled
 	add_child(town)
+	town.g33b_shops_enabled = g33b_shops_enabled
 	town.setup(cottage, lighting, _sample_existing_bed_height, g23_town_enabled, g23_r01_enabled)
 	town.mount_verge(cottage["node"], sample_bed_height)
 	town.mount_headland_trees(library)

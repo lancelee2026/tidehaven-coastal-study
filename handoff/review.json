@@ -1,11 +1,11 @@
 {
-  "task": "NPC-ASSET-PIPELINE-01-A",
-  "revision": "HANDOFF-CORRECTION",
+  "task": "TE-G33B",
+  "revision": "FIRST_DEVELOPMENT_HANDOFF",
   "status": "PARTIAL",
-  "role": "development-handoff",
+  "role": "development",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
-  "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+  "sourceCommit": "04234fb5953398f9cb9930455310acd90738c4e4",
   "srcDiffLines": 0,
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -17,8 +17,8 @@
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
   "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
   "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-  "baselinePublicSnapshot": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
-  "resume": "handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md",
+  "baselinePublicSnapshot": "f6e5078f84aef1d538eaa8f67d6014e1bd474f19",
+  "resume": "handoff/TE-G33B_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -1772,7 +1772,7 @@
     "windowsAndNativeScale": "NOT_RUN",
     "independentQA": "PARTIAL",
     "DEV_GATE": "READY_FOR_REVIEW",
-    "QA_LEVEL": "L1",
+    "QA_LEVEL": "L2",
     "QA_STATUS": "NOT_RUN",
     "ENGINEERING_GATE": "PARTIAL",
     "PRODUCT_GATE": "HOLD",
@@ -1790,14 +1790,17 @@
     "G31-C": "PASS_SCOPED",
     "G31-D": "PARTIAL",
     "G31-E": "PARTIAL",
-    "RUNTIME_GATE": "NOT_RUN",
+    "RUNTIME_GATE": "ATTESTED",
     "R01-0": "PASS_SCOPED",
     "R01-A": "PASS_SCOPED",
     "R01-B": "PASS_SCOPED",
     "R01-C": "PASS_SCOPED",
     "R01-D": "PARTIAL",
     "R01-E-POSE": "PASS_SCOPED",
-    "R01-E2": "PASS_SCOPED"
+    "R01-E2": "PASS_SCOPED",
+    "SCRIPT_GATE": "PASS_SCOPED",
+    "ASSET_GATE": "PASS_SCOPED",
+    "ART_SIGNOFF": "DEFERRED_LIFE_ART"
   },
   "performance": {
     "street-walk": {
@@ -1835,10 +1838,10 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_front.png",
-    "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_back.png",
-    "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_left.png",
-    "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_right.png"
+    "handoff/screenshots/te-g33b/fish-shop.jpg",
+    "handoff/screenshots/te-g33b/repair-shop.jpg",
+    "handoff/screenshots/te-g33b/craft-studio.jpg",
+    "handoff/screenshots/te-g33b/720-craft-story.jpg"
   ],
   "developmentLocalHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
   "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
@@ -3384,7 +3387,7 @@
     }
   },
   "productGate": "HOLD",
-  "evidenceIndex": "handoff/evidence/npc-asset-pipeline-01-a/index.json",
+  "evidenceIndex": "handoff/evidence/g33b/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -3972,5 +3975,51 @@
     "qualifiedImageCount": 0,
     "engineValidation": "NOT_RUN",
     "publicSnapshotRole": "L1_FILTERED_DEV"
+  },
+  "priorPublicLead": {
+    "task": "NPC-ASSET-PIPELINE-01-A",
+    "revision": "HANDOFF-CORRECTION",
+    "status": "PARTIAL",
+    "role": "development-handoff",
+    "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+    "baselinePublicSnapshot": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
+    "resume": "handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md",
+    "evidenceIndex": "handoff/evidence/npc-asset-pipeline-01-a/index.json",
+    "screenshots": [
+      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_front.png",
+      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_back.png",
+      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_left.png",
+      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_right.png"
+    ]
+  },
+  "g33bTownResidentsDevelopment": {
+    "role": "development",
+    "sourceCommit": "04234fb5953398f9cb9930455310acd90738c4e4",
+    "baselinePublicSnapshot": "f6e5078f84aef1d538eaa8f67d6014e1bd474f19",
+    "scriptSHA256": "3108da19bca54be6b94a748a27945d89d7f13df3ced982d6b9f33e0855e4ef2f",
+    "resume": "handoff/TE-G33B_RESUME.md",
+    "evidence": "handoff/evidence/g33b/index.json",
+    "gates": {
+      "SCRIPT_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "PASS_SCOPED",
+      "ART_SIGNOFF": "DEFERRED_LIFE_ART",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "NOT_RUN",
+      "ENGINEERING_GATE": "PARTIAL",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "saveQA": "L3 strict scope",
+    "reviewState": "WAITING_FOR_EXTERNAL_REVIEW",
+    "screenshots": [
+      "handoff/screenshots/te-g33b/fish-shop.jpg",
+      "handoff/screenshots/te-g33b/repair-shop.jpg",
+      "handoff/screenshots/te-g33b/craft-studio.jpg",
+      "handoff/screenshots/te-g33b/720-craft-story.jpg"
+    ],
+    "localHead": "26a20e5a5b3f53a4a06f4e52973b09164e4aa429"
   }
 }

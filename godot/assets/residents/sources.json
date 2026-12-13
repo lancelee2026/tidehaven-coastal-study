@@ -16,5 +16,26 @@
     "sourceSHA256": "88b282a080bc1d35d17f9b428afdd14404abda84e0f651424db4fa7e1dbb6ce5",
     "runtimeSHA256": "9c352d9e913b7de9d35b283ecb76504f2c0d1a210553f41b12b315a5979d6fbd",
     "bytes": 4642944
+  },
+  "fish_shopkeeper": {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Export/Gardener_Male_01_facial.fbx",
+    "sourceSHA256": "7a9d5b8470473a88ab740172afd939fffbaa648e63554f894a78c56211600983",
+    "runtimeSHA256": "c111ee6dce2180a2e8b974e2d4098cd7765e5a27eff287643e69e1084a3d6666",
+    "bytes": 4854608,
+    "avatar": "Gardener_Male_01"
+  },
+  "repair_keeper": {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Export/Female_Adult_12_facial.fbx",
+    "sourceSHA256": "0dd67a4fd3f9d9b3a73d17e0862742ebb3197016387915b41f4815d50308c7ef",
+    "runtimeSHA256": "d504d37871da611b7e86127f8b7067e189accf17fe74aa3a7009f0dc3a21f3c9",
+    "bytes": 4093996,
+    "avatar": "Female_Adult_12"
+  },
+  "craft_keeper": {
+    "source": "https://github.com/memoriesrohit/avatar-studio/blob/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/priya_casual.glb",
+    "sourceSHA256": "c56dc61a98d803e9cd30885f77fc05a2285494c0634642084d00b232e99fdb51",
+    "runtimeSHA256": "fca300b91a2e945510529ab5f8800b0d6d629c2bf03a0c729f2cd4c1b5663b9f",
+    "bytes": 5058588,
+    "avatar": "Female_Adult_08"
   }
 }

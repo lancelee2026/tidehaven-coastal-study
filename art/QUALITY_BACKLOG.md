@@ -448,3 +448,9 @@ G32 技术 PARTIAL 已由总控批准收口。独立 L3 QA 为 PARTIAL，工程 
 人工连续鼠标操作、对白可读性、口吻和节奏保持待签收。开发驱动一次未送达周砚按钮，后续用注入指针和原生方向键、回车走通；保留两次输入轨迹，外审请核实真实鼠标操作。继承 `OP-02` 文本与可发现性、`ENG-12` 退出资源告警和原热态与居民运动条目的状态。[实机事件与失败记录](../handoff/evidence/g33/a/index.json)
 
 - G33-A 注入指针在交易后重开及完整对侧故事未确认产品阻断，人工实鼠、多选项与观感待签收，浅礁正分支沿用 API 夹具加 UI 的开发范围。原 OP-25 / PERF-THERMAL-01 P1 OPEN、G31 fair FAIL、家内动态覆盖不足及现有历史项维持。[独立证据](../handoff/evidence/g33/independent/)
+
+### LIFE-ART-NPC-COHERENCE-01 · 六位居民美术统一
+
+P2 OPEN，归 LIFE-ART。Lance 于 2026-12-14 批准 NPC-ASSET-PIPELINE-01-A 技术 PARTIAL 收口。G33-B 暂用经许可与骨架检查的原装 Rocketbox。老陈 Gardener 的面相偏离原画，小满亮色饰边仍显眼，阿禾外观待签收。阶段接受仅覆盖外观差距；发行候选前统一复审六人的东亚沿海生活气质、自然成年比例、轻度日韩半写实方向、脸部年龄、发型、职业工装、专属动作、材质近景可信度、统一动画及性能预算。排除幼态、大眼和 Q 版。合法商业或原创路线均可候选，先核商用与隐私、拓扑、蒙皮、动作、性能和成本。采购须批准。
+
+MPFB 既有验证为 1.730 m 身高、1.745 m 臂展、四个正交视角、53 关节及 28,912 三角面 GLB。合格成品 0/4 BLOCKED，动画及实机 NOT_RUN，保留两次回读断言失败与导出警告。单人 24–44 人时为估算。原画及原件见受控归档 `_ARCHIVE/NPC-ASSET-PIPELINE-01-A-private`。[固定实验交接](https://github.com/lancelee2026/tidehaven-coastal-study/blob/f6e5078f84aef1d538eaa8f67d6014e1bd474f19/handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md)

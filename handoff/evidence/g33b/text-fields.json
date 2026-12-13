@@ -1,0 +1,552 @@
+{
+  "source": "docs/story/Tidehaven-G33B-NARRATIVE-SCRIPT-v0.3.md",
+  "sourceSHA256": "3108da19bca54be6b94a748a27945d89d7f13df3ced982d6b9f33e0855e4ef2f",
+  "overlay": "godot/assets/data/g33b_town_story.json",
+  "nodes": 24,
+  "tags": 9,
+  "contexts": 12,
+  "runtimeUiAndState": "NOT_RUN",
+  "fieldCount": 108,
+  "fields": [
+    {
+      "line": 80,
+      "field": "g33_fish_greeting.text",
+      "value": "叫我老陈就行，潮声鱼铺是我开的。随便看看，想聊聊鱼货的事也能问我。"
+    },
+    {
+      "line": 82,
+      "field": "g33_fish_greeting.familiarText",
+      "value": "来啦。今天上街转转？"
+    },
+    {
+      "line": 86,
+      "field": "g33_fish_greeting.choices.0.label",
+      "value": "你这儿的鱼每天都有货吗？"
+    },
+    {
+      "line": 87,
+      "field": "g33_fish_greeting.choices.1.label",
+      "value": "接着说说那天鲭鱼缺货的事。"
+    },
+    {
+      "line": 88,
+      "field": "g33_fish_greeting.choices.2.label",
+      "value": "接着聊聊那个嫌鱼贵的熟客。"
+    },
+    {
+      "line": 89,
+      "field": "g33_fish_greeting.choices.3.label",
+      "value": "再聊聊那回鱼价的事。"
+    },
+    {
+      "line": 90,
+      "field": "g33_fish_greeting.choices.4.label",
+      "value": "我先去别处看看。"
+    },
+    {
+      "line": 94,
+      "field": "g33_fish_market.text",
+      "value": "哪有那么稳。前阵子，头一天鲭鱼还卖得好好的，第二天就剩半箱。有个老主顾看见价签，问我：“昨天还不是这个价，你记错了吧？”我说我倒希望是记错了。"
+    },
+    {
+      "line": 98,
+      "field": "g33_fish_market.choices.0.label",
+      "value": "第二天怎么没多少货了？"
+    },
+    {
+      "line": 99,
+      "field": "g33_fish_market.choices.1.label",
+      "value": "你后来怎么跟他解释的？"
+    },
+    {
+      "line": 100,
+      "field": "g33_fish_market.choices.2.label",
+      "value": "改天再聊。"
+    },
+    {
+      "line": 104,
+      "field": "g33_fish_supply_reply.text",
+      "value": "前一晚海上风大，给我送鲭鱼的几条熟船都没出港。我从隔壁码头匀了半箱，拿货价比平时高。我没敢多要。那位老主顾一进门就问价，我也知道他是嫌贵。"
+    },
+    {
+      "line": 106,
+      "field": "g33_fish_supply_reply.choices.0.label",
+      "value": "那半箱鱼后来怎么卖的？"
+    },
+    {
+      "line": 107,
+      "field": "g33_fish_supply_reply.choices.1.label",
+      "value": "下回再聊。"
+    },
+    {
+      "line": 111,
+      "field": "g33_fish_price_reply.text",
+      "value": "那位老主顾在这儿买了好些年，我就把进货单给他看了。鲭鱼是从隔壁码头匀来的，就半箱，拿货价高。他还是嫌贵。我说：“你要是炖汤，旁边那几样鱼没涨价，非得吃鲭鱼啊？”"
+    },
+    {
+      "line": 113,
+      "field": "g33_fish_price_reply.choices.0.label",
+      "value": "他最后买了什么？"
+    },
+    {
+      "line": 114,
+      "field": "g33_fish_price_reply.choices.1.label",
+      "value": "下回再说。"
+    },
+    {
+      "line": 118,
+      "field": "g33_fish_market_end.textByTag.g33_fish_supply",
+      "value": "鲭鱼就按那天的价卖，别的鱼没跟着涨。那个老主顾挑了两条便宜些的鱼回家炖汤。半箱鲭鱼最后也卖完了。还好，没多进。"
+    },
+    {
+      "line": 120,
+      "field": "g33_fish_market_end.textByTag.g33_fish_price",
+      "value": "他挑了两条便宜些的鱼，说炖汤也一样。过两天来货恢复，鲭鱼又是原来的价了。他再来买的时候还笑我：“这回总没记错吧？”"
+    },
+    {
+      "line": 118,
+      "field": "g33_fish_market_end.text",
+      "value": "鲭鱼就按那天的价卖，别的鱼没跟着涨。那个老主顾挑了两条便宜些的鱼回家炖汤。半箱鲭鱼最后也卖完了。还好，没多进。"
+    },
+    {
+      "line": 122,
+      "field": "g33_fish_market_end.choices.0.label",
+      "value": "原来如此。回头见。"
+    },
+    {
+      "line": 123,
+      "field": "g33_fish_market_end.choices.1.label",
+      "value": "我先去别处看看。"
+    },
+    {
+      "line": 127,
+      "field": "g33_fish_market_echo.textByTag.g33_fish_supply",
+      "value": "上回说的那半箱鱼，幸好没多进。我这儿主要是跟熟船按批订货，冰和地方都有限。多进一箱，有时挣的还不够补冰的钱。"
+    },
+    {
+      "line": 129,
+      "field": "g33_fish_market_echo.textByTag.g33_fish_price",
+      "value": "那个老主顾后来还跟我说，早告诉他哪样鱼便宜，不就省得他在柜台前算半天了。也是，他想省钱，我想把鱼卖出去，有什么不好说的。"
+    },
+    {
+      "line": 127,
+      "field": "g33_fish_market_echo.text",
+      "value": "上回说的那半箱鱼，幸好没多进。我这儿主要是跟熟船按批订货，冰和地方都有限。多进一箱，有时挣的还不够补冰的钱。"
+    },
+    {
+      "line": 131,
+      "field": "g33_fish_market_echo.choices.0.label",
+      "value": "你进鱼最看重什么？"
+    },
+    {
+      "line": 132,
+      "field": "g33_fish_market_echo.choices.1.label",
+      "value": "陈汐也会给你送鱼吗？"
+    },
+    {
+      "line": 133,
+      "field": "g33_fish_market_echo.choices.2.label",
+      "value": "回头见。"
+    },
+    {
+      "line": 137,
+      "field": "g33_fish_quality.text",
+      "value": "先看鱼鳃和鱼身，再问是什么时候起的网。新鲜归新鲜，拿多了也得有地方放。要是你在海边采到些零星东西，想换日用品的话，可以去杂货铺找周砚看看清单。"
+    },
+    {
+      "line": 139,
+      "field": "g33_fish_quality.choices.0.label",
+      "value": "知道了，回头见。"
+    },
+    {
+      "line": 143,
+      "field": "g33_fish_chen_neighbor.text",
+      "value": "偶尔有。他自己打的鱼不多，有多出来的才顺路捎些给我。我平时还是跟那几条熟船订货。他还得顾着潮讯站，不像我天天操心进货的账。"
+    },
+    {
+      "line": 145,
+      "field": "g33_fish_chen_neighbor.choices.0.label",
+      "value": "原来你们做的事还不一样。回头见。"
+    },
+    {
+      "line": 153,
+      "field": "fish_shopkeeper.contexts.work",
+      "value": "天一暖和，光给鱼补冰就得费不少工夫。"
+    },
+    {
+      "line": 154,
+      "field": "fish_shopkeeper.contexts.rest",
+      "value": "年轻时跟船，回港以后最想找个地方坐坐。"
+    },
+    {
+      "line": 155,
+      "field": "fish_shopkeeper.contexts.observe",
+      "value": "这镇上不少人自己做饭，买鱼也各有各的讲究。"
+    },
+    {
+      "line": 156,
+      "field": "fish_shopkeeper.contexts.wet",
+      "value": "下雨天收货最麻烦，纸箱容易湿。"
+    },
+    {
+      "line": 164,
+      "field": "g33_repair_greeting.text",
+      "value": "我是许满，大家叫我小满。这个铺子是我开的，平时修自行车，也做点小艇上的小修小补。想问什么？"
+    },
+    {
+      "line": 166,
+      "field": "g33_repair_greeting.familiarText",
+      "value": "又碰面了。有事直说。"
+    },
+    {
+      "line": 170,
+      "field": "g33_repair_greeting.choices.0.label",
+      "value": "你平时最常修的是什么？"
+    },
+    {
+      "line": 171,
+      "field": "g33_repair_greeting.choices.1.label",
+      "value": "接着聊聊你怎么查出那声异响的。"
+    },
+    {
+      "line": 172,
+      "field": "g33_repair_greeting.choices.2.label",
+      "value": "接着聊聊那辆车为什么不用大修。"
+    },
+    {
+      "line": 173,
+      "field": "g33_repair_greeting.choices.3.label",
+      "value": "再聊聊那辆咔哒响的自行车。"
+    },
+    {
+      "line": 174,
+      "field": "g33_repair_greeting.choices.4.label",
+      "value": "我先走啦。"
+    },
+    {
+      "line": 178,
+      "field": "g33_repair_click.text",
+      "value": "自行车多些。前阵子周砚推了辆旧车过来，就是开杂货铺那个。问他哪儿坏了，他说：“反正骑着不对劲。”问半天才说后面咔哒咔哒响，还问我要不要把链条和齿轮都换了。"
+    },
+    {
+      "line": 182,
+      "field": "g33_repair_click.choices.0.label",
+      "value": "你怎么查出是哪儿响的？"
+    },
+    {
+      "line": 183,
+      "field": "g33_repair_click.choices.1.label",
+      "value": "那你真给他全换了？"
+    },
+    {
+      "line": 184,
+      "field": "g33_repair_click.choices.2.label",
+      "value": "我先不打扰了。"
+    },
+    {
+      "line": 188,
+      "field": "g33_repair_diagnose_reply.text",
+      "value": "我问周砚，不踩脚踏、光推着车走还响不响。他说响。我就架起后轮转了几圈，发现后挡泥板的一根支架松了，辐条每转一圈就碰它一下。那声音可不就来了嘛。"
+    },
+    {
+      "line": 190,
+      "field": "g33_repair_diagnose_reply.choices.0.label",
+      "value": "那链条其实没坏？"
+    },
+    {
+      "line": 191,
+      "field": "g33_repair_diagnose_reply.choices.1.label",
+      "value": "下回再聊。"
+    },
+    {
+      "line": 195,
+      "field": "g33_repair_fix_reply.text",
+      "value": "没换。周砚那辆车只是后挡泥板的支架松了。真把传动都换了，车推回去照样响，他还不得再来找我？我把支架固定好，顺便检查了传动和刹车，没发现别的毛病。"
+    },
+    {
+      "line": 197,
+      "field": "g33_repair_fix_reply.choices.0.label",
+      "value": "他原来以为要大修，这下放心了吧？"
+    },
+    {
+      "line": 198,
+      "field": "g33_repair_fix_reply.choices.1.label",
+      "value": "下回再说。"
+    },
+    {
+      "line": 202,
+      "field": "g33_repair_click_end.textByTag.g33_repair_diagnose",
+      "value": "没坏，传动和刹车我也查了一遍。支架紧好以后，周砚还把车推到店外来回走了两趟，竖着耳朵听。我说：“你倒是骑两步啊。”"
+    },
+    {
+      "line": 204,
+      "field": "g33_repair_click_end.textByTag.g33_repair_fix",
+      "value": "他把车推出门来回走了两趟，确认没声音了，又骑了一小圈。他还问我是不是漏算了零件钱。我说：“没换零件，算什么零件钱？”"
+    },
+    {
+      "line": 202,
+      "field": "g33_repair_click_end.text",
+      "value": "没坏，传动和刹车我也查了一遍。支架紧好以后，周砚还把车推到店外来回走了两趟，竖着耳朵听。我说：“你倒是骑两步啊。”"
+    },
+    {
+      "line": 206,
+      "field": "g33_repair_click_end.choices.0.label",
+      "value": "哈哈，这下省了不少事。回头见。"
+    },
+    {
+      "line": 207,
+      "field": "g33_repair_click_end.choices.1.label",
+      "value": "我先去逛逛。"
+    },
+    {
+      "line": 211,
+      "field": "g33_repair_click_echo.textByTag.g33_repair_diagnose",
+      "value": "周砚后来碰见我，说现在听见车响，知道先分清推着响还是骑着响了。我说下回别再跟我说一句“反正不对劲”就行。"
+    },
+    {
+      "line": 213,
+      "field": "g33_repair_click_echo.textByTag.g33_repair_fix",
+      "value": "修好那辆车以后，周砚过了几天又来。这回倒不是车坏了，他问我海边湿气这么大，车放久了怎么才不容易生锈。"
+    },
+    {
+      "line": 211,
+      "field": "g33_repair_click_echo.text",
+      "value": "周砚后来碰见我，说现在听见车响，知道先分清推着响还是骑着响了。我说下回别再跟我说一句“反正不对劲”就行。"
+    },
+    {
+      "line": 215,
+      "field": "g33_repair_click_echo.choices.0.label",
+      "value": "海边的自行车平时怎么保养？"
+    },
+    {
+      "line": 216,
+      "field": "g33_repair_click_echo.choices.1.label",
+      "value": "周砚平时也自己修东西吗？"
+    },
+    {
+      "line": 217,
+      "field": "g33_repair_click_echo.choices.2.label",
+      "value": "改天见。"
+    },
+    {
+      "line": 221,
+      "field": "g33_repair_care.text",
+      "value": "海边风里带盐，淋过雨、沾过沙，回去顺手擦干净。链条别老湿着，该上油的时候上点油，多出来的擦掉，别沾到刹车。要是哪儿响得不对劲，先弄清楚再骑。"
+    },
+    {
+      "line": 223,
+      "field": "g33_repair_care.choices.0.label",
+      "value": "记住了，回头见。"
+    },
+    {
+      "line": 227,
+      "field": "g33_repair_zhou_neighbor.text",
+      "value": "会啊。他店里柜门松了，自己拿螺丝刀就能紧上。有回找我借扳手，送回来的时候擦得比我借出去时还干净。我倒喜欢把工具借给这种人。"
+    },
+    {
+      "line": 229,
+      "field": "g33_repair_zhou_neighbor.choices.0.label",
+      "value": "那确实挺让人放心的。"
+    },
+    {
+      "line": 237,
+      "field": "repair_keeper.contexts.work",
+      "value": "有人来修车，只说一句“不对劲”，我还得从头问起。"
+    },
+    {
+      "line": 238,
+      "field": "repair_keeper.contexts.rest",
+      "value": "老弯着腰干活，直起身的时候腰都得缓一下。"
+    },
+    {
+      "line": 239,
+      "field": "repair_keeper.contexts.observe",
+      "value": "风铃坡那段路挺长的，下坡时刹车可不能含糊。"
+    },
+    {
+      "line": 240,
+      "field": "repair_keeper.contexts.wet",
+      "value": "海边又是雨又是盐雾，金属件得多留意。"
+    },
+    {
+      "line": 248,
+      "field": "g33_craft_greeting.text",
+      "value": "我叫沈禾，街上人都叫我阿禾。平时拍拍照，做些相框和海玻璃小东西。这儿就是我的工作角。"
+    },
+    {
+      "line": 250,
+      "field": "g33_craft_greeting.familiarText",
+      "value": "又路过这边啦？"
+    },
+    {
+      "line": 254,
+      "field": "g33_craft_greeting.choices.0.label",
+      "value": "你平时在海边都拍些什么？"
+    },
+    {
+      "line": 255,
+      "field": "g33_craft_greeting.choices.1.label",
+      "value": "接着聊聊那天没拍到的光。"
+    },
+    {
+      "line": 256,
+      "field": "g33_craft_greeting.choices.2.label",
+      "value": "接着聊聊你拍的那些湿石头。"
+    },
+    {
+      "line": 257,
+      "field": "g33_craft_greeting.choices.3.label",
+      "value": "聊聊上次那天拍照的事。"
+    },
+    {
+      "line": 258,
+      "field": "g33_craft_greeting.choices.4.label",
+      "value": "我先去看看海。"
+    },
+    {
+      "line": 262,
+      "field": "g33_craft_missed_light.text",
+      "value": "什么顺眼拍什么。有天我去岸边，阴沉沉的，以为拍不到海面的光，就把相机收进包里了。偏偏这时太阳从云缝里出来。我拉开包拿相机，再抬头，海面又暗了。回来的路上倒是拍了几张石头。"
+    },
+    {
+      "line": 266,
+      "field": "g33_craft_missed_light.choices.0.label",
+      "value": "后来那束光还出现了吗？"
+    },
+    {
+      "line": 267,
+      "field": "g33_craft_missed_light.choices.1.label",
+      "value": "怎么顺手拍起石头来了？"
+    },
+    {
+      "line": 268,
+      "field": "g33_craft_missed_light.choices.2.label",
+      "value": "下次再聊吧。"
+    },
+    {
+      "line": 272,
+      "field": "g33_craft_light_reply.text",
+      "value": "没了。我在岸边傻等了十来分钟，云越积越厚。风吹得手有点凉，我就往回走。路上看见几块退潮后露出来的湿石头，顺手拍了几张。"
+    },
+    {
+      "line": 274,
+      "field": "g33_craft_light_reply.choices.0.label",
+      "value": "那些照片拍得怎么样？"
+    },
+    {
+      "line": 275,
+      "field": "g33_craft_light_reply.choices.1.label",
+      "value": "下回再聊。"
+    },
+    {
+      "line": 279,
+      "field": "g33_craft_stones_reply.text",
+      "value": "那几块石头刚从水里露出来，表面还湿着。平常看是灰的，那天凑近才发现有浅绿和褐色的纹路。我就蹲在旁边拍了几张近一点的。"
+    },
+    {
+      "line": 281,
+      "field": "g33_craft_stones_reply.choices.0.label",
+      "value": "回去看照片的时候满意吗？"
+    },
+    {
+      "line": 282,
+      "field": "g33_craft_stones_reply.choices.1.label",
+      "value": "下回再聊。"
+    },
+    {
+      "line": 286,
+      "field": "g33_craft_photo_end.textByTag.g33_craft_light",
+      "value": "回去一看，有一张石头的颜色拍得特别好。本来想拍那么大一片海，最后留下来的是巴掌大一块石头。那天也没白挨冻。"
+    },
+    {
+      "line": 288,
+      "field": "g33_craft_photo_end.textByTag.g33_craft_stones",
+      "value": "有一张我挺喜欢的，浅绿的纹路拍得很清楚。另外几张太暗，我就没留。等再碰上这样的石头，我想换个角度试试。"
+    },
+    {
+      "line": 286,
+      "field": "g33_craft_photo_end.text",
+      "value": "回去一看，有一张石头的颜色拍得特别好。本来想拍那么大一片海，最后留下来的是巴掌大一块石头。那天也没白挨冻。"
+    },
+    {
+      "line": 290,
+      "field": "g33_craft_photo_end.choices.0.label",
+      "value": "没白跑一趟。回头见。"
+    },
+    {
+      "line": 291,
+      "field": "g33_craft_photo_end.choices.1.label",
+      "value": "我先去别处看看。"
+    },
+    {
+      "line": 295,
+      "field": "g33_craft_photo_echo.textByTag.g33_craft_light",
+      "value": "上次说的那张照片，我后来印出来了一张。石头上带点浅绿，印出来挺好看，正琢磨给它配个浅色的框。出门时我也记得把相机放在好拿的位置了。"
+    },
+    {
+      "line": 297,
+      "field": "g33_craft_photo_echo.textByTag.g33_craft_stones",
+      "value": "我试着把那张湿石头的照片印成明信片。印在纸上的浅绿色比屏幕里淡了一截，我还得重新调调。就这么小一张，倒比拍的时候费事。"
+    },
+    {
+      "line": 295,
+      "field": "g33_craft_photo_echo.text",
+      "value": "上次说的那张照片，我后来印出来了一张。石头上带点浅绿，印出来挺好看，正琢磨给它配个浅色的框。出门时我也记得把相机放在好拿的位置了。"
+    },
+    {
+      "line": 299,
+      "field": "g33_craft_photo_echo.choices.0.label",
+      "value": "你是怎么开始做相框和手工的？"
+    },
+    {
+      "line": 300,
+      "field": "g33_craft_photo_echo.choices.1.label",
+      "value": "你和林岚也会聊照片吗？"
+    },
+    {
+      "line": 301,
+      "field": "g33_craft_photo_echo.choices.2.label",
+      "value": "回头见。"
+    },
+    {
+      "line": 305,
+      "field": "g33_craft_handwork.text",
+      "value": "照片印出来总得找地方放。一开始我自己裁卡纸做框，后来捡到些边角磨圆了的海玻璃，就试着嵌在框角。有一次框做得挺满意，才发现里边小了两毫米，照片根本塞不进去。"
+    },
+    {
+      "line": 307,
+      "field": "g33_craft_handwork.choices.0.label",
+      "value": "差两毫米还真可惜。下次再聊。"
+    },
+    {
+      "line": 311,
+      "field": "g33_craft_lan_neighbor.text",
+      "value": "有回林岚问我，咖啡馆里要是放几张海边的照片，选彩色好还是黑白好。我俩挑了半天，她喜欢海，我倒更喜欢一张码头的老照片。最后我们也没选出个结果来。"
+    },
+    {
+      "line": 313,
+      "field": "g33_craft_lan_neighbor.choices.0.label",
+      "value": "看来你们挑照片的眼光不太一样。回头见。"
+    },
+    {
+      "line": 321,
+      "field": "craft_keeper.contexts.work",
+      "value": "有时候屏幕上颜色挺好，印出来又是另一回事。"
+    },
+    {
+      "line": 322,
+      "field": "craft_keeper.contexts.rest",
+      "value": "做框挺费眼睛的，看远处比盯着尺子舒服。"
+    },
+    {
+      "line": 323,
+      "field": "craft_keeper.contexts.observe",
+      "value": "同一片海岸，上午和下午的颜色差得可多了。"
+    },
+    {
+      "line": 324,
+      "field": "craft_keeper.contexts.wet",
+      "value": "下雨的时候，我一般不带相机出去。"
+    }
+  ]
+}

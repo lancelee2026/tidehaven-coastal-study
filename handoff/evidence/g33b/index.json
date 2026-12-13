@@ -1,0 +1,947 @@
+{
+  "productionSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+  "snapshotBase": "f6e5078f84aef1d538eaa8f67d6014e1bd474f19",
+  "runs": {
+    "editor_import": {
+      "sourceSha": null,
+      "matchesFinalProduction": false,
+      "checks": {},
+      "manifestErrors": [],
+      "stop": null,
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/editor_import-host.json.gz",
+          "originalSha256": "4984affca3e7fbfe95d3e082f7e49d2b7fce85a3f707be77b029f26c87adb64d",
+          "uncompressedPublicSha256": "4984affca3e7fbfe95d3e082f7e49d2b7fce85a3f707be77b029f26c87adb64d",
+          "sha256": "75ce96310aa4684a04e10a93140d49881a0bbc31b034b228fec96da36c3c5778"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/editor_import-supervisor.json.gz",
+          "originalSha256": "e6738e6873b6c12ad8c07abd4628fe94dd2679d65ed6ba62d278494823d3f9e4",
+          "uncompressedPublicSha256": "e6738e6873b6c12ad8c07abd4628fe94dd2679d65ed6ba62d278494823d3f9e4",
+          "sha256": "a3374d098d8f1233571fa6021e91e183e87ed01f8e5d4f5a73711a2a48f2fab8"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/editor_import-console.log.gz",
+          "originalSha256": "1aab74df5baa17dfbf97160ae31af86a1f4cbf1979a324d4ad426aafdfda152c",
+          "uncompressedPublicSha256": "1aab74df5baa17dfbf97160ae31af86a1f4cbf1979a324d4ad426aafdfda152c",
+          "sha256": "0f4e95ccb6f0fd0478effef87139238763c24320d1cc404945e71762f6affe48"
+        }
+      ]
+    },
+    "manifest_refused_cat_default_import": {
+      "sourceSha": "0aefa7dfe9e9a931e90fc34d3f4e6b9716a24650",
+      "matchesFinalProduction": false,
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH"
+      ],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_default_import-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_default_import-host.json.gz",
+          "originalSha256": "abcceffe2d4dbc93df7864e4823cbc6718bc8cb1edd22ff92f6c1ce2effcf27c",
+          "uncompressedPublicSha256": "abcceffe2d4dbc93df7864e4823cbc6718bc8cb1edd22ff92f6c1ce2effcf27c",
+          "sha256": "55a2b1e050ed99cca1e6e49b9f5338f2360c3a56cd9cd2d90c3a354f989d6827"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_default_import-supervisor.json.gz",
+          "originalSha256": "0b984abeb33d94bb974da3419e6170ef7e742d7d01af08785e0deac0b9145a71",
+          "uncompressedPublicSha256": "0b984abeb33d94bb974da3419e6170ef7e742d7d01af08785e0deac0b9145a71",
+          "sha256": "293c9a0616001d5e3c21df5e5faf393207e3a7d25795eedf53f936b0eb779d44"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_default_import-run.json.gz",
+          "originalSha256": "34ace7507e5688b73576160689b83308b9b66dc7af3a03203fc174881d9ea868",
+          "uncompressedPublicSha256": "b4197e549a5c80abb69cf8068b9b0064368d655f3c6b1de5d39231687ba729d1",
+          "sha256": "0db1db772954a46df588029da78c1ccaaae47da9c72aeef6b2cae5c9b55a0a54"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_default_import-console.log.gz",
+          "originalSha256": "d9b0f55c9c7990981fc08f9a9c9aba16aa23896eb859b6a911a011af6c8bf348",
+          "uncompressedPublicSha256": "d9b0f55c9c7990981fc08f9a9c9aba16aa23896eb859b6a911a011af6c8bf348",
+          "sha256": "c3c29b34fc30457194c8ce3768ab2191ff7b973e5f7902236eeb80b1912aa784"
+        }
+      ]
+    },
+    "manifest_refused_cat_reimport": {
+      "sourceSha": "c25dc5d1b8d493656bcb507dddee34d31cac3552",
+      "matchesFinalProduction": false,
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH"
+      ],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_reimport-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_reimport-host.json.gz",
+          "originalSha256": "3279b51419437fb8cb9ece4b110e8f7c22976ceae65f98fd84237545a8cd8486",
+          "uncompressedPublicSha256": "3279b51419437fb8cb9ece4b110e8f7c22976ceae65f98fd84237545a8cd8486",
+          "sha256": "c32965019103a166f37e70666de5df8b900b8db0e9408f6703a32701b3603e28"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_reimport-supervisor.json.gz",
+          "originalSha256": "f3b5ee758e1dea09678de9c7204e4315aebdea685aa1c4691d8e1504825aea2d",
+          "uncompressedPublicSha256": "f3b5ee758e1dea09678de9c7204e4315aebdea685aa1c4691d8e1504825aea2d",
+          "sha256": "56647a3bcfb703234f373c259da12d8131a7329aa377fb89e03d5fd8989b1f84"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_reimport-run.json.gz",
+          "originalSha256": "83915f5517698fd8f61c16357487ee590a766cb636b89323d8db3d9680effb37",
+          "uncompressedPublicSha256": "6eb8489b5777f7b47be78c0b47f8067b991a9e371d4e3dddb4ea504b9e1d4a32",
+          "sha256": "d5161108f13b30621413bfa4ddcae2ec379a28a516fcbb0f5a2e97116a62768a"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/manifest_refused_cat_reimport-console.log.gz",
+          "originalSha256": "c1f39c8a47770150d33d26431a99628e7110d3c317cf407720b24faf48f4481e",
+          "uncompressedPublicSha256": "c1f39c8a47770150d33d26431a99628e7110d3c317cf407720b24faf48f4481e",
+          "sha256": "671abda7eaadd62bad4a21c4342981f5c2d91287bfeebb1498e13e2db0f382df"
+        }
+      ]
+    },
+    "three_stores_first_save_failure": {
+      "sourceSha": "c25dc5d1b8d493656bcb507dddee34d31cac3552",
+      "matchesFinalProduction": false,
+      "checks": {
+        "craft_keeper_completed": true,
+        "craft_keeper_dialogue": true,
+        "craft_keeper_entered": true,
+        "craft_keeper_exited": true,
+        "craft_keeper_greeting": true,
+        "craft_keeper_resume": true,
+        "craft_keeper_resumeEsc": true,
+        "craft_keeper_variant": true,
+        "f5": false,
+        "fish_shopkeeper_completed": true,
+        "fish_shopkeeper_dialogue": true,
+        "fish_shopkeeper_entered": true,
+        "fish_shopkeeper_exited": true,
+        "fish_shopkeeper_greeting": true,
+        "fish_shopkeeper_resume": true,
+        "fish_shopkeeper_resumeEsc": true,
+        "fish_shopkeeper_variant": true,
+        "repair_keeper_completed": true,
+        "repair_keeper_dialogue": true,
+        "repair_keeper_entered": true,
+        "repair_keeper_exited": true,
+        "repair_keeper_greeting": true,
+        "repair_keeper_resume": true,
+        "repair_keeper_resumeEsc": true,
+        "repair_keeper_variant": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_first_save_failure-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_first_save_failure-host.json.gz",
+          "originalSha256": "7f01b1aebdcef876131cfc9a26b1988f523b6a6d884585456f91330572a53cfa",
+          "uncompressedPublicSha256": "7f01b1aebdcef876131cfc9a26b1988f523b6a6d884585456f91330572a53cfa",
+          "sha256": "06eefa0796faf71741da2e353811110eb184fd8a6b5f0ff8f50d33850612c1fb"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_first_save_failure-supervisor.json.gz",
+          "originalSha256": "139b54e5a467b17e57f73ae5eb47d6b35bf039eb561f2daa7b5f19e0a996bef3",
+          "uncompressedPublicSha256": "139b54e5a467b17e57f73ae5eb47d6b35bf039eb561f2daa7b5f19e0a996bef3",
+          "sha256": "5ba7153be7a8727589c72a61bcb9b48b0ca5a5ad8370914247be96a9fe51b654"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_first_save_failure-run.json.gz",
+          "originalSha256": "dc4c2ddafee15aa1c03a417305083097e3cd694c0f6ed71db83efd59bffdc36f",
+          "uncompressedPublicSha256": "ef883062c0f2f7cc4cd8f23f205a273fa95ae1f8abcae3e1226e2393ebe7c24a",
+          "sha256": "fd317a155e8a3d7269cea5418029ac31f9921b933a4eb73157c8c860fff39ac5"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_first_save_failure-console.log.gz",
+          "originalSha256": "37a146d2855defa80becb49ab0548be731fb55c4f590b053989033ef35ae00ec",
+          "uncompressedPublicSha256": "37a146d2855defa80becb49ab0548be731fb55c4f590b053989033ef35ae00ec",
+          "sha256": "f66ff05f4d2775dfc15eec72cabc27463640782681bbbba23a88708387dc7454"
+        }
+      ]
+    },
+    "three_stores_json_type_failure": {
+      "sourceSha": "0f3ec91fffcc53758dfe4a63ba9ffb203029f240",
+      "matchesFinalProduction": false,
+      "checks": {
+        "craft_keeper_completed": true,
+        "craft_keeper_dialogue": true,
+        "craft_keeper_entered": true,
+        "craft_keeper_exited": true,
+        "craft_keeper_greeting": true,
+        "craft_keeper_resume": true,
+        "craft_keeper_resumeEsc": true,
+        "craft_keeper_variant": true,
+        "f5": false,
+        "fish_shopkeeper_completed": true,
+        "fish_shopkeeper_dialogue": true,
+        "fish_shopkeeper_entered": true,
+        "fish_shopkeeper_exited": true,
+        "fish_shopkeeper_greeting": true,
+        "fish_shopkeeper_resume": true,
+        "fish_shopkeeper_resumeEsc": true,
+        "fish_shopkeeper_variant": true,
+        "nightAndThreeShops": true,
+        "repair_keeper_completed": true,
+        "repair_keeper_dialogue": true,
+        "repair_keeper_entered": true,
+        "repair_keeper_exited": true,
+        "repair_keeper_greeting": true,
+        "repair_keeper_resume": true,
+        "repair_keeper_resumeEsc": true,
+        "repair_keeper_variant": true,
+        "shortPerformance": false,
+        "shortWalk": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_json_type_failure-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_json_type_failure-host.json.gz",
+          "originalSha256": "d16bd91576350e429ca9035502ec34a7e26debaf93f30950b7df207c45020389",
+          "uncompressedPublicSha256": "d16bd91576350e429ca9035502ec34a7e26debaf93f30950b7df207c45020389",
+          "sha256": "7c39b2ada51baf960c459e364393b6dbbeb9ad170a28bddf4549bd0c8bccb38e"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_json_type_failure-supervisor.json.gz",
+          "originalSha256": "3a9121418fe3011f02ad5bff5295b88475ed30ea88d33335daeae91370b55ff8",
+          "uncompressedPublicSha256": "3a9121418fe3011f02ad5bff5295b88475ed30ea88d33335daeae91370b55ff8",
+          "sha256": "8da9b50ecb59b77393902f85ce1c26ad117fee16a935ce50871e47092e266df5"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_json_type_failure-run.json.gz",
+          "originalSha256": "d54c1c8485517e47f3f2526526858a52b5c33cc5809cb6ed54ee3a819bd63f59",
+          "uncompressedPublicSha256": "9b400fdb3f7c0f85bbf055303d212b06a895a73c12dea2844005f6ed60a1406c",
+          "sha256": "c917acab9ebf26ce4efa51026e4e5fcae7e2bb11466a52056ce4014272fec899"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/three_stores_json_type_failure-console.log.gz",
+          "originalSha256": "7a0973b82d9e203409770296b9ee009659236796bbf37855342415b4d6ecbe37",
+          "uncompressedPublicSha256": "7a0973b82d9e203409770296b9ee009659236796bbf37855342415b4d6ecbe37",
+          "sha256": "f8c2a9901442c711efb4e3026dd0d9c8c38d3f36dbc71d3cd0f5a501a153650f"
+        }
+      ]
+    },
+    "compile_failure": {
+      "sourceSha": "6c3f97c246d08c1cea9c10b3c9dbac211ee4bb33",
+      "matchesFinalProduction": false,
+      "checks": {},
+      "manifestErrors": [
+        "G33B_ACTOR_COUNT"
+      ],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/compile_failure-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/compile_failure-host.json.gz",
+          "originalSha256": "5128322dfda626098a8edde8d38673abe36e021efde7c5fb776a5fc3cc1c5bd6",
+          "uncompressedPublicSha256": "5128322dfda626098a8edde8d38673abe36e021efde7c5fb776a5fc3cc1c5bd6",
+          "sha256": "94237c84d52e3abcf0393b9310f78bcec3745dd88ea092ddf22b8ff3ecb4b854"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/compile_failure-supervisor.json.gz",
+          "originalSha256": "e1254d733d395cabd5df78faef440f26cc9b5775f364c90729152b1098c869b9",
+          "uncompressedPublicSha256": "e1254d733d395cabd5df78faef440f26cc9b5775f364c90729152b1098c869b9",
+          "sha256": "5315c6406dd054abc84184220a89e5639db42e785afb8bb879c87eefc2f74e7d"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/compile_failure-run.json.gz",
+          "originalSha256": "e9f10a01c9270c8c260d888f39b39328cea1cd35cf9b3e85e7170e18e42fdf1b",
+          "uncompressedPublicSha256": "864339e93230301b8cfb4e45f3484cd8ea93fe325e27777d6146f2c3ede02c98",
+          "sha256": "dc33a8e5a59cc8f2c5cf09fdcc8aea272fcd35e4ee3e584daf7b1012009b3844"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/compile_failure-console.log.gz",
+          "originalSha256": "e6ce5c2fed7941e0ed115056e40a683c03988464e81345fca3d88c67b08caaeb",
+          "uncompressedPublicSha256": "86d9075a2a0f977819bea2b986fc599587413824582c88809bb2ab091ca4e375",
+          "sha256": "19aaf24fbc535a4b3ad48e29a3ea74e25cc5c0d17f75760eee7255e53f019ca4"
+        }
+      ]
+    },
+    "a_to_b": {
+      "sourceSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+      "matchesFinalProduction": true,
+      "checks": {
+        "aFixture": true,
+        "aReadOnly": true,
+        "importExistingPosition": true,
+        "importInventory": false,
+        "importOldQuests": true,
+        "importOldRelationships": true,
+        "importOldStory": false,
+        "importPlacement": true,
+        "importPosition": true,
+        "initializedSix": true,
+        "newResidentsSaved": true,
+        "savedInB": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/a_to_b-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_to_b-host.json.gz",
+          "originalSha256": "650b6c450c80a9696c03f9fd68998a4f10dd43cf33ef07d939cb1f09cfa420a0",
+          "uncompressedPublicSha256": "650b6c450c80a9696c03f9fd68998a4f10dd43cf33ef07d939cb1f09cfa420a0",
+          "sha256": "ec6f8554f8fdbe66e77f825bb8a41ed88ee3d0049a84e4e661b1550a3dd32f81"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_to_b-supervisor.json.gz",
+          "originalSha256": "b76d475ac57988b0635c229d082a311ac912ebd6a0cbe7d70247fd89b7efe4e7",
+          "uncompressedPublicSha256": "b76d475ac57988b0635c229d082a311ac912ebd6a0cbe7d70247fd89b7efe4e7",
+          "sha256": "83a1d21f5c6450e13af623c8d22d99c3181585f4514f65703e768c9fa3fc1c6c"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_to_b-run.json.gz",
+          "originalSha256": "2fe3941b608991b690707f5146183f42d4908e9ddc0a3d20e991b5c085b7183d",
+          "uncompressedPublicSha256": "25274ac1e6f9fae412b60e9ab5cd12880cabe16daefaf24b172c3a5ec488e2d5",
+          "sha256": "75d75b888cd7ea901a440b0af1b5fce918af1544a9914e31f92929971d79a966"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_to_b-console.log.gz",
+          "originalSha256": "6a1cfd41f8d28d7a0dfab65af126187b2600ac66f8f7044dd42dff46a7025419",
+          "uncompressedPublicSha256": "6a1cfd41f8d28d7a0dfab65af126187b2600ac66f8f7044dd42dff46a7025419",
+          "sha256": "733cb759af31a9845d56fbf590df28b37bff843f4f16ba25db711886c297c6e7"
+        }
+      ]
+    },
+    "cross_process_f9": {
+      "sourceSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+      "matchesFinalProduction": true,
+      "checks": {
+        "crossProcessF9": true,
+        "crossProcessNoWrite": true,
+        "fixtureB": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/cross_process_f9-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/cross_process_f9-host.json.gz",
+          "originalSha256": "6cfcf39fb52f6ec02fa23465dbccc7c1652301c165deb5817e0909836e565dc9",
+          "uncompressedPublicSha256": "6cfcf39fb52f6ec02fa23465dbccc7c1652301c165deb5817e0909836e565dc9",
+          "sha256": "b801901769b335de386cab20568a02702fc2fd424d04f52eb85d5822e6d7c6d3"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/cross_process_f9-supervisor.json.gz",
+          "originalSha256": "5c5a37b3bc674e4ccb1b9412b54252663a133b08dd266f7afcfb417b73a4aed9",
+          "uncompressedPublicSha256": "5c5a37b3bc674e4ccb1b9412b54252663a133b08dd266f7afcfb417b73a4aed9",
+          "sha256": "c00f12bb19d4a69587957c9cae9fbacc3e86b669f6aafe5f5e09a6e75dce4b13"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/cross_process_f9-run.json.gz",
+          "originalSha256": "09926125ae9b4d907a6b5f5722c6339cd5ea5fb39e324e816ff6079db4c7a8c6",
+          "uncompressedPublicSha256": "7fd4d9b46f1f91a20ce48bf11f1a2d8d7cc0b72c43af9e57f1a36a7a3da3becc",
+          "sha256": "e82be6ad8683ad724afc0f638b93a087e37e8d9be92a82c9dd2e989f270b4347"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/cross_process_f9-console.log.gz",
+          "originalSha256": "dd9d44c5e058d1a339ea094ee61513b4f0cd552b98da8f663e7d8b42950ae625",
+          "uncompressedPublicSha256": "dd9d44c5e058d1a339ea094ee61513b4f0cd552b98da8f663e7d8b42950ae625",
+          "sha256": "bef3f21acf74448f49797861570586d3a20ce8fd82a3a1cf9f2b02042e745e11"
+        }
+      ]
+    },
+    "a_refuses_main": {
+      "sourceSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+      "matchesFinalProduction": true,
+      "checks": {
+        "fixtureB": true,
+        "offNoWrite": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/a_refuses_main-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_refuses_main-host.json.gz",
+          "originalSha256": "8f90b0ce1ca547424a9e709772160fc55fa2781a464dbb11bc489161f09fc40a",
+          "uncompressedPublicSha256": "8f90b0ce1ca547424a9e709772160fc55fa2781a464dbb11bc489161f09fc40a",
+          "sha256": "25dfa221352fa6185294e772ba3bfe9c44c62ff6ecc358bafa1532e937974784"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_refuses_main-supervisor.json.gz",
+          "originalSha256": "9fac613d111b0901bf42e2bb782ac7d0e532de3d2e47cb81d05eeaf992a454bc",
+          "uncompressedPublicSha256": "9fac613d111b0901bf42e2bb782ac7d0e532de3d2e47cb81d05eeaf992a454bc",
+          "sha256": "ff6159a9147b6afc8318f2b97c6452624f5ce18a0af37bd9ab9dcd5569fba45b"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_refuses_main-run.json.gz",
+          "originalSha256": "cd86dee059eb5dfd6157e6746e000d95094f744787abdf861f5de6a5ff9a9873",
+          "uncompressedPublicSha256": "3de9632fa0406ac6aaa4dd25a53282782f0f4e062b6fe6362615f8276c94429d",
+          "sha256": "b1656bfa4ac024d9892a4e8d01fe42681165059268a23f9728fb2bb2c5996949"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_refuses_main-console.log.gz",
+          "originalSha256": "a26609fb9a68c2067c3706dafb13a771f4b675ecfc4c838298de88c264c7feae",
+          "uncompressedPublicSha256": "a26609fb9a68c2067c3706dafb13a771f4b675ecfc4c838298de88c264c7feae",
+          "sha256": "20a0481a40e68f893306e052f334c920347e589ef0b44b053f553cb1245c1582"
+        }
+      ]
+    },
+    "a_backup_setup_failure": {
+      "sourceSha": null,
+      "matchesFinalProduction": false,
+      "checks": {},
+      "manifestErrors": [],
+      "stop": null,
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/a_backup_setup_failure-console.log.gz",
+          "originalSha256": "9e8d162eb9116a1bd97d6d99925198bdd828484f7b3db5f0327593ee974e8a35",
+          "uncompressedPublicSha256": "7e868b1f9c38fc79b25009816b0f34d3a229a660b2ef71194f662cdfd3845da3",
+          "sha256": "9c7490904cae130112aceb6f77fa0121eea827ab16588b56f95d2ae9fd28ede3"
+        }
+      ]
+    },
+    "720_keyboard_neighbor": {
+      "sourceSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+      "matchesFinalProduction": true,
+      "checks": {
+        "escape": true,
+        "exactVariant": true,
+        "exitReleasesDialogue": true,
+        "firstE": true,
+        "keyboardDone": true,
+        "keyboardEcho": true,
+        "keyboardEchoAgain": true,
+        "keyboardEnd": true,
+        "keyboardEntry": true,
+        "keyboardSecondBranch": true,
+        "metNeighborShown": true,
+        "neighborExact": true,
+        "oldNeighborE": true,
+        "reopened": true,
+        "returnE": true,
+        "ui720Image": true,
+        "unmetNeighborHidden": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/720_keyboard_neighbor-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/720_keyboard_neighbor-host.json.gz",
+          "originalSha256": "b579ae70d7f36965ed921f845adefc22bab4d55c88fe774d89e72b9739a78530",
+          "uncompressedPublicSha256": "b579ae70d7f36965ed921f845adefc22bab4d55c88fe774d89e72b9739a78530",
+          "sha256": "676d0dd1aba0570afd4f20585c9566ae4eb63add6e9cd6c8538f91ffbba4bfa0"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/720_keyboard_neighbor-supervisor.json.gz",
+          "originalSha256": "9b5b895c39fe12d8602caf17ceb61bd07d41cce909742754b404e2fae1ebfe23",
+          "uncompressedPublicSha256": "9b5b895c39fe12d8602caf17ceb61bd07d41cce909742754b404e2fae1ebfe23",
+          "sha256": "89064cd0f730ae70bfa95344588a3fd5beef2a6f9aea474bc470b2834c846c9d"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/720_keyboard_neighbor-run.json.gz",
+          "originalSha256": "67847a69344b1c7181d37c4f5de466d389a1aae76fd07dfc44d7f53f169162fe",
+          "uncompressedPublicSha256": "33b59ca7475608995b0e82aacc47449f205a1c4407ca0b98b166585e7c5a62ca",
+          "sha256": "b690826e1934b84c55ac164b7766281bc01246d9301688e57818e0217e4b1c7f"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/720_keyboard_neighbor-console.log.gz",
+          "originalSha256": "eb4ca92900c8c290e0093d9c9f9dc14fecc7ec8f44bd021be6678867758c51ce",
+          "uncompressedPublicSha256": "eb4ca92900c8c290e0093d9c9f9dc14fecc7ec8f44bd021be6678867758c51ce",
+          "sha256": "2221d90f4df1ba63af9e835ceb58db7a379c67a65618231b03d20d826d8aad57"
+        }
+      ]
+    },
+    "rain_night_performance": {
+      "sourceSha": "04234fb5953398f9cb9930455310acd90738c4e4",
+      "matchesFinalProduction": true,
+      "checks": {
+        "nightAndThreeShops": true,
+        "shortPerformance": true,
+        "shortWalk": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/rain_night_performance-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/rain_night_performance-host.json.gz",
+          "originalSha256": "bc4f24675840fbf8a760d6b62bcbb8860bca75da5544a718c61fa0b1bf3aa1a1",
+          "uncompressedPublicSha256": "bc4f24675840fbf8a760d6b62bcbb8860bca75da5544a718c61fa0b1bf3aa1a1",
+          "sha256": "c018df590dbf5cc8b1c68553c0cf2eb982b930e11ab42dab82d0ea845a9fccaa"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/rain_night_performance-supervisor.json.gz",
+          "originalSha256": "ea8b88d1159ef5376d8fe011a442b11e7f909f409ce5e9bf7ba6a7025c843ced",
+          "uncompressedPublicSha256": "ea8b88d1159ef5376d8fe011a442b11e7f909f409ce5e9bf7ba6a7025c843ced",
+          "sha256": "c2890a1fd32252c65d59dcfed6c0a3c55d4ab0ee48d5f33b31111a6a5fd71970"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/rain_night_performance-run.json.gz",
+          "originalSha256": "097fe1d871e409714a9204e5ab82564fd73a4aa9c0a19fd739422dd93ece6c24",
+          "uncompressedPublicSha256": "43aa09163ca852dcace0b2b0ad1e1620b9e7864f15cf15daa27297f5bcdd7167",
+          "sha256": "f04ac87aa70ae39d070358751d7513c6ce5309e6fa623ea26a05a99c5cf25106"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/rain_night_performance-console.log.gz",
+          "originalSha256": "bcc490848b9ce7a064f8c6b1ba89a80788be0fe517c48809865d303928297f5a",
+          "uncompressedPublicSha256": "bcc490848b9ce7a064f8c6b1ba89a80788be0fe517c48809865d303928297f5a",
+          "sha256": "e6b6ca365ee1102862a30251e37a600fb38a13dd0d300d457e333ebef6834915"
+        }
+      ]
+    },
+    "live_deviation_and_f9": {
+      "sourceSha": "7360e42451f43a466aa44014a02996f536e59199",
+      "matchesFinalProduction": true,
+      "checks": {
+        "bad_marker": true,
+        "f5B": true,
+        "invalid_tags": true,
+        "missing_marker": true,
+        "movedOrChangedWeather": true,
+        "replayFileUntouched": true,
+        "restored": true,
+        "unknown_resident": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/live_deviation_and_f9-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/live_deviation_and_f9-host.json.gz",
+          "originalSha256": "34f2c458846eb1b68f1cd30688c74cc299c6dd69f2c826d440d48fbc06607484",
+          "uncompressedPublicSha256": "34f2c458846eb1b68f1cd30688c74cc299c6dd69f2c826d440d48fbc06607484",
+          "sha256": "9be67683eaf814e63a2c4356383f675bea6fd3c0d93857d7a6cd546178c16774"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/live_deviation_and_f9-supervisor.json.gz",
+          "originalSha256": "c7dab7169729cce3aaf27146159499ac3a5c80c3afd158e0de41ab388d39884b",
+          "uncompressedPublicSha256": "c7dab7169729cce3aaf27146159499ac3a5c80c3afd158e0de41ab388d39884b",
+          "sha256": "86a965e8a85ed55ddba1fb09a11061fceef2f53875722a8cd4bfece1a60df9b4"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/live_deviation_and_f9-run.json.gz",
+          "originalSha256": "d885af7c6397a001f2c8ba7b329382e4c9aa3ca729a0ca81697efed613180f61",
+          "uncompressedPublicSha256": "10433dc6d0901f102b38322982c4db705391f1912b0c8995d84b14ed89d692de",
+          "sha256": "5f6ba90ce2928f08c06c2315cbbc0804ad75183072622158f4caf305146a2945"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/live_deviation_and_f9-console.log.gz",
+          "originalSha256": "83b2c5806718520b50a5e63bb3ce50a42ee12323bf580d83433d7181da83f9cb",
+          "uncompressedPublicSha256": "1c032d2bc8ccf706547f2d87219f6ace0fca506ad828b2d613fdd15f6fd3cb50",
+          "sha256": "13ab9f61e6bee37099bde8bf60fd11c67811e7ef2eff51be1fef415b8b7c0aac"
+        }
+      ]
+    },
+    "a_main_and_backup": {
+      "sourceSha": "7360e42451f43a466aa44014a02996f536e59199",
+      "matchesFinalProduction": true,
+      "checks": {
+        "refusedBackup": true,
+        "refusedMain": true,
+        "sourceFixtureUnchanged": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/a_main_and_backup-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_main_and_backup-host.json.gz",
+          "originalSha256": "a04348f70b7e1801d40e43393dd5f02efd958d513b03e38e2cf70d6487d983e6",
+          "uncompressedPublicSha256": "a04348f70b7e1801d40e43393dd5f02efd958d513b03e38e2cf70d6487d983e6",
+          "sha256": "7a7698cb5a43bf2ebe06f4e1f0d30c48ce71d4ef635e0bab1571c847f71d3858"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_main_and_backup-supervisor.json.gz",
+          "originalSha256": "77e8883aeadd32a4b3fd3eb78839788b4994be36faef9cb32c266a6003a6c661",
+          "uncompressedPublicSha256": "77e8883aeadd32a4b3fd3eb78839788b4994be36faef9cb32c266a6003a6c661",
+          "sha256": "ed092efa565505169121caf73141a0cf36edfced999a4c7ad0ca77a93f406c04"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_main_and_backup-run.json.gz",
+          "originalSha256": "0487ff36fa99eb6cb1f71f6a4d3389d7e7ed53aa2f35c254199417f2a25174d4",
+          "uncompressedPublicSha256": "934607dad5e29c50d39bfa2dd69de4698ccb26571e5705752d122db217738a2a",
+          "sha256": "6e6fcd49fa501c443b818e3f7b1956e10f3fdf7f5d7b8739b5ca8fb0f965c569"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/a_main_and_backup-console.log.gz",
+          "originalSha256": "58afdc0efd3a5a5348ebf4a89af060c07101613d0b7c31daeb2bfd7f042a4caa",
+          "uncompressedPublicSha256": "58afdc0efd3a5a5348ebf4a89af060c07101613d0b7c31daeb2bfd7f042a4caa",
+          "sha256": "76517c7d595349cc259325e16101f55329c068452ad7153cacc5a8a0420f86b7"
+        }
+      ]
+    },
+    "off_main_and_backup": {
+      "sourceSha": "7360e42451f43a466aa44014a02996f536e59199",
+      "matchesFinalProduction": true,
+      "checks": {
+        "refusedBackup": true,
+        "refusedMain": true,
+        "sourceFixtureUnchanged": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/off_main_and_backup-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/off_main_and_backup-host.json.gz",
+          "originalSha256": "9ddd22b632d3dc3b92c81ccb106a026a31f02f57c955e7372d7dd04f40c5577f",
+          "uncompressedPublicSha256": "9ddd22b632d3dc3b92c81ccb106a026a31f02f57c955e7372d7dd04f40c5577f",
+          "sha256": "731f4e05e4d16a43f515b0fa5c85eea91db37735603dfe1a2b7c6166e0edd251"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/off_main_and_backup-supervisor.json.gz",
+          "originalSha256": "441972898d5cc7c6d59b9e04597f8884797226af55a859d758b5c3eb5a738b73",
+          "uncompressedPublicSha256": "441972898d5cc7c6d59b9e04597f8884797226af55a859d758b5c3eb5a738b73",
+          "sha256": "dee86071e8d2f8d77c3d9677f621c000109aa0512e338cf4cc023a22998a91f0"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/off_main_and_backup-run.json.gz",
+          "originalSha256": "6552217e2ca8ba230f329421a544ac697ad874bd19ed447104c4d280521b45ae",
+          "uncompressedPublicSha256": "283327b00f7ddfb88ccdfd64372b85952c1a7e86be429b0751dbc0ff43736a2f",
+          "sha256": "dc1a8b2373fc2d1d3ebe589a61519b871e6174f7af996c0af98b87746a16c5a0"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/off_main_and_backup-console.log.gz",
+          "originalSha256": "eb078e149f28bde1167a5c41010e9197c52af9c7e4d77f910c72da0f4163d69d",
+          "uncompressedPublicSha256": "eb078e149f28bde1167a5c41010e9197c52af9c7e4d77f910c72da0f4163d69d",
+          "sha256": "e2af230195f321ccb684b78cc851201e5504764895b62046710abb36ddf85c0c"
+        }
+      ]
+    },
+    "six_resident_rain": {
+      "sourceSha": "d0257b269ac44ba2d2ec160ca1fd27b5b2b4e654",
+      "matchesFinalProduction": true,
+      "checks": {
+        "noLargePositionJump": true,
+        "rainInput": true,
+        "sixBodiesReachedShelter": true,
+        "sixResumed": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/six_resident_rain-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/six_resident_rain-host.json.gz",
+          "originalSha256": "22ae57b4f506dc2ea530689ca306058229b1f945189c2bb27d248df042004273",
+          "uncompressedPublicSha256": "22ae57b4f506dc2ea530689ca306058229b1f945189c2bb27d248df042004273",
+          "sha256": "67697fe0aaa5cdd3776e22a347a702510c8ff43fa822f74f31c34d2d89969bf2"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/six_resident_rain-supervisor.json.gz",
+          "originalSha256": "36850ad69665b21ec2453979e99470fd747c07074c066ec4bb49303a160686c4",
+          "uncompressedPublicSha256": "36850ad69665b21ec2453979e99470fd747c07074c066ec4bb49303a160686c4",
+          "sha256": "7a001f21987efc9e9d4a6d9e93270baca63f1aca7f5d8600837595cef71bc7b9"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/six_resident_rain-run.json.gz",
+          "originalSha256": "ded58a86446a4f3d8f019fe34948fbdd82a699384e9146db71685baae232d513",
+          "uncompressedPublicSha256": "4870ef51e41a304bd9adce1a902b1477bff8b16d7382e29d99da27cd9486716f",
+          "sha256": "6e30dac5469a7b3b3453cb92c95a28636148a0a938724e580f13dee235a0c553"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/six_resident_rain-console.log.gz",
+          "originalSha256": "00f30f2b7c06b65f686051ebbce63aca751d1d6446ca8c1afdae10b3afa352b7",
+          "uncompressedPublicSha256": "00f30f2b7c06b65f686051ebbce63aca751d1d6446ca8c1afdae10b3afa352b7",
+          "sha256": "9cee777126e1c5f9fa6da12c80af1fb0f35cf48c245256953ba6e5340dbe463c"
+        }
+      ]
+    },
+    "district_departure_return": {
+      "sourceSha": "a490b4178c8a45857b73b92b3c019d3c62f5fbd1",
+      "matchesFinalProduction": true,
+      "checks": {
+        "departureReached": true,
+        "farTierReached": true,
+        "meshesRemount": true,
+        "midTierObserved": true,
+        "returnReached": true,
+        "roomMeshesRelease": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/district_departure_return-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/district_departure_return-host.json.gz",
+          "originalSha256": "fab708634f0cc3f07a611286f06adfa567c2adfebdb8eb2921d978532ebb81dd",
+          "uncompressedPublicSha256": "fab708634f0cc3f07a611286f06adfa567c2adfebdb8eb2921d978532ebb81dd",
+          "sha256": "da2a9a7e8ec914048e8a411459bc7441eddd00d06d88e880c0e78d7db1ed9016"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/district_departure_return-supervisor.json.gz",
+          "originalSha256": "e355a6aed1cac3f709fcc7bb7986b9df54c851c3bc6e962108c7de07fbddf15c",
+          "uncompressedPublicSha256": "e355a6aed1cac3f709fcc7bb7986b9df54c851c3bc6e962108c7de07fbddf15c",
+          "sha256": "0028dfe1896c1acb61e03720502a177e60abd01afeef8d76f07ae9761ff66a3c"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/district_departure_return-run.json.gz",
+          "originalSha256": "bdc08086ae7032b1923c7333f46541a9825a7dc3ad0c22c5c99fc5466a21a647",
+          "uncompressedPublicSha256": "ddc39d5a5e1acfbc282a5287f471f8e3dfdee674affc0330590440d331461968",
+          "sha256": "c1039737db8a657dd4c1b21a1a12ce1134c2f171a3694e685bc29d1e0bc0ba03"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/district_departure_return-console.log.gz",
+          "originalSha256": "0d4baecef4ff8c7b6a82847da8fc78323466aa7fc95620de8290c63c9aea9311",
+          "uncompressedPublicSha256": "0d4baecef4ff8c7b6a82847da8fc78323466aa7fc95620de8290c63c9aea9311",
+          "sha256": "905eb07d92f30e5587658df0d5aded87d19a3cd7bdddbe7723396e0148380215"
+        }
+      ]
+    },
+    "legacy_trade_inexact_fixture": {
+      "sourceSha": "0879442020f226acc86c5da90c4d9f87f968990a",
+      "matchesFinalProduction": true,
+      "checks": {
+        "nativeOldTrade": false,
+        "oldExchange": true,
+        "oldGreeting": true,
+        "shopClosed": true,
+        "validEarnedWallet": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_inexact_fixture-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_inexact_fixture-host.json.gz",
+          "originalSha256": "2085e89f41a364430ed12d0a940249bf38e85a26b82addcbf5185c14948df480",
+          "uncompressedPublicSha256": "2085e89f41a364430ed12d0a940249bf38e85a26b82addcbf5185c14948df480",
+          "sha256": "7b9e9cfb19cd4f0e6d86886a615104168ed372439e891a0392fff9b747a6966e"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_inexact_fixture-supervisor.json.gz",
+          "originalSha256": "59707541ef03cb951c315dc68e238861b53a0485717b77b5ceb05a2225cf05e8",
+          "uncompressedPublicSha256": "59707541ef03cb951c315dc68e238861b53a0485717b77b5ceb05a2225cf05e8",
+          "sha256": "c35e8acb4844f7aea19cdc6b6047c1480189641da136c422c7d662dae4211731"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_inexact_fixture-run.json.gz",
+          "originalSha256": "c5aaf4bd54773bfebd9cb3c591f563f60c41485a99c36f4025a3692fab4cd7ed",
+          "uncompressedPublicSha256": "78622fbb6bcb25f2bef4fc838cc06dc6a94b1e19c1db77edc461509618e15c58",
+          "sha256": "d9b798ffeaff9ccbd7c781736a9e6cc0e6089fc3f1fa185862cf8de9de964a15"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_inexact_fixture-console.log.gz",
+          "originalSha256": "553d0bb3316cb8a0ab56f21adc3ec434877451fbdff5015e06498cfe0e7d3de6",
+          "uncompressedPublicSha256": "553d0bb3316cb8a0ab56f21adc3ec434877451fbdff5015e06498cfe0e7d3de6",
+          "sha256": "5c7e952575bdf5cf1aa75ed0a09bb199f71567dae5d818a1818989ebd396ca37"
+        }
+      ]
+    },
+    "legacy_trade_native": {
+      "sourceSha": "bc848ffbc7f0a274ecf034939ff5a47c2dfcc60e",
+      "matchesFinalProduction": true,
+      "checks": {
+        "exactPayment": true,
+        "nativeOldTrade": true,
+        "oldExchange": true,
+        "oldGreeting": true,
+        "shopClosed": true,
+        "validEarnedWallet": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "evidence": [
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_native-phase.gz",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "uncompressedPublicSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_native-host.json.gz",
+          "originalSha256": "89e293720db8b0d6b01aecca9ddd7dd6a0529ff0444879b7d77bd11c5bed4ee6",
+          "uncompressedPublicSha256": "89e293720db8b0d6b01aecca9ddd7dd6a0529ff0444879b7d77bd11c5bed4ee6",
+          "sha256": "b8d02edfc45e63d79b46f4b4e8c265b3296cfade65506a2227a9b2ccf9ffae1d"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_native-supervisor.json.gz",
+          "originalSha256": "eeeff997ba6ff5dccdb4bb12ea1a94a32dbcc6ee8e0368c5b97a04f7c4a06afb",
+          "uncompressedPublicSha256": "eeeff997ba6ff5dccdb4bb12ea1a94a32dbcc6ee8e0368c5b97a04f7c4a06afb",
+          "sha256": "38ba2c56665e6698a4a1f176c0e89b24ea10263b7dd019db4ca49a8f00e86dd0"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_native-run.json.gz",
+          "originalSha256": "ede360ea5ec31945bafc86cd7b8b0ea992aea7e60141d40a999aacd7778828ce",
+          "uncompressedPublicSha256": "04d64c565ad390d842c3a95335872b92e866a2909297f0bea16e5133db5a8f2d",
+          "sha256": "830f0afa0eba79f3889d286151838b26b786ba076c861b16dc6852e7d16409b3"
+        },
+        {
+          "path": "handoff/evidence/g33b/runs/legacy_trade_native-console.log.gz",
+          "originalSha256": "cb38c504cb97cd22bc53a5b459825ead38968c9a56f639d92f2b050e8cafcbf8",
+          "uncompressedPublicSha256": "cb38c504cb97cd22bc53a5b459825ead38968c9a56f639d92f2b050e8cafcbf8",
+          "sha256": "cb20b1295f00e17dde264cee015babe2a520e9715731e33dc436ac4ea1062251"
+        }
+      ]
+    }
+  },
+  "saveImportReadbackComparison": {
+    "sourceA": "5c46fd3c5389cadf719c4ba5772297285532bf20bd9b6e266f5ee3e023dc43f6",
+    "outputB": "c89f1f1f16d80fc60a3dcb427271d27efa4075f415d38743ad58bff158f1c8cf",
+    "equal": {
+      "player": true,
+      "placedByWorld": true,
+      "worldStates": true,
+      "weather": true
+    },
+    "inventoryDifferingFields": [
+      "simulatedSeconds"
+    ],
+    "inventorySimulatedSecondsElapsed": 0.50820222222222,
+    "oldResidentPositions": {
+      "bay_fisher": true,
+      "cafe_keeper": true,
+      "grocery_keeper": true
+    },
+    "chapterStoryUnchanged": true,
+    "relationshipsUnchanged": true,
+    "questsUnchanged": true,
+    "inputWasReadOnly": true
+  },
+  "realSlotsUnchanged": true,
+  "existingRealSlotsAndBackupsChecked": 8,
+  "newBSlotAndBackupChecked": 2,
+  "realSlotFingerprints": {
+    "tidehaven_save_v2.json": "2ee30d2dcfef6fd9bedca6d0e3f8fd20133771f1485a4c4bd385f69ca967e78a",
+    "tidehaven_save_v2.json.bak": null,
+    "tidehaven_g31_candidate_save.json": null,
+    "tidehaven_g31_candidate_save.json.bak": null,
+    "tidehaven_g32_candidate_save.json": null,
+    "tidehaven_g32_candidate_save.json.bak": null,
+    "tidehaven_g33_candidate_save.json": null,
+    "tidehaven_g33_candidate_save.json.bak": null,
+    "tidehaven_g33b_candidate_save.json": null,
+    "tidehaven_g33b_candidate_save.json.bak": null
+  },
+  "rainNight": {
+    "fps": 59.7354189293408,
+    "frameMs": {
+      "max": 39.123,
+      "mean": 16.74,
+      "n": 727,
+      "p50": 16.651,
+      "p95": 18.724,
+      "p99": 21.956
+    },
+    "actualTravelM": 8.89576530456543,
+    "gpuTimerStatus": "NOT_AVAILABLE"
+  },
+  "screenshots": {
+    "repair-shop.jpg": "2cb0522212cf2252a4e859bf784b62bb25bc1cf7ce5e4145acba900695370b00",
+    "craft-studio.jpg": "a937ca09649a0ea9de571a12b4fbcb8ac3abc7f6a3a60a1dd1bdc9ff274fd06f",
+    "720-craft-story.jpg": "ba9ebdfc609c61713f0f62d0f564d6aedc2b5ab308c161c83ab9c9e62c594d7e",
+    "fish-shop.jpg": "4803e8a061d90d9b1475b484fb67439e0cf278071966597630f8faff4f869235"
+  },
+  "localHead": "26a20e5a5b3f53a4a06f4e52973b09164e4aa429",
+  "excludedOriginals": {
+    "reason": "本地运行资产与导入配置按 Lean Repository 保留在本机；执行令公开副本仅处理私有路径。",
+    "files": [
+      {
+        "path": "docs/engine/TE-G33B-TOWN-RESIDENTS-PRODUCTION.md",
+        "sha256": "bb900abb82994f6f8a1867b2f53c1270a5e962a149ecbd705b0937e8eb578479"
+      },
+      {
+        "path": "godot/assets/residents/craft_keeper.glb",
+        "sha256": "fca300b91a2e945510529ab5f8800b0d6d629c2bf03a0c729f2cd4c1b5663b9f"
+      },
+      {
+        "path": "godot/assets/residents/craft_keeper.glb.import",
+        "sha256": "f0cc4400b244cb26dcc2513bedcda1e7eb16fcc7bd898b358226ab61a79193e3"
+      },
+      {
+        "path": "godot/assets/residents/fish_shopkeeper.glb",
+        "sha256": "c111ee6dce2180a2e8b974e2d4098cd7765e5a27eff287643e69e1084a3d6666"
+      },
+      {
+        "path": "godot/assets/residents/fish_shopkeeper.glb.import",
+        "sha256": "f1717fc312911e7376b2359d73db966ea3c27cd967609d581458637ba4a40645"
+      },
+      {
+        "path": "godot/assets/residents/repair_keeper.glb",
+        "sha256": "d504d37871da611b7e86127f8b7067e189accf17fe74aa3a7009f0dc3a21f3c9"
+      },
+      {
+        "path": "godot/assets/residents/repair_keeper.glb.import",
+        "sha256": "f536d7a7b82f70538e37d5d4de5d38f55a52e017895dbf57e8dae81e146c2291"
+      }
+    ]
+  }
+}

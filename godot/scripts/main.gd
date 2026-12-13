@@ -58,6 +58,8 @@ var home_life: RefCounted
 # G32 resident life candidate. Off by default; requires G31 home life and the R01 town.
 var resident_schedule_enabled := false
 var town_story_enabled := false
+var g33b_enabled := false
+var g33b_import_path := ""
 var home_activity_open := false
 var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
@@ -201,6 +203,14 @@ func _ready() -> void:
 		town_story_enabled = resident_schedule_enabled
 		if not town_story_enabled:
 			push_warning("--g33-town-story needs --g32-resident-life; town story stays off")
+	if args.has("--g33b-town-residents") and not args.has("--no-g33b-town-residents"):
+		if not town_story_enabled or OS.has_feature("web"):
+			push_error("--g33b-town-residents requires native --g33-town-story")
+			get_tree().quit(2)
+			return
+		g33b_enabled = true
+		worlds.g33b_shops_enabled = true
+		resident_limit = 6
 	worlds.g24_coast_life_enabled = worlds.g23_r01_enabled and args.has("--g24-coast-life")
 	worlds.g25_sea_life_enabled = worlds.g24_coast_life_enabled and args.has("--g25-sea-life")
 	worlds.g26_reef_habitat_enabled = worlds.g25_sea_life_enabled and args.has("--g26-reef-habitat")
@@ -225,6 +235,15 @@ func _ready() -> void:
 	if town_story_enabled and session_path == "user://tidehaven_g32_candidate_save.json":
 		r01_import_path = session_path
 		session_path = "user://tidehaven_g33_candidate_save.json"
+	if g33b_enabled:
+		if session_path == "user://tidehaven_g33_candidate_save.json":
+			g33b_import_path = session_path
+			session_path = "user://tidehaven_g33b_candidate_save.json"
+		elif OS.is_debug_build():
+			var import_flag: int = args.find("--g33b-import-fixture")
+			if import_flag >= 0 and import_flag + 1 < args.size() and args[import_flag + 1].begins_with("/tmp/") and args[import_flag + 1] != session_path:
+				g33b_import_path = args[import_flag + 1]
+		r01_import_path = ""
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -247,6 +266,7 @@ func _ready() -> void:
 	residents = ResidentLife.new()
 	add_child(residents)
 	residents.schedule_requested = resident_schedule_enabled
+	residents.g33b_residents_enabled = g33b_enabled
 	residents.setup(self)
 	residents.actor_limit = 0 if OS.has_feature("web") else resident_limit
 	lighting.set_quality_tier(start_quality)
@@ -1028,9 +1048,9 @@ func reclaim_placed_item(uid: String) -> Dictionary:
 const SAVE_V2_PATH := "user://tidehaven_save_v2.json"
 # A valid save that belongs to a candidate which is off is refused as incompatible,
 # never archived as damaged and never overwritten (G31 rule, extended to G32).
-const INCOMPATIBLE_TOWN_STORY_REASONS := ["INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE"]
+const INCOMPATIBLE_TOWN_STORY_REASONS := ["INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]
 const INCOMPATIBLE_REASONS := ["INCOMPATIBLE_HOME_LIFE", "INCOMPATIBLE_RESIDENT_SCHEDULE",
-	"INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE"]
+	"INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]
 const SUPPORTED_SCHEMAS := ["2.0.0", "2.1.0"]
 const VALID_WORLDS := ["cottage", "grocery", "cafe", "lab", "coexist", "town"]
 const VALID_WEATHERS := ["day", "overcast", "night"]
@@ -1046,13 +1066,25 @@ func _is_valid_vec3_arr(v: Variant) -> bool:
 			return false
 	return true
 
-func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Dictionary:
+func validate_save_payload(d: Variant, allow_v1_legacy: bool = false, importing_g33a := false) -> Dictionary:
 	if not (d is Dictionary):
 		return {"valid": false, "reason": "CORRUPTED_JSON_NOT_DICT"}
 	var resident_data: Variant = d.get("residentLife")
 	var has_town_story_tags := ResidentLife.has_town_story_tags(resident_data)
+	var marker: Variant = d.get("townStory")
+	var has_b_state := ResidentLife.has_g33b_state(resident_data)
+	if marker == "g33b" and not g33b_enabled:
+		return {"valid": false, "reason": "INCOMPATIBLE_TOWN_STORY"}
+	if has_b_state and marker != "g33b":
+		return {"valid": false, "reason": "INVALID_G33B_STATE"}
+	if g33b_enabled:
+		var version: Variant = resident_data.get("version") if resident_data is Dictionary else null
+		var version_ok: bool = typeof(version) in [TYPE_INT, TYPE_FLOAT] and (float(version) == 3.0
+			or (importing_g33a and float(version) == 2.0))
+		if marker != ("g33" if importing_g33a else "g33b") or not version_ok or d.get("residentSchedule") != "g32":
+			return {"valid": false, "reason": "INVALID_G33B_STATE"}
 	if d.has("townStory") or has_town_story_tags:
-		if not town_story_enabled or (d.has("townStory") and d.townStory != "g33"):
+		if not town_story_enabled or (d.has("townStory") and marker not in ["g33", "g33b"]):
 			return {"valid": false, "reason": "INCOMPATIBLE_TOWN_STORY"}
 		if not d.has("townStory") or not residents.valid_town_story_tags(resident_data):
 			return {"valid": false, "reason": "INVALID_TOWN_STORY_STATE"}
@@ -1094,6 +1126,8 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 		return {"valid": false, "reason": "INVALID_R01_MIGRATION_STATE"}
 	var corrected_actors: bool = d.get("townLayout") == WorldLoaderScript.TownScript.R01_SAVE_LAYOUT and not d.get("legacyR01TownState", false)
 	if d.has("residentLife") and not residents.validate(d["residentLife"], corrected_actors):
+		if g33b_enabled:
+			return {"valid": false, "reason": "INVALID_G33B_STATE"}
 		return {"valid": false, "reason": "INVALID_RESIDENT_LIFE"}
 	var seen_ids: Dictionary = {}
 	if d.get("homeLife") == "g31":
@@ -1181,7 +1215,7 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false) -> Diction
 			return {"valid": false, "reason": "BOAT_RIDER_POSITION_MISMATCH"}
 	return {"valid": true, "schemaVersion": sv}
 
-func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false) -> Dictionary:
+func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false, importing_g33a := false) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "reason": "FILE_NOT_FOUND"}
 	var raw = FileAccess.get_file_as_string(path)
@@ -1190,7 +1224,7 @@ func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false) -
 	var parsed = JSON.parse_string(raw)
 	if parsed == null:
 		return {"ok": false, "reason": "CORRUPTED_JSON_PARSE_FAILED"}
-	var val = validate_save_payload(parsed, allow_v1_legacy)
+	var val = validate_save_payload(parsed, allow_v1_legacy, importing_g33a)
 	if not bool(val.get("valid", false)):
 		return {"ok": false, "reason": str(val.get("reason", "SCHEMA_INVALID"))}
 	return {"ok": true, "data": parsed, "raw": raw}
@@ -1240,7 +1274,7 @@ func _atomic_write_verified_json(dst_path: String, json_str: String, simulate_wr
 func _incompatible_message(reason: String, backup: bool = false) -> String:
 	if reason == "INCOMPATIBLE_TOWN_STORY":
 		return "此备份需要开启小镇故事候选" if backup else "此存档需要开启小镇故事候选，原档保留"
-	if reason == "INVALID_TOWN_STORY_STATE":
+	if reason in ["INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]:
 		return "小镇故事的存档状态无法识别，原档保留"
 	if reason == "INCOMPATIBLE_RESIDENT_SCHEDULE":
 		return "此备份需要开启居民日程候选" if backup else "此存档需要开启居民日程候选，原档保留"
@@ -1258,6 +1292,9 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	if primary_reason in INCOMPATIBLE_REASONS or guarded_backup:
 		var blocked: String = primary_reason if primary_reason in INCOMPATIBLE_REASONS else backup_reason
 		return {"saved": false, "path": sess_path, "reason": blocked, "message": _incompatible_message(blocked)}
+	if g33b_enabled and not prev_check.get("ok", false) and FileAccess.file_exists(sess_path) \
+			and not _read_and_validate_save_file(bak_path).get("ok", false):
+		return {"saved": false, "path": sess_path, "reason": primary_reason, "message": "当前存档校验失败，原档保留"}
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
 	var payload = {
 		"schemaVersion": "2.1.0",
@@ -1293,7 +1330,7 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	if resident_schedule_enabled:
 		payload["residentSchedule"] = "g32"
 	if town_story_enabled:
-		payload["townStory"] = "g33"
+		payload["townStory"] = "g33b" if g33b_enabled else "g33"
 	if worlds.g23_r01_enabled and player.is_seated and player.active_seat.has("building"):
 		payload.player.pos = player.active_seat.standPos
 		payload.player.isSeated = false
@@ -1353,7 +1390,8 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 
 func _has_session_save() -> bool:
 	return FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak") \
-		or (r01_import_path != "" and (FileAccess.file_exists(r01_import_path) or FileAccess.file_exists(r01_import_path + ".bak")))
+		or (r01_import_path != "" and (FileAccess.file_exists(r01_import_path) or FileAccess.file_exists(r01_import_path + ".bak"))) \
+		or (g33b_import_path != "" and (FileAccess.file_exists(g33b_import_path) or FileAccess.file_exists(g33b_import_path + ".bak")))
 
 func _apply_world_placements(world_name: String) -> void:
 	if world_name == "town" and r01_placed_items_pending and worlds.town != null:
@@ -1465,6 +1503,17 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var migrated_v1 = false
+	if custom_path == "" and g33b_import_path != "" and not FileAccess.file_exists(sess_path) and not FileAccess.file_exists(bak_path):
+		for path in [g33b_import_path, g33b_import_path + ".bak"]:
+			var candidate := _read_and_validate_save_file(path, false, true)
+			if candidate.get("ok", false):
+				var imported := _apply_validated_save_dict(candidate.data)
+				imported.merge({"loaded": true, "importedG33A": true, "state": candidate.data,
+					"message": "已载入小镇故事进度。下次保存将写入盐风街独立存档。"}, true)
+				return imported
+			var reason: String = candidate.get("reason", "")
+			if reason in INCOMPATIBLE_TOWN_STORY_REASONS:
+				return {"loaded": false, "reason": reason, "message": _incompatible_message(reason)}
 	if custom_path == "" and r01_import_path != "" and not FileAccess.file_exists(sess_path) and not FileAccess.file_exists(bak_path):
 		for from in [r01_import_path, r01_import_path + ".bak"]:
 			var checked := _read_and_validate_save_file(from)

@@ -5,6 +5,7 @@ extends Node3D
 const Story = preload("res://scripts/coastal_story.gd")
 const Actor = preload("res://scripts/resident_actor.gd")
 const SPEC_PATH := "res://assets/data/residents.json"
+const G33B_RESIDENTS := ["fish_shopkeeper", "repair_keeper", "craft_keeper"]
 const GRAPH_PATH := "res://assets/data/resident_dialogue.json"
 const TOWN_STORY_PATH := "res://assets/data/g33_town_story.json"
 const TOWN_STORY_CONDITIONS := ["story_new", "story_pending", "story_done", "knows_neighbor", "reef_known"]
@@ -32,6 +33,7 @@ var r01_fisher_route_size := 0
 var active_id := ""
 var active_node := ""
 var known_before := false
+var g33b_residents_enabled := false
 var actor_limit := 3
 var available := false
 var schedule_enabled := false
@@ -52,6 +54,10 @@ func setup(scene_host: Node3D) -> void:
 	var definitions_ok := residents is Dictionary and graph is Dictionary
 	if definitions_ok and host.town_story_enabled:
 		definitions_ok = _apply_town_story(residents, graph, _read(TOWN_STORY_PATH))
+	if definitions_ok and g33b_residents_enabled:
+		definitions_ok = _append_g33b(residents, graph)
+		if definitions_ok:
+			actor_limit = 6
 	if definitions_ok and verify_definitions(residents, graph):
 		available = true
 		if host.worlds.g23_r01_enabled:
@@ -118,6 +124,25 @@ func _apply_town_story(residents: Dictionary, graph: Dictionary, overlay: Varian
 	town_stories = overlay.relationshipStories
 	return story.apply_town_story_text(overlay.story)
 
+func _append_g33b(residents: Dictionary, graph: Dictionary) -> bool:
+	var expansion: Variant = _read("res://assets/data/g33b_residents.json")
+	var overlay: Variant = _read("res://assets/data/g33b_town_story.json")
+	if not expansion is Dictionary or expansion.get("version") != 2 or not expansion.get("residents") is Array or expansion.residents.size() != 3:
+		return false
+	if not overlay is Dictionary or overlay.get("version") != 1 or not overlay.get("nodes") is Array or overlay.nodes.size() != 24:
+		return false
+	for row: Dictionary in expansion.residents:
+		for activity: String in overlay.contexts[row.id]:
+			var context := {"text": overlay.contexts[row.id][activity]}
+			context[activity] = true
+			row.life.contextLines.append(context)
+	residents.residents.append_array(expansion.residents)
+	graph.nodes.append_array(overlay.nodes)
+	town_stories.merge(overlay.relationshipStories)
+	for id in G33B_RESIDENTS:
+		story.tracked["talk:" + id] = true
+	return true
+
 func _index(records: Variant) -> Dictionary:
 	var indexed := {}
 	if not records is Array:
@@ -138,6 +163,9 @@ func verify_definitions(residents: Dictionary, graph: Dictionary) -> bool:
 	var reef = _read("res://assets/reef/reef-canyon-waters.json")
 	var forage_ids: Array = reef.spawns.map(func(spawn): return spawn.id)
 	var known_buildings: Array = world["buildings"].map(func(building): return building["instanceId"])
+	if g33b_residents_enabled:
+		var layouts: Dictionary = _read("res://assets/data/worlds/coastal_town_g33b.json")
+		known_buildings.append_array(layouts.buildings.keys())
 	for spec in candidate_specs.values():
 		if not candidate_nodes.has(spec.get("dialogue")) or candidate_nodes[spec["dialogue"]].get("speaker") != spec["id"] or not spec.get("route") is Array or spec["route"].size() < 2:
 			return false
@@ -331,7 +359,7 @@ func mount(town: Node3D) -> void:
 		if records.is_empty():
 			continue
 		var corrected: bool = not town.correction.is_empty()
-		if corrected and id != "bay_fisher":
+		if corrected and id != "bay_fisher" and town.correction.retiredLots.has(spec.route[0].building):
 			var store_id: String = spec.route[0].building
 			var yaw_delta: float = town.records[store_id].node.global_rotation.y - float(town.correction.retiredLots[store_id].yaw)
 			spec = spec.duplicate()
@@ -358,6 +386,8 @@ func mount(town: Node3D) -> void:
 		actors[id] = actor
 		if r01_legacy_poses_pending and poses.has(id):
 			poses[id] = actor.snapshot()
+	if g33b_residents_enabled and actors.size() != actor_limit:
+		push_error("G33-B resident mount incomplete: %d/%d" % [actors.size(), actor_limit])
 	r01_legacy_poses_pending = false
 
 ## Resolve every resident waypoint once: world position, door, stable id and life semantics.
@@ -390,6 +420,8 @@ func _resolve(id: String, town: Node3D) -> Array[Dictionary]:
 			var at: Vector3
 			if building == "":
 				at = _point(waypoint["at"])
+			elif waypoint.get("shopApproach", false):
+				at = town.records[building].walkableEntry
 			elif waypoint.has("porchCorrection") and not porch.is_empty():
 				at = town.local_to_world(building, _point(porch[int(waypoint.porchCorrection)]))
 			else:
@@ -675,10 +707,28 @@ func serialize() -> Dictionary:
 				continue
 			rows[id] = {"point": str(pose.point), "phase": int(pose.get("phase", 0)),
 				"dwell": maxf(float(pose.get("dwell", 0.0)), 0.0), "index": int(pose.get("target", 0))}
-		if not rows.is_empty():
+		if not rows.is_empty() or g33b_residents_enabled:
 			out.version = 3
 			out["schedules"] = rows
 	return out
+
+static func has_g33b_state(value: Variant) -> bool:
+	if not value is Dictionary:
+		return false
+	for section in ["relationships", "poses", "schedules"]:
+		var rows: Variant = value.get(section)
+		if rows is Dictionary and G33B_RESIDENTS.any(func(id): return rows.has(id)):
+			return true
+	var relations: Variant = value.get("relationships")
+	if relations is Dictionary:
+		for tags in relations.values():
+			if tags is Array and tags.any(func(tag): return tag is String and (
+					tag.begins_with("g33_fish_") or tag.begins_with("g33_repair_") or tag.begins_with("g33_craft_"))):
+				return true
+	var coastal: Variant = value.get("story")
+	if coastal is Dictionary and coastal.get("facts") is Dictionary:
+		return G33B_RESIDENTS.any(func(id): return coastal.facts.has("talk:" + id))
+	return false
 
 static func has_town_story_tags(value: Variant) -> bool:
 	if not value is Dictionary or not value.get("relationships") is Dictionary:
@@ -731,6 +781,12 @@ func validate(value: Variant, corrected_layout := false) -> bool:
 				return _invalid("VAL")
 		elif not tags is Array or not "met" in tags or not tags.all(func(tag): return tag in relationship_tags) or tags.size() > relationship_tags.size():
 			return _invalid("VAL")
+		if g33b_residents_enabled and tags is Array:
+			var unique := {}
+			for tag in tags:
+				if unique.has(tag):
+					return _invalid("DUPLICATE_RELATIONSHIP_TAG")
+				unique[tag] = true
 	if not valid_town_story_tags(value):
 		return _invalid("VAL")
 	for id in value.quests:

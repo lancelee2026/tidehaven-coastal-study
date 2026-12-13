@@ -1,0 +1,392 @@
+{
+  "version": 2,
+  "residents": [
+    {
+      "id": "fish_shopkeeper",
+      "name": "老陈",
+      "role": "鱼铺经营者",
+      "asset": "fish_shopkeeper",
+      "speed": 1.05,
+      "stopsSeconds": [
+        38,
+        18
+      ],
+      "lookYaw": [
+        -1.57,
+        -1.57
+      ],
+      "activities": [
+        "",
+        ""
+      ],
+      "clips": [
+        "Idle",
+        "Idle"
+      ],
+      "dialogue": "g33_fish_greeting",
+      "route": [
+        {
+          "id": "fish_shopkeeper.work",
+          "building": "saltwind_fish_shop",
+          "local": [
+            1.13,
+            0.065,
+            -0.32
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.shelter",
+          "building": "saltwind_fish_shop",
+          "local": [
+            1.13,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.rest",
+          "building": "saltwind_fish_shop",
+          "local": [
+            1.13,
+            0.065,
+            1.06
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.aisle",
+          "building": "saltwind_fish_shop",
+          "local": [
+            0,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.threshold",
+          "building": "saltwind_fish_shop",
+          "local": [
+            0,
+            0.065,
+            1.8599999999999999
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.apron",
+          "building": "saltwind_fish_shop",
+          "local": [
+            0,
+            0.065,
+            2.39
+          ]
+        },
+        {
+          "id": "fish_shopkeeper.observe",
+          "building": "saltwind_fish_shop",
+          "local": [
+            0,
+            0.065,
+            2.39
+          ],
+          "shopApproach": true
+        }
+      ],
+      "life": {
+        "shelterAt": "fish_shopkeeper.shelter",
+        "points": [
+          {
+            "id": "fish_shopkeeper.work",
+            "activity": "work",
+            "clip": "Idle",
+            "dwell": 38,
+            "lookYaw": -1.57,
+            "indoor": true
+          },
+          {
+            "id": "fish_shopkeeper.rest",
+            "activity": "rest",
+            "clip": "Idle",
+            "dwell": 16,
+            "lookYaw": -1.57,
+            "indoor": true
+          },
+          {
+            "id": "fish_shopkeeper.shelter",
+            "activity": "shelter",
+            "clip": "Idle",
+            "dwell": 25,
+            "lookYaw": -1.57,
+            "indoor": true,
+            "shelter": true
+          },
+          {
+            "id": "fish_shopkeeper.observe",
+            "activity": "observe",
+            "clip": "Idle",
+            "dwell": 18,
+            "lookYaw": -1.57,
+            "indoor": false
+          }
+        ],
+        "contextLines": []
+      }
+    },
+    {
+      "id": "repair_keeper",
+      "name": "小满",
+      "role": "修理铺经营者",
+      "asset": "repair_keeper",
+      "speed": 1.05,
+      "stopsSeconds": [
+        34,
+        18
+      ],
+      "lookYaw": [
+        1.57,
+        1.57
+      ],
+      "activities": [
+        "",
+        ""
+      ],
+      "clips": [
+        "Idle",
+        "Idle"
+      ],
+      "dialogue": "g33_repair_greeting",
+      "route": [
+        {
+          "id": "repair_keeper.work",
+          "building": "stone_steps_repair",
+          "local": [
+            1.13,
+            0.065,
+            -0.32
+          ]
+        },
+        {
+          "id": "repair_keeper.shelter",
+          "building": "stone_steps_repair",
+          "local": [
+            1.13,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "repair_keeper.rest",
+          "building": "stone_steps_repair",
+          "local": [
+            1.13,
+            0.065,
+            1.06
+          ]
+        },
+        {
+          "id": "repair_keeper.aisle",
+          "building": "stone_steps_repair",
+          "local": [
+            0,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "repair_keeper.threshold",
+          "building": "stone_steps_repair",
+          "local": [
+            0,
+            0.065,
+            1.9099999999999997
+          ]
+        },
+        {
+          "id": "repair_keeper.apron",
+          "building": "stone_steps_repair",
+          "local": [
+            0,
+            0.065,
+            2.44
+          ]
+        },
+        {
+          "id": "repair_keeper.observe",
+          "building": "stone_steps_repair",
+          "local": [
+            0,
+            0.065,
+            2.44
+          ],
+          "shopApproach": true
+        }
+      ],
+      "life": {
+        "shelterAt": "repair_keeper.shelter",
+        "points": [
+          {
+            "id": "repair_keeper.work",
+            "activity": "work",
+            "clip": "Idle",
+            "dwell": 34,
+            "lookYaw": 1.57,
+            "indoor": true
+          },
+          {
+            "id": "repair_keeper.rest",
+            "activity": "rest",
+            "clip": "Idle",
+            "dwell": 16,
+            "lookYaw": 1.57,
+            "indoor": true
+          },
+          {
+            "id": "repair_keeper.shelter",
+            "activity": "shelter",
+            "clip": "Idle",
+            "dwell": 25,
+            "lookYaw": 1.57,
+            "indoor": true,
+            "shelter": true
+          },
+          {
+            "id": "repair_keeper.observe",
+            "activity": "observe",
+            "clip": "Idle",
+            "dwell": 18,
+            "lookYaw": 1.57,
+            "indoor": false
+          }
+        ],
+        "contextLines": []
+      }
+    },
+    {
+      "id": "craft_keeper",
+      "name": "阿禾",
+      "role": "工作角经营者",
+      "asset": "craft_keeper",
+      "speed": 1.05,
+      "stopsSeconds": [
+        42,
+        18
+      ],
+      "lookYaw": [
+        1.57,
+        1.57
+      ],
+      "activities": [
+        "",
+        ""
+      ],
+      "clips": [
+        "Idle",
+        "Idle"
+      ],
+      "dialogue": "g33_craft_greeting",
+      "route": [
+        {
+          "id": "craft_keeper.work",
+          "building": "sea_glass_studio",
+          "local": [
+            0.98,
+            0.065,
+            -0.32
+          ]
+        },
+        {
+          "id": "craft_keeper.shelter",
+          "building": "sea_glass_studio",
+          "local": [
+            0.98,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "craft_keeper.rest",
+          "building": "sea_glass_studio",
+          "local": [
+            0.98,
+            0.065,
+            1.06
+          ]
+        },
+        {
+          "id": "craft_keeper.aisle",
+          "building": "sea_glass_studio",
+          "local": [
+            0,
+            0.065,
+            0.55
+          ]
+        },
+        {
+          "id": "craft_keeper.threshold",
+          "building": "sea_glass_studio",
+          "local": [
+            0,
+            0.065,
+            1.6600000000000001
+          ]
+        },
+        {
+          "id": "craft_keeper.apron",
+          "building": "sea_glass_studio",
+          "local": [
+            0,
+            0.065,
+            2.19
+          ]
+        },
+        {
+          "id": "craft_keeper.observe",
+          "building": "sea_glass_studio",
+          "local": [
+            0,
+            0.065,
+            2.19
+          ],
+          "shopApproach": true
+        }
+      ],
+      "life": {
+        "shelterAt": "craft_keeper.shelter",
+        "points": [
+          {
+            "id": "craft_keeper.work",
+            "activity": "work",
+            "clip": "Idle",
+            "dwell": 42,
+            "lookYaw": 1.57,
+            "indoor": true
+          },
+          {
+            "id": "craft_keeper.rest",
+            "activity": "rest",
+            "clip": "Idle",
+            "dwell": 16,
+            "lookYaw": 1.57,
+            "indoor": true
+          },
+          {
+            "id": "craft_keeper.shelter",
+            "activity": "shelter",
+            "clip": "Idle",
+            "dwell": 25,
+            "lookYaw": 1.57,
+            "indoor": true,
+            "shelter": true
+          },
+          {
+            "id": "craft_keeper.observe",
+            "activity": "observe",
+            "clip": "Idle",
+            "dwell": 18,
+            "lookYaw": 1.57,
+            "indoor": false
+          }
+        ],
+        "contextLines": []
+      }
+    }
+  ]
+}

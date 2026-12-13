@@ -437,3 +437,7 @@ G33-A 独立 QA 固定 `c6bb1c9`，零生产差异。周砚对侧、实际换茶
 ### UIUX-READABILITY-01 · 正式界面字号和布局
 
 固定源码 `05ec513`，正式 UI 根据实际 viewport 更新字号、对话宽度和滚动区域。1080p 对话正文／选项 25／23，720p 20／18，两个实测窗口的 UI 到纹理像素均为 1:1。原生 E、鼠标、键盘、Esc、合法兑换和隔离 F5/F9 通过定向开发复验。18.650 秒镇区短窗平均 60.00 FPS，P95 18.593 ms。GPU 帧时缺测。独立 L2 技术 PARTIAL。双向 resize、隔离交易及原档保护实测，静音复选框仍为 16 px，人工可读性与实鼠待签收。[独立 QA](../../handoff/evidence/uiux/readability-01/independent/index.json)[实测](../../handoff/evidence/uiux/readability-01/index.json)
+
+### G33-B 阶段资产和文本接续
+
+负责人批准以成熟 Rocketbox 资产恢复主体生产。三个独立资源及旧三人的指纹经静态核对，继承 Gate 0 裁剪、80 关节及 Idle/Walk/Talk；当前 Godot 导入与动态证据待验证。六人最终美术归既有唯一台账的 LIFE-ART-NPC-COHERENCE-01。冻结 v0.3 以原字节归档，以 2026-12-14 正式执行令记录批准事实。[定稿](../story/Tidehaven-G33B-NARRATIVE-SCRIPT-v0.3.md) · [Gate 0 证据](../../handoff/evidence/g33b/gate0-static.json)

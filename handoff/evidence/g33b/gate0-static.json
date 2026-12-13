@@ -1,0 +1,1419 @@
+{
+  "assetGate": "PASS_SCOPED",
+  "artSignoff": "DEFERRED_LIFE_ART",
+  "runtime": "NOT_RUN",
+  "assets": {
+    "fish_shopkeeper": {
+      "avatar": "Gardener_Male_01",
+      "sourceCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "upstreamFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Export/Gardener_Male_01_facial.fbx",
+          "sha256": "7a9d5b8470473a88ab740172afd939fffbaa648e63554f894a78c56211600983"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_color.tga",
+          "sha256": "12502994c1cac0dabe9243a5da55cb8c5252d6c1abe0936acdd67dbd8c59f992"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_normal.tga",
+          "sha256": "f4d8fc15de2058ee8c8a4bf53d35d140450b049a191b9bcb7daff39ed65d9109"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_specular.tga",
+          "sha256": "a2e9e5a869051b7b1e103cac509b6206a750ccb70de6169b0311d5a3e40b7375"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_color.tga",
+          "sha256": "43c4dfb34ac7806a03410d589a60dce4c9cfff94423f3da48f1123e1ced30cf0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_normal.tga",
+          "sha256": "53d8e2aecfd26282f469069a4fc03ad3e4c024c494f45567ffc94ecc012dcaa2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_specular.tga",
+          "sha256": "223bbd55645820eae5a153968dd4d2dc975f86a99b8a295c021ed06d0e12f21b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_opacity_color.tga",
+          "sha256": "959801169cfd2274b72d8c7a052d4b83029c5f9a8afddf8d69837361fd411cf2"
+        }
+      ],
+      "inspection": {
+        "sha256": "c111ee6dce2180a2e8b974e2d4098cd7765e5a27eff287643e69e1084a3d6666",
+        "bytes": 4854608,
+        "header": {
+          "version": 2,
+          "jsonChunkBytes": 287948,
+          "binChunkBytes": 4566632
+        },
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "nodeCount": 85,
+        "meshCount": 4,
+        "meshedNodes": [
+          {
+            "name": "Body",
+            "node": 80,
+            "mesh": 0,
+            "skin": 0,
+            "triangles": 3084,
+            "materials": [
+              "m106_head"
+            ],
+            "min": [
+              -0.09565579472729048,
+              1.4728582447701706,
+              -0.08986375150841448
+            ],
+            "max": [
+              0.09571391983509042,
+              1.795259993356888,
+              0.1468381715618774
+            ]
+          },
+          {
+            "name": "Skin_original",
+            "node": 81,
+            "mesh": 1,
+            "skin": 0,
+            "triangles": 1456,
+            "materials": [
+              "m106_body"
+            ],
+            "min": [
+              -0.6741139852703093,
+              0.8934826010278719,
+              0.04589657549324841
+            ],
+            "max": [
+              0.6741140728703279,
+              1.045682825526395,
+              0.167154907361715
+            ]
+          },
+          {
+            "name": "Outfit_original",
+            "node": 82,
+            "mesh": 2,
+            "skin": 0,
+            "triangles": 2550,
+            "materials": [
+              "m106_body"
+            ],
+            "min": [
+              -0.6239818507417079,
+              -0.0009261359706917216,
+              -0.1580051804689901
+            ],
+            "max": [
+              0.6239818620696145,
+              1.5747371603217615,
+              0.2024172310822707
+            ]
+          },
+          {
+            "name": "Hair",
+            "node": 83,
+            "mesh": 3,
+            "skin": 0,
+            "triangles": 380,
+            "materials": [
+              "m106_opacity"
+            ],
+            "min": [
+              -0.08663941321098464,
+              1.7094996352567704,
+              -0.083840991371287
+            ],
+            "max": [
+              0.0875519282798139,
+              1.8115113145727095,
+              0.11193351016518817
+            ]
+          }
+        ],
+        "skins": [
+          {
+            "boneCount": 80,
+            "name": "Rig",
+            "inverseBindCount": 80,
+            "jointRoots": [
+              "mixamorig:Hips"
+            ],
+            "jointNames": [
+              "mixamorig:Hips",
+              "mixamorig:Spine",
+              "mixamorig:LeftUpLeg",
+              "mixamorig:LeftLeg",
+              "mixamorig:LeftFoot",
+              "mixamorig:LeftToeBase",
+              "mixamorig:RightUpLeg",
+              "mixamorig:RightLeg",
+              "mixamorig:RightFoot",
+              "mixamorig:RightToeBase",
+              "mixamorig:Spine1",
+              "mixamorig:Spine2",
+              "mixamorig:Neck",
+              "mixamorig:Head",
+              "Bip01 LCaninus",
+              "Bip01 LCheek",
+              "Bip01 LEyeBlinkBottom",
+              "Bip01 LEyeBlinkTop",
+              "Bip01 LInnerEyebrow",
+              "Bip01 LMasseter",
+              "Bip01 LMouthCorner",
+              "Bip01 LOuterEyebrow",
+              "Bip01 LUpperlip",
+              "Bip01 MJaw",
+              "Bip01 LMouthBottom",
+              "Bip01 MBottomLip",
+              "Bip01 MTongue",
+              "Bip01 RMouthBottom",
+              "Bip01 MMiddleEyebrow",
+              "Bip01 MNose",
+              "Bip01 MUpperLip",
+              "Bip01 RCaninus",
+              "Bip01 RCheek",
+              "Bip01 REyeBlinkBottom",
+              "Bip01 REyeBlinkTop",
+              "Bip01 RInnerEyebrow",
+              "Bip01 RMasseter",
+              "Bip01 RMouthCorner",
+              "Bip01 ROuterEyebrow",
+              "Bip01 RUpperlip",
+              "mixamorig:LeftEye",
+              "mixamorig:RightEye",
+              "mixamorig:LeftShoulder",
+              "mixamorig:LeftArm",
+              "mixamorig:LeftForeArm",
+              "mixamorig:LeftHand",
+              "mixamorig:LeftHandIndex1",
+              "mixamorig:LeftHandIndex2",
+              "mixamorig:LeftHandIndex3",
+              "mixamorig:LeftHandMiddle1",
+              "mixamorig:LeftHandMiddle2",
+              "mixamorig:LeftHandMiddle3",
+              "mixamorig:LeftHandPinky1",
+              "mixamorig:LeftHandPinky2",
+              "mixamorig:LeftHandPinky3",
+              "mixamorig:LeftHandRing1",
+              "mixamorig:LeftHandRing2",
+              "mixamorig:LeftHandRing3",
+              "mixamorig:LeftHandThumb1",
+              "mixamorig:LeftHandThumb2",
+              "mixamorig:LeftHandThumb3",
+              "mixamorig:RightShoulder",
+              "mixamorig:RightArm",
+              "mixamorig:RightForeArm",
+              "mixamorig:RightHand",
+              "mixamorig:RightHandIndex1",
+              "mixamorig:RightHandIndex2",
+              "mixamorig:RightHandIndex3",
+              "mixamorig:RightHandMiddle1",
+              "mixamorig:RightHandMiddle2",
+              "mixamorig:RightHandMiddle3",
+              "mixamorig:RightHandPinky1",
+              "mixamorig:RightHandPinky2",
+              "mixamorig:RightHandPinky3",
+              "mixamorig:RightHandRing1",
+              "mixamorig:RightHandRing2",
+              "mixamorig:RightHandRing3",
+              "mixamorig:RightHandThumb1",
+              "mixamorig:RightHandThumb2",
+              "mixamorig:RightHandThumb3"
+            ],
+            "topologySha256": "5c545f0327082b63b42008a03e76c3d0604d2f6c024654d0d972fb2b7cefcba1"
+          }
+        ],
+        "triangles": 7470,
+        "materialCount": 3,
+        "materialNames": [
+          "m106_head",
+          "m106_body",
+          "m106_opacity"
+        ],
+        "textureCount": 7,
+        "imageCount": 7,
+        "images": [
+          {
+            "name": "m106_head_normal.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 549168,
+            "sha256": "993e08ec0ad66692839a3e2707985ff868a9bbeebe219d5184b7cdd2e5cb9b8b"
+          },
+          {
+            "name": "m106_head_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 540372,
+            "sha256": "c0cdff591c0117d600221f55401f643a7b8c066336b2a3a0cb05d68f31b37426"
+          },
+          {
+            "name": "m106_head_rough.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 287050,
+            "sha256": "c03540100ba503ca236e54fb8daa081fe86fa667332b4332fc77566c9ed7724c"
+          },
+          {
+            "name": "m106_body_normal.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 417492,
+            "sha256": "4701dbfae9cc85762912036ac62bdac23af3183ca4d0cce380928b015b1996a5"
+          },
+          {
+            "name": "m106_body_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 315736,
+            "sha256": "082a20fceb157414912671eaa79c38d206673297436fdbc124030adef1a09eb1"
+          },
+          {
+            "name": "m106_body_rough.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 31446,
+            "sha256": "19ad4a665cac0776a7029b587d398c88a825695773db91668c8418ac870cb55e"
+          },
+          {
+            "name": "m106_opacity_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGBA",
+            "mimeType": "image/webp",
+            "bytes": 839894,
+            "sha256": "c70a8fe54ee7e7bb3a134003e8efbc0963c7aca0aebf738a62af256fbf3c03aa"
+          }
+        ],
+        "externalDependencies": [],
+        "extensionUsed": [
+          "EXT_texture_webp"
+        ],
+        "extensionRequired": [
+          "EXT_texture_webp"
+        ],
+        "rootTransforms": [
+          {
+            "node": "Rig",
+            "matrixRows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "defaultOutfitWorldBounds": {
+          "axis": "glTF +Y up, metres",
+          "min": [
+            -0.6741139852703093,
+            -0.0009261359706917216,
+            -0.1580051804689901
+          ],
+          "max": [
+            0.6741140728703279,
+            1.8115113145727095,
+            0.2024172310822707
+          ],
+          "dimensions": [
+            1.3482280581406372,
+            1.8124374505434013,
+            0.36042241155126076
+          ]
+        },
+        "clips": {
+          "Idle": {
+            "durationSec": 11.666666984558105,
+            "spanSec": [
+              0.0,
+              11.666666984558105
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Walk": {
+            "durationSec": 1.2000000476837158,
+            "spanSec": [
+              0.0,
+              1.2000000476837158
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Wave": {
+            "durationSec": 2.799999952316284,
+            "spanSec": [
+              0.0,
+              2.799999952316284
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Talk": {
+            "durationSec": 35.53333282470703,
+            "spanSec": [
+              0.0,
+              35.53333282470703
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Drink": {
+            "durationSec": 35.0,
+            "spanSec": [
+              0.0,
+              35.0
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          }
+        },
+        "validatedAccessorCount": 1191,
+        "validatedBufferViewCount": 1198,
+        "sparseAccessors": 0,
+        "implicitZeroAccessors": 0
+      },
+      "verifiedClipChannelCounts": {
+        "Idle": 240,
+        "Walk": 240,
+        "Wave": 240,
+        "Talk": 240,
+        "Drink": 240
+      }
+    },
+    "repair_keeper": {
+      "avatar": "Female_Adult_12",
+      "sourceCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "upstreamFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Export/Female_Adult_12_facial.fbx",
+          "sha256": "0dd67a4fd3f9d9b3a73d17e0862742ebb3197016387915b41f4815d50308c7ef"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_color.tga",
+          "sha256": "7f517e4c12738bda2638786f8d6557920e3481a80a9b34d7af4f1c2f30e20dca"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_normal.tga",
+          "sha256": "1b2fe57e964c1a8e3703105c1458cfc07937aa47d7604a927ec3ccbcedd8cf6d"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_specular.tga",
+          "sha256": "cdd6fa6137390585023973d03cde4bda99d64a102c2a4368e4f56a43e8e7e6ce"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_color.tga",
+          "sha256": "1ae65738cd3660055236357a525c3dc8edda56e64a5275f5a083e8c7c356d941"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_normal.tga",
+          "sha256": "1b0ccfdd8d3751e2906194fa630b8e440aa30b584a2126d98e42bfbb7c1c8c2e"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_specular.tga",
+          "sha256": "8488d4209884beca93aafd9550e6d30f5b7dd0f5bf356586cc9bf8989162a3d9"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12/Textures/f012_opacity_color.tga",
+          "sha256": "6a8ef2b5554b504a298a17856de12bdee7fee5a87265726ee0b373f0752a95c7"
+        }
+      ],
+      "inspection": {
+        "sha256": "d504d37871da611b7e86127f8b7067e189accf17fe74aa3a7009f0dc3a21f3c9",
+        "bytes": 4093996,
+        "header": {
+          "version": 2,
+          "jsonChunkBytes": 289616,
+          "binChunkBytes": 3804352
+        },
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "nodeCount": 85,
+        "meshCount": 4,
+        "meshedNodes": [
+          {
+            "name": "Body",
+            "node": 80,
+            "mesh": 0,
+            "skin": 0,
+            "triangles": 3580,
+            "materials": [
+              "f012_head"
+            ],
+            "min": [
+              -0.09254937129071984,
+              1.303069841586711,
+              -0.21859944333184994
+            ],
+            "max": [
+              0.09143591561040591,
+              1.7262210794504986,
+              0.07234942448210346
+            ]
+          },
+          {
+            "name": "Skin_original",
+            "node": 81,
+            "mesh": 1,
+            "skin": 0,
+            "triangles": 1742,
+            "materials": [
+              "f012_body"
+            ],
+            "min": [
+              -0.6086209160107776,
+              0.9079366281154275,
+              0.00449744159040942
+            ],
+            "max": [
+              0.6086968208295912,
+              1.0734627452373386,
+              0.12075146875842692
+            ]
+          },
+          {
+            "name": "Outfit_original",
+            "node": 82,
+            "mesh": 2,
+            "skin": 0,
+            "triangles": 2972,
+            "materials": [
+              "f012_body"
+            ],
+            "min": [
+              -0.5448963134232885,
+              -0.000507861762678775,
+              -0.19752274164722844
+            ],
+            "max": [
+              0.5448963873781564,
+              1.4807944347285624,
+              0.13490539157142378
+            ]
+          },
+          {
+            "name": "Hair",
+            "node": 83,
+            "mesh": 3,
+            "skin": 0,
+            "triangles": 480,
+            "materials": [
+              "f012_opacity"
+            ],
+            "min": [
+              -0.08101927763517464,
+              1.2975635671488914,
+              -0.23714411483085396
+            ],
+            "max": [
+              0.0810192866339022,
+              1.6473218489436385,
+              0.06535400108198203
+            ]
+          }
+        ],
+        "skins": [
+          {
+            "boneCount": 80,
+            "name": "Rig",
+            "inverseBindCount": 80,
+            "jointRoots": [
+              "mixamorig:Hips"
+            ],
+            "jointNames": [
+              "mixamorig:Hips",
+              "mixamorig:Spine",
+              "mixamorig:LeftUpLeg",
+              "mixamorig:LeftLeg",
+              "mixamorig:LeftFoot",
+              "mixamorig:LeftToeBase",
+              "mixamorig:RightUpLeg",
+              "mixamorig:RightLeg",
+              "mixamorig:RightFoot",
+              "mixamorig:RightToeBase",
+              "mixamorig:Spine1",
+              "mixamorig:Spine2",
+              "mixamorig:Neck",
+              "mixamorig:Head",
+              "Bip01 LCaninus",
+              "Bip01 LCheek",
+              "Bip01 LEyeBlinkBottom",
+              "Bip01 LEyeBlinkTop",
+              "Bip01 LInnerEyebrow",
+              "Bip01 LMasseter",
+              "Bip01 LMouthCorner",
+              "Bip01 LOuterEyebrow",
+              "Bip01 LUpperlip",
+              "Bip01 MJaw",
+              "Bip01 LMouthBottom",
+              "Bip01 MBottomLip",
+              "Bip01 MTongue",
+              "Bip01 RMouthBottom",
+              "Bip01 MMiddleEyebrow",
+              "Bip01 MNose",
+              "Bip01 MUpperLip",
+              "Bip01 RCaninus",
+              "Bip01 RCheek",
+              "Bip01 REyeBlinkBottom",
+              "Bip01 REyeBlinkTop",
+              "Bip01 RInnerEyebrow",
+              "Bip01 RMasseter",
+              "Bip01 RMouthCorner",
+              "Bip01 ROuterEyebrow",
+              "Bip01 RUpperlip",
+              "mixamorig:LeftEye",
+              "mixamorig:RightEye",
+              "mixamorig:LeftShoulder",
+              "mixamorig:LeftArm",
+              "mixamorig:LeftForeArm",
+              "mixamorig:LeftHand",
+              "mixamorig:LeftHandIndex1",
+              "mixamorig:LeftHandIndex2",
+              "mixamorig:LeftHandIndex3",
+              "mixamorig:LeftHandMiddle1",
+              "mixamorig:LeftHandMiddle2",
+              "mixamorig:LeftHandMiddle3",
+              "mixamorig:LeftHandPinky1",
+              "mixamorig:LeftHandPinky2",
+              "mixamorig:LeftHandPinky3",
+              "mixamorig:LeftHandRing1",
+              "mixamorig:LeftHandRing2",
+              "mixamorig:LeftHandRing3",
+              "mixamorig:LeftHandThumb1",
+              "mixamorig:LeftHandThumb2",
+              "mixamorig:LeftHandThumb3",
+              "mixamorig:RightShoulder",
+              "mixamorig:RightArm",
+              "mixamorig:RightForeArm",
+              "mixamorig:RightHand",
+              "mixamorig:RightHandIndex1",
+              "mixamorig:RightHandIndex2",
+              "mixamorig:RightHandIndex3",
+              "mixamorig:RightHandMiddle1",
+              "mixamorig:RightHandMiddle2",
+              "mixamorig:RightHandMiddle3",
+              "mixamorig:RightHandPinky1",
+              "mixamorig:RightHandPinky2",
+              "mixamorig:RightHandPinky3",
+              "mixamorig:RightHandRing1",
+              "mixamorig:RightHandRing2",
+              "mixamorig:RightHandRing3",
+              "mixamorig:RightHandThumb1",
+              "mixamorig:RightHandThumb2",
+              "mixamorig:RightHandThumb3"
+            ],
+            "topologySha256": "5c545f0327082b63b42008a03e76c3d0604d2f6c024654d0d972fb2b7cefcba1"
+          }
+        ],
+        "triangles": 8774,
+        "materialCount": 3,
+        "materialNames": [
+          "f012_head",
+          "f012_body",
+          "f012_opacity"
+        ],
+        "textureCount": 7,
+        "imageCount": 7,
+        "images": [
+          {
+            "name": "f012_head_normal.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 275398,
+            "sha256": "8c302c708604943c9fde8992ad1bcd244000e6357ea7bff4af70a71352491a8a"
+          },
+          {
+            "name": "f012_head_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 418600,
+            "sha256": "8b86186bbdac54a91abf4d62994c833a61025da9be3cb66623f125ac1a4a87be"
+          },
+          {
+            "name": "f012_head_rough.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 49114,
+            "sha256": "85a4cc9bbb843be457b82bf92df4505511d919c95f5f2c0f49a7a16cbffbda93"
+          },
+          {
+            "name": "f012_body_normal.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 695164,
+            "sha256": "8ec60bf54de684f52a0b5412fe6d257344692ba75ebc1c11671eef8a9bda9c25"
+          },
+          {
+            "name": "f012_body_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 290732,
+            "sha256": "221e3c9a54b55510283ecfe4cea2e2be21abfe6c54b915fb376f8bc2a4f192a1"
+          },
+          {
+            "name": "f012_body_rough.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 42234,
+            "sha256": "abb77c98cc45e25aa1b528ae67189f32c575e1716730002c5e064723be16308d"
+          },
+          {
+            "name": "f012_opacity_color.tga",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGBA",
+            "mimeType": "image/webp",
+            "bytes": 747748,
+            "sha256": "6352a6f98e0770b5f7a2458b6491ec5afe40c52eb622af6b971a5030b8c71a32"
+          }
+        ],
+        "externalDependencies": [],
+        "extensionUsed": [
+          "EXT_texture_webp"
+        ],
+        "extensionRequired": [
+          "EXT_texture_webp"
+        ],
+        "rootTransforms": [
+          {
+            "node": "Rig",
+            "matrixRows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "defaultOutfitWorldBounds": {
+          "axis": "glTF +Y up, metres",
+          "min": [
+            -0.6086209160107776,
+            -0.000507861762678775,
+            -0.23714411483085396
+          ],
+          "max": [
+            0.6086968208295912,
+            1.7262210794504986,
+            0.13490539157142378
+          ],
+          "dimensions": [
+            1.2173177368403687,
+            1.7267289412131774,
+            0.37204950640227774
+          ]
+        },
+        "clips": {
+          "Idle": {
+            "durationSec": 15.533333778381348,
+            "spanSec": [
+              0.0,
+              15.533333778381348
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Walk": {
+            "durationSec": 1.2000000476837158,
+            "spanSec": [
+              0.0,
+              1.2000000476837158
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Wave": {
+            "durationSec": 5.5333333015441895,
+            "spanSec": [
+              0.0,
+              5.5333333015441895
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Talk": {
+            "durationSec": 27.33333396911621,
+            "spanSec": [
+              0.0,
+              27.33333396911621
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Drink": {
+            "durationSec": 11.866666793823242,
+            "spanSec": [
+              0.0,
+              11.866666793823242
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          }
+        },
+        "validatedAccessorCount": 1202,
+        "validatedBufferViewCount": 1209,
+        "sparseAccessors": 0,
+        "implicitZeroAccessors": 0
+      },
+      "verifiedClipChannelCounts": {
+        "Idle": 240,
+        "Walk": 240,
+        "Wave": 240,
+        "Talk": 240,
+        "Drink": 240
+      }
+    },
+    "craft_keeper": {
+      "avatar": "Female_Adult_08",
+      "sourceCommit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "upstreamFiles": [
+        {
+          "url": "https://github.com/memoriesrohit/avatar-studio/blob/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/priya_casual.glb",
+          "sha256": "c56dc61a98d803e9cd30885f77fc05a2285494c0634642084d00b232e99fdb51"
+        }
+      ],
+      "inspection": {
+        "sha256": "fca300b91a2e945510529ab5f8800b0d6d629c2bf03a0c729f2cd4c1b5663b9f",
+        "bytes": 5058588,
+        "header": {
+          "version": 2,
+          "jsonChunkBytes": 291036,
+          "binChunkBytes": 4767524
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.41",
+        "nodeCount": 93,
+        "meshCount": 5,
+        "meshedNodes": [
+          {
+            "name": "Body",
+            "node": 80,
+            "mesh": 0,
+            "skin": 0,
+            "triangles": 3252,
+            "materials": [
+              "f008_head"
+            ],
+            "min": [
+              -0.1045379928946923,
+              1.3134627777386676,
+              -0.18462200669001702
+            ],
+            "max": [
+              0.10676198028851763,
+              1.7345348203696185,
+              0.07485051462397885
+            ]
+          },
+          {
+            "name": "Hair",
+            "node": 81,
+            "mesh": 1,
+            "skin": 0,
+            "triangles": 770,
+            "materials": [
+              "f008_opacity"
+            ],
+            "min": [
+              -0.11665004145747769,
+              1.2897498254231818,
+              -0.20363500108248023
+            ],
+            "max": [
+              0.11589609481205332,
+              1.7260694150617142,
+              0.0682225417155432
+            ]
+          },
+          {
+            "name": "Outfit_original",
+            "node": 83,
+            "mesh": 2,
+            "skin": 0,
+            "triangles": 2650,
+            "materials": [
+              "f008_body"
+            ],
+            "min": [
+              -0.549091295104612,
+              -0.0003808485642736346,
+              -0.14828157949210258
+            ],
+            "max": [
+              0.5490914869088782,
+              1.4680291385864215,
+              0.15797805221725364
+            ]
+          },
+          {
+            "name": "Shoes",
+            "node": 84,
+            "mesh": 3,
+            "skin": 0,
+            "triangles": 438,
+            "materials": [
+              "Shoes"
+            ],
+            "min": [
+              -0.1835883165216667,
+              -0.004576046191805373,
+              -0.12250123846949312
+            ],
+            "max": [
+              0.1826127261207297,
+              0.09969428797587426,
+              0.1259756500607095
+            ]
+          },
+          {
+            "name": "Skin_original",
+            "node": 86,
+            "mesh": 4,
+            "skin": 0,
+            "triangles": 1604,
+            "materials": [
+              "f008_body"
+            ],
+            "min": [
+              -0.6086204676216325,
+              0.9079365775096052,
+              0.009032720213229258
+            ],
+            "max": [
+              0.6086206161712783,
+              1.070814327376417,
+              0.12075172376514781
+            ]
+          }
+        ],
+        "skins": [
+          {
+            "boneCount": 80,
+            "name": "Rig",
+            "inverseBindCount": 80,
+            "jointRoots": [
+              "mixamorig:Hips"
+            ],
+            "jointNames": [
+              "mixamorig:Hips",
+              "mixamorig:Spine",
+              "mixamorig:LeftUpLeg",
+              "mixamorig:LeftLeg",
+              "mixamorig:LeftFoot",
+              "mixamorig:LeftToeBase",
+              "mixamorig:RightUpLeg",
+              "mixamorig:RightLeg",
+              "mixamorig:RightFoot",
+              "mixamorig:RightToeBase",
+              "mixamorig:Spine1",
+              "mixamorig:Spine2",
+              "mixamorig:Neck",
+              "mixamorig:Head",
+              "Bip01 LCaninus",
+              "Bip01 LCheek",
+              "Bip01 LEyeBlinkBottom",
+              "Bip01 LEyeBlinkTop",
+              "Bip01 LInnerEyebrow",
+              "Bip01 LMasseter",
+              "Bip01 LMouthCorner",
+              "Bip01 LOuterEyebrow",
+              "Bip01 LUpperlip",
+              "Bip01 MJaw",
+              "Bip01 LMouthBottom",
+              "Bip01 MBottomLip",
+              "Bip01 MTongue",
+              "Bip01 RMouthBottom",
+              "Bip01 MMiddleEyebrow",
+              "Bip01 MNose",
+              "Bip01 MUpperLip",
+              "Bip01 RCaninus",
+              "Bip01 RCheek",
+              "Bip01 REyeBlinkBottom",
+              "Bip01 REyeBlinkTop",
+              "Bip01 RInnerEyebrow",
+              "Bip01 RMasseter",
+              "Bip01 RMouthCorner",
+              "Bip01 ROuterEyebrow",
+              "Bip01 RUpperlip",
+              "mixamorig:LeftEye",
+              "mixamorig:RightEye",
+              "mixamorig:LeftShoulder",
+              "mixamorig:LeftArm",
+              "mixamorig:LeftForeArm",
+              "mixamorig:LeftHand",
+              "mixamorig:LeftHandIndex1",
+              "mixamorig:LeftHandIndex2",
+              "mixamorig:LeftHandIndex3",
+              "mixamorig:LeftHandMiddle1",
+              "mixamorig:LeftHandMiddle2",
+              "mixamorig:LeftHandMiddle3",
+              "mixamorig:LeftHandPinky1",
+              "mixamorig:LeftHandPinky2",
+              "mixamorig:LeftHandPinky3",
+              "mixamorig:LeftHandRing1",
+              "mixamorig:LeftHandRing2",
+              "mixamorig:LeftHandRing3",
+              "mixamorig:LeftHandThumb1",
+              "mixamorig:LeftHandThumb2",
+              "mixamorig:LeftHandThumb3",
+              "mixamorig:RightShoulder",
+              "mixamorig:RightArm",
+              "mixamorig:RightForeArm",
+              "mixamorig:RightHand",
+              "mixamorig:RightHandIndex1",
+              "mixamorig:RightHandIndex2",
+              "mixamorig:RightHandIndex3",
+              "mixamorig:RightHandMiddle1",
+              "mixamorig:RightHandMiddle2",
+              "mixamorig:RightHandMiddle3",
+              "mixamorig:RightHandPinky1",
+              "mixamorig:RightHandPinky2",
+              "mixamorig:RightHandPinky3",
+              "mixamorig:RightHandRing1",
+              "mixamorig:RightHandRing2",
+              "mixamorig:RightHandRing3",
+              "mixamorig:RightHandThumb1",
+              "mixamorig:RightHandThumb2",
+              "mixamorig:RightHandThumb3"
+            ],
+            "topologySha256": "5c545f0327082b63b42008a03e76c3d0604d2f6c024654d0d972fb2b7cefcba1"
+          }
+        ],
+        "triangles": 8714,
+        "materialCount": 4,
+        "materialNames": [
+          "f008_head",
+          "f008_opacity",
+          "f008_body",
+          "Shoes"
+        ],
+        "textureCount": 10,
+        "imageCount": 10,
+        "images": [
+          {
+            "name": "f008_head_normal",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 324918,
+            "sha256": "006349d4555406a86692e473833647a62b3cfc941421dae1e004777a7f5f3449"
+          },
+          {
+            "name": "f008_head_color",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 331358,
+            "sha256": "510dad514153a169368c92baf9ecc24d623da15335244ae5c3701bf4d1ce9dcb"
+          },
+          {
+            "name": "f008_head_rough",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 86442,
+            "sha256": "f08cd167ed14d199ab344c1d8e8697bcecc6cfa70b247adb31512494bc8b0444"
+          },
+          {
+            "name": "f008_opacity_color",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGBA",
+            "mimeType": "image/webp",
+            "bytes": 882506,
+            "sha256": "2c14c330a14813490fcfab4a2975b10569af070308fc83c1db674d8ded83853a"
+          },
+          {
+            "name": "f008_body_normal",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 505274,
+            "sha256": "019b6128ee87ee964a0b57d8377f6f4d8c22a80970cdbb3ce6f7fd473ecdcde4"
+          },
+          {
+            "name": "f008_body_color",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 398632,
+            "sha256": "489735207368515c4d91c9d0f0a1b8911f66feb0b5e82045bd23ec1f4ef71ad2"
+          },
+          {
+            "name": "f008_body_rough",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 43278,
+            "sha256": "6f7adb19bbb269029a9b7901ed718bc50fa7d123880cc8e5674ae93a4806da50"
+          },
+          {
+            "name": "f001_body_normal",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 358778,
+            "sha256": "273a07ebbb5fe704f2eb9e154554676759a70fdde3665389dd05be99ca7e4076"
+          },
+          {
+            "name": "f001_body_color",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 512904,
+            "sha256": "351227e4bca35a387f7aba03c863abdee05ce48b02d860e4ca91478f5d9747cb"
+          },
+          {
+            "name": "f001_body_rough",
+            "size": [
+              2048,
+              2048
+            ],
+            "mode": "RGB",
+            "mimeType": "image/webp",
+            "bytes": 29736,
+            "sha256": "0fa7800bb478286186fe17b1ce9c556bb54ade80867a3c5e41f3954df25e6e38"
+          }
+        ],
+        "externalDependencies": [],
+        "extensionUsed": [
+          "EXT_texture_webp"
+        ],
+        "extensionRequired": [
+          "EXT_texture_webp"
+        ],
+        "rootTransforms": [
+          {
+            "node": "Rig",
+            "matrixRows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "defaultOutfitWorldBounds": {
+          "axis": "glTF +Y up, metres",
+          "min": [
+            -0.6086204676216325,
+            -0.004576046191805373,
+            -0.20363500108248023
+          ],
+          "max": [
+            0.6086206161712783,
+            1.7345348203696185,
+            0.15797805221725364
+          ],
+          "dimensions": [
+            1.2172410837929108,
+            1.7391108665614239,
+            0.36161305329973387
+          ]
+        },
+        "clips": {
+          "Idle": {
+            "durationSec": 15.533333778381348,
+            "spanSec": [
+              0.0,
+              15.533333778381348
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Walk": {
+            "durationSec": 1.2000000476837158,
+            "spanSec": [
+              0.0,
+              1.2000000476837158
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Wave": {
+            "durationSec": 5.5333333015441895,
+            "spanSec": [
+              0.0,
+              5.5333333015441895
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Talk": {
+            "durationSec": 27.33333396911621,
+            "spanSec": [
+              0.0,
+              27.33333396911621
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          },
+          "Drink": {
+            "durationSec": 11.866666793823242,
+            "spanSec": [
+              0.0,
+              11.866666793823242
+            ],
+            "channels": 240,
+            "jointsAnimated": 80,
+            "jointChannels": 240,
+            "targetPaths": {
+              "translation": 80,
+              "rotation": 80,
+              "scale": 80
+            },
+            "nonRigTargets": []
+          }
+        },
+        "validatedAccessorCount": 1204,
+        "validatedBufferViewCount": 1214,
+        "sparseAccessors": 0,
+        "implicitZeroAccessors": 0
+      },
+      "verifiedClipChannelCounts": {
+        "Idle": 240,
+        "Walk": 240,
+        "Wave": 240,
+        "Talk": 240,
+        "Drink": 240
+      }
+    }
+  }
+}

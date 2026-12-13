@@ -34,6 +34,7 @@ var port_group: Node3D
 var port_mounts := 0
 var port_releases := 0
 var port_mount_ms := 0.0
+var g33b_shops_enabled := false
 var interior_mounts := 0
 var interior_releases := 0
 var sea_art_a02_enabled := false
@@ -91,6 +92,11 @@ func setup(cottage: Dictionary, lighting: Node, terrain_height: Callable = Calla
 		_build_foundation(base)
 	if expanded:
 		production = production_definition()
+		if g33b_shops_enabled:
+			var additions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/worlds/coastal_town_g33b.json"))
+			for lot: Dictionary in production.buildings:
+				if additions.buildings.has(lot.id):
+					lot.merge(additions.buildings[lot.id], true)
 		if corrected:
 			_apply_correction()
 		upland = Upland.new()
@@ -320,6 +326,8 @@ func mount_production_buildings() -> void:
 			var entry := vector(spec.entry)
 			if spec.get("gradeEntry", false):
 				entry.y = _road_deck_at(entry, spec.entryTieRoad) + 0.012
+			if spec.has("shopFurnishings"):
+				record["walkableEntry"] = entry + Vector3.UP * 0.053
 			var landing: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 - 0.14))
 			var front: Vector3 = record.node.to_global(Vector3(0, 0.018, float(spec.size[1])/2 + 0.39))
 			var points := [[entry.x, entry.y, entry.z], [front.x, front.y, front.z], [landing.x, landing.y, landing.z]]
