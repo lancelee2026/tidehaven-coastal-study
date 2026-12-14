@@ -1,0 +1,250 @@
+{
+  "purpose": "C0 approval evidence, no candidate feature implemented",
+  "production": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "blueTime": "72c124f6d396ff4caee53944c37db42bcc63d807",
+  "baselineFiles": {
+    "godot/scripts/main.gd": {
+      "gitBlob": "7a2607b7aa33fc7879d4526bbb3afd9fc6eccead",
+      "sha256": "c457a129339a2358d1f377fda5eb335aa2c1f50dae12967047f515f03a41528d",
+      "bytes": 113528
+    },
+    "godot/scripts/life_loop_ui.gd": {
+      "gitBlob": "8c55c1fe195cc80a4cf407099b9ef491580ba71b",
+      "sha256": "f175d8a2764a7041b3713131ccd698a5600d6d1831797988ae1737e38efddd13",
+      "bytes": 35150
+    },
+    "godot/scripts/dive_experience_g27.gd": {
+      "gitBlob": "089e8adcec9d2068c1b29e551cc9a868a451875b",
+      "sha256": "ebd26fbb41626df362921ed408a103d107745fdb8bd92117539ba71af9befef2",
+      "bytes": 11138
+    },
+    "godot/scripts/audio_environment.gd": {
+      "gitBlob": "9733f2d23038c5e6b7aaa4fa85fd5bd734a2cfcb",
+      "sha256": "43c96a7dfd0bc81546312faa984deee2675983ea303cddaf5c0239dd00aecc9c",
+      "bytes": 16480
+    },
+    "godot/scripts/inventory_system.gd": {
+      "gitBlob": "80ee956cf15d3f986b257e40998ba09dde59f57d",
+      "sha256": "414d54288ee870060294bf1b48462f01e5f9fc0aebadfe0f6ce1ccb3dc4fb728",
+      "bytes": 16525
+    },
+    "godot/scripts/shore_foraging.gd": {
+      "gitBlob": "d93b604e20d7cceb91dae0e14d35d723cfd67b6d",
+      "sha256": "7655723280d57909c956c86a6e93b2bedba2a3c185fc08ce9c4b4b7675ce35b0",
+      "bytes": 23896
+    },
+    "godot/scripts/coastal_boat.gd": {
+      "gitBlob": "37400ade15b3026ec44f3f693613ed0a6a5d4709",
+      "sha256": "e86ba0ea4f96196db4fc936fea08a12c38b6d595f9585393ef225eb52552c818",
+      "bytes": 16456
+    },
+    "godot/scripts/reef_marine_g34b.gd": {
+      "gitBlob": "8b14f9e291c1bfc09b7d76f6569f41503b5415a9",
+      "sha256": "b01be716ff2b53b22a552e4cea1cd9a64d5688acdd4f9d6ba0d461cf750aba76",
+      "bytes": 11128
+    },
+    "godot/scripts/reef_g21_life.gd": {
+      "gitBlob": "d44070c271c2ea0387bb6836cbaeb6821d9bd577",
+      "sha256": "69c9d3a03d54bcb2ac7d02027e73544c2bb19475263378ad0155be463e570583",
+      "bytes": 52552
+    },
+    "godot/scripts/coast_world_stream.gd": {
+      "gitBlob": "36f63d06f39153c12e111154f28ea22fd4f08846",
+      "sha256": "6b2c323a5dd11c82cb766ace1ef7ff29002732469b401ee900466d8a697c989f",
+      "bytes": 32057
+    },
+    "godot/scripts/wreck_interior_g28.gd": {
+      "gitBlob": "9b6453142eaa639be56096d5fd21cd965161b1ef",
+      "sha256": "dd559c0bb58d0618af2164f6143b7f9ef000a4ad6b84f8bec324f5bc124c66c1",
+      "bytes": 39329
+    },
+    "godot/scripts/sea_art_a03.gd": {
+      "gitBlob": "d902ec73a37a3163e3c77ed40fbabf581d4bd0f1",
+      "sha256": "0dd5639f580da21cf6ad59264539fd26f452eca1fab5ec0dc4a709e1fbcf14c7",
+      "bytes": 34298
+    },
+    "godot/scripts/world_loader.gd": {
+      "gitBlob": "83b836bc5317d8f31f531fe624ead485ee219dce",
+      "sha256": "47cfc12aef52df6da076824cdb7618a6ed4203e231c8fe8a42245db4a2f97248",
+      "bytes": 87722
+    },
+    "godot/shaders/dive_mask_rim_g27.gdshader": {
+      "gitBlob": "50edbad3c53974e5edc9b5398ef84ae07f24391b",
+      "sha256": "dcc8e2c94ee73feff561cc3d84c0fc81f95e091d356077858c587f7a53866393",
+      "bytes": 1777
+    },
+    "godot/shaders/reef_bubble_g27.gdshader": {
+      "gitBlob": "455a3d7ddaecadea781dd49da8d711acc05a92ad",
+      "sha256": "92432856967866653dba9f0c25e93feb2e125592e4685667972d74143fcdbb87",
+      "bytes": 5277
+    },
+    "godot/assets/data/items_catalog.json": {
+      "gitBlob": "3b97efe4434d85ff7beb356a698143f6982c3978",
+      "sha256": "bcf9e418561e8a65f98aa9380427e7bdc8a1efe72be4c4a458662934a8f286eb",
+      "bytes": 11281
+    },
+    "godot/assets/data/worlds/cottage_a87_phase1.json": {
+      "gitBlob": "283b8e14972acf49291c16655802036f0ebf6ddf",
+      "sha256": "a3c8caaa28af0e8a42b35ccd051b86e99b1f081bae2de3ddaa85401f3b2037ed",
+      "bytes": 19521
+    },
+    "godot/assets/reef/reef-canyon-waters.json": {
+      "gitBlob": "5df25a320a5b124cb1ce0f21acbf8edf348cde95",
+      "sha256": "8987def4229bb0193d76ac1dd927dbf302c454e4c371ec3e74be73b4a63f2b3b",
+      "bytes": 3165
+    },
+    "godot/assets/reef/g21_provenance.json": {
+      "gitBlob": "010d0a767d17163aab4172309e59bd1286e06a55",
+      "sha256": "0696c760192f4b26f482ae9bb671cfb6e6c18be540836627adfc10510aa619ee",
+      "bytes": 3579
+    },
+    "godot/assets/reef/g34b/provenance.json": {
+      "gitBlob": "b12e65cd0d1f06d145e7e32e71089ba8bebec65e",
+      "sha256": "f84c3365ba92581d513edf7a38435b3de77ecc00caef01dfb8a440a0de4e5f58",
+      "bytes": 14693
+    },
+    "godot/assets/reef/g34b/abalone.glb": {
+      "gitBlob": "a728d346934ea5ac73d8289b69921ad0739f31a8",
+      "sha256": "6d487db8b2fa2ab74094f94026159ea5f236bdbef08348c5181df8ebef88662e",
+      "bytes": 266352
+    },
+    "godot/assets/reef/g34b/abalone-color.webp": {
+      "gitBlob": "231bba4ced0d1e2f046f0ecd6da9e0c0f68e4106",
+      "sha256": "18511a4932dd87a53b71e43029b6cb428fb77b32f09c12533b41da17074f85d7",
+      "bytes": 313788
+    },
+    "godot/assets/audio/scuba_breath_01.mp3": {
+      "gitBlob": "0dc0b880b03e4fc3fd83235ef170d175b36dda96",
+      "sha256": "e308a43e161fe41d63839c152c1dc743dfc971c8d83f6baed295b58d0a6c3a59",
+      "bytes": 29997
+    },
+    "godot/assets/audio/scuba_breath_02.mp3": {
+      "gitBlob": "35ca800e067359a71733b3111a9b735d68d2470f",
+      "sha256": "c900c3ee1eba29083f73ac696952e5a255fd2273e2ce493302c2618c396548a5",
+      "bytes": 34317
+    },
+    "godot/assets/audio/scuba_breath_03.mp3": {
+      "gitBlob": "19e4e983257aa9ae56be18ff8e24f3effc028ee6",
+      "sha256": "c1d9499fe1952b90ad8ccd2b5682721f1db95b37d7c038fcea6571cfd69c0e66",
+      "bytes": 32589
+    },
+    "godot/assets/audio/scuba_breath_04.mp3": {
+      "gitBlob": "494c0aa157d4a72c763538a7d0a1d1bcfed6037f",
+      "sha256": "9734c784f71b22f5319c108eddcdd390343f0a53e8547028f5c68bd7e7160361",
+      "bytes": 34605
+    }
+  },
+  "historicalFiles": {
+    "apps/blue-hour/studies/reef-canyon/SCUBA_AUDIO.json": {
+      "gitBlob": "73639d4ba7064d1fd86cef1dd752746cf4218176",
+      "sha256": "f180074c02996278d9fab82560d7d6c7786a4d1922627382aa33615b88a5fe8b",
+      "bytes": 1032
+    },
+    "apps/blue-hour/studies/reef-canyon/scuba-recording.ts": {
+      "gitBlob": "40a326710aa7d1583b977786b51235dd14ff56dc",
+      "sha256": "de62bd3d4b9680b5a5de9e51b93aabb3f2dca0e7fecd7b58455d1939120de833",
+      "bytes": 861443
+    },
+    "apps/blue-hour/studies/reef-canyon/dive-sound.ts": {
+      "gitBlob": "33fbb1c8c319c26f8d522f6b1173974f6342d4da",
+      "sha256": "1a74d2b9dd6ca4b926909bc8eb5f16e26837a9c04dafad297a943bcaaba171a3",
+      "bytes": 7926
+    },
+    "apps/blue-hour/studies/reef-canyon/surface-bubbles.ts": {
+      "gitBlob": "2e4f805eb0cfe4d55463bfa8c764c0322b48b3e8",
+      "sha256": "654916a026855c238d4c64a24ba83739331140300c2bdd73f8962f6e61cf07ce",
+      "bytes": 11744
+    },
+    "apps/blue-hour/studies/reef-canyon/catch-log.ts": {
+      "gitBlob": "564ca86c2f0fb28722ba3b1f7fb1aa5b946bd6e4",
+      "sha256": "759048d0951a5596d0baeae102c1cc0ace06e3acf2510b2ce22f2e4d943e601c",
+      "bytes": 15134
+    },
+    "apps/blue-hour/studies/reef-canyon/progression.ts": {
+      "gitBlob": "094e746082160f843e6a3d36fed17e8bb06d5f28",
+      "sha256": "8116fa27056ccdc9d3932b382dac73c57869d1e7dcb3fbc9b21ef1422593a20b",
+      "bytes": 2801
+    },
+    "apps/blue-hour/studies/reef-canyon/snorkel.ts": {
+      "gitBlob": "80d72e2e57e6229ab7684a6182355239f90f56ce",
+      "sha256": "891e8af4ac54973f3d8a2e2825040a81f06044fbc3138b169191a2d70db3d2a2",
+      "bytes": 13942
+    },
+    "apps/blue-hour/studies/reef-canyon/shallow-life.ts": {
+      "gitBlob": "9f7100af11edc5c46e55acbcd59298b17bf3085a",
+      "sha256": "f053559d5561b0c49802e43945af86fc2fcf5ade7e9f2c07459a571a55caa1a8",
+      "bytes": 29149
+    },
+    "apps/blue-hour/studies/reef-canyon/verify-catch-log.mjs": {
+      "gitBlob": "d13b3ee1de78008f5edb62a554442c05f7630a05",
+      "sha256": "f8c54fd6638a7cacc6b184c9c24a08cd810f74906087a994ce0651cccad1eeeb",
+      "bytes": 9655
+    }
+  },
+  "thirdPartyCandidates": {
+    "scuba-tank-rack": {
+      "bytes": 1131768,
+      "sha256": "394008b977f69d5efdf34d721c37a17f744cc6f8ca8a8e6f538c915a2e53b3f2",
+      "triangles": 12976,
+      "meshNodes": [
+        "scuba-tank-rack_body"
+      ],
+      "materials": [
+        "scuba-tank-rack_body_pbr"
+      ],
+      "textures": 3,
+      "page": "https://grab3d.com/models/props/scuba-tank-rack/",
+      "sourceURL": "https://grab3d.com/dl/scuba-tank-rack/scuba-tank-rack.glb",
+      "license": "CC0-1.0",
+      "aiDisclosure": "Procedural from Blender scripts with AI-assisted code, vendor-reported",
+      "productionImported": false
+    },
+    "dive-mask": {
+      "bytes": 17276,
+      "sha256": "d23c0439b3c732af4aeac381fda36efcb678cb44cac3e7cc3a25eb22452b8d5d",
+      "triangles": 584,
+      "meshNodes": [
+        "dive-mask-dark",
+        "dive-mask-glass"
+      ],
+      "materials": [
+        "dark",
+        "glass"
+      ],
+      "textures": 0,
+      "page": "https://3dassets.dev/assets/diving-and-underwater-salvage-dive-mask-ef65b794",
+      "sourceURL": "https://cdn.3dassets.dev/assets/28446/v1/model.glb",
+      "license": "CC0-1.0",
+      "aiDisclosure": "AI used, author disclosure says Claude Fable 5.1",
+      "productionImported": false
+    }
+  },
+  "assetPreview": "c0-gear-source-preview.jpg",
+  "assetPreviewScope": "Offline Blender Cycles renders of the two vendor originals",
+  "runtimeProbes": {
+    "porch-and-j": {
+      "file": "c0-porch-and-j.json.gz",
+      "sha256": "5b749fe0c1665b5f35921eecd9852618550cc46999264290abf27a1d0378d477",
+      "gameExit": 1,
+      "checks": {
+        "atLeastOneSupportedSpot": true,
+        "existingJournalOpenClose": false
+      }
+    },
+    "old-slot-validator": {
+      "file": "c0-old-slot-validator.json.gz",
+      "sha256": "fc617b98e6639780e9e31520647778b1162a395391875d1cf406c7a06b063d04",
+      "gameExit": 0,
+      "checks": {
+        "expectedOldReaderBehavior": true,
+        "fixtureReadOnly": true
+      }
+    }
+  },
+  "saveFingerprints": "c0-real-save-fingerprints.json",
+  "inheritedEvidence": [
+    "../te-g27/dev-verify-summary.json",
+    "../g34a/independent/index.json",
+    "../g34b/independent/index.json"
+  ]
+}

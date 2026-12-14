@@ -48,6 +48,7 @@ var top_bar_panel: PanelContainer
 var top_bar_label: Label
 
 signal journal_requested
+signal journal_closed
 var journal_panel: PanelContainer
 var inv_panel: PanelContainer
 var inv_res_label: Label
@@ -566,6 +567,10 @@ func toggle_journal(data: Dictionary) -> void:
 	close.pressed.connect(close_all_panels)
 	header.add_child(close)
 	page.add_child(HSeparator.new())
+	if data.has("species"):
+		_build_marine_journal(page, data, ink, sea, quiet)
+		panel_visibility_changed.emit(true)
+		return
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -592,10 +597,81 @@ func toggle_journal(data: Dictionary) -> void:
 	_entry(page, "兑换后仍保留记录。旧存档只计入有记录的采获。", TextRole.SUPPORT, quiet)
 	panel_visibility_changed.emit(true)
 
+func _build_marine_journal(page: VBoxContainer, data: Dictionary, ink: Color, sea: Color, quiet: Color) -> void:
+	var tabs := HBoxContainer.new()
+	page.add_child(tabs)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	page.add_child(scroll)
+	var group := ButtonGroup.new()
+	var scroll_values := [0, 0, 0]
+	var selection := [0]
+	var buttons: Array[Button] = []
+	for label in ["渔获记录", "海洋图鉴", "探索足迹"]:
+		var button := Button.new()
+		button.text = label
+		button.toggle_mode = true
+		button.button_group = group
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_style_btn(button)
+		tabs.add_child(button)
+		var tab := buttons.size()
+		buttons.append(button)
+		button.pressed.connect(func():
+			if tab == selection[0]:
+				return
+			scroll_values[selection[0]] = scroll.scroll_vertical
+			selection[0] = tab
+			_fill_marine_journal(scroll, data, tab, ink, sea, quiet)
+			scroll.set_deferred("scroll_vertical", scroll_values[tab])
+		)
+	buttons[0].button_pressed = true
+	buttons[0].grab_focus.call_deferred()
+	for i in buttons.size():
+		buttons[i].focus_neighbor_left = buttons[i].get_path_to(buttons[posmod(i - 1, buttons.size())])
+		buttons[i].focus_neighbor_right = buttons[i].get_path_to(buttons[(i + 1) % buttons.size()])
+	_fill_marine_journal(scroll, data, 0, ink, sea, quiet)
+
+
+func _fill_marine_journal(scroll: ScrollContainer, data: Dictionary, tab: int, ink: Color, sea: Color, quiet: Color) -> void:
+	for child in scroll.get_children():
+		scroll.remove_child(child)
+		child.queue_free()
+	var entries := VBoxContainer.new()
+	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	entries.add_theme_constant_override("separation", 10)
+	scroll.add_child(entries)
+	match tab:
+		0:
+			_entry(entries, "累计渔获  %d 件" % data.total, TextRole.BODY, sea)
+			if data.counts.is_empty():
+				_entry(entries, "还没有采获记录。", TextRole.BODY, quiet)
+			for item in data.counts:
+				var definition := inventory.get_def(item)
+				_entry(entries, "%s  累计 %d" % [definition.get("name", item), data.counts[item]], TextRole.BODY, ink)
+				_entry(entries, "当前背包 %d  ·  货仓 %d" % [inventory.get_count(item), int(data.cargo.get(item, 0))], TextRole.SUPPORT, quiet)
+			_entry(entries, "背包和货仓为当前数量。兑换后仍保留已记录的累计渔获。", TextRole.SUPPORT, quiet)
+		1:
+			for species in data.species:
+				var access := "可采集" if species.catchable else "纯观察"
+				var progress := "已观察" if species.seen else "未观察"
+				_entry(entries, species.label + "  ·  " + progress, TextRole.BODY, ink)
+				_entry(entries, access, TextRole.SUPPORT, quiet)
+		2:
+			_entry(entries, "沿途发现", TextRole.BODY, sea)
+			if data.sites.is_empty():
+				_entry(entries, "还没有地点记录。", TextRole.BODY, quiet)
+			for site in data.sites:
+				_entry(entries, site, TextRole.BODY, ink)
+				if site == data.get("transientClue", ""):
+					_entry(entries, "本次探索线索", TextRole.SUPPORT, quiet)
 func any_panel_open() -> bool:
 	return is_instance_valid(journal_panel) or (inv_panel != null and inv_panel.visible) or (shop_panel != null and shop_panel.visible) or (menu_panel != null and menu_panel.visible) or is_dialogue_open()
 
 func close_all_panels() -> void:
+	var closed_journal := is_instance_valid(journal_panel)
 	_clear_journal()
 	if is_dialogue_open():
 		dialogue_panel.hide()
@@ -604,6 +680,8 @@ func close_all_panels() -> void:
 	if shop_panel: shop_panel.visible = false
 	if menu_panel: menu_panel.visible = false
 	panel_visibility_changed.emit(false)
+	if closed_journal:
+		journal_closed.emit()
 
 func toggle_menu() -> void:
 	_clear_journal()

@@ -30,7 +30,7 @@ var stats: Dictionary = {
 	"reclaimsCompleted": 0,
 }
 
-func setup(home_life_enabled: bool = false) -> void:
+func setup(home_life_enabled: bool = false, dive_journal_enabled: bool = false) -> void:
 	var txt = FileAccess.get_file_as_string(CATALOG_PATH)
 	catalog = JSON.parse_string(txt)
 	assert(catalog is Dictionary and catalog.has("items"), "Invalid items_catalog.json")
@@ -38,12 +38,12 @@ func setup(home_life_enabled: bool = false) -> void:
 	grocery_offers = catalog.get("groceryOffers", [])
 	if home_life_enabled:
 		stats["homeDrinksUsed"] = 0
-	else:
-		items_def = items_def.duplicate()
-		for iid in items_def.keys():
-			if items_def[iid].get("feature") == "g31":
-				items_def.erase(iid)
-		grocery_offers = grocery_offers.filter(func(offer): return items_def.has(offer.reward_item_id))
+	items_def = items_def.duplicate()
+	for iid in items_def.keys():
+		var feature: String = items_def[iid].get("feature", "")
+		if (feature == "g31" and not home_life_enabled) or (feature == "g34c" and not dive_journal_enabled):
+			items_def.erase(iid)
+	grocery_offers = grocery_offers.filter(func(offer): return items_def.has(offer.reward_item_id))
 	forage_respawn_sec = float(catalog.get("forageRespawnSec", 180.0))
 
 func reset_new_game() -> void:
@@ -171,6 +171,8 @@ func update_renewable(node_id: String, recovery_seconds: float, away: bool) -> b
 		if not collected_forage.has(node_id):
 			return true
 		# A G07–G09 capture remains collected until a real simulation cycle has passed.
+		if renewable.size() >= 256:
+			return false
 		renewable[node_id] = {"generation":1,"nextAt":simulated_seconds + recovery_seconds,"available":false}
 	var record: Dictionary = renewable[node_id]
 	if away and not record.available and simulated_seconds >= float(record.nextAt):
@@ -183,6 +185,8 @@ func renewable_available(node_id: String) -> bool:
 func collect_renewable(node_id: String, item_id: String, recovery_seconds: float) -> Dictionary:
 	if not renewable_available(node_id):
 		return {"ok":false,"reason":"ALREADY_COLLECTED"}
+	if (not renewable.has(node_id) and renewable.size() >= 256) or int(renewable.get(node_id, {}).get("generation", 0)) >= 1000000000:
+		return {"ok": false, "reason": "RESOURCE_HISTORY_FULL"}
 	var grant := add_item(item_id)
 	if not grant.ok:
 		return grant

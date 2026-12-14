@@ -1,12 +1,21 @@
 {
-  "task": "TE-G34B",
-  "revision": "SECOND_INDEPENDENT_L2_QA_HANDOFF",
+  "task": "TE-G34C",
+  "revision": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
   "status": "PARTIAL",
-  "role": "independent-qa",
-  "productionGate": "HOLD",
+  "role": "development",
   "branch": "te-g31/home-life",
-  "sourceCommit": "934658a7b88eef051c148b4bb955d505d69dc79f",
-  "srcDiffLines": 0,
+  "sourceCommit": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+  "srcDiffLines": 658,
+  "priorLockedProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "baselineLocal": "5c56f95f0b1b2fe6cc435da8f33c7f94c084f370",
+  "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "baselinePublicSnapshot": "03f52ab7a2ce908d58d948633367652f310de04c",
+  "resume": "handoff/TE-G34C_RESUME.md",
+  "productionGate": "HOLD",
+  "qaLevel": "L3",
+  "qaStatus": "NOT_RUN",
+  "engineeringGate": "READY_FOR_REVIEW",
+  "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
     "9361c3c",
@@ -14,11 +23,6 @@
     "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
-  "priorLockedProductionSource": "039200119b52cfa404c1d746258063d44434f246",
-  "baselineLocal": "6afba315a8d2f8f4007b097adda942b86147ff47",
-  "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
-  "baselinePublicSnapshot": "f79ced15e8aa2c2f9a80838b1c15a5e81fdfac76",
-  "resume": "handoff/TE-G34B_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -3393,7 +3397,6 @@
       }
     }
   },
-  "productGate": "HOLD",
   "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
@@ -4344,5 +4347,113 @@
       "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
       "baselinePublicSnapshot": "47aaf429a5d3993623ff093651f42a113b49a2a7"
     }
+  },
+  "g34bApprovedCloseout": {
+    "stage": "APPROVED_PARTIAL",
+    "approval": "Lance requested G34-C start",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "qaStatus": "PARTIAL",
+    "habitatGate": "PARTIAL",
+    "ecologyGate": "PARTIAL",
+    "formalPerformance": "PASS_SCOPED",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "productionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+    "localIndependentHead": "5c56f95f0b1b2fe6cc435da8f33c7f94c084f370",
+    "publicIndependentSha": "03f52ab7a2ce908d58d948633367652f310de04c",
+    "originalIndependentReportPreserved": true
+  },
+  "g34cGateC0": {
+    "productionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+    "baselineLocal": "5c56f95f0b1b2fe6cc435da8f33c7f94c084f370",
+    "baselinePublic": "03f52ab7a2ce908d58d948633367652f310de04c",
+    "history": "72c124f6d396ff4caee53944c37db42bcc63d807",
+    "previousActiveHeader": {
+      "task": "TE-G34B",
+      "revision": "SECOND_INDEPENDENT_L2_QA_HANDOFF",
+      "status": "PARTIAL",
+      "role": "independent-qa",
+      "sourceCommit": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "priorLockedProductionSource": "039200119b52cfa404c1d746258063d44434f246",
+      "baselineLocal": "6afba315a8d2f8f4007b097adda942b86147ff47",
+      "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "baselinePublicSnapshot": "f79ced15e8aa2c2f9a80838b1c15a5e81fdfac76",
+      "resume": "handoff/TE-G34B_RESUME.md"
+    },
+    "evidence": "handoff/evidence/g34c/index.json",
+    "gates": {
+      "C0_GATE": "AUDITED_AWAITING_APPROVAL",
+      "INHERITANCE_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "CANDIDATES_REVIEWABLE",
+      "GEAR_GATE": "APPROVAL_PENDING",
+      "JOURNAL_GATE": "DESIGN_READY",
+      "ECONOMY_GATE": "APPROVAL_PENDING",
+      "SAVE_GATE": "APPROVAL_PENDING",
+      "DEV_GATE": "C0_APPROVAL_PENDING",
+      "QA_LEVEL": "L2_BASE_L3_REQUESTED",
+      "QA_STATUS": "NOT_RUN",
+      "ENGINEERING_GATE": "C0_APPROVAL_PENDING",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED_C0_ONLY",
+      "HANDOFF_GATE": "LOCAL_C0_APPROVAL_PACKET"
+    },
+    "qaRunCount": 0,
+    "supervisedReadOnlyProbeCount": 2,
+    "realSavePathsIdentical": 10,
+    "newFullWorktrees": 0,
+    "approvalItems": [
+      "gear source and bounded extraction; measured cottage porch candidate",
+      "reef_abalone: 2 shell value, 99 per stack, 90 simulation seconds + LAND >22m",
+      "C-slot and g34c marker, L3 compatibility; bounded persisted species observations or session-only"
+    ]
+  },
+  "g34cDevelopment": {
+    "stage": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
+    "sourceCommit": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+    "c0Approval": "APPROVED_WITH_CONSTRAINTS",
+    "qaLevel": "L3",
+    "qaStatus": "NOT_RUN",
+    "developmentStatus": "PARTIAL",
+    "gates": {
+      "inheritance": "PASS_SCOPED",
+      "asset": "PASS_SCOPED",
+      "gear": "PASS_SCOPED",
+      "journal": "PASS_SCOPED",
+      "economy": "PASS_SCOPED",
+      "save": "PASS_SCOPED",
+      "lifeLoop": "PARTIAL",
+      "performance": "FAIL_OUTER_SHORT",
+      "lifecycle": "PARTIAL",
+      "development": "PARTIAL",
+      "engineering": "READY_FOR_REVIEW",
+      "product": "HOLD",
+      "production": "HOLD",
+      "workspace": "PASS",
+      "runtime": "ATTESTED_SCOPED",
+      "handoff": "FIRST_FILTERED_DEVELOPMENT_SNAPSHOT"
+    },
+    "index": "handoff/evidence/g34c/development/index.json",
+    "approval": "handoff/evidence/g34c/C0-APPROVAL.md",
+    "assetProvenance": "handoff/evidence/g34c/development/asset-provenance.json",
+    "report": "handoff/evidence/g34c/development/REVIEW.md",
+    "sourceProof": "handoff/evidence/g34c/development/production-proof.json",
+    "saves": "handoff/evidence/g34c/development/real-save-fingerprints.json",
+    "newFullTrees": 0,
+    "realSavePaths": 12,
+    "frozenStoryChanged": false,
+    "defaultCandidate": false,
+    "outerDevelopmentOfficialP95Ms": [
+      25.053,
+      27.664
+    ],
+    "p95LimitMs": 23.012,
+    "notRun": [
+      "independent L3, formal continuous 30s for the C candidate",
+      "manual product audio/video signoff",
+      "Windows",
+      "long-duration thermal equivalence"
+    ]
   }
 }

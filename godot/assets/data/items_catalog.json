@@ -146,6 +146,20 @@
       "license": "CC BY 4.0 Tyler Jackson, see reef asset licenses",
       "version": "1.0.0"
     },
+    "reef_abalone": {
+      "item_id": "reef_abalone",
+      "type": "resource",
+      "icon": "🐚",
+      "name": "皱纹盘鲍",
+      "description": "可在海边杂货铺兑换。",
+      "stackMax": 99,
+      "shellValue": 2,
+      "placeable": false,
+      "assetId": "",
+      "feature": "g34c",
+      "license": "CC0-1.0 (ffish.asia / floraZia.com)",
+      "version": "1.0.0"
+    },
     "reef_crab": {
       "item_id": "reef_crab",
       "type": "resource",

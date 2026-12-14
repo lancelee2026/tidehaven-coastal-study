@@ -1,3 +1,13 @@
+# TE-G34C · 第一次许可过滤开发交接
+
+**C0_APPROVAL=APPROVED_WITH_CONSTRAINTS · DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+正式生产候选 `1e0019e7683d526d362ba7b2369095e458efe9b1`。实体装备、J 三页与焦点恢复、真实观察、盘鲍原生采集与精确兑换、独立 C 主备已有开发实证。近礁短窗通过，外海两次 P95 为 25.053／27.664 ms，超 23.012 ms 门限。连续生活循环部分验证，原泊位返港上岸未通过。十二个真实档路径前后指纹一致，冻结剧本未变。保留 G34-B 技术 APPROVED_PARTIAL、全部既有债务与发行阻断，等待研发总控外审。
+
+[RESUME](TE-G34C_RESUME.md) · [C0 批准](evidence/g34c/C0-APPROVAL.md) · [开发门禁](evidence/g34c/development/REVIEW.md) · [原始运行索引](evidence/g34c/development/index.json)
+
+---
+
 # TE-G34B · 独立 L2 QA 交接
 
 **QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

@@ -116,3 +116,7 @@ G34-A 独立 L2 点验通过受测工程范围。原泊位到残骸、三段可�
 G34-B 候选开发恢复宽吻海豚、深水座头鲸、铜带蝶鱼、观察型岩附盘鲍和泥蟹钻沙。外海/近礁短窗开发门槛通过，外海余量小，正式 30 秒定向 L2 待外审授权。盘鲍实采映射随 G34-C 审批，OP-12／ENV-ART、OP-13/14、OP-22 和 OP-25 原归属不变。[G34-B 交接](../handoff/TE-G34B_RESUME.md)
 
 G34-B 独立 L2 为 PARTIAL（外海/近礁正式 30 秒通过，真实外海与旧档兼容通过，蝶鱼局部净空及泥蟹再生覆盖留项）。工程 READY_FOR_REVIEW，产品与生产 HOLD。盘鲍实采与鲸鸣维持后续审批边界，等待总控最终外审。[独立证据](../handoff/evidence/g34b/independent/index.json)
+
+G34-B 已获 Lance 技术 APPROVED_PARTIAL 收口，工程 READY_TO_ADVANCE。既有独立 L2 QA／栖息地／生态仍 PARTIAL，两段正式水下性能 PASS_SCOPED；产品、生产保持 HOLD。G34-C 已启动 Gate C0，现役 N/Y、旧手记与采集链路继续使用，装备、三页手记、盘鲍与生活循环按获批契约推进。历史新海域和 OP-12 保持 OPEN。 [C0 审批单](../handoff/TE-G34C_RESUME.md)
+
+G34-C 获批按 PF2.0 L3 接入实体水肺、三页手记、皱纹盘鲍与独立 C 存档。开发首交接为 PARTIAL，外海短窗超线，连续生活循环待补，独立 L3 待总控外审后授权。产品与生产 HOLD。OP-12、OP-25、新海域和发行阻断继续保留。 [G34-C 开发交接](../handoff/TE-G34C_RESUME.md)

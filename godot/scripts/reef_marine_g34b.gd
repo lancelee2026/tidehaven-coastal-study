@@ -6,7 +6,9 @@ const OPTICS := preload("res://shaders/reef_marine_g34b.gdshader")
 const FOCUS := preload("res://assets/reef/wave-focus.webp")
 const OUTER := Vector2(94, 26)
 const REEF := Vector2(47, 11)
-const ABALONE_ROCKS := [Vector2(49,10), Vector2(50,12), Vector2(51,11)]
+# Fixed contacts surveyed against the original G34-B rock collision. The live
+# ray still verifies each attachment before a model or capture shape can mount.
+const ABALONE_ROCKS := [Vector3(49,-2.4453707,10), Vector3(50,-1.8135763,12), Vector3(51,-1.8243445,11)]
 const SWIM_BEAT := 4.35
 const SWIM_PACE := .145
 const SWIM_THRUST := .34
@@ -23,6 +25,8 @@ var _materials: Dictionary = {}
 var _requested: Dictionary = {}
 var _loaded: Dictionary = {}
 var _world
+var _foraging: ShoreForaging
+var _anchor_retry_at := 0.0
 var _reef
 var _stream
 var _time := 0.0
@@ -31,8 +35,9 @@ var _solar := -1.0
 var _sun := Vector3.ZERO
 
 
-func setup(world) -> void:
+func setup(world, foraging: ShoreForaging = null) -> void:
 	_world = world
+	_foraging = foraging
 	_reef = world.reef_water
 	_stream = _reef.g20_stream
 	for kind in ["dolphin","whale","butterfly","abalone"]:
@@ -132,40 +137,62 @@ func _spawn_group(zone: String) -> void:
 	else:
 		for i in 4:
 			_add_swimmer(group, "butterfly_%02d" % (i+1), "butterfly", .40 + .019 * i, i * 2.39, 4.9 + i * .21, .11)
-		if shells.is_empty():
+		if shells.is_empty() or is_instance_valid(_foraging):
 			_anchor_shells()
-		var shell_mesh := _asset("abalone")
-		if shell_mesh != null:
-			var mat := _material("abalone")
-			for attachment in shells:
-				var shell := MeshInstance3D.new()
-				shell.name = String(attachment.id)
-				shell.mesh = shell_mesh
-				shell.material_override = mat
-				shell.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-				shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				group.add_child(shell)
-				shell.transform = attachment.transform
+		_mount_missing_shells(group)
 	mount_usec[zone] = Time.get_ticks_usec() - t0
+
+
+func _mount_missing_shells(group: Node3D) -> void:
+	var shell_mesh := _asset("abalone")
+	if shell_mesh == null:
+		return
+	for attachment in shells:
+		if group.has_node(NodePath(attachment.id)):
+			continue
+		var shell := MeshInstance3D.new()
+		shell.name = String(attachment.id)
+		shell.mesh = shell_mesh
+		shell.material_override = _material("abalone")
+		shell.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		group.add_child(shell)
+		shell.transform = attachment.transform
+		if is_instance_valid(_foraging):
+			_foraging.mount_abalone(attachment.id, shell, attachment.contact, attachment.normal)
 
 
 func _anchor_shells() -> void:
 	var space := get_world_3d().direct_space_state
 	for i in ABALONE_ROCKS.size():
-		var p: Vector2 = ABALONE_ROCKS[i]
-		var bed: float = _stream.sample_world_height(p.x,p.y)
+		var id := _abalone_id(i)
+		if shells.any(func(attachment): return attachment.id == id):
+			continue
+		var p: Vector3 = ABALONE_ROCKS[i]
+		var bed: float = _stream.sample_world_height(p.x,p.z)
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(
-			Vector3(p.x, bed+2.8,p.y),Vector3(p.x,bed-.1,p.y),1|16))
+			Vector3(p.x,bed+2.8,p.z),Vector3(p.x,bed-.1,p.z),1|16))
 		if hit.is_empty() or not String(hit.collider.name).begins_with("dropoff_rim_center_Body"):
 			continue
 		var up: Vector3 = hit.normal.normalized()
 		var side := Vector3.FORWARD.cross(up).normalized()
-		shells.append({"id":"abalone_%02d" % (i+1),"rock":String(hit.collider.name),
+		shells.append({"id":id,"rock":String(hit.collider.name),
 			"contact":hit.position,"normal":up,
 			"transform":Transform3D(Basis(side, up, side.cross(up).normalized()),hit.position-up*.009)})
 
 
+func seed_abalone_renewal() -> void:
+	for i in ABALONE_ROCKS.size():
+		_foraging.track_abalone_renewal(_abalone_id(i), ABALONE_ROCKS[i])
+
+
+func _abalone_id(index: int) -> String:
+	return "abalone_%02d" % (index + 1)
+
+
 func _release(zone: String) -> void:
+	if zone == "reef" and is_instance_valid(_foraging):
+		_foraging.unmount_abalone()
 	var group: Node3D = _groups[zone]
 	for id in actors.keys():
 		if actors[id].node.get_parent() == group:
@@ -197,6 +224,10 @@ func update(delta: float, camera: Vector3, indoors: bool, submerged_mix: float) 
 		_update_sun()
 	_budget("outer",OUTER,camera,not indoors,48.0)
 	_budget("reef",REEF,camera,not indoors,28.0)
+	if is_instance_valid(_foraging) and _groups.has("reef") and shells.size() < ABALONE_ROCKS.size() and _time >= _anchor_retry_at:
+		_anchor_retry_at = _time + 1.0
+		_anchor_shells()
+		_mount_missing_shells(_groups.reef)
 	var probe := _time >= _next_rock_probe
 	if probe:
 		_next_rock_probe = _time + .09

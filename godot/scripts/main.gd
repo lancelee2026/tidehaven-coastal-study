@@ -27,6 +27,8 @@ const ResidentLife = preload("res://scripts/resident_life.gd")
 const G06VerifyRunnerScript = preload("res://scripts/g06_verify_runner.gd")
 const InventorySystemScript = preload("res://scripts/inventory_system.gd")
 const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
+const DiveJournalC := preload("res://scripts/dive_journal_g34c.gd")
+const DiveGearC := preload("res://scripts/dive_gear_g34c.gd")
 const LifeLoopUIScript = preload("res://scripts/life_loop_ui.gd")
 const CatCompanionScene = preload("res://scenes/CatCompanion.tscn")
 
@@ -60,6 +62,12 @@ var resident_schedule_enabled := false
 var town_story_enabled := false
 var g33b_enabled := false
 var g33b_import_path := ""
+var g34c_enabled := false
+var g34c_import_path := ""
+var _g34c_imported := false
+var marine_journal: RefCounted
+var dive_gear: Node3D
+var _journal_restore_capture := false
 var home_activity_open := false
 var placed_items_by_world: Dictionary = {} # Persists placed items cleanly across scene transitions
 var world_states: Dictionary = {} # Persists per-world cat, doors, hearth, seaWindow, fixtures across Cottage<->Grocery!
@@ -139,7 +147,6 @@ func _ready() -> void:
 	inventory = InventorySystemScript.new()
 	inventory.name = "InventorySystem"
 	add_child(inventory)
-	inventory.setup(home_life != null)
 
 	foraging = ShoreForagingScript.new()
 	foraging.name = "ShoreForaging"
@@ -246,6 +253,21 @@ func _ready() -> void:
 			if import_flag >= 0 and import_flag + 1 < args.size() and args[import_flag + 1].begins_with("/tmp/") and args[import_flag + 1] != session_path:
 				g33b_import_path = args[import_flag + 1]
 		r01_import_path = ""
+	g34c_enabled = g33b_enabled and worlds.g34b_marine_ecology_enabled and worlds.g34a_wreck_exploration_enabled \
+		and args.has("--g34c-dive-journal") and not args.has("--no-g34c-dive-journal")
+	if g34c_enabled:
+		marine_journal = DiveJournalC.new()
+		if session_path == DiveJournalC.B_SLOT:
+			g34c_import_path = session_path
+			session_path = DiveJournalC.SLOT
+		elif OS.is_debug_build() and OS.get_environment("TIDEHAVEN_THERM_STRICT") == "1":
+			var import_flag: int = args.find("--g34c-import-fixture")
+			var isolated_root := OS.get_environment("TIDEHAVEN_THERM_RUN_DIR")
+			if import_flag >= 0 and import_flag + 1 < args.size() and isolated_root.begins_with("/tmp/") \
+					and session_path == isolated_root.path_join("slot.json") \
+					and args[import_flag + 1] == isolated_root.path_join("b-source.json"):
+				g34c_import_path = args[import_flag + 1]
+	inventory.setup(home_life != null, g34c_enabled)
 	if worlds.g23_r01_enabled and session_path == SAVE_V2_PATH:
 		session_path = "user://tidehaven_g23_r01_candidate_save.json"
 		r01_import_path = "user://tidehaven_g23_candidate_save.json"
@@ -466,6 +488,9 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 	player.clear_bike_mode()
 	player.collision_mask = 1
 	worlds.clear_all()
+	dive_gear = null
+	if marine_journal != null:
+		marine_journal.reset_tracking()
 	current_world_def = {}
 
 	if world_name in ["cottage", "town"]:
@@ -484,7 +509,12 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 			worlds.g34b_marine = worlds.G34BMarine.new()
 			worlds.g34b_marine.name = "G34BMarineEcology"
 			worlds.add_child(worlds.g34b_marine)
-			worlds.g34b_marine.setup(worlds)
+			worlds.g34b_marine.setup(worlds, foraging if g34c_enabled else null)
+		if g34c_enabled:
+			dive_gear = DiveGearC.new()
+			worlds.add_child(dive_gear)
+			dive_gear.setup()
+			dive_gear.reflect(audio_env.scuba_gear_mode, worlds.dive_experience != null and worlds.dive_experience.mask_rim_enabled)
 		current_world_def = rec["def"]
 		var sp = current_world_def["spawnPose"]
 		var eye = sp["eye"]; var look = sp["look"]
@@ -525,6 +555,8 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 
 	if foraging != null:
 		foraging.mount_for_world(world_name, worlds.town)
+		if g34c_enabled and is_instance_valid(worlds.g34b_marine):
+			worlds.g34b_marine.seed_abalone_renewal()
 	residents.mount(worlds.town)
 
 	# Spawn reusable domestic cat companion in Cottage (or when cross-building verification is explicitly enabled)
@@ -598,6 +630,9 @@ func _process(delta: float) -> void:
 			worlds.sea_art_a03.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
 		if is_instance_valid(worlds.g34b_marine):
 			worlds.g34b_marine.update(delta, player.camera.global_position, indoors, water_mix)
+
+	if marine_journal != null and life_ui != null:
+		marine_journal.update(delta, self)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0
@@ -706,11 +741,25 @@ func dive_journal() -> Dictionary:
 				total += n
 		if worlds.wreck_interior != null and is_instance_valid(worlds.wreck_interior) and worlds.wreck_interior.clue_observed:
 			sites.append(worlds.wreck_interior.JOURNAL_NOTE)
+	if g34c_enabled:
+		for id in DiveJournalC.ABALONE_IDS:
+			if inventory.collected_forage.has(id):
+				var count := int(inventory.renewable.get(id, {}).get("generation", 1))
+				counts["reef_abalone"] = int(counts.get("reef_abalone", 0)) + count
+				total += count
 	return {"sites":sites, "counts":counts, "total":total}
 
 func _toggle_journal() -> void:
 	if life_ui != null and not life_ui.is_dialogue_open():
-		life_ui.toggle_journal(dive_journal())
+		var journal := dive_journal()
+		if marine_journal != null:
+			var boat = _coastal_boat()
+			journal.merge(marine_journal.pages(boat.cargo if is_instance_valid(boat) else {}))
+			if is_instance_valid(worlds.wreck_interior) and worlds.wreck_interior.clue_observed:
+				journal["transientClue"] = worlds.wreck_interior.JOURNAL_NOTE
+		if not is_instance_valid(life_ui.journal_panel):
+			_journal_restore_capture = player.mouse_captured
+		life_ui.toggle_journal(journal)
 
 func _setup_life_ui() -> void:
 	if life_ui != null and is_instance_valid(life_ui):
@@ -790,6 +839,11 @@ func _setup_life_ui() -> void:
 		if home_activity_open:
 			home_activity_open = false
 			_restore_home_activity_input.call_deferred()
+	)
+	life_ui.journal_closed.connect(func():
+		if _journal_restore_capture:
+			_restore_journal_capture.call_deferred()
+		_journal_restore_capture = false
 	)
 	life_ui.panel_visibility_changed.connect(func(any_open: bool):
 		residents.process_mode = Node.PROCESS_MODE_DISABLED if life_ui.is_pause_menu_open() else Node.PROCESS_MODE_INHERIT
@@ -903,6 +957,9 @@ func _update_contextual_crosshair_and_preview() -> void:
 		return
 	if player.water_mode != player.WaterMode.LAND:
 		life_ui.set_prompt(player.water_notice)
+		return
+	if is_instance_valid(dive_gear) and dive_gear.target(ray, foraging, space):
+		life_ui.set_prompt("[E] 放回水肺" if audio_env.scuba_gear_mode else "[E] 选用水肺")
 		return
 	var resident := residents.find_resident(ray["origin"], ray["dir"], space) if not residents.actors.is_empty() else ""
 	if resident != "":
@@ -1059,7 +1116,7 @@ const SAVE_V2_PATH := "user://tidehaven_save_v2.json"
 # never archived as damaged and never overwritten (G31 rule, extended to G32).
 const INCOMPATIBLE_TOWN_STORY_REASONS := ["INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]
 const INCOMPATIBLE_REASONS := ["INCOMPATIBLE_HOME_LIFE", "INCOMPATIBLE_RESIDENT_SCHEDULE",
-	"INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]
+	"INCOMPATIBLE_TOWN_STORY", "INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE", "INCOMPATIBLE_G34C", "INVALID_G34C_STATE"]
 const SUPPORTED_SCHEMAS := ["2.0.0", "2.1.0"]
 const VALID_WORLDS := ["cottage", "grocery", "cafe", "lab", "coexist", "town"]
 const VALID_WEATHERS := ["day", "overcast", "night"]
@@ -1075,9 +1132,16 @@ func _is_valid_vec3_arr(v: Variant) -> bool:
 			return false
 	return true
 
-func validate_save_payload(d: Variant, allow_v1_legacy: bool = false, importing_g33a := false) -> Dictionary:
+func validate_save_payload(d: Variant, allow_v1_legacy: bool = false, importing_g33a := false, importing_g34b := false) -> Dictionary:
 	if not (d is Dictionary):
 		return {"valid": false, "reason": "CORRUPTED_JSON_NOT_DICT"}
+	var c_owned := DiveJournalC.owns_payload(d)
+	if c_owned and (not g34c_enabled or importing_g34b):
+		return {"valid": false, "reason": "INCOMPATIBLE_G34C"}
+	if g34c_enabled and not importing_g34b:
+		if d.get("diveJournal") != DiveJournalC.MARKER or d.get("schemaVersion") != "2.1.0" \
+				or not DiveJournalC.valid_observations(d.get("diveObservationsV1")):
+			return {"valid": false, "reason": "INVALID_G34C_STATE"}
 	var resident_data: Variant = d.get("residentLife")
 	var has_town_story_tags := ResidentLife.has_town_story_tags(resident_data)
 	var marker: Variant = d.get("townStory")
@@ -1224,7 +1288,7 @@ func validate_save_payload(d: Variant, allow_v1_legacy: bool = false, importing_
 			return {"valid": false, "reason": "BOAT_RIDER_POSITION_MISMATCH"}
 	return {"valid": true, "schemaVersion": sv}
 
-func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false, importing_g33a := false) -> Dictionary:
+func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false, importing_g33a := false, importing_g34b := false) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "reason": "FILE_NOT_FOUND"}
 	var raw = FileAccess.get_file_as_string(path)
@@ -1233,7 +1297,7 @@ func _read_and_validate_save_file(path: String, allow_v1_legacy: bool = false, i
 	var parsed = JSON.parse_string(raw)
 	if parsed == null:
 		return {"ok": false, "reason": "CORRUPTED_JSON_PARSE_FAILED"}
-	var val = validate_save_payload(parsed, allow_v1_legacy, importing_g33a)
+	var val = validate_save_payload(parsed, allow_v1_legacy, importing_g33a, importing_g34b)
 	if not bool(val.get("valid", false)):
 		return {"ok": false, "reason": str(val.get("reason", "SCHEMA_INVALID"))}
 	return {"ok": true, "data": parsed, "raw": raw}
@@ -1280,7 +1344,14 @@ func _atomic_write_verified_json(dst_path: String, json_str: String, simulate_wr
 		return {"ok": false, "reason": "POST_COMMIT_VERIFY_FAILED:" + str(post_ver.get("reason", ""))}
 	return {"ok": true}
 
+func _restore_journal_capture() -> void:
+	if is_instance_valid(life_ui) and not life_ui.any_panel_open() and get_window().has_focus():
+		player.set_mouse_capture(true)
+
+
 func _incompatible_message(reason: String, backup: bool = false) -> String:
+	if reason in ["INCOMPATIBLE_G34C", "INVALID_G34C_STATE"]:
+		return "潜海手记存档版本或标记不兼容，主备档已保留"
 	if reason == "INCOMPATIBLE_TOWN_STORY":
 		return "此备份需要开启小镇故事候选" if backup else "此存档需要开启小镇故事候选，原档保留"
 	if reason in ["INVALID_TOWN_STORY_STATE", "INVALID_G33B_STATE"]:
@@ -1293,15 +1364,20 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	_capture_current_world_state()
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
+	if not _g34c_path_allowed(sess_path):
+		return {"saved": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
+	if g34c_enabled and not _slot_pair_exists(sess_path) and _slot_pair_exists(g34c_import_path) and not _g34c_imported:
+		return {"saved": false, "reason": "G34C_IMPORT_REQUIRED", "message": "请先用 F9 载入已有进度"}
 	var prev_check := _read_and_validate_save_file(sess_path)
 	var primary_reason := str(prev_check.get("reason", ""))
 	var backup_reason := str(_read_and_validate_save_file(bak_path).get("reason", "")) if FileAccess.file_exists(bak_path) else ""
 	# A valid older primary can coexist with a newer candidate backup. Preserve both.
-	var guarded_backup: bool = backup_reason in INCOMPATIBLE_TOWN_STORY_REASONS or (not prev_check.get("ok", false) and backup_reason in INCOMPATIBLE_REASONS)
+	var guarded_backup: bool = backup_reason in INCOMPATIBLE_TOWN_STORY_REASONS or backup_reason in ["INCOMPATIBLE_G34C", "INVALID_G34C_STATE"] \
+		or ((g34c_enabled or not prev_check.get("ok", false)) and backup_reason in INCOMPATIBLE_REASONS)
 	if primary_reason in INCOMPATIBLE_REASONS or guarded_backup:
 		var blocked: String = primary_reason if primary_reason in INCOMPATIBLE_REASONS else backup_reason
 		return {"saved": false, "path": sess_path, "reason": blocked, "message": _incompatible_message(blocked)}
-	if g33b_enabled and not prev_check.get("ok", false) and FileAccess.file_exists(sess_path) \
+	if g33b_enabled and not prev_check.get("ok", false) and (FileAccess.file_exists(sess_path) or (g34c_enabled and FileAccess.file_exists(bak_path))) \
 			and not _read_and_validate_save_file(bak_path).get("ok", false):
 		return {"saved": false, "path": sess_path, "reason": primary_reason, "message": "当前存档校验失败，原档保留"}
 	var cat_payload = cat_companion.serialize() if (cat_companion != null and is_instance_valid(cat_companion)) else (world_states.get("cottage", {}).get("cat", {}))
@@ -1364,20 +1440,26 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		payload["townLayout"] = WorldLoaderScript.TownScript.R01_SAVE_LAYOUT if worlds.g23_r01_enabled else "g23-v3"
 		if current_world != "town" and (r01_placed_items_pending or residents.r01_legacy_poses_pending):
 			payload["legacyR01TownState"] = true
+	if g34c_enabled:
+		payload["diveJournal"] = DiveJournalC.MARKER
+		payload["diveObservationsV1"] = marine_journal.observed.duplicate()
 	var pv = validate_save_payload(payload)
 	if not bool(pv.get("valid", false)):
 		return {"saved": false, "path": sess_path, "reason": "PAYLOAD_INVALID:" + str(pv.get("reason", "")), "message": "存档数据校验失败，未写入磁盘"}
 
 	# Preserve last verified good primary into .bak BEFORE replacing primary!
 	var backup_updated = false
-	if bool(prev_check.get("ok", false)):
+	if not g34c_enabled and bool(prev_check.get("ok", false)):
 		var bak_res = _atomic_write_verified_json(bak_path, str(prev_check["raw"]))
 		backup_updated = bool(bak_res.get("ok", false))
 
 	var json_str = JSON.stringify(payload, "  ") + "\n"
 	var sim_w = bool(opts.get("simulateWriteFail", false))
 	var sim_r = bool(opts.get("simulateRenameFail", false))
-	var wr = _atomic_write_verified_json(sess_path, json_str, sim_w, sim_r)
+	var wr := _write_g34c_pair(sess_path, prev_check, json_str, sim_w, sim_r) if g34c_enabled \
+		else _atomic_write_verified_json(sess_path, json_str, sim_w, sim_r)
+	if g34c_enabled:
+		backup_updated = wr.get("backupUpdated", false)
 	if not bool(wr.get("ok", false)):
 		var reason = str(wr.get("reason", "UNKNOWN_WRITE_ERROR"))
 		return {
@@ -1397,8 +1479,39 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"message": "已安全保存进度（含备份校验、背包、布置与猫咪状态）",
 	}
 
+func _slot_pair_exists(path: String) -> bool:
+	return not path.is_empty() and (FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"))
+
+
+func _g34c_path_allowed(path: String) -> bool:
+	if g34c_enabled:
+		return path == session_path
+	return path.get_file().trim_suffix(".bak") != DiveJournalC.SLOT.get_file()
+
+
+func _write_g34c_pair(path: String, previous: Dictionary, text: String, fail_write: bool, fail_rename: bool) -> Dictionary:
+	# Stage and validate both replacements before modifying either destination.
+	var pending_backup := ProjectSettings.globalize_path(path + ".g34c-previous")
+	var has_previous: bool = previous.get("ok", false)
+	if has_previous:
+		var staged_backup := _atomic_write_verified_json(pending_backup, previous.raw)
+		if not staged_backup.ok:
+			return staged_backup
+	var result := _atomic_write_verified_json(path, text, fail_write, fail_rename)
+	if result.ok and has_previous:
+		var backup := ProjectSettings.globalize_path(path + ".bak")
+		if DirAccess.rename_absolute(pending_backup, backup) != OK:
+			var restored := _atomic_write_verified_json(path, previous.raw)
+			result = {"ok": false, "reason": "BACKUP_ROTATION_FAILED" if restored.ok else "SAVE_ROLLBACK_FAILED"}
+		else:
+			result["backupUpdated"] = true
+	if FileAccess.file_exists(pending_backup):
+		DirAccess.remove_absolute(pending_backup)
+	return result
+
+
 func _has_session_save() -> bool:
-	return FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak") \
+	return _slot_pair_exists(g34c_import_path) or FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak") \
 		or (r01_import_path != "" and (FileAccess.file_exists(r01_import_path) or FileAccess.file_exists(r01_import_path + ".bak"))) \
 		or (g33b_import_path != "" and (FileAccess.file_exists(g33b_import_path) or FileAccess.file_exists(g33b_import_path + ".bak")))
 
@@ -1410,6 +1523,9 @@ func _apply_world_placements(world_name: String) -> void:
 	luminaires.apply_serialized_items(placed_items_by_world[world_name])
 
 func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
+	if marine_journal != null:
+		marine_journal.observed = d.get("diveObservationsV1", []).duplicate()
+		marine_journal.reset_tracking()
 	if home_life != null:
 		home_life.clear_edit()
 	var target_world = str(d.get("world", current_world))
@@ -1469,6 +1585,8 @@ func _apply_validated_save_dict(d: Dictionary) -> Dictionary:
 		residents.restore(resident_data, false, true)
 	if d.has("audio") and d["audio"] is Dictionary:
 		audio_env.apply_state_dict(d["audio"])
+		if is_instance_valid(dive_gear):
+			dive_gear.reflect(audio_env.scuba_gear_mode, worlds.dive_experience != null and worlds.dive_experience.mask_rim_enabled)
 	player.clear_boat_mode()
 	player.clear_bike_mode()
 	_restore_coastal_boat()
@@ -1512,7 +1630,25 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 	var sess_path = custom_path if custom_path != "" else session_path
 	var bak_path = sess_path + ".bak"
 	var migrated_v1 = false
-	if custom_path == "" and g33b_import_path != "" and not FileAccess.file_exists(sess_path) and not FileAccess.file_exists(bak_path):
+	if not _g34c_path_allowed(sess_path):
+		return {"loaded": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
+	if g34c_enabled:
+		if not _slot_pair_exists(sess_path) and _slot_pair_exists(g34c_import_path):
+			for from in [g34c_import_path, g34c_import_path + ".bak"]:
+				var candidate := _read_and_validate_save_file(from, false, false, true)
+				if candidate.get("ok", false):
+					_g34c_imported = true
+					var imported := _apply_validated_save_dict(candidate.data)
+					imported.merge({"loaded": true, "importedG34B": true, "state": candidate.data,
+						"message": "已载入原进度。下次保存将写入独立潜海手记存档。"}, true)
+					return imported
+			return {"loaded": false, "reason": "INVALID_G34B_IMPORT", "message": "原存档未通过校验，已保留"}
+		if FileAccess.file_exists(bak_path):
+			var paired_backup := _read_and_validate_save_file(bak_path)
+			var why: String = paired_backup.get("reason", "")
+			if why in INCOMPATIBLE_REASONS:
+				return {"loaded": false, "reason": why, "message": _incompatible_message(why, true)}
+	if custom_path == "" and not g34c_enabled and g33b_import_path != "" and not FileAccess.file_exists(sess_path) and not FileAccess.file_exists(bak_path):
 		for path in [g33b_import_path, g33b_import_path + ".bak"]:
 			var candidate := _read_and_validate_save_file(path, false, true)
 			if candidate.get("ok", false):
@@ -1657,6 +1793,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_journal()
 			return
 		if event.keycode == KEY_I or event.keycode == KEY_TAB:
+			if g34c_enabled and life_ui != null and is_instance_valid(life_ui.journal_panel):
+				return
 			if life_ui != null and not life_ui.is_dialogue_open():
 				_refresh_boat_cargo()
 				life_ui.toggle_inventory()
@@ -1747,7 +1885,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				var m_on = audio_env.toggle_mute()
 				if life_ui != null: life_ui.show_toast("音频已静音" if m_on else "音频已恢复")
 			KEY_N:
-				var scuba_on = audio_env.toggle_scuba_mode()
+				var scuba_on = _toggle_dive_mode()
 				if life_ui != null:
 					if worlds.g27_dive_experience_enabled:
 						life_ui.show_toast("水肺潜水模式：呼吸与气泡已开启（按 N 切回自由潜 · 按 Y 开关面镜边）" if scuba_on else "自由潜模式：安静自然潜游（按 N 开启水肺体验）")
@@ -1756,6 +1894,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Y:
 				if worlds.dive_experience != null and is_instance_valid(worlds.dive_experience):
 					var mask_on: bool = worlds.dive_experience.toggle_mask_rim()
+					if is_instance_valid(dive_gear):
+						dive_gear.reflect(audio_env.scuba_gear_mode, mask_on)
 					if life_ui != null:
 						life_ui.show_toast("潜水镜边框：开启（低遮挡）" if mask_on else "潜水镜边框：关闭")
 			KEY_MINUS:
@@ -1874,6 +2014,13 @@ func transfer_boat_resource(item: String, stow: bool, save_options: Dictionary =
 		return {"ok": false, "reason": "SAVE_FAILED", "message": "保存失败，背包和货仓均已恢复"}
 	return result
 
+func _toggle_dive_mode() -> bool:
+	var scuba: bool = audio_env.toggle_scuba_mode()
+	if is_instance_valid(dive_gear):
+		dive_gear.reflect(scuba, worlds.dive_experience != null and worlds.dive_experience.mask_rim_enabled)
+	return scuba
+
+
 func _action_contextual_interact() -> void:
 	var ray = player.get_aim_ray()
 	var space = get_world_3d().direct_space_state
@@ -1916,8 +2063,15 @@ func _action_contextual_interact() -> void:
 			var msg = "%s %s（当前总贝壳值: %d）" % [verb, str(fres["name"]), int(fres["totalShellValue"])]
 			_set_status(msg)
 			if life_ui != null: life_ui.show_toast(msg)
+		elif life_ui != null and fres.get("reason") in ["STACK_FULL", "RESOURCE_HISTORY_FULL"]:
+			life_ui.show_toast("该物品已达叠加上限" if fres.reason == "STACK_FULL" else "采集历史已满")
 		return
 	if player.water_mode != player.WaterMode.LAND:
+		return
+	if is_instance_valid(dive_gear) and dive_gear.target(ray, foraging, space):
+		var scuba := _toggle_dive_mode()
+		if life_ui != null:
+			life_ui.show_toast("已选用水肺" if scuba else "已放回水肺")
 		return
 	var resident := residents.find_resident(ray["origin"], ray["dir"], space) if not residents.actors.is_empty() else ""
 	if resident != "":

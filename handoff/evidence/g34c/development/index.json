@@ -1,0 +1,1150 @@
+{
+  "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+  "parentPublicQA": "03f52ab7a2ce908d58d948633367652f310de04c",
+  "runs": {
+    "after-sale-view-1": {
+      "files": {
+        "launcher": {
+          "file": "after-sale-view-1-launcher.txt.gz",
+          "originalSha256": "9e8d162eb9116a1bd97d6d99925198bdd828484f7b3db5f0327593ee974e8a35",
+          "sha256": "6a3084e001a4e98ea082694a5a83c2053edc3614122397f9f5892874acc86c89"
+        }
+      },
+      "source": null,
+      "processAttested": false,
+      "stop": null,
+      "gameExit": null,
+      "manifestErrors": null,
+      "checks": null,
+      "consoleSha256": "9e8d162eb9116a1bd97d6d99925198bdd828484f7b3db5f0327593ee974e8a35",
+      "importantConsoleLines": [],
+      "preflightRejected": true
+    },
+    "after-sale-view-2": {
+      "files": {
+        "run": {
+          "file": "after-sale-view-2-run.json.gz",
+          "originalSha256": "a4d6831e02b0611018e4d7257c0e41d45f383614f5777a3fc4255fae6c2dcd66",
+          "sha256": "e2d56580be7ae435595208fb049cc8cf68b42842b02d34e1ae8cef7b40bfe9bf"
+        },
+        "host": {
+          "file": "after-sale-view-2-host.json.gz",
+          "originalSha256": "cf553b7abf8c562b6c7e53edf66da5a41cbcde9807cc9dc7ee661e23753c5870",
+          "sha256": "02abe3bb70f99c565264d8c6b143f80e7481b53d72de7fff3489e10f323274fa"
+        },
+        "supervisor": {
+          "file": "after-sale-view-2-supervisor.json.gz",
+          "originalSha256": "e27bb8ea11afbc90afadf7161787bd8e474016fba1ec64b8c9bf9ec2da870191",
+          "sha256": "8aa020eb7fab0233c9bd96e6c003bd773f7628c5a5c7bba478bbc6b26d84ea22"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "anchorsForObservation": true,
+        "behindCameraDidNotUnlock": true,
+        "isolatedBackupStaged": true,
+        "loadedActualExchangeHistory": true,
+        "savedRealObservationWithSaleHistory": false,
+        "shellActualViewUnlock": false,
+        "shellObservationSaved": false
+      },
+      "consoleSha256": "d74ec12af91fe3f77992a6656e4246fcfb468fb29151992d7bc121c4b2127fba",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6141 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "coldrenewal-1": {
+      "files": {
+        "run": {
+          "file": "coldrenewal-1-run.json.gz",
+          "originalSha256": "5c7cf3873050f3bf48794f72465a8f5a33a67946ddaec7087a859d55b73fbe25",
+          "sha256": "12e82b11ba3e278b10c9abe1319e704259c789d6dee5da6ddd4157f42d3a1c85"
+        },
+        "host": {
+          "file": "coldrenewal-1-host.json.gz",
+          "originalSha256": "ffb0fc5f011442cd48a71b9974803eaa6c6f45f28959e0eb8608b6f90d74dff1",
+          "sha256": "2b78b0bd343850ebbf23be1d9e8f2d50f8211f939f100a92285b354355334cb9"
+        },
+        "supervisor": {
+          "file": "coldrenewal-1-supervisor.json.gz",
+          "originalSha256": "c325bc0c531133e40729ca9329d084d7801037b4fad272be4a0d8c5544580cd5",
+          "sha256": "8a30396f92690da5b96d42d152388ad279f2aa681254a6b41e8172a41717c8ba"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "coldInitiallyUnavailable": true,
+        "coldIsolatedLoaded": true,
+        "coldNoLiveShells": true,
+        "coldRenewedAshore": false
+      },
+      "consoleSha256": "c5f0007e758aa7aceac1e93a113c114ff411a1041e4a2d9f616254e1ebc41123",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6306 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "coldrenewal-2": {
+      "files": {
+        "run": {
+          "file": "coldrenewal-2-run.json.gz",
+          "originalSha256": "f528ae05b74d8c88302781497adf6d4598fd6f9bbedeaeed39e70554aa192c07",
+          "sha256": "fe18b1bef8c8f2be73dba15e42394541aad7e4fc1dbda0a8cf675b3083283589"
+        },
+        "host": {
+          "file": "coldrenewal-2-host.json.gz",
+          "originalSha256": "09abe3c4ed026908e0efdaaa9090de5219305b3bc241bf65dccd6bb778a852e5",
+          "sha256": "969be098c27b9eb0276362d9f726b3d29d7a235c47d7c394245dbd111019ce51"
+        },
+        "supervisor": {
+          "file": "coldrenewal-2-supervisor.json.gz",
+          "originalSha256": "666fe0e41b9cf3f447d0c622fb98e12dd24cff40763a0ed7bffc41b724a96346",
+          "sha256": "cf1186320fa5f25d766daacdc04e3de283552b6866fe9b9d1303af7c1fa8bf97"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "coldInitiallyUnavailable": true,
+        "coldIsolatedLoaded": true,
+        "coldNoLiveShells": true,
+        "coldRenewedAshore": true,
+        "coldSecondGenerationRecorded": true,
+        "coldThenSecondE": true
+      },
+      "consoleSha256": "b206888cd9858a525bd15e28a929cd5b169f38a508edefe05f7843f5d8b08d8d",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6239 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "crab-1": {
+      "files": {
+        "run": {
+          "file": "crab-1-run.json.gz",
+          "originalSha256": "d264125c4e7a0e02bd73e8a51b7305dbd5539ed84d6655a3de8594d59c2a2d0a",
+          "sha256": "7b84b3f6d8891d75ab6d74f091b885a2f2d9d90ae6b3c81ee83af29681bedcf7"
+        },
+        "host": {
+          "file": "crab-1-host.json.gz",
+          "originalSha256": "6110444409d85486f83f7a1448b034de3d435a1f950b3184ada8936446f1953d",
+          "sha256": "c55e3f9218300f57927e063c141f4f6156fae08734f6995432a32f132829093d"
+        },
+        "supervisor": {
+          "file": "crab-1-supervisor.json.gz",
+          "originalSha256": "561e51a142a16a1caf206d4a32f025a27796d85176df3fce5363f874b471f150",
+          "sha256": "39d17642e48b3614db6cd958b3a89730697e874d7fd34c7c232b8d8b1b18799f"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualCrabUnload": true,
+        "crabFirstCatch": true,
+        "crabRenewed": true,
+        "crabSecondCatch": true,
+        "crabTimeOnlyNoRenewal": true,
+        "earlyLandCannotRenew": false,
+        "hiddenBeforeRelease": true,
+        "nativeSurface": true,
+        "remountSameId": true,
+        "twoCrabStartles": true
+      },
+      "consoleSha256": "f1244da38c0583261b20143bf91f3fb1ecc7691c268c66345639049213541c5c",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6355 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "crab-2": {
+      "files": {
+        "run": {
+          "file": "crab-2-run.json.gz",
+          "originalSha256": "f2be345f84744c924be898839644f068cde8e7fef65644e0cabbdf1facd16925",
+          "sha256": "564bfdd03d6a610d5b0c09aebaadcfb7e77d7281f4cea358946a510551db320e"
+        },
+        "host": {
+          "file": "crab-2-host.json.gz",
+          "originalSha256": "dbd4ba9bddd960d021a45e830a6816980d5e345be6d36873891f1736cf91d286",
+          "sha256": "1d9e0861772089e2b3b0610b1912116dd324aed67fa28dde0b7521cc0f4080f0"
+        },
+        "supervisor": {
+          "file": "crab-2-supervisor.json.gz",
+          "originalSha256": "1394028c86c5502ea6378297f209f62da2336fb181b30365b7871401e636c573",
+          "sha256": "4723b6cc2f736c05fb31d30e52b0c348103db4952e2ff8e121237582ff795f98"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "actualCrabUnload": true,
+        "crabFirstCatch": true,
+        "crabRenewed": true,
+        "crabSecondCatch": true,
+        "crabTimeOnlyNoRenewal": true,
+        "earlyLandCannotRenew": true,
+        "hiddenBeforeRelease": true,
+        "nativeSurface": true,
+        "remountSameId": true,
+        "twoCrabStartles": true
+      },
+      "consoleSha256": "ef60b8b23972900d43f6583418d6130187fd3b715e02d04eab3f4c84cee2c9cc",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6294 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "gear-1": {
+      "files": {
+        "run": {
+          "file": "gear-1-run.json.gz",
+          "originalSha256": "ba0109161f5c46d5648b0f6d094e1f4f4d8b44da75bacc05d23bc45b33c49338",
+          "sha256": "2d4d5a397df81f4d083c2f6259365e94f9bb941cc29427c115eb720045d4caa0"
+        },
+        "host": {
+          "file": "gear-1-host.json.gz",
+          "originalSha256": "ea9fabd4bcc2b4472dcf88b0e22c856e1a43e85fd3ca5cf0f501e32addf6b15c",
+          "sha256": "4be8d0996723976c523f241aca9065d3e8a5613a7c2c8c819bee320019f6a614"
+        },
+        "supervisor": {
+          "file": "gear-1-supervisor.json.gz",
+          "originalSha256": "3c45affb2dde2a529b7bfb817c83e8a0fa651e1ca93701750b6069bee9cf4461",
+          "sha256": "2ae8586294fa42edb098293f152efdef62cd0da29d798200bd566029e2a619f1"
+        }
+      },
+      "source": "f00e596290a89a54ddadb693ecff687c138f5107",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "gearAim": true,
+        "journalOpened": true,
+        "keyboardTrail": true,
+        "mouseIndex": true,
+        "nativeEquip": true,
+        "nativeNOff": true,
+        "porchSupported": true,
+        "reachedScrollEnd": true,
+        "realGearMeshes": true,
+        "restoredMouse": true,
+        "worldControlRestored": true
+      },
+      "consoleSha256": "5a99af03cb725eb6a30145f165468c07b09f025b0ef4b4db5cde46f2efe0693d",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6295 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "gear720-1": {
+      "files": {
+        "run": {
+          "file": "gear720-1-run.json.gz",
+          "originalSha256": "8e9890bcb7455cf8955741d979ed4e8f9f832a6be0d295b7cd2c940edd8a3563",
+          "sha256": "14e9aa42f062bfb314756a9ae1a17c5d0e0bc508966ecfc3ac73f6d2e40f992c"
+        },
+        "host": {
+          "file": "gear720-1-host.json.gz",
+          "originalSha256": "e43c8060448e11b57bc2d5601d37f57b567a17a86820019f11630c84f9787f17",
+          "sha256": "f9385178d1bbf2246cdfd0d3714f6a90735308f7b1cc4bbec754f6d9748b4cc9"
+        },
+        "supervisor": {
+          "file": "gear720-1-supervisor.json.gz",
+          "originalSha256": "2c23c30b48cca0ee272c43192110d20b81b4af99b47dcd42390ab896ad84616c",
+          "sha256": "fd6a161fd039dae358c13c989206b9d7c0480b70d14002fe7fe0ab97c2b59da5"
+        }
+      },
+      "source": "f00e596290a89a54ddadb693ecff687c138f5107",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 2,
+      "manifestErrors": [
+        "INVALID_RESOLUTION:expected_1920x1080_got_[1280, 720]"
+      ],
+      "checks": {},
+      "consoleSha256": "dc5212cf4c6ca6ab5aa5305a16132d63a9898527ac701c5ed96ee1f14226c6eb",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5963 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[\"INVALID_RESOLUTION:expected_1920x1080_got_[1280, 720]\"],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "gear720-2": {
+      "files": {
+        "run": {
+          "file": "gear720-2-run.json.gz",
+          "originalSha256": "8f87ef56a5294b63fabde6fc11a46f2029206a861a482496f0c68fab9b3746ac",
+          "sha256": "c3c37d8287ae59bb896b4551c3c29ad63e96808c6ebd91c3f1e117143c1579d8"
+        },
+        "host": {
+          "file": "gear720-2-host.json.gz",
+          "originalSha256": "680465a8dd7a6c40461183fb4a49880bcb57239c4a6325d6b971b9ad33579502",
+          "sha256": "eb7b82ff425a593a8cfb060c027bf290b7f211d450a0ace43bc7f41c1ecd5f22"
+        },
+        "supervisor": {
+          "file": "gear720-2-supervisor.json.gz",
+          "originalSha256": "65b1bfb6e36fed716cde85977354e38b0e92379cf71bada6f4e55abc0c4a71a9",
+          "sha256": "6f1462eebc0322aa5908242ac290c3db0ae8b9ef354659c7a312ff97fef06a7d"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "gearAim": true,
+        "journalOpened": true,
+        "keyboardTrail": true,
+        "mouseIndex": true,
+        "nativeEquip": true,
+        "nativeNOff": true,
+        "porchSupported": true,
+        "reachedScrollEnd": true,
+        "realGearMeshes": true,
+        "restoredMouse": true,
+        "worldControlRestored": true
+      },
+      "consoleSha256": "6fdf00df26839950624b2ce6409c7a14b767f02c70aaa83a66024aae5fc3af1d",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6102 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "home-leg-1": {
+      "files": {
+        "run": {
+          "file": "home-leg-1-run.json.gz",
+          "originalSha256": "271b8bd71e23658ae4e103d4fb5d4a299d51d87e755a3fdf17859e3b171b6dc3",
+          "sha256": "ba0934cbd6accd35a9d2a50de825089d4c6b0c0e49f178894d29a3e49e045660"
+        },
+        "host": {
+          "file": "home-leg-1-host.json.gz",
+          "originalSha256": "db6d7310fb9785d84e67e63fbd0bbdb010218e460e0afe841de81f8e00051ee8",
+          "sha256": "a48d4675cfd8c82aef0393d5d832ec0c95d5616c1fb569fb86f5ba3bcb83d343"
+        },
+        "supervisor": {
+          "file": "home-leg-1-supervisor.json.gz",
+          "originalSha256": "1f66593439bd95816e02bd0578dd8522ea4a60df11b8f551b4d654e5a12f863b",
+          "sha256": "2c2717309ce0c20ba43e64f4b141692fe14b3050e4dfcc5febb63dfc248b1836"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "isolatedBackupStaged": true,
+        "postSaleNativeStart": true,
+        "returnHome": false
+      },
+      "consoleSha256": "5946c15d912d0966aa49b0ce98007a68dc5d6bf3274b28601e4d8d0432b0255f",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6373 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "market-1": {
+      "files": {
+        "run": {
+          "file": "market-1-run.json.gz",
+          "originalSha256": "614cc2922b4816214536cfd5f2992f7708a2a5ca15b4f4fc996291480354f372",
+          "sha256": "2cc3ef03eb9bcbb4f9c9e41d66437f97836c7882e018edbc2b5acfc35af399c2"
+        },
+        "host": {
+          "file": "market-1-host.json.gz",
+          "originalSha256": "c38fc11c1eac4b73a33f3bf4f9fc3b7b71a5b0e3e1d60816c4871a2c202439b2",
+          "sha256": "23896a0356680304da24be6ee118e851ed7bfa7f0dc020b777fca4e9e8db9b64"
+        },
+        "supervisor": {
+          "file": "market-1-supervisor.json.gz",
+          "originalSha256": "0ce4ed21dfe21f293903b68f994430cee4900552b3d3ccdfdb53e2a3893b641c",
+          "sha256": "d76bd734e8bbaf0786af177f30f9b61957a4d9001fb679dc07c62a10def9253d"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "actualHistoryOnlySaved": true,
+        "actualPriorCatchLoaded": true,
+        "cargoDockBoard": true,
+        "cargoUI": true,
+        "cargoWriteRollback": true,
+        "exactAbaloneExchange": true,
+        "exchangeGrantRollback": true,
+        "fullCargoReject": true,
+        "shopArrival": true,
+        "shopNative": true,
+        "stowActual": true
+      },
+      "consoleSha256": "090ccf89b5a9d684259b710a09106c719e3280c93ad511279c787a99261090f4",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6109 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "off-1": {
+      "files": {
+        "run": {
+          "file": "off-1-run.json.gz",
+          "originalSha256": "961e939c890252e060e48f3ed557898d547c6c58e8e870fbdff8f1236b08e480",
+          "sha256": "8639344306bc4c6ad3efd71ee858062a9a2adafb724972c8bcf558a14650a242"
+        },
+        "host": {
+          "file": "off-1-host.json.gz",
+          "originalSha256": "6fa317d23ad9985367a5034dbfc7c9d7efb4ebebccbaf4c768a3304f3306b5eb",
+          "sha256": "d535caa9072d13f5b33b07ce924788f9e1689cd25e7f0d27b728794651833540"
+        },
+        "supervisor": {
+          "file": "off-1-supervisor.json.gz",
+          "originalSha256": "5c14e778bf0ebb03fce768a42f8b0d2772958b7b953cb0878d17ed26e008778a",
+          "sha256": "7a1db9fbee358304b4fe9a7e117f69c4ea8440d293a8384145cceacdb9739cdd"
+        }
+      },
+      "source": "f00e596290a89a54ddadb693ecff687c138f5107",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "offProtected": true
+      },
+      "consoleSha256": "1e91cca87e48e828869bba69a95052391c19a9c17f8e908054afb85594a3adaf",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5689 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "off-2": {
+      "files": {
+        "run": {
+          "file": "off-2-run.json.gz",
+          "originalSha256": "6472d43c3db777c2101cbe3d592a22bb8296a36e26412b02528331659f202928",
+          "sha256": "253af1719d46e3f583919ae6f369096d09afc6d0aabeb92cf1967e51f7d7630f"
+        },
+        "host": {
+          "file": "off-2-host.json.gz",
+          "originalSha256": "b11aa7617038974584aab0da826f89a1c0558442d0033e46a25ace1715371824",
+          "sha256": "320a81b79f8d1ac87da11ecea919b5a6178d3e29f67d4e065abddfedcad67c5f"
+        },
+        "supervisor": {
+          "file": "off-2-supervisor.json.gz",
+          "originalSha256": "eb99fb1f81756e994fa783f0d264288cdb487dc4da8716417216bee7a2418534",
+          "sha256": "cf8fc00c1d61b06a40e7edfc45ccef9010f02aaac3a1f17fd8d7a5b4d74245cb"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "isolatedBackupStaged": true,
+        "offBackupProtected": true,
+        "offProtected": true
+      },
+      "consoleSha256": "0e6dfdc3dcf2517dc9a92f97c3b250aa74f764452c336fb1100a97c2ca65e305",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6160 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "off-3": {
+      "files": {
+        "run": {
+          "file": "off-3-run.json.gz",
+          "originalSha256": "fac0e940ba491dbfdf0cc575b6e5dc63a3dcb3091877452d7e167ce76de0bb3a",
+          "sha256": "0fb677836ea3b190eb3cabe5d65d3b165050064a3055bee8b205102431f99d28"
+        },
+        "host": {
+          "file": "off-3-host.json.gz",
+          "originalSha256": "09c312d38f4bf7e9b460f81ed789412e5d7bf9d404cca7b03b7b20993aa531ed",
+          "sha256": "fc593cde716dc1db1353806bfe713eac1ec7da9f7ce9694edc4d4800f612e117"
+        },
+        "supervisor": {
+          "file": "off-3-supervisor.json.gz",
+          "originalSha256": "ea2dc872598b2423c61f2c974afbea43e44c40e769643895490dea2c35e78aba",
+          "sha256": "fed5df4b0efee4cc2593825145db086df99eefc709a3b6af82eb6776447d6fb0"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "isolatedBackupStaged": true,
+        "offBackupProtected": true,
+        "offProtected": true
+      },
+      "consoleSha256": "0def449e7529ca3c98a54859cb640addfa2755cb033d9ffe89c23c6dcdceaf69",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5809 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "outer-1": {
+      "files": {
+        "run": {
+          "file": "outer-1-run.json.gz",
+          "originalSha256": "e2ba1e422b80ccd7c51815fae7f338e06e23ed80f5830334f42ee7930d404940",
+          "sha256": "e6cc0a1650a1b4af0a6fd15ed2434eb9ce0e0164f6daadf5b5ad7ae3dd3bd3a3"
+        },
+        "host": {
+          "file": "outer-1-host.json.gz",
+          "originalSha256": "4a6c6f54e1ab56b982dbd41534c7492ad8b12f4e98eda20789f71196cb5c7436",
+          "sha256": "ea400d539c374223a4f3c48c86cfa2a5276694fe33fcea3473b478857f2400de"
+        },
+        "supervisor": {
+          "file": "outer-1-supervisor.json.gz",
+          "originalSha256": "b728cd80a9c192d41be1d6b03f6c1953914dc72e2ba095ae2def4773f9cfef84",
+          "sha256": "612fed4bac872b07c803478ab103d23bca06450b2d77ab097f2ca89c492404db"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualBreaths": true,
+        "dived": true,
+        "nativeSurface": true,
+        "outerMounted": true,
+        "perfShortBudget": false,
+        "scubaOn": true,
+        "surfaceCleared": true,
+        "yIndependent": true
+      },
+      "consoleSha256": "216480dfb20b333f02501eb47deceb25cd251932a8ecd94247900eb1d48ca568",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6142 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "outer-2": {
+      "files": {
+        "run": {
+          "file": "outer-2-run.json.gz",
+          "originalSha256": "07c1a83bbb9166209f4be2381451f8765479f93aab170e4202907bddadfccb7a",
+          "sha256": "099dd77f38ab6a1c553cfd672a7ec84e63ef173276ccc5f4f1799ce5ddb160fc"
+        },
+        "host": {
+          "file": "outer-2-host.json.gz",
+          "originalSha256": "e58bcca084d4d227d713894bb198b9c425c985ad80ef52c28932a050e9f0c5c2",
+          "sha256": "2d88c1ea8865f2f431a8752c802b7259eb5215bf9db158c451c58f8d570137a0"
+        },
+        "supervisor": {
+          "file": "outer-2-supervisor.json.gz",
+          "originalSha256": "5c6c5d629c5e55575d3dd57b4585d35b97e37856d460a5d8a29479536293fb3c",
+          "sha256": "4b934fbf9a9d24c1a53a3ab6e2eb63b1c1635ba7e9c9a7c579d062fc8c035321"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualBreaths": true,
+        "dived": true,
+        "nativeSurface": true,
+        "outerMounted": true,
+        "perfShortBudget": false,
+        "scubaOn": true,
+        "surfaceCleared": true,
+        "yIndependent": true
+      },
+      "consoleSha256": "9fd8b33bbae54973fc2fd1b37fb2c1fb617e4250a16116125235fe465d6a4dec",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6058 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "outer-off-1": {
+      "files": {
+        "run": {
+          "file": "outer-off-1-run.json.gz",
+          "originalSha256": "3622fabd818c8bc5d50413c2fc93c2a27c130654491276e778f2d8a5010014e4",
+          "sha256": "0232bc5e99d1f77f0440e9204e34047c8fe9778a0bf6d6b07ec2097aebdb8790"
+        },
+        "host": {
+          "file": "outer-off-1-host.json.gz",
+          "originalSha256": "325098c010d83fad6bea16f1cb4187b4d7d59f290fe4eb34947d2a243dcbf2b4",
+          "sha256": "f604823457126e2b89fcac43fbdde6ba135a2efd6d14ad91f73aca8fcde120bd"
+        },
+        "supervisor": {
+          "file": "outer-off-1-supervisor.json.gz",
+          "originalSha256": "1bc5f129b95d41d8e6ff38567fe0acafa79a87d2206ba73e602fe392409e0d90",
+          "sha256": "523454cd532fa3deb0078814891b74efee479350321d55f1bf244e0330635c7f"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualBreaths": true,
+        "dived": true,
+        "nativeSurface": true,
+        "outerMounted": true,
+        "perfShortBudget": false,
+        "scubaOn": true,
+        "surfaceCleared": true,
+        "yIndependent": true
+      },
+      "consoleSha256": "a1fe19420869986feae8c24f5c4ae51ab441f2b6bdf5d840b45952316222e085",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6319 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "reef-1": {
+      "files": {
+        "run": {
+          "file": "reef-1-run.json.gz",
+          "originalSha256": "d574a6cebabc3e2b24546fdeb5ec4fd7b9c08694e20b0797ca0dd2181f826aa2",
+          "sha256": "754820b8ee57dde5714b27ac3878ad7cd8e2b0d47db3bd20c4b1304ac87def05"
+        },
+        "host": {
+          "file": "reef-1-host.json.gz",
+          "originalSha256": "2aba3bb37a93c084d60c1c5db43739dbe405140b7d5543edef6cf1a8237816d8",
+          "sha256": "895c57deb4b74f1b93d1428dab9ef52412e6e3c3ea8c123f6e5a3ec5d94b228d"
+        },
+        "supervisor": {
+          "file": "reef-1-supervisor.json.gz",
+          "originalSha256": "cf14737b5bf1ce009cb103981a525b301e10d54616391077883db9a6ce0891e5",
+          "sha256": "6fe05dd85cf4910b5492928f9fcf704197a81eb11ef03927d0370678b5dc6348"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualBreaths": true,
+        "anchors": true,
+        "dived": true,
+        "nativeAbalone": true,
+        "nativeFullStackReject": true,
+        "nativeSurface": true,
+        "observedInActualView": false,
+        "perfShortBudget": true,
+        "scubaOn": true,
+        "surfaceCleared": true,
+        "yIndependent": true
+      },
+      "consoleSha256": "59311cfabcdeac0326eb8f34f43a51ef803e555714568027afb1c4c130c6d462",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5988 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "reef-2": {
+      "files": {
+        "run": {
+          "file": "reef-2-run.json.gz",
+          "originalSha256": "9bbedad3ca46da751e2aaa1125f4e003a7818c2198b27d78e7de243ca4e183c3",
+          "sha256": "c56174c8c013883b2c49548c9bb5d5e0b70645f6e797ea8cbd36c544bfab3177"
+        },
+        "host": {
+          "file": "reef-2-host.json.gz",
+          "originalSha256": "dc759a6d9342ba49d1ef1e4712f2ef3710731dfb918b847f6b3158519d03e317",
+          "sha256": "8d54c755c9ceae13543ecfd6ae4a3be5ee609a04979f54fdf3ede4fb0de9d17f"
+        },
+        "supervisor": {
+          "file": "reef-2-supervisor.json.gz",
+          "originalSha256": "46813f06fd4a7f90ecfd0c79ab76b4f466787aed55da430f2d0c201345ff3023",
+          "sha256": "50f1305a1c520618ad434c6eb0410bac1af0611aac85ab350e7be83afa34e14c"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualBreaths": true,
+        "actualObservationSaved": false,
+        "anchors": true,
+        "dived": true,
+        "nativeAbalone": true,
+        "nativeFullStackReject": true,
+        "nativeSurface": true,
+        "observedInActualView": false,
+        "perfShortBudget": true,
+        "scubaOn": true,
+        "surfaceCleared": true,
+        "yIndependent": true
+      },
+      "consoleSha256": "94acdcc62d1dcdcc16f226c853e6a57abc1a51edac0cef73ece43efdee6114d7",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6116 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "renewal-1": {
+      "files": {
+        "run": {
+          "file": "renewal-1-run.json.gz",
+          "originalSha256": "e337382915d3714c401f2dec1be321be755e8612253a4189001cda3f5edfcced",
+          "sha256": "ec903b63c01eada89c8ab6f37e6d06d6f3a941ff1dbb524ebdd8d119b46414cd"
+        },
+        "host": {
+          "file": "renewal-1-host.json.gz",
+          "originalSha256": "abb141932d5517a3cb3a025fa9ad483035375360a7c38de9ebc9a17a9fec8385",
+          "sha256": "6be16bfaf52781a35522915d8faf79d95079a977681ec93101864c6fe2669be8"
+        },
+        "supervisor": {
+          "file": "renewal-1-supervisor.json.gz",
+          "originalSha256": "8f799b3587c8b323ad023ad8c8f0c19f0f036fa8a929744158d4e60c71153f0d",
+          "sha256": "027d92a42274acd7b89bd13a889fb981785ce441efbe0f630512b0a9d64556bf"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualCountAndGeneration": false,
+        "firstGeneration": true,
+        "landedAndReactivated": true,
+        "nativeSurface": true,
+        "releasedAndUnavailable": true,
+        "remountNoDuplicate": true,
+        "secondGeneration": false,
+        "timeOnlyCannotRenew": true
+      },
+      "consoleSha256": "8477113de2dae0cea1ebcc00aa7dff436fa24667aa82b0b8e509987b83a098a5",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6146 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "renewal-2": {
+      "files": {
+        "run": {
+          "file": "renewal-2-run.json.gz",
+          "originalSha256": "6df3dea92beb8d4acf665d4aaf727eb1e5a79ddb48a151acc66172f23b699b27",
+          "sha256": "2fb5858583a8cd262d96b096ee6d19f7caffa4f5904bc25968e612a39f286ffc"
+        },
+        "host": {
+          "file": "renewal-2-host.json.gz",
+          "originalSha256": "f5ada800f88e0a15afa6915838abb164f7eea490f37f5a68719ccd526683bd94",
+          "sha256": "751d1ae46d153f32bf86753d724b7fcf7bcef44777de3be5bca2d0f5225a34a0"
+        },
+        "supervisor": {
+          "file": "renewal-2-supervisor.json.gz",
+          "originalSha256": "f2ffde6ec52cee02d0fe1c55527359bca1cecf3e3ada6493c1c33ccd22d08d94",
+          "sha256": "bcabd42e21f1f1f67a0c5b5c858ca34d7742360ea7f8a2898f8d461c5f2737ba"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "firstGeneration": true,
+        "landedAndReactivated": false,
+        "nativeSurface": true,
+        "releasedAndUnavailable": true,
+        "remountNoDuplicate": true,
+        "timeOnlyCannotRenew": true
+      },
+      "consoleSha256": "1113759d962c331e8aa5eaef9806954e190e590e596a317a4b5ac04c00518c27",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6096 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "replay-1": {
+      "files": {
+        "run": {
+          "file": "replay-1-run.json.gz",
+          "originalSha256": "c4b4c232be79af3a916e696b18a1d44d31922a7404f6888f2164e1b0c801ca0a",
+          "sha256": "dda2c7f403b41d646521421b1c5ff1a5ff61f75c1d63259f7ffb70774720c594"
+        },
+        "host": {
+          "file": "replay-1-host.json.gz",
+          "originalSha256": "e4f477ea0812534383100534c256bd0026db3b3e5feaa1be3920955fafd28b69",
+          "sha256": "818fee451aafad60b80abd75d7cdafa2503ff1cc4fe2941c4da19be391039fb3"
+        },
+        "supervisor": {
+          "file": "replay-1-supervisor.json.gz",
+          "originalSha256": "fc050e0a053bffedfc94f24e1b3e3f958d239e15d6e5d55aee6036f0b6c12a44",
+          "sha256": "0249461f97aa762eca09f55449a229177042cd7bd84ef9cdce0befb84110f682"
+        }
+      },
+      "source": "f00e596290a89a54ddadb693ecff687c138f5107",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "crossProcess": true
+      },
+      "consoleSha256": "94ee8dbe6814664a881e17fbb6250b729289304c4c997ffffea4a567a1659c22",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5739 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "replay-2": {
+      "files": {
+        "run": {
+          "file": "replay-2-run.json.gz",
+          "originalSha256": "8893c259e7a54b0c3a3a922e8556722cad0887381a2f2685706b8a4a91f876ff",
+          "sha256": "7e96d00cd3a001ab2576ac0e52b5616246452cfcbba3bb6da85237f8929f7ce5"
+        },
+        "host": {
+          "file": "replay-2-host.json.gz",
+          "originalSha256": "2053bae4754658826cb640abda4e1b3801766c8133474fde376a7ad476cc3f6b",
+          "sha256": "1499bc0d22cf9d4a915464ce547358180e5bda93c18b0c39b212aee9f2791f77"
+        },
+        "supervisor": {
+          "file": "replay-2-supervisor.json.gz",
+          "originalSha256": "f08658d40a49eaf716b5d0bad27c268ea76b1f6e0b1c63c12f5e63260d283830",
+          "sha256": "ef2b355f23d9d0c0535de8ccf3bb093128ff95ebbcd64e5a2a7aac08661432af"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "crossProcess": true,
+        "isolatedBackupStaged": true
+      },
+      "consoleSha256": "8661ba865937dc7e4fa0aa35be2be2f857b4840f83b9fa7b9117434b6c3e749f",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6212 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "replay-3": {
+      "files": {
+        "run": {
+          "file": "replay-3-run.json.gz",
+          "originalSha256": "c402153888950f609c4e4a3269f481b13b938d4876f9d1c4af9dc6376092b46e",
+          "sha256": "3cc29a0df543f9e4ec15a029103d29aeac6837c438cfa0ef8626275ad9a61b9f"
+        },
+        "host": {
+          "file": "replay-3-host.json.gz",
+          "originalSha256": "01bc1435b82fae79b5696c8f14cf902815746e5a13f88cc2699f6df5a5e7b822",
+          "sha256": "d1eb4c79388d19f8c6782699c944f757bd6f646bd862dd43e3f33d9836f3bb98"
+        },
+        "supervisor": {
+          "file": "replay-3-supervisor.json.gz",
+          "originalSha256": "1445e01a536a0e0a0d72fef6a777d23ceecd533cebcfd3b5b27064f5556cc41c",
+          "sha256": "8a01f6c5f9d22a1aff1155345cb20c51b5ec9c0223bc6c9716218634829a03d0"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "crossProcess": true,
+        "isolatedBackupStaged": true
+      },
+      "consoleSha256": "c127415fc361dcaca6052cc3d07d52c43213e8740ef69732cc180a3df285a1ff",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6193 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "save-1": {
+      "files": {
+        "run": {
+          "file": "save-1-run.json.gz",
+          "originalSha256": "b5b36cbd34ace54a09373766cdd6ff50b44ec59a81fd23f0caa411fa44712339",
+          "sha256": "545bffac3091dfd41fb2f85949d7e7851e4fecce0f53d179d108e9fbcdadeec4"
+        },
+        "host": {
+          "file": "save-1-host.json.gz",
+          "originalSha256": "d24ba88f00385d44027c04a5683b600b0d8b43f5b62d6878086408d2a7715400",
+          "sha256": "1ca8476ee6e831e371a689c76ba2baf66c641c18b77245241087f71feab1eaae"
+        },
+        "supervisor": {
+          "file": "save-1-supervisor.json.gz",
+          "originalSha256": "9fac8cbcbb3b9d172f501c24d190836f9c0b6276f65cfd32c738e8489e69dc41",
+          "sha256": "7f2b41f6a79528898a019704a36faf6d2aa7ba69b3bcf6cf026c9e2929e9bcea"
+        }
+      },
+      "source": "f00e596290a89a54ddadb693ecff687c138f5107",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "bNeverOverwritten": true,
+        "corruptBackupReadOnly": true,
+        "importedBReadOnly": true,
+        "mixedPairPreserved": true,
+        "nativeF5": true,
+        "oldState": true,
+        "renameFailureProtects": true,
+        "repairAfterRecovery": true,
+        "richBFixture": true,
+        "strictFields": true
+      },
+      "consoleSha256": "00cba782a1baec6fee0d8507276ccb9f6abf4d6918562a63a29943dbc6c32226",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5943 gpu=Apple M4 (Apple9)",
+        "ERROR: Parse JSON failed. Error at line 0: Expected key",
+        "ERROR: Parse JSON failed. Error at line 0: Expected key",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "sea-loop-1": {
+      "files": {
+        "run": {
+          "file": "sea-loop-1-run.json.gz",
+          "originalSha256": "8f66a51f547f9e5764304dea591afdd5a7284f2306410154776c485bfcdb1f31",
+          "sha256": "1b095b58753f51d75f27eb117390a2fcabd6c98ad639a1b25e146b850af47de4"
+        },
+        "host": {
+          "file": "sea-loop-1-host.json.gz",
+          "originalSha256": "602472f0840b5e889b36304a4ef495930c8a8a33ada4459cf70a9c8b652c2da9",
+          "sha256": "6340c340e6d2139f11e187e82df85c95cdecb1d22f28a5e18770cce7d0fbaf97"
+        },
+        "supervisor": {
+          "file": "sea-loop-1-supervisor.json.gz",
+          "originalSha256": "2ccd8bcacf01d22365fe3d8805873f2af65c568d50e11d476d33b9ad2dbd3f7d",
+          "sha256": "e694cbb1f8fcad7457fed5a0dc4de314ed1aaa659ecbeec0af66897dccf27962"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "cargoUI": true,
+        "cargoWriteRollback": true,
+        "dockedAtBerth": false,
+        "fullCargoReject": true,
+        "loopHarvest": true,
+        "loopJournal": true,
+        "nativeFreeDive": true,
+        "nativeSurface": true,
+        "nativeWaterGear": true,
+        "observedRealWhaleAndDolphins": true,
+        "outerBoating": true,
+        "sailedToReef": true,
+        "sameOuterHull": true,
+        "sameReefHull": true,
+        "stowActual": true,
+        "walkedOriginalBerth": true
+      },
+      "consoleSha256": "ad253a2edfd84b6765fd9e59efb9c8d4e381436a5b4f2a1c00f2ecbb233f3334",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=5970 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "shellview-1": {
+      "files": {
+        "run": {
+          "file": "shellview-1-run.json.gz",
+          "originalSha256": "7077529abdeb39f248226df8058e8cf3f6fa4669585cbd187d0bdb01d3ed87dc",
+          "sha256": "b87cd103180fc78044c2188975af1dcb84665ef1eade95ebd99aebc9a1262c8a"
+        },
+        "host": {
+          "file": "shellview-1-host.json.gz",
+          "originalSha256": "a3eaa716c9d94d1571414443aef08336bc2c0733860bd4010bab38e484fa19fb",
+          "sha256": "3ec38b2b4febcdb53992ee6e00f7d34032e6bcce46f2d06134d776cae9269f4e"
+        },
+        "supervisor": {
+          "file": "shellview-1-supervisor.json.gz",
+          "originalSha256": "64fd72d10cc4ed5e235cd2eab93e06586faa285894047b9bc98d062da29efae6",
+          "sha256": "8ed8f8c049e3ee19c05a425fbf5e44eedd249336515d957b410a926f7b969dd2"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "anchorsForObservation": true,
+        "behindCameraDidNotUnlock": true,
+        "shellActualViewUnlock": true,
+        "shellObservationSaved": true
+      },
+      "consoleSha256": "60fd2f4d902e32824b751496b520a802e1f1a5af509ec5709bbfcca37c64a82a",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6034 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "voyage-1": {
+      "files": {
+        "run": {
+          "file": "voyage-1-run.json.gz",
+          "originalSha256": "5c07229193a1b6a81840913cb532219fab1914dfdd56c2ad105d45fe06c37968",
+          "sha256": "189568fea5512ce2dafa9661bc96055b108017183af3e3d0a357b2997ec15ce4"
+        },
+        "host": {
+          "file": "voyage-1-host.json.gz",
+          "originalSha256": "7218bae6265fa885270a5252467a884b1c34c4d7baf0cf375ea0b20879986f24",
+          "sha256": "35fb14e3287ae0f7d18409cc2794a4a2a9508aa612df84ce5b530d5a4cefe209"
+        },
+        "supervisor": {
+          "file": "voyage-1-supervisor.json.gz",
+          "originalSha256": "2c207fedbba04ce584a47f621a79555ea039c57a8534c9550767d865b55d8a02",
+          "sha256": "15ac2a42d5e788e6eac1b06994026871c572b005ab1ba790963d46d59e1d0db8"
+        }
+      },
+      "source": "1b26cc87e0c3b81820120fbd1617fb2d9a3eae16",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualHomeGear": true,
+        "homeExit": true,
+        "walkedOriginalBerth": false
+      },
+      "consoleSha256": "6a0414ef944f3e95a1deb067bac75c8478bf4169ecb5fada1455d5e286388cc2",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6118 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    },
+    "voyage-2": {
+      "files": {
+        "run": {
+          "file": "voyage-2-run.json.gz",
+          "originalSha256": "7745bc9d9409c289da47109a17a3056582f0d3c6c5d7a331612a7e9d7483e840",
+          "sha256": "87ee4f4e31eb14dbb05ffb25b177de25071df8c51a8416ef1884e53491cafb6b"
+        },
+        "host": {
+          "file": "voyage-2-host.json.gz",
+          "originalSha256": "7ecf738d9b03b594443e2259918899b11b1b79e957e47daa73950cbb46ff8d4b",
+          "sha256": "87699b7ba5092fe75ebb93df0c3b4d3783367d3297cecf3dfc33ad9c71aad4d0"
+        },
+        "supervisor": {
+          "file": "voyage-2-supervisor.json.gz",
+          "originalSha256": "2a6633ba0b32e9ab6a10b79d4a127addd140089b37c037188582b3cf8b5d97ff",
+          "sha256": "1a0ba7c2ea1e48f3fe9f5f3e9f9836ec40bc0deeb3436c8b64c29500dafd6b4d"
+        }
+      },
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "processAttested": true,
+      "stop": null,
+      "gameExit": 1,
+      "manifestErrors": [],
+      "checks": {
+        "actualHomeGear": true,
+        "homeExit": true,
+        "walkedOriginalBerth": false
+      },
+      "consoleSha256": "abe0946c9559729a41ec531c8b7216c3ed3cec91538ee674b567b50700358631",
+      "importantConsoleLines": [
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6316 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34c_development\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}",
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ]
+    }
+  },
+  "screenshots": {
+    "02-journal-index": {
+      "file": "02-journal-index.jpg",
+      "camera": "player.camera",
+      "run": "gear720-2",
+      "originalSha256": "64b116fef8382c2e6a15a47936be04f97fe78236ed484ee7569f72964fa006bc",
+      "publishedSha256": "c1927b768dc3162211cd65920d1f07aa6a4f5c50e0e20d8ab342949a5d514c97"
+    },
+    "01-porch-gear": {
+      "file": "01-porch-gear.jpg",
+      "camera": "player.camera",
+      "run": "gear-1",
+      "originalSha256": "a0465f598e9f5685a003f3d949deb41c10fe809621ca67f841323b10898f24b8",
+      "publishedSha256": "e2ae0e26b5bfd82d53d4b2cd753fd0c2a3d24dc4c11e4fa9950b8d960da41673"
+    },
+    "05-actual-exchange": {
+      "file": "05-actual-exchange.jpg",
+      "camera": "player.camera",
+      "run": "market-1",
+      "originalSha256": "29b1fd84fc9de209dd61966228ba3868d0a121ad8c8309342e4a8a0f6077a176",
+      "publishedSha256": "bdf00ccdf99503db0de615b22a0456afcbc2599cda24bbe7c3adf7392a9208b1"
+    },
+    "03-outer-gear-whale": {
+      "file": "03-outer-gear-whale.jpg",
+      "camera": "player.camera",
+      "run": "outer-2",
+      "originalSha256": "cbc10901cb5927590f4077692c369980d5734c7853654296374b07e6c29026e1",
+      "publishedSha256": "26e5bedc678292954217c1aa0026d4ee00e3f241c6c39fbcc4e358f84409de34"
+    },
+    "04-abalone-before": {
+      "file": "04-abalone-before.jpg",
+      "camera": "player.camera",
+      "run": "reef-2",
+      "originalSha256": "f2b4cee1aeecb5766d240adb4289f687f21cc748075ed550cf438763e246a07d",
+      "publishedSha256": "c7d2af2a43767e1b0ac40a2f0b364cf79c53b8aa86de23687f87cd32489e9209"
+    }
+  },
+  "performance": "performance.json",
+  "realSaves": "real-save-fingerprints.json",
+  "productionProof": "production-proof.json",
+  "report": "REVIEW.md",
+  "assetProvenance": "asset-provenance.json",
+  "workspace": "workspace.json",
+  "postSaleMatrix": "post-sale-matrix.json",
+  "scope": "Development self-test, not independent L3 QA."
+}

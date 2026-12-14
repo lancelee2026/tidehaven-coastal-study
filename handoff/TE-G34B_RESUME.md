@@ -111,3 +111,7 @@ bash tools/godot/g34b/run_independent.sh "$D" outer
 [独立索引：原始逐帧与行为、宿主/监督、失败及玩家相机](evidence/g34b/independent/index.json)
 
 WSL1.0 开工根目录 14,308,356 KiB，交接前 14,316,564 KiB，可用 47,600,000 KiB。共享对象库 HS09-T01.6/.git，现有公开树 .hs09-github-snapshot。两树开工干净，新增完整工作树 0。
+
+## Lance 裁决 · 2026-12-14
+
+G34-B 技术 APPROVED_PARTIAL，ENGINEERING_GATE=READY_TO_ADVANCE。原独立 QA_STATUS / HABITAT_GATE / ECOLOGY_GATE 均为 PARTIAL，外海和近礁正式窗口 PASS_SCOPED，PRODUCT_GATE / PRODUCTION_GATE=HOLD。原蝶鱼 OP-16、泥蟹现有再生断言 false 与隐匿跨块留项、OP-25 长热和历史失败保留。G34-C 获准按新执行令从 C0 开始，盘鲍物品／经济、持久观察与存档契约待独立批准。 [G34-C C0 接力](TE-G34C_RESUME.md)

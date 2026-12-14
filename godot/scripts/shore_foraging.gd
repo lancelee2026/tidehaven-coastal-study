@@ -15,6 +15,7 @@ const LAYER_INTERACT := 16
 const OCCLUDE_MASK := LAYER_WALLS | LAYER_FLOOR | LAYER_ITEMS
 const FORAGE_GLB_PATH := "res://assets/glb/coastal_forage_props.glb"
 const CJK_FONT_PATH := "res://assets/fonts/NotoSansSC-Regular.otf"
+const ABALONE_RENEWAL := {"seconds": 90.0, "distance": 22.0}
 
 var world_loader = null
 var inventory: InventorySystem = null
@@ -237,26 +238,49 @@ func _register_reef_resource(spec: Dictionary, parent: Node3D, sector := "") -> 
 	var pos: Vector3 = reef.vector(spec["at"])
 	root.position = pos
 	parent.add_child(root)
+	var aim_height := float(spec.get("aim_height", 0.12))
+	_register_mounted_reef_resource(str(spec.id), str(spec.item), str(spec.water_id), root, pos,
+		pos + Vector3.UP * aim_height, reef.survey.get("renewal", {}), sector)
+
+
+func track_abalone_renewal(id: String, contact: Vector3) -> void:
+	_stream_specs[id] = {"pos": contact, "renewal": ABALONE_RENEWAL}
+
+
+func mount_abalone(id: String, node: Node3D, contact: Vector3, normal: Vector3) -> void:
+	track_abalone_renewal(id, contact)
+	_register_mounted_reef_resource(id, "reef_abalone", id, node, contact, contact + normal * .04,
+		ABALONE_RENEWAL, "g34c_abalone")
+	var record: Dictionary = forage_nodes.back()
+	var available := inventory.renewable_available(id)
+	node.visible = available
+	record.shape.disabled = not available
+
+
+func unmount_abalone() -> void:
+	# Keep the recorded rock positions for the existing LAND + simulated-time renewal.
+	_forget_stream_resources("g34c_abalone")
+
+
+func _register_mounted_reef_resource(id: String, item: String, water_id: String, node: Node3D,
+		pos: Vector3, aim: Vector3, renewal: Dictionary, sector: String) -> void:
 	var body := StaticBody3D.new()
 	body.name = "ReefCaptureShape"
 	body.collision_layer = LAYER_INTERACT
 	body.collision_mask = 0
-	var cs := CollisionShape3D.new()
-	var aim_height := float(spec.get("aim_height", 0.12))
+	node.add_child(body)
+	body.global_basis = Basis.IDENTITY
+	body.global_position = aim
+	var shape := CollisionShape3D.new()
 	var hit := SphereShape3D.new()
 	hit.radius = 0.24
-	cs.shape = hit
-	cs.position.y = aim_height
-	body.add_child(cs)
-	root.add_child(body)
-	var rec := {
-		"id": str(spec["id"]), "item_id": str(spec["item"]), "world_id": "cottage",
-		"water_id": str(spec["water_id"]), "node": root, "body": body, "shape": cs,
-		"pos": pos, "aim_height": aim_height, "renewal": reef.survey.get("renewal", {}),
-	}
-	if sector != "":
-		rec["sector"] = sector
-	forage_nodes.append(rec)
+	shape.shape = hit
+	body.add_child(shape)
+	var record := {"id": id, "item_id": item, "world_id": "cottage", "water_id": water_id,
+		"node": node, "body": body, "shape": shape, "pos": pos, "aim": aim, "renewal": renewal}
+	if not sector.is_empty():
+		record["sector"] = sector
+	forage_nodes.append(record)
 
 func _build_collectible_mesh(item_id: String, nid: String) -> Node3D:
 	var root = Node3D.new()
@@ -489,7 +513,7 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 		var in_reef: bool = rec.has("water_id")
 		if in_reef != underwater:
 			continue
-		var target_pt: Vector3 = rec["pos"] + Vector3(0.0, float(rec.get("aim_height", 0.05)), 0.0)
+		var target_pt: Vector3 = rec.get("aim", rec.pos + Vector3.UP * .05)
 		var d = player_eye.distance_to(target_pt)
 		if d > max_dist:
 			continue
@@ -498,7 +522,7 @@ func find_forage_target(player_eye: Vector3, aim_dir: Vector3, max_dist: float =
 		# Strict forward visibility requirement (no behind-back pickup at any distance!)
 		if dot_v < (0.94 if in_reef else 0.65):
 			continue
-		if not _has_clear_line_of_sight(space_state, player_eye, target_pt, 0.24):
+		if not _has_clear_line_of_sight(space_state, player_eye, target_pt, .06 if rec.item_id == "reef_abalone" else .24):
 			continue
 		var score = d - dot_v * 0.6
 		if score < best_score:
@@ -572,6 +596,14 @@ func try_collect_forage_node(node_id: String) -> Dictionary:
 							pickup_sfx.play()
 				return cres
 		return {"ok": false, "reason": "NOT_FOUND"}
+	if rec.item_id == "reef_abalone":
+		if not is_instance_valid(observer) or not is_instance_valid(rec.node) or not rec.node.is_visible_in_tree():
+			return {"ok": false, "reason": "NOT_FOUND"}
+		var ray: Dictionary = observer.get_aim_ray()
+		var target := find_forage_target(ray.origin, ray.dir, 2.6, get_world_3d().direct_space_state,
+			observer.water_mode == observer.WaterMode.SUBMERGED)
+		if target.get("id") != node_id:
+			return {"ok": false, "reason": "OUT_OF_REACH"}
 	var now_sec = Time.get_unix_time_from_system()
 	var res := inventory.collect_renewable(node_id, rec.item_id, float(rec.renewal.get("seconds",55.0))) if rec.has("renewal") else inventory.record_forage_pickup(node_id, rec.item_id, now_sec)
 	if bool(res.get("ok", false)):

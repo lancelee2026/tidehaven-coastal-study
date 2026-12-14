@@ -1,0 +1,27 @@
+{
+  "sourceRun": "after-sale-view-2",
+  "seedRoute": "Native E catch, native UI exchange, then sustained visible observation and native F5",
+  "marker": "g34c",
+  "persistedObserved": [
+    "butterfly"
+  ],
+  "caughtID": "abalone_02",
+  "inventoryAbalone": 0,
+  "cargoAbalone": 0,
+  "offRun": "off-3",
+  "offChecks": {
+    "isolatedBackupStaged": true,
+    "offBackupProtected": true,
+    "offProtected": true
+  },
+  "onReplay": "replay-3",
+  "onChecks": {
+    "crossProcess": true,
+    "isolatedBackupStaged": true
+  },
+  "bothFilesUnchangedAfterBothProcesses": true,
+  "isolatedSlotSHA256": {
+    "slot.json": "2393fd4ff83f5866da136c90cd704eeaa8c62a280ee40af60a21ad5b5bbe8b25",
+    "slot.json.bak": "bcb1fa1a9d3d7b855a52296b2c34527d3b966e0f2ba21ce488f275ca4785045f"
+  }
+}

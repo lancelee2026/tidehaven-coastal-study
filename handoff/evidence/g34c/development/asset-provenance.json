@@ -1,0 +1,60 @@
+{
+  "productionSource": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+  "upstream": {
+    "scuba-tank-rack": {
+      "bytes": 1131768,
+      "sha256": "394008b977f69d5efdf34d721c37a17f744cc6f8ca8a8e6f538c915a2e53b3f2",
+      "triangles": 12976,
+      "meshNodes": [
+        "scuba-tank-rack_body"
+      ],
+      "materials": [
+        "scuba-tank-rack_body_pbr"
+      ],
+      "textures": 3,
+      "page": "https://grab3d.com/models/props/scuba-tank-rack/",
+      "sourceURL": "https://grab3d.com/dl/scuba-tank-rack/scuba-tank-rack.glb",
+      "license": "CC0-1.0",
+      "aiDisclosure": "Procedural from Blender scripts with AI-assisted code, vendor-reported",
+      "productionImported": false
+    },
+    "dive-mask": {
+      "bytes": 17276,
+      "sha256": "d23c0439b3c732af4aeac381fda36efcb678cb44cac3e7cc3a25eb22452b8d5d",
+      "triangles": 584,
+      "meshNodes": [
+        "dive-mask-dark",
+        "dive-mask-glass"
+      ],
+      "materials": [
+        "dark",
+        "glass"
+      ],
+      "textures": 0,
+      "page": "https://3dassets.dev/assets/diving-and-underwater-salvage-dive-mask-ef65b794",
+      "sourceURL": "https://cdn.3dassets.dev/assets/28446/v1/model.glb",
+      "license": "CC0-1.0",
+      "aiDisclosure": "AI used, author disclosure says Claude Fable 5.1",
+      "productionImported": false
+    }
+  },
+  "licenseFile": "godot/assets/reef/g34c/LICENSES.md",
+  "conversionScript": "tools/godot/g34c/convert_gear.py",
+  "derivative": {
+    "path": "godot/assets/reef/g34c/dive-gear.glb",
+    "bytes": 829512,
+    "sha256": "96b310f5c0196c201033803b2d6d70f060ed8fdc89da2b563fd294a86efa1ca8",
+    "triangleCounts": {
+      "cylinderRegulatorsAndHose": 4516,
+      "maskBody": 368,
+      "lens": 216,
+      "total": 5100
+    },
+    "mountW": [
+      -4.44,
+      2.68,
+      2.25
+    ],
+    "sourceModelsPublished": false
+  }
+}

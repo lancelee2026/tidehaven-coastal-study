@@ -463,3 +463,11 @@ G34-A 工程 READY_TO_ADVANCE，批准技术 APPROVED_PARTIAL；原独立 QA PAS
 从固定 BlueTime 迁入四种合法历史网格及既有游动谱，G21 泥蟹继承同 ID 的再武装、概率钻沙、拒捕及再现。外海两只海豚和一鲸、近礁四蝶鱼和三盘鲍有正常正式生产候选实例。盘鲍仅观察，实采映射待批准。OP-13/14 当前范围为受影响材质核对，历史全物种质量继续留待批次。正式 QA 未运行，开发 READY_FOR_REVIEW。[证据](../../handoff/TE-G34B_RESUME.md)
 
 G34-B 独立 L2 确认正常水域的鲸豚尺度、原航线与返同艇，真实附岩及组离返，原 E 采蟹 0→1、同 ID 复挂防重复，旧 B 档 ON→OFF→ON 互读。近礁一处保守包络命中及返陆再生留有限证据，QA PARTIAL。鲸鸣与盘鲍实采延期。 [独立证据](../../handoff/evidence/g34b/independent/index.json)
+
+Lance 批准 G34-B 技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE。保留独立 QA、栖息地及生态 PARTIAL，正式性能通过，产品和生产 HOLD。
+
+### G34-C · Gate C0
+
+现役 G27/A03 呼吸、420 气泡池和 N/Y 可复用。旧 J 实测打开、滚动容器存在，Esc 后视角鼠标模式恢复断言 false。旧读档器拒绝含新盘鲍的背包与货仓数据，仅留盘鲍历史及未知标记时可接受；本阶段提出独立 C 槽与状态保护并申请 L3。装备上游为 CC0 候选，源码和冻结剧本维持锁定。 [C0 证据与最小方案](../../handoff/TE-G34C_RESUME.md)
+
+正式获批后，候选通过 `--g34c-dive-journal` 接入 CC0 门廊 3D 装备、原 N/Y 与呼吸气泡、J 三页及 Esc 输入恢复。盘鲍按三处既有附岩 ID 接入 InventorySystem、ShoreForaging、32 件既有货仓和原精确兑换，值 2、叠加 99、90 模拟秒且返陆距锚点 >22 m 再生。C 独立主备隔离，`2.1.0 / g33b / residentLife v3` 延续，B 只读导入，观察保存白名单。开发验证及未覆盖项逐门禁列明，独立 L3 未启动。 [开发证据](../../handoff/evidence/g34c/development/REVIEW.md)
