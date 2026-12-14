@@ -1,5 +1,24 @@
 # TE-G34C · 实体潜水装备与渔获手记
 
+## 第二次许可过滤交接 · 独立 L3 QA
+
+2026-12-15。唯一生产树 `HS09-TE-G20`，共享对象库 `HS09-T01.6/.git`，分支 `te-g31/home-life`。受测源码 `1e0019e7683d526d362ba7b2369095e458efe9b1`，接手开发 HEAD `441961d1e55ec01fd01bbb2c2087d071c012f971`。本轮独立本地 QA HEAD 记录在第二次许可过滤公开快照的提交说明。公开树沿 `ea18fedfc07a5bb798c0db5db4c99619acc71bb6` 快进。 [独立门禁](evidence/g34c/independent/REVIEW.md) · [原始证据](evidence/g34c/independent/index.json) · [工作区与生产证明](evidence/g34c/independent/production-proof.json)
+
+C 主备双故障可导致上一已验证的唯一版本丢失，`G34C-SAVE-ROLLBACK-01` P1 当前阻断，工程 `BLOCKED`。外海、近礁两段正式 30 秒原画质门槛通过，长期 OP-25 与原开发失败继续待对照。人工签收和 Windows 未执行。保留产品、生产 `HOLD`，待研发总控最终外审。
+
+### 复演命令
+
+在唯一生产树运行。每次独立分配新目录，复用真实热状态 helper 和宿主监督。未经授权的私人或正式玩家档不得作为夹具。启动失败保留输出。
+
+```sh
+D="$(mktemp -d /tmp/te-g34c-iqa.XXXXXXXX)"
+bash tools/godot/g34c/run_independent.sh "$D" outer
+```
+
+按病例分别替换为 `reef`、`home`、`berth`、`gear`、`gear720`、`shellview`、`crab`、`observe` 或 `wreck`。原生生活链使用每段 F5 的原始字节作为下一新目录中唯一的预置 `slot.json`，再用 `sea`、`town`。定向 C 合同用 `save --g34c-seed <合法隔离 B 富档>`，售罄主档用预置测试 `slot.json` 后运行 `replay`，备档另加 `--qa-sold-backup yes`。C-off 用 `off --g34c-backup-fixture <隔离 C 售罄测试档>`。脚本、按例实证和夹具边界见索引。
+
+---
+
 ## 第一次许可过滤开发交接
 
 2026-12-14 · `C0_APPROVAL=APPROVED_WITH_CONSTRAINTS` · `QA_LEVEL=L3`。L3 适用于盘鲍公共经济和 C 候选存档契约。审批范围、受测源码、开发裁决和逐次原始证据如下。 [C0 正式批准](evidence/g34c/C0-APPROVAL.md) · [开发裁决与玩法覆盖](evidence/g34c/development/REVIEW.md) · [原始证据索引](evidence/g34c/development/index.json)

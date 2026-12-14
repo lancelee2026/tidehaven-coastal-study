@@ -483,3 +483,7 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 - **G34-B / G34-C 接续**。G34-B 技术 APPROVED_PARTIAL 获批，历史 QA、生态、栖息地仍 PARTIAL，受测性能 PASS_SCOPED。OP-16 一次蝶鱼包络接触、泥蟹现有再生断言 false 和隐匿跨块证据缺口保留。OP-22 实体装备、旧 J 退出鼠标恢复与泥蟹针对性验证归 G34-C 现有范围。OP-12/13/14/15/16/25、SEA-01 生命周期与长帧、ENG-12、RENDER-JITTER-01 P0、G30 猫许可 P0、六居民及三店美术债维持原状态。历史新海域保持 OPEN，等负责人安排。 [C0 只读证据](../handoff/TE-G34C_RESUME.md)
 
 - **G34-C 开发 · OP-22 / OP-25 / SEA-01-LIFECYCLE-EQUIV**。实体装备与手记焦点修复已有作用域开发证据，实鼠与音画签收未做，OP-22 保留。外海两次同门槛 C-on 短窗 P95 25.053 / 27.664 ms，均超过 23.012 ms，正式 30 秒、冷挂载与长期热仍待验证。两次小屋至原泊位连续导航未通，实际分段及采后回家覆盖见交接。历史新海域、OP-12、历史失败、G30 许可与现有美术债原样保留。 [G34-C 逐次原始证据](../handoff/evidence/g34c/development/index.json)
+
+- **G34C-SAVE-ROLLBACK-01 / ENG · P1 FAIL，当前阻断**。独立 L3，受测 `1e0019e7`。隔离故障探针证实备份目标改名失败且回滚临时文件无法打开时，`SAVE_ROLLBACK_FAILED` 后无条件清除 `.g34c-previous`，旧主档唯一版本不可恢复。一次实际备份轮转故障可恢复原主档。已提交后的校验失败分支保留静态风险。归公共 C 保存事务，待总控裁决最小 R01。 [独立存档证据](../handoff/evidence/g34c/independent/save-3-run.json.gz)
+
+- **G34-C 独立 L3 / OP-22 / OP-25 / SEA-01**。两段 M4 Metal 正式短窗达线，长期热态和近礁孤立长帧仍开放。两种分辨率实测 J 在暂停菜单打开时切走模态，正常 Esc 与未捕获入口分别通过。实体气瓶仍部分被椅背遮挡，人工音画与实鼠待签，归已有 OP-22/UIUX。原泊位受测短往返通过，开发外海短窗失败和历史路线失败保留。 [独立门禁](../handoff/evidence/g34c/independent/REVIEW.md)

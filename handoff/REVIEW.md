@@ -1,3 +1,13 @@
+# TE-G34C · 独立 L3 QA 交接
+
+**QA_LEVEL=L3 · SAVE_GATE=FAIL · ENGINEERING_GATE=BLOCKED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+锁定源码 `1e0019e7683d526d362ba7b2369095e458efe9b1`。隔离探针证实备份轮转和回滚双故障会删除旧主档唯一的待恢复副本，P1 当前阻断。外海连续 30.695 秒 / P95 22.265 ms，近礁连续 30.784 秒 / P95 20.577 ms，本轮两段正式原画质窗口均达线。原泊位用原生输入停稳与 E 上栈桥通过分段实测。开发 PARTIAL 和所有历史失败保留。等待研发总控最终外审。
+
+[接力与复现](TE-G34C_RESUME.md#第二次许可过滤交接--独立-l3-qa) · [独立裁决](evidence/g34c/independent/REVIEW.md) · [原始证据索引](evidence/g34c/independent/index.json)
+
+---
+
 # TE-G34C · 第一次许可过滤开发交接
 
 **C0_APPROVAL=APPROVED_WITH_CONSTRAINTS · DEV_GATE=PARTIAL · QA_LEVEL=L3 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

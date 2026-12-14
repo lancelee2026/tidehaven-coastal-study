@@ -1,8 +1,8 @@
 {
   "task": "TE-G34C",
   "revision": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
-  "status": "PARTIAL",
-  "role": "development",
+  "status": "BLOCKED",
+  "role": "independentQA",
   "branch": "te-g31/home-life",
   "sourceCommit": "1e0019e7683d526d362ba7b2369095e458efe9b1",
   "srcDiffLines": 658,
@@ -13,8 +13,8 @@
   "resume": "handoff/TE-G34C_RESUME.md",
   "productionGate": "HOLD",
   "qaLevel": "L3",
-  "qaStatus": "NOT_RUN",
-  "engineeringGate": "READY_FOR_REVIEW",
+  "qaStatus": "PARTIAL",
+  "engineeringGate": "BLOCKED",
   "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -1775,13 +1775,13 @@
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
     "independentQA": "PASS_SCOPED",
-    "DEV_GATE": "READY_FOR_REVIEW",
-    "QA_LEVEL": "L2",
-    "QA_STATUS": "NOT_RUN",
-    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "DEV_GATE": "PARTIAL",
+    "QA_LEVEL": "L3",
+    "QA_STATUS": "PARTIAL",
+    "ENGINEERING_GATE": "BLOCKED",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
-    "WORKSPACE_GATE": "PASS",
+    "WORKSPACE_GATE": "PASS_SCOPED",
     "CORE-01-A": "PARTIAL",
     "CORE-01-B": "PASS",
     "CORE-01-C": "PASS",
@@ -1794,7 +1794,7 @@
     "G31-C": "PASS_SCOPED",
     "G31-D": "PARTIAL",
     "G31-E": "PARTIAL",
-    "RUNTIME_GATE": "ATTESTED",
+    "RUNTIME_GATE": "PASS_SCOPED",
     "R01-0": "PASS_SCOPED",
     "R01-A": "PASS_SCOPED",
     "R01-B": "PASS_SCOPED",
@@ -1806,11 +1806,19 @@
     "ASSET_GATE": "PASS_SCOPED",
     "ART_SIGNOFF": "DEFERRED_LIFE_ART",
     "G33B_CLOSEOUT": "PARTIAL_CLOSURE_APPROVED",
-    "INHERITANCE_GATE": "PASS_SCOPED",
+    "INHERITANCE_GATE": "PARTIAL",
     "LAYOUT_GATE": "PASS_SCOPED",
     "G34A_CLOSEOUT": "APPROVED_PARTIAL",
     "HABITAT_GATE": "PASS_SCOPED",
-    "ECOLOGY_GATE": "PARTIAL"
+    "ECOLOGY_GATE": "PARTIAL",
+    "GEAR_GATE": "PARTIAL",
+    "JOURNAL_GATE": "PARTIAL",
+    "ECONOMY_GATE": "PARTIAL",
+    "SAVE_GATE": "FAIL",
+    "LIFE_LOOP_GATE": "PARTIAL",
+    "PERFORMANCE_GATE": "PASS_SCOPED",
+    "LIFECYCLE_GATE": "PARTIAL",
+    "HANDOFF_GATE": "SECOND_FILTERED_QA_SNAPSHOT"
   },
   "performance": {
     "street-walk": {
@@ -1854,8 +1862,8 @@
     "handoff/evidence/g34a/independent/qa05-new-wreck.jpg",
     "handoff/evidence/g34a/independent/qa05-old-a03.jpg"
   ],
-  "developmentLocalHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
-  "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
+  "developmentLocalHead": "441961d1e55ec01fd01bbb2c2087d071c012f971",
+  "developmentPublicSnapshot": "ea18fedfc07a5bb798c0db5db4c99619acc71bb6",
   "temporaryP1Attempt": "fff6a24e3eccf08ab8ccfdfbdb1f58858ba04238",
   "temporaryP1Revert": "8965c8b6ea177c7837ed96c53a333715f14a0b9e",
   "finalWorktree": "HS09-TE-G20",
@@ -3397,7 +3405,7 @@
       }
     }
   },
-  "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
+  "evidenceIndex": "handoff/evidence/g34c/independent/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -4455,5 +4463,40 @@
       "Windows",
       "long-duration thermal equivalence"
     ]
+  },
+  "g34cIndependentL3QA": {
+    "sourceCommit": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+    "developmentLocalHead": "441961d1e55ec01fd01bbb2c2087d071c012f971",
+    "developmentSnapshot": "ea18fedfc07a5bb798c0db5db4c99619acc71bb6",
+    "branch": "te-g31/home-life",
+    "status": "BLOCKED",
+    "gates": {
+      "INHERITANCE_GATE": "PARTIAL",
+      "ASSET_GATE": "PASS_SCOPED",
+      "GEAR_GATE": "PARTIAL",
+      "JOURNAL_GATE": "PARTIAL",
+      "ECONOMY_GATE": "PARTIAL",
+      "SAVE_GATE": "FAIL",
+      "LIFE_LOOP_GATE": "PARTIAL",
+      "PERFORMANCE_GATE": "PASS_SCOPED",
+      "LIFECYCLE_GATE": "PARTIAL",
+      "DEV_GATE": "PARTIAL",
+      "QA_STATUS": "PARTIAL",
+      "QA_LEVEL": "L3",
+      "ENGINEERING_GATE": "BLOCKED",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS_SCOPED",
+      "RUNTIME_GATE": "PASS_SCOPED",
+      "HANDOFF_GATE": "SECOND_FILTERED_QA_SNAPSHOT"
+    },
+    "review": "handoff/evidence/g34c/independent/REVIEW.md",
+    "gateDetails": "handoff/evidence/g34c/independent/gates.json",
+    "evidenceIndex": "handoff/evidence/g34c/independent/index.json",
+    "performance": "handoff/evidence/g34c/independent/performance.json",
+    "saves": "handoff/evidence/g34c/independent/real-save-fingerprints.json",
+    "sourceProof": "handoff/evidence/g34c/independent/production-proof.json",
+    "workspace": "handoff/evidence/g34c/independent/workspace.json",
+    "c0Approval": "handoff/evidence/g34c/C0-APPROVAL.md"
   }
 }

@@ -120,3 +120,5 @@ G34-B 独立 L2 为 PARTIAL（外海/近礁正式 30 秒通过，真实外海与
 G34-B 已获 Lance 技术 APPROVED_PARTIAL 收口，工程 READY_TO_ADVANCE。既有独立 L2 QA／栖息地／生态仍 PARTIAL，两段正式水下性能 PASS_SCOPED；产品、生产保持 HOLD。G34-C 已启动 Gate C0，现役 N/Y、旧手记与采集链路继续使用，装备、三页手记、盘鲍与生活循环按获批契约推进。历史新海域和 OP-12 保持 OPEN。 [C0 审批单](../handoff/TE-G34C_RESUME.md)
 
 G34-C 获批按 PF2.0 L3 接入实体水肺、三页手记、皱纹盘鲍与独立 C 存档。开发首交接为 PARTIAL，外海短窗超线，连续生活循环待补，独立 L3 待总控外审后授权。产品与生产 HOLD。OP-12、OP-25、新海域和发行阻断继续保留。 [G34-C 开发交接](../handoff/TE-G34C_RESUME.md)
+
+G34-C 独立 L3 已取证，工程 BLOCKED，产品和生产 HOLD。C 存档双故障恢复失败为当前 P1，原画质两处 30 秒性能通过本次窗口。完整生活循环和原长期热态仍按独立证据裁决。等待研发总控最终外审。 [独立 QA](../handoff/evidence/g34c/independent/REVIEW.md)

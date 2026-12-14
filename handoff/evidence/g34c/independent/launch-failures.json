@@ -1,0 +1,27 @@
+{
+  "save-1": {
+    "status": "BLOCKED_HOST_POLICY",
+    "driverExit": 250,
+    "gameExit": -6,
+    "console": "empty",
+    "diagnostic": "macOS SIGABRT in ___RegisterApplication_block_invoke during NSApplication init. Shell ps returned Operation not permitted. No run manifest or gameBirth.",
+    "recovery": "Authorized host execution through the same strict launcher."
+  },
+  "save-2": {
+    "status": "TEST_INVALID",
+    "diagnostic": "The launcher supplied a placeholder B fixture path instead of the actual isolated run's b-source.json. The locked source refused the fixture. Host proof was valid.",
+    "recovery": "The QA launcher binds the B fixture path from its actual isolated run directory."
+  },
+  "home-1/berth-1": {
+    "status": "TEST_INVALID",
+    "diagnostic": "Same GDScript inferred heading parse error before scene entry in both. The first combined behavior driver was retired.",
+    "driverSha256": "3aefed866ec2a1e01d0b02ba987106680a6d2dfae4113cce01b5af10b9c9a1aa",
+    "recovery": "Mature G22 helm and G23 route for separate navigation tests."
+  },
+  "home-center-1/portwalk-1": {
+    "status": "TEST_INVALID",
+    "diagnostic": "Both starts for the new route variant failed during script parsing. Its _town(bool) signature conflicted with the inherited _town() contract.",
+    "driverSha256": "8537d2061120a144bceb01e9fbf29cbda2ee1000fdd0e4a8f90a17286e197466",
+    "disposition": "Stopped after the second failure. Preserved evidence and restored the previously executed QA driver revision. Centreline not exercised."
+  }
+}

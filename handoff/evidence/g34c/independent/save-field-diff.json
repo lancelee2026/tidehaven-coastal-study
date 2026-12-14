@@ -1,0 +1,67 @@
+{
+  "B_state_fields": {
+    "cargo": true,
+    "collected": true,
+    "inventory": true,
+    "observations": true,
+    "playerWithin1m": true,
+    "relationships": true,
+    "renewable": true,
+    "story": true,
+    "tasks": true,
+    "weather": true
+  },
+  "C_roundtrip_changed_fields": [
+    [
+      "audio",
+      "inventory",
+      "player"
+    ],
+    [
+      "audio",
+      "inventory",
+      "player",
+      "savedAtUnix"
+    ]
+  ],
+  "sale_state": {
+    "primary": {
+      "cargo": true,
+      "collected": true,
+      "inventory": true,
+      "observations": true,
+      "playerWithin1m": false,
+      "relationships": true,
+      "renewable": true,
+      "story": true,
+      "tasks": true,
+      "weather": true
+    },
+    "backup": {
+      "cargo": true,
+      "collected": true,
+      "inventory": true,
+      "observations": true,
+      "playerWithin1m": false,
+      "relationships": true,
+      "renewable": true,
+      "story": true,
+      "tasks": true,
+      "weather": true
+    }
+  },
+  "C_off": {
+    "canonicalCopy": true,
+    "canonicalCopy.bak": true,
+    "isolatedBackupStaged": true,
+    "offActiveSlotRefusesC": true,
+    "offRejectsCanonicalPair": true,
+    "offRejectsInjectedPair": true
+  },
+  "staticPostCommitFailure": "NOT_RUN",
+  "dualFault": {
+    "oldPrimaryDropped": true,
+    "transactionReason": "SAVE_ROLLBACK_FAILED",
+    "raw": "save-3-run.json.gz"
+  }
+}

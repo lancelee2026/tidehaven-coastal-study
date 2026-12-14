@@ -1,0 +1,128 @@
+{
+  "INHERITANCE_GATE": {
+    "result": "PARTIAL",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "wreck-qa-1-run.json.gz",
+    "note": "沉船 E/J/N/Y/F 和活扇贝已实测，冻结剧本零差异，历史映射保留。六居民及猫完整行为未重验。"
+  },
+  "ASSET_GATE": {
+    "result": "PASS_SCOPED",
+    "severity": "P2",
+    "currentBlocker": false,
+    "evidence": "asset-check.json",
+    "note": "CC0 供体审批、披露与现役输出 5100 三角面核对，较约 5000 目标高约 2%。"
+  },
+  "GEAR_GATE": {
+    "result": "PARTIAL",
+    "severity": "P2",
+    "currentBlocker": false,
+    "evidence": "gear1080-1-run.json.gz",
+    "note": "两种分辨率 E/N、实体碰撞状态与门廊路线、N/Y、呼吸气泡及上浮清除已点检。独立完整 E 装卸矩阵、猫与装备交错通行及人工听感待验。"
+  },
+  "JOURNAL_GATE": {
+    "result": "PARTIAL",
+    "severity": "P2",
+    "currentBlocker": false,
+    "evidence": "gear720-1-run.json.gz",
+    "note": "J 三页、滚动、Esc、未捕获入口通过。两次暂停模态被 J 切走。部分观察反例与全物种矩阵未跑。"
+  },
+  "ECONOMY_GATE": {
+    "result": "PARTIAL",
+    "severity": "P1",
+    "currentBlocker": false,
+    "evidence": "crab-qa-1-run.json.gz",
+    "note": "盘鲍货仓、交易及冷档第二代、泥蟹阈值和第二代有效。独立完整盘鲍自然暖档边界和等距 land 点留项。"
+  },
+  "SAVE_GATE": {
+    "result": "FAIL",
+    "severity": "P1",
+    "currentBlocker": true,
+    "evidence": "save-3-run.json.gz",
+    "note": "双重故障丢失上一已验证主档唯一待恢复副本。正常轮转、只读导入和隔离受测范围有效。"
+  },
+  "LIFE_LOOP_GATE": {
+    "result": "PARTIAL",
+    "severity": "P1",
+    "currentBlocker": false,
+    "evidence": "berth-g22-1-run.json.gz",
+    "note": "原泊位可正常原生上岸，成交回家独立通过。小屋到港和从港去杂货铺的完整因果链未取得。"
+  },
+  "PERFORMANCE_GATE": {
+    "result": "PASS_SCOPED",
+    "severity": "P1",
+    "currentBlocker": false,
+    "evidence": "performance.json",
+    "note": "两处原画质正式 30 秒通过。OP-25 长热与旧失败保留。"
+  },
+  "LIFECYCLE_GATE": {
+    "result": "PARTIAL",
+    "severity": "P1",
+    "currentBlocker": false,
+    "evidence": "observe-qa-1-run.json.gz",
+    "note": "海洋离返、近礁重挂、清泡和冷档取样按单例裁决。屋内开销与长期缓存等价未完成。"
+  },
+  "DEV_GATE": {
+    "result": "PARTIAL",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "../development/REVIEW.md",
+    "note": "原开发裁决保留。"
+  },
+  "QA_STATUS": {
+    "result": "PARTIAL",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "index.json",
+    "note": "独立 L3 已执行，按用例保留真实证据、驱动失败与未测。"
+  },
+  "QA_LEVEL": {
+    "result": "L3",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "../C0-APPROVAL.md",
+    "note": "持久进度、公共经济和核心生活循环。"
+  },
+  "ENGINEERING_GATE": {
+    "result": "BLOCKED",
+    "severity": "P1",
+    "currentBlocker": true,
+    "evidence": "save-3-run.json.gz",
+    "note": "等待总控裁决存档最小补正。"
+  },
+  "PRODUCT_GATE": {
+    "result": "HOLD",
+    "severity": null,
+    "currentBlocker": true,
+    "evidence": "REVIEW.md",
+    "note": "总控外审及负责人产品验收待决。"
+  },
+  "PRODUCTION_GATE": {
+    "result": "HOLD",
+    "severity": null,
+    "currentBlocker": true,
+    "evidence": "REVIEW.md",
+    "note": "无阶段推进批准。商业猫许可 P0 保留。"
+  },
+  "WORKSPACE_GATE": {
+    "result": "PASS_SCOPED",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "workspace.json",
+    "note": "唯一正式生产树，未新增完整工作树。"
+  },
+  "RUNTIME_GATE": {
+    "result": "PASS_SCOPED",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "index.json",
+    "note": "宿主测试严格监督。保留沙盒失败、解析拒绝及原始退出码。"
+  },
+  "HANDOFF_GATE": {
+    "result": "SECOND_FILTERED_QA_SNAPSHOT",
+    "severity": null,
+    "currentBlocker": false,
+    "evidence": "index.json",
+    "note": "现有公开许可过滤基线，固定 SHA 后匿名核对。"
+  }
+}
