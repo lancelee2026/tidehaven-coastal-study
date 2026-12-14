@@ -1,20 +1,20 @@
 {
-  "task": "TE-G34C-R01",
+  "task": "TE-ENV-ART-00",
   "revision": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
-  "status": "READY_FOR_EXTERNAL_REVIEW",
-  "role": "independentQA",
+  "status": "READY_FOR_REVIEW",
+  "role": "planning",
   "branch": "te-g31/home-life",
   "sourceCommit": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
-  "srcDiffLines": 204,
+  "srcDiffLines": 0,
   "priorLockedProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
   "baselineLocal": "5c56f95f0b1b2fe6cc435da8f33c7f94c084f370",
   "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
   "baselinePublicSnapshot": "03f52ab7a2ce908d58d948633367652f310de04c",
-  "resume": "handoff/TE-G34C_RESUME.md",
+  "resume": "handoff/TE-ENV-ART-00_RESUME.md",
   "productionGate": "HOLD",
-  "qaLevel": "L3",
-  "qaStatus": "PASS_SCOPED",
-  "engineeringGate": "READY_TO_ADVANCE",
+  "qaLevel": "L1",
+  "qaStatus": "NOT_RUN",
+  "engineeringGate": "READY_FOR_REVIEW",
   "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -1776,9 +1776,9 @@
     "windowsAndNativeScale": "NOT_RUN",
     "independentQA": "NOT_RUN",
     "DEV_GATE": "READY_FOR_REVIEW",
-    "QA_LEVEL": "L3",
-    "QA_STATUS": "PASS_SCOPED",
-    "ENGINEERING_GATE": "READY_TO_ADVANCE",
+    "QA_LEVEL": "L1",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1803,7 +1803,7 @@
     "R01-E-POSE": "PASS_SCOPED",
     "R01-E2": "PASS_SCOPED",
     "SCRIPT_GATE": "PASS_SCOPED",
-    "ASSET_GATE": "PASS_SCOPED",
+    "ASSET_GATE": "PASS_SCOPED_REUSE_AUDIT",
     "ART_SIGNOFF": "DEFERRED_LIFE_ART",
     "G33B_CLOSEOUT": "PARTIAL_CLOSURE_APPROVED",
     "INHERITANCE_GATE": "PARTIAL",
@@ -1816,13 +1816,20 @@
     "ECONOMY_GATE": "PARTIAL",
     "SAVE_GATE": "PASS_SCOPED",
     "LIFE_LOOP_GATE": "PASS_SCOPED",
-    "PERFORMANCE_GATE": "PASS_SCOPED",
+    "PERFORMANCE_GATE": "INHERITED_PASS_SCOPED",
     "LIFECYCLE_GATE": "PARTIAL",
-    "HANDOFF_GATE": "SECOND_FILTERED_QA_SNAPSHOT",
+    "HANDOFF_GATE": "SINGLE_FILTERED_PLANNING_SNAPSHOT",
     "HUMAN_AUDIO_VISUAL": "NOT_RUN",
     "WINDOWS_GATE": "NOT_RUN",
     "FROZEN_STORY_GATE": "PASS_SCOPED",
-    "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED"
+    "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED",
+    "G34C_CLOSEOUT": "APPROVED_PARTIAL",
+    "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+    "QUALITY_AUDIT_GATE": "PASS_SCOPED",
+    "BASELINE_EVIDENCE_GATE": "PASS_SCOPED",
+    "PLAN_GATE": "PASS_SCOPED",
+    "PRODUCTION_ZERO_DIFF_GATE": "PASS_SCOPED",
+    "G30_CAT_COMMERCIAL_RELEASE_GATE": "BLOCKED"
   },
   "performance": {
     "street-walk": {
@@ -1860,11 +1867,9 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/evidence/g34c/r01/1080p-journal-scrolled.jpg",
-    "handoff/evidence/g34c/r01/1080p-pause-after-j.jpg",
-    "handoff/evidence/g34c/r01/720p-pause-after-j.jpg",
-    "handoff/evidence/g34c/r01/grocery-exchange.jpg",
-    "handoff/evidence/g34c/r01/home-to-original-berth.jpg"
+    "handoff/evidence/env-art-00/h01-porch-to-sea.jpg",
+    "handoff/evidence/env-art-00/v01-coast-and-road-shoulder.jpg",
+    "handoff/evidence/env-art-00/t01-saltwind-street.jpg"
   ],
   "developmentLocalHead": "68ce408f6f5e8189c0282b93fc4b328a8a9a0d00",
   "developmentPublicSnapshot": "c112fadd124feefc71d17e0238bb3f97df9487d4",
@@ -3409,7 +3414,7 @@
       }
     }
   },
-  "evidenceIndex": "handoff/evidence/g34c/r01/independent/index.json",
+  "evidenceIndex": "handoff/evidence/env-art-00/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -4649,5 +4654,48 @@
       "result": "FAIL",
       "evidence": "handoff/evidence/g34c/independent/gates.json"
     }
+  },
+  "envArt00": {
+    "approvedScope": "Planning and quality baseline only",
+    "publicParent": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+    "gates": {
+      "G34C_CLOSEOUT": "APPROVED_PARTIAL",
+      "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+      "QUALITY_AUDIT_GATE": "PASS_SCOPED",
+      "BASELINE_EVIDENCE_GATE": "PASS_SCOPED",
+      "PLAN_GATE": "PASS_SCOPED",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L1",
+      "QA_STATUS": "NOT_RUN",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "PASS_SCOPED",
+      "HANDOFF_GATE": "SINGLE_FILTERED_PLANNING_SNAPSHOT",
+      "FROZEN_STORY_GATE": "PASS_SCOPED",
+      "PRODUCTION_ZERO_DIFF_GATE": "PASS_SCOPED",
+      "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "PASS_SCOPED_REUSE_AUDIT",
+      "G30_CAT_COMMERCIAL_RELEASE_GATE": "BLOCKED",
+      "PERFORMANCE_GATE": "INHERITED_PASS_SCOPED",
+      "HUMAN_AUDIO_VISUAL": "NOT_RUN",
+      "WINDOWS_GATE": "NOT_RUN"
+    },
+    "proof": "handoff/evidence/env-art-00/protection.json",
+    "nextImplementation": "HOLD_PENDING_APPROVAL"
+  },
+  "g34cApprovedCloseout": {
+    "approval": "APPROVED_PARTIAL",
+    "date": "2026-12-15",
+    "production": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "qaLocalHead": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
+    "publicQA": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "historicalSaveGate": "FAIL",
+    "r01Independent": "PASS_SCOPED",
+    "currentSaveBlocker": "CLOSED_VERIFIED_SCOPED"
   }
 }

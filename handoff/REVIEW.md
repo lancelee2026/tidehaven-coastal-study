@@ -1,3 +1,13 @@
+# TE-ENV-ART-00 · 集中品质建设规划交接
+
+**G34C_CLOSEOUT=APPROVED_PARTIAL · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+G34-C 原独立 FAIL 保留，R01 独立 L3 PASS_SCOPED 与 P1 当前阻断解除已登记。锁定 `4bb8b582`，生产零差异。OP-01～25、历史欠账及发行阻断已对账。现役三个晴天玩家相机与已有七个场景样本组成基线，首批建议仅门廊外缘、一处近家道路过渡和岸岩。等总控外审及 Lance 批准具体施工。
+
+[RESUME 与完整规划](TE-ENV-ART-00_RESUME.md) · [相机与原始证据](evidence/env-art-00/index.json) · [门禁](evidence/env-art-00/gates.json)
+
+---
+
 # TE-G34C-R01 · 第二次许可过滤交接
 
 **独立 L3 · SAVE_GATE=PASS_SCOPED · QA_STATUS=PASS_SCOPED · ENGINEERING_GATE=READY_TO_ADVANCE（QA 建议） · PRODUCT/PRODUCTION=HOLD**

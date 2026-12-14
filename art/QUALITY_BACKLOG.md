@@ -491,3 +491,9 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 - **G34C-SAVE-ROLLBACK-01 · R01 开发复验**。原独立 P1 FAIL 保留。原双故障保住旧主档与旧备份。实际改名后校验失败、回滚失败、中断跨进程和反复 F5/F9 均通过开发矩阵。阻断的最终裁决由研发总控外审及独立 L3 复验。原模态失败、OP-25、新海域、全部美术债和发行限制继续按原条目。 [R01 开发原始证据](../handoff/evidence/g34c/r01/index.json)
 
 - **G34C-SAVE-ROLLBACK-01 · R01 独立复验**。原 QA P1 FAIL 作为历史保留。R01 原双故障及提交后边界未丢失对应 A/B 可恢复字节，跨进程只读加载与 F5 保护已验证，建议总控评估关闭当前阻断。清理残留时需要退出、完整归档及人工维护，发行前恢复提示和操作引导留作 UIUX 体验债。原 J 模态阻断复验通过，回家座位按正常距离与提示可用。 [独立证据](../handoff/evidence/g34c/r01/independent/REVIEW.md)
+
+### G34-C 最终批准与 ENV-ART-00 审计（2026-12-15）
+
+- **G34C-SAVE-ROLLBACK-01** · 原 P1 · **CLOSED / VERIFIED_SCOPED，当前阻断解除**。Lance 批准技术 APPROVED_PARTIAL。保留原 `1e0019e7` QA FAIL，`4bb8b582` R01 独立 L3 PASS_SCOPED 另记。人工处置已完成却有残留、未知工件及首存故障的玩家指引仍归现有存档体验债，G33B-SAVE-BACKUP-NOTICE-01 仍 OPEN。 [R01 独立报告](../handoff/evidence/g34c/r01/independent/REVIEW.md)
+- **OP-17/19/24、ART-TOWN-SKY-ROAD** · `4bb8b582` 晴天玩家镜头，V01 岸坡/路肩及 T01 近路边可见局部规则硬切。受测自然中心线通过。视觉根因待 ENV 候选逐点查网格、材质及支撑；旧 A02 与 G23 路段关闭裁决继续有效。 [相机与裁决](../handoff/TE-ENV-ART-00_RESUME.md#a1--现役画面与历史黄金参考)
+- **OP-01～25** 与历史室内、岸线、生态、人物、音频、能效、性能、抖动和发行留项逐项归并。原 G34-C 的 J 焦点与受测生活循环按 R01 证据继承。猫与海优先，三店照明与职业陈设仍归原 ID。现役小屋门廊气瓶部分被椅背截轮廓，延续 OP-22，通行与主观音画按原边界。 [一次性全量对账](../handoff/TE-ENV-ART-00_RESUME.md#a0--历史需求对账)

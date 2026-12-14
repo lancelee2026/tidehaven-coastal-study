@@ -1,0 +1,53 @@
+{
+  "task": "TE-ENV-ART-00",
+  "lockedProduction": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "independentR01LocalHead": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
+  "publicParent": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+  "gates": {
+    "G34C_CLOSEOUT": "APPROVED_PARTIAL",
+    "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+    "QUALITY_AUDIT_GATE": "PASS_SCOPED",
+    "BASELINE_EVIDENCE_GATE": "PASS_SCOPED",
+    "PLAN_GATE": "PASS_SCOPED",
+    "DEV_GATE": "READY_FOR_REVIEW",
+    "QA_LEVEL": "L1",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "WORKSPACE_GATE": "PASS",
+    "RUNTIME_GATE": "PASS_SCOPED",
+    "HANDOFF_GATE": "SINGLE_FILTERED_PLANNING_SNAPSHOT",
+    "FROZEN_STORY_GATE": "PASS_SCOPED",
+    "PRODUCTION_ZERO_DIFF_GATE": "PASS_SCOPED",
+    "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED",
+    "ASSET_GATE": "PASS_SCOPED_REUSE_AUDIT",
+    "G30_CAT_COMMERCIAL_RELEASE_GATE": "BLOCKED",
+    "PERFORMANCE_GATE": "INHERITED_PASS_SCOPED",
+    "HUMAN_AUDIO_VISUAL": "NOT_RUN",
+    "WINDOWS_GATE": "NOT_RUN"
+  },
+  "currentP1": {
+    "id": "G34C-SAVE-ROLLBACK-01",
+    "historicalSeverity": "P1",
+    "status": "CLOSED_VERIFIED_SCOPED",
+    "currentBlocker": false
+  },
+  "preserved": {
+    "g34cOriginal": {
+      "QA_STATUS": "PARTIAL",
+      "SAVE_GATE": "FAIL",
+      "ENGINEERING_GATE": "BLOCKED"
+    },
+    "r01Independent": {
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "PASS_SCOPED"
+    },
+    "g34cCurrentEngineering": "READY_TO_ADVANCE",
+    "performanceNewFormal": "NOT_RUN",
+    "OP-25": "P1 OPEN_DIAGNOSED_PARTIAL",
+    "RENDER-JITTER-01": "P0 OPEN_INTERMITTENT",
+    "CAT_COMMERCIAL": "P0 RELEASE_BLOCKER",
+    "subsequentImplementation": "HOLD_PENDING_APPROVAL"
+  }
+}

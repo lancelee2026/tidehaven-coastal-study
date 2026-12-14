@@ -1,0 +1,475 @@
+{
+  "stage": "TE-ENV-ART-00",
+  "lockedProduction": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "localQa": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
+  "publicParent": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+  "runs": [
+    {
+      "run": 1,
+      "status": "TEST_INVALID",
+      "attestation": {
+        "gamePid": 66004,
+        "gameBirth": "Tue Dec 15 02:34:29 2026",
+        "gameExit": 1,
+        "loggerPid": 66006,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "checks": {},
+      "manifestErrors": null,
+      "sampleCount": 1,
+      "hostPid": 66004,
+      "thermalStates": [
+        "nominal"
+      ],
+      "reason": "Harness override of inherited _view caused parse rejection",
+      "points": 0,
+      "files": {
+        "host.json": {
+          "file": "take-1-host.json.gz",
+          "sha256": "42be2a67ee03dc57e6bac90180ab04fe89961f89d303719be752fa4d25eed170",
+          "bytes": 625
+        },
+        "supervisor.json": {
+          "file": "take-1-supervisor.json.gz",
+          "sha256": "d892697317cc7a9c764e1b13603678ff45dbb83fc527f8308265cc88a9792fb9",
+          "bytes": 116
+        },
+        "console.txt": {
+          "file": "take-1-console.txt.gz",
+          "sha256": "7409d1e49b568d5d0bb187500bffae09de2076280b7bf808cc0175fdc522e98a",
+          "bytes": 351
+        }
+      }
+    },
+    {
+      "run": 2,
+      "status": "PASS_SCOPED",
+      "attestation": {
+        "gamePid": 66169,
+        "gameBirth": "Tue Dec 15 02:34:53 2026",
+        "gameExit": 0,
+        "loggerPid": 66171,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "checks": {
+        "approach": true,
+        "coast": true,
+        "h01-porch-to-sea": true,
+        "home": true,
+        "mainStreet": true,
+        "porch": true,
+        "t01-saltwind-street": true,
+        "v01-coast-and-road-shoulder": true
+      },
+      "manifestErrors": [],
+      "sampleCount": 16,
+      "hostPid": 66169,
+      "thermalStates": [
+        "nominal"
+      ],
+      "reason": null,
+      "points": 37,
+      "files": {
+        "run.json": {
+          "file": "take-2-run.json.gz",
+          "sha256": "017d0ccd7b81cd0a80373de4eaf62235ac4aeb86c2591d19ed777ae7a5871c48",
+          "bytes": 5120
+        },
+        "host.json": {
+          "file": "take-2-host.json.gz",
+          "sha256": "1adf51938eba8a4242a39c452fe9918496689f1b90c25055687eb42d589b6a49",
+          "bytes": 1422
+        },
+        "supervisor.json": {
+          "file": "take-2-supervisor.json.gz",
+          "sha256": "14febd2950ea011e2ba34c8caa0f65ceb3aa04f1f1a40bf15c09e9afddf73953",
+          "bytes": 117
+        },
+        "phase": {
+          "file": "take-2-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console.txt": {
+          "file": "take-2-console.txt.gz",
+          "sha256": "ce8b7e8ac1c61134b2673635d34c2987cfa30e34c85cfc7758a64d9f548fced5",
+          "bytes": 6577
+        }
+      },
+      "configuration": {
+        "actors": [
+          "cafe_keeper",
+          "grocery_keeper",
+          "bay_fisher",
+          "fish_shopkeeper",
+          "repair_keeper",
+          "craft_keeper"
+        ],
+        "adapter": "Apple M4 (Apple9)",
+        "architecture": "arm64",
+        "bike": true,
+        "bowls": 2,
+        "cameraPos": [
+          -5.04,
+          4.32,
+          -0.92
+        ],
+        "candidateOn": true,
+        "cap": 60,
+        "catClips": 51,
+        "catG30Active": true,
+        "core": true,
+        "currentWorld": "<null>",
+        "debugBuild": true,
+        "driver": "metal",
+        "energyOptEnabled": true,
+        "g12SpaceEnabled": true,
+        "g20Coast": true,
+        "g22Boating": true,
+        "g23R01": true,
+        "g23Town": true,
+        "g24CoastLife": true,
+        "g25SeaLife": true,
+        "g26ReefHabitat": true,
+        "g27Dive": true,
+        "g28Wreck": true,
+        "g29Bicycle": true,
+        "g30Cat": true,
+        "g33b": true,
+        "g34aEnabled": true,
+        "g34aNodePresent": true,
+        "g34bEnabled": true,
+        "g34bNodePresent": true,
+        "g34cCatalog": true,
+        "g34cEnabled": true,
+        "g34cGear": true,
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "lightingEnergyOptEnabled": true,
+        "maxFpsCap": 60,
+        "method": "forward_plus",
+        "model": "Mac16,13",
+        "os": "macOS",
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "pid": 66169,
+        "playerPos": [
+          -5.04,
+          2.68,
+          -0.92
+        ],
+        "productionSourceSha": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+        "quality": "medium",
+        "residentSchedule": true,
+        "scale": 0.769999980926514,
+        "scalingMode": 2,
+        "screenRefreshHz": 60.0,
+        "seaArtA01": true,
+        "seaArtA02": true,
+        "seaArtA03": true,
+        "sessionIsIsolated": true,
+        "sourceSha": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
+        "townStory": true,
+        "upsamplingEnabled": true,
+        "upsamplingScale": 0.77,
+        "version": "4.7.2-stable (official)",
+        "viewportScaling3dMode": 2,
+        "viewportScaling3dScale": 0.77,
+        "viewportSize": [
+          1920,
+          1080
+        ],
+        "vsync": 1,
+        "vsyncMode": 1,
+        "weather": "day",
+        "window": [
+          1920,
+          1080
+        ],
+        "world": "town",
+        "worldIdentity": {
+          "a02NodePresent": true,
+          "a03NodePresent": true,
+          "appCurrentWorld": "town",
+          "boatNodePresent": true,
+          "g20StreamPresent": true,
+          "g25NodePresent": true,
+          "g26NodePresent": true,
+          "oceanS2bMode": "MIT_FFT_128x128_2C_30HZ",
+          "oceanS2bPresent": true,
+          "reefWaterNodePresent": true,
+          "townNodePresent": true
+        }
+      }
+    }
+  ],
+  "newImages": {
+    "h01-porch-to-sea": {
+      "camera": [
+        -6.523,
+        4.32,
+        2.361
+      ],
+      "cameraIsPlayer": true,
+      "feet": [
+        -6.523,
+        2.68,
+        2.361
+      ],
+      "forward": [
+        0.847,
+        -0.184,
+        -0.498
+      ],
+      "id": "h01-porch-to-sea",
+      "weather": "day",
+      "source": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+      "file": "h01-porch-to-sea.jpg",
+      "sha256": "db6701a1c26830cc5ce691f3f7e8394f3f7f1d59bd63d3e911bb7fe42a91afde",
+      "bytes": 450092,
+      "scope": "Native first-person player camera. No cat model or other trial media in selected frame."
+    },
+    "v01-coast-and-road-shoulder": {
+      "camera": [
+        3.549,
+        4.639,
+        -6.464
+      ],
+      "cameraIsPlayer": true,
+      "feet": [
+        3.549,
+        2.999,
+        -6.464
+      ],
+      "forward": [
+        0.363,
+        -0.26,
+        -0.895
+      ],
+      "id": "v01-coast-and-road-shoulder",
+      "weather": "day",
+      "source": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+      "file": "v01-coast-and-road-shoulder.jpg",
+      "sha256": "e998f7ee1977d259a2d3e1e65b985163f27ef8c80fb2505977b2e45c270f5867",
+      "bytes": 514813,
+      "scope": "Native first-person player camera. No cat model or other trial media in selected frame."
+    },
+    "t01-saltwind-street": {
+      "camera": [
+        -29.955,
+        9.935,
+        -186.662
+      ],
+      "cameraIsPlayer": true,
+      "feet": [
+        -29.955,
+        8.295,
+        -186.662
+      ],
+      "forward": [
+        -0.017,
+        -0.052,
+        -0.999
+      ],
+      "id": "t01-saltwind-street",
+      "weather": "day",
+      "source": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+      "file": "t01-saltwind-street.jpg",
+      "sha256": "f8d36970262d76db99958de01cb01ea1fd8058cb08d7d6426110fff25805f03c",
+      "bytes": 389996,
+      "scope": "Native first-person player camera. No cat model or other trial media in selected frame."
+    }
+  },
+  "fixedVisualReferences": {
+    "P01": {
+      "path": "handoff/evidence/g34c/r01/independent/home-to-original-berth.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "f8a41c41b529191d979136c495790a560ed83b072eea8cb3f69e14ac260b4c44",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "4bb8b582",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Original berth and hull",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "T02": {
+      "path": "handoff/evidence/g33b/independent/fish-shop.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "71827ef3e6166daec38654ab7fe5d6b5d8499c65d2f59cd1c907d14a8cb7f2b3",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "04234fb5",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Fish shop",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "T03": {
+      "path": "handoff/evidence/g33b/independent/repair-shop.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "9ee300a8bba046491a7469521bedbcd8d5a1ac8c2e9b3e8aeffa98a9b972f8bc",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "04234fb5",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Repair shop",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "T04": {
+      "path": "handoff/evidence/g33b/independent/craft-studio.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "9caef1ef8b23fa10a74b54d9f40b9da2ffbc396d913c6d1399896e1ce2844eed",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "04234fb5",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Craft studio",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "W01-reef": {
+      "path": "handoff/evidence/g34b/independent/qa_reef_abalone.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "a07458af062e1039d8c1882b0e45ae4ee805bdad769135e4be49b2edc1cc7fd3",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Shallow reef",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "W01-wreck": {
+      "path": "handoff/evidence/g34a/independent/qa02-cargo.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "b108a3beb67a082f631049bc8bdb9f57d014e214e30fdd837112e5089be1af74",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "03920011",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Wreck cargo bay",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "W02": {
+      "path": "handoff/evidence/g34b/independent/qa_whale_pass.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "8a640e8e678f6fedf1ba044febe0af8e9e532742093962724e11df8620a7d963",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Offshore whale",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "golden-bluetime": {
+      "path": "handoff/screenshots/te-ocean-energy-01/04_ref_bluetime_72c124f_web.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "f398a438db00a1e68e001beaca7e43a4c0a9a1f5a0d141869b7595fdd2fccba9",
+      "observedResolution": [
+        1280,
+        720
+      ],
+      "source": "72c124f6d396ff4caee53944c37db42bcc63d807",
+      "sceneProfile": "Historical Web rendering",
+      "weather": "day",
+      "purpose": "Optics and seabed composition",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "golden-s2": {
+      "path": "handoff/screenshots/te-ocean-energy-01/s2-l3-qa/qa_v05_upward_day.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "a086354bfdacb60e187766d943e07c6d0552602d8e0deb4c52e5beac61dd4429",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "18f06735",
+      "sceneProfile": "1920x1080 Medium FSR2 .77",
+      "weather": "day",
+      "purpose": "Upward Snell window",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "golden-window-day": {
+      "path": "handoff/screenshots/te-ocean-energy-01/s2a/e04_cottage_window_day_post.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "d4c0abec402a187aadff4c4cdb723cf005b5a58ca47e740992ee10b32dc44691",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "ef70b8f9",
+      "sceneProfile": "S2-A historical player view",
+      "weather": "day",
+      "purpose": "Window spatial balance",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    },
+    "golden-window-rain": {
+      "path": "handoff/screenshots/te-ocean-energy-01/s2b/final_s2b_V09_cottage_window_rain_night.jpg",
+      "parentContents": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+      "sha256": "7ad5a29e4c5989ffa4cfd57230fc6555f23c7aec661a5e053be426ac1d56e773",
+      "observedResolution": [
+        1920,
+        1080
+      ],
+      "source": "02e0da4b",
+      "sceneProfile": "S2-B historical player view",
+      "weather": "rain/night",
+      "purpose": "Warm interior and cold ocean",
+      "capture": "Historical game evidence imported by reference, no new capture"
+    }
+  },
+  "mainRepresentativeViews": 10,
+  "humanSignoff": "NOT_RUN",
+  "newPerformanceFormal": "NOT_RUN",
+  "opCoverage": [
+    "OP-01",
+    "OP-02",
+    "OP-03",
+    "OP-04",
+    "OP-05",
+    "OP-06",
+    "OP-07",
+    "OP-08",
+    "OP-09",
+    "OP-10",
+    "OP-11",
+    "OP-12",
+    "OP-13",
+    "OP-14",
+    "OP-15",
+    "OP-16",
+    "OP-17",
+    "OP-18",
+    "OP-19",
+    "OP-20",
+    "OP-21",
+    "OP-22",
+    "OP-23",
+    "OP-24",
+    "OP-25"
+  ]
+}

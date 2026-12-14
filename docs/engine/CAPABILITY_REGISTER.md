@@ -477,3 +477,9 @@ G34-C 独立 L3 实机复核候选源码 `1e0019e7`。正常主备轮转/B 只�
 G34-C R01 锁定 `4bb8b582`。C 槽事务保全以及手记模态定向补正。小屋至原泊位通过。出海、潜捕、货仓和原泊位上岸通过。港至杂货铺通过。实兑并生成回家接力档通过。成交后回家通过。同一因果链通过。历史独立 QA 的 P1 SAVE_GATE=FAIL、已通过的正式 30 秒及其余有界证据继续留档。 [R01](../../handoff/TE-G34C_RESUME.md)
 
 G34-C R01 独立 L3 复核确认不同字节 A/B/C 事务保护、两处真实中断重启、只读 F9 与人工维护后正常 F5。双分辨率 J 守卫及背包手记按钮有效。中心线补验小屋至泊位、泊位至杂货铺、交易和存档语义。完整开发链与原性能继承，原 G34-C FAIL 留档。 [独立复验](../../handoff/evidence/g34c/r01/independent/REVIEW.md)
+
+### G34-C 最终收口与品质基线（2026-12-15）
+
+锁定 `4bb8b582`。Lance 批准 G34-C 技术 APPROVED_PARTIAL、ENGINEERING_GATE=READY_TO_ADVANCE。R01 独立 L3 PASS_SCOPED 确认存档阻断关闭、J 模态和作用域路线。完整生活链继承开发四段原生接力与独立陆路/交易字段验证，木椅按正常距离实际落座起身通过。原 G34-C 独立 FAIL 永久保留。历史图鉴及完整渔获、生态能力未迁移部分、全部稳定 ID 与批准 schema 保全。
+
+现役 H01/V01/T01 机位已按严格热监督取景。G34-A 船舱、G34-B 近礁和外海、G33-B 三店及 S2 光学、BlueTime 与 G30 认可猫资料作为分版本黄金参考。保护北极星的猫与海，明确 ENV/LIGHT/LIFE/UIUX/AUDIO 依赖。本次 QA_LEVEL=L1，产品与生产 HOLD。 [R01 独立证据](../../handoff/evidence/g34c/r01/independent/REVIEW.md) · [现役品质规划与黄金参考](../../handoff/TE-ENV-ART-00_RESUME.md)

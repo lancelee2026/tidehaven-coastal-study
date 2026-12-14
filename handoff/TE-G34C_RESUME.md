@@ -1,5 +1,11 @@
 # TE-G34C · 实体潜水装备与渔获手记
 
+## 负责人最终批准 · 技术 APPROVED_PARTIAL
+
+2026-12-15。Lance 批准收口，G34C-SAVE-ROLLBACK-01 当前 P1 解除，CLOSED / VERIFIED_SCOPED。原 G34-C 独立 L3 FAIL/PARTIAL 及原始失败保留。R01 独立 L3 QA_STATUS=PASS_SCOPED。生产 `4bb8b58264cc9100f7009f48ba095d116e8b3198`，本地 QA `1ffa89f6545187374fabf25cde210c5bc1b8ce75`，独立公开 `7c3f9df360c0a82abd014e237b1d236b60f519f9`。J 定向通过。原生生活链继承开发四段因果链及独立陆路和字段复测，原门前超距离案例保留，按正常距离落座起身已由独立 QA 验证。工程 READY_TO_ADVANCE，产品和生产 HOLD。已批准转入 ENV-ART-00 规划审计。 [当前接力](TE-ENV-ART-00_RESUME.md) · [独立原裁决](evidence/g34c/r01/independent/REVIEW.md)
+
+---
+
 ## R01 第二次许可过滤交接 · 独立 L3 QA
 
 2026-12-15。唯一生产树 `HS09-TE-G20`，分支 `te-g31/home-life`，共享 `HS09-T01.6/.git`。最终受测源码 `4bb8b58264cc9100f7009f48ba095d116e8b3198`，接手开发 HEAD `68ce408f6f5e8189c0282b93fc4b328a8a9a0d00`，公开父提交 `c112fadd124feefc71d17e0238bb3f97df9487d4`。QA 本地 HEAD 见第二次公开快照提交说明。原 G34-C 的独立 FAIL 保留。
