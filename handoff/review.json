@@ -1,11 +1,11 @@
 {
-  "task": "TE-G34C",
+  "task": "TE-G34C-R01",
   "revision": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
-  "status": "BLOCKED",
-  "role": "independentQA",
+  "status": "READY_FOR_REVIEW",
+  "role": "development",
   "branch": "te-g31/home-life",
-  "sourceCommit": "1e0019e7683d526d362ba7b2369095e458efe9b1",
-  "srcDiffLines": 658,
+  "sourceCommit": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "srcDiffLines": 204,
   "priorLockedProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
   "baselineLocal": "5c56f95f0b1b2fe6cc435da8f33c7f94c084f370",
   "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
@@ -13,8 +13,8 @@
   "resume": "handoff/TE-G34C_RESUME.md",
   "productionGate": "HOLD",
   "qaLevel": "L3",
-  "qaStatus": "PARTIAL",
-  "engineeringGate": "BLOCKED",
+  "qaStatus": "NOT_RUN",
+  "engineeringGate": "READY_FOR_REVIEW",
   "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -1774,14 +1774,14 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "PASS_SCOPED",
-    "DEV_GATE": "PARTIAL",
+    "independentQA": "NOT_RUN",
+    "DEV_GATE": "READY_FOR_REVIEW",
     "QA_LEVEL": "L3",
-    "QA_STATUS": "PARTIAL",
-    "ENGINEERING_GATE": "BLOCKED",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
-    "WORKSPACE_GATE": "PASS_SCOPED",
+    "WORKSPACE_GATE": "PASS",
     "CORE-01-A": "PARTIAL",
     "CORE-01-B": "PASS",
     "CORE-01-C": "PASS",
@@ -1812,13 +1812,17 @@
     "HABITAT_GATE": "PASS_SCOPED",
     "ECOLOGY_GATE": "PARTIAL",
     "GEAR_GATE": "PARTIAL",
-    "JOURNAL_GATE": "PARTIAL",
+    "JOURNAL_GATE": "PASS_SCOPED",
     "ECONOMY_GATE": "PARTIAL",
-    "SAVE_GATE": "FAIL",
-    "LIFE_LOOP_GATE": "PARTIAL",
+    "SAVE_GATE": "PASS_SCOPED",
+    "LIFE_LOOP_GATE": "PASS_SCOPED",
     "PERFORMANCE_GATE": "PASS_SCOPED",
     "LIFECYCLE_GATE": "PARTIAL",
-    "HANDOFF_GATE": "SECOND_FILTERED_QA_SNAPSHOT"
+    "HANDOFF_GATE": "FIRST_FILTERED_DEVELOPMENT_SNAPSHOT",
+    "HUMAN_AUDIO_VISUAL": "NOT_RUN",
+    "WINDOWS_GATE": "NOT_RUN",
+    "FROZEN_STORY_GATE": "PASS_SCOPED",
+    "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED"
   },
   "performance": {
     "street-walk": {
@@ -1856,11 +1860,11 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/evidence/g34a/independent/qa01-approach.jpg",
-    "handoff/evidence/g34a/independent/qa02-cargo.jpg",
-    "handoff/evidence/g34a/independent/qa04-exit.jpg",
-    "handoff/evidence/g34a/independent/qa05-new-wreck.jpg",
-    "handoff/evidence/g34a/independent/qa05-old-a03.jpg"
+    "handoff/evidence/g34c/r01/1080p-journal-scrolled.jpg",
+    "handoff/evidence/g34c/r01/1080p-pause-after-j.jpg",
+    "handoff/evidence/g34c/r01/720p-pause-after-j.jpg",
+    "handoff/evidence/g34c/r01/grocery-exchange.jpg",
+    "handoff/evidence/g34c/r01/home-to-original-berth.jpg"
   ],
   "developmentLocalHead": "441961d1e55ec01fd01bbb2c2087d071c012f971",
   "developmentPublicSnapshot": "ea18fedfc07a5bb798c0db5db4c99619acc71bb6",
@@ -3405,7 +3409,7 @@
       }
     }
   },
-  "evidenceIndex": "handoff/evidence/g34c/independent/index.json",
+  "evidenceIndex": "handoff/evidence/g34c/r01/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -4498,5 +4502,113 @@
     "sourceProof": "handoff/evidence/g34c/independent/production-proof.json",
     "workspace": "handoff/evidence/g34c/independent/workspace.json",
     "c0Approval": "handoff/evidence/g34c/C0-APPROVAL.md"
+  },
+  "g34cR01": {
+    "productionSource": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "originalIndependentHead": "eb44decce6a48335dd38bb6b634ad1131ab110b6",
+    "publicParent": "35e3ac70246c844b8f85d9c7a98fc7dec2973c43",
+    "gates": {
+      "INHERITANCE_GATE": "PARTIAL",
+      "ASSET_GATE": "PASS_SCOPED",
+      "GEAR_GATE": "PARTIAL",
+      "JOURNAL_GATE": "PASS_SCOPED",
+      "ECONOMY_GATE": "PARTIAL",
+      "SAVE_GATE": "PASS_SCOPED",
+      "LIFE_LOOP_GATE": "PASS_SCOPED",
+      "PERFORMANCE_GATE": "PASS_SCOPED",
+      "LIFECYCLE_GATE": "PARTIAL",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L3",
+      "QA_STATUS": "NOT_RUN",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "PASS_SCOPED",
+      "HANDOFF_GATE": "FIRST_FILTERED_DEVELOPMENT_SNAPSHOT",
+      "HUMAN_AUDIO_VISUAL": "NOT_RUN",
+      "WINDOWS_GATE": "NOT_RUN",
+      "independentQA": "NOT_RUN",
+      "FROZEN_STORY_GATE": "PASS_SCOPED",
+      "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED"
+    },
+    "lifeLoop": {
+      "homeToBerth": true,
+      "routeToSeaCatchAndReturn": true,
+      "portToGrocery": true,
+      "groceryExchange": true,
+      "groceryToHome": true,
+      "continuousHashChain": true,
+      "checkpoints": [
+        {
+          "run": "route-home",
+          "inputSha256": null,
+          "output": {
+            "aboard": null,
+            "caught": 0,
+            "feet": [
+              15.653,
+              0.212,
+              -23.797
+            ],
+            "label": "home-to-original-berth",
+            "sha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+            "version": "g34c"
+          }
+        },
+        {
+          "run": "route-sea-retest",
+          "inputSha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+          "output": {
+            "aboard": null,
+            "caught": 1,
+            "feet": [
+              15.57,
+              0.149,
+              -23.2
+            ],
+            "label": "sea-to-original-berth",
+            "sha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+            "version": "g34c"
+          }
+        },
+        {
+          "run": "route-town",
+          "inputSha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+          "output": {
+            "aboard": null,
+            "caught": 0,
+            "feet": [
+              -25.677,
+              6.924,
+              -218.82
+            ],
+            "label": "grocery-exchange-before-home",
+            "sha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+            "version": "g34c"
+          }
+        },
+        {
+          "run": "route-return",
+          "inputSha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+          "output": {
+            "aboard": null,
+            "caught": 0,
+            "feet": [
+              -6.488,
+              2.68,
+              -0.96
+            ],
+            "label": "shop-to-home",
+            "sha256": "4919954d2d89d004ca1b805d0109496f3a41be055d7dad27117434144048ad14",
+            "version": "g34c"
+          }
+        }
+      ]
+    },
+    "evidence": "handoff/evidence/g34c/r01/REVIEW.md",
+    "workspace": "handoff/evidence/g34c/r01/workspace.json",
+    "frozenStory": "handoff/evidence/g34c/r01/production-proof.json",
+    "realSaveFingerprints": "handoff/evidence/g34c/r01/real-save-fingerprints.json"
   }
 }

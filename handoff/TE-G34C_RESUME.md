@@ -1,5 +1,33 @@
 # TE-G34C · 实体潜水装备与渔获手记
 
+## R01 第一次许可过滤开发交接
+
+2026-12-15 · 研发总控授权定向补正。新生产源码 `4bb8b58264cc9100f7009f48ba095d116e8b3198`，原源码 `1e0019e7683d526d362ba7b2369095e458efe9b1`，原独立 QA HEAD `eb44decce6a48335dd38bb6b634ad1131ab110b6`。公开树沿 `35e3ac70246c844b8f85d9c7a98fc7dec2973c43` 快进。正式树 `HS09-TE-G20`，分支 `te-g31/home-life`，共享 `HS09-T01.6/.git`。原独立 SAVE_GATE=FAIL、QA_STATUS=PARTIAL 为历史裁决。 [R01 门禁](evidence/g34c/r01/gates.json) · [原始运行](evidence/g34c/r01/index.json) · [真实路径及辅助工件](evidence/g34c/r01/real-save-fingerprints.json) · [工作区](evidence/g34c/r01/workspace.json)
+
+**DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+小屋至原泊位通过。出海、潜捕、货仓和原泊位上岸通过。港至杂货铺通过。实兑并生成回家接力档通过。成交后回家通过。同一因果链通过。 [R01 开发判定](evidence/g34c/r01/REVIEW.md)
+
+### 存档重验与只读恢复
+
+- C 主备继续沿用既有校验与原子写入。保存先保留上一份主档及已有备份，在 `.g34c-transaction/intent` 记录本次事务的三个摘要，`backup` 保有本次可能轮转的原备份。主档提交与备份轮转各自验证 SHA-256。双故障保留 `.g34c-previous`。仅在主备达到已核验的成功状态或原样回滚后清理已知工件。
+- F9 在候选 C 打开时，按意图摘要、C 校验、主备关系核对恢复副本。能唯一确认时只读载入上一份主档。主备与事务工件有冲突、旧版遗留没有意图摘要或校验失败时阻断。存在遗留物时禁止 F5、禁止 B 回灌。C-off 继续走 B 自己的槽，拒绝读写 C 名称、C 内容和 C 恢复工件。
+- 人工处理需先关闭所有游戏进程。归档整个槽和关联工件后，校验 `intent.previous` 与 `.g34c-previous`，校验 `intent.backup` 与历史备份及事务归档，对照受支持的 C 版本。在隔离副本确认后才回置成 C 主备，保留原始档案并移出已解决的事务工件，重启按 F9 后再 F5。来源、角色或摘要无法确认时维持阻断。旧冻结版本只走旧槽。
+- 测试为开发自测。隔离子进程的明确提交边界中断模拟未覆盖断电、坏盘或 Windows。人工实鼠、人工音画、长期热态未验。外海及近礁正式 30 秒使用原独立证据，本次生产差异限保存和手记输入事件。
+
+### 复演入口
+
+每次使用现有严格热监督和全新的 `/tmp` 槽。先以 `preflight` 做解析、继承签名与生效栈核对，再运行 `home`。后续 `sea`、`town`、`return` 必须由上一段原生 F5 的原字节接力。两种分辨率用 `gear` 和 `gear720`。保存矩阵用 `faults --r01-b-source <隔离 B 富档>`，之后用 `interruption --r01-source-slot <矩阵隔离主档>`。`recovery` 只接收同一次实际中断的主档及隔离工件，变体和 PID、退出码见索引。售罄验证用 `sold` 与 `sold --r01-sold-backup yes`。真实档只取指纹。
+
+```sh
+D="$(mktemp -d /tmp/te-g34c-r01.XXXXXXXX)"
+bash tools/godot/g34c/run_r01.sh "$D" preflight 4bb8b58264cc9100f7009f48ba095d116e8b3198
+```
+
+发布后等待研发总控外审。独立 L3 QA 尚未启动。
+
+---
+
 ## 第二次许可过滤交接 · 独立 L3 QA
 
 2026-12-15。唯一生产树 `HS09-TE-G20`，共享对象库 `HS09-T01.6/.git`，分支 `te-g31/home-life`。受测源码 `1e0019e7683d526d362ba7b2369095e458efe9b1`，接手开发 HEAD `441961d1e55ec01fd01bbb2c2087d071c012f971`。本轮独立本地 QA HEAD 记录在第二次许可过滤公开快照的提交说明。公开树沿 `ea18fedfc07a5bb798c0db5db4c99619acc71bb6` 快进。 [独立门禁](evidence/g34c/independent/REVIEW.md) · [原始证据](evidence/g34c/independent/index.json) · [工作区与生产证明](evidence/g34c/independent/production-proof.json)

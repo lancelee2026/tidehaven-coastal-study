@@ -29,6 +29,9 @@ const InventorySystemScript = preload("res://scripts/inventory_system.gd")
 const ShoreForagingScript = preload("res://scripts/shore_foraging.gd")
 const DiveJournalC := preload("res://scripts/dive_journal_g34c.gd")
 const DiveGearC := preload("res://scripts/dive_gear_g34c.gd")
+const G34C_PREVIOUS := ".g34c-previous"
+const G34C_TRANSACTION := ".g34c-transaction"
+const G34C_TEMPS := [".tmp", ".bak.tmp", ".g34c-previous.tmp"]
 const LifeLoopUIScript = preload("res://scripts/life_loop_ui.gd")
 const CatCompanionScene = preload("res://scenes/CatCompanion.tscn")
 
@@ -800,7 +803,7 @@ func _setup_life_ui() -> void:
 	)
 	life_ui.save_game_requested.connect(func():
 		var sr = save_session_state()
-		life_ui.set_has_save(bool(sr.get("saved", false)) or FileAccess.file_exists(session_path))
+		life_ui.set_has_save(bool(sr.get("saved", false)) or _has_session_save())
 		life_ui.show_toast(str(sr.get("message", "已保存进度" if sr.get("saved", false) else "保存失败")))
 	)
 	life_ui.load_game_requested.connect(func():
@@ -1324,7 +1327,7 @@ func _atomic_write_verified_json(dst_path: String, json_str: String, simulate_wr
 		return {"ok": false, "reason": "ATOMIC_RENAME_FAILED_SIMULATED"}
 	var ren_err = DirAccess.rename_absolute(abs_tmp, abs_dst)
 	if ren_err != OK:
-		if OS.has_feature("web"):
+		if OS.has_feature("web") and not g34c_enabled:
 			# Web IDBFS fallback: ONLY return ok if direct write AND post-write re-read validation BOTH succeed!
 			var fw = FileAccess.open(dst_path, FileAccess.WRITE)
 			if fw == null:
@@ -1366,7 +1369,12 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 	var bak_path = sess_path + ".bak"
 	if not _g34c_path_allowed(sess_path):
 		return {"saved": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
-	if g34c_enabled and not _slot_pair_exists(sess_path) and _slot_pair_exists(g34c_import_path) and not _g34c_imported:
+	if g34c_enabled and _g34c_has_recovery(sess_path):
+		return {"saved": false, "reason": "G34C_RECOVERY_PENDING",
+			"message": "保存已暂停，恢复文件已保留。请按 F9 检查恢复状态。"}
+	if not g34c_enabled and _g34c_has_recovery(sess_path, true):
+		return {"saved": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
+	if g34c_enabled and not _g34c_slot_exists(sess_path) and _slot_pair_exists(g34c_import_path) and not _g34c_imported:
 		return {"saved": false, "reason": "G34C_IMPORT_REQUIRED", "message": "请先用 F9 载入已有进度"}
 	var prev_check := _read_and_validate_save_file(sess_path)
 	var primary_reason := str(prev_check.get("reason", ""))
@@ -1467,7 +1475,7 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 			"path": sess_path,
 			"backupUpdated": backup_updated,
 			"reason": reason,
-			"message": "保存失败（原存档未被破坏）: " + reason,
+			"message": wr.get("message", "保存失败（原存档未被破坏）: " + reason),
 		}
 	return {
 		"saved": true,
@@ -1476,7 +1484,7 @@ func save_session_state(custom_path: String = "", opts: Dictionary = {}) -> Dict
 		"backupUpdated": backup_updated,
 		"luminaireCount": luminaires.entries.size(),
 		"payload": payload,
-		"message": "已安全保存进度（含备份校验、背包、布置与猫咪状态）",
+		"message": wr.get("message", "已安全保存进度（含备份校验、背包、布置与猫咪状态）"),
 	}
 
 func _slot_pair_exists(path: String) -> bool:
@@ -1486,32 +1494,176 @@ func _slot_pair_exists(path: String) -> bool:
 func _g34c_path_allowed(path: String) -> bool:
 	if g34c_enabled:
 		return path == session_path
-	return path.get_file().trim_suffix(".bak") != DiveJournalC.SLOT.get_file()
+	var canonical := DiveJournalC.SLOT.get_file()
+	for part in path.split("/"):
+		if part == canonical or part.begins_with(canonical + ".") \
+				or part.ends_with(G34C_TRANSACTION) or part.ends_with(G34C_PREVIOUS) or part.ends_with(G34C_PREVIOUS + ".tmp"):
+			return false
+	return true
+
+
+# FileAccess.file_exists alone misses directories that can obstruct an atomic rename.
+func _g34c_stamp(path: String) -> String:
+	var absolute := ProjectSettings.globalize_path(path)
+	var parent := DirAccess.open(absolute.get_base_dir())
+	if parent != null and parent.is_link(absolute.get_file()):
+		return "link"
+	if FileAccess.file_exists(path):
+		var digest := FileAccess.get_sha256(path)
+		return digest if not digest.is_empty() else "unreadable"
+	return "directory" if DirAccess.dir_exists_absolute(absolute) else "missing"
+
+
+func _g34c_has_recovery(path: String, c_off := false) -> bool:
+	for suffix in [G34C_PREVIOUS, G34C_TRANSACTION, G34C_PREVIOUS + ".tmp"]:
+		if _g34c_stamp(path + suffix) != "missing":
+			return true
+	for suffix in G34C_TEMPS:
+		if c_off:
+			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path + suffix)) if FileAccess.file_exists(path + suffix) else null
+			if data is Dictionary and DiveJournalC.owns_payload(data):
+				return true
+		elif _g34c_stamp(path + suffix) != "missing":
+			return true
+	return false
+
+
+func _g34c_slot_exists(path: String) -> bool:
+	return _g34c_stamp(path) != "missing" or _g34c_stamp(path + ".bak") != "missing" or _g34c_has_recovery(path)
+
+
+func _g34c_write_failure(reason: String, preserved: bool, recoverable := false) -> Dictionary:
+	var message := "保存失败，无法确认恢复。文件已保留，请关闭游戏后检查存档。"
+	if preserved:
+		message = "保存失败，已核验原主备档保持原样。"
+	elif recoverable:
+		message = "保存失败，已保留上次主档的恢复副本。按 F9 检查，只读恢复期间暂停保存。"
+	return {"ok": false, "reason": reason, "message": message}
+
+
+func _g34c_finish_transaction(path: String, previous_hash: String) -> bool:
+	for suffix in G34C_TEMPS:
+		if _g34c_stamp(path + suffix) != "missing":
+			return false
+	var pending := path + G34C_PREVIOUS
+	var digest := _g34c_stamp(pending)
+	if digest != "missing" and (digest != previous_hash or DirAccess.remove_absolute(ProjectSettings.globalize_path(pending)) != OK):
+		return false
+	var transaction := ProjectSettings.globalize_path(path + G34C_TRANSACTION)
+	for child in ["backup", "intent"]:
+		var file := transaction.path_join(child)
+		if FileAccess.file_exists(file) and DirAccess.remove_absolute(file) != OK:
+			return false
+	return DirAccess.remove_absolute(transaction) == OK
 
 
 func _write_g34c_pair(path: String, previous: Dictionary, text: String, fail_write: bool, fail_rename: bool) -> Dictionary:
-	# Stage and validate both replacements before modifying either destination.
-	var pending_backup := ProjectSettings.globalize_path(path + ".g34c-previous")
+	var pending := path + G34C_PREVIOUS
+	var transaction := ProjectSettings.globalize_path(path + G34C_TRANSACTION)
+	var backup := path + ".bak"
 	var has_previous: bool = previous.get("ok", false)
+	var old_hash := str(previous.raw).sha256_text() if has_previous else ""
+	var new_hash := text.sha256_text()
+	# Exclusive directory creation also prevents two running instances from writing this C slot.
+	if _g34c_has_recovery(path) or DirAccess.make_dir_absolute(transaction) != OK:
+		return _g34c_write_failure("G34C_RECOVERY_PENDING", false)
+	var original_primary := _g34c_stamp(path)
+	var original_backup := _g34c_stamp(backup)
+	if original_primary in ["link", "directory", "unreadable"] or original_backup in ["link", "unreadable"] \
+			or (has_previous and original_primary != old_hash):
+		return _g34c_write_failure("G34C_SLOT_CONFLICT", false)
+	# Retain the previous backup independently until the new primary and rotation are both verified.
+	if original_backup not in ["missing", "directory"]:
+		var archived := transaction.path_join("backup")
+		if DirAccess.copy_absolute(ProjectSettings.globalize_path(backup), archived) != OK or _g34c_stamp(archived) != original_backup:
+			return _g34c_write_failure("G34C_BACKUP_STAGE_FAILED", false)
+	var intent := {"previous": old_hash, "backup": original_backup, "candidate": new_hash}
+	var record := transaction.path_join("intent")
+	var file := FileAccess.open(record, FileAccess.WRITE)
+	if file == null:
+		return _g34c_write_failure("G34C_INTENT_WRITE_FAILED", false)
+	var record_text := JSON.stringify(intent)
+	file.store_string(record_text)
+	file.flush()
+	file.close()
+	if FileAccess.get_sha256(record) != record_text.sha256_text():
+		return _g34c_write_failure("G34C_INTENT_VERIFY_FAILED", false)
+
+	var result := {"ok": true}
 	if has_previous:
-		var staged_backup := _atomic_write_verified_json(pending_backup, previous.raw)
-		if not staged_backup.ok:
-			return staged_backup
-	var result := _atomic_write_verified_json(path, text, fail_write, fail_rename)
+		result = _atomic_write_verified_json(pending, previous.raw)
+		if result.ok and _g34c_stamp(pending) != old_hash:
+			result = {"ok": false, "reason": "G34C_PREVIOUS_VERIFY_FAILED"}
+	if result.ok:
+		result = _atomic_write_verified_json(path, text, fail_write, fail_rename)
+		if result.ok and _g34c_stamp(path) != new_hash:
+			result = {"ok": false, "reason": "POST_COMMIT_VERIFY_FAILED:PRIMARY_BYTES"}
 	if result.ok and has_previous:
-		var backup := ProjectSettings.globalize_path(path + ".bak")
-		if DirAccess.rename_absolute(pending_backup, backup) != OK:
-			var restored := _atomic_write_verified_json(path, previous.raw)
-			result = {"ok": false, "reason": "BACKUP_ROTATION_FAILED" if restored.ok else "SAVE_ROLLBACK_FAILED"}
-		else:
-			result["backupUpdated"] = true
-	if FileAccess.file_exists(pending_backup):
-		DirAccess.remove_absolute(pending_backup)
-	return result
+		var rotation := _atomic_write_verified_json(backup, previous.raw)
+		if not rotation.ok or _g34c_stamp(backup) != old_hash:
+			result = {"ok": false, "reason": "BACKUP_ROTATION_FAILED", "ioReason": rotation.get("reason", "BACKUP_BYTES")}
+	if result.ok:
+		var verified_backup := old_hash if has_previous else original_backup
+		if _g34c_stamp(path) != new_hash or _g34c_stamp(backup) != verified_backup:
+			return _g34c_write_failure("G34C_FINAL_PAIR_VERIFY_FAILED", false, has_previous)
+		if _g34c_finish_transaction(path, old_hash):
+			return {"ok": true, "backupUpdated": has_previous}
+		return {"ok": true, "backupUpdated": has_previous, "cleanupPending": true,
+			"message": "进度已写入并校验。仍有事务文件，请退出游戏检查后再保存。"}
+
+	var reason: String = result.reason
+	var can_restore := has_previous and _g34c_stamp(pending) == old_hash
+	if _g34c_stamp(path) != original_primary and can_restore and _g34c_stamp(backup) == original_backup:
+		var restore_text := FileAccess.get_file_as_string(pending)
+		if restore_text.sha256_text() != old_hash:
+			return _g34c_write_failure("G34C_PREVIOUS_VERIFY_FAILED", false)
+		var restored := _atomic_write_verified_json(path, restore_text)
+		if not restored.ok or _g34c_stamp(path) != old_hash:
+			var failed := _g34c_write_failure("SAVE_ROLLBACK_FAILED", false, true)
+			failed.merge({"cause": reason, "rollbackReason": restored.get("reason", "PRIMARY_BYTES")})
+			return failed
+	var verified_originals := _g34c_stamp(path) == original_primary and _g34c_stamp(backup) == original_backup
+	if verified_originals and _g34c_finish_transaction(path, old_hash):
+		return _g34c_write_failure(reason, true)
+	return _g34c_write_failure(reason, verified_originals, can_restore)
+
+
+func _load_g34c_recovery(path: String) -> Dictionary:
+	# This path never edits a file. A crash, an active writer, and external edits can all leave artifacts.
+	var blocked := {"loaded": false, "reason": "G34C_RECOVERY_UNCONFIRMED",
+		"message": "无法确认存档恢复版本。已保留所有文件，暂停保存。请退出游戏后检查恢复文件。"}
+	var transaction := path + G34C_TRANSACTION
+	if not FileAccess.file_exists(transaction.path_join("intent")):
+		return blocked
+	var intent: Variant = JSON.parse_string(FileAccess.get_file_as_string(transaction.path_join("intent")))
+	var pending_path := path + G34C_PREVIOUS
+	var pending := _read_and_validate_save_file(pending_path)
+	if not intent is Dictionary or not pending.ok or str(pending.raw).sha256_text() != intent.get("previous") \
+			or _g34c_stamp(pending_path) != intent.get("previous") \
+			or not intent.get("candidate") is String or intent.candidate.length() != 64:
+		return blocked
+	var backup := _g34c_stamp(path + ".bak")
+	var prior: Variant = intent.get("backup")
+	if not prior is String or prior == "directory" or (prior != "missing" and _g34c_stamp(transaction.path_join("backup")) != prior):
+		return blocked
+	if backup != prior and backup != intent.previous:
+		return blocked
+	var primary := _g34c_stamp(path)
+	if primary not in ["missing", intent.previous, intent.get("candidate")]:
+		var problem := str(_read_and_validate_save_file(path).get("reason", ""))
+		if problem not in ["EMPTY_FILE", "CORRUPTED_JSON_PARSE_FAILED", "CORRUPTED_JSON_NOT_DICT"]:
+			return blocked
+	var loaded := _apply_validated_save_dict(pending.data)
+	var message := "已只读载入上次校验的主档。恢复文件仍保留，请退出游戏处理后再保存。"
+	if not player.water_recovery_notice.is_empty():
+		message += player.water_recovery_notice
+		player.water_recovery_notice = ""
+	loaded.merge({"loaded": true, "recoveryReadOnly": true, "state": pending.data, "message": message}, true)
+	return loaded
 
 
 func _has_session_save() -> bool:
-	return _slot_pair_exists(g34c_import_path) or FileAccess.file_exists(session_path) or FileAccess.file_exists(session_path + ".bak") \
+	return (g34c_enabled and _g34c_slot_exists(session_path)) or _slot_pair_exists(g34c_import_path) or _slot_pair_exists(session_path) \
 		or (r01_import_path != "" and (FileAccess.file_exists(r01_import_path) or FileAccess.file_exists(r01_import_path + ".bak"))) \
 		or (g33b_import_path != "" and (FileAccess.file_exists(g33b_import_path) or FileAccess.file_exists(g33b_import_path + ".bak")))
 
@@ -1632,8 +1784,12 @@ func load_session_state(custom_path: String = "") -> Dictionary:
 	var migrated_v1 = false
 	if not _g34c_path_allowed(sess_path):
 		return {"loaded": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
+	if not g34c_enabled and _g34c_has_recovery(sess_path, true):
+		return {"loaded": false, "reason": "INCOMPATIBLE_G34C", "message": _incompatible_message("INCOMPATIBLE_G34C")}
 	if g34c_enabled:
-		if not _slot_pair_exists(sess_path) and _slot_pair_exists(g34c_import_path):
+		if _g34c_has_recovery(sess_path):
+			return _load_g34c_recovery(sess_path)
+		if not _g34c_slot_exists(sess_path) and _slot_pair_exists(g34c_import_path):
 			for from in [g34c_import_path, g34c_import_path + ".bak"]:
 				var candidate := _read_and_validate_save_file(from, false, false, true)
 				if candidate.get("ok", false):
@@ -1790,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_J:
+			if g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):
+				return
 			_toggle_journal()
 			return
 		if event.keycode == KEY_I or event.keycode == KEY_TAB:

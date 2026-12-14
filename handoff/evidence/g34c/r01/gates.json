@@ -1,0 +1,122 @@
+{
+  "stage": "TE-G34C-R01",
+  "production": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "gates": {
+    "INHERITANCE_GATE": "PARTIAL",
+    "ASSET_GATE": "PASS_SCOPED",
+    "GEAR_GATE": "PARTIAL",
+    "JOURNAL_GATE": "PASS_SCOPED",
+    "ECONOMY_GATE": "PARTIAL",
+    "SAVE_GATE": "PASS_SCOPED",
+    "LIFE_LOOP_GATE": "PASS_SCOPED",
+    "PERFORMANCE_GATE": "PASS_SCOPED",
+    "LIFECYCLE_GATE": "PARTIAL",
+    "DEV_GATE": "READY_FOR_REVIEW",
+    "QA_LEVEL": "L3",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "WORKSPACE_GATE": "PASS",
+    "RUNTIME_GATE": "PASS_SCOPED",
+    "HANDOFF_GATE": "FIRST_FILTERED_DEVELOPMENT_SNAPSHOT",
+    "HUMAN_AUDIO_VISUAL": "NOT_RUN",
+    "WINDOWS_GATE": "NOT_RUN",
+    "independentQA": "NOT_RUN",
+    "FROZEN_STORY_GATE": "PASS_SCOPED",
+    "REAL_SAVE_PROTECTION_GATE": "PASS_SCOPED"
+  },
+  "lifeLoop": {
+    "homeToBerth": true,
+    "routeToSeaCatchAndReturn": true,
+    "portToGrocery": true,
+    "groceryExchange": true,
+    "groceryToHome": true,
+    "continuousHashChain": true,
+    "checkpoints": [
+      {
+        "run": "route-home",
+        "inputSha256": null,
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            15.653,
+            0.212,
+            -23.797
+          ],
+          "label": "home-to-original-berth",
+          "sha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+          "version": "g34c"
+        }
+      },
+      {
+        "run": "route-sea-retest",
+        "inputSha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+        "output": {
+          "aboard": null,
+          "caught": 1,
+          "feet": [
+            15.57,
+            0.149,
+            -23.2
+          ],
+          "label": "sea-to-original-berth",
+          "sha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+          "version": "g34c"
+        }
+      },
+      {
+        "run": "route-town",
+        "inputSha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            -25.677,
+            6.924,
+            -218.82
+          ],
+          "label": "grocery-exchange-before-home",
+          "sha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+          "version": "g34c"
+        }
+      },
+      {
+        "run": "route-return",
+        "inputSha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            -6.488,
+            2.68,
+            -0.96
+          ],
+          "label": "shop-to-home",
+          "sha256": "4919954d2d89d004ca1b805d0109496f3a41be055d7dad27117434144048ad14",
+          "version": "g34c"
+        }
+      }
+    ]
+  },
+  "historicalIndependent": {
+    "QA_STATUS": "PARTIAL",
+    "SAVE_GATE": "FAIL",
+    "ENGINEERING_GATE": "BLOCKED",
+    "evidence": "../independent/gates.json"
+  },
+  "inheritance": {
+    "PERFORMANCE_GATE": {
+      "classification": "PASS_SCOPED",
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "formal": "../independent/performance.json"
+    },
+    "ART_AND_LIFECYCLE": {
+      "classification": "PARTIAL",
+      "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+      "scope": "Existing C0 and G34-C coverage. OP-25 and lifecycle still open."
+    },
+    "unchangedBehaviorProof": "production-proof.json"
+  }
+}

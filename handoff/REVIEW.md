@@ -1,3 +1,13 @@
+# TE-G34C-R01 · 定向补正开发交接
+
+**DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+生产源码 `4bb8b58264cc9100f7009f48ba095d116e8b3198`。原双故障保住旧主档与旧备份。实际改名后校验失败、回滚失败、中断跨进程和反复 F5/F9 均通过开发矩阵。1080p 和 720p 均通过暂停、手记三页滚动、键鼠切页、焦点返回、背包手记按钮及其他排他模态。小屋至原泊位通过。出海、潜捕、货仓和原泊位上岸通过。港至杂货铺通过。实兑并生成回家接力档通过。成交后回家通过。同一因果链通过。 十二个真实主备路径及七个辅助路径仅取指纹，冻结剧本零差异。继承外海、近礁正式 30 秒。历史 QA 的 SAVE_GATE=FAIL、OP-25、新海域、美术债和发行阻断保留。等待研发总控外审。
+
+[接力](TE-G34C_RESUME.md) · [门禁](handoff/evidence/g34c/r01/gates.json) · [原始证据](handoff/evidence/g34c/r01/index.json)
+
+---
+
 # TE-G34C · 独立 L3 QA 交接
 
 **QA_LEVEL=L3 · SAVE_GATE=FAIL · ENGINEERING_GATE=BLOCKED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

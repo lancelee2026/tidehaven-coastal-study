@@ -1,0 +1,2098 @@
+{
+  "role": "R01 development self-test",
+  "production": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "originalProduction": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+  "originalIndependentLocalHead": "eb44decce6a48335dd38bb6b634ad1131ab110b6",
+  "publicParent": "35e3ac70246c844b8f85d9c7a98fc7dec2973c43",
+  "runs": {
+    "faults-final": {
+      "files": {
+        "run.json": {
+          "file": "faults-final-run.json.gz",
+          "sha256": "c5fdadabd08cf9e103f0b61fd47c03fac8835f6d85e7532d2d1ceeca00e3515c",
+          "bytes": 2968
+        },
+        "host.json": {
+          "file": "faults-final-host.json.gz",
+          "sha256": "da1ca049cf60ed39045fb6fff34cb5363210d2068ac0600d08ad45a3d69cb2f7",
+          "bytes": 771
+        },
+        "supervisor.json": {
+          "file": "faults-final-supervisor.json.gz",
+          "sha256": "5e75934f71564ff934c9bdf6d834146400a061de5a67a1c76710b9ca12bcb0ce",
+          "bytes": 117
+        },
+        "phase": {
+          "file": "faults-final-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "faults-final-console.txt.gz",
+          "sha256": "aea99838331e85943a5cadc8f9067f0b65bfb82bc9f354195a6676794ae74e9f",
+          "bytes": 6822
+        }
+      },
+      "checks": {
+        "bReadOnly": true,
+        "double": true,
+        "first-post": true,
+        "isolated": true,
+        "nativeRotations": true,
+        "post": true,
+        "post-double": true,
+        "rename": true,
+        "requiresBReadOnlyImport": true,
+        "richB": true,
+        "single": true,
+        "temp-verify": true,
+        "write": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 39949,
+        "gameBirth": "Tue Dec 15 01:14:59 2026",
+        "gameExit": 0,
+        "loggerPid": 39951,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "interruption": {
+      "files": {
+        "console": {
+          "file": "interruption-console.txt.gz",
+          "sha256": "4a3877a6e7ea4a171a8050035ceaf4df14b195d8be08491ca1a2794ed5023da5",
+          "bytes": 84
+        }
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "modal1080": {
+      "files": {
+        "console": {
+          "file": "modal1080-console.txt.gz",
+          "sha256": "4a3877a6e7ea4a171a8050035ceaf4df14b195d8be08491ca1a2794ed5023da5",
+          "bytes": 84
+        }
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "modal720": {
+      "files": {
+        "console": {
+          "file": "modal720-console.txt.gz",
+          "sha256": "4a3877a6e7ea4a171a8050035ceaf4df14b195d8be08491ca1a2794ed5023da5",
+          "bytes": 84
+        }
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "sold-primary": {
+      "files": {
+        "console": {
+          "file": "sold-primary-console.txt.gz",
+          "sha256": "4a3877a6e7ea4a171a8050035ceaf4df14b195d8be08491ca1a2794ed5023da5",
+          "bytes": 84
+        }
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "sold-backup": {
+      "files": {
+        "console": {
+          "file": "sold-backup-console.txt.gz",
+          "sha256": "4a3877a6e7ea4a171a8050035ceaf4df14b195d8be08491ca1a2794ed5023da5",
+          "bytes": 84
+        }
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "route-preflight": {
+      "files": {
+        "run.json": {
+          "file": "route-preflight-run.json.gz",
+          "sha256": "00c48aade1d5533778173e4bb9679331652d1c20733787ecc8d2f2ea1cc51e84",
+          "bytes": 1293
+        },
+        "host.json": {
+          "file": "route-preflight-host.json.gz",
+          "sha256": "4f0da3c3b032bd09a03208d5dadfe2f5970f993d3e48ff5ccdab974dd1c50890",
+          "bytes": 703
+        },
+        "supervisor.json": {
+          "file": "route-preflight-supervisor.json.gz",
+          "sha256": "ea14af3927d7b67afb98c0104e3286703bd83b00f8af4d048cf14804061d472a",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "route-preflight-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-preflight-console.txt.gz",
+          "sha256": "f1179d66ca68cf6ddc056c7b530aa58552933408d85ad08d4e43c203ba45f1fc",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "driverSignatures": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 40516,
+        "gameBirth": "Tue Dec 15 01:16:38 2026",
+        "gameExit": 0,
+        "loggerPid": 40518,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "route-home": {
+      "files": {
+        "run.json": {
+          "file": "route-home-run.json.gz",
+          "sha256": "150062dd50cfa688a4a603a9d0e458937be76bc56e8305843e048ef120b02796",
+          "bytes": 3548
+        },
+        "host.json": {
+          "file": "route-home-host.json.gz",
+          "sha256": "8d45d57cbf8c1095dcf80ddf9338c74ad65ca0cc3ca65bc1501637a9701e31c4",
+          "bytes": 1036
+        },
+        "supervisor.json": {
+          "file": "route-home-supervisor.json.gz",
+          "sha256": "fa76da60369fb0eb4d7325b79e4ff2a062b8b25fc125055d023a922e42aaebe2",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "route-home-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-home-console.txt.gz",
+          "sha256": "63d91963c64ddb9597f617da498daceb5dad43ebb7af5a1d246288838f41d0d0",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "driverSignatures": true,
+        "gearApproach": true,
+        "homeInterior": true,
+        "homeSteps": true,
+        "homeToBerth": true,
+        "preparedGear": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": {
+        "aboard": null,
+        "caught": 0,
+        "feet": [
+          15.653,
+          0.212,
+          -23.797
+        ],
+        "label": "home-to-original-berth",
+        "sha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+        "version": "g34c"
+      },
+      "attestation": {
+        "gamePid": 40594,
+        "gameBirth": "Tue Dec 15 01:16:48 2026",
+        "gameExit": 0,
+        "loggerPid": 40596,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "route-sea": {
+      "files": {
+        "run.json": {
+          "file": "route-sea-run.json.gz",
+          "sha256": "286ae770ebd4c5c4fcaac45c280424e278db74a11cd296b3aa26e0b1f676de2f",
+          "bytes": 3554
+        },
+        "host.json": {
+          "file": "route-sea-host.json.gz",
+          "sha256": "1542993e552652991c7a842b4ff972a6c93c8b9d5f46bef814eb988ce245b901",
+          "bytes": 1808
+        },
+        "supervisor.json": {
+          "file": "route-sea-supervisor.json.gz",
+          "sha256": "095bcf02fef4825d96016a60e59a4a8b3f57e5d2555fc1c21e6e1c3e08fec9cc",
+          "bytes": 117
+        },
+        "phase": {
+          "file": "route-sea-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-sea-console.txt.gz",
+          "sha256": "44d861f110c0bc2d503f7bded7e69c611957016bff241b24033c581dbb9e4253",
+          "bytes": 6637
+        }
+      },
+      "checks": {
+        "anchors": true,
+        "driverSignatures": true,
+        "freeDive": true,
+        "journal": true,
+        "nativeBoard": true,
+        "nativeCatch": true,
+        "nativeSurface": true,
+        "outerSail": true,
+        "returnApproach": false,
+        "sameOuterHull": true,
+        "sameReefHull": true,
+        "scuba": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 40848,
+        "gameBirth": "Tue Dec 15 01:17:27 2026",
+        "gameExit": 1,
+        "loggerPid": 40850,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "PARTIAL_HARNESS"
+    },
+    "interruption-host": {
+      "files": {
+        "host.json": {
+          "file": "interruption-host-host.json.gz",
+          "sha256": "4c08762a1d4f9bface78aa1a034ad1c1c5395228c1885c875ab706c4f7e15857",
+          "bytes": 766
+        },
+        "supervisor.json": {
+          "file": "interruption-host-supervisor.json.gz",
+          "sha256": "419a3247bef6fe466bcb1e0c9f1549f9fa445ec2e52147a165fe205cd588747c",
+          "bytes": 115
+        },
+        "interruption.json": {
+          "file": "interruption-host-interruption.json.gz",
+          "sha256": "26f50e1cc5a4b1d3b20c9e3b9aa72184c61aeff588609b8c9c03e4b575455e9c",
+          "bytes": 219
+        },
+        "phase": {
+          "file": "interruption-host-phase.gz",
+          "sha256": "a3ce1199eca666f3f733e50e21bd6e6349960412b6f9e91130636b941703d6a7",
+          "bytes": 41
+        },
+        "console": {
+          "file": "interruption-host-console.txt.gz",
+          "sha256": "d0d1a1980b5e533c22085fc1e706fe06aabbeef1187b72950b6c35a6c33204d3",
+          "bytes": 6341
+        }
+      },
+      "attestation": {
+        "gamePid": 41673,
+        "gameBirth": "Tue Dec 15 01:19:29 2026",
+        "gameExit": -9,
+        "loggerPid": 41675,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 247,
+      "evidenceStatus": "INTERRUPTION_WITNESS"
+    },
+    "restart-intact": {
+      "files": {
+        "run.json": {
+          "file": "restart-intact-run.json.gz",
+          "sha256": "8b73a5dfd3de80c29ed208e796b3937bfedae1c6279a92b7cc72e7ecb04ed810",
+          "bytes": 2089
+        },
+        "host.json": {
+          "file": "restart-intact-host.json.gz",
+          "sha256": "b59597a299fb87d4a81d6fd01d3902229c871ac3a7d9ca8220f00418605fa38b",
+          "bytes": 792
+        },
+        "supervisor.json": {
+          "file": "restart-intact-supervisor.json.gz",
+          "sha256": "6cf25426b3ff7343b8d2d61274f4d49945f2ff9b348238d3c14ea3794a67a409",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "restart-intact-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-intact-console.txt.gz",
+          "sha256": "bb258c8f573477a6f59e974a712b29f09bf47eeda4d7a673a8fe451f49413930",
+          "bytes": 6576
+        }
+      },
+      "checks": {
+        "archivedExact": true,
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": false,
+        "cycle1": false,
+        "isolated": true,
+        "savesAfterResolution": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 41787,
+        "gameBirth": "Tue Dec 15 01:19:42 2026",
+        "gameExit": 1,
+        "loggerPid": 41789,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "FAIL"
+    },
+    "restart-missing-primary": {
+      "files": {
+        "run.json": {
+          "file": "restart-missing-primary-run.json.gz",
+          "sha256": "c50db17671a0de65e6f2e1b73a02099c385e7d957c46dd1d184101a1bf33e882",
+          "bytes": 1970
+        },
+        "host.json": {
+          "file": "restart-missing-primary-host.json.gz",
+          "sha256": "b84e2f9e042ce0bf7d1166d7a8fffc5f0209ad665b9973a0ffc042ff2f6dea2f",
+          "bytes": 800
+        },
+        "supervisor.json": {
+          "file": "restart-missing-primary-supervisor.json.gz",
+          "sha256": "171cae914bf16b0b1a02ce06fcd9b85b64f5de2cf98d9f991f552d0e28221e76",
+          "bytes": 117
+        },
+        "phase": {
+          "file": "restart-missing-primary-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-missing-primary-console.txt.gz",
+          "sha256": "db50d683da46910dd46c7bd3ed39518c36b485dcc1622e3516d00402c5e758a5",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": false,
+        "cycle1": false,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 41888,
+        "gameBirth": "Tue Dec 15 01:19:55 2026",
+        "gameExit": 1,
+        "loggerPid": 41890,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "FAIL"
+    },
+    "restart-corrupt-primary": {
+      "files": {
+        "run.json": {
+          "file": "restart-corrupt-primary-run.json.gz",
+          "sha256": "d78a9347e35bfd9a23c3bbb9155d55be83a8365e56b97da69af69ee0bd72044a",
+          "bytes": 2013
+        },
+        "host.json": {
+          "file": "restart-corrupt-primary-host.json.gz",
+          "sha256": "1c15a44351bbd403cc12fb38ab2c489b8594b2f83c04023f981953164c434ded",
+          "bytes": 702
+        },
+        "supervisor.json": {
+          "file": "restart-corrupt-primary-supervisor.json.gz",
+          "sha256": "71910efca2e5bbc253637d8c4c68ebc0ea8d367958c534589ba86f0c35c33947",
+          "bytes": 114
+        },
+        "phase": {
+          "file": "restart-corrupt-primary-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-corrupt-primary-console.txt.gz",
+          "sha256": "abceb2cd8f907aec1090742fd8a21f6d55334e0f9be709c3e7e8a85745a5b88b",
+          "bytes": 6741
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": false,
+        "cycle1": false,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 41977,
+        "gameBirth": "Tue Dec 15 01:20:07 2026",
+        "gameExit": 1,
+        "loggerPid": 41979,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 1,
+      "evidenceStatus": "FAIL"
+    },
+    "restart-pending-only": {
+      "files": {
+        "run.json": {
+          "file": "restart-pending-only-run.json.gz",
+          "sha256": "b8d003daccc1e0439e86426dcac84123e2aecc0b958a890915f7f54811614c96",
+          "bytes": 1922
+        },
+        "host.json": {
+          "file": "restart-pending-only-host.json.gz",
+          "sha256": "dc0baf9f7188e62053ad0656b42de80f6b1150f476fbaf3927253122df6d1781",
+          "bytes": 759
+        },
+        "supervisor.json": {
+          "file": "restart-pending-only-supervisor.json.gz",
+          "sha256": "9e10233bf0a704579e79067820234dd6f3790109e823360fcd49788cdd9a4277",
+          "bytes": 115
+        },
+        "phase": {
+          "file": "restart-pending-only-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-pending-only-console.txt.gz",
+          "sha256": "6e3342c16f3b08f71a9e2e463916d1d010551751d95f57053ad9e328d40b1293",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42050,
+        "gameBirth": "Tue Dec 15 01:20:17 2026",
+        "gameExit": 0,
+        "loggerPid": 42056,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "restart-corrupt-pending": {
+      "files": {
+        "run.json": {
+          "file": "restart-corrupt-pending-run.json.gz",
+          "sha256": "76e7a061ed99d3028656d6da5a689aa61d5370222795963cc755ac537b77d5eb",
+          "bytes": 1970
+        },
+        "host.json": {
+          "file": "restart-corrupt-pending-host.json.gz",
+          "sha256": "9bb452b279907291e0854fe964c4741eae357dfcc8348f4d4123caf02489162c",
+          "bytes": 702
+        },
+        "supervisor.json": {
+          "file": "restart-corrupt-pending-supervisor.json.gz",
+          "sha256": "521d8df080836b85cf52a8c92bcc10922e24490cea874a8e3a40073abd63ce71",
+          "bytes": 110
+        },
+        "phase": {
+          "file": "restart-corrupt-pending-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-corrupt-pending-console.txt.gz",
+          "sha256": "ff477b5bd680ff40b947d00bba5142152943722468275318bd2f41b802a7be05",
+          "bytes": 6744
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42202,
+        "gameBirth": "Tue Dec 15 01:20:29 2026",
+        "gameExit": 0,
+        "loggerPid": 42204,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "restart-conflict": {
+      "files": {
+        "run.json": {
+          "file": "restart-conflict-run.json.gz",
+          "sha256": "5c8cc12848954e1b6d0660ba66349f33390b4b30bf713a3434c893b0cd89d901",
+          "bytes": 1923
+        },
+        "host.json": {
+          "file": "restart-conflict-host.json.gz",
+          "sha256": "c678dd1eda81c5092ad104ff5217a2f12f2ca72d9b941c3586d06f984bf5951b",
+          "bytes": 698
+        },
+        "supervisor.json": {
+          "file": "restart-conflict-supervisor.json.gz",
+          "sha256": "680fafb6786c117ce65ddc9cd222a76a358909055e03fca9443e119e97561ede",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "restart-conflict-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "restart-conflict-console.txt.gz",
+          "sha256": "e40801d934186b22c6ef60e5caa2ffeed1fc14f0854d8106cad1fac15f676b73",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42297,
+        "gameBirth": "Tue Dec 15 01:20:39 2026",
+        "gameExit": 0,
+        "loggerPid": 42299,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "off": {
+      "files": {
+        "run.json": {
+          "file": "off-run.json.gz",
+          "sha256": "d6370cef0e437506e91ea4f8a8b888229433d34490b27da9e6c7f3ca68c18105",
+          "bytes": 1762
+        },
+        "host.json": {
+          "file": "off-host.json.gz",
+          "sha256": "9d6ee0cc50f5d4a48b8a8c14d48c8c155ffc7b520078fba0f3c10c71a686fd4c",
+          "bytes": 705
+        },
+        "supervisor.json": {
+          "file": "off-supervisor.json.gz",
+          "sha256": "4b851ee127408d8f04ea7c9ca382beb7a77041c8451d1cd35d58ef69447e58cb",
+          "bytes": 110
+        },
+        "phase": {
+          "file": "off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "off-console.txt.gz",
+          "sha256": "b64c12180c6adc3295116a8c03bc0397db7cb6fc44e75e99cce44f4ec8f06b0a",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "isolated": true,
+        "offCanonical": true,
+        "offNative": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42370,
+        "gameBirth": "Tue Dec 15 01:20:49 2026",
+        "gameExit": 0,
+        "loggerPid": 42372,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "modal1080-host": {
+      "files": {
+        "run.json": {
+          "file": "modal1080-host-run.json.gz",
+          "sha256": "df6ed2c2022fafceb9e74197518550da195a3d34842a70d654ffed43c3d77896",
+          "bytes": 1519
+        },
+        "host.json": {
+          "file": "modal1080-host-host.json.gz",
+          "sha256": "8741a993cb70f782743b003e30825ea15d4cc6d2977b9886852839f6352f6148",
+          "bytes": 770
+        },
+        "supervisor.json": {
+          "file": "modal1080-host-supervisor.json.gz",
+          "sha256": "addcfe4e00677c5e9e2f43bef32d19ebb7b67f8ac41d2c3aca2c7d882ca5a6b9",
+          "bytes": 110
+        },
+        "phase": {
+          "file": "modal1080-host-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal1080-host-console.txt.gz",
+          "sha256": "fd17f9a2f5eb6d8b4817b1ae969817f6393fee1c724512beaca7eff5033aee08",
+          "bytes": 6817
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42460,
+        "gameBirth": "Tue Dec 15 01:20:59 2026",
+        "gameExit": 0,
+        "loggerPid": 42462,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PARTIAL_HARNESS"
+    },
+    "modal720-host": {
+      "files": {
+        "run.json": {
+          "file": "modal720-host-run.json.gz",
+          "sha256": "8b1bd36c117a86eac8173c0ba90918a0f01d19fb4fb42eca0536099804cc1cc4",
+          "bytes": 1525
+        },
+        "host.json": {
+          "file": "modal720-host-host.json.gz",
+          "sha256": "966005c04af7f64e11335498859782212bf2b4ff2a3b5114347bde407df2fe1e",
+          "bytes": 768
+        },
+        "supervisor.json": {
+          "file": "modal720-host-supervisor.json.gz",
+          "sha256": "063296af1f17851b49f932f0f8f5ee271cebf366c8553a78d64c4449749b9cb2",
+          "bytes": 110
+        },
+        "phase": {
+          "file": "modal720-host-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal720-host-console.txt.gz",
+          "sha256": "ac110124746e56cfc97da65d0acdfa04b45b627fb219a377c5a5da555955476c",
+          "bytes": 6818
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42582,
+        "gameBirth": "Tue Dec 15 01:21:15 2026",
+        "gameExit": 0,
+        "loggerPid": 42584,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PARTIAL_HARNESS"
+    },
+    "sold-primary-host": {
+      "files": {
+        "run.json": {
+          "file": "sold-primary-host-run.json.gz",
+          "sha256": "b4053131bbd7063112e8c91417d6b23a00256ee08e0b86b01619c86ac46abca4",
+          "bytes": 1613
+        },
+        "host.json": {
+          "file": "sold-primary-host-host.json.gz",
+          "sha256": "632d52a1638b52ba91599d7fa39220c6b20ed04037c6cb7139b5f7faac60ba30",
+          "bytes": 758
+        },
+        "supervisor.json": {
+          "file": "sold-primary-host-supervisor.json.gz",
+          "sha256": "08f6de61ea4ff44d2b0490ae79ca97c71656fe3c4eb64e59f5aabba1d6af8a77",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "sold-primary-host-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "sold-primary-host-console.txt.gz",
+          "sha256": "9a86ef87a3b2031d408c46d7e326e89e09b9d64747a13cf7f8a2dae666f7277c",
+          "bytes": 6497
+        }
+      },
+      "checks": {
+        "coldSoldOut": true,
+        "isolated": true,
+        "loadedHistoricalFields": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42751,
+        "gameBirth": "Tue Dec 15 01:21:30 2026",
+        "gameExit": 0,
+        "loggerPid": 42753,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "sold-backup-host": {
+      "files": {
+        "run.json": {
+          "file": "sold-backup-host-run.json.gz",
+          "sha256": "706a1b6b5fe90afcb18f1402b022c8ed55d13c54a4426affe2262c4ce87fbe7b",
+          "bytes": 1681
+        },
+        "host.json": {
+          "file": "sold-backup-host-host.json.gz",
+          "sha256": "5cd621b609eb4a4153954f686ac16e032464ba386509770d8d832030e455f5ac",
+          "bytes": 704
+        },
+        "supervisor.json": {
+          "file": "sold-backup-host-supervisor.json.gz",
+          "sha256": "a5e42d2f54da687663d575b113896a59c8e38b6738269a63ca0cb9da503a274e",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "sold-backup-host-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "sold-backup-host-console.txt.gz",
+          "sha256": "62b50c7789dce4fb3a37067f827daf6feda10c45d7cbe6a89a65518dca017b1d",
+          "bytes": 6639
+        }
+      },
+      "checks": {
+        "coldSoldOut": true,
+        "isolated": true,
+        "loadedHistoricalFields": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 42845,
+        "gameBirth": "Tue Dec 15 01:21:42 2026",
+        "gameExit": 0,
+        "loggerPid": 42847,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "modal1080-final": {
+      "files": {
+        "run.json": {
+          "file": "modal1080-final-run.json.gz",
+          "sha256": "c6317979529dec27cfa7ce1aed87d33ce34b86241ab6f722da02c0627a3ab9ff",
+          "bytes": 1552
+        },
+        "host.json": {
+          "file": "modal1080-final-host.json.gz",
+          "sha256": "36421c35472f33821e5294d4de492448cdf417ccc4ec0dc7837034b51cc46783",
+          "bytes": 770
+        },
+        "supervisor.json": {
+          "file": "modal1080-final-supervisor.json.gz",
+          "sha256": "756f0e509683370705bde7f910c24f23c827236bf9e4fb2f41bd262b5fb7569e",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "modal1080-final-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal1080-final-console.txt.gz",
+          "sha256": "77ee08aaed0f219d03f75b97b25219dc980b20343ab08bd53f1244caef5dd64f",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "dialogueCanClose": true,
+        "dialogueKeepsFocus": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43083,
+        "gameBirth": "Tue Dec 15 01:22:14 2026",
+        "gameExit": 0,
+        "loggerPid": 43085,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "modal720-final": {
+      "files": {
+        "run.json": {
+          "file": "modal720-final-run.json.gz",
+          "sha256": "48d39557defff16437b207508eb72e9def965fd1ec7c225b560ef43df60ba945",
+          "bytes": 1553
+        },
+        "host.json": {
+          "file": "modal720-final-host.json.gz",
+          "sha256": "c0dae85794d34cd3ad36dbe2d473d4ede86c412784fa99a4b61681795537de2b",
+          "bytes": 772
+        },
+        "supervisor.json": {
+          "file": "modal720-final-supervisor.json.gz",
+          "sha256": "5a300c060c2558e6f61611b5521f5912c9a6b7de25dfd97c6351133ab75d2352",
+          "bytes": 110
+        },
+        "phase": {
+          "file": "modal720-final-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal720-final-console.txt.gz",
+          "sha256": "5d67518618073f74ed3a166721e1386f1259a28ed4b383b5b5809ea4aeeee356",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "dialogueCanClose": true,
+        "dialogueKeepsFocus": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43190,
+        "gameBirth": "Tue Dec 15 01:22:29 2026",
+        "gameExit": 0,
+        "loggerPid": 43192,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-intact": {
+      "files": {
+        "run.json": {
+          "file": "final-intact-run.json.gz",
+          "sha256": "4d5f50c6fe00b4d235f91c4653ddfc514ade07b2b670f6004eea9bcb088fa4c3",
+          "bytes": 2171
+        },
+        "host.json": {
+          "file": "final-intact-host.json.gz",
+          "sha256": "42e7ab81daed11f0aa7aaf5f56eddbc6003896f7d87f2077207384d1776e37df",
+          "bytes": 772
+        },
+        "supervisor.json": {
+          "file": "final-intact-supervisor.json.gz",
+          "sha256": "1bc847c1e9f7ad6c3117bdf65814ce15eca14112554cda8427f45b460a2268f5",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "final-intact-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-intact-console.txt.gz",
+          "sha256": "feb50b9c8870f06846a81928c2352e6c2d52c864fe5a309856c99e59902ca5fa",
+          "bytes": 6576
+        }
+      },
+      "checks": {
+        "archivedExact": true,
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true,
+        "savesAfterResolution": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43277,
+        "gameBirth": "Tue Dec 15 01:22:44 2026",
+        "gameExit": 0,
+        "loggerPid": 43279,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-missing-primary": {
+      "files": {
+        "run.json": {
+          "file": "final-missing-primary-run.json.gz",
+          "sha256": "ab646fc17904458c8152499cb6da4710bc7e0766f6aaa8c3c659b6797933b5db",
+          "bytes": 2050
+        },
+        "host.json": {
+          "file": "final-missing-primary-host.json.gz",
+          "sha256": "582a475f76e58c4ed5d1c41194272139557f0a44ef8a0f6aa00aebc3c96ccc46",
+          "bytes": 789
+        },
+        "supervisor.json": {
+          "file": "final-missing-primary-supervisor.json.gz",
+          "sha256": "89e6948d5e5143e87728304ff488d67ecb54938a77d9df2a323996cebf22ae5f",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "final-missing-primary-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-missing-primary-console.txt.gz",
+          "sha256": "0f07adb06dee0bb4ea1c5dc1ea437a79ee7dee7159d7deee6b37a673d3ec9250",
+          "bytes": 6576
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43392,
+        "gameBirth": "Tue Dec 15 01:22:58 2026",
+        "gameExit": 0,
+        "loggerPid": 43394,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-corrupt-primary": {
+      "files": {
+        "run.json": {
+          "file": "final-corrupt-primary-run.json.gz",
+          "sha256": "faa06f3aa87c91ba8900f1a92b1d814719d349ca00cf1252606e895a08907b03",
+          "bytes": 2092
+        },
+        "host.json": {
+          "file": "final-corrupt-primary-host.json.gz",
+          "sha256": "1a0b591ff4542d198a804f2cc3725f23418219eba3471450ef64d6875c3cba63",
+          "bytes": 784
+        },
+        "supervisor.json": {
+          "file": "final-corrupt-primary-supervisor.json.gz",
+          "sha256": "e7d1b9aff9c0a0977cbc1af6c2c440804236f8e62a05260948d8c4806f4dfca5",
+          "bytes": 115
+        },
+        "phase": {
+          "file": "final-corrupt-primary-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-corrupt-primary-console.txt.gz",
+          "sha256": "7817646532f9902b8cd80b1a13a0a426be30024eafcbeafe81d080a2482fa46b",
+          "bytes": 6743
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43473,
+        "gameBirth": "Tue Dec 15 01:23:10 2026",
+        "gameExit": 0,
+        "loggerPid": 43475,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-pending-only": {
+      "files": {
+        "run.json": {
+          "file": "final-pending-only-run.json.gz",
+          "sha256": "2a8f2b6d7fc1d2198ae431952d4741c4af1f2e0ca2a074a10bc4bf74417d02f4",
+          "bytes": 1922
+        },
+        "host.json": {
+          "file": "final-pending-only-host.json.gz",
+          "sha256": "1b9bf9259319f508a385802d43bccd47b2e9d3418120adf5d33f9c8d21389755",
+          "bytes": 773
+        },
+        "supervisor.json": {
+          "file": "final-pending-only-supervisor.json.gz",
+          "sha256": "607a58454ae34e351a89be8988c277efcfe5e5223b78c9067ff5207f52ef7bc5",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "final-pending-only-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-pending-only-console.txt.gz",
+          "sha256": "528908c2e002feefd00179b8f4109741c416e42166d8eed5c6a8bfca870e06f7",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43558,
+        "gameBirth": "Tue Dec 15 01:23:22 2026",
+        "gameExit": 0,
+        "loggerPid": 43560,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-corrupt-pending": {
+      "files": {
+        "run.json": {
+          "file": "final-corrupt-pending-run.json.gz",
+          "sha256": "3dbd4bd1daa39dd579baa0708a972b1e889df1af88c1c3c4331d164ac4425fb7",
+          "bytes": 1967
+        },
+        "host.json": {
+          "file": "final-corrupt-pending-host.json.gz",
+          "sha256": "f95c8b68393133b6b8af50f687ba64550531db2e73df3b2caff0bb157c54d09b",
+          "bytes": 770
+        },
+        "supervisor.json": {
+          "file": "final-corrupt-pending-supervisor.json.gz",
+          "sha256": "0c17f6ae3cbad77ed3fcee11e6b093513c78d5b8e69051f274754780cb5a0a70",
+          "bytes": 117
+        },
+        "phase": {
+          "file": "final-corrupt-pending-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-corrupt-pending-console.txt.gz",
+          "sha256": "1514ed9331133df1967ba1d699fa5caf2e70c1f5717a4d2f6ab0b70e93afeac7",
+          "bytes": 6742
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43649,
+        "gameBirth": "Tue Dec 15 01:23:35 2026",
+        "gameExit": 0,
+        "loggerPid": 43651,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-conflict": {
+      "files": {
+        "run.json": {
+          "file": "final-conflict-run.json.gz",
+          "sha256": "1eeae3cd47c3672b95e419697b71e84eb5e33c7ecdcc8a1342d40715b2465738",
+          "bytes": 1923
+        },
+        "host.json": {
+          "file": "final-conflict-host.json.gz",
+          "sha256": "f4cff973322b5525530f13a4a808d35a83bde34cade643cac256239277088411",
+          "bytes": 811
+        },
+        "supervisor.json": {
+          "file": "final-conflict-supervisor.json.gz",
+          "sha256": "4a362ec2d6c743d76653a8084c6495ae0ac21d61cdb13f630bd035c45df14ea0",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "final-conflict-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-conflict-console.txt.gz",
+          "sha256": "9abba105838c8507143666f3d6b44066a29bc436c7c61c7d03a52ecfafdb675c",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43774,
+        "gameBirth": "Tue Dec 15 01:23:47 2026",
+        "gameExit": 0,
+        "loggerPid": 43776,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "transaction-final": {
+      "files": {
+        "run.json": {
+          "file": "transaction-final-run.json.gz",
+          "sha256": "accf65c055a98aabe61ae808320b6337e90b94c63eb1c6e007933ec61ad61201",
+          "bytes": 2970
+        },
+        "host.json": {
+          "file": "transaction-final-host.json.gz",
+          "sha256": "80d77bac527e7c40d681e8211620c4e6d4a9951b1bbcb31a23320cc2f4701e11",
+          "bytes": 774
+        },
+        "supervisor.json": {
+          "file": "transaction-final-supervisor.json.gz",
+          "sha256": "057e72eab4e26202b5acaf5946b747b40f766e847e681fdfd33a987a15c65964",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "transaction-final-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "transaction-final-console.txt.gz",
+          "sha256": "bd5ca54ea0550266753a4f82b46adcda906857b8009f087b502bd9c4140987a7",
+          "bytes": 6822
+        }
+      },
+      "checks": {
+        "bReadOnly": true,
+        "double": true,
+        "first-post": true,
+        "isolated": true,
+        "nativeRotations": true,
+        "post": true,
+        "post-double": true,
+        "rename": true,
+        "requiresBReadOnlyImport": true,
+        "richB": true,
+        "single": true,
+        "temp-verify": true,
+        "write": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 43918,
+        "gameBirth": "Tue Dec 15 01:24:00 2026",
+        "gameExit": 0,
+        "loggerPid": 43920,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "route-sea-retest": {
+      "files": {
+        "run.json": {
+          "file": "route-sea-retest-run.json.gz",
+          "sha256": "479ee4fa637ec0ab5938db58bb6a2b863230ebe91fddd69769d8c647eefcf706",
+          "bytes": 4429
+        },
+        "host.json": {
+          "file": "route-sea-retest-host.json.gz",
+          "sha256": "d8aafce43ea989cdaf468a2edeff8e42b34133be5208b2ae89351a375ce1029a",
+          "bytes": 1789
+        },
+        "supervisor.json": {
+          "file": "route-sea-retest-supervisor.json.gz",
+          "sha256": "66b81b3d52f13aff694226c53cdddf30c46663d7a4e60342dd7c14cf302bdef0",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "route-sea-retest-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-sea-retest-console.txt.gz",
+          "sha256": "ea11f353cff3f6388ffc0e745e46f9671d621407e97fd96b8492f412cda44021",
+          "bytes": 6777
+        }
+      },
+      "checks": {
+        "anchors": true,
+        "cargoReturn": true,
+        "cargoStow": true,
+        "driverSignatures": true,
+        "freeDive": true,
+        "journal": true,
+        "nativeBoard": true,
+        "nativeCatch": true,
+        "nativeSurface": true,
+        "originalBerthLanding": true,
+        "outerSail": true,
+        "returnApproach": true,
+        "sameOuterHull": true,
+        "sameReefHull": true,
+        "scuba": true,
+        "waypoint_(17.93, -23.8)": {
+          "heave": 0.154876958211465,
+          "notice": "",
+          "ok": true,
+          "player": "(18.23893, 0.070802, -23.74659)",
+          "riding": true,
+          "ship": "(18.23893, -0.012, -23.74659)",
+          "shipId": "east_wharf_dinghy",
+          "speed": -1.6499999803638,
+          "waterMode": 0,
+          "windowFocused": true,
+          "yaw": 1.41032551163825
+        },
+        "waypoint_(29.4, -23.8)": {
+          "heave": 0.138120495487685,
+          "notice": "",
+          "ok": true,
+          "player": "(29.46342, 0.104763, -23.84541)",
+          "riding": true,
+          "ship": "(29.46342, -0.012, -23.84541)",
+          "shipId": "east_wharf_dinghy",
+          "speed": 3.14939261701113,
+          "waterMode": 0,
+          "windowFocused": true,
+          "yaw": -1.52486786967892
+        }
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": {
+        "aboard": null,
+        "caught": 1,
+        "feet": [
+          15.57,
+          0.149,
+          -23.2
+        ],
+        "label": "sea-to-original-berth",
+        "sha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+        "version": "g34c"
+      },
+      "attestation": {
+        "gamePid": 44003,
+        "gameBirth": "Tue Dec 15 01:24:13 2026",
+        "gameExit": 0,
+        "loggerPid": 44005,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "route-town": {
+      "files": {
+        "run.json": {
+          "file": "route-town-run.json.gz",
+          "sha256": "7755b6c1b148b19afeb7e17d784dd58227aed8f7775b59af03f16f9dedb39999",
+          "bytes": 5967
+        },
+        "host.json": {
+          "file": "route-town-host.json.gz",
+          "sha256": "c336f9b3a89d5003979b258a6ce60d2593e8db9d9098a93ab67606470b2cc1cf",
+          "bytes": 1477
+        },
+        "supervisor.json": {
+          "file": "route-town-supervisor.json.gz",
+          "sha256": "8351b0b3f2158e7723ebf4462b13e30a75846a1501aa85da8d76bc450256f4be",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "route-town-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-town-console.txt.gz",
+          "sha256": "a10b7c2ca0fb7684e69360b68bd12800372fd4eb3aba72ce89d479a4a916c4a7",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "driverSignatures": true,
+        "enteredGrocery": true,
+        "groceryCommute": true,
+        "portToRoad": true,
+        "shopDoorApproach": true,
+        "traded": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": {
+        "aboard": null,
+        "caught": 0,
+        "feet": [
+          -25.677,
+          6.924,
+          -218.82
+        ],
+        "label": "grocery-exchange-before-home",
+        "sha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+        "version": "g34c"
+      },
+      "attestation": {
+        "gamePid": 44792,
+        "gameBirth": "Tue Dec 15 01:26:08 2026",
+        "gameExit": 0,
+        "loggerPid": 44794,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "route-return": {
+      "files": {
+        "run.json": {
+          "file": "route-return-run.json.gz",
+          "sha256": "419ec08ce712bc8aab3f5535b812a7d215c9634e7b2af456dbe38800ddf10ad2",
+          "bytes": 5874
+        },
+        "host.json": {
+          "file": "route-return-host.json.gz",
+          "sha256": "a402d9a728b4d6a9720cd0f0383666810cd3349a319035237459c9274d9f0426",
+          "bytes": 1488
+        },
+        "supervisor.json": {
+          "file": "route-return-supervisor.json.gz",
+          "sha256": "2795194f9fb510db694bf70631506f2fc0be8e525618adec1123c09a0ea36434",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "route-return-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "route-return-console.txt.gz",
+          "sha256": "0f6dfce078226415bc723af2b1e1767685d5d7862626319e41b44b61cd36d4d4",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "driverSignatures": true,
+        "groceryExit": true,
+        "groceryInteriorAisle": true,
+        "returnedByRoad": true,
+        "returnedHome": true,
+        "startedInGrocery": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": {
+        "aboard": null,
+        "caught": 0,
+        "feet": [
+          -6.488,
+          2.68,
+          -0.96
+        ],
+        "label": "shop-to-home",
+        "sha256": "4919954d2d89d004ca1b805d0109496f3a41be055d7dad27117434144048ad14",
+        "version": "g34c"
+      },
+      "attestation": {
+        "gamePid": 45503,
+        "gameBirth": "Tue Dec 15 01:27:38 2026",
+        "gameExit": 0,
+        "loggerPid": 45506,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-post-double": {
+      "files": {
+        "run.json": {
+          "file": "final-post-double-run.json.gz",
+          "sha256": "2c42296529460c8f03aeaf687bd549a9de497db597036042b1ea8ba85f9e54e4",
+          "bytes": 2047
+        },
+        "host.json": {
+          "file": "final-post-double-host.json.gz",
+          "sha256": "862c14e03d73389facc4b09440544f591ec25f0c6ce27015fc33f0185bf5f953",
+          "bytes": 762
+        },
+        "supervisor.json": {
+          "file": "final-post-double-supervisor.json.gz",
+          "sha256": "458ade679ece3351b3b0924b879126e7476f400984687da3c95e216c8bb980f2",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "final-post-double-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-post-double-console.txt.gz",
+          "sha256": "6a72311007625466eb01da5f3df3c9aac6e1ab98f497dea87f35237a53a93abb",
+          "bytes": 6576
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 46326,
+        "gameBirth": "Tue Dec 15 01:29:13 2026",
+        "gameExit": 0,
+        "loggerPid": 46328,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "final-legacy-pending": {
+      "files": {
+        "run.json": {
+          "file": "final-legacy-pending-run.json.gz",
+          "sha256": "9bed0f3816d82f14722e47a46b0985336d7b3c97e063b47e7019d5bb0d70f702",
+          "bytes": 1931
+        },
+        "host.json": {
+          "file": "final-legacy-pending-host.json.gz",
+          "sha256": "4aaddc6f273a6596f853b3c2c9532f5efb9dffa11ffec4a9ae64fdae4e7b9164",
+          "bytes": 761
+        },
+        "supervisor.json": {
+          "file": "final-legacy-pending-supervisor.json.gz",
+          "sha256": "816ff20b2a99cc5059669f6365ae12fbc49a8a6d0bfe42ca90595fef11bd7298",
+          "bytes": 116
+        },
+        "phase": {
+          "file": "final-legacy-pending-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "final-legacy-pending-console.txt.gz",
+          "sha256": "28732786292c04306d545fe549924a36d43d2b5249916819e6dbb4e31bfc2e07",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "bSourceUnchanged": true,
+        "crossProcessExact": true,
+        "cycle0": true,
+        "cycle1": true,
+        "isolated": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 46437,
+        "gameBirth": "Tue Dec 15 01:29:28 2026",
+        "gameExit": 0,
+        "loggerPid": 46439,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "off-final": {
+      "files": {
+        "run.json": {
+          "file": "off-final-run.json.gz",
+          "sha256": "93433b3c4d4ab6d7fa63f05d30eef3a03128f08054c2a57b08a635a68a7866d2",
+          "bytes": 1896
+        },
+        "host.json": {
+          "file": "off-final-host.json.gz",
+          "sha256": "1234e557bf2fc593bc60f7f15684bc5680943687d720228d2628e17c990629c2",
+          "bytes": 699
+        },
+        "supervisor.json": {
+          "file": "off-final-supervisor.json.gz",
+          "sha256": "e54f9aac821d3406e1a29c8b0baee5b1ce436679f1399aa82304f2cbb86f4760",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "off-final-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "off-final-console.txt.gz",
+          "sha256": "7529dca6eb4ec60383fe678702b017483abc2901047f480ab210f1db6966f655",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "isolated": true,
+        "offBRemainsExact": true,
+        "offCanonical": true,
+        "offNative": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 46537,
+        "gameBirth": "Tue Dec 15 01:29:40 2026",
+        "gameExit": 0,
+        "loggerPid": 46539,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "modal1080-key": {
+      "files": {
+        "run.json": {
+          "file": "modal1080-key-run.json.gz",
+          "sha256": "fe1f7d7d2340d93eb1534be95bbef4407d4d5d1d340a95cd57ba87e57512a6f4",
+          "bytes": 1563
+        },
+        "host.json": {
+          "file": "modal1080-key-host.json.gz",
+          "sha256": "962c7bd2dd3694fd111a8fe63d607d7643aec6fdac74142641095f183d292ac2",
+          "bytes": 763
+        },
+        "supervisor.json": {
+          "file": "modal1080-key-supervisor.json.gz",
+          "sha256": "a9dbce34158ded8c724863ab2239405df0a0612f6d9a9b0dd74a4df8d7d64255",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "modal1080-key-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal1080-key-console.txt.gz",
+          "sha256": "e5cc7e7adb10d97b05666e3e30d5d16c9cb608eb9cb2286e2c26c3f724c8ca3e",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "dialogueCanClose": true,
+        "dialogueKeepsFocus": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryJournalButton": true,
+        "inventoryJournalClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 46752,
+        "gameBirth": "Tue Dec 15 01:30:09 2026",
+        "gameExit": 0,
+        "loggerPid": 46754,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "modal720-key": {
+      "files": {
+        "run.json": {
+          "file": "modal720-key-run.json.gz",
+          "sha256": "7f621918f3524b2cccf6c3a3319af034dff8ca74f1d936576cf3ef830bb0380c",
+          "bytes": 1565
+        },
+        "host.json": {
+          "file": "modal720-key-host.json.gz",
+          "sha256": "e00f3da9a6f7945a453ab6eb6903d3eb186da8be1ea75847d9a233c9b79a1d54",
+          "bytes": 767
+        },
+        "supervisor.json": {
+          "file": "modal720-key-supervisor.json.gz",
+          "sha256": "471d2e38ab0d88ebae9d5ace631a352cc807e46f881dc42b05a7cb32f993a3ec",
+          "bytes": 111
+        },
+        "phase": {
+          "file": "modal720-key-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "modal720-key-console.txt.gz",
+          "sha256": "a9c667e6fed1f855b686408cea01292fd64a6edaa49c7e6fed86c4e585693b2e",
+          "bytes": 6577
+        }
+      },
+      "checks": {
+        "buttonClosesWithoutCapture": true,
+        "dialogueCanClose": true,
+        "dialogueKeepsFocus": true,
+        "escClosesAndCaptures": true,
+        "gameplayJournal": true,
+        "inventoryCanClose": true,
+        "inventoryJournalButton": true,
+        "inventoryJournalClose": true,
+        "inventoryKeepsFocus": true,
+        "jClosesAndCaptures": true,
+        "journalImage": true,
+        "journalKeepsFocus": true,
+        "keyboardPage": true,
+        "mousePage": true,
+        "originalTabs": true,
+        "pauseImage": true,
+        "pauseKeepsFocus": true,
+        "scrollEnd": true,
+        "shopCanClose": true,
+        "shopKeepsFocus": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 46852,
+        "gameBirth": "Tue Dec 15 01:30:24 2026",
+        "gameExit": 0,
+        "loggerPid": 46854,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "launcherExit": 0,
+      "evidenceStatus": "PASS_SCOPED"
+    },
+    "sandbox-window-rejected": {
+      "files": {
+        "host.json": {
+          "file": "sandbox-window-rejected-host.json.gz",
+          "sha256": "46d21331f3968e2d2f39985b1cba24869d22c06df8e4efdcf3f91bec922baed6",
+          "bytes": 618
+        },
+        "supervisor.json": {
+          "file": "sandbox-window-rejected-supervisor.json.gz",
+          "sha256": "df750565cbb9c74d2f78ce9ae907211103042523880a507b01a0a681c7930574",
+          "bytes": 91
+        },
+        "console": {
+          "file": "sandbox-window-rejected-console.txt.gz",
+          "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+          "bytes": 20
+        }
+      },
+      "attestation": {
+        "gamePid": 38539,
+        "gameBirth": null,
+        "gameExit": -6,
+        "loggerPid": 38541,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": null,
+      "evidenceStatus": "BLOCKED_HOST_POLICY"
+    },
+    "host-source-rejected": {
+      "files": {
+        "run.json": {
+          "file": "host-source-rejected-run.json.gz",
+          "sha256": "09d1624e0d96b59f3652de2f8411b1b654c3938080ae0682bd3884d0eee36fd0",
+          "bytes": 1231
+        },
+        "host.json": {
+          "file": "host-source-rejected-host.json.gz",
+          "sha256": "934ee501779fe9563621092921af615e60cdc1223f245e7956c9b68205286ed8",
+          "bytes": 763
+        },
+        "supervisor.json": {
+          "file": "host-source-rejected-supervisor.json.gz",
+          "sha256": "b26093447f45c93080cffdb17dfb7472266c57b8ad12bc1035d4066dce356c6f",
+          "bytes": 115
+        },
+        "phase": {
+          "file": "host-source-rejected-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "host-source-rejected-console.txt.gz",
+          "sha256": "b12f461786ffc2bf46b40d7f39627db0bc55aca93487c4f3b5176b0ea5846641",
+          "bytes": 6618
+        }
+      },
+      "checks": {},
+      "manifestErrors": [
+        "FIXED_PRODUCTION_SOURCE_MISMATCH"
+      ],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "eb44decce6a48335dd38bb6b634ad1131ab110b6",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 38669,
+        "gameBirth": "Tue Dec 15 01:11:11 2026",
+        "gameExit": 2,
+        "loggerPid": 38671,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": null,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "faults-initial-1": {
+      "files": {
+        "host.json": {
+          "file": "faults-initial-1-host.json.gz",
+          "sha256": "64d55894d20e47c911dc0c2b150f89f19de7c12680313f02c34214844a190911",
+          "bytes": 625
+        },
+        "supervisor.json": {
+          "file": "faults-initial-1-supervisor.json.gz",
+          "sha256": "1620460a81c21ef7260663998ee036da5f719975c37e54e984682ca6850a6866",
+          "bytes": 116
+        },
+        "console": {
+          "file": "faults-initial-1-console.txt.gz",
+          "sha256": "5785ac8bb52970310e058c718362caecb3607efd76122d023b4001e960d8d79a",
+          "bytes": 330
+        }
+      },
+      "attestation": {
+        "gamePid": 39349,
+        "gameBirth": "Tue Dec 15 01:13:28 2026",
+        "gameExit": 1,
+        "loggerPid": 39351,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": null,
+      "evidenceStatus": "TEST_INVALID"
+    },
+    "faults-initial-2": {
+      "files": {
+        "run.json": {
+          "file": "faults-initial-2-run.json.gz",
+          "sha256": "d8d4f822164115892ebdeeb76c26705f14119f8daf22574116868e876c6e4158",
+          "bytes": 2967
+        },
+        "host.json": {
+          "file": "faults-initial-2-host.json.gz",
+          "sha256": "24d17c166978fc34e6d14f88c662a8de3539ebac8f3f33c31c21a3f5f0cffa34",
+          "bytes": 766
+        },
+        "supervisor.json": {
+          "file": "faults-initial-2-supervisor.json.gz",
+          "sha256": "ffdb47e173f0ef65e6752f03b3d270925392b84eb043148265ffd42b2439ded8",
+          "bytes": 118
+        },
+        "phase": {
+          "file": "faults-initial-2-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "bytes": 24
+        },
+        "console": {
+          "file": "faults-initial-2-console.txt.gz",
+          "sha256": "da2932a8fd1e7e5d9d987f1c17ef257c0936afa6932fa1e5b2c83c84f43269eb",
+          "bytes": 6822
+        }
+      },
+      "checks": {
+        "bReadOnly": true,
+        "double": true,
+        "first-post": true,
+        "isolated": true,
+        "nativeRotations": true,
+        "post": true,
+        "post-double": true,
+        "rename": true,
+        "requiresBReadOnlyImport": true,
+        "richB": true,
+        "single": true,
+        "temp-verify": true,
+        "write": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "inputSaveSha": null,
+      "sourceFromRuntime": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+      "outputCheckpoint": null,
+      "attestation": {
+        "gamePid": 39599,
+        "gameBirth": "Tue Dec 15 01:14:01 2026",
+        "gameExit": 0,
+        "loggerPid": 39601,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "launcherExit": null,
+      "evidenceStatus": "FAIL"
+    }
+  },
+  "images": {
+    "1080p-journal-scrolled.jpg": {
+      "bytes": 331420,
+      "sha256": "5388f542da3dcc537a7c702231c90302198d15e888fb1f409af69fd3eacc79cf"
+    },
+    "1080p-pause-after-j.jpg": {
+      "bytes": 326359,
+      "sha256": "a133ee9d08625718b5106def9dfed3b56a9819330741310d1861f540ed37fa92"
+    },
+    "720p-pause-after-j.jpg": {
+      "bytes": 154854,
+      "sha256": "7c47bd8fdfd6ca5839b271d8a633ec795289a5eacc9239306b94f4437cf49a35"
+    },
+    "grocery-exchange.jpg": {
+      "bytes": 314467,
+      "sha256": "821a049b60ece69f79a3af376713aaa5c4e479c165dbd25f48bb23e50eeb9151"
+    },
+    "home-to-original-berth.jpg": {
+      "bytes": 386869,
+      "sha256": "3072e843a2b28d58b1816a361c11926e1495a911f8f01c83120838880f1ebc8f"
+    }
+  }
+}

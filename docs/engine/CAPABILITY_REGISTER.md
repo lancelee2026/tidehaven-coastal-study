@@ -473,3 +473,5 @@ Lance 批准 G34-B 技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE。保留独
 正式获批后，候选通过 `--g34c-dive-journal` 接入 CC0 门廊 3D 装备、原 N/Y 与呼吸气泡、J 三页及 Esc 输入恢复。盘鲍按三处既有附岩 ID 接入 InventorySystem、ShoreForaging、32 件既有货仓和原精确兑换，值 2、叠加 99、90 模拟秒且返陆距锚点 >22 m 再生。C 独立主备隔离，`2.1.0 / g33b / residentLife v3` 延续，B 只读导入，观察保存白名单。开发验证及未覆盖项逐门禁列明，独立 L3 未启动。 [开发证据](../../handoff/evidence/g34c/development/REVIEW.md)
 
 G34-C 独立 L3 实机复核候选源码 `1e0019e7`。正常主备轮转/B 只读导入、C-off 槽保护、三页手记基础操作、近礁真实观察、隔离货仓兑换和冷档盘鲍再生分别有作用域证据。C 写入在轮转和恢复双故障下丢失旧主档唯一副本，工程 BLOCKED。原画质外海及近礁 30 秒达线，OP-25 和历史失败保留。 [独立 QA](../../handoff/evidence/g34c/independent/REVIEW.md)
+
+G34-C R01 锁定 `4bb8b582`。C 槽事务保全以及手记模态定向补正。小屋至原泊位通过。出海、潜捕、货仓和原泊位上岸通过。港至杂货铺通过。实兑并生成回家接力档通过。成交后回家通过。同一因果链通过。历史独立 QA 的 P1 SAVE_GATE=FAIL、已通过的正式 30 秒及其余有界证据继续留档。 [R01](../../handoff/TE-G34C_RESUME.md)

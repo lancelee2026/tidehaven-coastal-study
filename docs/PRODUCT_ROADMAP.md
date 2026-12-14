@@ -122,3 +122,5 @@ G34-B 已获 Lance 技术 APPROVED_PARTIAL 收口，工程 READY_TO_ADVANCE。�
 G34-C 获批按 PF2.0 L3 接入实体水肺、三页手记、皱纹盘鲍与独立 C 存档。开发首交接为 PARTIAL，外海短窗超线，连续生活循环待补，独立 L3 待总控外审后授权。产品与生产 HOLD。OP-12、OP-25、新海域和发行阻断继续保留。 [G34-C 开发交接](../handoff/TE-G34C_RESUME.md)
 
 G34-C 独立 L3 已取证，工程 BLOCKED，产品和生产 HOLD。C 存档双故障恢复失败为当前 P1，原画质两处 30 秒性能通过本次窗口。完整生活循环和原长期热态仍按独立证据裁决。等待研发总控最终外审。 [独立 QA](../handoff/evidence/g34c/independent/REVIEW.md)
+
+G34-C R01 开发 `READY_FOR_REVIEW`，工程 `READY_FOR_REVIEW`，独立 L3 `NOT_RUN`，产品和生产 `HOLD`。原 G34-C QA 裁决、OP-25、新海域、美术债与发行阻断保留。等待研发总控外审。 [R01](../handoff/TE-G34C_RESUME.md)

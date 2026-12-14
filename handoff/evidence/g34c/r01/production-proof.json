@@ -1,0 +1,12 @@
+{
+  "productionSha": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "productionOnlyFiles": [
+    "godot/scripts/main.gd"
+  ],
+  "reusedNativeRouteSource": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+  "sourceDeltaAfterRoute": "The same G34-C guard moved from the journal dispatcher to the native J handler. Explicit inventory journal button reverified at both resolutions.",
+  "sourceDeltaAfterRoutePatch": "diff --git a/godot/scripts/main.gd b/godot/scripts/main.gd\nindex 25ebb4d..33bdbad 100644\n--- a/godot/scripts/main.gd\n+++ b/godot/scripts/main.gd\n@@ -754,8 +754,6 @@ func dive_journal() -> Dictionary:\n \n func _toggle_journal() -> void:\n \tif life_ui != null and not life_ui.is_dialogue_open():\n-\t\tif g34c_enabled and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n-\t\t\treturn\n \t\tvar journal := dive_journal()\n \t\tif marine_journal != null:\n \t\t\tvar boat = _coastal_boat()\n@@ -1948,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:\n \t\treturn\n \tif event is InputEventKey and event.pressed and not event.echo:\n \t\tif event.keycode == KEY_J:\n+\t\t\tif g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n+\t\t\t\treturn\n \t\t\t_toggle_journal()\n \t\t\treturn\n \t\tif event.keycode == KEY_I or event.keycode == KEY_TAB:",
+  "frozenStoryDiff": "",
+  "originalIndependentEvidenceDiff": "",
+  "comparisonBase": "1e0019e7683d526d362ba7b2369095e458efe9b1"
+}
