@@ -1,8 +1,8 @@
 {
   "task": "TE-G34A",
-  "revision": "FIRST_DEVELOPMENT_HANDOFF",
-  "status": "READY_FOR_REVIEW",
-  "role": "development",
+  "revision": "SECOND_INDEPENDENT_L2_QA",
+  "status": "PASS_SCOPED",
+  "role": "independent_qa",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
   "sourceCommit": "039200119b52cfa404c1d746258063d44434f246",
@@ -1770,11 +1770,11 @@
     "TOWN-06": "PASS",
     "humanAudioVisual": "NOT_RUN",
     "windowsAndNativeScale": "NOT_RUN",
-    "independentQA": "PARTIAL",
+    "independentQA": "PASS_SCOPED",
     "DEV_GATE": "READY_FOR_REVIEW",
     "QA_LEVEL": "L2",
-    "QA_STATUS": "NOT_RUN",
-    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "QA_STATUS": "PASS_SCOPED",
+    "ENGINEERING_GATE": "PASS_SCOPED",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1841,10 +1841,11 @@
   "layout": "docs/engine/TE-G23-TOWN-LAYOUT.md",
   "blueprint": "docs/WORLD_SCENE_BLUEPRINT.md",
   "screenshots": [
-    "handoff/screenshots/te-g33b/fish-shop.jpg",
-    "handoff/screenshots/te-g33b/repair-shop.jpg",
-    "handoff/screenshots/te-g33b/craft-studio.jpg",
-    "handoff/screenshots/te-g33b/720-craft-story.jpg"
+    "handoff/evidence/g34a/independent/qa01-approach.jpg",
+    "handoff/evidence/g34a/independent/qa02-cargo.jpg",
+    "handoff/evidence/g34a/independent/qa04-exit.jpg",
+    "handoff/evidence/g34a/independent/qa05-new-wreck.jpg",
+    "handoff/evidence/g34a/independent/qa05-old-a03.jpg"
   ],
   "developmentLocalHead": "4022f3da70e89317df47bc96aba8982aeb91fd90",
   "developmentPublicSnapshot": "f98b79935dfb5b1df8b871b645cee0a742e4758c",
@@ -3390,7 +3391,7 @@
     }
   },
   "productGate": "HOLD",
-  "evidenceIndex": "handoff/evidence/g33b/index.json",
+  "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -4117,5 +4118,98 @@
     },
     "unchangedRealPaths": 10,
     "manualSignoff": "NOT_RUN"
+  },
+  "g34aIndependentQA": {
+    "gates": {
+      "G33B_CLOSEOUT": "PARTIAL_CLOSURE_APPROVED",
+      "INHERITANCE_GATE": "PASS_SCOPED",
+      "LAYOUT_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "PASS_SCOPED",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "PASS_SCOPED",
+      "ENGINEERING_GATE": "PASS_SCOPED",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "checks": {
+      "QA-01": {
+        "status": "PASS_SCOPED",
+        "evidence": [
+          "route-3-run.json.gz",
+          "voyage-2-run.json.gz"
+        ],
+        "liveCapsule": "10/10 both ways",
+        "oversized": "8/10 diagnostic; G28 OverheadBeamsCol endpoint"
+      },
+      "QA-02": {
+        "status": "PASS_SCOPED",
+        "evidence": [
+          "voyage-2-run.json.gz",
+          "lifecycle-2-run.json.gz"
+        ],
+        "firstMountFrameMs": 90.406,
+        "firstMountFrameIsNotIsolatedBuildTiming": true,
+        "independentGrid": [
+          29,
+          0,
+          29
+        ],
+        "sameHullEvidence": "E aboard, equal nonzero hull IDs, no position restore; original narrow approach-waypoint boolean false"
+      },
+      "QA-03": {
+        "status": "PASS_SCOPED",
+        "evidence": [
+          "route-3-run.json.gz",
+          "off-2-run.json.gz",
+          "restore-1-run.json.gz",
+          "redive-1-run.json.gz",
+          "real-save-fingerprints.json"
+        ],
+        "crossProcessChain": "route-3 candidate on → off-1/off-2 read same file; off-1 F5 old stern file → restore-1 on; route-3 file → redive-1 on",
+        "singleProcessQuestCheck": "TEST_INVALID: wrong definition dictionary, corrected player progress reproduced cross-process; original signal preserved"
+      },
+      "QA-04": {
+        "status": "PASS_SCOPED",
+        "evidence": [
+          "route-3-run.json.gz",
+          "route-3-host.json.gz",
+          "route-3-supervisor.json.gz",
+          "performance.json"
+        ],
+        "formalWindow": {
+          "n": 1853,
+          "sumMs": 31204.55,
+          "fps": 59.38236571269254,
+          "p95Ms": 18.732,
+          "p99Ms": 22.556,
+          "maxMs": 123.829,
+          "movementM": 61.33030573354345
+        }
+      },
+      "OP-12": {
+        "status": "OPEN",
+        "productGate": "HOLD"
+      }
+    },
+    "productionSource": "039200119b52cfa404c1d746258063d44434f246",
+    "startHead": "919d46e5ccb0c3d3085c4719d2aae8ed72950bc2",
+    "branch": "te-g31/home-life",
+    "developmentSnapshot": "6ad6e318b69203e2c3d2b420afd975421aed9225",
+    "workspace": {
+      "rootStartKiB": 14256680,
+      "rootAfterEvidenceKiB": 14266220,
+      "availableKiB": 47600000,
+      "newWorktrees": 0,
+      "productionTree": "HS09-TE-G20",
+      "gitCommonDir": "HS09-T01.6/.git",
+      "policy": "WSL1.0",
+      "productionScopeClean": true,
+      "localFinalClean": true
+    },
+    "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
+    "localFinalQaHead": "6e9154f3b54d7c37591879b4b3dee7c0c4854627"
   }
 }

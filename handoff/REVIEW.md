@@ -1,3 +1,13 @@
+# TE-G34A · 独立 L2 QA 交接
+
+**G33B_CLOSEOUT=PARTIAL_CLOSURE_APPROVED · INHERITANCE_GATE=PASS_SCOPED · LAYOUT_GATE=PASS_SCOPED · ASSET_GATE=PASS_SCOPED · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=PASS_SCOPED · ENGINEERING_GATE=PASS_SCOPED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+
+锁定生产 `03920011`。沉船三段双向游通，原胶囊十段双向净空；加大规格两段受旧尾舱梁约束。原泊位实航、货舱偏轴退出、返同艇、实际离返和碰撞卸载复验通过。首次挂载帧 90.406 ms。正式水下游动 31.205 秒、59.382 FPS、P95 18.732 ms、Max 123.829 ms。候选跨进程恢复成功，生产零差异、10 条真实存档路径一致。货舱与前段重复木肋、留白多，OP-12 OPEN。人工实鼠、音画及 Windows 待测，等待总控最终外审。
+
+[RESUME](TE-G34A_RESUME.md) · [独立证据索引](evidence/g34a/independent/index.json) · [正式逐帧数据](evidence/g34a/independent/route-3-run.json.gz)
+
+---
+
 # TE-G34A · 沉木湾探索开发交接
 
 **DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

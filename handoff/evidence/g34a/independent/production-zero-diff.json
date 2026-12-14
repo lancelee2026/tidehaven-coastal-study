@@ -1,0 +1,80 @@
+{
+  "productionSource": "039200119b52cfa404c1d746258063d44434f246",
+  "localQaStartHead": "919d46e5ccb0c3d3085c4719d2aae8ed72950bc2",
+  "branch": "te-g31/home-life",
+  "worktree": "HS09-TE-G20",
+  "commonGitDirectory": "HS09-T01.6/.git",
+  "publicTree": ".hs09-github-snapshot",
+  "developmentSnapshot": "6ad6e318b69203e2c3d2b420afd975421aed9225",
+  "diffAgainstProductionGodotAndFrozenStory": [],
+  "untrackedNonIgnoredProductionFiles": [],
+  "frozenScriptSha256": {
+    "docs/story/CHAPTER01-NARRATIVE-SCRIPT.md": "742aca87e3a8257b2cb2ef3e16d062b8ea4b3e1c3d3504575dad4e87f93d7da3",
+    "docs/story/Tidehaven-G33B-NARRATIVE-SCRIPT-v0.3.md": "3108da19bca54be6b94a748a27945d89d7f13df3ced982d6b9f33e0855e4ef2f"
+  },
+  "trackedProductionTreeOid": "691887dbbcc1fae2f2d2ebe390295c7d50c28ca9",
+  "licenseAssetFingerprints": {
+    "godot/assets/reef/coast/s2_0.glb": {
+      "actualSha256": "e628ca66986cf9dd971963bada008ebaeb55f5091d67b1bb697199aad6824005",
+      "expectedSha256": "e628ca66986cf9dd971963bada008ebaeb55f5091d67b1bb697199aad6824005",
+      "match": true
+    },
+    "godot/assets/reef/wreck_assets_a03_cc0.glb": {
+      "actualSha256": "a918bd1ef27314dbb0d51730f0ab0168ff2e614c0961e4c7ab2477bbe2515933",
+      "expectedSha256": "a918bd1ef27314dbb0d51730f0ab0168ff2e614c0961e4c7ab2477bbe2515933",
+      "match": true
+    },
+    "godot/assets/reef/wreck-color.webp": {
+      "actualSha256": "367bfb26e89b9c91ec81058f696e870802b918476f86396ac8dedc13f189fac9",
+      "expectedSha256": "367bfb26e89b9c91ec81058f696e870802b918476f86396ac8dedc13f189fac9",
+      "match": true
+    },
+    "godot/assets/reef/wreck-timber-color.webp": {
+      "actualSha256": "d38cf58769b10ad2da8c3f2f5be8b6c75839634ff52e882d09797000c9c278db",
+      "expectedSha256": "d38cf58769b10ad2da8c3f2f5be8b6c75839634ff52e882d09797000c9c278db",
+      "match": true
+    },
+    "godot/assets/reef/wreck-timber-relief.jpg": {
+      "actualSha256": "7b8be87a0ae9dab052bb2a501d6e608aa7883ca7452e96668e678f711b1e6c06",
+      "expectedSha256": "7b8be87a0ae9dab052bb2a501d6e608aa7883ca7452e96668e678f711b1e6c06",
+      "match": true
+    },
+    "godot/assets/reef/LICENSES.md": {
+      "actualSha256": "305309d9e3d4c2e0c60dc1e4f4a96aec5ccedf21d63b708bbf334fb1183f5379",
+      "expectedSha256": "305309d9e3d4c2e0c60dc1e4f4a96aec5ccedf21d63b708bbf334fb1183f5379",
+      "match": true
+    }
+  },
+  "productionBlobs": {
+    "godot/scripts/main.gd": {
+      "productionBlob": "9451eacdb5c7c8db48798409aba677c531bc23bc",
+      "publicDevelopmentBlob": "9451eacdb5c7c8db48798409aba677c531bc23bc"
+    },
+    "godot/scripts/sea_art_a03.gd": {
+      "productionBlob": "d902ec73a37a3163e3c77ed40fbabf581d4bd0f1",
+      "publicDevelopmentBlob": "d902ec73a37a3163e3c77ed40fbabf581d4bd0f1"
+    },
+    "godot/scripts/world_loader.gd": {
+      "productionBlob": "cb1660d1e4795714901b12efb8f79def02b44e22",
+      "publicDevelopmentBlob": "cb1660d1e4795714901b12efb8f79def02b44e22"
+    },
+    "godot/scripts/wreck_exploration_g34a.gd": {
+      "productionBlob": "b1a7cf76ba08995c0e374e0c6f5ecbc8d7a08983",
+      "publicDevelopmentBlob": "b1a7cf76ba08995c0e374e0c6f5ecbc8d7a08983"
+    }
+  },
+  "developmentChangedProductionFiles": [
+    "godot/scripts/main.gd",
+    "godot/scripts/sea_art_a03.gd",
+    "godot/scripts/world_loader.gd",
+    "godot/scripts/wreck_exploration_g34a.gd"
+  ],
+  "developmentPublicFileCount": 53,
+  "candidateDefaultsOff": true,
+  "defaultWorldStaticOnly": "world/default production files unchanged in QA; candidate requires explicit flag and existing A03/town feature chain; default G18 execution NOT_RUN",
+  "existingWorktreeCount": 3,
+  "newWorktreeCount": 0,
+  "startWorkspaceKiB": 14256680,
+  "startAvailableKiB": 47600000,
+  "controlledArchive": "_ARCHIVE/TE-G34A-independent-private"
+}

@@ -1,0 +1,288 @@
+{
+  "task": "TE-G34A",
+  "role": "INDEPENDENT_L2_QA",
+  "productionSource": "039200119b52cfa404c1d746258063d44434f246",
+  "startHead": "919d46e5ccb0c3d3085c4719d2aae8ed72950bc2",
+  "branch": "te-g31/home-life",
+  "developmentSnapshot": "6ad6e318b69203e2c3d2b420afd975421aed9225",
+  "gates": {
+    "G33B_CLOSEOUT": "PARTIAL_CLOSURE_APPROVED",
+    "INHERITANCE_GATE": "PASS_SCOPED",
+    "LAYOUT_GATE": "PASS_SCOPED",
+    "ASSET_GATE": "PASS_SCOPED",
+    "DEV_GATE": "READY_FOR_REVIEW",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "PASS_SCOPED",
+    "ENGINEERING_GATE": "PASS_SCOPED",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "WORKSPACE_GATE": "PASS",
+    "RUNTIME_GATE": "ATTESTED"
+  },
+  "checks": {
+    "QA-01": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "route-3-run.json.gz",
+        "voyage-2-run.json.gz"
+      ],
+      "liveCapsule": "10/10 both ways",
+      "oversized": "8/10 diagnostic; G28 OverheadBeamsCol endpoint"
+    },
+    "QA-02": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "voyage-2-run.json.gz",
+        "lifecycle-2-run.json.gz"
+      ],
+      "firstMountFrameMs": 90.406,
+      "firstMountFrameIsNotIsolatedBuildTiming": true,
+      "independentGrid": [
+        29,
+        0,
+        29
+      ],
+      "sameHullEvidence": "E aboard, equal nonzero hull IDs, no position restore; original narrow approach-waypoint boolean false"
+    },
+    "QA-03": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "route-3-run.json.gz",
+        "off-2-run.json.gz",
+        "restore-1-run.json.gz",
+        "redive-1-run.json.gz",
+        "real-save-fingerprints.json"
+      ],
+      "crossProcessChain": "route-3 candidate on → off-1/off-2 read same file; off-1 F5 old stern file → restore-1 on; route-3 file → redive-1 on",
+      "singleProcessQuestCheck": "TEST_INVALID: wrong definition dictionary, corrected player progress reproduced cross-process; original signal preserved"
+    },
+    "QA-04": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "route-3-run.json.gz",
+        "route-3-host.json.gz",
+        "route-3-supervisor.json.gz",
+        "performance.json"
+      ],
+      "formalWindow": {
+        "n": 1853,
+        "sumMs": 31204.55,
+        "fps": 59.38236571269254,
+        "p95Ms": 18.732,
+        "p99Ms": 22.556,
+        "maxMs": 123.829,
+        "movementM": 61.33030573354345
+      }
+    },
+    "OP-12": {
+      "status": "OPEN",
+      "productGate": "HOLD"
+    }
+  },
+  "testModes": [
+    "isolated start fixture, no repositioning in route",
+    "native Godot key/mouse event injection",
+    "independent live physics queries",
+    "read-only static checks and offline raw-frame recomputation"
+  ],
+  "failuresRetained": "runs.json plus per-run records; no Godot live results from three parse failures",
+  "manualAudioVisual": "NOT_RUN",
+  "manualMouse": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "archivedPrivateMaterials": "_ARCHIVE/TE-G34A-independent-private (raw console, slots, and non-selected images)",
+  "workspace": {
+    "rootStartKiB": 14256680,
+    "rootAfterEvidenceKiB": 14266220,
+    "availableKiB": 47600000,
+    "newWorktrees": 0,
+    "productionTree": "HS09-TE-G20",
+    "gitCommonDir": "HS09-T01.6/.git",
+    "policy": "WSL1.0",
+    "productionScopeClean": true
+  },
+  "media": [
+    {
+      "path": "handoff/evidence/g34a/independent/qa01-approach.jpg",
+      "camera": "player.camera",
+      "mode": "native route"
+    },
+    {
+      "path": "handoff/evidence/g34a/independent/qa02-cargo.jpg",
+      "camera": "player.camera",
+      "mode": "native route"
+    },
+    {
+      "path": "handoff/evidence/g34a/independent/qa04-exit.jpg",
+      "camera": "player.camera",
+      "mode": "native route"
+    },
+    {
+      "path": "handoff/evidence/g34a/independent/qa05-new-wreck.jpg",
+      "camera": "player.camera",
+      "mode": "matched staged camera"
+    },
+    {
+      "path": "handoff/evidence/g34a/independent/qa05-old-a03.jpg",
+      "camera": "player.camera",
+      "mode": "matched staged camera"
+    }
+  ],
+  "deliveryContent": {
+    "lifecycle-1-host.json.gz": {
+      "sha256": "2d1484db1f51ddbc7839deb9330179841f9053373dbe29bf3d7c947bf84a4a66",
+      "bytes": 595
+    },
+    "lifecycle-1-supervisor.json.gz": {
+      "sha256": "1163fc0f80dbb4c6f6ec58d7215bcde31dc203d13cd82386be8f30ffe79f96d7",
+      "bytes": 111
+    },
+    "lifecycle-2-host.json.gz": {
+      "sha256": "68ed56a73869aabba881c5aa4464ef91c05f6a7bf139b25b1675bebac68dc803",
+      "bytes": 851
+    },
+    "lifecycle-2-run.json.gz": {
+      "sha256": "c3462c77facd9bd2be5bcc9dbf6fa8f24e244643779db74bc800868ad86179f3",
+      "bytes": 1852
+    },
+    "lifecycle-2-supervisor.json.gz": {
+      "sha256": "ee0e3f02278e041ad9323309fd92a399dfda2c7a0d3c65efc8c8f3e66fe74198",
+      "bytes": 106
+    },
+    "off-1-host.json.gz": {
+      "sha256": "f0db20212d1cf4da7d13b15eefd49e17df072f0bc904b08df6b69571155c5bca",
+      "bytes": 734
+    },
+    "off-1-run.json.gz": {
+      "sha256": "b80239193cd95671024cc8bc9f3bd2e2f407d9de4e6b0bdfda6b21d9282ec8e0",
+      "bytes": 1549
+    },
+    "off-1-supervisor.json.gz": {
+      "sha256": "19947925d68f533545185f79a1e81217d5385d8b5d8c03d704214a759223c28f",
+      "bytes": 108
+    },
+    "off-2-host.json.gz": {
+      "sha256": "8457b119026182a1a10991d3a29ee0f1d65f3ff32f6d3fa6ffdced54beef73d4",
+      "bytes": 759
+    },
+    "off-2-run.json.gz": {
+      "sha256": "b44d21a6404838870bec6bf9085eff8f780e5f39cd2d82fa7244ff265e29d5c2",
+      "bytes": 1543
+    },
+    "off-2-supervisor.json.gz": {
+      "sha256": "55c78486e1d71d2e66245bbf0d5697b972e897e6b260ca004cf8731f53f26c0e",
+      "bytes": 112
+    },
+    "performance.json": {
+      "sha256": "f6bcb7b4fd1fa0f9c927e8f42cfd4da0b0404d7154e4b34ac5739cb7bf5e2824",
+      "bytes": 15552
+    },
+    "production-zero-diff.json": {
+      "sha256": "b6c0a12f15e1bf9715e68618e330e591311bcd18560d1046629662b28f13d182",
+      "bytes": 3763
+    },
+    "qa01-approach.jpg": {
+      "sha256": "78ef63668884edfae668723224f8ec559887bfe90a3ee4730bf5e0a70e8e7fe8",
+      "bytes": 498601
+    },
+    "qa02-cargo.jpg": {
+      "sha256": "b108a3beb67a082f631049bc8bdb9f57d014e214e30fdd837112e5089be1af74",
+      "bytes": 508232
+    },
+    "qa04-exit.jpg": {
+      "sha256": "c0478316ad31a3fa3acf9ed7e996b3448211ad9be85859aa824c1e40e4f4c2fd",
+      "bytes": 374834
+    },
+    "qa05-new-wreck.jpg": {
+      "sha256": "29db9844541a18c112146be25934046fc53d57aa1a1cb1ab22daba65d7557c3e",
+      "bytes": 462799
+    },
+    "qa05-old-a03.jpg": {
+      "sha256": "7804372501a7f867c7fac4b7c3b1e624152d710a84f6f5a8c1307fffa96aac40",
+      "bytes": 420191
+    },
+    "real-save-fingerprints.json": {
+      "sha256": "116831b6febb95ddac7721a7c0d20f3cf185e72d0c1f920d36dd0572147ede3b",
+      "bytes": 2563
+    },
+    "redive-1-host.json.gz": {
+      "sha256": "ee7a06032617beb42e690034164d96679058a90f36b1a4d56377be62666db953",
+      "bytes": 796
+    },
+    "redive-1-run.json.gz": {
+      "sha256": "7af4dcff832c7a6566d17574d3a336d7d5515779fa8cb84baa845176d528c8e9",
+      "bytes": 1563
+    },
+    "redive-1-supervisor.json.gz": {
+      "sha256": "3677bf4edced4867f9bab223d0ef685e5783ac6715d7366b8d4b348c2935f03c",
+      "bytes": 110
+    },
+    "restore-1-host.json.gz": {
+      "sha256": "4506f72ec2b5c8ae2613d6f959f5e70180ff1b4a048e02d34e0208c1714927fe",
+      "bytes": 741
+    },
+    "restore-1-run.json.gz": {
+      "sha256": "105f1f2bdb94db1c97195fb22206703744810830f7bf0fc76974d75ac8f3d5f6",
+      "bytes": 1514
+    },
+    "restore-1-supervisor.json.gz": {
+      "sha256": "a5709bf85133875a95e51aff839f6d6197ace7f71fbd542e5325052c6792a027",
+      "bytes": 110
+    },
+    "route-1-host.json.gz": {
+      "sha256": "e5aba7ee6bfde79c6b2ab7cb3c11e79c85726c848d04c9634628895396bfad81",
+      "bytes": 583
+    },
+    "route-1-supervisor.json.gz": {
+      "sha256": "3bcbb8cbc3bde40690c2ce752780a999a37f9250660f6610e7dfae8dc1f3a687",
+      "bytes": 111
+    },
+    "route-2-host.json.gz": {
+      "sha256": "1de327d090a097d3ca02a0e3c2cc6c971e58c47990e561d01f4492837aa7b9eb",
+      "bytes": 1518
+    },
+    "route-2-run.json.gz": {
+      "sha256": "99f2d9c6c639fc41bd6060e9a0dc5c85205d2a93d5c4c3483c407935bc72840a",
+      "bytes": 14957
+    },
+    "route-2-supervisor.json.gz": {
+      "sha256": "f6c7e472e30784f411cf072b1b7a26aab41dc3c05ad57adbe097c69dc9c7ef4f",
+      "bytes": 109
+    },
+    "route-3-host.json.gz": {
+      "sha256": "21bf3f8c0dbeb31dd3a1db0f0927e3da0c328f6045e00cf8f0b46755470975d1",
+      "bytes": 1641
+    },
+    "route-3-run.json.gz": {
+      "sha256": "7f03467be50a83dcbadddd7b2a9b8503df26959068420fbfcd013735d0b79fbe",
+      "bytes": 17406
+    },
+    "route-3-supervisor.json.gz": {
+      "sha256": "1992e42bde27a4e64ad9a0d5700b166816aa209438af9d36725d9999fbe2d838",
+      "bytes": 110
+    },
+    "runs.json": {
+      "sha256": "df8528ec37407716de18eef5d6019eee480a0f0058d2dbf3a257ab347f9a30f2",
+      "bytes": 18173
+    },
+    "voyage-1-host.json.gz": {
+      "sha256": "98115edb33f314d9a5572ca0ecd496a785b47d52666c2e9d384f58ab859e9504",
+      "bytes": 582
+    },
+    "voyage-1-supervisor.json.gz": {
+      "sha256": "b52a584eccc4698e549222d9414ca66dfef5f4a4b2699feb2d609b6e354756b4",
+      "bytes": 112
+    },
+    "voyage-2-host.json.gz": {
+      "sha256": "5320690cba84b6025efda93b523f64310808a6bb02b4e73d6bf503fd4a5bdc76",
+      "bytes": 1958
+    },
+    "voyage-2-run.json.gz": {
+      "sha256": "9ab08143768abfcb0f932df97e3eef6af0f775cf20ccb9b45362e5df44c5e731",
+      "bytes": 8102
+    },
+    "voyage-2-supervisor.json.gz": {
+      "sha256": "836ffe9534f811a1212d037f1180b1b7e9f49659c63e23826610b99583a3a588",
+      "bytes": 111
+    }
+  }
+}

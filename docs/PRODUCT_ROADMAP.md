@@ -110,3 +110,5 @@ G33-A 独立 L3 建议技术 PARTIAL 收口，受测指针交易、反侧故事�
 ### UIUX-READABILITY-01 · OP-02 提前修复
 
 G33-A 技术 PARTIAL 已批准。OP-02 提前交付默认字号和响应式布局，1080p 与 720p 定向开发验证已通过。独立 L2 技术 PARTIAL，工程建议 READY_TO_ADVANCE。OP-02 等待负责人观看距离与实鼠签收，产品与发行 HOLD。下一步仍按既有审批推进。[隔离试玩和实测](../handoff/TE-UIUX-READABILITY-01_RESUME.md)
+
+G34-A 独立 L2 点验通过受测工程范围。原泊位到残骸、三段可逆游动、旧档开关互读、局部碰撞和 30 秒水下预算通过。OP-12 OPEN，货舱和前部辨识度不足，产品和生产 HOLD。等待总控最终外审，G34-B/C 待授权。 [独立证据](../handoff/evidence/g34a/independent/index.json)

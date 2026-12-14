@@ -1,5 +1,29 @@
 # TE-G34A · 沉木湾沉船探索深化
 
+## 独立 L2 QA · 2026-12-14
+
+**G33B_CLOSEOUT=PARTIAL_CLOSURE_APPROVED · INHERITANCE_GATE=PASS_SCOPED · LAYOUT_GATE=PASS_SCOPED · ASSET_GATE=PASS_SCOPED · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=PASS_SCOPED · ENGINEERING_GATE=PASS_SCOPED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**
+被测生产 `039200119b52cfa404c1d746258063d44434f246`。正式树 `HS09-TE-G20`，分支 `te-g31/home-life`，接管 HEAD `919d46e5ccb0c3d3085c4719d2aae8ed72950bc2`，共享 Git `HS09-T01.6/.git`。公开开发锚点 [6ad6e318](https://github.com/lancelee2026/tidehaven-coastal-study/commit/6ad6e318b69203e2c3d2b420afd975421aed9225)。交接原件保全后根目录约 13.61 GiB、可用约 45 GiB，低于 WSL1.0 预警线。本地与公开基线开工干净，保留 3 棵既有工作树，新增 0 棵。开工目录占用约 13.60 GiB，卷可用约 45 GiB。生产 `godot/`、冻结剧本零差异，6 个本地许可资产指纹与测绘相符，10 个真实存档主备路径前后存在性、字节数及 SHA256 一致。原始日志、隔离档和未选图由受控 `_ARCHIVE/TE-G34A-independent-private` 保全。第二次快照从现有 `.hs09-github-snapshot` 许可过滤发布。
+
+| 门禁 | 独立结果 |
+| --- | --- |
+| QA-01 游线与继承 | **PASS_SCOPED**。单次海面玩家起点夹具后使用 Godot 键鼠事件，东尾→原右舷→货舱→前部→西侧，以及反向回东尾。首趟实移 28.108 m（含接近），反向 25.060 m。原胶囊 r=.24/h=1.66 m、场景实际偏移/掩码及 .025 m 查询余量，十段双向的起点、终点及扫掠均净空。加大规格 r=.31/h=1.80 m 为 8/10，两段共用 (67.25, −26.42, 60.18) 在旧 G28 梁发生重叠，按 OP-12 记录 P2 余量。实际游动未卡死。原发现与 E/J、N/Y（152 泡）、F、扇贝 E 实采 0→1、空格正常上浮独立复现。三处原采集点位置沿用 A0，独立实采覆盖 1 处。 |
+| QA-02 原泊位及退路 | **PASS_SCOPED**。一次栈桥玩家站位夹具，船仍在原泊位。原生 E 登艇后用 W/A/D 实航至沉木湾，估算沿轨约 111.0 m，泊位至停船直线水平距离 95.25 m。原生 E 离艇，Ctrl 下潜并游进货舱，偏轴约 .51 m、上抬 .53 m 后用空格上浮。原生移动与 E 返回 `east_wharf_dinghy`，运行时 hull ID 相同、艇位差 0.00 m、空舱内容未变。旧驱动的精确舷边路点未进入其 .47 m 圈，原始谓词仍 false，实际登船身份与状态独立复算。非空货仓另见 QA-03。 |
+| QA-02 局部生命周期 | 自然航行首挂载 53.729 m，前一帧两端海床已就绪，三个实测床点物理命中与采样高程吻合。首挂载所在帧 **90.406 ms**（前一帧 16.389 ms），不等同单独 build 耗时。自然驶离 60.049 m 时节点退出，回到 53.923 m 时三批网格及碰撞 shape 实例 ID 相同，build=1，再挂载帧 16.619 ms。3 条早期中心射线在挂载态也未命中，原不具判别力的谓词保留。独立补充一次水面起点夹具的真实离返。156 条木结构网格射线在挂载／卸载／再挂载时命中 29→0→29，PhysicsServer3D 正式空间形状注册 true→false→true，缓存 ID 相同。 屋内挂起继承开发夹具，缓存有界保留。 |
+| QA-03 存档兼容 | **PASS_SCOPED**。复用 G33-B 已核验的隔离富样本，另注入 1 件合法货仓物品。货舱原生 F5，真实移动 6.497 m 且 R 改天气后 F9，同水柱安全上浮，XZ 误差 0.00 m，档案 SHA256 不变。开档→关候选新进程、关候选旧尾舱 F5 档→开候选新进程均实际 F9 成功。独立逐字段验证 schema 2.1.0、`g33b`、residentLife v3 的代表样本、六居民关系、非空背包两类型、非空货仓一类型、7 条故事事实、任务进度、发现及旧采集状态、天气和艇位。旧尾舱照常挂载，关候选时无新几何。新进程候选开，从货舱水柱读档后真实再下潜至 Y=−6.526 m，随后正常上浮。 默认 G18 经静态开关隔离检查，未启动历史矩阵。 |
+| QA-04 正式水下游动预算 | **PASS_SCOPED**。连续水下游动 **31.204550 s / 1,853 帧 / 61.33 m / 59.382 FPS / P95 18.732 ms / P99 22.556 ms / Max 123.829 ms**。全窗水下、聚焦、新残骸挂载且无菜单，原尾舱、货舱、前部均实际通过。M4 Air、接电、Low Power 0、Godot 4.7.2、Forward+ Metal、1920×1080 Medium、FSR2 .77、VSync 60。同一 Godot PID+birth，5 秒遥测名义间隔，正式窗热态 nominal，未截图或录屏。GPU 分项 NA。尖峰与首挂载长帧均保留。 |
+| QA-05 产品观感 | **HOLD，OP-12 OPEN**。同机位下，旧尾舱的遮蔽、箱件和鱼更易辨识。货舱有少量横梁和边板，前段开口宽，侧向和上方退路清楚。两段主要呈现裸沙和重复木肋，缺少内外切换与可驻足细节，两个分区容易读成同一片露天骨架。蓝色沉积亮、部分木脚与坡面接合显突兀，船壳与残段接缝能辨认。受测路线未见妨碍通行的实质脱落或堵塞。工程可游范围扩大，负责人美术和完整体验签收待定。 |
+
+正式样本先有一段 26.264 秒旧试录，因提前结束标 TEST_INVALID。三种驱动的首次编译失败、原始货舱保存复核的 JSON 数值类型与读取错任务字典、旧回程路点与稀疏射线谓词均有故障记录。现行跨进程判据读取玩家任务进度 `residentLife.quests`，保留前次原始 false。人工实鼠、人工音画、Windows、长时间等价热稳态及全量海洋历史矩阵未测。仅继承未受影响的 G28/A03、SEA-01/S2 和 G33-B 事实。OP-12、OP-13/14/22/25、SEA-01-LIFECYCLE-EQUIV、ENG-12、RENDER-JITTER-01 与猫商业许可沿现有台账，未启动后续切片。
+
+[独立索引](evidence/g34a/independent/index.json) · [全部运行与热监督](evidence/g34a/independent/runs.json) · [正式原始逐帧](evidence/g34a/independent/route-3-run.json.gz) · [离线复算](evidence/g34a/independent/performance.json) · [生产零差异](evidence/g34a/independent/production-zero-diff.json) · [十路径指纹](evidence/g34a/independent/real-save-fingerprints.json)
+
+[东尾入口](evidence/g34a/independent/qa01-approach.jpg) · [货舱](evidence/g34a/independent/qa02-cargo.jpg) · [西侧回望](evidence/g34a/independent/qa04-exit.jpg) · [同机位开启](evidence/g34a/independent/qa05-new-wreck.jpg) · [同机位关闭](evidence/g34a/independent/qa05-old-a03.jpg)
+
+沿用下文监督试玩命令及新隔离目录。自动路线入口 `bash tools/godot/g34a/run_independent.sh "$D" active`。原泊位用 `voyage`。当前档跨进程回归用 `off`、`restore_old`、`redive`，每次新目录，提前将上一轮合法隔离 B 档复制为 `"$D/slot.json"`。富样本的来源为 G33-B 独立验证的 `import_rich`，只在隔离副本用 `shell_scallop: 1` 补充货仓。真实槽只读指纹。
+
+---
+
 2026-12-14 · PF2.0 L2 · Gate A0 定向继承与测绘
 
 ## 批准收口与开工事实
