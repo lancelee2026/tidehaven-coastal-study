@@ -461,3 +461,5 @@ G34-A 工程 READY_TO_ADVANCE，批准技术 APPROVED_PARTIAL；原独立 QA PAS
 ### G34-B · 海豚、鲸、铜带蝶鱼、盘鲍与泥蟹
 
 从固定 BlueTime 迁入四种合法历史网格及既有游动谱，G21 泥蟹继承同 ID 的再武装、概率钻沙、拒捕及再现。外海两只海豚和一鲸、近礁四蝶鱼和三盘鲍有正常正式生产候选实例。盘鲍仅观察，实采映射待批准。OP-13/14 当前范围为受影响材质核对，历史全物种质量继续留待批次。正式 QA 未运行，开发 READY_FOR_REVIEW。[证据](../../handoff/TE-G34B_RESUME.md)
+
+G34-B 独立 L2 确认正常水域的鲸豚尺度、原航线与返同艇，真实附岩及组离返，原 E 采蟹 0→1、同 ID 复挂防重复，旧 B 档 ON→OFF→ON 互读。近礁一处保守包络命中及返陆再生留有限证据，QA PARTIAL。鲸鸣与盘鲍实采延期。 [独立证据](../../handoff/evidence/g34b/independent/index.json)

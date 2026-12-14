@@ -1,0 +1,626 @@
+{
+  "method": "all consecutive game frame intervals, floor((n-1)*p) for gate; nearest rank is sensitivity only",
+  "fpsFloor": 45,
+  "p95CeilingMs": 23.012,
+  "minimumSeconds": 30,
+  "runs": {
+    "outer-attempt2": {
+      "n": 1662,
+      "sumMs": 30693.65,
+      "meanMs": 18.467900120336946,
+      "fps": 54.1480078126909,
+      "p95Ms": 22.457,
+      "p99Ms": 26.579,
+      "maxMs": 64.202,
+      "over50Ms": 3,
+      "over100Ms": 0,
+      "over250Ms": 0,
+      "p95NearestRankMs": 22.748,
+      "p99NearestRankMs": 26.837,
+      "seconds": 30.69365,
+      "gpu": "NOT_AVAILABLE",
+      "cpuRenderMs": {
+        "max": 6.471,
+        "mean": 0.752,
+        "n": 1663,
+        "p50": 0.708,
+        "p95": 1.112,
+        "p99": 1.573
+      },
+      "before": {
+        "activeCameraSdfgi": true,
+        "activeShadowLights": [
+          {
+            "distToPlayerM": 81.1,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "activeShadowLightsCount": 1,
+        "audioMuted": false,
+        "cameraUsesOverrideEnvironment": true,
+        "cap": 60,
+        "catState": "sit",
+        "catStats": {
+          "anchorYawSnaps": 0,
+          "avoidanceTriggers": 0,
+          "blockedPathReplans": 0,
+          "chirpsPlayed": 0,
+          "distanceWalkedM": 0.0,
+          "eatDrinksPlayed": 0,
+          "groomsPlayed": 0,
+          "homecomingsTriggered": 0,
+          "lateralSlideRejects": 0,
+          "pathRequests": 1,
+          "petAccepted": 0,
+          "petAttempts": 0,
+          "petRejected": 0,
+          "scratchesPlayed": 0,
+          "stateTransitions": 4,
+          "stretchesPlayed": 0,
+          "stuckRecoveries": 0,
+          "turnMidClipSwitches": 0,
+          "turnsInPlace": 1,
+          "visitedAnchors": {
+            "living_rug_center": 2
+          },
+          "visitedStates": {
+            "approach": 1,
+            "idle": 1,
+            "lie_down": 1,
+            "sit": 1
+          }
+        },
+        "chunkActive": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "direction": [
+          0.943690240383148,
+          -0.174966737627983,
+          -0.280776351690292
+        ],
+        "eye": [
+          89.7230911254883,
+          -7.43878269195557,
+          24.0711402893066
+        ],
+        "fixtures": true,
+        "focused": true,
+        "hearth": true,
+        "ocean": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 8.533,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 454,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "physicsProcessingNodes": 6,
+        "playerPos": [
+          89.72,
+          -8.1,
+          24.08
+        ],
+        "processingNodes": 5,
+        "residentActors": 6,
+        "scale": 0.769999980926514,
+        "scalingMode": 2,
+        "sdfgiEnabled": true,
+        "seat": "",
+        "submerged": true,
+        "visibleLightsCount": 2,
+        "visibleMeshInstances": 796,
+        "visibleMultiMeshInstances": 893,
+        "visibleMultiMeshes": 73,
+        "vsync": 1,
+        "waterMode": 2,
+        "weather": "day"
+      },
+      "after": {
+        "activeCameraSdfgi": true,
+        "activeShadowLights": [
+          {
+            "distToPlayerM": 87.3,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "activeShadowLightsCount": 1,
+        "audioMuted": false,
+        "cameraUsesOverrideEnvironment": true,
+        "cap": 60,
+        "catState": "sleep",
+        "catStats": {
+          "anchorYawSnaps": 0,
+          "avoidanceTriggers": 0,
+          "blockedPathReplans": 0,
+          "chirpsPlayed": 0,
+          "distanceWalkedM": 0.901,
+          "eatDrinksPlayed": 0,
+          "groomsPlayed": 0,
+          "homecomingsTriggered": 0,
+          "lateralSlideRejects": 0,
+          "pathRequests": 2,
+          "petAccepted": 0,
+          "petAttempts": 0,
+          "petRejected": 0,
+          "scratchesPlayed": 0,
+          "stateTransitions": 8,
+          "stretchesPlayed": 0,
+          "stuckRecoveries": 0,
+          "turnMidClipSwitches": 0,
+          "turnsInPlace": 3,
+          "visitedAnchors": {
+            "cat_bed_spot": 1,
+            "living_rug_center": 2
+          },
+          "visitedStates": {
+            "approach": 1,
+            "idle": 1,
+            "lie_down": 2,
+            "roam": 1,
+            "sit": 1,
+            "sleep": 1,
+            "stand_up": 1
+          }
+        },
+        "chunkActive": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "direction": [
+          0.964208245277405,
+          -0.0441061295568943,
+          0.26145201921463
+        ],
+        "eye": [
+          96.1349182128906,
+          -7.43573951721191,
+          24.7335014343262
+        ],
+        "fixtures": true,
+        "focused": true,
+        "hearth": true,
+        "ocean": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 39.246,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 1963,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "physicsProcessingNodes": 6,
+        "playerPos": [
+          96.14,
+          -8.1,
+          24.74
+        ],
+        "processingNodes": 5,
+        "residentActors": 6,
+        "scale": 0.769999980926514,
+        "scalingMode": 2,
+        "sdfgiEnabled": true,
+        "seat": "",
+        "submerged": true,
+        "visibleLightsCount": 2,
+        "visibleMeshInstances": 795,
+        "visibleMultiMeshInstances": 893,
+        "visibleMultiMeshes": 73,
+        "vsync": 1,
+        "waterMode": 2,
+        "weather": "day"
+      },
+      "renderCounters": {
+        "drawCalls": 150,
+        "nodeCount": 3982,
+        "resourceCount": 2201,
+        "triangles": 368516,
+        "vramMiB": 2878.28125
+      },
+      "renderCounterSamples": [
+        {
+          "drawCalls": 154,
+          "nodeCount": 3982,
+          "resourceCount": 2201,
+          "triangles": 377861,
+          "unixSec": 1797238371.47494,
+          "vramMiB": 2878.28125
+        },
+        {
+          "drawCalls": 151,
+          "nodeCount": 3982,
+          "resourceCount": 2201,
+          "triangles": 370564,
+          "unixSec": 1797238386.25998,
+          "vramMiB": 2878.28125
+        }
+      ],
+      "sceneValidation": {
+        "allTargetMounted": true,
+        "allTerrainReady": true,
+        "allUnderwater": true,
+        "distanceM": 82.3383654803038,
+        "targetInCameraSamples": {
+          "dolphin_01": 52,
+          "dolphin_02": 48,
+          "whale_01": 45
+        }
+      },
+      "thermalWindow": [
+        "nominal"
+      ],
+      "hostSampleCount": 6,
+      "hostMaxGapS": 5.009,
+      "systemLoadApiW": [
+        13.097,
+        13.097,
+        13.097,
+        13.097,
+        13.097,
+        13.097
+      ],
+      "rssMiB": [
+        903.3,
+        913.5,
+        899.1,
+        741.1,
+        721.2,
+        719.5
+      ],
+      "powerMode": [
+        "AC_FULL"
+      ],
+      "batteryDischargeApiW": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "manifestCatClips": 51,
+      "stackManifestPass": true,
+      "valid": true,
+      "thresholdPass": true
+    },
+    "reef-attempt1": {
+      "n": 1843,
+      "sumMs": 30818.109,
+      "meanMs": 16.7217086272382,
+      "fps": 59.802501185260915,
+      "p95Ms": 20.987,
+      "p99Ms": 22.962,
+      "maxMs": 99.978,
+      "over50Ms": 1,
+      "over100Ms": 0,
+      "over250Ms": 0,
+      "p95NearestRankMs": 20.992,
+      "p99NearestRankMs": 22.992,
+      "seconds": 30.818109,
+      "gpu": "NOT_AVAILABLE",
+      "cpuRenderMs": {
+        "max": 1.445,
+        "mean": 0.728,
+        "n": 1844,
+        "p50": 0.718,
+        "p95": 0.963,
+        "p99": 1.23
+      },
+      "before": {
+        "activeCameraSdfgi": true,
+        "activeShadowLights": [
+          {
+            "distToPlayerM": 36.8,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "activeShadowLightsCount": 1,
+        "audioMuted": false,
+        "cameraUsesOverrideEnvironment": true,
+        "cap": 60,
+        "catState": "lie_down",
+        "catStats": {
+          "anchorYawSnaps": 0,
+          "avoidanceTriggers": 0,
+          "blockedPathReplans": 0,
+          "chirpsPlayed": 0,
+          "distanceWalkedM": 0.0,
+          "eatDrinksPlayed": 0,
+          "groomsPlayed": 0,
+          "homecomingsTriggered": 0,
+          "lateralSlideRejects": 0,
+          "pathRequests": 1,
+          "petAccepted": 0,
+          "petAttempts": 0,
+          "petRejected": 0,
+          "scratchesPlayed": 0,
+          "stateTransitions": 4,
+          "stretchesPlayed": 0,
+          "stuckRecoveries": 0,
+          "turnMidClipSwitches": 0,
+          "turnsInPlace": 1,
+          "visitedAnchors": {
+            "living_rug_center": 2
+          },
+          "visitedStates": {
+            "approach": 1,
+            "idle": 2,
+            "lie_down": 1
+          }
+        },
+        "chunkActive": 232,
+        "chunkLoads": 232,
+        "chunkReleases": 0,
+        "direction": [
+          0.955725610256195,
+          0.0633170455694199,
+          0.287366509437561
+        ],
+        "eye": [
+          44.9309196472168,
+          -0.815796434879303,
+          10.8080883026123
+        ],
+        "fixtures": true,
+        "focused": true,
+        "hearth": true,
+        "ocean": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 4.604,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 226,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "physicsProcessingNodes": 6,
+        "playerPos": [
+          44.94,
+          -1.48,
+          10.8
+        ],
+        "processingNodes": 5,
+        "residentActors": 6,
+        "scale": 0.769999980926514,
+        "scalingMode": 2,
+        "sdfgiEnabled": true,
+        "seat": "",
+        "submerged": false,
+        "visibleLightsCount": 1,
+        "visibleMeshInstances": 759,
+        "visibleMultiMeshInstances": 848,
+        "visibleMultiMeshes": 74,
+        "vsync": 1,
+        "waterMode": 2,
+        "weather": "day"
+      },
+      "after": {
+        "activeCameraSdfgi": true,
+        "activeShadowLights": [
+          {
+            "distToPlayerM": 36.0,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "activeShadowLightsCount": 1,
+        "audioMuted": false,
+        "cameraUsesOverrideEnvironment": true,
+        "cap": 60,
+        "catState": "sleep",
+        "catStats": {
+          "anchorYawSnaps": 0,
+          "avoidanceTriggers": 0,
+          "blockedPathReplans": 0,
+          "chirpsPlayed": 0,
+          "distanceWalkedM": 0.0,
+          "eatDrinksPlayed": 0,
+          "groomsPlayed": 0,
+          "homecomingsTriggered": 0,
+          "lateralSlideRejects": 0,
+          "pathRequests": 1,
+          "petAccepted": 0,
+          "petAttempts": 0,
+          "petRejected": 0,
+          "scratchesPlayed": 0,
+          "stateTransitions": 9,
+          "stretchesPlayed": 0,
+          "stuckRecoveries": 0,
+          "turnMidClipSwitches": 0,
+          "turnsInPlace": 1,
+          "visitedAnchors": {
+            "living_rug_center": 2
+          },
+          "visitedStates": {
+            "approach": 1,
+            "idle": 2,
+            "lie_down": 3,
+            "rest": 1,
+            "sit": 1,
+            "sleep": 1
+          }
+        },
+        "chunkActive": 323,
+        "chunkLoads": 323,
+        "chunkReleases": 0,
+        "direction": [
+          0.967159330844879,
+          0.0029640537686646,
+          -0.254153579473495
+        ],
+        "eye": [
+          44.1240539550781,
+          -0.668393075466156,
+          10.7529487609863
+        ],
+        "fixtures": true,
+        "focused": true,
+        "hearth": true,
+        "ocean": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 35.449,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 1744,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "physicsProcessingNodes": 6,
+        "playerPos": [
+          44.12,
+          -1.32,
+          10.76
+        ],
+        "processingNodes": 5,
+        "residentActors": 6,
+        "scale": 0.769999980926514,
+        "scalingMode": 2,
+        "sdfgiEnabled": true,
+        "seat": "",
+        "submerged": false,
+        "visibleLightsCount": 1,
+        "visibleMeshInstances": 842,
+        "visibleMultiMeshInstances": 909,
+        "visibleMultiMeshes": 83,
+        "vsync": 1,
+        "waterMode": 2,
+        "weather": "day"
+      },
+      "renderCounters": {
+        "drawCalls": 277,
+        "nodeCount": 4103,
+        "resourceCount": 2244,
+        "triangles": 794075,
+        "vramMiB": 2878.84375
+      },
+      "renderCounterSamples": [
+        {
+          "drawCalls": 457,
+          "nodeCount": 4103,
+          "resourceCount": 2244,
+          "triangles": 1226868,
+          "unixSec": 1797238495.35914,
+          "vramMiB": 2878.84375
+        },
+        {
+          "drawCalls": 230,
+          "nodeCount": 4103,
+          "resourceCount": 2244,
+          "triangles": 810392,
+          "unixSec": 1797238510.29329,
+          "vramMiB": 2878.84375
+        }
+      ],
+      "sceneValidation": {
+        "allTargetMounted": true,
+        "allTerrainReady": true,
+        "allUnderwater": true,
+        "distanceM": 67.1797647308558,
+        "targetInCameraSamples": {
+          "butterfly_01": 35,
+          "butterfly_02": 35,
+          "butterfly_03": 33,
+          "butterfly_04": 37
+        }
+      },
+      "thermalWindow": [
+        "nominal"
+      ],
+      "hostSampleCount": 6,
+      "hostMaxGapS": 5.01,
+      "systemLoadApiW": [
+        13.286,
+        13.286,
+        13.286,
+        13.286,
+        13.286,
+        29.451
+      ],
+      "rssMiB": [
+        927.2,
+        905.9,
+        906.0,
+        904.1,
+        902.5,
+        899.2
+      ],
+      "powerMode": [
+        "AC_FULL"
+      ],
+      "batteryDischargeApiW": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.877
+      ],
+      "manifestCatClips": 51,
+      "stackManifestPass": true,
+      "valid": true,
+      "thresholdPass": true
+    }
+  }
+}

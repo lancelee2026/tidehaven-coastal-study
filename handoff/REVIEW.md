@@ -1,3 +1,13 @@
+# TE-G34B · 独立 L2 QA 交接
+
+**QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+外海 30.694 秒 / 54.148 FPS / P95 22.457 ms；近礁 30.818 秒 / 59.803 FPS / P95 20.987 ms。原泊位航行、观察鲸豚、返同艇及外海真实离返均取得独立证据。近礁第三条蝶鱼一次包络命中，归 OP-16。三鲍附岩、泥蟹钻沙再现与采后跨块防重复通过。隐匿中跨块卸载以及返陆再生的独立阈值取证留项。旧 B 档跨三个进程互读通过。 锁定生产源码、资产与冻结剧本零差异，十真实档路径一致。盘鲍实采及鲸鸣延期，OP-25 保持开放。等待总控最终外审。
+
+[RESUME](TE-G34B_RESUME.md#独立-l2-qa--第二次许可过滤交接) · [独立证据索引](evidence/g34b/independent/index.json)
+
+---
+
 # TE-G34B · 海洋生态恢复开发交接
 
 **DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

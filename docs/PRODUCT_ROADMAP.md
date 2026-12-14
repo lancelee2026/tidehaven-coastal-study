@@ -114,3 +114,5 @@ G33-A 技术 PARTIAL 已批准。OP-02 提前交付默认字号和响应式布�
 G34-A 独立 L2 点验通过受测工程范围。原泊位到残骸、三段可逆游动、旧档开关互读、局部碰撞和 30 秒水下预算通过。OP-12 OPEN，货舱和前部辨识度不足，产品和生产 HOLD。Lance 批准技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE。OP-12 / ENV-ART 另留更成熟完整船体的合法选型、替换可行性与舱内品质，当前不施工。G34-B 已批准启动，G34-C 仍待批。 [独立证据](../handoff/evidence/g34a/independent/index.json)
 
 G34-B 候选开发恢复宽吻海豚、深水座头鲸、铜带蝶鱼、观察型岩附盘鲍和泥蟹钻沙。外海/近礁短窗开发门槛通过，外海余量小，正式 30 秒定向 L2 待外审授权。盘鲍实采映射随 G34-C 审批，OP-12／ENV-ART、OP-13/14、OP-22 和 OP-25 原归属不变。[G34-B 交接](../handoff/TE-G34B_RESUME.md)
+
+G34-B 独立 L2 为 PARTIAL（外海/近礁正式 30 秒通过，真实外海与旧档兼容通过，蝶鱼局部净空及泥蟹再生覆盖留项）。工程 READY_FOR_REVIEW，产品与生产 HOLD。盘鲍实采与鲸鸣维持后续审批边界，等待总控最终外审。[独立证据](../handoff/evidence/g34b/independent/index.json)

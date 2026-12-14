@@ -1,8 +1,8 @@
 {
   "task": "TE-G34B",
-  "revision": "FIRST_DEVELOPMENT_HANDOFF",
-  "status": "READY_FOR_REVIEW",
-  "role": "development",
+  "revision": "SECOND_INDEPENDENT_L2_QA_HANDOFF",
+  "status": "PARTIAL",
+  "role": "independent-qa",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
   "sourceCommit": "934658a7b88eef051c148b4bb955d505d69dc79f",
@@ -14,10 +14,10 @@
     "02e0da4b5cb40fcce2578e5d9d9ab9497b30afaa",
     "18f0673549c76159bc0996bb7adc2266c89b1c71"
   ],
-  "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-  "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
-  "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-  "baselinePublicSnapshot": "47aaf429a5d3993623ff093651f42a113b49a2a7",
+  "priorLockedProductionSource": "039200119b52cfa404c1d746258063d44434f246",
+  "baselineLocal": "6afba315a8d2f8f4007b097adda942b86147ff47",
+  "baselineProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "baselinePublicSnapshot": "f79ced15e8aa2c2f9a80838b1c15a5e81fdfac76",
   "resume": "handoff/TE-G34B_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
@@ -4276,6 +4276,73 @@
       "initialProductionClean": true,
       "initialPublicClean": true,
       "newFullWorktrees": 0
+    }
+  },
+  "g34bIndependentL2QA": {
+    "productionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+    "developmentLocal": "6afba315a8d2f8f4007b097adda942b86147ff47",
+    "developmentSnapshot": "f79ced15e8aa2c2f9a80838b1c15a5e81fdfac76",
+    "previousStageSource": "039200119b52cfa404c1d746258063d44434f246",
+    "previousStagePublic": "47aaf429a5d3993623ff093651f42a113b49a2a7",
+    "gates": {
+      "G34A_CLOSEOUT": "APPROVED_PARTIAL",
+      "INHERITANCE_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "PASS_SCOPED",
+      "HABITAT_GATE": "PARTIAL",
+      "ECOLOGY_GATE": "PARTIAL",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "PARTIAL",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED",
+      "HANDOFF_GATE": "FIXED_COMMIT_REQUIRES_POST_PUSH_ANONYMOUS_RECEIPT"
+    },
+    "productionScopeDiffLines": 0,
+    "realSavePathsIdentical": 10,
+    "evidence": "handoff/evidence/g34b/independent/index.json",
+    "assetAudit": "handoff/evidence/g34b/independent/asset-audit.json",
+    "officialWindows": {
+      "outer-attempt2": {
+        "seconds": 30.69365,
+        "fps": 54.1480078126909,
+        "p95Ms": 22.457,
+        "pass": true
+      },
+      "reef-attempt1": {
+        "seconds": 30.818109,
+        "fps": 59.802501185260915,
+        "p95Ms": 20.987,
+        "pass": true
+      }
+    },
+    "workspace": {
+      "productionTree": "HS09-TE-G20",
+      "publicTree": ".hs09-github-snapshot",
+      "sharedStore": "HS09-T01.6/.git",
+      "startRootKiB": 14308356,
+      "preHandoffRootKiB": 14316564,
+      "availableKiB": 47600000,
+      "initialProductionClean": true,
+      "initialPublicClean": true,
+      "newFullWorktrees": 0,
+      "evidenceStorage": "restricted raw archive, public filtered QA evidence"
+    },
+    "notRun": [
+      "manual mouse focus and product sound/image signoff",
+      "Windows",
+      "long thermal equivalence",
+      "hidden crab remains hidden through an actual distant stream unload and return",
+      "abalone harvest",
+      "whale call"
+    ],
+    "archivedPreQAActiveBaselineFields": {
+      "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
+      "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
+      "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+      "baselinePublicSnapshot": "47aaf429a5d3993623ff093651f42a113b49a2a7"
     }
   }
 }

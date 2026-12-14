@@ -1,0 +1,97 @@
+{
+  "processOrder": [
+    "ON",
+    "OFF",
+    "ON"
+  ],
+  "counts": {
+    "backpack": 2,
+    "cargo": 1,
+    "collectedIDs": 1,
+    "renewableIDsAndGeneration": 1,
+    "relationshipValues": 3,
+    "residentIDs": 6,
+    "questProgress": 1,
+    "storyFacts": 7
+  },
+  "slotEvidence": {
+    "oldUnderwaterB": {
+      "slotSHA256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+      "bytes": 9367,
+      "rowsMatchOld": {
+        "backpack": true,
+        "cargo": true,
+        "collectedIDs": true,
+        "renewableIDsAndGeneration": true,
+        "relationshipValues": true,
+        "residentIDs": true,
+        "questProgress": true,
+        "storyFacts": true
+      },
+      "schemaVersion": "2.1.0",
+      "story": "g33b",
+      "residentVersion": 3,
+      "waterColumnErrorM": 0.0,
+      "savedY": -25.903
+    },
+    "save": {
+      "slotSHA256": "bd7539a625ce051a8d7122be753e414407ba6fd307418cef0d7bef41a7bd1b6b",
+      "bytes": 9366,
+      "rowsMatchOld": {
+        "backpack": true,
+        "cargo": true,
+        "collectedIDs": true,
+        "renewableIDsAndGeneration": true,
+        "relationshipValues": true,
+        "residentIDs": true,
+        "questProgress": true,
+        "storyFacts": true
+      },
+      "schemaVersion": "2.1.0",
+      "story": "g33b",
+      "residentVersion": 3,
+      "waterColumnErrorM": 0.0,
+      "savedY": -0.476
+    },
+    "rollback": {
+      "slotSHA256": "ad15c8edbfb2e35bf30e5a352c836e83c0dd744db9021451d1c3944d6c314105",
+      "bytes": 9366,
+      "rowsMatchOld": {
+        "backpack": true,
+        "cargo": true,
+        "collectedIDs": true,
+        "renewableIDsAndGeneration": true,
+        "relationshipValues": true,
+        "residentIDs": true,
+        "questProgress": true,
+        "storyFacts": true
+      },
+      "schemaVersion": "2.1.0",
+      "story": "g33b",
+      "residentVersion": 3,
+      "waterColumnErrorM": 0.0,
+      "savedY": -0.452
+    },
+    "replay": {
+      "slotSHA256": "ad15c8edbfb2e35bf30e5a352c836e83c0dd744db9021451d1c3944d6c314105",
+      "bytes": 9366,
+      "rowsMatchOld": {
+        "backpack": true,
+        "cargo": true,
+        "collectedIDs": true,
+        "renewableIDsAndGeneration": true,
+        "relationshipValues": true,
+        "residentIDs": true,
+        "questProgress": true,
+        "storyFacts": true
+      },
+      "schemaVersion": "2.1.0",
+      "story": "g33b",
+      "residentVersion": 3,
+      "waterColumnErrorM": 0.0,
+      "savedY": -0.452
+    }
+  },
+  "sameBytesOffToFinalRead": true,
+  "allSelectedFieldsMatch": true
+}

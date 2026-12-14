@@ -1,0 +1,693 @@
+{
+  "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "developmentLocal": "6afba315a8d2f8f4007b097adda942b86147ff47",
+  "developmentSnapshot": "f79ced15e8aa2c2f9a80838b1c15a5e81fdfac76",
+  "runs": {
+    "crab-attempt1": {
+      "checks": {},
+      "manifestErrors": [],
+      "source": null,
+      "gameExit": 1,
+      "stop": null,
+      "attested": false,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "host": {
+          "file": "crab-attempt1-host.json.gz",
+          "originalSha256": "e796d04b23dd33a34528372af2c73cf66601cd0e0a1219939cedd6ca0992258b",
+          "publishedSha256": "92013ca1432ac411a5f4d98f3ccd5e2789e24f3314f9d9ea50568d98a7751074"
+        },
+        "supervisor": {
+          "file": "crab-attempt1-supervisor.json.gz",
+          "originalSha256": "57957cc93d5cb19e547c6e9d751ab692e64adcb0b87b8699f3a09e79505bc0ed",
+          "publishedSha256": "2190f8a0fef7fc2d34b2ea802aa041e9aa7a888aad1c2c30e38ac1c9bebc8805"
+        }
+      },
+      "privateConsole": {
+        "bytes": 1335,
+        "sha256": "4b93b9a24b715d7ff588f16ce96dcf7033cefcd33ea28f1b29169ec89d32595e"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"space\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"hit\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"space\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"hits\" variable because the value doesn't have a set type.",
+        "ERROR: Failed to load script \"<production-worktree>/tools/godot/g34b/independent_behavior.gd\" with error \"Parse error\"."
+      ],
+      "executionState": "TEST_INVALID"
+    },
+    "crab-attempt2": {
+      "checks": {
+        "buriedAndSand": true,
+        "existingCrabFound": true,
+        "existingRecovery": false,
+        "hiddenRejectsCollect": true,
+        "nativeSurface": true,
+        "noImmediateDuplicate": true,
+        "oldPickupIfReached": true,
+        "reappearedSameId": true,
+        "remountDoesNotDuplicate": true,
+        "twoIndependentStartles": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 1,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "crab-attempt2-run.json.gz",
+          "originalSha256": "28b73bf210aab812d06a9ac717cdd3f0f008398a59e7fe173f1122c132347c2d",
+          "publishedSha256": "f5e7227e6ede84d2e8e62267cc39dc4496b6298e861e14a2417944c83ab84f7d"
+        },
+        "host": {
+          "file": "crab-attempt2-host.json.gz",
+          "originalSha256": "cf188b0b212679134177d74f1b082c5b0bb777b6f379c805b16cc6bbbab4c582",
+          "publishedSha256": "8efe90277f19ac007f6c98eda03efb8f930b901cd7067f4a3816921da7b5990b"
+        },
+        "supervisor": {
+          "file": "crab-attempt2-supervisor.json.gz",
+          "originalSha256": "3701bdf39ec29a190d055178ae8686d662d4a80b2f5ad23a34c208ceec65513f",
+          "publishedSha256": "31e86975b861dc5012e549b05b044c5901f1a4a15f7a7906205853933da12ed4"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "59034604e6bfb7a0eb33246c1eec8887db71286bd0edbaea41f8f81b5619ce02"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6426 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED_WITH_FAILED_CHECK"
+    },
+    "habitat-attempt1": {
+      "checks": {},
+      "manifestErrors": [],
+      "source": null,
+      "gameExit": 1,
+      "stop": null,
+      "attested": false,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "host": {
+          "file": "habitat-attempt1-host.json.gz",
+          "originalSha256": "ca1a3ce6c94e921caaa35a87f5e424e07d370261b06c64292fd1716b56dbeff4",
+          "publishedSha256": "84fede84fee22bdcd39b19f6bc34a16dc314d60a6cd0494ad146315df4d05513"
+        },
+        "supervisor": {
+          "file": "habitat-attempt1-supervisor.json.gz",
+          "originalSha256": "3e7d4c2c4eb96835579e8798c6a606127402de88017c2a6820ac96f726c382c5",
+          "publishedSha256": "41672b03ade0139209fa34c24d59b1b52b1693286fa14ee9f8a1a70af99d681b"
+        }
+      },
+      "privateConsole": {
+        "bytes": 1335,
+        "sha256": "4b93b9a24b715d7ff588f16ce96dcf7033cefcd33ea28f1b29169ec89d32595e"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"space\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"hit\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"space\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"hits\" variable because the value doesn't have a set type.",
+        "ERROR: Failed to load script \"<production-worktree>/tools/godot/g34b/independent_behavior.gd\" with error \"Parse error\"."
+      ],
+      "executionState": "TEST_INVALID"
+    },
+    "habitat-attempt2": {
+      "checks": {
+        "nativeDive": true,
+        "nativeSurface": true,
+        "noIndoorUpdates": true,
+        "remountAnchors": true,
+        "reuseBounded": true,
+        "rockContact": true,
+        "rockLane": false,
+        "threeRealAttachments": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 1,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "habitat-attempt2-run.json.gz",
+          "originalSha256": "914a50d80a84520a6c78d742d5febc2df135fcd759668a277fc8fd746b0ff920",
+          "publishedSha256": "8d20fcc2c324858f8835909b0701d26b6e43b25581a123cf19f428e6939b09a8"
+        },
+        "host": {
+          "file": "habitat-attempt2-host.json.gz",
+          "originalSha256": "9ff6bda0559168609aec7f4ba8c7075a484f694a6f4fab26fcdcb8782e2ef92c",
+          "publishedSha256": "a8bf573baefd8c93bd4e6fec6c8f5c40b6897128cfec8752dce39f69a3236b45"
+        },
+        "supervisor": {
+          "file": "habitat-attempt2-supervisor.json.gz",
+          "originalSha256": "d5924864dc4b23e816d09aff1b781a0557312a534137cf368bd53355e7c84e96",
+          "publishedSha256": "294b1a6f5ff63a1991197e25d859d25f0cae61c4521e4859aa0af08966574ade"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "6a8c2d106dab557a621462f4b42658184eb74aca98551796f74a0e4e80f9a2d1"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6429 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED_WITH_FAILED_CHECK"
+    },
+    "outer-attempt1": {
+      "checks": {},
+      "manifestErrors": [],
+      "source": null,
+      "gameExit": -6,
+      "stop": null,
+      "attested": false,
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "host": {
+          "file": "outer-attempt1-host.json.gz",
+          "originalSha256": "1f24a4ddff85b543878394d99d2eee019dbe5bc6a3e2bb0e3019e26b1ce7f7f8",
+          "publishedSha256": "6f21570369bc03c5b02beb9cadee8fcf0823b7f598e495546d10630d6e65c8fd"
+        },
+        "supervisor": {
+          "file": "outer-attempt1-supervisor.json.gz",
+          "originalSha256": "47f70a70da5647e3eaa279d1ef20d7c5db618521b377641111a5cad04c2460be",
+          "publishedSha256": "cb1d60681dcd16f065bb99186f0824b357e0bdde1b141bd56401c58ba4323b74"
+        }
+      },
+      "executionState": "TEST_INVALID"
+    },
+    "outer-attempt2": {
+      "checks": {
+        "entryReady": true,
+        "formalBudget": true,
+        "nativeDive": true,
+        "validWindow": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "outer-attempt2-run.json.gz",
+          "originalSha256": "98453448d0440cef1848814c8ca91f6c0fe68dcb9c8e86695fe5b0df711a4f1b",
+          "publishedSha256": "a1b41a8ac965c519d234406152c8b5adb5722b35def3c15a61f8e15d0a585097"
+        },
+        "host": {
+          "file": "outer-attempt2-host.json.gz",
+          "originalSha256": "85090f2df3770a0b446dcee496d1ee4d270aaac30cc9619bf79a4f06dfda57b5",
+          "publishedSha256": "fac6e4ca835424fa7d1aaf6cac6eec1fcb006c0efb1a1cb882d7f7d8e8eeec12"
+        },
+        "supervisor": {
+          "file": "outer-attempt2-supervisor.json.gz",
+          "originalSha256": "788a87e7f142457112c8e35e514816c2c20448ce5220bb448a5f7c38f1ae625f",
+          "publishedSha256": "3cfcef01918e18a82927da40769e4b968ad73114f560689fe3a66236c0a4974b"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155826,
+        "sha256": "62634182716b7b12f461c4e0fc5648ddae96b1d22a5d3cfd6c7c0507735f5620"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6218 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "reef-attempt1": {
+      "checks": {
+        "entryReady": true,
+        "formalBudget": true,
+        "nativeDive": true,
+        "validWindow": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "reef-attempt1-run.json.gz",
+          "originalSha256": "161c5cf00966868066a31c1621442ee4782766bfe02ba02233f877c346af17d4",
+          "publishedSha256": "374f9ba718d6e9ccaabc17ea9d487e732e2d9a569a34488d5f7a13dfb24f49f7"
+        },
+        "host": {
+          "file": "reef-attempt1-host.json.gz",
+          "originalSha256": "3d28bafaf0af273f73f2b25b1105349a6c1db7ac7c11ef6077580eca15fea7c2",
+          "publishedSha256": "e4c8470091f4793c13dc6aebfa96c929dbd204967dfd827fe10eb510bca3d4b9"
+        },
+        "supervisor": {
+          "file": "reef-attempt1-supervisor.json.gz",
+          "originalSha256": "67c04ba9597d57f2acab491c31e3a0d9fe7db8eeb5d748d970f8b980b67ab143",
+          "publishedSha256": "8b29832d5646d8dbe6e7bad4d956f8bac4ffeca14ac68f5d9ff332b7aec26819"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "14628f6fe222a58470683de43618466683e005c6399cc13290477761443c7e4c"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6032 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":1}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "replay-attempt2": {
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "replay-attempt2-run.json.gz",
+          "originalSha256": "8c8000656260c628f6313fe5ff13a94fe68d9f8b5fb9b388c2e443e46aeb6fde",
+          "publishedSha256": "6646d2a959b9edcc838e18870209bf58a47cb2a7bf13e55e43be18e0db9af747"
+        },
+        "host": {
+          "file": "replay-attempt2-host.json.gz",
+          "originalSha256": "f6f0285ba6b0b48b9bd9ae281c0eced5af3c8ff6096694527dbc2a402e96fca2",
+          "publishedSha256": "29ddde8ccffbc12b6f48db6c09aac11402201c273f2c40a6d859c17d6a1919ed"
+        },
+        "supervisor": {
+          "file": "replay-attempt2-supervisor.json.gz",
+          "originalSha256": "b32dafd0b989f287f7c9d1b940ebd5c57a193a15c8487a671129e36d4fc18553",
+          "publishedSha256": "ddf19404a8eb06e674f5f679c295119a3fa3e557cd667ae952efaf1077041aed"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155826,
+        "sha256": "5a47e94fb45a97db1315f8d9e0575fb3788ddbec73814b2766a98fa689bf0d36"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6123 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "rollback-attempt1": {
+      "checks": {},
+      "manifestErrors": [],
+      "source": null,
+      "gameExit": 1,
+      "stop": null,
+      "attested": false,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "host": {
+          "file": "rollback-attempt1-host.json.gz",
+          "originalSha256": "1821dbe98ee56be07dd584bfa8f9aaa618a567dd4621c67d096ad3e65e9a1f11",
+          "publishedSha256": "c1aec344da6b569f7a113e93243c6e34dd32bf6664fcbc3ef23c4fdb74aefcd7"
+        },
+        "supervisor": {
+          "file": "rollback-attempt1-supervisor.json.gz",
+          "originalSha256": "b683b22b4ac2bb0b3358866c16afb89749e11dac79766a5045d531002323b85c",
+          "publishedSha256": "6a465d23fe809f52a02d94c01d660022573607dcb9e8fce8a8073c7801a70641"
+        }
+      },
+      "privateConsole": {
+        "bytes": 609,
+        "sha256": "b77212da27778e5a33b1e3c135248069857b2fd6803868117d7b5cfc73cf1bd0"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"disabled_out\" variable because the value doesn't have a set type.",
+        "ERROR: Failed to load script \"<production-worktree>/tools/godot/g34b/independent_behavior.gd\" with error \"Parse error\"."
+      ],
+      "executionState": "TEST_INVALID"
+    },
+    "rollback-attempt2": {
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": true,
+        "nativeF5Compatible": true,
+        "rollbackLeavesBaseline": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "rollback-attempt2-run.json.gz",
+          "originalSha256": "6bd42798b468ee9190f9ddd3567d897a2e919b9ff5f58f6815e92cf2da6cfb79",
+          "publishedSha256": "b4396a902b5610b57bc2de4bb2ce011a66a82f1f80a7bdc684394167ffadbe69"
+        },
+        "host": {
+          "file": "rollback-attempt2-host.json.gz",
+          "originalSha256": "1fbd13906a1cf3ada42233966acc8bc8820202fd1b2938752914b145e8fe0353",
+          "publishedSha256": "6e369908c362f7632bc4600704d52364f5d6f20ba5336d7adfc75dd2598cae3d"
+        },
+        "supervisor": {
+          "file": "rollback-attempt2-supervisor.json.gz",
+          "originalSha256": "50a167d65a1775fc4b9cadeafb6b5aa72de4b189eda4ea76c2ce15a8ee55ac8d",
+          "publishedSha256": "3b5831c25d5d01007fd09a3b050739365b103d8df3426ba1f8242e2f1e2172c3"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "cbdb07e8229bda0cbbbdc8543bb651c04abf000c64b48c9d8941e91f62b0528b"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6384 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "save-attempt1": {
+      "checks": {
+        "fileReadOnly": true,
+        "inducedDeviation": true,
+        "legacyNonemptyState": true,
+        "nativeF5Compatible": true,
+        "nativeF9Restores": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "save-attempt1-run.json.gz",
+          "originalSha256": "778617296ddae6681deb6b8d76c1a4cfc320193215174fce927d85b34eee5f4c",
+          "publishedSha256": "2da361d7723c64daf173ba9d317d890e9867cf76aed19e260ec1e0d2f73efac5"
+        },
+        "host": {
+          "file": "save-attempt1-host.json.gz",
+          "originalSha256": "9a9f1655d6b5f5826220b5a299201863b730db8b1ecdf24830d28cc385dbcfd4",
+          "publishedSha256": "9f8aec7d683566c8deb7ef40567835ce89cd6626d268f0080a3879b4f0000cb3"
+        },
+        "supervisor": {
+          "file": "save-attempt1-supervisor.json.gz",
+          "originalSha256": "3d57ecbc9f0cb349840fd94cc7e9a316baa6103786a09236651a151ee806852a",
+          "publishedSha256": "8f6bee68eed7b8c3545e702d5b0b200c9c6aacb5f01531917a390783ddf914c2"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155826,
+        "sha256": "ad809946ab68d2ea223f6222d5145dd3e1acc85082d50ee0dce37feb486ee9db"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6446 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "voyage-attempt1": {
+      "checks": {
+        "bodySize": true,
+        "continuousCycles": true,
+        "nativeDiveAtOuterPass": true,
+        "nativeExitBoat": true,
+        "nativeSurface": true,
+        "naturalBoatArrival": true,
+        "naturalWildlifeAtBoat": true,
+        "normalMeshOnly": true,
+        "originalBerthNativeE": true,
+        "originalHullReboard": false,
+        "pureObservation": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 1,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "voyage-attempt1-run.json.gz",
+          "originalSha256": "17d7f5310a76663cdd4cece9e80c7258aad09858eb2f60c0b18742b4f2ec2a46",
+          "publishedSha256": "081e2ca9529f5ba3e7337dec8855c31d42e05acdab754f5bb1742cee70a957b7"
+        },
+        "host": {
+          "file": "voyage-attempt1-host.json.gz",
+          "originalSha256": "461314ad9d495964f9a63a0c7bb3998fc9d27deee8a2ca527aede8793b531feb",
+          "publishedSha256": "11c04426e65de2e188e6d98aa50643f46e398032e8512bd0b5da1d71e76634ad"
+        },
+        "supervisor": {
+          "file": "voyage-attempt1-supervisor.json.gz",
+          "originalSha256": "2d9c8422b249a0a4348034dbc2e0365ca03ea8e8127cf17e4ea25cf3beaf72ac",
+          "publishedSha256": "63129ad0ad60db448de34a28a73cb16acb70339ea58edaf9e21a431e37cb32dd"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "8ecf2e206d23b187b7e3844bfe85bb5bb4876abc6446f2d3b69afcd2869d81bb"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6110 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED_WITH_FAILED_CHECK"
+    },
+    "voyage_compact-attempt2": {
+      "checks": {
+        "nativeDiveAtOuterPass": true,
+        "nativeExitBoat": true,
+        "nativeSurface": true,
+        "naturalBoatArrival": true,
+        "naturalWildlifeAtBoat": true,
+        "originalBerthNativeE": true,
+        "originalHullReboard": true,
+        "realOuterReleaseAndReturn": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "voyage_compact-attempt2-run.json.gz",
+          "originalSha256": "24ed616d772571ecc76249636e819545e88524583ea5b59d8c335a3ddc7fd026",
+          "publishedSha256": "24c554fa96eb6057a9ec84ced767e026e6dd4a4f77121b11c527d986b770497a"
+        },
+        "host": {
+          "file": "voyage_compact-attempt2-host.json.gz",
+          "originalSha256": "e42982c11cee8ad7683279c6502a07d0dc141eb4c84e65a571cdb49ad8a16343",
+          "publishedSha256": "79fe0429be637e6643fab7ccf52fa0f05e85baf34717d95328dc66ab87217b2c"
+        },
+        "supervisor": {
+          "file": "voyage_compact-attempt2-supervisor.json.gz",
+          "originalSha256": "38b6e77ad435aa4bbb82e53be906060df578046f81fdea0d659f01330440bf88",
+          "publishedSha256": "ab04d5ff404b6bf1ea699306c38331f9dcb1d114ff82e6b14c0b7488f680cbc9"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155695,
+        "sha256": "f15d36d2a19e700b73b5e7dd2f3e9296cad411bb42cdffe060fd0717b32d168d"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6111 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED"
+    },
+    "wreck-attempt1": {
+      "checks": {
+        "dived": true,
+        "legacyClueAndDiscovery": true,
+        "nativeJ": true,
+        "nativeScubaMaskTorch": true,
+        "nativeSurface": true,
+        "oldBreachExits": true,
+        "oldHarvest": true,
+        "reachedOldHold": true
+      },
+      "manifestErrors": [],
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "gameExit": 0,
+      "stop": null,
+      "attested": true,
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "files": {
+        "run": {
+          "file": "wreck-attempt1-run.json.gz",
+          "originalSha256": "63f7f712ee385517ed630e78fb9307ced5182988e1d1a9af882c7aa426a48459",
+          "publishedSha256": "ed59f6207ccfbde1584c01e297ece67379a3b8883100d00320f2d42f82a5d3d6"
+        },
+        "host": {
+          "file": "wreck-attempt1-host.json.gz",
+          "originalSha256": "8f55928009c1d5803279d9593554440a3fcda901688692b1448a80e556edfdd7",
+          "publishedSha256": "918cbb47600bdea7bd4fe4a474f1f0713e94ef6235a1988c17b79c0005d0353c"
+        },
+        "supervisor": {
+          "file": "wreck-attempt1-supervisor.json.gz",
+          "originalSha256": "ffd2bbafe8aad8d14a992e06661e3ad9dcb1ec4ecd71e88dfe3b2713dc8c7623",
+          "publishedSha256": "6fd569b009aa787c3e251149e64c6b70166d6dfbdc5a893ef238bfbc95b5b5ee"
+        }
+      },
+      "privateConsole": {
+        "bytes": 155826,
+        "sha256": "54e53ba649f51a3080a5721f5ad83c6d4536b968392f4ab72fe8133bbaa128ae"
+      },
+      "startupAndErrors": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+        "TE_G08_READY mode=interactive world=town quality=medium cat=true dev=false qa=false load_ms=6153 gpu=Apple M4 (Apple9)",
+        "THERMAL {\"errors\":[],\"mode\":\"g34b_independent\",\"scene\":\"g32_resident_life\",\"stop\":\"\",\"windows\":0}"
+      ],
+      "executionState": "ATTESTED"
+    }
+  },
+  "screenshots": {
+    "05_crab_returns": {
+      "file": "05_crab_returns.jpg",
+      "capture": "player.camera",
+      "originalSha256": "47d1c5befec510e8b1e4ad265e2d09ecd68f766cdcde5e14a24fc49b13e6029f",
+      "publishedSha256": "47d1c5befec510e8b1e4ad265e2d09ecd68f766cdcde5e14a24fc49b13e6029f",
+      "run": "crab-attempt2"
+    },
+    "qa_reef_copperband": {
+      "file": "qa_reef_copperband.jpg",
+      "capture": "player.camera",
+      "originalSha256": "3434c1006046ffe40c77719740f03efa483f2721702c0256c1b5fc7896e228e6",
+      "publishedSha256": "e5310e2e12faea4445783aa81b8cbd3898bae76ffe80f7be87f9d4c320586d52",
+      "run": "habitat-attempt2"
+    },
+    "qa_reef_abalone": {
+      "file": "qa_reef_abalone.jpg",
+      "capture": "player.camera",
+      "originalSha256": "a07458af062e1039d8c1882b0e45ae4ee805bdad769135e4be49b2edc1cc7fd3",
+      "publishedSha256": "a07458af062e1039d8c1882b0e45ae4ee805bdad769135e4be49b2edc1cc7fd3",
+      "run": "habitat-attempt2"
+    },
+    "qa_whale_pass": {
+      "file": "qa_whale_pass.jpg",
+      "capture": "player.camera",
+      "originalSha256": "8a640e8e678f6fedf1ba044febe0af8e9e532742093962724e11df8620a7d963",
+      "publishedSha256": "8a640e8e678f6fedf1ba044febe0af8e9e532742093962724e11df8620a7d963",
+      "run": "voyage-attempt1"
+    },
+    "qa_dolphin_pass": {
+      "file": "qa_dolphin_pass.jpg",
+      "capture": "player.camera",
+      "originalSha256": "f941b46c3587e549d33f6d1d59b53b84f028771819797e9dd9998c5fb5990bbe",
+      "publishedSha256": "f941b46c3587e549d33f6d1d59b53b84f028771819797e9dd9998c5fb5990bbe",
+      "run": "voyage-attempt1"
+    }
+  },
+  "framesAndStats": "performance.json",
+  "realSaves": "real-save-fingerprints.json",
+  "zeroDiff": "zero-production-diff.json",
+  "crossProcessIsolation": "isolation-chain.json",
+  "assetAudit": "asset-audit.json",
+  "aliases": "Only local path identifiers are filtered in published JSON. Numeric samples are preserved."
+}
