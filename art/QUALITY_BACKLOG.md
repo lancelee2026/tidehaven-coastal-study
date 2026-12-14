@@ -473,3 +473,7 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 - **OP-12 / G28-WRECK-INTERIOR-AV** 进展（`03920011`）：原船旁增加相连货舱与前部骨架，三段可实际游历，东尾进、西侧出并可逆。原胶囊十段双向通过；加大胶囊仍有两段受原 G28 舱体限制，保留至独立走查。OP-12 等待总控与负责人，不关闭。OP-13/14/22/25 及 SEA-01-LIFECYCLE-EQUIV 继续按原范围。[同机位与原生路线](../handoff/evidence/g34a/index.json)
 
 - **OP-12 / G28-WRECK-INTERIOR-AV** 独立 L2（`03920011`）保持 **OPEN**。货舱与前段木肋重复、裸露海床和蓝色沉积削弱空间辨识与驻足动机。通行、偏轴退出和上浮已测。加大胶囊两段余量受旧尾舱梁限制，按 P2 记录。首次挂载长帧 90.406 ms，稳态窗孤立尖峰 123.829 ms，续挂 SEA-01-LIFECYCLE-EQUIV / OP-25 记录。 [独立证据](../handoff/evidence/g34a/independent/index.json)
+
+- **OP-12 / G28-WRECK-INTERIOR-AV · ENV-ART**：Lance 批准 G34-A 技术 APPROVED_PARTIAL，OP-12 保持 OPEN。后续评估更成熟的完整船体合法来源与替换可行性，同时复审原址支撑、动线、区域辨识、职业/船用陈设和光学。旧尾舱余量、原 QA 首挂载和长帧继续保留。此条仅归档，当前 G34-B 不施工。[G34-A 收口](../handoff/TE-G34A_RESUME.md)
+
+- **OP-13 / OP-14**：G34-B 的局部材质/光学已审，实机确认 G28 六个残舱鲱鱼原网格含底色与 UV，A03 通用道具覆盖未采样鱼模型底色。该结论限受测残舱鱼，OP-13 行为及 OP-14 全物种质量债继续开放。外海首次挂载函数约 169.863 ms、短窗孤立长帧 117.864 ms 与近礁 84.041 ms 进入既有 SEA-01-LIFECYCLE-EQUIV / OP-25 范围，正式 30 秒与等价长期热态未测。G34-C 盘鲍实采、完整渔获日志与实体水肺继续待批准。[开发原始量测](../handoff/evidence/g34b/index.json)

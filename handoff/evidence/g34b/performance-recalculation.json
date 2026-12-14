@@ -1,0 +1,75 @@
+{
+  "reef": {
+    "sample": "reef-4",
+    "name": "g34b_development_reef",
+    "frames": 776,
+    "duration": 13.056269,
+    "fps": 59.43504993654772,
+    "p95": 21.185,
+    "p99": 23.51,
+    "max": 84.041,
+    "gpu": "NOT_AVAILABLE",
+    "finalCounters": {
+      "drawCalls": 247,
+      "nodeCount": 4103,
+      "resourceCount": 2243,
+      "triangles": 691477,
+      "vramMiB": 2878.84375
+    },
+    "mountsUsec": {
+      "outer": 906,
+      "reef": 27584
+    },
+    "observedEverySample": [
+      "butterfly_01",
+      "butterfly_02",
+      "butterfly_03",
+      "butterfly_04",
+      "dolphin_01",
+      "dolphin_02",
+      "whale_01"
+    ],
+    "attestedPid": 53939,
+    "power": [
+      "AC_FULL"
+    ],
+    "thermal": [
+      "fair"
+    ]
+  },
+  "outer": {
+    "sample": "outer-4",
+    "name": "g34b_development_outer",
+    "frames": 707,
+    "duration": 13.115297,
+    "fps": 53.906518472284695,
+    "p95": 23.006,
+    "p99": 25.78,
+    "max": 117.864,
+    "gpu": "NOT_AVAILABLE",
+    "finalCounters": {
+      "drawCalls": 230,
+      "nodeCount": 3982,
+      "resourceCount": 2200,
+      "triangles": 487665,
+      "vramMiB": 2878.28125
+    },
+    "mountsUsec": {
+      "outer": 169863,
+      "reef": 0
+    },
+    "observedEverySample": [
+      "dolphin_01",
+      "dolphin_02",
+      "whale_01"
+    ],
+    "attestedPid": 53161,
+    "power": [
+      "AC_FULL"
+    ],
+    "thermal": [
+      "fair",
+      "nominal"
+    ]
+  }
+}

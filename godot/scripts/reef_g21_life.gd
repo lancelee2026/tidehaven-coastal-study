@@ -131,6 +131,24 @@ static func ensure_shared_assets() -> void:
 			_seagrass_mat.set_shader_parameter("focus_atlas", focus_tex)
 
 
+static var _burrow_sand_mesh: QuadMesh
+
+# Same historic chance curve as BlueTime shallow-life.ts.
+static func long_escape_chance(scares: int) -> float:
+	return 0.0 if scares < 2 else minf(.28, .10 + (scares-2)*.04)
+
+static func burrow_sand_mesh() -> QuadMesh:
+	if _burrow_sand_mesh == null:
+		var mat := StandardMaterial3D.new()
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		mat.albedo_color = Color(.44,.40,.30,.66)
+		_burrow_sand_mesh = QuadMesh.new()
+		_burrow_sand_mesh.size = Vector2(.026,.026)
+		_burrow_sand_mesh.material = mat
+	return _burrow_sand_mesh
+
 static func update_sun(solar_weight: float, sun_direction: Vector3) -> void:
 	if not _initialized:
 		return
@@ -618,6 +636,22 @@ class CrabActor extends Node3D:
 	var escape_routes := 0
 	var _rng := RandomNumberGenerator.new()
 
+	var _burrow_enabled := false
+	var _burrow_rng := RandomNumberGenerator.new()
+	var _recent_scares: Dictionary = {}
+	var scares := 0
+	var burrows := 0
+	var reappearances := 0
+	var last_burrow_roll := -1.0
+	var _burrow_after_run := false
+	var _burrow_t := 0.0
+	var _sand: CPUParticles3D
+
+	func enable_burrowing(recent: Dictionary) -> void:
+		_burrow_enabled = true
+		_recent_scares = recent
+		scares = int(recent.get(stable_id,0))
+
 	var _body_pivot: Node3D = null
 	var _carapace: Node3D = null
 	var _arm_r: Node3D = null
@@ -718,7 +752,7 @@ class CrabActor extends Node3D:
 		return global_position + Vector3(0.0, 0.14 * scale_val, 0.0)
 
 	func is_catchable() -> bool:
-		return not collected and visible
+		return not collected and visible and state not in ["burrowing", "hidden", "emerging"]
 
 	func mark_collected(sim_t: float) -> void:
 		if collected:
@@ -849,7 +883,7 @@ class CrabActor extends Node3D:
 		move_yaw = -ang + side_sign * (PI * 0.5)
 
 	func trigger_startle(sim_t: float, diver_w: Vector3, waterline: float, height_fn: Callable) -> bool:
-		if collected or state == "flee":
+		if collected or state in ["flee", "burrowing", "hidden", "emerging"]:
 			return false
 		var away := Vector2(position.x - diver_w.x, position.z - diver_w.z)
 		var heading := atan2(away.y, away.x) if away.length_squared() > 1e-4 else (_rng.randf() * TAU)
@@ -860,6 +894,14 @@ class CrabActor extends Node3D:
 		var ang: float = pick["heading"]
 		if bool(pick.get("escaping", false)):
 			escape_routes += 1
+		if _burrow_enabled:
+			scares += 1
+			_recent_scares.erase(stable_id)
+			if _recent_scares.size() >= 256:
+				_recent_scares.erase(_recent_scares.keys().front())
+			_recent_scares[stable_id] = scares
+			last_burrow_roll = _burrow_rng.randf() if scares >= 2 else -1.0
+			_burrow_after_run = scares >= 2 and last_burrow_roll < ReefG21Life.long_escape_chance(scares) and _sand_site(target, height_fn)
 		state = "flee"
 		startle_armed = false
 		escapes += 1
@@ -892,6 +934,10 @@ class CrabActor extends Node3D:
 		var horiz_dist := sqrt(dx * dx + dz * dz)
 		visible = horiz_dist < CRAB_VIS_DIST
 		if not visible:
+			return
+
+		if state in ["burrowing", "hidden", "emerging"]:
+			_update_burrow(sim_t, diver_w, height_fn)
 			return
 
 		var dist_3d := diver_w.distance_to(position + Vector3(0.0, 0.12, 0.0))
@@ -932,6 +978,13 @@ class CrabActor extends Node3D:
 				var run_u := progress * progress * (6.0 - 8.0 * progress + 3.0 * progress * progress)
 				position = from_w.lerp(to_w, run_u)
 			if progress >= 1.0:
+				if _burrow_after_run:
+					_burrow_after_run = false
+					_burrow_t = sim_t
+					burrows += 1
+					state = "burrowing"
+					_emit_sand()
+					return
 				state = "idle"
 				leave_at = sim_t + 2.2 + _rng.randf() * 3.8
 
@@ -963,6 +1016,62 @@ class CrabActor extends Node3D:
 			gait += dt * (0.41 + effort * 0.79)
 			var dir_sign := 1.0 if cos(move_yaw - base_yaw) >= 0.0 else -1.0
 			_pose_body_and_legs(gait + rest_yaw, effort, dir_sign, defense, height_fn)
+
+	func _sand_site(at: Vector3, height_fn: Callable) -> bool:
+		for d in [Vector2(.3,0),Vector2(-.3,0),Vector2(0,.3),Vector2(0,-.3)]:
+			if absf(float(height_fn.call(at.x+d.x,at.z+d.y))-at.y) > .095:
+				return false
+		var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+			at+Vector3.UP*.28,at+Vector3.DOWN*.19,CRAB_OBSTACLE_MASK))
+		return not hit.is_empty() and absf(hit.position.y-at.y) < .08 and hit.normal.y > .92
+
+	func _emit_sand() -> void:
+		if _sand == null:
+			_sand = CPUParticles3D.new()
+			_sand.name = "SandFromBurrowing"
+			_sand.emitting = false
+			_sand.one_shot = true
+			_sand.local_coords = false
+			_sand.amount = 18
+			_sand.lifetime = 1.15
+			_sand.explosiveness = .88
+			_sand.direction = Vector3.UP
+			_sand.spread = 74.0
+			_sand.gravity = Vector3(0,-.28,0)
+			_sand.initial_velocity_min = .08
+			_sand.initial_velocity_max = .32
+			_sand.mesh = ReefG21Life.burrow_sand_mesh()
+			add_child(_sand)
+			_sand.position.y = .065
+		_sand.restart()
+		_sand.emitting = true
+
+	func _update_burrow(t: float, diver: Vector3, height_fn: Callable) -> void:
+		var bed := float(height_fn.call(position.x,position.z))
+		var elapsed := t-_burrow_t
+		match state:
+			"burrowing":
+				position.y = bed-.34*smoothstep(0.0,1.92,elapsed)
+				var effort := .34*(1.0-smoothstep(0.0,1.92,elapsed))
+				if elapsed < 1.1 and (last_pose < 0.0 or t-last_pose > .045):
+					last_pose = t
+					_pose_body_and_legs(gait+elapsed*1.76,effort,1.0,0.0,height_fn)
+				if elapsed >= 1.92:
+					state = "hidden"
+					visible = false
+			"hidden":
+				visible = false
+				if elapsed >= 4.2 and diver.distance_to(Vector3(position.x,bed,position.z)) > CRAB_REARM_DIST:
+					state = "emerging"
+					_burrow_t = t
+			"emerging":
+				position.y = bed-.34*(1.0-smoothstep(0.0,.82,elapsed))
+				if elapsed >= .82:
+					state = "idle"
+					reappearances += 1
+					startle_armed = true
+					leave_at = t+2.2
+					state_until = t
 
 	func _pose_body_and_legs(t: float, effort: float, direction: float, defense: float, height_fn: Callable) -> void:
 		var moving := ReefG21Life._smoothstep(0.11, 0.48, effort)

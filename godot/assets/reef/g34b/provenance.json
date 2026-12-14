@@ -1,0 +1,440 @@
+{
+  "blueTime": "72c124f6d396ff4caee53944c37db42bcc63d807",
+  "species": {
+    "dolphin": {
+      "geometryPath": "studies/reef-canyon/wildlife-assets.ts",
+      "sourceFaces": 71906,
+      "runtimeTriangles": 11000,
+      "runtimeVertices": 8221,
+      "localBoundsM": [
+        [
+          -1.398681640625,
+          1.4000244140625
+        ],
+        [
+          -0.4776611328125,
+          0.4775390625
+        ],
+        [
+          -0.4151611328125,
+          0.4161376953125
+        ]
+      ],
+      "scale": 1.0,
+      "typicalXYZM": [
+        2.7987060546875,
+        0.9552001953125,
+        0.831298828125
+      ],
+      "license": {
+        "creator": "Grab3D",
+        "url": "https://grab3d.com/models/animals/dolphin/",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aiAssisted": true
+      },
+      "textures": {
+        "color": {
+          "path": "studies/reef-canyon/wildlife-textures/dolphin-color.jpg",
+          "sourcePx": [
+            1024,
+            1024
+          ],
+          "runtimePx": [
+            1024,
+            1024
+          ],
+          "colorSpace": "sRGB"
+        },
+        "normal": {
+          "path": "studies/reef-canyon/wildlife-textures/dolphin-normal.jpg",
+          "sourcePx": [
+            1024,
+            1024
+          ],
+          "runtimePx": [
+            1024,
+            1024
+          ],
+          "colorSpace": "linear"
+        }
+      },
+      "outputs": {
+        "dolphin-color.webp": {
+          "bytes": 148148,
+          "sha256": "1f41db94e01d6fc021ee9992f59127e687e2536472f4ab3cd24ac3180c2a21ae"
+        },
+        "dolphin-normal.webp": {
+          "bytes": 169800,
+          "sha256": "c9a295fbe9fa3a70180afb34e70270e90ddd27ebf92116dfbb4f018a01ec5700"
+        },
+        "dolphin.glb": {
+          "bytes": 330104,
+          "sha256": "fbd769793e16c5fc3e4b8a62c35f3a2355b73b0fd554c6f5fe1f5d45f27c2ecf"
+        }
+      }
+    },
+    "whale": {
+      "geometryPath": "src/art/whale.ts",
+      "sourceFaces": 109991,
+      "runtimeTriangles": 18000,
+      "runtimeVertices": 14183,
+      "localBoundsM": [
+        [
+          -11.0,
+          10.99849
+        ],
+        [
+          -3.11408,
+          3.11922
+        ],
+        [
+          -6.65227,
+          6.64782
+        ]
+      ],
+      "scale": 0.7,
+      "typicalXYZM": [
+        15.398943,
+        4.363309999999999,
+        9.310063
+      ],
+      "license": {
+        "creator": "Grab3D",
+        "url": "https://grab3d.com/models/animals/humpback-whale/",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aiAssisted": true
+      },
+      "textures": {
+        "color": {
+          "path": "public/assets/textures/whale.jpg",
+          "sourcePx": [
+            1024,
+            1024
+          ],
+          "runtimePx": [
+            1024,
+            1024
+          ],
+          "colorSpace": "sRGB"
+        }
+      },
+      "outputs": {
+        "whale-color.webp": {
+          "bytes": 314158,
+          "sha256": "cc0c4c5288025bc377bf70b39ab646bc9de591a7a12f594d0438efd83c63cc76"
+        },
+        "whale.glb": {
+          "bytes": 562844,
+          "sha256": "8bae8a78bfb689f1ef009933a07371b52b1968ed2a5439fe89876496256ba26e"
+        }
+      }
+    },
+    "butterfly": {
+      "geometryPath": "studies/reef-canyon/audited-models.ts",
+      "sourceFaces": 3688,
+      "runtimeTriangles": 3688,
+      "runtimeVertices": 2077,
+      "localBoundsM": [
+        [
+          -0.53997802734375,
+          0.53997802734375
+        ],
+        [
+          -0.413330078125,
+          0.413330078125
+        ],
+        [
+          -0.3426513671875,
+          0.3426513671875
+        ]
+      ],
+      "scale": 0.43,
+      "typicalXYZM": [
+        0.464381103515625,
+        0.3554638671875,
+        0.29468017578125
+      ],
+      "license": {
+        "title": "Copperband Butterflyfish",
+        "creator": "Dsanchez13",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/copperband-butterflyfish-f96d04dc6ccb4fe4861622ea24fae361",
+        "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-056/f96d04dc6ccb4fe4861622ea24fae361.glb",
+        "sha256": "9af639e9c8c4717af7890cb3f8234c788d0c9e2a0e9f514d443d6bcb63a1247b",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "textures": {
+        "color": {
+          "path": "studies/reef-canyon/wildlife-textures/butterfly-color.png",
+          "sourcePx": [
+            512,
+            512
+          ],
+          "runtimePx": [
+            512,
+            512
+          ],
+          "colorSpace": "sRGB"
+        },
+        "normal": {
+          "path": "studies/reef-canyon/wildlife-textures/butterfly-normal.jpg",
+          "sourcePx": [
+            512,
+            512
+          ],
+          "runtimePx": [
+            512,
+            512
+          ],
+          "colorSpace": "linear"
+        }
+      },
+      "outputs": {
+        "butterfly-color.webp": {
+          "bytes": 53734,
+          "sha256": "95d886f8d516f2c104a121c56692e5e518d86c5ccbfce5292028ff8dca809c91"
+        },
+        "butterfly-normal.webp": {
+          "bytes": 311490,
+          "sha256": "be6315ad57fca9da6f65fb2c5dfe50cff9151d47418b82acafd61f58f8d44252"
+        },
+        "butterfly.glb": {
+          "bytes": 89628,
+          "sha256": "93c53a3d9a449c2c0a2a4ade629c5fddc759d667a7a8bb101b8f586744d3e203"
+        }
+      }
+    },
+    "abalone": {
+      "geometryPath": "studies/reef-canyon/audited-models.ts",
+      "sourceFaces": 714210,
+      "runtimeTriangles": 8188,
+      "runtimeVertices": 6756,
+      "localBoundsM": [
+        [
+          -0.114990234375,
+          0.11468505859375
+        ],
+        [
+          0.0001220703125,
+          0.10577392578125
+        ],
+        [
+          -0.090576171875,
+          0.0911865234375
+        ]
+      ],
+      "scale": 1.0,
+      "typicalXYZM": [
+        0.22967529296875,
+        0.10565185546875,
+        0.1817626953125
+      ],
+      "license": {
+        "title": "Ezo abalone (Haliotis discus hannai)",
+        "creator": "ffish.asia / floraZia.com",
+        "license": "CC0-1.0",
+        "source": "https://sketchfab.com/3d-models/cc0-ezo-abalone-haliotis-discus-hannai-bcce7ada033849f8a971626e75189cd3",
+        "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-130/bcce7ada033849f8a971626e75189cd3.glb",
+        "sha256": "05e8489362a40bb3850ef8b4e0be838a73ad3fd3cbd0b979e6455a9a2d6dfa5e",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "textures": {
+        "color": {
+          "path": "studies/reef-canyon/wildlife-textures/abalone-color.jpg",
+          "sourcePx": [
+            2048,
+            2048
+          ],
+          "runtimePx": [
+            1024,
+            1024
+          ],
+          "colorSpace": "sRGB"
+        }
+      },
+      "outputs": {
+        "abalone-color.webp": {
+          "bytes": 313788,
+          "sha256": "18511a4932dd87a53b71e43029b6cb428fb77b32f09c12533b41da17074f85d7"
+        },
+        "abalone.glb": {
+          "bytes": 266352,
+          "sha256": "6d487db8b2fa2ab74094f94026159ea5f236bdbef08348c5181df8ebef88662e"
+        }
+      }
+    },
+    "crab": {
+      "source": {
+        "title": "Mudflat crab (Chasmagnathus convexus), male",
+        "creator": "ffish.asia / floraZia.com",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/cc0-mudflat-crab-c-convexus-18274b2d31cb4c58aba07c5f9c6fa950",
+        "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-138/18274b2d31cb4c58aba07c5f9c6fa950.glb",
+        "sha256": "ea6cb330576fdbbf0845bde94a2332a3538bba542a4a8dfa7b14c50e80dd9e49"
+      },
+      "runtimeTriangles": 5382,
+      "retained": {
+        "mudflat-crab.glb": {
+          "bytes": 446852,
+          "sha256": "2fa9e35d3fd6add1f56c44a25dd0b0fff28620594412020f9fcbd83f0abda5de"
+        },
+        "crab-color.webp": {
+          "bytes": 127544,
+          "sha256": "55b1f36e1f474e177828d1c45ba51fe9dd4d2dca5c6d2d0cd759555d754f0774"
+        },
+        "g21_provenance.json": {
+          "bytes": 3579,
+          "sha256": "0696c760192f4b26f482ae9bb671cfb6e6c18be540836627adfc10510aa619ee"
+        }
+      },
+      "behaviorPath": "studies/reef-canyon/shallow-life.ts"
+    }
+  },
+  "pinnedBlobs": {
+    "studies/reef-canyon/audited-models.ts": {
+      "gitBlob": "ebfc3a2c70959085ade28c992ae88a02f52da1dc",
+      "sha256": "fb80c7fe76287c3a2ffed60176cc8cb7ff3e277065406e67a4347e177e8d5193",
+      "bytes": 2508304
+    },
+    "art-source/AUDITED_ASSET_SOURCES.json": {
+      "gitBlob": "6cb3dff50dc57a1ab6267c0ad52ed81d50ac4ff4",
+      "sha256": "1d18d8603661526759d7ddcb2f2d518a65a292f51b3d6b038738cc726c64ca1d",
+      "bytes": 5596
+    },
+    "studies/reef-canyon/wildlife-assets.ts": {
+      "gitBlob": "5142b51efd9242c9806fe2d90762cce5d82f85d3",
+      "sha256": "9f6e9c7126962a7912c46406e959a7586c7c11167af71f462ff6ffd97937c143",
+      "bytes": 701752
+    },
+    "src/art/whale.ts": {
+      "gitBlob": "aa2a0cbbaba10d0327107e55f2a5b7a3f9dffe41",
+      "sha256": "364a9c6bdfd4c5334c09b15f68d0a20b98d314fb8913a66a3be5bc4e1444df91",
+      "bytes": 1229421
+    },
+    "docs/ART_ASSETS.md": {
+      "gitBlob": "ec14d302d34482a1420500c5a6a85046989c6089",
+      "sha256": "7e2da55ddd04a8fc3a2689cd850059a2c5a807b7acb41cd3ee28b8440ce5ba08",
+      "bytes": 12866
+    },
+    "art-source/dolphin/LICENSE.txt": {
+      "gitBlob": "ddce288183040051874aadcdc5a902945950ab0d",
+      "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27",
+      "bytes": 665
+    },
+    "art-source/dolphin/source-manifest.json": {
+      "gitBlob": "b26d20df1d6a83120dad25cc8b05bd65526d2bc9",
+      "sha256": "b28917d78f4d7537358b98ee0c04bb5b821534681ba20516ac38188cc1f998c5",
+      "bytes": 1078
+    },
+    "art-source/models/whale.gltf-source.json": {
+      "gitBlob": "4da3ff179ebd7567d0e4afbe95279f902d86cd9f",
+      "sha256": "d2921838e49a2130ebd0b051e02044dfe20b180de33b8fe98f1d9d9d5b3032fb",
+      "bytes": 2859
+    },
+    "art-source/models/whale.glb": {
+      "gitBlob": "fbbe92e7f036fb7bfffb0660f7c44b95855adca3",
+      "sha256": "c07b1cec69fb3292165c51d00acf224809476b6d9d899c3a810d6050e9611c58",
+      "bytes": 3705864
+    },
+    "art-source/models/whale-0.jpg": {
+      "gitBlob": "c29c67f73a285f7388f8fe7307639ea3df96770c",
+      "sha256": "87c020d7a37ba8c02896af729e2d3bf52c15ab0fd4534d73218d4371366add57",
+      "bytes": 253690
+    },
+    "art-source/models/whale-1.jpg": {
+      "gitBlob": "c61f1a218f7c4351b0cdb2ede5b4dd88caaab6a3",
+      "sha256": "8c6ddfbbd0b3e0bffb8bbdc09bd6aee360d448b5e917f6e2c802362d8e4589fd",
+      "bytes": 31842
+    },
+    "art-source/dolphin/dolphin.glb": {
+      "gitBlob": "f0bce6546222afbf458e1129137f229f64af3597",
+      "sha256": "f974e6a33796161ba0cf0b1a18b9435ad9ba3dc7e72fe61b75491bf0273778be",
+      "bytes": 5374476
+    },
+    "art-source/models/manifest.json": {
+      "gitBlob": "abcef25a30a6bacc4eeb51900cff7f935abe51d7",
+      "sha256": "f32223b8197cb5fc6ee27e38b6ae698abe2dbac29b1caa729f740e22da283558",
+      "bytes": 757
+    },
+    "studies/reef-canyon/AUDITED_MODELS.json": {
+      "gitBlob": "97aee9607c396aaea0df79d370d0442b4461e388",
+      "sha256": "f03565a6e21c0935a19fcc596399d98a484bef4b79bc6594744e9e4df67e683d",
+      "bytes": 1448
+    },
+    "studies/reef-canyon/WILDLIFE_ASSETS.json": {
+      "gitBlob": "93f63d9827113eac0d5a98422b0b2c0406fb9aab",
+      "sha256": "11b73e76b548aef916225173f55fe64d2626db3124741cb6e5fe98bc65bf705d",
+      "bytes": 607
+    },
+    "studies/reef-canyon/sea-life.ts": {
+      "gitBlob": "05b671dcb637767b2e709bb530ca2f7fe5622295",
+      "sha256": "be63cd818ebda44980803ddbee82f0d0a578791379a2c24870328a4c3ad2c164",
+      "bytes": 16581
+    },
+    "studies/reef-canyon/shallow-life.ts": {
+      "gitBlob": "9f7100af11edc5c46e55acbcd59298b17bf3085a",
+      "sha256": "f053559d5561b0c49802e43945af86fc2fcf5ade7e9f2c07459a571a55caa1a8",
+      "bytes": 29149
+    },
+    "studies/reef-canyon/open-water.ts": {
+      "gitBlob": "17f97e8d17324b697ca5eac47a4e0d6248628529",
+      "sha256": "b323cf7475e990515c96b9ed456192a40fd10c46b0b79e946dc02c64dcac9924",
+      "bytes": 10995
+    },
+    "studies/reef-canyon/catch-log.ts": {
+      "gitBlob": "564ca86c2f0fb28722ba3b1f7fb1aa5b946bd6e4",
+      "sha256": "759048d0951a5596d0baeae102c1cc0ace06e3acf2510b2ce22f2e4d943e601c",
+      "bytes": 15134
+    },
+    "studies/reef-canyon/ecology.ts": {
+      "gitBlob": "cd539d5b18d0e7defa5bd94774a2ab7fd3e96e0e",
+      "sha256": "b2acf3129885b471d9d511c966351fe83ddfe619ab54fa7aceda38d15a0a813c",
+      "bytes": 5667
+    },
+    "src/render.ts": {
+      "gitBlob": "47f763d8bff789388bbdaf7f754530f3de12b7a1",
+      "sha256": "4eb2a9b864fda35444a1b8bfd97c65c7d7a46c26436ba66d0cc2e67d9eeb59d1",
+      "bytes": 24286
+    },
+    "src/audio.ts": {
+      "gitBlob": "31bea1006846b0abf8f67eeda748f2af9f8691d5",
+      "sha256": "7ada8dafa44cb17ea29eb852bf9ac9c2034ec848e608ff7594cb58e7baf7df53",
+      "bytes": 2226
+    },
+    "src/simulation.ts": {
+      "gitBlob": "b0cad21413692bfa62e589124722152a72a4c050",
+      "sha256": "9938eb690a0fe67f14c2b643060f7a24a0a49b3540bb5730d7378142b71f55bc",
+      "bytes": 2317
+    },
+    "studies/reef-canyon/wildlife-textures/dolphin-color.jpg": {
+      "gitBlob": "79fdee1e846f1b39ee0efbcb5e4de5d3ad386718",
+      "sha256": "70f319ab0592feef8e2e74b9528d464decf9fd8ee642f86a0ca75d482eca350f",
+      "bytes": 148135
+    },
+    "studies/reef-canyon/wildlife-textures/dolphin-normal.jpg": {
+      "gitBlob": "a0cc3a8465b29089aa5a3962af5c7c17ceb86d6e",
+      "sha256": "75a55a2139813ca4d11e3df120a8f4c94e78a25090cf4941c5223d8dff933963",
+      "bytes": 36366
+    },
+    "public/assets/textures/whale.jpg": {
+      "gitBlob": "50faf1a740e5e1bf7372ef7df78615acdd20a42e",
+      "sha256": "1c7c372984a6024fb0f9e53cd5fa0c158bd4df2fddd6ff185360a315fd52be80",
+      "bytes": 353051
+    },
+    "studies/reef-canyon/wildlife-textures/butterfly-color.png": {
+      "gitBlob": "2b4f880652c0739f6723f6ce338b24024c2bb8cc",
+      "sha256": "68f3b576442d7c1d2a1cb21222d2730c5cc53593012229758be1bf5afed605db",
+      "bytes": 282514
+    },
+    "studies/reef-canyon/wildlife-textures/butterfly-normal.jpg": {
+      "gitBlob": "dc1f85c8edfa63a76e397b254cf2c3d638d1ecaa",
+      "sha256": "7a75adb4372ba913abccfb9699c8fac1909b8b539f83c3c4ff0c636ef782bbdf",
+      "bytes": 69591
+    },
+    "studies/reef-canyon/wildlife-textures/abalone-color.jpg": {
+      "gitBlob": "d5d28ee17f2ba16795c8d8206a087e73b785e881",
+      "sha256": "a82c03ab7c3b85d9ad64e986a739f6ae50a2cf2d16cdc305f8197ab4406c989c",
+      "bytes": 957744
+    }
+  }
+}

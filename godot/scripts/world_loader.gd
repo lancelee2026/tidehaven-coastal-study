@@ -46,6 +46,9 @@ const DiveExperienceScript = preload("res://scripts/dive_experience_g27.gd")
 var dive_experience: Node3D = null
 var g28_wreck_interior_enabled := false
 var g34a_wreck_exploration_enabled := false
+var g34b_marine_ecology_enabled := false
+const G34BMarine := preload("res://scripts/reef_marine_g34b.gd")
+var g34b_marine: Node3D
 const WreckInteriorScript = preload("res://scripts/wreck_interior_g28.gd")
 var wreck_interior: Node3D = null
 var sea_art_a01_enabled := false
@@ -107,6 +110,7 @@ func setup(p_library, p_lighting) -> void:
 	lighting = p_lighting
 
 func clear_all() -> void:
+	g34b_marine = null
 	if coast_life != null and is_instance_valid(coast_life):
 		coast_life.stop_for_exit()
 	coast_life = null
@@ -435,6 +439,7 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 	if reef_enabled:
 		var reef_candidate = ReefWaterScript.new()
 		reef_candidate.g20_coast_mode = g20_coast_enabled
+		reef_candidate.g34b_crab_burrow = g34b_marine_ecology_enabled
 		bld_root.add_child(reef_candidate)
 		if reef_candidate.setup(lighting):
 			reef_water = reef_candidate

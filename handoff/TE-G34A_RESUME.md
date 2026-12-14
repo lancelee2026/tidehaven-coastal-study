@@ -1,5 +1,12 @@
 # TE-G34A · 沉木湾沉船探索深化
 
+## Lance 裁决 · 2026-12-14
+
+G34-A 技术 APPROVED_PARTIAL，ENGINEERING_GATE=READY_TO_ADVANCE。原独立 QA PASS_SCOPED、产品与生产 HOLD、OP-12 OPEN。原始同进程任务字段报告 false、加大胶囊余量 8/10、首挂载 90.406 ms、正式窗孤立长帧 123.829 ms 继续保留。成熟完整船体的合规选型、替换可行性和区域/陈设品质归既有 OP-12 / ENV-ART。G34-B 按新执行令启动。
+
+G34-A 原匿名记录保持 23/52 的披露，当时 23 个字节匹配包含 19 个变更文件和 4 个未变化的关键源码。本轮只读补验了 33 个缺口，同一固定 SHA 的 52 个变更文件最终均对本地字节匹配，棘手 TLS 文件有独立重试记录。[补验原始索引](evidence/g34b/g34a-anonymous-supplement.json)
+
+
 ## 独立 L2 QA · 2026-12-14
 
 **G33B_CLOSEOUT=PARTIAL_CLOSURE_APPROVED · INHERITANCE_GATE=PASS_SCOPED · LAYOUT_GATE=PASS_SCOPED · ASSET_GATE=PASS_SCOPED · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=PASS_SCOPED · ENGINEERING_GATE=PASS_SCOPED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**

@@ -1,0 +1,141 @@
+{
+  "dolphin": {
+    "centerXZ": [
+      78,
+      22
+    ],
+    "conservativeEnvelopeRadiusXZ": [
+      15,
+      18
+    ],
+    "bedGridMinMax": [
+      -27.356,
+      -21.888
+    ],
+    "nominalCenterYRng": [
+      -6.0,
+      -3.9
+    ],
+    "displayHalfHeightBoundM": 0.83,
+    "nearestBedSampleCount": 285
+  },
+  "whale": {
+    "centerXZ": [
+      105,
+      32
+    ],
+    "conservativeEnvelopeRadiusXZ": [
+      26,
+      24
+    ],
+    "bedGridMinMax": [
+      -26.854,
+      -19.756
+    ],
+    "nominalCenterYRng": [
+      -12.1,
+      -10.7
+    ],
+    "displayHalfHeightBoundM": 2.8,
+    "nearestBedSampleCount": 650
+  },
+  "reeffish": {
+    "centerXZ": [
+      47.2,
+      11.2
+    ],
+    "conservativeEnvelopeRadiusXZ": [
+      4,
+      4
+    ],
+    "bedGridMinMax": [
+      -3.106,
+      -2.884
+    ],
+    "nominalCenterYRng": [
+      -1.46,
+      -1.08
+    ],
+    "displayHalfHeightBoundM": 0.2,
+    "nearestBedSampleCount": 16
+  },
+  "abalone": [
+    {
+      "bed": -3.01745721408192,
+      "body": "dropoff_rim_center_Body_0",
+      "hit": [
+        49.0,
+        -2.445,
+        10.0
+      ],
+      "normal": [
+        -0.504,
+        0.295,
+        -0.812
+      ],
+      "xz": [
+        49,
+        10
+      ]
+    },
+    {
+      "bed": -3.02974721456245,
+      "body": "dropoff_rim_center_Body_0",
+      "hit": [
+        50.0,
+        -1.814,
+        12.0
+      ],
+      "normal": [
+        0.284,
+        0.758,
+        0.588
+      ],
+      "xz": [
+        50,
+        12
+      ]
+    },
+    {
+      "bed": -3.20305224816365,
+      "body": "dropoff_rim_center_Body_0",
+      "hit": [
+        51.0,
+        -1.824,
+        11.0
+      ],
+      "normal": [
+        -0.548,
+        0.806,
+        -0.224
+      ],
+      "xz": [
+        51,
+        11
+      ]
+    }
+  ],
+  "routeFromBerth": [
+    [
+      17.26,
+      -23.8
+    ],
+    [
+      29,
+      -23.8
+    ],
+    [
+      52.0,
+      10.5
+    ],
+    [
+      74.0,
+      23.0
+    ],
+    [
+      96.0,
+      31.0
+    ]
+  ],
+  "routesAreMeasuredPlanNotFullVoyage": true
+}

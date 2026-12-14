@@ -72,6 +72,8 @@ var open_sea_tiles_count := 0
 var g21_tile_life: Dictionary = {} # Vector2i -> {crabs: Array, jellies: Array, seagrass: Node3D}
 var g21_inventory: Node = null
 var _g21_sim_time := 0.0
+var g34b_crab_burrow := false
+var _g34b_crab_scares: Dictionary = {}
 
 var _job := -1
 var _building := Vector2i.ZERO
@@ -631,6 +633,9 @@ func _populate_tile_ecology(id: Vector2i, parent: Node3D) -> void:
 		Coords.PRODUCTION_WATERLINE,
 		avail_fn
 	)
+	if g34b_crab_burrow:
+		for crab in life_data.crabs:
+			crab.enable_burrowing(_g34b_crab_scares)
 	ReefG21LifeScript.update_sun(_solar, _sun)
 	g21_tile_life[id] = life_data
 	var g21_node := parent.get_node_or_null("G21Life")

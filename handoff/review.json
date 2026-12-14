@@ -1,11 +1,11 @@
 {
-  "task": "TE-G34A",
-  "revision": "SECOND_INDEPENDENT_L2_QA",
-  "status": "PASS_SCOPED",
-  "role": "independent_qa",
+  "task": "TE-G34B",
+  "revision": "FIRST_DEVELOPMENT_HANDOFF",
+  "status": "READY_FOR_REVIEW",
+  "role": "development",
   "productionGate": "HOLD",
   "branch": "te-g31/home-life",
-  "sourceCommit": "039200119b52cfa404c1d746258063d44434f246",
+  "sourceCommit": "934658a7b88eef051c148b4bb955d505d69dc79f",
   "srcDiffLines": 0,
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -17,8 +17,8 @@
   "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
   "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
   "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-  "baselinePublicSnapshot": "c4f078b78240d523fdbffe983712307516bf19bd",
-  "resume": "handoff/TE-G34A_RESUME.md",
+  "baselinePublicSnapshot": "47aaf429a5d3993623ff093651f42a113b49a2a7",
+  "resume": "handoff/TE-G34B_RESUME.md",
   "teOceanEnergy01S2L3QA": {
     "stage": "S2_FINAL_INDEPENDENT_L3_QA_ZERO_PROD_EDITS",
     "devGate": "PASS",
@@ -1773,8 +1773,8 @@
     "independentQA": "PASS_SCOPED",
     "DEV_GATE": "READY_FOR_REVIEW",
     "QA_LEVEL": "L2",
-    "QA_STATUS": "PASS_SCOPED",
-    "ENGINEERING_GATE": "PASS_SCOPED",
+    "QA_STATUS": "NOT_RUN",
+    "ENGINEERING_GATE": "READY_FOR_REVIEW",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1803,7 +1803,10 @@
     "ART_SIGNOFF": "DEFERRED_LIFE_ART",
     "G33B_CLOSEOUT": "PARTIAL_CLOSURE_APPROVED",
     "INHERITANCE_GATE": "PASS_SCOPED",
-    "LAYOUT_GATE": "PASS_SCOPED"
+    "LAYOUT_GATE": "PASS_SCOPED",
+    "G34A_CLOSEOUT": "APPROVED_PARTIAL",
+    "HABITAT_GATE": "PASS_SCOPED",
+    "ECOLOGY_GATE": "PARTIAL"
   },
   "performance": {
     "street-walk": {
@@ -4211,5 +4214,68 @@
     },
     "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
     "localFinalQaHead": "6e9154f3b54d7c37591879b4b3dee7c0c4854627"
+  },
+  "g34aApprovedCloseout": {
+    "technical": "APPROVED_PARTIAL",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "originalIndependentQA": "PASS_SCOPED",
+    "product": "HOLD",
+    "production": "HOLD",
+    "op12": "OPEN / ENV-ART",
+    "source": "039200119b52cfa404c1d746258063d44434f246"
+  },
+  "g34bMarineEcologyDevelopment": {
+    "productionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
+    "previousLocalHandoff": "6e9154f3b54d7c37591879b4b3dee7c0c4854627",
+    "previousGitHub": "47aaf429a5d3993623ff093651f42a113b49a2a7",
+    "gates": {
+      "G34A_CLOSEOUT": "APPROVED_PARTIAL",
+      "INHERITANCE_GATE": "PASS_SCOPED",
+      "ASSET_GATE": "PASS_SCOPED",
+      "HABITAT_GATE": "PASS_SCOPED",
+      "ECOLOGY_GATE": "PARTIAL",
+      "DEV_GATE": "READY_FOR_REVIEW",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "NOT_RUN",
+      "ENGINEERING_GATE": "READY_FOR_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "WORKSPACE_GATE": "PASS",
+      "RUNTIME_GATE": "ATTESTED"
+    },
+    "blueTime": "72c124f6d396ff4caee53944c37db42bcc63d807",
+    "evidence": "handoff/evidence/g34b/index.json",
+    "assets": "godot/assets/reef/g34b/provenance.json",
+    "species": {
+      "dolphin": "PASS_SCOPED",
+      "whale": "PASS_SCOPED_OBSERVATION_NO_BIOACOUSTICS",
+      "butterflyfish": "PASS_SCOPED",
+      "abalone": "PASS_SCOPED_OBSERVATION / HARVEST_DEFERRED_TO_APPROVAL",
+      "mudflatCrab": "PASS_SCOPED_BURROW_REAPPEAR_HARVEST"
+    },
+    "reportedCases": {
+      "reef": "reef-4",
+      "outer": "outer-4",
+      "crab": "crab-3",
+      "save": "save-3",
+      "rollback": "rollback-3",
+      "replay": "replay-3",
+      "animal_stills": "animal_stills-1",
+      "boat_approach": "boat_approach-1",
+      "material_probe": "material_probe-1",
+      "wreck_regression": "wreck_regression-1"
+    },
+    "beforeAfterRealPathsIdentical": 10,
+    "workspace": {
+      "productionTree": "HS09-TE-G20",
+      "publicTree": ".hs09-github-snapshot",
+      "sharedStore": "HS09-T01.6/.git",
+      "initialRootKiB": 14274236,
+      "handoffRootKiB": 14296736,
+      "volumeAvailableKiB": 47600000,
+      "initialProductionClean": true,
+      "initialPublicClean": true,
+      "newFullWorktrees": 0
+    }
   }
 }

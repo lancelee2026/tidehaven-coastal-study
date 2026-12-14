@@ -28,6 +28,7 @@ var materials: Array[ShaderMaterial] = []
 var shadow_casters: Array[MeshInstance3D] = []
 var _casting_shadows := false
 var marine_life: Node3D
+var g34b_crab_burrow := false
 var water_blend: float = 0.0
 var underwater_env: Environment
 var sea_art_a01_enabled := false
@@ -138,6 +139,7 @@ func setup(lighting_env = null) -> bool:
 	if g20_coast_mode:
 		g20_stream = CoastWorldStreamScript.new()
 		g20_stream.name = "G20CoastWorldStream"
+		g20_stream.g34b_crab_burrow = g34b_crab_burrow
 		add_child(g20_stream)
 		if not g20_stream.setup(lighting_env, true):
 			push_error("TE-G20 CoastWorldStream failed to initialize")

@@ -220,6 +220,7 @@ func _ready() -> void:
 	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
 	worlds.g34a_wreck_exploration_enabled = worlds.sea_art_a03_enabled and args.has("--g34a-wreck-exploration") and not args.has("--no-g34a-wreck-exploration")
+	worlds.g34b_marine_ecology_enabled = worlds.sea_art_a03_enabled and args.has("--g34b-marine-ecology") and not args.has("--no-g34b-marine-ecology")
 	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
 	worlds.g30_cat_enabled = worlds.g29_bicycle_enabled and args.has("--g30-cat-companion")
 	worlds.core_cat_life_enabled = worlds.g30_cat_enabled and args.has("--core-01") and not args.has("--no-core-01")
@@ -479,6 +480,11 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 			worlds.sea_art_a03.name = "SeaArtA03"
 			worlds.add_child(worlds.sea_art_a03)
 			worlds.sea_art_a03.setup(worlds, audio_env)
+		if worlds.g34b_marine_ecology_enabled and world_name == "town" and worlds.reef_water != null and worlds.reef_water.g20_stream != null:
+			worlds.g34b_marine = worlds.G34BMarine.new()
+			worlds.g34b_marine.name = "G34BMarineEcology"
+			worlds.add_child(worlds.g34b_marine)
+			worlds.g34b_marine.setup(worlds)
 		current_world_def = rec["def"]
 		var sp = current_world_def["spawnPose"]
 		var eye = sp["eye"]; var look = sp["look"]
@@ -590,6 +596,8 @@ func _process(delta: float) -> void:
 			worlds.sea_art_a02.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
 		if worlds.sea_art_a03 != null and is_instance_valid(worlds.sea_art_a03):
 			worlds.sea_art_a03.update(delta, player.global_position, player.camera.global_position, lighting.current_weather, indoors, water_mix)
+		if is_instance_valid(worlds.g34b_marine):
+			worlds.g34b_marine.update(delta, player.camera.global_position, indoors, water_mix)
 
 	var now_usec = Time.get_ticks_usec()
 	var wall_ms = float(now_usec - _last_usec) / 1000.0

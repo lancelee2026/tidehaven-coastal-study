@@ -101,7 +101,7 @@ G32 技术 PARTIAL 已由总控批准收口。独立 L3 QA 为 PARTIAL，工程 
 
 G33-A 候选已接入林岚、周砚、陈汐三个独立可选故事，修订序章、结尾、旧居民对白和语境，继续承接原兑换与浅礁赠杯。开发实机自检 PASS_SCOPED，工程 READY_FOR_REVIEW。独立 L3 与人工体验待验，产品和发行 HOLD。[交接](../handoff/TE-G33_RESUME.md)
 
-G33-B 于 2026-12-14 获 Lance 批准技术 PARTIAL 收口。老陈在潮声鱼铺，小满（许满）在石阶修理铺，阿禾在阿禾工作角。ENGINEERING_GATE=READY_TO_ADVANCE；独立 QA 为 PARTIAL，产品与生产 HOLD。六居民统一美术及三店灯光和陈设继续归原条目。G34-A 已获批准，承接 OP-12，先做 Point Reyes 当前全栈测绘与历史复用。G34-B（更多生态）与 G34-C（实体水肺、完整渔获日志）留待批准。[固定独立 QA](../handoff/TE-G33B_RESUME.md) · [G34-A](../handoff/TE-G34A_RESUME.md)
+G33-B 于 2026-12-14 获 Lance 批准技术 PARTIAL 收口。老陈在潮声鱼铺，小满（许满）在石阶修理铺，阿禾在阿禾工作角。ENGINEERING_GATE=READY_TO_ADVANCE；独立 QA 为 PARTIAL，产品与生产 HOLD。六居民统一美术及三店灯光和陈设继续归原条目。G34-A 已获批准，承接 OP-12，先做 Point Reyes 当前全栈测绘与历史复用。G34-B 现已启动生态恢复，G34-C（实体水肺、完整渔获日志）留待批准。[固定独立 QA](../handoff/TE-G33B_RESUME.md) · [G34-A](../handoff/TE-G34A_RESUME.md)
 
 G34-A 候选开发已完成原尾舱、相邻货舱及前部骨架之间的可逆探索，实际保持原船壳和三采集点。OP-12 等待预审和独立 L2；产品与生产 HOLD。[开发证据](../handoff/evidence/g34a/index.json)
 
@@ -111,4 +111,6 @@ G33-A 独立 L3 建议技术 PARTIAL 收口，受测指针交易、反侧故事�
 
 G33-A 技术 PARTIAL 已批准。OP-02 提前交付默认字号和响应式布局，1080p 与 720p 定向开发验证已通过。独立 L2 技术 PARTIAL，工程建议 READY_TO_ADVANCE。OP-02 等待负责人观看距离与实鼠签收，产品与发行 HOLD。下一步仍按既有审批推进。[隔离试玩和实测](../handoff/TE-UIUX-READABILITY-01_RESUME.md)
 
-G34-A 独立 L2 点验通过受测工程范围。原泊位到残骸、三段可逆游动、旧档开关互读、局部碰撞和 30 秒水下预算通过。OP-12 OPEN，货舱和前部辨识度不足，产品和生产 HOLD。等待总控最终外审，G34-B/C 待授权。 [独立证据](../handoff/evidence/g34a/independent/index.json)
+G34-A 独立 L2 点验通过受测工程范围。原泊位到残骸、三段可逆游动、旧档开关互读、局部碰撞和 30 秒水下预算通过。OP-12 OPEN，货舱和前部辨识度不足，产品和生产 HOLD。Lance 批准技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE。OP-12 / ENV-ART 另留更成熟完整船体的合法选型、替换可行性与舱内品质，当前不施工。G34-B 已批准启动，G34-C 仍待批。 [独立证据](../handoff/evidence/g34a/independent/index.json)
+
+G34-B 候选开发恢复宽吻海豚、深水座头鲸、铜带蝶鱼、观察型岩附盘鲍和泥蟹钻沙。外海/近礁短窗开发门槛通过，外海余量小，正式 30 秒定向 L2 待外审授权。盘鲍实采映射随 G34-C 审批，OP-12／ENV-ART、OP-13/14、OP-22 和 OP-25 原归属不变。[G34-B 交接](../handoff/TE-G34B_RESUME.md)

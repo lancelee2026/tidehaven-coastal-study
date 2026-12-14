@@ -1,0 +1,1707 @@
+{
+  "sourceTested": "934658a7b88eef051c148b4bb955d505d69dc79f",
+  "previousProduction": "039200119b52cfa404c1d746258063d44434f246",
+  "publicBase": "47aaf429a5d3993623ff093651f42a113b49a2a7",
+  "assetLicenses": "../../../godot/assets/reef/LICENSES.md",
+  "assets": "../../../godot/assets/reef/g34b/provenance.json",
+  "gateB0": {
+    "manifest": "b0-run.json.gz",
+    "survey": "b0-layout.json",
+    "chart": "DEBUG_SURVEY_CAMERA-habitats.png",
+    "historicalSources": "b0-provenance.json"
+  },
+  "cases": {
+    "editor_import-1": {
+      "stage": "editor_import",
+      "source": null,
+      "checks": null,
+      "manifestErrors": null,
+      "exit": 0,
+      "stop": "PID_ENDED_BEFORE_RECORDED_EXIT",
+      "pid": 50207,
+      "birth": "Mon Dec 14 16:06:51 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "abort": {
+          "sha256": "21b2b12fac1f93987273db930aeaa46fa8fb27355aba67f4c369ddfc97a15931",
+          "bytes": 31
+        },
+        "console.log": {
+          "sha256": "33e9ecdc7aae38d53975184f4c32d5338a0d57825185b2ab6959b9ea16578271",
+          "bytes": 13446
+        },
+        "host.json": {
+          "sha256": "595f24105f787c64195e485612f3c5f16ae07722cd289d310860c807c72eb385",
+          "bytes": 1364
+        },
+        "supervisor.json": {
+          "sha256": "8add8e14caa7e85fc66520a59e8d4a4afc5a9041fab0235261ff7b36c9f099ac",
+          "bytes": 167
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "editor_import-1-host.json.gz",
+          "gzSha256": "accfb4275f4f54291e51c7193cada937e818bcaa0f4e77be777b2b5be68d665f",
+          "inflatedSha256": "595f24105f787c64195e485612f3c5f16ae07722cd289d310860c807c72eb385"
+        },
+        "supervisor.json": {
+          "path": "editor_import-1-supervisor.json.gz",
+          "gzSha256": "3af11de568cc6d7774aea5e45e26feccced237a5087b676bc8ffd84029c8e247",
+          "inflatedSha256": "8add8e14caa7e85fc66520a59e8d4a4afc5a9041fab0235261ff7b36c9f099ac"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "outer-1": {
+      "stage": "outer",
+      "source": null,
+      "checks": null,
+      "manifestErrors": null,
+      "exit": 1,
+      "stop": null,
+      "pid": 50373,
+      "birth": "Mon Dec 14 16:09:26 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "5d4dc2ddc6e459e7305258e52f1458aba75c484c3155fcd1bf1f741253ef6b61",
+          "bytes": 589
+        },
+        "host.json": {
+          "sha256": "e51bb245b4efb009bdbaa5c83bebeb2e770e5972db9068ef414e386d8f3bdc46",
+          "bytes": 1361
+        },
+        "supervisor.json": {
+          "sha256": "eb02e6437ef8b7dbdcba67649551f02e3182e8a9b7dc930d9d5b998840eb01f9",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "outer-1-host.json.gz",
+          "gzSha256": "e9b4f5d7642abda462bb45e7aebea69240416220750d48eae1f522575b2dd4fc",
+          "inflatedSha256": "e51bb245b4efb009bdbaa5c83bebeb2e770e5972db9068ef414e386d8f3bdc46"
+        },
+        "supervisor.json": {
+          "path": "outer-1-supervisor.json.gz",
+          "gzSha256": "825e9369931f57e37e29069681d8918854120b9d5ade4df12ebfe1adbc26dc84",
+          "inflatedSha256": "eb02e6437ef8b7dbdcba67649551f02e3182e8a9b7dc930d9d5b998840eb01f9"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is \"_row(String) -> Dictionary\"."
+      ]
+    },
+    "outer-2": {
+      "stage": "outer",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH",
+        "G33B_ACTOR_COUNT",
+        "G34B_FLAG_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 50427,
+      "birth": "Mon Dec 14 16:09:46 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "0ca7e97edc3e0a9eaae4bf59230fa0fed4dd26e1291e5cb0a19d93a83548595c",
+          "bytes": 157313
+        },
+        "host.json": {
+          "sha256": "c3b7efe396cc2603d73f8ebe8080aac34a122e8a5b8e47c0b8b2a0bac87a770c",
+          "bytes": 2409
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "967c56be1d010110f9b1a2b5aa4baf6190bbc5c602aa6da41661b9548618dd6d",
+          "bytes": 3220
+        },
+        "supervisor.json": {
+          "sha256": "632cecc953b55d336b0b19c5484067f66e7d6330e1a54141d8310611ad3daf05",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "outer-2-host.json.gz",
+          "gzSha256": "ddb8535ec76dd3639365cb3f982775ec008f85af22f4070b24bff12c9ba74c6a",
+          "inflatedSha256": "c3b7efe396cc2603d73f8ebe8080aac34a122e8a5b8e47c0b8b2a0bac87a770c"
+        },
+        "run.json": {
+          "path": "outer-2-run.json.gz",
+          "gzSha256": "a43c1a4303f68d1e30ac01295726db99e59842566d71ebab1659a896eeb4af0d",
+          "inflatedSha256": "a3e67a75bc08cdf89341476a7d722e48d891c37a99eda2bd0d49eaff5c8caa62"
+        },
+        "supervisor.json": {
+          "path": "outer-2-supervisor.json.gz",
+          "gzSha256": "11bacb6221577fe31167bd8a55a4973aa4a6eb8b98c8a95bb40d898aebff9c1e",
+          "inflatedSha256": "632cecc953b55d336b0b19c5484067f66e7d6330e1a54141d8310611ad3daf05"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"visible_at_surface\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ]
+    },
+    "reef-1": {
+      "stage": "reef",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH",
+        "G33B_ACTOR_COUNT",
+        "G34B_FLAG_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 50637,
+      "birth": "Mon Dec 14 16:09:56 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "573b4a331891927ae56f78548e3497e06cd2b1c6a95f9a9b3f872e625257b3e5",
+          "bytes": 157313
+        },
+        "host.json": {
+          "sha256": "332fba02dd027d88873818ed200cd5c27b81b9bd0c0ba5b49eeea6fd574351f9",
+          "bytes": 2409
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "40273e570fb3aa936cca3c4ff45f91ea3ec294ac7cf81bf7f3136a66e1effd11",
+          "bytes": 3215
+        },
+        "supervisor.json": {
+          "sha256": "261cea4c7fe6d8f66c71eb569a2e0e25501805f1d4810c647c0b6041497996e0",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "reef-1-host.json.gz",
+          "gzSha256": "33fdfc9e46b70163d6a17e287c2fb7eea65c7508e37dd69c03fc169be76d5cf1",
+          "inflatedSha256": "332fba02dd027d88873818ed200cd5c27b81b9bd0c0ba5b49eeea6fd574351f9"
+        },
+        "run.json": {
+          "path": "reef-1-run.json.gz",
+          "gzSha256": "a6afcc27961b8585fd24c26518c074ae3567ce681d6aad437e8dc39f43ccb09d",
+          "inflatedSha256": "4e93d682b3edc3b951c0f6d2b451ece32ef95fe3d4cd09e737e51a6f296cb532"
+        },
+        "supervisor.json": {
+          "path": "reef-1-supervisor.json.gz",
+          "gzSha256": "95133a3bae2944a16d9ffb5715e751879efd836713c421802bd8399eddbc096d",
+          "inflatedSha256": "261cea4c7fe6d8f66c71eb569a2e0e25501805f1d4810c647c0b6041497996e0"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"visible_at_surface\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ]
+    },
+    "crab-1": {
+      "stage": "crab",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH",
+        "G33B_ACTOR_COUNT",
+        "G34B_FLAG_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 50757,
+      "birth": "Mon Dec 14 16:10:06 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "ab7439042478da61bd23ff00a8b82f4e74d74386170feb51369550515ec230c6",
+          "bytes": 157313
+        },
+        "host.json": {
+          "sha256": "41101e2b28cbba8904dbafe853360f68b8728e0eb6cff8795092dadeb1fd41b4",
+          "bytes": 2410
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "fc6cd6feaaac1a2fed4103a3553af0ecb59f6012dc755aeaca8a06db0fcfccb3",
+          "bytes": 3215
+        },
+        "supervisor.json": {
+          "sha256": "c872399287fa2d43e532965b299b66ee05d3054f44909edf02dce3612752621e",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "crab-1-host.json.gz",
+          "gzSha256": "1cb798d3bd30f835a34a3db6b4c5fa22d7f9022fe1f6d2159ea1e3bfad770fef",
+          "inflatedSha256": "41101e2b28cbba8904dbafe853360f68b8728e0eb6cff8795092dadeb1fd41b4"
+        },
+        "run.json": {
+          "path": "crab-1-run.json.gz",
+          "gzSha256": "640e1e23179b4db0cd4680882e4f65b76919d4f092f015fb56f707d45eb0dcc1",
+          "inflatedSha256": "734b15b1d63233861d4035f8bd2f7da3a986cdf346d41203c10d3a6390d04898"
+        },
+        "supervisor.json": {
+          "path": "crab-1-supervisor.json.gz",
+          "gzSha256": "a3c7620840ca7c432fb61a83403a37e0898739fc843648f37f72db843bb6f586",
+          "inflatedSha256": "c872399287fa2d43e532965b299b66ee05d3054f44909edf02dce3612752621e"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"visible_at_surface\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ]
+    },
+    "save-1": {
+      "stage": "save",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH",
+        "G33B_ACTOR_COUNT",
+        "G34B_FLAG_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 50876,
+      "birth": "Mon Dec 14 16:10:16 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "42593c7f209c8676847992b6f4c2f7ddb2cac82b8ef80763c17cd5bced50ce1a",
+          "bytes": 157313
+        },
+        "host.json": {
+          "sha256": "20619189ac3a61fb4f36c8ba0855fb79a293b661bd8042ff2087638eafe3e5a4",
+          "bytes": 2412
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "963cbdc67c50518d0f4f9f66d985556ad48d8ed6bf83cb90c67197a1dd6a5b13",
+          "bytes": 3217
+        },
+        "slot.json": {
+          "sha256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "4b5577228394f7765ef4fc53d25028c0103b3cb4b84cac227615f6224ba6ebc5",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "save-1-host.json.gz",
+          "gzSha256": "c9b2bd10115934e3bdac88f05bae2ee0eb33c900bf1b5345c9fe1835e619d180",
+          "inflatedSha256": "20619189ac3a61fb4f36c8ba0855fb79a293b661bd8042ff2087638eafe3e5a4"
+        },
+        "run.json": {
+          "path": "save-1-run.json.gz",
+          "gzSha256": "90f50cb69fbcaf24e24cdd14d4d699555aa758920ac94951655ad0bfe5107ae8",
+          "inflatedSha256": "e233fc2a87520b2bbbfbe4ee116a08d86eb956ee7e9fee508092152c1ccc17e4"
+        },
+        "supervisor.json": {
+          "path": "save-1-supervisor.json.gz",
+          "gzSha256": "810045c8afcfc819cd49607831bd237d271f2040314e4026ec9615f0ed8a0640",
+          "inflatedSha256": "4b5577228394f7765ef4fc53d25028c0103b3cb4b84cac227615f6224ba6ebc5"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"visible_at_surface\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ]
+    },
+    "rollback-1": {
+      "stage": "rollback",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FIXED_PRODUCTION_SOURCE_MISMATCH",
+        "FULL_STACK_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 50964,
+      "birth": "Mon Dec 14 16:10:25 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "66e9a9686998a0efcfd2129ef7fe81de2f6fc53b33005195c092b57823057720",
+          "bytes": 157654
+        },
+        "host.json": {
+          "sha256": "cbf56f9df167afd589903152fd6fcc81a14d04d650c89649bef263bcdd8c3c5b",
+          "bytes": 2413
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "320f7df175aa1e315d7d7b1cf090606c975af8f4d4be0fe8252816d0c88b4372",
+          "bytes": 3331
+        },
+        "slot.json": {
+          "sha256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "e98256bb781894b6fa4b487d745ef92ddec346c23492f2d678c4dbeee22e24b0",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "rollback-1-host.json.gz",
+          "gzSha256": "7d63cdb55fa2c83df85d1e95365e395f26b80a3e6a21c77ca83df96bd84f6844",
+          "inflatedSha256": "cbf56f9df167afd589903152fd6fcc81a14d04d650c89649bef263bcdd8c3c5b"
+        },
+        "run.json": {
+          "path": "rollback-1-run.json.gz",
+          "gzSha256": "d6485e504f95b190d6b00e3b34ec125a63ec7925d1821a49183501a26070c61d",
+          "inflatedSha256": "7d45b3ae51367b33c8084b7dc880dde0af26b9ac3cbb4d116dd942b11c0527f2"
+        },
+        "supervisor.json": {
+          "path": "rollback-1-supervisor.json.gz",
+          "gzSha256": "809f9cf5a413f1708b687b511ada599943a3020e221a095e8bcd31d6826b1d13",
+          "inflatedSha256": "e98256bb781894b6fa4b487d745ef92ddec346c23492f2d678c4dbeee22e24b0"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "WARNING: TE-G30: Mature cat asset rejected (INCOMPLETE_CLIPS, missing=[\"sit\", \"lie_side_loop\"]); safely falling back to verified tabby."
+      ]
+    },
+    "replay-1": {
+      "stage": "replay",
+      "source": "a2afe1fc2f2f86a906165cd011fcb853fbc362a4",
+      "checks": {},
+      "manifestErrors": [
+        "FIXED_PRODUCTION_SOURCE_MISMATCH",
+        "FULL_STACK_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 51050,
+      "birth": "Mon Dec 14 16:10:35 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "ee39e2af5064376375b6371351e47e3b3c5151fdd8a84fb01b30033f25f03c8c",
+          "bytes": 157654
+        },
+        "host.json": {
+          "sha256": "f38d314ae2294e535b8a75bd84e1165f011eb54bbc09c68d694015644a4fb1c7",
+          "bytes": 2411
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "2ed16ca5840be60296b4de3a5830b4948b22e049e2261c609cf2015e7602730f",
+          "bytes": 3313
+        },
+        "slot.json": {
+          "sha256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "1293732510ada7696c9ceca0a175dd7c16bbed093baff9e2c017e4650b40b5da",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "replay-1-host.json.gz",
+          "gzSha256": "f96ccfc81edc459fbcfb2c8321b11998ac1c0cce4fdb9aadb9ef923bb3a6f0ee",
+          "inflatedSha256": "f38d314ae2294e535b8a75bd84e1165f011eb54bbc09c68d694015644a4fb1c7"
+        },
+        "run.json": {
+          "path": "replay-1-run.json.gz",
+          "gzSha256": "85d05901ced183e47c1f2c13f85aadde5dec9c3cd29ea618dba957b4d871c262",
+          "inflatedSha256": "23f8033f16e0554119ca524a3e9f16f0c7e2e20b51ed8793647360f8dc271657"
+        },
+        "supervisor.json": {
+          "path": "replay-1-supervisor.json.gz",
+          "gzSha256": "e0d2c4b30d121dbe22f83b10f1561930d4691cc60a03af8c670f9798f577e7ba",
+          "inflatedSha256": "1293732510ada7696c9ceca0a175dd7c16bbed093baff9e2c017e4650b40b5da"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "WARNING: TE-G30: Mature cat asset rejected (INCOMPLETE_CLIPS, missing=[\"sit\", \"lie_side_loop\"]); safely falling back to verified tabby."
+      ]
+    },
+    "reef-2": {
+      "stage": "reef",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {},
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH"
+      ],
+      "exit": 2,
+      "stop": null,
+      "pid": 51288,
+      "birth": "Mon Dec 14 16:11:23 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "bf2c8aaf4c9e5108faacaaf3b480214158bf0f8d69f4dedd80882887e2ebd8d6",
+          "bytes": 157619
+        },
+        "host.json": {
+          "sha256": "0a367593a5def28748ccb9a3937e2e0b20325de9b48158bc2b880e0afb7814d1",
+          "bytes": 2413
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "bcad2e0cdc21a7df625e5a5df66e3049c019273f3ee7f967f738b24ce89cecba",
+          "bytes": 3268
+        },
+        "supervisor.json": {
+          "sha256": "c0341699aedfb097229c104c9ae3808a7478834fb8f5b4555c7fe58d35b6752b",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "reef-2-host.json.gz",
+          "gzSha256": "e8c449517017de3d5e09f3b5b7e6f2ce89ce1bb1f788857424650d7396548798",
+          "inflatedSha256": "0a367593a5def28748ccb9a3937e2e0b20325de9b48158bc2b880e0afb7814d1"
+        },
+        "run.json": {
+          "path": "reef-2-run.json.gz",
+          "gzSha256": "a60fed544b83e513eea1e6ff1bdfdaeb757601690ae12238a315b4d4742c577f",
+          "inflatedSha256": "e22eaac7b4558f69295fb4bb3e972a77c8035d62e1ca5e9a3890dc78cf7f8308"
+        },
+        "supervisor.json": {
+          "path": "reef-2-supervisor.json.gz",
+          "gzSha256": "6ec58aaa520ba8cb53f30d8635a996954f12a544f0f251305faab543f9ab2666",
+          "inflatedSha256": "c0341699aedfb097229c104c9ae3808a7478834fb8f5b4555c7fe58d35b6752b"
+        }
+      },
+      "consoleErrorExcerpts": [
+        "WARNING: TE-G30: Mature cat asset rejected (INCOMPLETE_CLIPS, missing=[\"sit\", \"lie_side_loop\"]); safely falling back to verified tabby."
+      ]
+    },
+    "reef-3": {
+      "stage": "reef",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "attachedShells": true,
+        "fishInView": true,
+        "nativeDive": true,
+        "perfShortBudget": true,
+        "reefFishSwimming": true,
+        "reefMounted": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 51522,
+      "birth": "Mon Dec 14 16:11:58 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "03_copperband_at_reef.jpg": {
+          "sha256": "d09e668f7eccb28c34b093481a23a2b5e19255f01c16e86b7856be7441391988",
+          "bytes": 547264
+        },
+        "04_abalone_on_rock.jpg": {
+          "sha256": "4e0ebb8be5c5d6f896d22978d48d55e2126a45d4cb81ed4730806e6243aada94",
+          "bytes": 500153
+        },
+        "console.log": {
+          "sha256": "f7be9a632115401922c9cdc96983d4bde780964aba2d1c1901f7deb4952c692c",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "eb27c49f2a9151909fbdd4fe67d5554a8d3f912b6a0e85e2d3b0fc741f6762e2",
+          "bytes": 8745
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "b49b3b52fc6623ec7514ba1d9416bbdf0ce737763e71c7a8edc150fcc78eddf3",
+          "bytes": 213831
+        },
+        "supervisor.json": {
+          "sha256": "4acc6bb8e14ec0d1b0499cd2e000c80085df3b3b66a153d61354c92eda0a58a8",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "reef-3-host.json.gz",
+          "gzSha256": "0f4731e1d9c022ae57f40e3d13b5dbac2d876845d8fbb5142cc62b9fd3fd1d45",
+          "inflatedSha256": "eb27c49f2a9151909fbdd4fe67d5554a8d3f912b6a0e85e2d3b0fc741f6762e2"
+        },
+        "run.json": {
+          "path": "reef-3-run.json.gz",
+          "gzSha256": "a180bef28c72e67f00d48ebdd4acb8d6e7d6d04587e079f207115d6aee4798ff",
+          "inflatedSha256": "a208eb48d1530c05758fcd2cb27bf8cba73cc4c84d6c31f4a2f1be6246766bb8"
+        },
+        "supervisor.json": {
+          "path": "reef-3-supervisor.json.gz",
+          "gzSha256": "377741335fe9968edcdf3dcc50cfa11ea3b721617d999b9a80affb784060c5f0",
+          "inflatedSha256": "4acc6bb8e14ec0d1b0499cd2e000c80085df3b3b66a153d61354c92eda0a58a8"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "outer-3": {
+      "stage": "outer",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "continuousOuterSwim": true,
+        "cottageNoWildlife": true,
+        "dolphinVisible": true,
+        "nativeDive": true,
+        "nativeSurface": true,
+        "onlyObservational": true,
+        "outerReleaseReattach": true,
+        "perfShortBudget": false,
+        "threeOuter": true,
+        "whaleVisible": true
+      },
+      "manifestErrors": [],
+      "exit": 1,
+      "stop": null,
+      "pid": 51798,
+      "birth": "Mon Dec 14 16:12:36 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "01_whale_pass.jpg": {
+          "sha256": "af4c5e617f740870c42d4afb44de1ea5ea3cdd5dc8c3f57ba3189ea28677323e",
+          "bytes": 213983
+        },
+        "02_dolphin_swim.jpg": {
+          "sha256": "c38876f4393480771bdc87e24573f324e4c693b3afde8a6bf5cf5c7d72fe2877",
+          "bytes": 240568
+        },
+        "console.log": {
+          "sha256": "895bf5da7ea7fcb12043aa889482d86066b149c770240cbd4a852075153f9206",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "290d9d6217bde9d9fd0727815f7e85932943cacb68d58c17603d2d088d5e0b2f",
+          "bytes": 21501
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "21fed4da7ad6e1beba3897938007cae5c161b409e8b4e3c83a2bb0766b28c40f",
+          "bytes": 98644
+        },
+        "supervisor.json": {
+          "sha256": "02ec523b2088991596b96add7353aaea3a204d4e7e5709939652fb43304950cd",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "outer-3-host.json.gz",
+          "gzSha256": "b54d90c58cdb1ac852c4c44f7a5412f6236db8bfb85f0debea6e9f8d4db61da3",
+          "inflatedSha256": "290d9d6217bde9d9fd0727815f7e85932943cacb68d58c17603d2d088d5e0b2f"
+        },
+        "run.json": {
+          "path": "outer-3-run.json.gz",
+          "gzSha256": "74f6c8499b74c7db44dadc61e162b7414675f5edaec941bc10a531de74000e1f",
+          "inflatedSha256": "0230fae2c97f34a2b65b65d755772766b61ed69bf49a72e8bcba7602fb840fed"
+        },
+        "supervisor.json": {
+          "path": "outer-3-supervisor.json.gz",
+          "gzSha256": "20f2ee2464b89b690440fbc4976fa1ea6fc000b2686b5a495932033ff450a82f",
+          "inflatedSha256": "02ec523b2088991596b96add7353aaea3a204d4e7e5709939652fb43304950cd"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "crab-2": {
+      "stage": "crab",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "buriedAndSand": true,
+        "existingCrabFound": true,
+        "hiddenRejectsCollect": true,
+        "oldPickupIfReached": true,
+        "reappearedSameId": true,
+        "twoIndependentStartles": false
+      },
+      "manifestErrors": [],
+      "exit": 1,
+      "stop": null,
+      "pid": 52441,
+      "birth": "Mon Dec 14 16:14:15 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "originals": {
+        "05_crab_returns.jpg": {
+          "sha256": "4462c192955a5ebcece4189c37223ce5c6ab4b8f57b3f81cd95b532ac64cd946",
+          "bytes": 502667
+        },
+        "console.log": {
+          "sha256": "796c9f7ac03524d58bd6e77a5a0514f1d9e0b7fdc99aa48a95be2d0af7665ada",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "08ed62b8a580fecc4851b09d722a5db40b1f9937a43c4b70672fec0bdc805093",
+          "bytes": 8769
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "f973e2a2d418aa2a4cbb4f7af5bf5ced20bf4a839a6cf185af1d7ecb803ed527",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "97268301f089a587465a6ca45f09dc64cd4934e690d12606afd0f7fa315262bc",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "crab-2-host.json.gz",
+          "gzSha256": "8233232ff89e2f97aa147d1901e665bbfdd58d282abea592406ff17dfc744175",
+          "inflatedSha256": "08ed62b8a580fecc4851b09d722a5db40b1f9937a43c4b70672fec0bdc805093"
+        },
+        "run.json": {
+          "path": "crab-2-run.json.gz",
+          "gzSha256": "437d184288a2c6b5209d87a6940e4bb5b357ebcacc45edfcea942de98334a141",
+          "inflatedSha256": "8252d574385b821c77c84e19365239cbe802e61207bb0679f8066ec8b4c72d57"
+        },
+        "supervisor.json": {
+          "path": "crab-2-supervisor.json.gz",
+          "gzSha256": "99912b1ae6af628b533b91a36d9c4d45572282c10d7f45cd5e814c076bed5b4c",
+          "inflatedSha256": "97268301f089a587465a6ca45f09dc64cd4934e690d12606afd0f7fa315262bc"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "save-2": {
+      "stage": "save",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "fileReadOnly": true,
+        "inducedDeviation": true,
+        "legacyNonemptyState": false,
+        "nativeF5Compatible": true,
+        "nativeF9Restores": false,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 1,
+      "stop": null,
+      "pid": 52737,
+      "birth": "Mon Dec 14 16:14:55 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "3f384997c58ec7015f36d34691ebdd0c34c7f7ccb3f0df64f004c19c472c87c8",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "b8823a89089e1c25f81b9aecc25159d813a004dab8079ca80090deb251a087e2",
+          "bytes": 3460
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "14feef059cae09db5585991991a1002879655905fc7e941ee4e1e19f7fc35b74",
+          "bytes": 3751
+        },
+        "slot.json": {
+          "sha256": "10219909c6bfcb51071d0e99f55463978aff6f7ffe3ee407a0bfd62e2052cd92",
+          "bytes": 9366
+        },
+        "slot.json.bak": {
+          "sha256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "a67692f03b5f5d94edea1366041e42f79fb41bd70ecc9f614a6e8985bc835b44",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "save-2-host.json.gz",
+          "gzSha256": "e33d2c320d772b054804c5646b84d13b0b0120acf29a40e2415a87b54df550ab",
+          "inflatedSha256": "b8823a89089e1c25f81b9aecc25159d813a004dab8079ca80090deb251a087e2"
+        },
+        "run.json": {
+          "path": "save-2-run.json.gz",
+          "gzSha256": "01394579bdca6e1c28f28ab0fe3aaffd7b1d71b25950c3976f7f18faaa48a13f",
+          "inflatedSha256": "75be2fec5ab09f97307215a0c5d1c50655a3765935baf418320a05c193be3db3"
+        },
+        "supervisor.json": {
+          "path": "save-2-supervisor.json.gz",
+          "gzSha256": "b42e525420ef7ea1e1a21c429512188d8d7cab3243f787535c287d9a6913d5be",
+          "inflatedSha256": "a67692f03b5f5d94edea1366041e42f79fb41bd70ecc9f614a6e8985bc835b44"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "rollback-2": {
+      "stage": "rollback",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": false,
+        "nativeF5Compatible": true,
+        "rollbackLeavesBaseline": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 1,
+      "stop": null,
+      "pid": 52810,
+      "birth": "Mon Dec 14 16:15:08 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "60adecf0843477b50200c0f47e081a9dcc8c096d37da440a2e1ece348841b91f",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "cffc3e49718d024d9ec80805899fc4737856c4a3ae2874bdbf1540f7ec4c27d2",
+          "bytes": 3462
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "68280f3de62fd2c3b17684fb4f2a93b5a7071c4cc322467be2d98d89f0497c3f",
+          "bytes": 3634
+        },
+        "slot.json": {
+          "sha256": "e93247bbbe24e5cc204e2e73f67b8357c017ae027fc37914d755eccf8d8e2e58",
+          "bytes": 9366
+        },
+        "slot.json.bak": {
+          "sha256": "10219909c6bfcb51071d0e99f55463978aff6f7ffe3ee407a0bfd62e2052cd92",
+          "bytes": 9366
+        },
+        "supervisor.json": {
+          "sha256": "6e8c1cff9faa41760781faad9dff64e3aa89d4610992a68a7894251bf40eee22",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "rollback-2-host.json.gz",
+          "gzSha256": "c136d83874c9afc879f9724abb26b8ad5dd8fc633c8655e79e05fb9f364f528a",
+          "inflatedSha256": "cffc3e49718d024d9ec80805899fc4737856c4a3ae2874bdbf1540f7ec4c27d2"
+        },
+        "run.json": {
+          "path": "rollback-2-run.json.gz",
+          "gzSha256": "f524e89ddd14da14b63e40d26a2dc53b326d1453541e0428e2fd35d9d90c207b",
+          "inflatedSha256": "8a80faf75f469b0f754aa6fa5336d6324e060de2ce24962be1dd32748cc3cd0e"
+        },
+        "supervisor.json": {
+          "path": "rollback-2-supervisor.json.gz",
+          "gzSha256": "c435a85644b8c0bdc96feba152e7d302c90bedc54cc3f9c549be4e725b32aa9d",
+          "inflatedSha256": "6e8c1cff9faa41760781faad9dff64e3aa89d4610992a68a7894251bf40eee22"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "replay-2": {
+      "stage": "replay",
+      "source": "84f958aa192b6b10760bebc80af03b197317ff23",
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": false,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 1,
+      "stop": null,
+      "pid": 52913,
+      "birth": "Mon Dec 14 16:15:21 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "dfe8f8395c99a0744731317851bab70cbca21894f11df874500389f51017a8e3",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "566b1ce123ed78f78a80a2c2844e59f55964b5896df46cceb95c7c90116b7d77",
+          "bytes": 2415
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "36ea12f003865f6192a706c2e91dc89e4b9fc1a19627ece8f82ba2cbffd38ef7",
+          "bytes": 3477
+        },
+        "slot.json": {
+          "sha256": "e93247bbbe24e5cc204e2e73f67b8357c017ae027fc37914d755eccf8d8e2e58",
+          "bytes": 9366
+        },
+        "supervisor.json": {
+          "sha256": "db4c3653fc7409a2d16083dbe7247670dadf266a887cf0194810d7d4467f4688",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "replay-2-host.json.gz",
+          "gzSha256": "90ac9d25a1ff7e9b3ba2fde81e356e37d48d6e82901566758d30386cada4b705",
+          "inflatedSha256": "566b1ce123ed78f78a80a2c2844e59f55964b5896df46cceb95c7c90116b7d77"
+        },
+        "run.json": {
+          "path": "replay-2-run.json.gz",
+          "gzSha256": "bd8033dc6f05780c7be8477a3838b572b4831ccf9d1d03a61c396c2492e9a812",
+          "inflatedSha256": "47570d7964eed3b2a8de310d5c4ab8004f0a8df8d8d1962fb7ae25a319e93c4b"
+        },
+        "supervisor.json": {
+          "path": "replay-2-supervisor.json.gz",
+          "gzSha256": "41ba353d16e53ea5410c2f133a9c82c325b3c59869044f65ffd3fb8da7ff67f0",
+          "inflatedSha256": "db4c3653fc7409a2d16083dbe7247670dadf266a887cf0194810d7d4467f4688"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "outer-4": {
+      "stage": "outer",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "continuousOuterSwim": true,
+        "cottageNoWildlife": true,
+        "dolphinVisible": true,
+        "nativeDive": true,
+        "nativeSurface": true,
+        "onlyObservational": true,
+        "outerReleaseReattach": true,
+        "perfShortBudget": true,
+        "threeOuter": true,
+        "whaleVisible": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 53161,
+      "birth": "Mon Dec 14 16:16:01 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "originals": {
+        "01_whale_pass.jpg": {
+          "sha256": "3764ab43437e93d20a5d8b1009a0d9889ca19ef19dfaf648a79d5eaae330f2c8",
+          "bytes": 264809
+        },
+        "02_dolphin_swim.jpg": {
+          "sha256": "a4ea078167fc33bcda1295c5f50d2fa987ee3e110d79ad1e6b026c48daf5ccc7",
+          "bytes": 290603
+        },
+        "console.log": {
+          "sha256": "56341ee3f7550fe42fc26a78e4668a9f99cc4bc8647cba913a5e3b8ee807cc60",
+          "bytes": 155826
+        },
+        "host.json": {
+          "sha256": "85e3077c4fa767605156f77063abd00c58aef4295ad552bf46fcd4cdec6eadcc",
+          "bytes": 23568
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "365c2bbb21ae75ef59a13d720a6db40e8ec3d7954bde79d5a1a49f83773725ca",
+          "bytes": 98800
+        },
+        "supervisor.json": {
+          "sha256": "8af74d1acbeb4bfdb520538c2b0fb36501561a2ce449678f48a8c5cbe72ac66c",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "outer-4-host.json.gz",
+          "gzSha256": "b9503febcc8cbb99f7c4ed9d41aec74d25dff89fa373db1983d78079628cb889",
+          "inflatedSha256": "85e3077c4fa767605156f77063abd00c58aef4295ad552bf46fcd4cdec6eadcc"
+        },
+        "run.json": {
+          "path": "outer-4-run.json.gz",
+          "gzSha256": "6964b5fb5bd7deb418fe4d5640dec86613b7b7cda31fb488008fd8c5c314da5d",
+          "inflatedSha256": "3452b34e91584f8634580a214caf3476e303631e79319a23d212a74c8440417c"
+        },
+        "supervisor.json": {
+          "path": "outer-4-supervisor.json.gz",
+          "gzSha256": "624af8ed30b65ac56ed6f5f0e90316e4ecf0944100b4cc3063d620c7949b58c1",
+          "inflatedSha256": "8af74d1acbeb4bfdb520538c2b0fb36501561a2ce449678f48a8c5cbe72ac66c"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "reef-4": {
+      "stage": "reef",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "attachedShells": true,
+        "fishInView": true,
+        "nativeDive": true,
+        "perfShortBudget": true,
+        "reefFishSwimming": true,
+        "reefMounted": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 53939,
+      "birth": "Mon Dec 14 16:17:51 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "03_copperband_at_reef.jpg": {
+          "sha256": "7b854db9bbd0a289cff83a6c424e65890b6b0fbcca20a4c85c9c1df7778714d2",
+          "bytes": 539227
+        },
+        "04_abalone_on_rock.jpg": {
+          "sha256": "af7781cbbbd169d2df980d44ae742f89b7ac47e3467cbaaa3e31ae32e6203823",
+          "bytes": 490008
+        },
+        "console.log": {
+          "sha256": "84a54ec04d19eb55846cfcd2e1c7c6bbe9af003a2cf383ee64545bac0e0bfaa7",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "ab16656b289f39e09eb6e138fffad6c5bd3dfcf64f28140d73376a3dfa205b08",
+          "bytes": 8756
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "9b93c179cd01803953be5b6721459d4b2285749e982e6538d9e97a3a45176a37",
+          "bytes": 203823
+        },
+        "supervisor.json": {
+          "sha256": "90f03e954bed25dfb471e2fba4346d0750c05a54e96e1266527bd86126fa489c",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "reef-4-host.json.gz",
+          "gzSha256": "5778b1c2d99374439148d11b1945f074a5de7e3ae7bc89453cd03529b22ffac0",
+          "inflatedSha256": "ab16656b289f39e09eb6e138fffad6c5bd3dfcf64f28140d73376a3dfa205b08"
+        },
+        "run.json": {
+          "path": "reef-4-run.json.gz",
+          "gzSha256": "11200b9bb58f614a0e27ee1976d8e17216158c4695a44b1901d1d77199849ce2",
+          "inflatedSha256": "0c56051a5d82b758d99e7aabb454092384497003ca5f98ceba1f6c954107146d"
+        },
+        "supervisor.json": {
+          "path": "reef-4-supervisor.json.gz",
+          "gzSha256": "c3bb4803a1ee13104ddc75a978ec095b17f3f88080c5cd2b867448dd53b3c8c9",
+          "inflatedSha256": "90f03e954bed25dfb471e2fba4346d0750c05a54e96e1266527bd86126fa489c"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "save-3": {
+      "stage": "save",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "fileReadOnly": true,
+        "inducedDeviation": true,
+        "legacyNonemptyState": true,
+        "nativeF5Compatible": true,
+        "nativeF9Restores": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 54192,
+      "birth": "Mon Dec 14 16:18:29 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "1698e9abda7d68438d4bb754e8d0db604242252839b91757044aa08960cd1056",
+          "bytes": 155826
+        },
+        "host.json": {
+          "sha256": "86040b05bf8375e89eab2d7d266c24e9f4dccf6a85e622474bc75972bde46929",
+          "bytes": 3456
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "cb28676b6c93488e5c510f1be44ed776ec763373544a7838cf53606a17ea6072",
+          "bytes": 3745
+        },
+        "slot.json": {
+          "sha256": "b33d80ee3391a98e1722bc420df380dbabd5f7774b359cc1a0dc32151f36101c",
+          "bytes": 9366
+        },
+        "slot.json.bak": {
+          "sha256": "e74f75355dd5f342199a64aaeb8919ce5a88e579dd12c84d52db0ebc48825089",
+          "bytes": 9367
+        },
+        "supervisor.json": {
+          "sha256": "1d88498b16b717731edca7b0cd1fad4c1ad3f0ae3cdf34a8b7f1860658e9f2a7",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "save-3-host.json.gz",
+          "gzSha256": "a8f84ed806a14f289bb728324ee650adbf543a751af154e2f48afc3d38a97f6f",
+          "inflatedSha256": "86040b05bf8375e89eab2d7d266c24e9f4dccf6a85e622474bc75972bde46929"
+        },
+        "run.json": {
+          "path": "save-3-run.json.gz",
+          "gzSha256": "10ae52423658f6cbbdac5e551e0d9060788f5f3daa64ab1b9bda4db81904f704",
+          "inflatedSha256": "bb7ed09a53669c918061bc756b8813a266ac114ec94782d14a2732668b086fe0"
+        },
+        "supervisor.json": {
+          "path": "save-3-supervisor.json.gz",
+          "gzSha256": "8401366be4eb329a16bdb907fe83f1ddb879759badc662fb9280d3f7573b6e90",
+          "inflatedSha256": "1d88498b16b717731edca7b0cd1fad4c1ad3f0ae3cdf34a8b7f1860658e9f2a7"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "rollback-3": {
+      "stage": "rollback",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": true,
+        "nativeF5Compatible": true,
+        "rollbackLeavesBaseline": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 54296,
+      "birth": "Mon Dec 14 16:18:43 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "90678a8e0bae776111ecf3e9662174af182dd4b8caace0e7f77428c92f1c7e3c",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "48b7f24c6362659f4acc8be0ed15e6528724a40f32fcbac16f12b8a1600cd0ce",
+          "bytes": 3458
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "ecb352ccee0658c788f1cd8c9fb3054e86f016bf783af534f62cb5746badba69",
+          "bytes": 3631
+        },
+        "slot.json": {
+          "sha256": "d4682792e4cd5948994cd38d933a40a8f838549422457f0a18e5cb4aab072e04",
+          "bytes": 9368
+        },
+        "slot.json.bak": {
+          "sha256": "b33d80ee3391a98e1722bc420df380dbabd5f7774b359cc1a0dc32151f36101c",
+          "bytes": 9366
+        },
+        "supervisor.json": {
+          "sha256": "97bf843bcf7ae6aa8420d08c2c59d2c5e333c147149d3c7894abd46e627d50aa",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "rollback-3-host.json.gz",
+          "gzSha256": "4d747c777c3c162747c25debf5b8fe8cb6056cf9fd719c524d1515f077ff15de",
+          "inflatedSha256": "48b7f24c6362659f4acc8be0ed15e6528724a40f32fcbac16f12b8a1600cd0ce"
+        },
+        "run.json": {
+          "path": "rollback-3-run.json.gz",
+          "gzSha256": "65ec27b3570e0d5c9759163e1a032906141d75784dcc06d6526a46e5412c0365",
+          "inflatedSha256": "9a9ab479d9182726d41c1c4fc3ce545837b5fd56182369939bf4cfa05cfee540"
+        },
+        "supervisor.json": {
+          "path": "rollback-3-supervisor.json.gz",
+          "gzSha256": "e972252790838d77d261a2fa0ccc2c543fdc0e4453d6dfe1ba816a69f7fdecdc",
+          "inflatedSha256": "97bf843bcf7ae6aa8420d08c2c59d2c5e333c147149d3c7894abd46e627d50aa"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "replay-3": {
+      "stage": "replay",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "fileReadOnly": true,
+        "legacyNonemptyState": true,
+        "wreckAndResidentsRetained": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 54379,
+      "birth": "Mon Dec 14 16:18:55 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "8cefbb597daced3a338121f953267f163175d257d43f095d5048be5304b30e81",
+          "bytes": 155826
+        },
+        "host.json": {
+          "sha256": "149de9414f4a7f172ed0028aadf8a5a33afea69c7e1c035a095943f3966ee1a2",
+          "bytes": 2415
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "73a4dbeefff17750ff76b97fc5b39622f3dd53530ebd29d372806791aa458008",
+          "bytes": 3474
+        },
+        "slot.json": {
+          "sha256": "d4682792e4cd5948994cd38d933a40a8f838549422457f0a18e5cb4aab072e04",
+          "bytes": 9368
+        },
+        "supervisor.json": {
+          "sha256": "cfe78adb08afa056dec06d6d36a660a2fefb2025d4444fbfe2b22857d124803b",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "replay-3-host.json.gz",
+          "gzSha256": "37a7622e17217af04d7b71c6c4800f08529a5352584f17e1236d6bd12f98f329",
+          "inflatedSha256": "149de9414f4a7f172ed0028aadf8a5a33afea69c7e1c035a095943f3966ee1a2"
+        },
+        "run.json": {
+          "path": "replay-3-run.json.gz",
+          "gzSha256": "2c016bbb1ac80ee920f1dcb0bbaf19dbbe622dd9c94b8fd79e2bf0da9a86299c",
+          "inflatedSha256": "4f25f04c119fdf0d3c65aef23d7778ed4352fe354b51215a175c17ffa535b077"
+        },
+        "supervisor.json": {
+          "path": "replay-3-supervisor.json.gz",
+          "gzSha256": "20a0c315cd9ebfa43e07909a8d03ef820233fd9b8d6818f0373024a073d60279",
+          "inflatedSha256": "cfe78adb08afa056dec06d6d36a660a2fefb2025d4444fbfe2b22857d124803b"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "crab-3": {
+      "stage": "crab",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "buriedAndSand": true,
+        "existingCrabFound": true,
+        "hiddenRejectsCollect": true,
+        "oldPickupIfReached": true,
+        "reappearedSameId": true,
+        "twoIndependentStartles": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 54451,
+      "birth": "Mon Dec 14 16:19:05 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "fair"
+      ],
+      "originals": {
+        "05_crab_returns.jpg": {
+          "sha256": "51f89569c77f2e5cc28383813118e13217ba1d1d9b8b45897591db1b92ddf0e1",
+          "bytes": 498751
+        },
+        "console.log": {
+          "sha256": "ae2786bd938f2fdae53f7919641e38f245b3b17b6264d1dee14dbffe5604a12d",
+          "bytes": 155826
+        },
+        "host.json": {
+          "sha256": "51aa77d6388cd2f87a6afa8c423e18d026118405e1c13dc97b33dd1d924994d1",
+          "bytes": 10872
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "cf540fd193b99f2dea5f20d3bc2d2b4dac065ea8d4b9d2eb4149d590396df3c1",
+          "bytes": 12585
+        },
+        "supervisor.json": {
+          "sha256": "e3dd25aabe008d79dd733f663f0a0109ac1982866a70d8dc987b5e7761ee6f5b",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "crab-3-host.json.gz",
+          "gzSha256": "23996b2b6bf4a48a612cba6db3bd403906db8c82726cfd9dc904c65b751a4f37",
+          "inflatedSha256": "51aa77d6388cd2f87a6afa8c423e18d026118405e1c13dc97b33dd1d924994d1"
+        },
+        "run.json": {
+          "path": "crab-3-run.json.gz",
+          "gzSha256": "e02d181ab3a80041ed1e02636a7ffd5ff1e1444cf2a0fae04e4bf73fc7c22714",
+          "inflatedSha256": "9324da183a4693a7a34a3b288bece99a8c933ea2b54e73b56c8d7d740892bf57"
+        },
+        "supervisor.json": {
+          "path": "crab-3-supervisor.json.gz",
+          "gzSha256": "3ddcaf0a9da41dd1805292a1c5bd001f6953a7eb5582c64baf86691d3fc2b722",
+          "inflatedSha256": "e3dd25aabe008d79dd733f663f0a0109ac1982866a70d8dc987b5e7761ee6f5b"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "animal_stills-1": {
+      "stage": "animal_stills",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "dolphin_01": true,
+        "whale_01": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 55945,
+      "birth": "Mon Dec 14 16:23:16 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "cec242a12c9fa3784c0670fd4e3ec5a74ab8fd6e3a4845e1ade73315e934524e",
+          "bytes": 155826
+        },
+        "dolphin-near.jpg": {
+          "sha256": "9dd106b62d572b8b840afd34c8cbe6ca23f5fa9408325c2d86e9b29b8996a3b4",
+          "bytes": 241760
+        },
+        "host.json": {
+          "sha256": "1f62b97f0dd7e7b93d2d1eaed08d69b3d266a7d24b0bf2ea2686bfd6ee31c18d",
+          "bytes": 3499
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "03e9c3ae4ebfac53461f0bfa6e0ac1c35729b1261c3036800642b8e678ed4dae",
+          "bytes": 3744
+        },
+        "supervisor.json": {
+          "sha256": "d86ac248a18de6798db838b623f0b73a99cdd9804d8a660761aceeb83efec1af",
+          "bytes": 141
+        },
+        "whale-full-body.jpg": {
+          "sha256": "0dfe8d2af931ee70e4ec116d181044411c5658b08d1f8fc37412ca1cd023e510",
+          "bytes": 238355
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "animal_stills-1-host.json.gz",
+          "gzSha256": "0d53f910d1f37e0d07d98699aa330501bf2a670b331606f015c67717658ed04d",
+          "inflatedSha256": "1f62b97f0dd7e7b93d2d1eaed08d69b3d266a7d24b0bf2ea2686bfd6ee31c18d"
+        },
+        "run.json": {
+          "path": "animal_stills-1-run.json.gz",
+          "gzSha256": "11549ccdc620a4cb58506badbfaedd6359a0a63d90303f25347a5ad42fbe6420",
+          "inflatedSha256": "8f77b33bdd81cd83dd12866504ad0aeed75c144622087d217dc59ed371a662db"
+        },
+        "supervisor.json": {
+          "path": "animal_stills-1-supervisor.json.gz",
+          "gzSha256": "55ce52eb1ad033c6fe25dd75544e17c48eaf884dad1284afa48e284e8454406f",
+          "inflatedSha256": "d86ac248a18de6798db838b623f0b73a99cdd9804d8a660761aceeb83efec1af"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "boat_approach-1": {
+      "stage": "boat_approach",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "nativeDiveAtOuterPass": true,
+        "nativeExitBoat": true,
+        "nativeSurface": true,
+        "naturalBoatArrival": true,
+        "naturalWildlifeAtBoat": true,
+        "originalBerthNativeE": true,
+        "originalHullReboard": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 56245,
+      "birth": "Mon Dec 14 16:24:04 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "a786fc37885b2f4eb75f173a4e6f1f0c4a2886072947e818eb350c6c40687516",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "510a6432ed8e773ed9a525cbe224ed90b9374a3ce2f905987fb804a6a079abf9",
+          "bytes": 10951
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "1b8fa407c4b32e5c55b59cf12e1fb476c8129b86f24f831e9a1e0a989a8967dc",
+          "bytes": 10166
+        },
+        "supervisor.json": {
+          "sha256": "9a6e771220ae6a1c1e4caec4f64d76af131aa87caf4b281abf4243e27291b9d0",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "boat_approach-1-host.json.gz",
+          "gzSha256": "5a3d1795d6967781ac67fcca583a0da8dc54e8991525a840621e0a7f28938517",
+          "inflatedSha256": "510a6432ed8e773ed9a525cbe224ed90b9374a3ce2f905987fb804a6a079abf9"
+        },
+        "run.json": {
+          "path": "boat_approach-1-run.json.gz",
+          "gzSha256": "fcfe5489dff062ff2961a7330b68d5d4ce13198fd244c124687514f31654a8bc",
+          "inflatedSha256": "9e35f7a6196f9b7a9e6aff744d655f6ea25d0741d22e8a63491dc91ad0795cc1"
+        },
+        "supervisor.json": {
+          "path": "boat_approach-1-supervisor.json.gz",
+          "gzSha256": "3259642583231b74885a2eff3fbcab1691a5c51d346fd217dcd3c87e8985ca08",
+          "inflatedSha256": "9a6e771220ae6a1c1e4caec4f64d76af131aa87caf4b281abf4243e27291b9d0"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "material_probe-1": {
+      "stage": "material_probe",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "boundOldHerringMaterials": true,
+        "newMaterialsBound": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 56729,
+      "birth": "Mon Dec 14 16:25:06 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "d8b3d4bdc41610b691a13d9fbd7781ec5616079e3c9ade7ad87b4b708ae5199c",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "255964c587c777bdc979898eae18a3f60516f8604b42a64a3ba8b4de54ab53e7",
+          "bytes": 3458
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "bfc348532579cd9c6f451a3a248eff52a10f1a56fe4214956ea8b21ea1176116",
+          "bytes": 6924
+        },
+        "supervisor.json": {
+          "sha256": "d56eedd2b5b3a9a3fbef41489bb7e420bd834d938d6bae90e438a593d7551393",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "material_probe-1-host.json.gz",
+          "gzSha256": "fe342410eb45b891dfab5895743ffbab859ef8c2137b3ffa9511711780dadaeb",
+          "inflatedSha256": "255964c587c777bdc979898eae18a3f60516f8604b42a64a3ba8b4de54ab53e7"
+        },
+        "run.json": {
+          "path": "material_probe-1-run.json.gz",
+          "gzSha256": "bea39cb8a026f86f18f6463084ac8a274544616d1a97e2a8f28b58ab4f649b5d",
+          "inflatedSha256": "450874c790f9de1ace6b38f1ad77df42490733dc30132e5de17045d742e4774e"
+        },
+        "supervisor.json": {
+          "path": "material_probe-1-supervisor.json.gz",
+          "gzSha256": "f1c3e0868656cf9cd1c270c3220bad6b5dfaac70cc66016efab3fc359c6d02c0",
+          "inflatedSha256": "d56eedd2b5b3a9a3fbef41489bb7e420bd834d938d6bae90e438a593d7551393"
+        }
+      },
+      "consoleErrorExcerpts": []
+    },
+    "wreck_regression-1": {
+      "stage": "wreck_regression",
+      "source": "934658a7b88eef051c148b4bb955d505d69dc79f",
+      "checks": {
+        "dived": true,
+        "legacyClueAndDiscovery": true,
+        "nativeJ": true,
+        "nativeScubaMaskTorch": true,
+        "nativeSurface": true,
+        "oldBreachExits": true,
+        "oldHarvest": true,
+        "reachedOldHold": true
+      },
+      "manifestErrors": [],
+      "exit": 0,
+      "stop": null,
+      "pid": 55586,
+      "birth": "Mon Dec 14 16:22:26 2026",
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "ece9acf68e90d77084474236d1ec113d2ee1d4ae4d8bd6db3e4fce8f5330b194",
+          "bytes": 155826
+        },
+        "host.json": {
+          "sha256": "ad5e5b5561b975b2b81187a391672bd8bbe0b0b15e73e17fb88c3946d1181bbd",
+          "bytes": 10814
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "6958a05aca74c9321a02bd84d563ff027d9252e8ac5ab2e61a2162022c763b86",
+          "bytes": 4791
+        },
+        "supervisor.json": {
+          "sha256": "9ac82eb2ec3a7fbd6d4d5bbb6fc8daec446d2d4c5fdd679c35a3dd3f09606c8e",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "path": "wreck_regression-1-host.json.gz",
+          "gzSha256": "20eddaddd52fabad2543e3b4f2c0dec1e075942faa40388e9c38aa9eabc10ef8",
+          "inflatedSha256": "ad5e5b5561b975b2b81187a391672bd8bbe0b0b15e73e17fb88c3946d1181bbd"
+        },
+        "run.json": {
+          "path": "wreck_regression-1-run.json.gz",
+          "gzSha256": "a871103002cc4cff364c9679fa9a3890481de7962a40aed3ee8be45dfc0f1019",
+          "inflatedSha256": "1ef40c349a780a5206acf24cea5105e43362a3bae494e23e3f52dfe5c52e5f5d"
+        },
+        "supervisor.json": {
+          "path": "wreck_regression-1-supervisor.json.gz",
+          "gzSha256": "85eb8a8bf8ec6e590baa45dc0236d75be5a05680b1edb7bb7321a75bf7a3b7be",
+          "inflatedSha256": "9ac82eb2ec3a7fbd6d4d5bbb6fc8daec446d2d4c5fdd679c35a3dd3f09606c8e"
+        }
+      },
+      "consoleErrorExcerpts": []
+    }
+  },
+  "latestMeasuredCases": {
+    "reef": "reef-4",
+    "outer": "outer-4",
+    "crab": "crab-3",
+    "save": "save-3",
+    "rollback": "rollback-3",
+    "replay": "replay-3",
+    "animal_stills": "animal_stills-1",
+    "boat_approach": "boat_approach-1",
+    "material_probe": "material_probe-1",
+    "wreck_regression": "wreck_regression-1"
+  },
+  "screenshots": {
+    "whale-full-body.jpg": {
+      "source": "animal_stills-1",
+      "sourceSha256": "0dfe8d2af931ee70e4ec116d181044411c5658b08d1f8fc37412ca1cd023e510",
+      "publicSha256": "d202272f6a90e0d7532bd097e1f9aebb23f51a3cd56e993c3c4a18c0ed3a39ae",
+      "camera": "player.camera",
+      "width": 1600,
+      "height": 900
+    },
+    "dolphin-near.jpg": {
+      "source": "animal_stills-1",
+      "sourceSha256": "9dd106b62d572b8b840afd34c8cbe6ca23f5fa9408325c2d86e9b29b8996a3b4",
+      "publicSha256": "6c1e4efb8b2663c40c93ddacc1007f56a933bcae3b1644decfd7df51b9232534",
+      "camera": "player.camera",
+      "width": 1600,
+      "height": 900
+    },
+    "03_copperband_at_reef.jpg": {
+      "source": "reef-4",
+      "sourceSha256": "7b854db9bbd0a289cff83a6c424e65890b6b0fbcca20a4c85c9c1df7778714d2",
+      "publicSha256": "4728ecb2798b55f74cf9c118d513510667896e9c2ffd6b9eb1e0afa27dc98511",
+      "camera": "player.camera",
+      "width": 1600,
+      "height": 900
+    },
+    "04_abalone_on_rock.jpg": {
+      "source": "reef-4",
+      "sourceSha256": "af7781cbbbd169d2df980d44ae742f89b7ac47e3467cbaaa3e31ae32e6203823",
+      "publicSha256": "9cdfe1cd11ded0595f0dd037e454bf31847bbad5a40e2a434e9ea57b64606cee",
+      "camera": "player.camera",
+      "width": 1600,
+      "height": 900
+    },
+    "05_crab_returns.jpg": {
+      "source": "crab-3",
+      "sourceSha256": "51f89569c77f2e5cc28383813118e13217ba1d1d9b8b45897591db1b92ddf0e1",
+      "publicSha256": "986d4ad0968dae97b5397500dbb8843b96c6e0fc5fa67ec8d3ae8cb928b856a4",
+      "camera": "player.camera",
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "performance": "performance-recalculation.json",
+  "realSaves": "real-save-fingerprints.json",
+  "filter": "Original saves, local paths, and raw consoles are kept private; originals mapped by bytes and SHA-256."
+}
