@@ -43,6 +43,7 @@ var _kelp_mesh: Mesh = null
 var _flora_ground_records: Array = [] # [{mmi, points: [[x, z, sc, yaw]]}]
 var _rock_ground_records: Array = []  # [{mesh_node, collider_node, x, z, embed, radii}]
 var _coast_grounded := false
+var private_bay_art_enabled := false
 
 var _paused := false
 var _stopping := false
@@ -88,8 +89,47 @@ func setup(p_world_loader) -> void:
 	var reef_protos := _load_glb_meshes(REEF_PACK_PATH)
 
 	_clean_cottage_outdoors_blue_halo()
+	private_bay_art_enabled = world_loader.g23_r01_enabled and not OS.get_cmdline_user_args().has("--no-env-art-01")
 	_build_private_coast_a02(coast_protos)
+	if private_bay_art_enabled:
+		_apply_private_bay_junction_materials()
 	_build_shallow_reef_a02(reef_protos)
+
+
+func _apply_private_bay_junction_materials() -> void:
+	var town: Node3D = world_loader.town
+	if town == null:
+		return
+	var junction: Shader = preload("res://shaders/private_bay_junction.gdshader")
+	for path in ["coast_walk", "coast_walk/GradedVerge", "saltwind_commute", "saltwind_commute/GradedVerge"]:
+		var node := town.get_node_or_null(path) as MeshInstance3D
+		if node == null:
+			continue
+		var original := node.material_override as ShaderMaterial
+		var material := ShaderMaterial.new()
+		material.shader = junction
+		for setting in ["gravel_map", "gravel_normal", "verge_map", "rain_wetness", "shoulder", "a02_art_weight"]:
+			material.set_shader_parameter(setting, original.get_shader_parameter(setting))
+		node.material_override = material
+		lighting.register_terrain_material(material)
+
+
+# Replace a few existing instances near the porch. The A02 ground seating pass still owns height and tilt.
+const PORCH_PLANT_LAYOUT := {
+	"CoastMarramGrass_Tall": {
+		Vector2(-2.2, 1.9): Vector3(-1.85, 1.62, 0.72),
+		Vector2(-1.8, 2.7): Vector3(-1.61, 2.25, 0.89),
+		Vector2(-1.1, 1.5): Vector3(-1.36, 1.4, 0.57),
+	},
+	"CoastFescue_Tuft": {
+		Vector2(-2.5, 2.2): Vector3(-3.68, 2.26, 0.85),
+		Vector2(-1.4, 1.7): Vector3(-3.18, 1.92, 0.64),
+		Vector2(-1.5, 2.6): Vector3(-2.78, 2.52, 0.93),
+	},
+	"CoastSeaThrift": {
+		Vector2(-0.4, 2.3): Vector3(-2.37, 2.24, 0.65),
+	},
+}
 
 
 func _load_glb_meshes(path: String) -> Dictionary:
@@ -323,6 +363,12 @@ func _build_private_coast_a02(protos: Dictionary) -> void:
 		mi.name = "A02CoastRock_" + rid
 		mi.mesh = m
 		mi.material_override = rock_wet_mat if (is_wet or wy < 0.35) else rock_dry_mat
+		if private_bay_art_enabled and rid == "south_cove_side":
+			var tidal_material := ShaderMaterial.new()
+			tidal_material.shader = preload("res://shaders/private_bay_tide_rock.gdshader")
+			tidal_material.set_shader_parameter("stone_color", rock_dry_mat.albedo_texture)
+			tidal_material.set_shader_parameter("stone_normal", rock_dry_mat.normal_texture)
+			mi.material_override = tidal_material
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		mi.transform = Transform3D(Basis(Vector3.UP, yaw).scaled_local(Vector3(sx, sy, sz)), Vector3(wx, wy, wz))
@@ -468,8 +514,13 @@ func _build_private_coast_a02(protos: Dictionary) -> void:
 		if fmesh == null:
 			continue
 		var valid: Array = []
+		var layout: Dictionary = PORCH_PLANT_LAYOUT.get(mesh_key, {}) if private_bay_art_enabled else {}
 		for p in pts:
-			var fx := float(p[0]); var fz := float(p[1]); var fsc := float(p[2])
+			var planted := Vector3(p[0], p[1], p[2])
+			var position: Vector3 = layout.get(Vector2(planted.x, planted.y), planted)
+			var fx := position.x
+			var fz := position.y
+			var fsc := position.z
 			# Keep strictly off the gravel walking strip of coast_walk (halfWidth=0.95m -> keep >= 1.05m clear!)
 			if _dist_to_coast_walk(fx, fz) < 1.04:
 				continue
@@ -477,7 +528,7 @@ func _build_private_coast_a02(protos: Dictionary) -> void:
 			# Allow points on GradedVerge shoulders (which rise above underlying terrain!) as long as xz is dry bank
 			if fy < 0.35 and _dist_to_coast_walk(fx, fz) > 3.6:
 				continue
-			var yaw := fposmod(fx * 1.93 + fz * 2.71 + float(valid.size()) * 1.13, TAU)
+			var yaw := fposmod(planted.x * 1.93 + planted.y * 2.71 + float(valid.size()) * 1.13, TAU)
 			valid.append([fx, fy, fz, fsc, yaw])
 		if valid.is_empty():
 			continue

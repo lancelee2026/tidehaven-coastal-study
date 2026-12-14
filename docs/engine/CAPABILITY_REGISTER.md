@@ -483,3 +483,7 @@ G34-C R01 独立 L3 复核确认不同字节 A/B/C 事务保护、两处真实�
 锁定 `4bb8b582`。Lance 批准 G34-C 技术 APPROVED_PARTIAL、ENGINEERING_GATE=READY_TO_ADVANCE。R01 独立 L3 PASS_SCOPED 确认存档阻断关闭、J 模态和作用域路线。完整生活链继承开发四段原生接力与独立陆路/交易字段验证，木椅按正常距离实际落座起身通过。原 G34-C 独立 FAIL 永久保留。历史图鉴及完整渔获、生态能力未迁移部分、全部稳定 ID 与批准 schema 保全。
 
 现役 H01/V01/T01 机位已按严格热监督取景。G34-A 船舱、G34-B 近礁和外海、G33-B 三店及 S2 光学、BlueTime 与 G30 认可猫资料作为分版本黄金参考。保护北极星的猫与海，明确 ENV/LIGHT/LIFE/UIUX/AUDIO 依赖。本次 QA_LEVEL=L1，产品与生产 HOLD。 [R01 独立证据](../../handoff/evidence/g34c/r01/independent/REVIEW.md) · [现役品质规划与黄金参考](../../handoff/TE-ENV-ART-00_RESUME.md)
+
+### ENV-ART-01 · 私湾可见层样板（2026-12-15）
+
+Lance 已批准 ENV-ART-00 技术审计收口和私湾三个工作包。受测 `611cbb38` 定向复用 G23-R01 近家道路和 A02、G11 素材。交叠路面与肩区共享磨耗过渡，几何折线及其旧碰撞受保护，另提交 L2 报批。原 A02 门廊植被重排与南湾一处岩石干湿材质通过受测可见范围。原岸岩体积、两路网格／碰撞／导航、坡面剖面、原泊位、冻结剧本、猫模型动作、223 m 通勤、采集点和 19 真实存档工件均保全。L1 晴雨双向脚程、门廊与自行车、上原船和隔离 F5/F9 通过。既有完整生活循环、G34-C 两个海上正式短窗、R01 独立通过及原失败按历史裁决继承。退回开关已实跑。ART_SAMPLE_GATE=PARTIAL，灯光等排程与长期品质、许可债仍在原台账，样板等待人工外审。 [范围与复现](../../handoff/TE-ENV-ART-01_RESUME.md) · [证据](../../handoff/evidence/env-art-01/index.json)

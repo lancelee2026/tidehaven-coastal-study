@@ -1,0 +1,414 @@
+{
+  "baseline": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "production": "611cbb38bb7bfb71a2e2b22bf135d42ab2636d2b",
+  "productionFiles": [
+    "godot/scripts/sea_art_a02.gd",
+    "godot/shaders/private_bay_junction.gdshader",
+    "godot/shaders/private_bay_tide_rock.gdshader"
+  ],
+  "productionPathsWithZeroDiff": [
+    "godot/assets",
+    "godot/data",
+    "godot/scenes",
+    "godot/project.godot",
+    "godot/scripts/coastal_story.gd",
+    "docs/story",
+    "web"
+  ],
+  "roadAndNavigationHashesEqual": {
+    "coast_walk": {
+      "collision": "3f7673f0b0e985129829348ae5752a799af490b030c664e80706b00edbc5e17d",
+      "navigation": "3f7673f0b0e985129829348ae5752a799af490b030c664e80706b00edbc5e17d",
+      "shoulderCollision": "9bfa29fa90682b2493f33b568604c4ef363f27cc7cf4e70e8848a570431d973e",
+      "shoulderVisualGeometry": "9bfa29fa90682b2493f33b568604c4ef363f27cc7cf4e70e8848a570431d973e",
+      "triangles": 2292
+    },
+    "saltwind_commute": {
+      "collision": "1f76354c9e504bbc3e4af865a9331219ee7a55b112dc0671eae806573701eb7d",
+      "navigation": "1f76354c9e504bbc3e4af865a9331219ee7a55b112dc0671eae806573701eb7d",
+      "shoulderCollision": "2eb11d30e20a7379b44acbce92036e328b70ee95e3e35b69a2cb39b0b89d5780",
+      "shoulderVisualGeometry": "2eb11d30e20a7379b44acbce92036e328b70ee95e3e35b69a2cb39b0b89d5780",
+      "triangles": 1520
+    }
+  },
+  "sampleLinesExactAcrossRuns": true,
+  "originalBerthEqual": {
+    "berth": [
+      17.26,
+      -0.012,
+      -23.8
+    ],
+    "dock": [
+      15.8,
+      0.13,
+      -23.8
+    ],
+    "id": "east_wharf_dinghy"
+  },
+  "targetRockGeometryTransformAndCollisionEqual": {
+    "aabb": "[P: (-1.34359, -0.358896, -1.133984), S: (2.791095, 1.139416, 2.096079)]",
+    "collider": [
+      {
+        "size": "(1.714291, 0.561504, 1.183027)",
+        "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)]"
+      }
+    ],
+    "colliderTransform": "[X: (0.796084, 0.0, -0.605186), Y: (0.0, 1.0, 0.0), Z: (0.605186, 0.0, 0.796084), O: (6.9, -0.189152, 14.6)]",
+    "geometry": "a5c930822c00a1c0e5603324122ccb1ec1a4c35b3a6d36ce70e7813eae0cbef1",
+    "transform": "[X: (0.589102, 0.0, -0.447838), Y: (0.0, 0.64, 0.0), Z: (0.411527, 0.0, 0.541337), O: (6.9, -0.280306, 14.6)]"
+  },
+  "nearShoreNativeApproach": {
+    "approached": true,
+    "feet": [
+      4.51,
+      0.165,
+      14.022
+    ],
+    "fixtureOnlyAtStart": [
+      4.15,
+      0.204,
+      13.7
+    ],
+    "forwardCapsuleSweepM": 2.4584846496582,
+    "probeBody": "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_south_cove_toe",
+    "rock": [
+      6.9,
+      -0.28,
+      14.6
+    ]
+  },
+  "porch": {
+    "before": {
+      "A02CoastFescueTufts": {
+        "instances": 32,
+        "sampleNearPorch": [
+          {
+            "at": [
+              -1.2,
+              2.502,
+              5.0
+            ],
+            "scale": [
+              1.16,
+              1.16,
+              1.16
+            ]
+          },
+          {
+            "at": [
+              -1.5,
+              2.563,
+              2.6
+            ],
+            "scale": [
+              1.06,
+              1.06,
+              1.06
+            ]
+          },
+          {
+            "at": [
+              -2.5,
+              2.425,
+              2.2
+            ],
+            "scale": [
+              1.04,
+              1.04,
+              1.04
+            ]
+          },
+          {
+            "at": [
+              -1.4,
+              2.425,
+              1.7
+            ],
+            "scale": [
+              1.1,
+              1.1,
+              1.1
+            ]
+          }
+        ]
+      },
+      "A02CoastMarramGrass": {
+        "instances": 46,
+        "sampleNearPorch": [
+          {
+            "at": [
+              -1.8,
+              2.543,
+              2.7
+            ],
+            "scale": [
+              0.94,
+              0.94,
+              0.94
+            ]
+          },
+          {
+            "at": [
+              -2.2,
+              2.425,
+              1.9
+            ],
+            "scale": [
+              0.98,
+              0.98,
+              0.98
+            ]
+          },
+          {
+            "at": [
+              -1.1,
+              2.425,
+              1.5
+            ],
+            "scale": [
+              1.04,
+              1.04,
+              1.04
+            ]
+          }
+        ]
+      },
+      "A02CoastRosemaryScrub": {
+        "instances": 11,
+        "sampleNearPorch": []
+      },
+      "A02CoastSeaThrift": {
+        "instances": 10,
+        "sampleNearPorch": []
+      },
+      "A02TidalCobbleClusters": {
+        "instances": 11,
+        "sampleNearPorch": []
+      }
+    },
+    "after": {
+      "A02CoastFescueTufts": {
+        "instances": 32,
+        "sampleNearPorch": [
+          {
+            "at": [
+              -1.2,
+              2.502,
+              5.0
+            ],
+            "scale": [
+              1.16,
+              1.16,
+              1.16
+            ]
+          },
+          {
+            "at": [
+              -2.78,
+              2.425,
+              2.52
+            ],
+            "scale": [
+              0.93,
+              0.93,
+              0.93
+            ]
+          },
+          {
+            "at": [
+              -3.68,
+              2.425,
+              2.26
+            ],
+            "scale": [
+              0.85,
+              0.85,
+              0.85
+            ]
+          },
+          {
+            "at": [
+              -3.18,
+              2.425,
+              1.92
+            ],
+            "scale": [
+              0.64,
+              0.64,
+              0.64
+            ]
+          }
+        ]
+      },
+      "A02CoastMarramGrass": {
+        "instances": 46,
+        "sampleNearPorch": [
+          {
+            "at": [
+              -1.61,
+              2.458,
+              2.25
+            ],
+            "scale": [
+              0.89,
+              0.89,
+              0.89
+            ]
+          },
+          {
+            "at": [
+              -1.85,
+              2.425,
+              1.62
+            ],
+            "scale": [
+              0.72,
+              0.72,
+              0.72
+            ]
+          },
+          {
+            "at": [
+              -1.36,
+              2.425,
+              1.4
+            ],
+            "scale": [
+              0.57,
+              0.57,
+              0.57
+            ]
+          }
+        ]
+      },
+      "A02CoastRosemaryScrub": {
+        "instances": 11,
+        "sampleNearPorch": []
+      },
+      "A02CoastSeaThrift": {
+        "instances": 11,
+        "sampleNearPorch": [
+          {
+            "at": [
+              -2.37,
+              2.425,
+              2.24
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
+            ]
+          }
+        ]
+      },
+      "A02TidalCobbleClusters": {
+        "instances": 11,
+        "sampleNearPorch": []
+      }
+    },
+    "checks": {
+      "baselineObjects": true,
+      "bikeAccess": true,
+      "bikeDismount": true,
+      "doorAndDeck": true,
+      "initialHome": true,
+      "stepReturn": true,
+      "woodChair": true,
+      "woodChairStand": true
+    },
+    "catObservation": {
+      "finalFeet": [
+        -5.15,
+        2.68,
+        -2.25
+      ],
+      "initialFeet": [
+        -5.15,
+        2.68,
+        -2.25
+      ],
+      "scope": "Read-only cat observation. Does not claim a feline traversal across the specific planted points.",
+      "state": "sit",
+      "visualOnlyVegetation": true
+    }
+  },
+  "isolatedSlotProbes": {
+    "before": {
+      "bytes": 8404,
+      "sha256": "e89fde121682c90853ffbd5b53a678a064bd5dd28d5f76058ba7731bd3d5eedd",
+      "schema": "2.1.0",
+      "story": "g33b",
+      "residentLifeVersion": 3,
+      "nativeF5F9": true,
+      "aboard": "east_wharf_dinghy",
+      "f5Feet": [
+        17.26,
+        0.075,
+        -23.8
+      ],
+      "f9Feet": [
+        17.26,
+        0.176,
+        -23.8
+      ],
+      "inventoryMatches": true,
+      "journalMatches": true,
+      "inventoryDistinctResources": 0,
+      "journalEntryCount": 0
+    },
+    "after": {
+      "bytes": 8395,
+      "sha256": "140154b483eb4ae7fae7bf4b40819df7e346d639dfd25326a6ae7bf1583ae73b",
+      "schema": "2.1.0",
+      "story": "g33b",
+      "residentLifeVersion": 3,
+      "nativeF5F9": true,
+      "aboard": "east_wharf_dinghy",
+      "f5Feet": [
+        17.26,
+        0.028,
+        -23.8
+      ],
+      "f9Feet": [
+        17.26,
+        0.116,
+        -23.8
+      ],
+      "inventoryMatches": true,
+      "journalMatches": true,
+      "inventoryDistinctResources": 0,
+      "journalEntryCount": 0
+    }
+  },
+  "realSavePaths": "real-save-fingerprints.json",
+  "inherited": [
+    "Full G34-C R01 life cycle (independent scoped and segmented developer evidence)",
+    "Open-sea and near-reef formal 30 s windows",
+    "Accepted feline gait, 51 clips loaded",
+    "Original G34-C independent FAIL and current R01 independent PASS_SCOPED"
+  ],
+  "limits": [
+    "No fresh feline route certification for the individual plant placements.",
+    "Shore native movement starts from one valid ground fixture. Forward sweep reaches the adjacent original toe collider.",
+    "F5/F9 smoke on the isolated existing craft slot is an in-process regression only. The approved G34-C R01 transaction recovery evidence is inherited.",
+    "World, placement contracts, scripts and asset bytes beyond the listed production files were preserved."
+  ],
+  "manualEntry": {
+    "initialPlayerCameraAttested": true,
+    "exitCode": 0,
+    "hostThermalStates": [
+      "fair",
+      "nominal"
+    ],
+    "hostSampleCount": 27,
+    "humanVisualAcceptance": "NOT_RUN"
+  },
+  "workspace": {
+    "registeredWorktreesBefore": 3,
+    "registeredWorktreesAfterTests": 3,
+    "createdFullWorktrees": 0,
+    "productionRootName": "HS09-TE-G20",
+    "publicRootName": ".hs09-github-snapshot"
+  }
+}

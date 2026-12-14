@@ -1,3 +1,13 @@
+# TE-ENV-ART-01 · 私人海湾样板开发交接
+
+**ART_SAMPLE_GATE=PARTIAL · DEV_GATE=PARTIAL · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+受测 `611cbb38`。A 路肩碎石、土、草过渡连续，既有三角折线仍可见，几何待批 L2。B 重排门廊低草与高株，海窗和家具保留。C 原岸岩增加干面与潮湿接触层。双向晴雨路、原泊位上船、回退与隔离 F5/F9 通过。候选 12.190 秒 57.999 FPS，P95 21.735 ms，现有画质。19 个真实路径指纹一致，冻结剧本零差异。样板待总控外审与 Lance 美术判断。
+
+[RESUME](TE-ENV-ART-01_RESUME.md) · [实机对照](evidence/env-art-01/index.json) · [门禁](evidence/env-art-01/gates.json)
+
+---
+
 # TE-ENV-ART-00 · 集中品质建设规划交接
 
 **G34C_CLOSEOUT=APPROVED_PARTIAL · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

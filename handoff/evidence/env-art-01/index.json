@@ -1,0 +1,276 @@
+{
+  "task": "TE-ENV-ART-01",
+  "productionBaseline": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "productionSource": "611cbb38bb7bfb71a2e2b22bf135d42ab2636d2b",
+  "localPlanningParent": "ed69b8b86a7e71bab68a24953ce34dc457426b7a",
+  "publicParent": "6b8a60473c0c195320dced9be043c63fcc49a9f9",
+  "photoPairs": {
+    "A": "a-shoulder",
+    "B": "b-porch",
+    "C": "c-side-rock"
+  },
+  "media": {
+    "ABefore": {
+      "file": "a-before.jpg",
+      "sha256": "4220538b0b88ed63a93e7dae7325f58417d74972c2f5e3371abf131b42d8aaa3",
+      "bytes": 543670,
+      "sourceView": "a-shoulder",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "AAfter": {
+      "file": "a-after.jpg",
+      "sha256": "1e930698068e93aa63326c4c8e32d2b7ac6a1a8a9f88e88b98378ab3ca311a8d",
+      "bytes": 550180,
+      "sourceView": "a-shoulder",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "BBefore": {
+      "file": "b-before.jpg",
+      "sha256": "19106b8cc9ca123d98842b14db24c412b07f56b10e9550c005d55e08a00a1591",
+      "bytes": 462967,
+      "sourceView": "b-porch",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "BAfter": {
+      "file": "b-after.jpg",
+      "sha256": "abd6d2d05765dcf047f278a1989e3d10d5990e835b9efa22437a39a4aa10a6d0",
+      "bytes": 461413,
+      "sourceView": "b-porch",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "CBefore": {
+      "file": "c-before.jpg",
+      "sha256": "6723c160fe3ff33d838c0ecf244292e96feeba43d93c4d789e124c94a15ca019",
+      "bytes": 559396,
+      "sourceView": "c-side-rock",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "CAfter": {
+      "file": "c-after.jpg",
+      "sha256": "20981faaace59635aec73e65c48f6437c099e785632ec3d54d5a9e6b69c47fc5",
+      "bytes": 559484,
+      "sourceView": "c-side-rock",
+      "kind": "original player.camera JPEG",
+      "extent": [
+        1920,
+        1080
+      ]
+    },
+    "a-reverse-rain-b-window.jpg": {
+      "file": "a-reverse-rain-b-window.jpg",
+      "sha256": "0df71175f71285a0a6fff052aaff5caa0f10c639202e92d97dddc2d4ca764495",
+      "bytes": 347874,
+      "scope": "A low reverse and rain, B window day. Full-frame downsampled pairs."
+    },
+    "b-window-rain-c-near-far.jpg": {
+      "file": "b-window-rain-c-near-far.jpg",
+      "sha256": "5de0ba98bde6dbc498f1675b5437c4455eabf54e8bd6dcbbbbf56edbefcb46d7",
+      "bytes": 348714,
+      "scope": "B window rain, C near and far. Full-frame downsampled pairs."
+    },
+    "a-native-pass.mp4": {
+      "file": "a-native-pass.mp4",
+      "sha256": "f9df350984e060827c52c4fc36cc3b8646d35770ab2249e1da968a5e04e5d0be",
+      "bytes": 758491,
+      "scope": "Frames 14–55 inclusive from candidate native movement. 960x540, 12 fps, 3.5 s, no audio. Excludes first 14 settling frames and recorded outside timing. Preview every exported frame for content clearance."
+    }
+  },
+  "runs": {
+    "a0": {
+      "scope": "Original locked source. Player-camera and route observations retained. No frame samples recorded, so timing is TEST_INVALID.",
+      "files": {
+        "run.json": {
+          "file": "a0-run.json.gz",
+          "sha256": "436f11488b02100bbdd028cd82567d88abaae418a3bfe00801a2a860948bfe89",
+          "bytes": 8672
+        },
+        "supervisor.json": {
+          "file": "a0-supervisor.json.gz",
+          "sha256": "533624f75ccaddb3b412085628eb8ca425042afbffea6cc9f9c4574d159bcd7f",
+          "bytes": 111
+        },
+        "host.json": {
+          "file": "a0-host.json.gz",
+          "sha256": "975072591113d4eed9ae6eceba0b48ce2f9804197a8daac640f0191ce19658ea",
+          "bytes": 1260
+        },
+        "console.txt": {
+          "file": "a0-console.txt.gz",
+          "sha256": "070ebc9e6fe22c9417a735218b1c43dec428bb32dc1d4230f8fbe678d74b1a0a",
+          "bytes": 6580
+        }
+      }
+    },
+    "diagnostic-parse-fail": {
+      "scope": "TEST_INVALID. Earlier diagnostic driver could not infer a variable type. No candidate timing, images or successful gameplay inferred.",
+      "files": {
+        "supervisor.json": {
+          "file": "diagnostic-parse-fail-supervisor.json.gz",
+          "sha256": "941f8d98ddd96f8553d8510a1c3efa3351d2846e66b723a34fa469bdca396b2d",
+          "bytes": 115
+        },
+        "host.json": {
+          "file": "diagnostic-parse-fail-host.json.gz",
+          "sha256": "7a954e57203a9f413c748be754363fb91b3d4019cbc7e71196dc020e2424dd65",
+          "bytes": 628
+        },
+        "console.txt": {
+          "file": "diagnostic-parse-fail-console.txt.gz",
+          "sha256": "3b0924a2a2c7f55a3d50b979699f805c10bafe9f5d9806780d759b7c22f864f1",
+          "bytes": 351
+        }
+      }
+    },
+    "before": {
+      "scope": "Production shader and flora toggled off. Matched controls and retest after A0 diagnostic hookup correction.",
+      "files": {
+        "run.json": {
+          "file": "before-run.json.gz",
+          "sha256": "ef6b79fe1c707aa7d6cfe5047b73e351cd26e8e943f6a0105b92e71af3f8f2ba",
+          "bytes": 11258
+        },
+        "supervisor.json": {
+          "file": "before-supervisor.json.gz",
+          "sha256": "95c4174e58f102051b1dfa06e718f7175eb4fa783a08a24b3fbe2bc69020e5c2",
+          "bytes": 115
+        },
+        "host.json": {
+          "file": "before-host.json.gz",
+          "sha256": "47167bf257f77eeb35b787ed06f57a176e7d26d1dec0e121198af5fff526ff03",
+          "bytes": 1363
+        },
+        "console.txt": {
+          "file": "before-console.txt.gz",
+          "sha256": "d5c05b81393a1c6f8f96185c70cc66527945e9393a0796f327540d8914291337",
+          "bytes": 6581
+        }
+      }
+    },
+    "after": {
+      "scope": "Candidate enabled. Native clip capture outside the timed window.",
+      "files": {
+        "run.json": {
+          "file": "after-run.json.gz",
+          "sha256": "766c017c292a0a3abcc8b43efa9ac0e215d7d4e89bb4a797d55cd22cd2300179",
+          "bytes": 11758
+        },
+        "supervisor.json": {
+          "file": "after-supervisor.json.gz",
+          "sha256": "64e80b73e8bc7df3fde90bcd06faff387ff4933a2fe682e7e598a9e35c98ddc3",
+          "bytes": 116
+        },
+        "host.json": {
+          "file": "after-host.json.gz",
+          "sha256": "6b838ad8d3682a1b7952dedbd3503426ef001139b8333a8ac765032a03fa68f9",
+          "bytes": 1510
+        },
+        "console.txt": {
+          "file": "after-console.txt.gz",
+          "sha256": "c0f3993e345ceeb7e184582e366f524c79d5c49e099477d83ee7248b3ca21045",
+          "bytes": 6581
+        }
+      }
+    },
+    "protection": {
+      "scope": "Candidate enabled. Normal door, deck, chair, steps, bike mount, bell and dismount. Cat observed only.",
+      "files": {
+        "run.json": {
+          "file": "protection-run.json.gz",
+          "sha256": "f47ba23af9d9d2c72390680b3ac6df2db7c187d7f9acfd3b6eee36e2e1e889c7",
+          "bytes": 4968
+        },
+        "supervisor.json": {
+          "file": "protection-supervisor.json.gz",
+          "sha256": "1b47ee3614b4326fd945a893580e10c78a9f93469b07f9d310b65947145154f3",
+          "bytes": 111
+        },
+        "host.json": {
+          "file": "protection-host.json.gz",
+          "sha256": "58b94519739d2316fa681397b3c4dfb23e805a413e17751203ae7a84dc53446f",
+          "bytes": 847
+        },
+        "console.txt": {
+          "file": "protection-console.txt.gz",
+          "sha256": "bd22e648f12910af600fa2b41601796cb64d61a8f7fa7b3194dc86addac60748",
+          "bytes": 6581
+        }
+      }
+    },
+    "manual-entry": {
+      "scope": "Manual review entry smoke only. Regular player.camera at standard game spawn with strict supervisor; no person played during the smoke.",
+      "files": {
+        "run.json": {
+          "file": "manual-entry-run.json.gz",
+          "sha256": "5fb27bb6c2d1e17eb96d94080624554c512ddcc5855da6c1391a87e5704ce03b",
+          "bytes": 1254
+        },
+        "supervisor.json": {
+          "file": "manual-entry-supervisor.json.gz",
+          "sha256": "f9706325c8d671833d2c2f86e7c14456a55f95c8c46036a8e5c8b882d0f8887d",
+          "bytes": 116
+        },
+        "host.json": {
+          "file": "manual-entry-host.json.gz",
+          "sha256": "814d3bce3099ca35f42984e9ccc517a565a95e83afcafdb22a790bae287f38ae",
+          "bytes": 1719
+        },
+        "console.txt": {
+          "file": "manual-entry-console.txt.gz",
+          "sha256": "a77e6a95ce2be3f7bdf457aba6d992a14ee5dca582381601e58f16a8dc4ab49a",
+          "bytes": 6580
+        }
+      }
+    }
+  },
+  "records": {
+    "comparison.json": {
+      "file": "comparison.json",
+      "sha256": "f9df79f036b2ee8ab0d3ac55c32f639ddf0f823344811b00025df6b9a91e0d7a",
+      "bytes": 10295
+    },
+    "protection.json": {
+      "file": "protection.json",
+      "sha256": "eff18007e8f3468204cdeda7b61bd5f5ea6b24d89dc7ae02797133f2fe6a81dd",
+      "bytes": 9921
+    },
+    "real-save-fingerprints.json": {
+      "file": "real-save-fingerprints.json",
+      "sha256": "4a3aa0c4d0befd8dac49311c6c6e4f2f66b49d3146f38431d1e89559ef49cec6",
+      "bytes": 5356
+    },
+    "gates.json": {
+      "file": "gates.json",
+      "sha256": "2b6ecca22d604386dd092a21e8b3af21af3bd2b62407e759d7659380e8bbd32c",
+      "bytes": 1118
+    }
+  },
+  "inherited": {
+    "ENV-ART-00 approval baseline": "../env-art-00/index.json",
+    "original G34-C FAIL": "../g34c/independent/gates.json",
+    "original formal sea performance": "../g34c/independent/performance.json",
+    "R01 independent scoped closeout": "../g34c/r01/independent/REVIEW.md"
+  },
+  "resume": "../../TE-ENV-ART-01_RESUME.md",
+  "integrity": "SHA-256 of published files. JSON and console capture bytes are gzip-packed after private absolute paths are replaced; primary JPEG bytes are unaltered.",
+  "filter": "No production or isolated slot body, feline asset, feline image, restricted media, or unpublished asset source. The six supplementary photo pairs are reduced full-frame proofs. No additional EXIF authored."
+}

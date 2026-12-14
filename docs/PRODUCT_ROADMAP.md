@@ -1,6 +1,6 @@
 # 《海下拾光》产品路线
 
-**2026-12-15 现行阶段。** Lance 批准 G34-C 技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE。原独立 FAIL 保留，R01 独立 L3 PASS_SCOPED 独立记录，存档 P1 当前解除。锁定 `4bb8b582`。主体建设阶段结束，启动 ENV-ART-00 规划与基线审计。猫、海品质优先，后续环境、照明、生活资产、UI 和声音可按依赖另批。产品与生产 HOLD，首发与 ENV-ART-01 施工均待批。 [现行规划](../handoff/TE-ENV-ART-00_RESUME.md) · [G34-C 收口](../handoff/TE-G34C_RESUME.md)
+**2026-12-15 现行阶段。** G34-C 技术 APPROVED_PARTIAL、R01 独立 L3 PASS_SCOPED 和存档 P1 当前解除已批准，原独立 FAIL 保留。Lance 批准 ENV-ART-00 技术审计收口及 ENV-ART-01 私人海湾样板施工。样板开发 PARTIAL，门廊植被与一处岸岩已有受测对照，路肩材质接缝减弱，原有几何折线及可能波及碰撞的修正须另批 L2。猫、海仍为最高品质优先，私湾样板待实际美术判断。后续环境、照明、生活资产、UI、声音依赖和授权继续沿原规划。产品及生产 HOLD。 [样板与审核入口](../handoff/TE-ENV-ART-01_RESUME.md) · [固定基线及排程](../handoff/TE-ENV-ART-00_RESUME.md) · [G34-C 收口](../handoff/TE-G34C_RESUME.md)
 
 [产品纲领](PRODUCT_NORTH_STAR.md)确立第一人称海边独居慢生活。玩家在私人小屋陪猫、看海，按自己的节奏赶海、浮潜、捕捞、航行和体验剧情。经过自然海岸与坡地，玩家可主动到独立小镇交易和拜访居民。场景与资产通过公共生产接口继承能力。
 
