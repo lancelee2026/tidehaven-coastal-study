@@ -467,3 +467,7 @@ P2 OPEN，归 ENV-ART。总控首次外审发现，独立 QA 在 `04234fb5`、10
 ### G33B-SAVE-BACKUP-NOTICE-01 · 仅损坏备份时的提示
 
 P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保留不可解析的备份时，F9 提示暂无进度，F5 建立有效主档并保留坏备份。行为沿用主档缺失时的保存分支，现场未发现可恢复进度被覆盖。下次存档提示专项复审，区分新开局与损坏备份并保留取证文件。[原生 F5/F9 与原件哈希](../handoff/evidence/g33b/independent/index.json)
+
+- **G32-POSE-CONTINUITY-01** 继承 G33-B 独立证据：丰富 A→B 样本中陈汐旧位置、语义日程保留，朝向 +2.481413 rad（约 142°）。测得偏差待既有姿态连续性条目追踪。G33-B 技术 PARTIAL 获负责人批准，三店美术及备份提示继续保留其原 ID。[原始逐字段复算](../handoff/evidence/g33b/independent/save-field-deltas.json)
+
+- **OP-12 / G28-WRECK-INTERIOR-AV** 进展（`03920011`）：原船旁增加相连货舱与前部骨架，三段可实际游历，东尾进、西侧出并可逆。原胶囊十段双向通过；加大胶囊仍有两段受原 G28 舱体限制，保留至独立走查。OP-12 等待总控与负责人，不关闭。OP-13/14/22/25 及 SEA-01-LIFECYCLE-EQUIV 继续按原范围。[同机位与原生路线](../handoff/evidence/g34a/index.json)

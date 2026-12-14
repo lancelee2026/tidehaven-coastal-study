@@ -20,6 +20,7 @@ class_name SeaArtA03
 ##     coupled with localized hull meniscus lap-foam collar in coastal_ocean.gdshader.
 ##   * Slimmer translucent G27 dive mask perimeter & softer crystalline bubble highlights.
 
+const WreckExploration := preload("res://scripts/wreck_exploration_g34a.gd")
 const WRECK_PACK_PATH := "res://assets/reef/wreck_assets_a03_cc0.glb"
 const SPRAY_SHADER_PATH := "res://shaders/surf_spray_a03.gdshader"
 const S2B_SPLASH_SHADER_PATH := "res://shaders/rock_splash_s2b.gdshader"
@@ -43,6 +44,7 @@ var _protos: Dictionary = {}
 var _spray_mmi: MultiMeshInstance3D = null
 var _spray_mat: ShaderMaterial = null
 var _wreck_a03_root: Node3D = null
+var wreck_exploration: Node3D = null
 var _wreck_prop_mats: Array[ShaderMaterial] = []
 var _boat_hull_mat: ShaderMaterial = null
 var _boat_patched_hull_id := -1
@@ -90,6 +92,12 @@ func setup(p_world_loader, p_audio_env = null) -> void:
 	_setup_slice_a_surf_and_spray()
 	_setup_slice_a_audio()
 	_setup_slice_b_wreck_visuals()
+	if world_loader.g34a_wreck_exploration_enabled and wreck_interior != null:
+		wreck_exploration = WreckExploration.new()
+		wreck_exploration.name = "G34AWreckExploration"
+		add_child(wreck_exploration)
+		var sediment := _make_wreck_optics_mat(Color(0.30, 0.34, 0.32), false, .96, 0.0, .55)
+		wreck_exploration.setup(world_loader, wreck_interior, _protos, sediment)
 	_setup_slice_b_dive_polish()
 	_try_upgrade_mounted_boat()
 
@@ -683,6 +691,8 @@ func set_paused(p: bool) -> void:
 
 func stop_for_exit() -> void:
 	_stopping = true
+	if wreck_exploration != null:
+		wreck_exploration.release()
 	if ocean_mat != null:
 		ocean_mat.set_shader_parameter("a03_surf_weight", 0.0)
 	if audio_env != null and is_instance_valid(audio_env) and audio_env.has_method("set_sea_art_a03_enabled"):
@@ -700,9 +710,11 @@ func stop_for_exit() -> void:
 		_spray_mmi.visible = false
 
 
-func update(delta: float, player_pos: Vector3, _camera_pos: Vector3, weather: String, is_indoors: bool, water_mix: float) -> void:
+func update(delta: float, player_pos: Vector3, camera_pos: Vector3, weather: String, is_indoors: bool, water_mix: float) -> void:
 	if _stopping or _paused:
 		return
+	if wreck_exploration != null:
+		wreck_exploration.update(camera_pos, is_indoors)
 	var dt := minf(delta, 0.05)
 	_sim_time += dt
 

@@ -1,3 +1,13 @@
+# TE-G34A · 沉木湾探索开发交接
+
+**DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+原尾舱的右舷破口接续两个相邻残段。约 24.77 m 路线，三处空间、东尾和西侧可逆出入。十段双向胶囊扫掠、原采集/手记/水肺、回同船与原 B 存档开关互读通过受测路径。正式 30 秒独立 QA 待审，开发短窗 781 帧、60.064 FPS / P95 19.729 ms。十个真实档指纹一致。等待研发总控预审。
+
+[RESUME](TE-G34A_RESUME.md) · [开发证据](evidence/g34a/index.json) · [同机位对照](evidence/g34a/05_fixed_camera_on_off.jpg)
+
+---
+
 # TE-G33B · 独立 L2 QA
 
 **SCRIPT_GATE=PASS_SCOPED · ASSET_GATE=PASS_SCOPED · ART_SIGNOFF=DEFERRED_LIFE_ART · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2（存档 L3 严格度）· QA_STATUS=PARTIAL · ENGINEERING_GATE=PARTIAL · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · RUNTIME_GATE=ATTESTED**

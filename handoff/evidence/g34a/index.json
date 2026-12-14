@@ -1,0 +1,602 @@
+{
+  "qaLevel": "L2",
+  "role": "development",
+  "lockedPrevious": "04234fb5953398f9cb9930455310acd90738c4e4",
+  "sourceTested": "039200119b52cfa404c1d746258063d44434f246",
+  "publicBase": "c4f078b78240d523fdbffe983712307516bf19bd",
+  "history": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807",
+  "a0": {
+    "a0-run.json.gz": {
+      "sha256": "4a55e03fe8f3dc0cc8b99eaef2ce754e48d5adccde922cf7de84b1e02c073137",
+      "path": "a0-run.json.gz"
+    },
+    "a0-host.json.gz": {
+      "sha256": "34f3573f563b7e4c609518affb1c88b998e039a9b6e05a7eb8ea7e25b22cfe57",
+      "path": "a0-host.json.gz"
+    },
+    "a0-supervisor.json.gz": {
+      "sha256": "276fb672c30f2366c1dfbb567630943daf37a3e3939dc88ef2338b2d9d418a89",
+      "path": "a0-supervisor.json.gz"
+    },
+    "a0-inheritance-layout.json": {
+      "sha256": "e18dd51592143c3d1a5a08aaf86a658a73e6da5b4ae6c46abe0ac4a108f390c0",
+      "path": "a0-inheritance-layout.json"
+    },
+    "DEBUG_SURVEY_CAMERA-a0.png": {
+      "sha256": "8150cb3a9b6dbf57d674afaab5c5b955e43c19b8f54edce4e71f961aa3db5540",
+      "path": "DEBUG_SURVEY_CAMERA-a0.png"
+    }
+  },
+  "cases": {
+    "driver_compile_failure": {
+      "source": null,
+      "checks": null,
+      "manifestErrors": null,
+      "gameExit": 1,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "b7d7857e308c66398fe0d36d4f75b5bedb37cc2fb6428339b877b87749197ffc",
+          "bytes": 578
+        },
+        "host.json": {
+          "sha256": "2e310623f4b8c08469da0430370f1c7b97564839224b77e2b3e533320c881d2a",
+          "bytes": 1363
+        },
+        "supervisor.json": {
+          "sha256": "6456be16e2a9d8680124ed99125738aa54dc7ea96b3c0eaa98a9474d1a8c0cc4",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "driver_compile_failure-host.json.gz",
+          "sha256": "25ef412a4c98ef3ff7ab8cdbb571f042b3325d10cd12c6218c7f7f2f7d86362b",
+          "inflatedSha256": "2e310623f4b8c08469da0430370f1c7b97564839224b77e2b3e533320c881d2a"
+        },
+        "supervisor.json": {
+          "name": "driver_compile_failure-supervisor.json.gz",
+          "sha256": "54fa3805ff221fcc21d05f87e134fcb4e581329d1554579452893af204d8f5b8",
+          "inflatedSha256": "6456be16e2a9d8680124ed99125738aa54dc7ea96b3c0eaa98a9474d1a8c0cc4"
+        }
+      },
+      "interpretation": "Test script dynamic inference failed before game boot."
+    },
+    "initial_clearance_save_test": {
+      "source": "95da579dc54fec9e4fc3a3cf59ba90830d2e86c3",
+      "checks": {
+        "descendedByInput": true,
+        "extensionMounted": true,
+        "legacyClueAndDiscovery": true,
+        "nativeBRestore": false,
+        "nativeBSave": true,
+        "nativeJ": true,
+        "nativeScubaMaskTorch": true,
+        "physicsCapsuleClear": false,
+        "threeAreasAndWestExit": false
+      },
+      "manifestErrors": [],
+      "gameExit": 1,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "01_stern_entrance.jpg": {
+          "sha256": "b3fb56a644f108b064d45ecb9efc8dfdcb31dde37824672a3bf4f1d75ecd158b",
+          "bytes": 496128
+        },
+        "console.log": {
+          "sha256": "bca47dbfa4e41eaf320b40bc0373acdd1af02fa7da0c8fac84cd46b9a485276f",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "166e369a8ba683537c8337ccc067fc9a47d7ba3574bfe1d1209419db97575a33",
+          "bytes": 9812
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "d7810b9422c3c42912af511dd07b4f54af4d13f65910fa4f703f8670ce1ce436",
+          "bytes": 10955
+        },
+        "slot.json": {
+          "sha256": "c480574f2743ea01e4184236ddf5c8ce584d0b7e49dcab7eecabf717b21bcef0",
+          "bytes": 8330
+        },
+        "supervisor.json": {
+          "sha256": "fa2c82943c86652b5da1078dad5419654208d6db315e635336f28cad98b03ee8",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "initial_clearance_save_test-host.json.gz",
+          "sha256": "56e1093e5e64b261104a2e51f943335d0b352720a8b1e80c0b876569468022d5",
+          "inflatedSha256": "166e369a8ba683537c8337ccc067fc9a47d7ba3574bfe1d1209419db97575a33"
+        },
+        "run.json": {
+          "name": "initial_clearance_save_test-run.json.gz",
+          "sha256": "7ad32969e5074a787a3e4b03b157a897b023aa73172f2fb3ece68fda5796f265",
+          "inflatedSha256": "f564095f9df337412a584102ea795715345f96e230076e56125167c85adef2ec"
+        },
+        "supervisor.json": {
+          "name": "initial_clearance_save_test-supervisor.json.gz",
+          "sha256": "254c065323520209230e9b4d18715863a17c140b583cdfbf367da8d9012f941d",
+          "inflatedSha256": "fa2c82943c86652b5da1078dad5419654208d6db315e635336f28cad98b03ee8"
+        }
+      },
+      "interpretation": "First geometry sweep flagged a low cargo beam; old in-water F9 surfaced by existing policy, so the early driver asserted the wrong Y and could not continue at depth."
+    },
+    "active": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "cottageSuspendsG34A": true,
+        "descendedByInput": true,
+        "distanceRemountReusesGeometry": true,
+        "extensionMounted": true,
+        "legacyClueAndDiscovery": true,
+        "nativeBRestore": true,
+        "nativeBSave": true,
+        "nativeJ": true,
+        "nativeScubaMaskTorch": true,
+        "nativeSurface": true,
+        "oldHarvest": true,
+        "physicsCapsuleClear": true,
+        "reverseFullRoute": true,
+        "shortSwimBudget": true,
+        "threeAreasAndWestExit": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "01_stern_entrance.jpg": {
+          "sha256": "47f5a5952aa51e890f2a696f93149ce67b0cc936f1ac24b17272a20e9f3c5739",
+          "bytes": 492388
+        },
+        "02_central_cargo.jpg": {
+          "sha256": "9c08de983e993e46c7629c4ae1b1a0905fad791aac9c7b307fefab70932f9cc3",
+          "bytes": 506836
+        },
+        "03_forward_bones.jpg": {
+          "sha256": "756a3cc39d3ca25092cbf588e557458a8b7574dcf79d209e7b2af8e07aba3274",
+          "bytes": 488203
+        },
+        "04_exit_looking_back.jpg": {
+          "sha256": "dc3e66d387ba435d3d5df3dc8574ce43eb6feac986445fe2c4d879584ac473d6",
+          "bytes": 376914
+        },
+        "console.log": {
+          "sha256": "6affeb62d4c989c165b2ea1a56384dc581b0d6051f1ed42fb6fc5d3193c0fc88",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "a17cc6a44f3108b8011eaac01dae9aac69314e95a2b9903b521908bdeb961fa4",
+          "bytes": 16220
+        },
+        "match_active.jpg": {
+          "sha256": "cb3dc03f915f048bf22dc1df52c579531531f1cf073c976f27d32d96a6e45540",
+          "bytes": 468087
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "e397e4fb18bff27ff02c81490090f8cc9a4c99f527b518f0621f3e0b699140b4",
+          "bytes": 29288
+        },
+        "slot.json": {
+          "sha256": "70901e459e85df8107c31d938ab2ef9e934a95acd7d95d2069a15a3d3e4c10d6",
+          "bytes": 8328
+        },
+        "supervisor.json": {
+          "sha256": "d6d44e9505a6567cf47318c4a9e3d53960e75a570a7f584568cdccb510c7a982",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "active-host.json.gz",
+          "sha256": "d6249773da7e57eaf73bc28c9811038b31b17999120a48eb50a00bba4e57e7f9",
+          "inflatedSha256": "a17cc6a44f3108b8011eaac01dae9aac69314e95a2b9903b521908bdeb961fa4"
+        },
+        "run.json": {
+          "name": "active-run.json.gz",
+          "sha256": "f33c55ce93ed5ee5195cdd4f337f91e5614c616a4b328bb481562087018a67b9",
+          "inflatedSha256": "a49deffb4258153d4a9e15c9f8195a3e5d6f8872093347a0a5529fd5ddcb931b"
+        },
+        "supervisor.json": {
+          "name": "active-supervisor.json.gz",
+          "sha256": "82fa4b0f9d5a4a0c6259d45a9a996a21cdf3d6a1570df2462443e42bf070dd27",
+          "inflatedSha256": "d6d44e9505a6567cf47318c4a9e3d53960e75a570a7f584568cdccb510c7a982"
+        }
+      }
+    },
+    "off": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "crossProcessReadsB": true,
+        "offProducesCompatibleInteriorB": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "e500512d77e76f19c10c575676e55f2abf064e07dba93141794fd78fc4aca241",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "2a12fe2649ad1ca18e0a218e64e13a5d6833c20241d49945c49455d99014a627",
+          "bytes": 3467
+        },
+        "match_off.jpg": {
+          "sha256": "ab2598a4ff277e8574db6ad1dc9e843623908eb34a092a2cc17db006f4303b54",
+          "bytes": 440738
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "928946938f66a159a9826ecaadc2ecf76ab6496ae9287e5d03ff26ddec9e6bd5",
+          "bytes": 3910
+        },
+        "slot.json": {
+          "sha256": "394045943c8b0646bbebc0e6d13eb84f814c9eec4aa04c1455a9a088970f2027",
+          "bytes": 8325
+        },
+        "slot.json.bak": {
+          "sha256": "70901e459e85df8107c31d938ab2ef9e934a95acd7d95d2069a15a3d3e4c10d6",
+          "bytes": 8328
+        },
+        "supervisor.json": {
+          "sha256": "c281ad10f35be6dc064a62151b54e2a16da679f3ab18a151f3d5871150cbf836",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "off-host.json.gz",
+          "sha256": "b9e498d381dc987c4c52685dca66d40fdbae5e0edee6d4dce4792068da2a522b",
+          "inflatedSha256": "2a12fe2649ad1ca18e0a218e64e13a5d6833c20241d49945c49455d99014a627"
+        },
+        "run.json": {
+          "name": "off-run.json.gz",
+          "sha256": "a386ab571efb56bed6c9402ddca476dc4fa0f7ec1bd6a50559a80f20171b4892",
+          "inflatedSha256": "629e6a652c9b6717374c309c5ca562065a4c39e2e7b36db03b73997e1d3bd658"
+        },
+        "supervisor.json": {
+          "name": "off-supervisor.json.gz",
+          "sha256": "0d7d5d9e81f64fb4a00c881caa02289a6bb63ceab0db26dacc63f448abd18fe1",
+          "inflatedSha256": "c281ad10f35be6dc064a62151b54e2a16da679f3ab18a151f3d5871150cbf836"
+        }
+      }
+    },
+    "restore_old": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "crossProcessReadsB": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "430a3f10b070580d05d573ddeeed60f1c8b8a105d89a9027d1915a68dd510d38",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "538065c6f3ad5e9cfa91c054bdffd5eabcae27a55040287fa7c476e743113f29",
+          "bytes": 2411
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "a56526c5b30fa97aaf5a9ba07c4de5961e4d5659b73dba0a29e3003ce4393e69",
+          "bytes": 3566
+        },
+        "slot.json": {
+          "sha256": "394045943c8b0646bbebc0e6d13eb84f814c9eec4aa04c1455a9a088970f2027",
+          "bytes": 8325
+        },
+        "supervisor.json": {
+          "sha256": "5c07b34ad0fbf6782ba8ee59a325261eec81560746a92c9c89a7c9e8c1ce3368",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "restore_old-host.json.gz",
+          "sha256": "8c5875e25862b6870bd86b8cffc271e89b423350558482f16602eab2bae6ebc1",
+          "inflatedSha256": "538065c6f3ad5e9cfa91c054bdffd5eabcae27a55040287fa7c476e743113f29"
+        },
+        "run.json": {
+          "name": "restore_old-run.json.gz",
+          "sha256": "cff529e9829e8be2b414cce28dcdcce7bab2f19ceee75aba410bec7ae4a924fe",
+          "inflatedSha256": "0eda86da05227c177b4cb51ced4786b5db4583653f6bf09371b52fb895db326c"
+        },
+        "supervisor.json": {
+          "name": "restore_old-supervisor.json.gz",
+          "sha256": "6097b32c93dfa3599288417208139a172494e6790b9ef35fbefb1930264cfcee",
+          "inflatedSha256": "5c07b34ad0fbf6782ba8ee59a325261eec81560746a92c9c89a7c9e8c1ce3368"
+        }
+      }
+    },
+    "boat_return": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "cargoVisitedByBoatRoute": true,
+        "disembarkedToWater": true,
+        "firstBoard": true,
+        "nativeSurface": true,
+        "returnedSameHull": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "d7d4b99b474fc42bc3108a5758b3033145bbe05228fb5af5efa95552ba38dcf3",
+          "bytes": 155695
+        },
+        "host.json": {
+          "sha256": "9ac466f0eda23b3a2655b1a0a1a19e6e041954804126c7199c5a47590b53db95",
+          "bytes": 9811
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "929c7d65c9d7f13363b9e5bd325c5e7996617b76764acb7fa02da7eaa4796a1c",
+          "bytes": 4257
+        },
+        "supervisor.json": {
+          "sha256": "1514c92a2493e49f9ebcb0c8e56ccc9a9f8c2d9855adbabc48328fe7e93b1ac1",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "boat_return-host.json.gz",
+          "sha256": "ba9ee2becc055d6accdd34dcfcd91c1c7cb20312ff8976b9666d60dbff8ee4bf",
+          "inflatedSha256": "9ac466f0eda23b3a2655b1a0a1a19e6e041954804126c7199c5a47590b53db95"
+        },
+        "run.json": {
+          "name": "boat_return-run.json.gz",
+          "sha256": "5dd110d13857bb66fc3a705507bbddc17b65d5adce77e868563c8897e9d3626e",
+          "inflatedSha256": "49387c0c513dceacd4fb64b670d0088a6d2d19b231fd1e0f7f1e1233d0b738a6"
+        },
+        "supervisor.json": {
+          "name": "boat_return-supervisor.json.gz",
+          "sha256": "0faf5b79cf11390ade46ef23023d54bbef7ef1c45ca43c5800abc719333aafbd",
+          "inflatedSha256": "1514c92a2493e49f9ebcb0c8e56ccc9a9f8c2d9855adbabc48328fe7e93b1ac1"
+        }
+      }
+    },
+    "fixed_active": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "captured": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "4ca0a82549c2ee560e393bffb9f8f67efff6b61ffc5a0cad2745220478f1f71e",
+          "bytes": 155695
+        },
+        "fixed_active.jpg": {
+          "sha256": "c47f30f11cd31bff789c8419d33dd135c76216714bf6debfdbd0ea37d7bcfb8e",
+          "bytes": 482955
+        },
+        "host.json": {
+          "sha256": "c770c3e598b0c2d38239b3010d13035b4e491f06f9cbb1daefdc47d29a9e459e",
+          "bytes": 3471
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "d8f64808f7403e5e7fd85d02b214201d7986d70cb92359f88fd1d2ae84633e88",
+          "bytes": 3418
+        },
+        "supervisor.json": {
+          "sha256": "e055ed0e227cddf6308665b212d747013c29142892b5d28ab8eb17b8dfad9e7e",
+          "bytes": 141
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "fixed_active-host.json.gz",
+          "sha256": "11fcd829245034e4c88cec99e28794f39173d00a4497ea84eb9dd053b4e2b301",
+          "inflatedSha256": "c770c3e598b0c2d38239b3010d13035b4e491f06f9cbb1daefdc47d29a9e459e"
+        },
+        "run.json": {
+          "name": "fixed_active-run.json.gz",
+          "sha256": "6bc8167d8e87b4714eb163423d0c540f31e30d3f7be57300a860739e01e1ac53",
+          "inflatedSha256": "a6778b04a8d2bb9fc0e9c0f1d7a913d8474470c7b8906a11c5b97cf6c0feee2d"
+        },
+        "supervisor.json": {
+          "name": "fixed_active-supervisor.json.gz",
+          "sha256": "b16c40e4dccf069a440b08424a4e7642737e431b5def472403e6b6b7092b09e1",
+          "inflatedSha256": "e055ed0e227cddf6308665b212d747013c29142892b5d28ab8eb17b8dfad9e7e"
+        }
+      }
+    },
+    "fixed_off": {
+      "source": "039200119b52cfa404c1d746258063d44434f246",
+      "checks": {
+        "captured": true
+      },
+      "manifestErrors": [],
+      "gameExit": 0,
+      "supervisorStop": null,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "originals": {
+        "console.log": {
+          "sha256": "ac6d3c9a4ab751deaec5bd418aacf3075ed8aa2e11f779d8139949c1557fa36b",
+          "bytes": 155695
+        },
+        "fixed_off.jpg": {
+          "sha256": "00ec2b5ec7585e85f36d0db77bdf3be0cf777dce15e0c1697e583ebd2ffa04dd",
+          "bytes": 431884
+        },
+        "host.json": {
+          "sha256": "cda0a39e9f088f94d9ac3f18bb4b3d0b86b443ca912b35c37899991c2bfff12f",
+          "bytes": 2422
+        },
+        "phase": {
+          "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9",
+          "bytes": 4
+        },
+        "run.json": {
+          "sha256": "6657328d60b2285b2e682eabb363d8d1bcd16627677417d60621d7f6ea65b3f7",
+          "bytes": 3412
+        },
+        "supervisor.json": {
+          "sha256": "6f9557e6cbabd6c56e015706256f175425157ee0041916a789b5180d4a9ef35c",
+          "bytes": 139
+        }
+      },
+      "public": {
+        "host.json": {
+          "name": "fixed_off-host.json.gz",
+          "sha256": "9d49d05d78dc6ddf41e05ba7071852b11a0abf08601eb5f922bf40700f5190c0",
+          "inflatedSha256": "cda0a39e9f088f94d9ac3f18bb4b3d0b86b443ca912b35c37899991c2bfff12f"
+        },
+        "run.json": {
+          "name": "fixed_off-run.json.gz",
+          "sha256": "e3d657bc230e594501be7bb76ca80eef5ba984d5ce87c8eadca763652fa561b8",
+          "inflatedSha256": "fd650ba45a8f5b6e54a1eb4cda8da9eff1312928b7782678af5e2a36bc3122b3"
+        },
+        "supervisor.json": {
+          "name": "fixed_off-supervisor.json.gz",
+          "sha256": "887371070ec912c6af636d1d832ac3030a9d27febb87fbf50394797065b61f8e",
+          "inflatedSha256": "6f9557e6cbabd6c56e015706256f175425157ee0041916a789b5180d4a9ef35c"
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "01_stern_entrance.jpg": {
+      "camera": "player.camera",
+      "width": 1920,
+      "height": 1080,
+      "description": "From native diving approach at the original stern",
+      "publicSha256": "b94cd6abba449928d0578d870a3c5260fc781b88c2f004ce54bd1c9e085ef747",
+      "sourceSha256": "47f5a5952aa51e890f2a696f93149ce67b0cc936f1ac24b17272a20e9f3c5739"
+    },
+    "02_central_cargo.jpg": {
+      "camera": "player.camera",
+      "width": 1920,
+      "height": 1080,
+      "description": "Native approach inside central remains",
+      "publicSha256": "ced7442232e95202c3c86b3ee9733db32d3e3f9e8a268325cf0f8685dcb73633",
+      "sourceSha256": "9c08de983e993e46c7629c4ae1b1a0905fad791aac9c7b307fefab70932f9cc3"
+    },
+    "03_forward_bones.jpg": {
+      "camera": "player.camera",
+      "width": 1920,
+      "height": 1080,
+      "description": "Native approach through open forebody",
+      "publicSha256": "6757a5217918e63e3856e6a5d313762d1363521028ad2d10d24c3af9a8f2e531",
+      "sourceSha256": "756a3cc39d3ca25092cbf588e557458a8b7574dcf79d209e7b2af8e07aba3274"
+    },
+    "04_exit_looking_back.jpg": {
+      "camera": "player.camera",
+      "width": 1920,
+      "height": 1080,
+      "description": "Native west exit looking back",
+      "publicSha256": "7cae446daee6b7103b5f5cafdb2d5409b87714fbd62f272bb5170e803bc51510",
+      "sourceSha256": "dc3e66d387ba435d3d5df3dc8574ce43eb6feac986445fe2c4d879584ac473d6"
+    },
+    "05_fixed_camera_on_off.jpg": {
+      "camera": "player.camera; same absolute transform in two supervised processes",
+      "width": 1920,
+      "height": 582,
+      "publicSha256": "cf28e3026b9ddaf657f2cc4dad879afa2b24491136bc9eae04f7eb815828f62f",
+      "sourcesSha256": [
+        "00ec2b5ec7585e85f36d0db77bdf3be0cf777dce15e0c1697e583ebd2ffa04dd",
+        "c47f30f11cd31bff789c8419d33dd135c76216714bf6debfdbd0ea37d7bcfb8e"
+      ],
+      "pose": {
+        "cameraTranslation": [
+          66.4,
+          -22.14,
+          49.8
+        ],
+        "env": true,
+        "exactBasisFixture": true,
+        "extensionMounted": true,
+        "playerFeet": [
+          66.4,
+          -22.8,
+          49.8
+        ],
+        "rotation": [
+          -0.362654864788055,
+          2.63564205169678,
+          0.0
+        ],
+        "type": "player.camera"
+      }
+    }
+  },
+  "realSaves": "real-save-fingerprints.json",
+  "performance": "performance-recalculation.json",
+  "filter": "Absolute local paths and original saves/console/model bytes are kept local. Runtime measurement numbers are unchanged. Public images are JPEG conversions of actual player.camera frames."
+}

@@ -45,6 +45,7 @@ var g27_dive_experience_enabled := false
 const DiveExperienceScript = preload("res://scripts/dive_experience_g27.gd")
 var dive_experience: Node3D = null
 var g28_wreck_interior_enabled := false
+var g34a_wreck_exploration_enabled := false
 const WreckInteriorScript = preload("res://scripts/wreck_interior_g28.gd")
 var wreck_interior: Node3D = null
 var sea_art_a01_enabled := false

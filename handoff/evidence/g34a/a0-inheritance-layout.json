@@ -1,0 +1,125 @@
+{
+  "historicalSource": "72c124f6d396ff4caee53944c37db42bcc63d807",
+  "historicalGitBlobs": {
+    "apps/blue-hour/studies/reef-canyon/wreck.ts": {
+      "bytes": 4315,
+      "sha256": "e761ea4f2a5675445447e0e7643bde27bad6c7d963f5e58a7c9f95fbcdebe210"
+    },
+    "apps/blue-hour/studies/reef-canyon/wildlife-textures/wreck-color.jpg": {
+      "bytes": 612147,
+      "sha256": "483d0dd72c62e14bef49048cae003441a72b81978d0e4e57bd628d8df350f7fb"
+    },
+    "apps/blue-hour/studies/reef-canyon/material-textures/wreck-timber-color.jpg": {
+      "bytes": 948927,
+      "sha256": "5250a3ffa9e6be4b2ca7cc7a343eab0d16335de50b37a1727487dc700d52fd98"
+    },
+    "apps/blue-hour/studies/reef-canyon/material-textures/wreck-timber-relief.jpg": {
+      "bytes": 362293,
+      "sha256": "bd6cbd9f3c20f022a8d0304ce94acfac6ba679298a10e82dfc75d3d271fb0b8a"
+    },
+    "apps/blue-hour/studies/reef-canyon/catch-log.ts": {
+      "bytes": 15134,
+      "sha256": "759048d0951a5596d0baeae102c1cc0ace06e3acf2510b2ce22f2e4d943e601c"
+    }
+  },
+  "localFingerprints": {
+    "godot/assets/reef/coast/s2_0.glb": {
+      "bytes": 762148,
+      "sha256": "e628ca66986cf9dd971963bada008ebaeb55f5091d67b1bb697199aad6824005"
+    },
+    "godot/assets/reef/wreck_assets_a03_cc0.glb": {
+      "bytes": 122204,
+      "sha256": "a918bd1ef27314dbb0d51730f0ab0168ff2e614c0961e4c7ab2477bbe2515933"
+    },
+    "godot/assets/reef/wreck-color.webp": {
+      "bytes": 146346,
+      "sha256": "367bfb26e89b9c91ec81058f696e870802b918476f86396ac8dedc13f189fac9"
+    },
+    "godot/assets/reef/wreck-timber-color.webp": {
+      "bytes": 626390,
+      "sha256": "d38cf58769b10ad2da8c3f2f5be8b6c75839634ff52e882d09797000c9c278db"
+    },
+    "godot/assets/reef/wreck-timber-relief.jpg": {
+      "bytes": 351045,
+      "sha256": "7b8be87a0ae9dab052bb2a501d6e608aa7883ca7452e96668e678f711b1e6c06"
+    },
+    "godot/assets/reef/LICENSES.md": {
+      "bytes": 14202,
+      "sha256": "305309d9e3d4c2e0c60dc1e4f4a96aec5ccedf21d63b708bbf334fb1183f5379"
+    }
+  },
+  "licenseManifest": "godot/assets/reef/LICENSES.md",
+  "routeFeetXYZM": [
+    [
+      71.8,
+      -26.4,
+      60.0
+    ],
+    [
+      68.5,
+      -26.46,
+      60.0
+    ],
+    [
+      67.25,
+      -26.42,
+      60.18
+    ],
+    [
+      68.58,
+      -26.4,
+      58.68
+    ],
+    [
+      68.48,
+      -26.22,
+      56.58
+    ],
+    [
+      65.6,
+      -26.1,
+      56.03
+    ],
+    [
+      62.5,
+      -25.9,
+      55.96
+    ],
+    [
+      59.7,
+      -25.55,
+      56.18
+    ],
+    [
+      56.6,
+      -25.13,
+      56.8
+    ],
+    [
+      54.45,
+      -24.9,
+      57.1
+    ],
+    [
+      52.65,
+      -24.66,
+      57.45
+    ]
+  ],
+  "plannedRouteM": 24.77255101816055,
+  "plannedZonesXZ": {
+    "cargo_deck": [
+      60,
+      66.3,
+      54.0,
+      57.8
+    ],
+    "forebody": [
+      53.75,
+      59.65,
+      55.1,
+      58.25
+    ]
+  },
+  "scope": "measured baseline and layout proposal before production; candidate route awaits live swept-capsule and native swimming"
+}

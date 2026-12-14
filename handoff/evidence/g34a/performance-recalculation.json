@@ -1,0 +1,31 @@
+{
+  "frameCount": 781,
+  "durSeconds": 13.002798,
+  "wallSeconds": 13.00514006614685,
+  "fps": 60.0639954569778,
+  "p95Ms": 19.729,
+  "maxMs": 22.756,
+  "gpuTimer": "NOT_AVAILABLE",
+  "counters": [],
+  "lastCounters": {
+    "drawCalls": 169,
+    "nodeCount": 3968,
+    "resourceCount": 2179,
+    "triangles": 412057,
+    "vramMiB": 2890.953125
+  },
+  "movementDuringSampleM": 25.3455769121647,
+  "thermalStates": [
+    "nominal"
+  ],
+  "powerModes": [
+    "AC_FULL"
+  ],
+  "pid": 45726,
+  "pidBirth": "Mon Dec 14 14:51:10 2026",
+  "criteria": {
+    "devWindowSec": 13,
+    "fpsAtLeast": 45,
+    "p95AtMostMs": 23.012
+  }
+}

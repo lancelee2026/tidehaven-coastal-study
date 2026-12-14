@@ -219,6 +219,7 @@ func _ready() -> void:
 	worlds.sea_art_a01_enabled = worlds.g28_wreck_interior_enabled and args.has("--sea-art-a01")
 	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
+	worlds.g34a_wreck_exploration_enabled = worlds.sea_art_a03_enabled and args.has("--g34a-wreck-exploration") and not args.has("--no-g34a-wreck-exploration")
 	worlds.g29_bicycle_enabled = worlds.sea_art_a03_enabled and args.has("--g29-bicycle-transit")
 	worlds.g30_cat_enabled = worlds.g29_bicycle_enabled and args.has("--g30-cat-companion")
 	worlds.core_cat_life_enabled = worlds.g30_cat_enabled and args.has("--core-01") and not args.has("--no-core-01")
