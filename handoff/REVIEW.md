@@ -1,3 +1,13 @@
+# TE-G34C-R01 · 第二次许可过滤交接
+
+**独立 L3 · SAVE_GATE=PASS_SCOPED · QA_STATUS=PASS_SCOPED · ENGINEERING_GATE=READY_TO_ADVANCE（QA 建议） · PRODUCT/PRODUCTION=HOLD**
+
+两次真实进程中断、双故障、跨进程只读 F9、连续 F5 拒绝及归档后人工解除保护均取得逐字节证据。1080p 与 720p 模态和背包手记按钮通过。独立补验小屋至原泊位、栈桥至杂货铺、F9 接力状态、真实兑换和正常坐下。完整生活链继承开发四段的原始哈希链。原 G34-C 的独立 FAIL 保留。等待总控最终外审与 Lance 裁决。
+
+[RESUME](TE-G34C_RESUME.md#r01-第二次许可过滤交接--独立-l3-qa) · [独立裁决](evidence/g34c/r01/independent/REVIEW.md) · [证据索引](evidence/g34c/r01/independent/index.json)
+
+---
+
 # TE-G34C-R01 · 定向补正开发交接
 
 **DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L3 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

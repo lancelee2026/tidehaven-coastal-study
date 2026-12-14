@@ -1,0 +1,52 @@
+{
+  "interrupt-primary-1": {
+    "source": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "checks": {
+      "gameDiedAtWitness": true,
+      "afterSignalHashesStillMatch": true,
+      "newIsC": true,
+      "pendingIsA": true,
+      "backupIsExpected": true,
+      "archivedIsB": true
+    },
+    "supervisor": {
+      "gamePid": 54303,
+      "gameBirth": "Tue Dec 15 01:56:50 2026",
+      "gameExit": -9,
+      "loggerPid": 54305,
+      "loggerExit": 0,
+      "stop": "PID_ENDED_BEFORE_RECORDED_EXIT"
+    },
+    "versions": {
+      "A": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+      "B": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+      "C": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df"
+    },
+    "witness": "interrupt-primary-1-interruption.json.gz"
+  },
+  "interrupt-rotation-1": {
+    "source": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "checks": {
+      "gameDiedAtWitness": true,
+      "afterSignalHashesStillMatch": true,
+      "newIsC": true,
+      "pendingIsA": true,
+      "backupIsExpected": true,
+      "archivedIsB": true
+    },
+    "supervisor": {
+      "gamePid": 54415,
+      "gameBirth": "Tue Dec 15 01:57:01 2026",
+      "gameExit": -9,
+      "loggerPid": 54417,
+      "loggerExit": 0,
+      "stop": "PID_ENDED_BEFORE_RECORDED_EXIT"
+    },
+    "versions": {
+      "A": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+      "B": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+      "C": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df"
+    },
+    "witness": "interrupt-rotation-1-interruption.json.gz"
+  }
+}

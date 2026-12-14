@@ -1,5 +1,26 @@
 # TE-G34C · 实体潜水装备与渔获手记
 
+## R01 第二次许可过滤交接 · 独立 L3 QA
+
+2026-12-15。唯一生产树 `HS09-TE-G20`，分支 `te-g31/home-life`，共享 `HS09-T01.6/.git`。最终受测源码 `4bb8b58264cc9100f7009f48ba095d116e8b3198`，接手开发 HEAD `68ce408f6f5e8189c0282b93fc4b328a8a9a0d00`，公开父提交 `c112fadd124feefc71d17e0238bb3f97df9487d4`。QA 本地 HEAD 见第二次公开快照提交说明。原 G34-C 的独立 FAIL 保留。
+
+R01 存档核心安全矩阵和模态焦点通过，生活链通过独立陆路与接力抽查并继承已核验四段。原正式性能窗沿用。已完成事务的目录残留、首存异常和未知恢复版本仍须维护人员归档处理。建议技术 APPROVED_PARTIAL，工程 READY_TO_ADVANCE 仅为 QA 建议，产品和生产保持 HOLD，等待总控外审与 Lance 批准。 [独立报告](evidence/g34c/r01/independent/REVIEW.md) · [全部门禁](evidence/g34c/r01/independent/gates.json) · [原始证据索引](evidence/g34c/r01/independent/index.json)
+
+### 独立入口
+
+在正式树，经允许使用真实宿主热监督。每次独立分配目录。中断重启、人工恢复及回归仅允许使用隔离样本。
+
+```sh
+D="$(mktemp -d /tmp/te-g34c-iqa-r01.XXXXXXXX)"
+bash tools/godot/g34c/run_r01_independent.sh "$D" preflight
+```
+
+- `matrix --r01-b-source <隔离 B 富档>` 以正常输入生成隔离的 `versions`，供 `interrupt-primary`、`interrupt-rotation` 及 `cleanup-obstruction --iqa-versions <矩阵 versions 目录>` 使用。意图注入与退出码见独立索引。
+- `restart` 只允许预置来源的 `slot.json`，随后通过 `--r01-source-slot <同一中断的隔离 slot.json> --r01-b-source <隔离 B 富档>` 带入工件。清理残留预期阻断可加 `--iqa-blocked yes`。同一前置也可供 `variants` 和 `off`。仅孤立工件用 `pending-only` 且起始目录空。`operator` 仅用于关闭进程并归档后人工选择的隔离副本。售罄用独立预置档运行 `sold`，备份恢复另加 `--r01-sold-backup yes`。
+- `gear` 和 `gear720` 运行两种分辨率。陆路用 `home`、`town`、`rest`。`town` 或 `rest` 在只有原字节 `slot.json` 的新目录运行，并用 `--iqa-expected <上一段 F5 SHA-256>` 校验。原生产 SHA 不切换。源码和冻结剧本零差异，真实档仅取 19 路径指纹。
+
+---
+
 ## R01 第一次许可过滤开发交接
 
 2026-12-15 · 研发总控授权定向补正。新生产源码 `4bb8b58264cc9100f7009f48ba095d116e8b3198`，原源码 `1e0019e7683d526d362ba7b2369095e458efe9b1`，原独立 QA HEAD `eb44decce6a48335dd38bb6b634ad1131ab110b6`。公开树沿 `35e3ac70246c844b8f85d9c7a98fc7dec2973c43` 快进。正式树 `HS09-TE-G20`，分支 `te-g31/home-life`，共享 `HS09-T01.6/.git`。原独立 SAVE_GATE=FAIL、QA_STATUS=PARTIAL 为历史裁决。 [R01 门禁](evidence/g34c/r01/gates.json) · [原始运行](evidence/g34c/r01/index.json) · [真实路径及辅助工件](evidence/g34c/r01/real-save-fingerprints.json) · [工作区](evidence/g34c/r01/workspace.json)

@@ -1,0 +1,1292 @@
+{
+  "matrixBoot": "matrix-2",
+  "A_B_C": {
+    "A": {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": false
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.456,
+          55.949
+        ],
+        "weather": "overcast"
+      },
+      "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c"
+    },
+    "B": {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": false
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.437,
+          55.949
+        ],
+        "weather": "day"
+      },
+      "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674"
+    },
+    "C": {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": true
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.498,
+          55.949
+        ],
+        "weather": "overcast"
+      },
+      "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df"
+    }
+  },
+  "statuses": {
+    "matrix-2": true,
+    "restart-primary-1": true,
+    "restart-rotation-1": true,
+    "restart-cleanup-1": true,
+    "restart-post-double-1": true,
+    "cleanup-obstruction-1": true,
+    "variants-1": true,
+    "pending-only-1": true,
+    "off-1": true,
+    "operator-restored-1": true,
+    "sold-primary-1": true,
+    "sold-backup-1": true
+  },
+  "nativeRotations": [
+    {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": false
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.437,
+          55.949
+        ],
+        "weather": "day"
+      },
+      "files": {
+        "": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "toast": "已安全保存进度（含备份校验、背包、布置与猫咪状态）"
+    },
+    {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": false
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.456,
+          55.949
+        ],
+        "weather": "overcast"
+      },
+      "files": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "toast": "已安全保存进度（含备份校验、背包、布置与猫咪状态）"
+    },
+    {
+      "fields": {
+        "audio": {
+          "masterVolume": 0.86,
+          "muted": false,
+          "scubaGearMode": true
+        },
+        "marker": "g34c",
+        "observations": [],
+        "position": [
+          62.472,
+          -0.498,
+          55.949
+        ],
+        "weather": "overcast"
+      },
+      "files": {
+        "": {
+          "bytes": 9422,
+          "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "toast": "已安全保存进度（含备份校验、背包、布置与猫咪状态）"
+    }
+  ],
+  "faultResults": {
+    "write": {
+      "result": {
+        "message": "保存失败，已核验原主备档保持原样。",
+        "ok": false,
+        "reason": "WRITE_OPEN_FAILED_SIMULATED"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "invalid": {
+      "result": {
+        "message": "保存失败，已核验原主备档保持原样。",
+        "ok": false,
+        "reason": "TEMP_VERIFY_FAILED:CORRUPTED_JSON_PARSE_FAILED"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "rename": {
+      "result": {
+        "message": "保存失败，已核验原主备档保持原样。",
+        "ok": false,
+        "reason": "ATOMIC_RENAME_FAILED_SIMULATED"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "rotation-single": {
+      "result": {
+        "message": "保存失败，已核验原主备档保持原样。",
+        "ok": false,
+        "reason": "BACKUP_ROTATION_FAILED"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "rotation-double": {
+      "result": {
+        "cause": "BACKUP_ROTATION_FAILED",
+        "message": "保存失败，已保留上次主档的恢复副本。按 F9 检查，只读恢复期间暂停保存。",
+        "ok": false,
+        "reason": "SAVE_ROLLBACK_FAILED",
+        "rollbackReason": "WRITE_OPEN_FAILED:12"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9422,
+          "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-previous": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": 179,
+          "sha256": "3e2e21adef9a363f1c30840b1d315579e7a2d6f9e3fb459f6463b6c281d1c921",
+          "type": "file"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        }
+      }
+    },
+    "post": {
+      "result": {
+        "message": "保存失败，已核验原主备档保持原样。",
+        "ok": false,
+        "reason": "POST_COMMIT_VERIFY_FAILED:QA_VERIFIER_REJECTED_COMMITTED_C"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "post-double": {
+      "result": {
+        "cause": "POST_COMMIT_VERIFY_FAILED:QA_VERIFIER_REJECTED_COMMITTED_C",
+        "message": "保存失败，已保留上次主档的恢复副本。按 F9 检查，只读恢复期间暂停保存。",
+        "ok": false,
+        "reason": "SAVE_ROLLBACK_FAILED",
+        "rollbackReason": "WRITE_OPEN_FAILED:12"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9422,
+          "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": 234,
+          "sha256": "387e2e383d697d3d0be78801d1e39d3b39b462cfde8cae2641369bd020c2ea3c",
+          "type": "file"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        }
+      }
+    },
+    "first-post": {
+      "result": {
+        "message": "保存失败，无法确认恢复。文件已保留，请关闭游戏后检查存档。",
+        "ok": false,
+        "reason": "POST_COMMIT_VERIFY_FAILED:QA_VERIFIER_REJECTED_COMMITTED_C"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9422,
+          "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": 170,
+          "sha256": "b680a7082af6b43cc7e1a91146a6c31ad7650d47f2f66797dd83cc1c7d98c41f",
+          "type": "file"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    },
+    "archive": {
+      "result": {
+        "message": "保存失败，无法确认恢复。文件已保留，请关闭游戏后检查存档。",
+        "ok": false,
+        "reason": "G34C_BACKUP_STAGE_FAILED"
+      },
+      "filesBefore": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      },
+      "filesAfter": {
+        "": {
+          "bytes": 9424,
+          "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c",
+          "type": "file"
+        },
+        ".bak": {
+          "bytes": 9419,
+          "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674",
+          "type": "file"
+        },
+        ".bak.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".bak/sentinel": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-previous.tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".g34c-transaction": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".g34c-transaction/backup": {
+          "bytes": null,
+          "sha256": null,
+          "type": "directory"
+        },
+        ".g34c-transaction/intent": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        },
+        ".tmp": {
+          "bytes": null,
+          "sha256": null,
+          "type": "absent"
+        }
+      }
+    }
+  },
+  "interruption": "interruption-proof.json",
+  "operator": "operator-archive-proof.json"
+}

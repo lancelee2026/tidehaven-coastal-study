@@ -1,0 +1,64 @@
+{
+  "exact": true,
+  "source": {
+    "slot.json": {
+      "type": "file",
+      "size": 9422,
+      "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df"
+    },
+    "slot.json.bak": {
+      "type": "file",
+      "size": 9419,
+      "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674"
+    },
+    "slot.json.g34c-previous": {
+      "type": "file",
+      "size": 9424,
+      "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c"
+    },
+    "slot.json.g34c-transaction": {
+      "type": "directory"
+    },
+    "slot.json.g34c-transaction/backup": {
+      "type": "file",
+      "size": 9419,
+      "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674"
+    },
+    "slot.json.g34c-transaction/intent": {
+      "type": "file",
+      "size": 234,
+      "sha256": "387e2e383d697d3d0be78801d1e39d3b39b462cfde8cae2641369bd020c2ea3c"
+    }
+  },
+  "archived": {
+    "slot.json": {
+      "type": "file",
+      "size": 9422,
+      "sha256": "fca604f4143c15c00cdd400ab56a1491f180e49c1d85a147565ac515cbca70df"
+    },
+    "slot.json.bak": {
+      "type": "file",
+      "size": 9419,
+      "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674"
+    },
+    "slot.json.g34c-previous": {
+      "type": "file",
+      "size": 9424,
+      "sha256": "1923e43cf0f157f12a681b178ac725aba819baae7548a2c75e9ff0399cd6ce8c"
+    },
+    "slot.json.g34c-transaction": {
+      "type": "directory"
+    },
+    "slot.json.g34c-transaction/backup": {
+      "type": "file",
+      "size": 9419,
+      "sha256": "e2a5d7deb66f642b5d10c34a62a794768327bb8415abebcbfda86ed08dda8674"
+    },
+    "slot.json.g34c-transaction/intent": {
+      "type": "file",
+      "size": 234,
+      "sha256": "387e2e383d697d3d0be78801d1e39d3b39b462cfde8cae2641369bd020c2ea3c"
+    }
+  },
+  "action": "Both supervised games stopped. Archive complete artifact tree before selecting validated pending A. Stage A as the manual primary and preserve B in an independent run without active transaction files."
+}

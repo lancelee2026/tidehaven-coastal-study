@@ -1,0 +1,156 @@
+{
+  "SAVE_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "matrix-2-run.json.gz",
+    "scope": "S1–S8. Scoped fault injection and true interrupted processes with exact artifact continuity. Operator recovery is archival and manual.",
+    "severity": "P1",
+    "currentBlocker": false
+  },
+  "JOURNAL_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "gear1080-1-run.json.gz",
+    "scope": "1080p/720p exclusive modal focus and existing J/inventory button paths.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "LIFE_LOOP_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "inheritance-proof.json",
+    "scope": "Independent house-to-berth, berth-to-grocery and F9 evidence. Four-leg development causal chain inherited. Seating reported separately.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "PERFORMANCE_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "inheritance-proof.json",
+    "scope": "Inherited G34-C formal windows. No repeated performance run.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "INHERITANCE_GATE": {
+    "result": "PARTIAL",
+    "evidence": "inheritance-proof.json",
+    "scope": "Affected surfaces audited. Other historical uncovered scopes retained.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "ASSET_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "../../independent/asset-check.json",
+    "scope": "Inherited G34-C C0-approved asset scope.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "GEAR_GATE": {
+    "result": "PARTIAL",
+    "evidence": "../../independent/gates.json",
+    "scope": "Historical coverage unchanged, native E preparation checked in route.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "ECONOMY_GATE": {
+    "result": "PARTIAL",
+    "evidence": "town-1-run.json.gz",
+    "scope": "Scoped exact abalone exchange checked. Existing resource edge coverage unchanged.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "LIFECYCLE_GATE": {
+    "result": "PARTIAL",
+    "evidence": "../../independent/gates.json",
+    "scope": "Prior ecology lifecycle coverage retained.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "DEV_GATE": {
+    "result": "READY_FOR_REVIEW",
+    "evidence": "../REVIEW.md",
+    "scope": "Original R01 development verdict.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "QA_LEVEL": {
+    "result": "L3",
+    "evidence": "REVIEW.md",
+    "scope": "Targeted save safety, exclusive focus and land route integration.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "QA_STATUS": {
+    "result": "PASS_SCOPED",
+    "evidence": "index.json",
+    "scope": "All targeted findings and explicit inherited or deferred scopes.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "ENGINEERING_GATE": {
+    "result": "READY_TO_ADVANCE",
+    "evidence": "REVIEW.md",
+    "scope": "QA recommendation pending chief external review and Lance approval.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "PRODUCT_GATE": {
+    "result": "HOLD",
+    "evidence": "REVIEW.md",
+    "scope": "Product and external acceptance pending.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "PRODUCTION_GATE": {
+    "result": "HOLD",
+    "evidence": "REVIEW.md",
+    "scope": "Separate approval and existing release gate.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "WORKSPACE_GATE": {
+    "result": "PASS",
+    "evidence": "workspace.json",
+    "scope": "Sole production tree, no new full trees.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "RUNTIME_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "index.json",
+    "scope": "Strict supervised runs. Early parse rejection and actual SIGKILL exits retained.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "FROZEN_STORY_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "production-proof.json",
+    "scope": "Zero diff.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "REAL_SAVE_PROTECTION_GATE": {
+    "result": "PASS_SCOPED",
+    "evidence": "real-save-fingerprints.json",
+    "scope": "12 main/backup and 7 ancillary paths checked by type, size and SHA-256.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "HANDOFF_GATE": {
+    "result": "SECOND_FILTERED_QA_SNAPSHOT",
+    "evidence": "index.json",
+    "scope": "Candidate snapshot published on the same public branch from the fixed R01 development parent.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "HUMAN_AUDIO_VISUAL": {
+    "result": "NOT_RUN",
+    "evidence": "REVIEW.md",
+    "scope": "Native injected controls and player camera. Human review remains deferred.",
+    "severity": null,
+    "currentBlocker": false
+  },
+  "WINDOWS_GATE": {
+    "result": "NOT_RUN",
+    "evidence": "REVIEW.md",
+    "scope": "Only Apple M4 Metal target exercised.",
+    "severity": null,
+    "currentBlocker": false
+  }
+}

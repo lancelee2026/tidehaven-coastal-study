@@ -1,0 +1,252 @@
+{
+  "route": {
+    "sourceRole": "Development four-segment chain independently audited from original gzip. Sea and complete causal chain inherited.",
+    "allThreeF5F9BytesMatch": true,
+    "stages": [
+      {
+        "file": "../route-home-run.json.gz",
+        "sha256": "150062dd50cfa688a4a603a9d0e458937be76bc56e8305843e048ef120b02796",
+        "production": "ebfb4abeb541b36db9256a77a41f1def171a6064",
+        "input": null,
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            15.653,
+            0.212,
+            -23.797
+          ],
+          "label": "home-to-original-berth",
+          "sha256": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+          "version": "g34c"
+        },
+        "checks": {
+          "driverSignatures": true,
+          "gearApproach": true,
+          "homeInterior": true,
+          "homeSteps": true,
+          "homeToBerth": true,
+          "preparedGear": true
+        },
+        "engineDeltaPatch": "diff --git a/godot/scripts/main.gd b/godot/scripts/main.gd\nindex 3b1e742..33bdbad 100644\n--- a/godot/scripts/main.gd\n+++ b/godot/scripts/main.gd\n@@ -754,8 +754,6 @@ func dive_journal() -> Dictionary:\n \n func _toggle_journal() -> void:\n \tif life_ui != null and not life_ui.is_dialogue_open():\n-\t\tif g34c_enabled and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n-\t\t\treturn\n \t\tvar journal := dive_journal()\n \t\tif marine_journal != null:\n \t\t\tvar boat = _coastal_boat()\n@@ -1477,7 +1475,7 @@ func save_session_state(custom_path: String = \"\", opts: Dictionary = {}) -> Dict\n \t\t\t\"path\": sess_path,\n \t\t\t\"backupUpdated\": backup_updated,\n \t\t\t\"reason\": reason,\n-\t\t\t\"message\": wr.get(\"message\", \"保存失败: \" + reason),\n+\t\t\t\"message\": wr.get(\"message\", \"保存失败（原存档未被破坏）: \" + reason),\n \t\t}\n \treturn {\n \t\t\"saved\": true,\n@@ -1486,7 +1484,7 @@ func save_session_state(custom_path: String = \"\", opts: Dictionary = {}) -> Dict\n \t\t\"backupUpdated\": backup_updated,\n \t\t\"luminaireCount\": luminaires.entries.size(),\n \t\t\"payload\": payload,\n-\t\t\"message\": \"已安全保存进度（含备份校验、背包、布置与猫咪状态）\",\n+\t\t\"message\": wr.get(\"message\", \"已安全保存进度（含备份校验、背包、布置与猫咪状态）\"),\n \t}\n \n func _slot_pair_exists(path: String) -> bool:\n@@ -1610,7 +1608,8 @@ func _write_g34c_pair(path: String, previous: Dictionary, text: String, fail_wri\n \t\t\treturn _g34c_write_failure(\"G34C_FINAL_PAIR_VERIFY_FAILED\", false, has_previous)\n \t\tif _g34c_finish_transaction(path, old_hash):\n \t\t\treturn {\"ok\": true, \"backupUpdated\": has_previous}\n-\t\treturn _g34c_write_failure(\"G34C_CLEANUP_DEFERRED\", false, has_previous and _g34c_stamp(pending) == old_hash)\n+\t\treturn {\"ok\": true, \"backupUpdated\": has_previous, \"cleanupPending\": true,\n+\t\t\t\"message\": \"进度已写入并校验。仍有事务文件，请退出游戏检查后再保存。\"}\n \n \tvar reason: String = result.reason\n \tvar can_restore := has_previous and _g34c_stamp(pending) == old_hash\n@@ -1637,8 +1636,10 @@ func _load_g34c_recovery(path: String) -> Dictionary:\n \tif not FileAccess.file_exists(transaction.path_join(\"intent\")):\n \t\treturn blocked\n \tvar intent: Variant = JSON.parse_string(FileAccess.get_file_as_string(transaction.path_join(\"intent\")))\n-\tvar pending := _read_and_validate_save_file(path + G34C_PREVIOUS)\n+\tvar pending_path := path + G34C_PREVIOUS\n+\tvar pending := _read_and_validate_save_file(pending_path)\n \tif not intent is Dictionary or not pending.ok or str(pending.raw).sha256_text() != intent.get(\"previous\") \\\n+\t\t\tor _g34c_stamp(pending_path) != intent.get(\"previous\") \\\n \t\t\tor not intent.get(\"candidate\") is String or intent.candidate.length() != 64:\n \t\treturn blocked\n \tvar backup := _g34c_stamp(path + \".bak\")\n@@ -1653,8 +1654,11 @@ func _load_g34c_recovery(path: String) -> Dictionary:\n \t\tif problem not in [\"EMPTY_FILE\", \"CORRUPTED_JSON_PARSE_FAILED\", \"CORRUPTED_JSON_NOT_DICT\"]:\n \t\t\treturn blocked\n \tvar loaded := _apply_validated_save_dict(pending.data)\n-\tloaded.merge({\"loaded\": true, \"recoveryReadOnly\": true, \"state\": pending.data,\n-\t\t\"message\": \"已只读载入上次校验的主档。恢复文件仍保留，请退出游戏处理后再保存。\"}, true)\n+\tvar message := \"已只读载入上次校验的主档。恢复文件仍保留，请退出游戏处理后再保存。\"\n+\tif not player.water_recovery_notice.is_empty():\n+\t\tmessage += player.water_recovery_notice\n+\t\tplayer.water_recovery_notice = \"\"\n+\tloaded.merge({\"loaded\": true, \"recoveryReadOnly\": true, \"state\": pending.data, \"message\": message}, true)\n \treturn loaded\n \n \n@@ -1942,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:\n \t\treturn\n \tif event is InputEventKey and event.pressed and not event.echo:\n \t\tif event.keycode == KEY_J:\n+\t\t\tif g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n+\t\t\t\treturn\n \t\t\t_toggle_journal()\n \t\t\treturn\n \t\tif event.keycode == KEY_I or event.keycode == KEY_TAB:\n",
+        "finalRestedHome": null,
+        "exchange": null,
+        "berth": null,
+        "wildlife": null,
+        "pathSamples": 20
+      },
+      {
+        "file": "../route-sea-retest-run.json.gz",
+        "sha256": "479ee4fa637ec0ab5938db58bb6a2b863230ebe91fddd69769d8c647eefcf706",
+        "production": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+        "input": "cf22da325d9b974b95b218288f775387722c5b8b3e5d38d513d69a26effb3d15",
+        "output": {
+          "aboard": null,
+          "caught": 1,
+          "feet": [
+            15.57,
+            0.149,
+            -23.2
+          ],
+          "label": "sea-to-original-berth",
+          "sha256": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+          "version": "g34c"
+        },
+        "checks": {
+          "anchors": true,
+          "cargoReturn": true,
+          "cargoStow": true,
+          "driverSignatures": true,
+          "freeDive": true,
+          "journal": true,
+          "nativeBoard": true,
+          "nativeCatch": true,
+          "nativeSurface": true,
+          "originalBerthLanding": true,
+          "outerSail": true,
+          "returnApproach": true,
+          "sameOuterHull": true,
+          "sameReefHull": true,
+          "scuba": true
+        },
+        "engineDeltaPatch": "diff --git a/godot/scripts/main.gd b/godot/scripts/main.gd\nindex 25ebb4d..33bdbad 100644\n--- a/godot/scripts/main.gd\n+++ b/godot/scripts/main.gd\n@@ -754,8 +754,6 @@ func dive_journal() -> Dictionary:\n \n func _toggle_journal() -> void:\n \tif life_ui != null and not life_ui.is_dialogue_open():\n-\t\tif g34c_enabled and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n-\t\t\treturn\n \t\tvar journal := dive_journal()\n \t\tif marine_journal != null:\n \t\t\tvar boat = _coastal_boat()\n@@ -1948,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:\n \t\treturn\n \tif event is InputEventKey and event.pressed and not event.echo:\n \t\tif event.keycode == KEY_J:\n+\t\t\tif g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n+\t\t\t\treturn\n \t\t\t_toggle_journal()\n \t\t\treturn\n \t\tif event.keycode == KEY_I or event.keycode == KEY_TAB:\n",
+        "finalRestedHome": null,
+        "exchange": null,
+        "berth": {
+          "afterE": {
+            "atMs": 113098,
+            "boat": [
+              17.692,
+              -0.012,
+              -23.839
+            ],
+            "distance": 0.433752655982971,
+            "endToDock": 0.433882921934128,
+            "nearDock": true,
+            "notice": "",
+            "prompt": "",
+            "slew": 0.0,
+            "speed": 0.0,
+            "yaw": 1.3998369863964
+          },
+          "approachedTarget": true,
+          "beforeE": {
+            "atMs": 112597,
+            "boat": [
+              17.692,
+              -0.012,
+              -23.839
+            ],
+            "distance": 0.433752655982971,
+            "endToDock": 0.433882921934128,
+            "nearDock": true,
+            "notice": "",
+            "prompt": "[E] 靠岸下船 · W/S 航行 · A/D 转舵 · [I] 货仓 · 航速 0.1 m/s",
+            "slew": -0.000869070974425414,
+            "speed": -0.139100573548565,
+            "yaw": 1.3998369863964
+          },
+          "feetAfter": [
+            15.57,
+            0.149,
+            -23.2
+          ],
+          "grounded": true
+        },
+        "wildlife": [
+          {
+            "id": "whale_01",
+            "inFrustum": true,
+            "observed": [
+              "whale"
+            ],
+            "rangeM": 8.41613006591797
+          },
+          {
+            "id": "dolphin_01",
+            "inFrustum": true,
+            "observed": [
+              "whale"
+            ],
+            "rangeM": 18.6495838165283
+          },
+          {
+            "id": "dolphin_02",
+            "inFrustum": true,
+            "observed": [
+              "dolphin",
+              "whale"
+            ],
+            "rangeM": 13.7036876678467
+          }
+        ],
+        "pathSamples": 0
+      },
+      {
+        "file": "../route-town-run.json.gz",
+        "sha256": "7755b6c1b148b19afeb7e17d784dd58227aed8f7775b59af03f16f9dedb39999",
+        "production": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+        "input": "5601f0f5977b97d96feec152a22709f8c41500360fa6b056a882b0f3a9c4834d",
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            -25.677,
+            6.924,
+            -218.82
+          ],
+          "label": "grocery-exchange-before-home",
+          "sha256": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+          "version": "g34c"
+        },
+        "checks": {
+          "driverSignatures": true,
+          "enteredGrocery": true,
+          "groceryCommute": true,
+          "portToRoad": true,
+          "shopDoorApproach": true,
+          "traded": true
+        },
+        "engineDeltaPatch": "diff --git a/godot/scripts/main.gd b/godot/scripts/main.gd\nindex 25ebb4d..33bdbad 100644\n--- a/godot/scripts/main.gd\n+++ b/godot/scripts/main.gd\n@@ -754,8 +754,6 @@ func dive_journal() -> Dictionary:\n \n func _toggle_journal() -> void:\n \tif life_ui != null and not life_ui.is_dialogue_open():\n-\t\tif g34c_enabled and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n-\t\t\treturn\n \t\tvar journal := dive_journal()\n \t\tif marine_journal != null:\n \t\t\tvar boat = _coastal_boat()\n@@ -1948,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:\n \t\treturn\n \tif event is InputEventKey and event.pressed and not event.echo:\n \t\tif event.keycode == KEY_J:\n+\t\t\tif g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n+\t\t\t\treturn\n \t\t\t_toggle_journal()\n \t\t\treturn\n \t\tif event.keycode == KEY_I or event.keycode == KEY_TAB:\n",
+        "finalRestedHome": null,
+        "exchange": {
+          "after": [
+            0,
+            1
+          ],
+          "before": [
+            1,
+            0
+          ],
+          "journal": {
+            "counts": {
+              "reef_abalone": 1
+            },
+            "sites": [],
+            "total": 1
+          }
+        },
+        "berth": null,
+        "wildlife": null,
+        "pathSamples": 47
+      },
+      {
+        "file": "../route-return-run.json.gz",
+        "sha256": "419ec08ce712bc8aab3f5535b812a7d215c9634e7b2af456dbe38800ddf10ad2",
+        "production": "6be5ef3c4ff182584f8a50aac267182b7983675f",
+        "input": "680c2594f4fd3fff2b08c65c1fe78415e3a331f6cf3d75cd2aa46dabf5fa0604",
+        "output": {
+          "aboard": null,
+          "caught": 0,
+          "feet": [
+            -6.488,
+            2.68,
+            -0.96
+          ],
+          "label": "shop-to-home",
+          "sha256": "4919954d2d89d004ca1b805d0109496f3a41be055d7dad27117434144048ad14",
+          "version": "g34c"
+        },
+        "checks": {
+          "driverSignatures": true,
+          "groceryExit": true,
+          "groceryInteriorAisle": true,
+          "returnedByRoad": true,
+          "returnedHome": true,
+          "startedInGrocery": true
+        },
+        "engineDeltaPatch": "diff --git a/godot/scripts/main.gd b/godot/scripts/main.gd\nindex 25ebb4d..33bdbad 100644\n--- a/godot/scripts/main.gd\n+++ b/godot/scripts/main.gd\n@@ -754,8 +754,6 @@ func dive_journal() -> Dictionary:\n \n func _toggle_journal() -> void:\n \tif life_ui != null and not life_ui.is_dialogue_open():\n-\t\tif g34c_enabled and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n-\t\t\treturn\n \t\tvar journal := dive_journal()\n \t\tif marine_journal != null:\n \t\t\tvar boat = _coastal_boat()\n@@ -1948,6 +1946,8 @@ func _unhandled_input(event: InputEvent) -> void:\n \t\treturn\n \tif event is InputEventKey and event.pressed and not event.echo:\n \t\tif event.keycode == KEY_J:\n+\t\t\tif g34c_enabled and life_ui != null and life_ui.any_panel_open() and not is_instance_valid(life_ui.journal_panel):\n+\t\t\t\treturn\n \t\t\t_toggle_journal()\n \t\t\treturn\n \t\tif event.keycode == KEY_I or event.keycode == KEY_TAB:\n",
+        "finalRestedHome": false,
+        "exchange": null,
+        "berth": null,
+        "wildlife": null,
+        "pathSamples": 47
+      }
+    ]
+  },
+  "performance": {
+    "source": "1e0019e7683d526d362ba7b2369095e458efe9b1",
+    "final": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "measurand": "inherited scoped formal windows",
+    "windows": {
+      "outer": {
+        "file": "../../independent/outer-1-run.json.gz",
+        "sha256": "e613ef5ee52445c5e9498886fbbf3f9d092dca59bfb412cbaaee11c7534ee0ed",
+        "n": 1669,
+        "seconds": 30.695406,
+        "fps": 54.372957308334676,
+        "p95Ms": 22.265
+      },
+      "reef": {
+        "file": "../../independent/reef-1-run.json.gz",
+        "sha256": "32346e1f9c00e64211dc391d8808e23016749babbad0cce4df656a0b945d4cc2",
+        "n": 1841,
+        "seconds": 30.784035,
+        "fps": 59.80372618469281,
+        "p95Ms": 20.577
+      }
+    },
+    "rerun": false,
+    "unchanged": "No frame-loop, render, ecology, navigation or asset delta. Only main.gd event-scope save, load and J guard."
+  }
+}
