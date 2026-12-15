@@ -516,3 +516,5 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 - **OP-17 / ENV-ART-01-R01** · Lance 批准技术 APPROVED_PARTIAL；独立 L2 PASS_SCOPED，原 A 美术和常驻内存 PARTIAL。OP-17 继续 OPEN，原折线、两路叠层及首版超预算记录仍保留，R02 未获批准。 [裁决与证据](../handoff/TE-ENV-ART-01-R01_RESUME.md)
 - **OP-13 / OP-14** · 残舱六鲱鱼、两砂海星、四铅笔海胆恢复真实底色，原舱架、道具、藤壶和轨迹保留；冠螺和刺参保原图、材质参数与现有水下光学绑定，冠螺仍淡，刺参细节仍欠。G26 浅礁和 G34-B/C 正常控制保留。原鱼行为、全局生物美术与人工签收继续 OPEN。 [全量物种和对照](../handoff/TE-LIFE-ART-01_RESUME.md)
 - **OP-15 / OP-16 / 海草形态 / SEA-01-OCTO-RETURN** · 原生样本检出浅礁龟姿态变化及鱼中心相对于礁底的异常样本，分别待完整周期、鱼体包络、实际可见性诊断。海草及章鱼留项按原状态。正式近礁两窗达线且热态等价，残舱达线但 ON 出现 fair，显存常驻目标继续 PARTIAL。OP-25、历史抖动、原 G34-C FAIL、R01 PASS_SCOPED、猫许可 P0、六居民、成熟沉船、新海域和所有其他留项保留。 [实机与门禁](../handoff/evidence/life-art-01/index.json)
+
+- **OP-13 / OP-14 · LIFE-ART-01 独立 L2**。实机复核原贴图、浅礁与残舱。保留鲱鱼偏亮、冠螺泛白、刺参细节偏淡和海胆独立近景缺测。常驻 PARTIAL，工程 READY_TO_ADVANCE_RECOMMENDED。 [独立证据](../handoff/evidence/life-art-01/qa/REVIEW.md)

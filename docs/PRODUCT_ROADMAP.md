@@ -130,3 +130,5 @@ G34-C R01 开发 `READY_FOR_REVIEW`，工程 `READY_FOR_REVIEW`，独立 L3 `NOT
 G34-C R01 独立 L3 定向复验通过受测范围。存档安全、J 模态、两段陆路和交易均获实证，完整开发链与原正式性能窗按版本差继承。工程仅建议 READY_TO_ADVANCE，产品和生产 HOLD，等待总控外审。 [独立复验](../handoff/evidence/g34c/r01/independent/REVIEW.md)
 
 ENV-ART-01-R01 独立 L2 通过受测工程范围。样板 A 美术与常驻内存保持 PARTIAL，OP-17 OPEN，产品和生产 HOLD，待总控与 Lance 裁决。 [独立交接](../handoff/TE-ENV-ART-01-R01_RESUME.md)
+
+LIFE-ART-01 独立 L2 PARTIAL，工程 READY_TO_ADVANCE_RECOMMENDED，产品和生产 HOLD。存档、安全上浮、原生游离和双水域短窗及热态各自裁决。 [独立交接](../handoff/evidence/life-art-01/qa/REVIEW.md)

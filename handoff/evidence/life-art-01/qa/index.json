@@ -1,0 +1,1242 @@
+{
+  "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "runs": {
+    "bindings-final-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "bindings-final-off-run.json.gz",
+          "sha256": "7ac01f8db1ba177e996ad34af8901a6a2ff207768314595ef12ac4cc9d7cef42",
+          "bytes": 63254,
+          "originalSha256": "1c69a6fb416fac82b9b95f6a8808f2afb39f1cb1eb29beda4cc9ad9b0eb2fe79"
+        },
+        "host.json": {
+          "file": "bindings-final-off-host.json.gz",
+          "sha256": "5ad65333f62465ded34b898d07efcf5d98ad70771bba8b0b39d15d3073cb1744",
+          "bytes": 931,
+          "originalSha256": "ea2d75318d9c11f36462c7878853929f336d3158733d1d5d6fad12a83b976190"
+        },
+        "supervisor.json": {
+          "file": "bindings-final-off-supervisor.json.gz",
+          "sha256": "5759b7196db60797d93a41d225bb1acbb89c09b3b77b48aea514f4445a55ca77",
+          "bytes": 117,
+          "originalSha256": "391d87754b2197589e6137d5cb47d1fba2925257b2cead654a1bce86fedf8232"
+        },
+        "console.txt": {
+          "file": "bindings-final-off-console.txt.gz",
+          "sha256": "64514ca6c95be1e28fc444e9b251ff3b2f4611f4687c0e5f1987beee18b09afc",
+          "bytes": 6499,
+          "originalSha256": "db955b70f7d015bc76310800b3c861b99bfb03f8c50db5feb638f1d08e53e704"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "sixHerring": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:53:35 2026",
+      "manifestErrors": []
+    },
+    "bindings-matched-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "bindings-matched-on-run.json.gz",
+          "sha256": "7e4bde922ba45f50712b04c1e92764360ea714ade3dc4c9e236ecd627d61f6ba",
+          "bytes": 63696,
+          "originalSha256": "064981b4a42f61dd417980a35516636d3fd8f707704373b79acbfd4860b874ae"
+        },
+        "host.json": {
+          "file": "bindings-matched-on-host.json.gz",
+          "sha256": "34c11b4f0a576be58195cd1c9e18e4b89d7831992f3c3072eb89bb14b673bab6",
+          "bytes": 936,
+          "originalSha256": "1389242d353dd1fd338b1f8682c5506715dbe4852dafbb0c7fe85ce180d033e9"
+        },
+        "supervisor.json": {
+          "file": "bindings-matched-on-supervisor.json.gz",
+          "sha256": "2aecdab90a8e58ef39284a72b2df5344a7ae769027e02f95f87e080b0faf5b1f",
+          "bytes": 116,
+          "originalSha256": "ead590c2152746d5c2f7a8ae42c111d00ebed86db3ebeb6723415143c36ac5ed"
+        },
+        "console.txt": {
+          "file": "bindings-matched-on-console.txt.gz",
+          "sha256": "bd2dd20e3f3d21389e0fc4ba33784edcd89893731d0cc4b59350ffcdf40df639",
+          "bytes": 6499,
+          "originalSha256": "4a48f8bb084adec2f59c002cac1bced026f15e9d7395f994ea3429be925f62fd"
+        }
+      },
+      "exitProvenance": "Outer helper hit an unbound variable while saving its exit marker after the live script file was edited. Exit marker reconstructed from the original strict supervisor gameExit=0, stop=null.",
+      "stop": "",
+      "checks": {
+        "sixHerring": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:57:59 2026",
+      "manifestErrors": []
+    },
+    "bindings-off": {
+      "exit": 1,
+      "files": {
+        "host.json": {
+          "file": "bindings-off-host.json.gz",
+          "sha256": "053ed244d658c41aba53bfa1d5b0a3d0192b316fc4408e2707393c9132626648",
+          "bytes": 625,
+          "originalSha256": "eef90f44ccb74bda2919b9efdbd4d7cb1edd3b24e576396814b8a4fd2f88fef1"
+        },
+        "supervisor.json": {
+          "file": "bindings-off-supervisor.json.gz",
+          "sha256": "34faf25f420dcbbb6027f641bfbb6b26c2e96f4e4653383fccd284c190a654b8",
+          "bytes": 116,
+          "originalSha256": "dc6edc996acf542ecacbd2505751445ba4dba50b61e5f963d110b7b2e95c4899"
+        },
+        "console.txt": {
+          "file": "bindings-off-console.txt.gz",
+          "sha256": "c05dd19ba99ac1c909f2eb10826f2103a9d1eb0b327d8d8f5b0c63c7682098ed",
+          "bytes": 342,
+          "originalSha256": "c5e7ff8cce3860cbfaf861edc44b1a56eb52324a4dd8379328f2635462c69159"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": "Tue Dec 15 18:50:01 2026",
+      "manifestErrors": []
+    },
+    "catch-final": {
+      "exit": 1,
+      "files": {
+        "run.json": {
+          "file": "catch-final-run.json.gz",
+          "sha256": "32d008a86a045ce456941af7f736ebad003c7add6efb67012d432c7b6765116a",
+          "bytes": 3065,
+          "originalSha256": "a84feef3a080ac63fa35ab6fee0603316c746f19caa5a3cf0c0eaf57a59677ee"
+        },
+        "host.json": {
+          "file": "catch-final-host.json.gz",
+          "sha256": "f8bc9c7497454cb6e7cf7aa509452e7839ef30746a8a2e532a3df9b25ac5ba08",
+          "bytes": 945,
+          "originalSha256": "bc8f84124ad47c1341ff2c343ad51a7db5ffbeb9ab71b1b5a3d13c326cb229c6"
+        },
+        "supervisor.json": {
+          "file": "catch-final-supervisor.json.gz",
+          "sha256": "42a6a5371491c8cb3a8d1fada4ecab7a0fc199684d19ba59773a00205d04399b",
+          "bytes": 116,
+          "originalSha256": "5f9b0dee4004f64a56d22a8269cdddda1f477e5ab1e719ec9cd3a83c090cbfe0"
+        },
+        "console.txt": {
+          "file": "catch-final-console.txt.gz",
+          "sha256": "983631d11c1083e4826ab8f4709c985b1a0a39247b80deb619e09db1b5ff9166",
+          "bytes": 6499,
+          "originalSha256": "714710dfd78776cf661839fc0298e17ab75c1be82be9476f72239023cb2745c4"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "liveRotation": true,
+        "liveSaveState": false,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDive": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeY": true,
+        "observedButterfly": false
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:52:12 2026",
+      "manifestErrors": []
+    },
+    "catch-observation": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "catch-observation-run.json.gz",
+          "sha256": "4a4225f2a63bb5dccf91e92f2d75b58f6716dd7b1b0927201a8a1869bd11a232",
+          "bytes": 4126,
+          "originalSha256": "8133bef7d23640de76af2a1420add37621bb9d49db3c5dad6c9793f68771adb2"
+        },
+        "host.json": {
+          "file": "catch-observation-host.json.gz",
+          "sha256": "c4a4002439377a67da44188189db7e798d2bcf7e618ac475ba5da53f6ab109e0",
+          "bytes": 986,
+          "originalSha256": "1535a80b55c0824bb1dc0c8624a49db6bdbf1cf174b32c8d4c110d8aaecda08d"
+        },
+        "supervisor.json": {
+          "file": "catch-observation-supervisor.json.gz",
+          "sha256": "78abadee091f237defe1463ae9b6feb2e3fb969eee665bfe9e272fd0ba8e283d",
+          "bytes": 112,
+          "originalSha256": "be60409b70e8479ef7f6bf58b7c74fd95afcc1b41a8866794edc094593b56d7a"
+        },
+        "console.txt": {
+          "file": "catch-observation-console.txt.gz",
+          "sha256": "49c73f2d4ab7d7c355beb5038d3f4cb5a5fcbe4534ee3511949948c7eb84cdd1",
+          "bytes": 6499,
+          "originalSha256": "3a1cae5857ea58e9f99231d425c0bbd25075e61c8f8d92c96da3d27c074ee187"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "liveRotation": true,
+        "liveSaveState": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDive": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeY": true,
+        "observedButterfly": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:57:27 2026",
+      "manifestErrors": []
+    },
+    "catch-on": {
+      "exit": 1,
+      "files": {
+        "host.json": {
+          "file": "catch-on-host.json.gz",
+          "sha256": "6ceacb263f8bc8ea365e01884acef5c244f6da59a59cc22a130316f2753f511a",
+          "bytes": 640,
+          "originalSha256": "bef480a326dcfd3c0f8f8332279ead9b0bf523e1580fa2fd58c66ecfe2f98cfb"
+        },
+        "supervisor.json": {
+          "file": "catch-on-supervisor.json.gz",
+          "sha256": "13c232ee22a45f4be96a4c0cd1f0d61571f1efb21e0d05dbc78d60de4e669eff",
+          "bytes": 116,
+          "originalSha256": "fb8f54e03f20b4a367edecd3dcfdba7745c87fe6efc60526987bd61d214d6cd8"
+        },
+        "console.txt": {
+          "file": "catch-on-console.txt.gz",
+          "sha256": "c05dd19ba99ac1c909f2eb10826f2103a9d1eb0b327d8d8f5b0c63c7682098ed",
+          "bytes": 342,
+          "originalSha256": "c5e7ff8cce3860cbfaf861edc44b1a56eb52324a4dd8379328f2635462c69159"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": "Tue Dec 15 18:49:53 2026",
+      "manifestErrors": []
+    },
+    "cold-off": {
+      "exit": 1,
+      "files": {
+        "host.json": {
+          "file": "cold-off-host.json.gz",
+          "sha256": "d3eb0077da76c4954c3806bbde8611787f82755ecb944d7a2fc066801e1a62b6",
+          "bytes": 620,
+          "originalSha256": "479ddb7208a695bab8a07c2b9536c94951438df12541fbbc567df644a0a1cb18"
+        },
+        "supervisor.json": {
+          "file": "cold-off-supervisor.json.gz",
+          "sha256": "866df406fba87bae4adfb6bfe6cda9135bfa6f42339a7fd007ef75df51df8988",
+          "bytes": 117,
+          "originalSha256": "283980e0b46ea87f30e0f5fcf6663a3812849ee7309ea874c9ce9a6985f13585"
+        },
+        "console.txt": {
+          "file": "cold-off-console.txt.gz",
+          "sha256": "c05dd19ba99ac1c909f2eb10826f2103a9d1eb0b327d8d8f5b0c63c7682098ed",
+          "bytes": 342,
+          "originalSha256": "c5e7ff8cce3860cbfaf861edc44b1a56eb52324a4dd8379328f2635462c69159"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": "Tue Dec 15 18:49:58 2026",
+      "manifestErrors": []
+    },
+    "cold-on": {
+      "exit": 1,
+      "files": {
+        "host.json": {
+          "file": "cold-on-host.json.gz",
+          "sha256": "c723d1ed4014d2126198d5e3cc104aa3d724c5dc930d4ae9fb5ce7fbd4619c29",
+          "bytes": 637,
+          "originalSha256": "66a25b374dc597aff3855c1074388d4acaff44ede864b149c3d5ab48c135a626"
+        },
+        "supervisor.json": {
+          "file": "cold-on-supervisor.json.gz",
+          "sha256": "6c8bf24a24e1a43682a90c07638398da46f8a9fb9dc574761107a202e0cc48b9",
+          "bytes": 116,
+          "originalSha256": "79ed9a7a33d4996b2ff7966204563bcc2d316432d54c8a52d10904ca077e9ba0"
+        },
+        "console.txt": {
+          "file": "cold-on-console.txt.gz",
+          "sha256": "c05dd19ba99ac1c909f2eb10826f2103a9d1eb0b327d8d8f5b0c63c7682098ed",
+          "bytes": 342,
+          "originalSha256": "c5e7ff8cce3860cbfaf861edc44b1a56eb52324a4dd8379328f2635462c69159"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": "Tue Dec 15 18:49:55 2026",
+      "manifestErrors": []
+    },
+    "fresh-c-off": {
+      "exit": 1,
+      "files": {
+        "console.txt": {
+          "file": "fresh-c-off-console.txt.gz",
+          "sha256": "44cd5cbc8efa40f5d186fa40ba7ede062a55299f4ad40c5932da2b9bf50a7a04",
+          "bytes": 254,
+          "originalSha256": "9e8d162eb9116a1bd97d6d99925198bdd828484f7b3db5f0327593ee974e8a35"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": null,
+      "manifestErrors": []
+    },
+    "fresh-c-on": {
+      "exit": 1,
+      "files": {
+        "console.txt": {
+          "file": "fresh-c-on-console.txt.gz",
+          "sha256": "44cd5cbc8efa40f5d186fa40ba7ede062a55299f4ad40c5932da2b9bf50a7a04",
+          "bytes": 254,
+          "originalSha256": "9e8d162eb9116a1bd97d6d99925198bdd828484f7b3db5f0327593ee974e8a35"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": null,
+      "checks": {},
+      "abortMarker": null,
+      "bindings": null,
+      "isolated": null,
+      "pidAgreement": false,
+      "birth": null,
+      "manifestErrors": []
+    },
+    "fresh-replay-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "fresh-replay-off-run.json.gz",
+          "sha256": "fd765bfd74724524a80e8eaaec05e1569bc19eb07dcbf2d3c2e1fd5d6dae556b",
+          "bytes": 2125,
+          "originalSha256": "d978a9e2e7aa90bc4b856d506ed858e79e5ea145009e5f4dd6d3d3969f9ab739"
+        },
+        "host.json": {
+          "file": "fresh-replay-off-host.json.gz",
+          "sha256": "402cbcee97d97c3b36426c2a5041111883ba5f0130a90007ab7171312b6d069b",
+          "bytes": 797,
+          "originalSha256": "36c0bd66750b78d1e18b26890e582132d6290126e867ec03f614d4e37c54b116"
+        },
+        "supervisor.json": {
+          "file": "fresh-replay-off-supervisor.json.gz",
+          "sha256": "6d3063a4d706cc164bcd15afbdfe6083431e8290fd9b5917aecf6944896fd205",
+          "bytes": 112,
+          "originalSha256": "fe952846296a840ecfc69f246614c3cea7e7d2dc806ce4262fa1870c2fa9c6a2"
+        },
+        "console.txt": {
+          "file": "fresh-replay-off-console.txt.gz",
+          "sha256": "bc6aa51832551ba6015a573344adbacbd22839c3441b4200694ac1470d904540",
+          "bytes": 6580,
+          "originalSha256": "2e36295447405a75655c9e45398571284d00a69546368d78dc36300561923474"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "isolatedSource": true,
+        "journalFocus": true,
+        "savePayload": true,
+        "secondF9Restored": true,
+        "stableBytes": true,
+        "surfaceInputMoved": true,
+        "surfaceRecovery": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 19:00:10 2026",
+      "manifestErrors": []
+    },
+    "fresh-replay-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "fresh-replay-on-run.json.gz",
+          "sha256": "510862ad122f630e8c972cf444181f13da09e46f616f33342f3ae060997d57b7",
+          "bytes": 2163,
+          "originalSha256": "2c5e4d0fb4e54569f47659b613475397b58637d74131dd1cf6731c59b3038bf0"
+        },
+        "host.json": {
+          "file": "fresh-replay-on-host.json.gz",
+          "sha256": "5007e8afa4c7923dd6c354811fb494777eebf3564e58cd086f6bd8c4d3808ada",
+          "bytes": 823,
+          "originalSha256": "c356cf1a2b8aa68f448453729f1c908a11ee41fd5ccd2e452665dcf938be1cef"
+        },
+        "supervisor.json": {
+          "file": "fresh-replay-on-supervisor.json.gz",
+          "sha256": "92e2bd466abb6c049bbb21787f0c63346337dee63cfd23f779d907775186522f",
+          "bytes": 112,
+          "originalSha256": "ab0ade82fc1db56901fa6f771ef374351727147f10459b7fd4dc0864acacfa2a"
+        },
+        "console.txt": {
+          "file": "fresh-replay-on-console.txt.gz",
+          "sha256": "43c5ca7229d9614c8c1051df03daad607dc3177b2ee53ea7c3b69448465f5995",
+          "bytes": 6580,
+          "originalSha256": "78629e8ae1726c52f806cbd9e3c59d2eb8de0e900ff5fbc8c2438d5de29b479d"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "isolatedSource": true,
+        "journalFocus": true,
+        "savePayload": true,
+        "secondF9Restored": true,
+        "stableBytes": true,
+        "surfaceInputMoved": true,
+        "surfaceRecovery": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:59:55 2026",
+      "manifestErrors": []
+    },
+    "legacy": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "legacy-run.json.gz",
+          "sha256": "10cc7b88d915f9770da66b649719c1884e113ffa5bb37c100bdb0bf0dd55a6b1",
+          "bytes": 31865,
+          "originalSha256": "9c2aee468ea4d7a599176d59a84d7bcb8ce39e0ee935bd9a2abf013bc7c8bf95"
+        },
+        "host.json": {
+          "file": "legacy-host.json.gz",
+          "sha256": "a14758cb092b43d395d62e4abb362265f52829c6344f6853e767f449537df531",
+          "bytes": 777,
+          "originalSha256": "7ddae4704e8876c5fd0ddb3211aa1274a3307e93219f25b7ccf5c79df591acee"
+        },
+        "supervisor.json": {
+          "file": "legacy-supervisor.json.gz",
+          "sha256": "44e30abf8f79a5783eaa2d7859c6f37c41b41bb63af3639d2333f313bbca0ff9",
+          "bytes": 117,
+          "originalSha256": "f9df780c221eb158d7e44c53e190f67ce71307e9c6210abddb90dab0a5674d91"
+        },
+        "console.txt": {
+          "file": "legacy-console.txt.gz",
+          "sha256": "db074d667486e239f057cce757e5d3a9ebfac3c2a14621cf46590e62ac19caf4",
+          "bytes": 6577,
+          "originalSha256": "4d06f0d73fd7dff0a6d4040b365419103a2a22cfd455655f7b8f227605bb5115"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "olderEntryUnchanged": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:46:49 2026",
+      "manifestErrors": []
+    },
+    "reef-controlled-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "reef-controlled-off-run.json.gz",
+          "sha256": "74299a03ed417d296a1d372920331a562d3ce974a1a888a0f0e2a56258d484cb",
+          "bytes": 20887,
+          "originalSha256": "f408f251401f47769067c70506130630f8a8b5b1b3ee51f6a15fa236caa36be1"
+        },
+        "host.json": {
+          "file": "reef-controlled-off-host.json.gz",
+          "sha256": "be92764f38c2aae1fff0c4ac3494672434aedaebcd323bd4cf033dc8ba9c7b99",
+          "bytes": 1170,
+          "originalSha256": "4cabb8dc82da039a06b23186b1f0dbed676dfd576b5c663787fac1ebe5f08cc7"
+        },
+        "supervisor.json": {
+          "file": "reef-controlled-off-supervisor.json.gz",
+          "sha256": "b7967c2c786eae07850cf088d8eddcb10952fda90bc41004247296cd56595b91",
+          "bytes": 117,
+          "originalSha256": "7110b784766d74789e4587a06c305bdca75470183b09b85745f9eb99ec702d88"
+        },
+        "console.txt": {
+          "file": "reef-controlled-off-console.txt.gz",
+          "sha256": "8ea85c795f575e01d9762b650adc31ecac6747b0a2743b384deb780998e5a0d7",
+          "bytes": 6580,
+          "originalSha256": "7fe69f43648a330b35501315f2c61c66101794e941f5d414af3ebddac0f75ad8"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "affectedVisible": true,
+        "controlSpeciesVisible": true,
+        "enteredSpecimenArea": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:56:37 2026",
+      "manifestErrors": []
+    },
+    "reef-controlled-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "reef-controlled-on-run.json.gz",
+          "sha256": "b9c010379c6ae8b1b31d5d2dbc2fa00abae91a9f78f6532f63a185253f30f66a",
+          "bytes": 20866,
+          "originalSha256": "fdaa2d94ddf4d57d0e74a3130ef16a4af64bb60eee9cb659ea11c91e22011560"
+        },
+        "host.json": {
+          "file": "reef-controlled-on-host.json.gz",
+          "sha256": "8460222442bfcb4c39a63bb97b65dc293427ad7b3f01052eaba4d63af25bac25",
+          "bytes": 1155,
+          "originalSha256": "0d8f2382284f68eb1ffb893e3203fe386b951d5de3db003cc4056bca4f4175d9"
+        },
+        "supervisor.json": {
+          "file": "reef-controlled-on-supervisor.json.gz",
+          "sha256": "f81e84947bac705d571caddf350d5cb8fd01ad2a98ca912e98874beec6b73e70",
+          "bytes": 116,
+          "originalSha256": "479b7b27b368a6d7ec18cc0a3d9dd581bc2d3dc4cd79dc3783a9c20de2484d7a"
+        },
+        "console.txt": {
+          "file": "reef-controlled-on-console.txt.gz",
+          "sha256": "9cf03154181807526d7a04798bb3b023b4e24f6169470a137507a7255b647ba7",
+          "bytes": 6580,
+          "originalSha256": "a49ae4f2bfb92ffada02cabe5b2f5d4d368c2aa3fa6fa403a44a4b6031e085db"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "affectedVisible": true,
+        "controlSpeciesVisible": true,
+        "enteredSpecimenArea": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:54:53 2026",
+      "manifestErrors": []
+    },
+    "reef-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "reef-off-run.json.gz",
+          "sha256": "b4515db69b896893df75d7bd9e759673fc6ee7981376738e0637d462380ae1d1",
+          "bytes": 20764,
+          "originalSha256": "c0b1efecb89884cb45a49a3345bed2cdeebba787c6abb7b978effb1d487c187e"
+        },
+        "host.json": {
+          "file": "reef-off-host.json.gz",
+          "sha256": "31bfd46354515ba996dd5fbf108ba664161adbdd2fe261947abde28c3e9ae134",
+          "bytes": 1167,
+          "originalSha256": "ae6c8dad9f5e8aa703e9484c2fe91a44570bf35c78a185db694c6735fc855621"
+        },
+        "supervisor.json": {
+          "file": "reef-off-supervisor.json.gz",
+          "sha256": "8da5f167247951e92513f7a3681d3f7f3b6bd0fb0acbf44c79b9c7c4cc50fa68",
+          "bytes": 117,
+          "originalSha256": "e8a84873d2a6302126b6710f6d48409966952c410032a5e100e77d29aca0c5de"
+        },
+        "console.txt": {
+          "file": "reef-off-console.txt.gz",
+          "sha256": "65b2ac4c8e1b922b82b94365fce2a9773a3e077b4629eeb5900b0662d8769d00",
+          "bytes": 6580,
+          "originalSha256": "784cbb59585479addc8aaa701ad1d27f5700c42a683c4984e5ddbf7fc67201d7"
+        }
+      },
+      "exitProvenance": "Run wrapper exit marker was absent. Reconstructed from original strict supervisor gameExit=0 and stop=null.",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "affectedVisible": true,
+        "controlSpeciesVisible": true,
+        "enteredSpecimenArea": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:51:03 2026",
+      "manifestErrors": []
+    },
+    "reef-on": {
+      "exit": 1,
+      "files": {
+        "run.json": {
+          "file": "reef-on-run.json.gz",
+          "sha256": "cccde1280416487100a58796fb30931569063cb8241b05d17a36aa9a4fc45db3",
+          "bytes": 2425,
+          "originalSha256": "0748aa27d1646855eb0d8915171cb9119c6ddf2af6ad9e7a70ea53dad797db30"
+        },
+        "host.json": {
+          "file": "reef-on-host.json.gz",
+          "sha256": "c244000d8fb1b04e4c383a21eefb050b16e08e91e4f2afe70a58fe6da3e50d9a",
+          "bytes": 866,
+          "originalSha256": "e31734ecc005ec2cd0ef0ef7ff616237dabf768cc1c8ecbaa1fcd743ba28f92e"
+        },
+        "supervisor.json": {
+          "file": "reef-on-supervisor.json.gz",
+          "sha256": "d5be58128b67ce394acf0a7563329d87be99d0f99ae36f3b8299be633bfc85cc",
+          "bytes": 116,
+          "originalSha256": "286dded62769b5dbfe89ec105aa3a1f489118db809314d9aa533e4f32adc3cc9"
+        },
+        "console.txt": {
+          "file": "reef-on-console.txt.gz",
+          "sha256": "d49b242c6719a70b44af76a43bf5f395778e20a433775b5e47d400b62a670575",
+          "bytes": 6580,
+          "originalSha256": "111a7585a8528da11e63d8ac82dad3bf2f2e1b0f6e5fa023bcd4d97b0bbd1e55"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "enteredSpecimenArea": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": false
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:51:52 2026",
+      "manifestErrors": []
+    },
+    "restore-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "restore-off-run.json.gz",
+          "sha256": "61db9db01b3137b346cfe047d0affc9f19a4042b540efe14dec8e96fc0dae910",
+          "bytes": 2132,
+          "originalSha256": "70a8eb1fd0139696dc14e258a5b94cd1472ed39c0a9aae989e8833b8e8a565a1"
+        },
+        "host.json": {
+          "file": "restore-off-host.json.gz",
+          "sha256": "3a118f6ace1a7834a05839e25237dfbbb257d4284c1924af4015f964f1c74c5c",
+          "bytes": 770,
+          "originalSha256": "5856bacd868bdeaddadb9925673e0e5327d47ccddbf9d1577851251c364a7ddc"
+        },
+        "supervisor.json": {
+          "file": "restore-off-supervisor.json.gz",
+          "sha256": "a1df28e3d120e200891013b75ab320be2c53c97652618bc419ac8b9b2c1eda20",
+          "bytes": 112,
+          "originalSha256": "36e4fe07470e10c84f4a872bdee263903ec7b17fd830562ad725015d93f25ac7"
+        },
+        "console.txt": {
+          "file": "restore-off-console.txt.gz",
+          "sha256": "3b35a9b30264f9f4b9b37e87ab569a27da61ca33b6b5a5530962c87476f0f3fe",
+          "bytes": 6580,
+          "originalSha256": "f7b9b73b14aa216d2842b8f9131206c68496c24e43497b7c1de1e0cd21b70c4b"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "isolatedSource": true,
+        "journalFocus": true,
+        "savePayload": true,
+        "secondF9Restored": true,
+        "stableBytes": true,
+        "surfaceInputMoved": true,
+        "surfaceRecovery": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:53:19 2026",
+      "manifestErrors": []
+    },
+    "restore-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "restore-on-run.json.gz",
+          "sha256": "a1a6ea7b9c4fbddaf29416b1d2244cd5ed69b799e193b832919ccff5d5500819",
+          "bytes": 4060,
+          "originalSha256": "188471984f1823c9b06ef2cd1789a28c06a8638e8ae984aaed00c240689acb71"
+        },
+        "host.json": {
+          "file": "restore-on-host.json.gz",
+          "sha256": "8cb0540d71a05a2be5c990bca4ed11e4b3e4856ee873db6a31718c7c6edfe259",
+          "bytes": 1052,
+          "originalSha256": "5c78425bea63a9587b1f03d9ab2fb1d21662738793e0abca638296bb9573021f"
+        },
+        "supervisor.json": {
+          "file": "restore-on-supervisor.json.gz",
+          "sha256": "b6bbf93f22f4845e10364219e992f5289198e8e1724f444fc62f7c58e191258d",
+          "bytes": 118,
+          "originalSha256": "517ecfb12f276982decf9414785e26ec1144beeb6b175949eaba70169775086a"
+        },
+        "console.txt": {
+          "file": "restore-on-console.txt.gz",
+          "sha256": "5bb351ad204c6b1444f2a887b99f5b47ebf1c83df7da43382d61cf536128e314",
+          "bytes": 6580,
+          "originalSha256": "5dbafcf02ade7ac86fd41ad13f3215f2bfefad43144b5469bdef57f508c32df8"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "isolatedSource": true,
+        "journalFocus": true,
+        "nativeDepartureReturn": true,
+        "nativeSurface": true,
+        "rediveInput": true,
+        "savePayload": true,
+        "secondF9Restored": true,
+        "stableBytes": true,
+        "surfaceInputMoved": true,
+        "surfaceRecovery": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:52:41 2026",
+      "manifestErrors": []
+    },
+    "survey-off": {
+      "exit": 3,
+      "files": {
+        "run.json": {
+          "file": "survey-off-run.json.gz",
+          "sha256": "3e535a25a545e2295f1373317fbd0004daec934b4de49aeeb3377e8a764e70ef",
+          "bytes": 55048,
+          "originalSha256": "b897611b7c27922fbda08e4be302ce7d1c5216a19f4da1057f4e8eced94d7124"
+        },
+        "host.json": {
+          "file": "survey-off-host.json.gz",
+          "sha256": "ffd8df274712944676c635c8b663d3787161601b8f0d860b290579479f739552",
+          "bytes": 2495,
+          "originalSha256": "ba0e0fbfed2b42bf6c0ed38f057a1f5f693391e24ea96381308d8223037d1d6c"
+        },
+        "supervisor.json": {
+          "file": "survey-off-supervisor.json.gz",
+          "sha256": "ad2eb975f1dafafde761f9b5f4bbf785ecedbe5ce6d344c847838e1dc8a075f4",
+          "bytes": 130,
+          "originalSha256": "32b284ba921719f78b11f9a2c02e67f0eb5dab340f74bc15a39be3b4c2224168"
+        },
+        "console.txt": {
+          "file": "survey-off-console.txt.gz",
+          "sha256": "1ae2112e951bd6cfa58d41e930d852ecdb297e35e93b263288caf33d32cd92c0",
+          "bytes": 6597,
+          "originalSha256": "b076cc86411374e181989caa99c709731b6cb75359c5da9d9e870de8ef4f1160"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "WATCHDOG_TIMEOUT",
+      "checks": {},
+      "abortMarker": "WATCHDOG_TIMEOUT",
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:42:40 2026",
+      "manifestErrors": []
+    },
+    "survey-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "survey-on-run.json.gz",
+          "sha256": "eb97da73824b40ce7a6fcd1a9e3227c468dcbdc161e53389547ce9f05195532b",
+          "bytes": 188534,
+          "originalSha256": "7c7f1ed3b9cbed6b14fbbdd943ddeba0c8b20f09b28c3fbf4d295ddad7f3e209"
+        },
+        "host.json": {
+          "file": "survey-on-host.json.gz",
+          "sha256": "b4671e4353940249afc79af88af6105bc6ead77fd9b5ef29e6a387224abe8538",
+          "bytes": 1011,
+          "originalSha256": "5abe5bd78ccd407dc3c7ea1d1f5c73d641ff02be818b6be4dd83528ff5e4d9a9"
+        },
+        "supervisor.json": {
+          "file": "survey-on-supervisor.json.gz",
+          "sha256": "a9cf5c8d569d2b2cf1e930b4b25262108e76a8be88ccaf3978c5f2d642f4c5d8",
+          "bytes": 111,
+          "originalSha256": "ca0871a7971ea38b5230eb07bf1b698b1b6dc5e1c33e9a76e78dd69611882938"
+        },
+        "console.txt": {
+          "file": "survey-on-console.txt.gz",
+          "sha256": "0f74230515c9eff720349bc7ffbdbe3000dc88c01d5568b2b0b71cff0a8ce818",
+          "bytes": 6498,
+          "originalSha256": "c90eb5616a2219302d2b50d964e12cd31f397d622f5d0709f25a36b3989ac5b5"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "sixHerring": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:46:13 2026",
+      "manifestErrors": []
+    },
+    "wreck-matched-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "wreck-matched-off-run.json.gz",
+          "sha256": "c8b4ab8df44a3f20de159e29ac9deec9daa56f488ee3964bf98c3fd2f7eb223f",
+          "bytes": 18253,
+          "originalSha256": "d2f354c9108a78d4e83e79558e5397b96b459fa24fef512e742c375d6b801ca6"
+        },
+        "host.json": {
+          "file": "wreck-matched-off-host.json.gz",
+          "sha256": "b90144b60de2d414891891cff097ab886d4a37d5b34287b60f3adc61fdb619d3",
+          "bytes": 1259,
+          "originalSha256": "eda0cc5e6aa342e4ef754af0fb1da2d22ae16be18efc3b030f86e06dfc11190a"
+        },
+        "supervisor.json": {
+          "file": "wreck-matched-off-supervisor.json.gz",
+          "sha256": "75747b92b123a6bb4d76a06aa05921987bcb784ea9579b62b58fbeb2eea740d6",
+          "bytes": 112,
+          "originalSha256": "84adea3f30e02736eaa60f46f6d066590c620e2239c906c8aea3d7e75e84174e"
+        },
+        "console.txt": {
+          "file": "wreck-matched-off-console.txt.gz",
+          "sha256": "5a9223b65a4046282f451630f601f23d7a5494e5c447293fa62fc33eb7cb7630",
+          "bytes": 6577,
+          "originalSha256": "ed1c850d913c8024edee3df16e58adadd1e7246c812cfccd0bf5d59cfacd6458"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "originalWreckEntry": true,
+        "torchOn": true
+      },
+      "abortMarker": null,
+      "bindings": {},
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:50:03 2026",
+      "manifestErrors": []
+    },
+    "wreck-off": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "wreck-off-run.json.gz",
+          "sha256": "92df0594697d9b5eccb5d119c0635491a9e0d83912c813b38ec9c0906977d5de",
+          "bytes": 18998,
+          "originalSha256": "7c8fa7c7e3e03c39bdd677d9d9320ce4edd244131ba32e1f3b30f6da38b77676"
+        },
+        "host.json": {
+          "file": "wreck-off-host.json.gz",
+          "sha256": "1bb3087f772c35aa8b2401b15914b178b264eb5ed991582f5ca5649bbf970cf7",
+          "bytes": 1325,
+          "originalSha256": "d29c3d50d36d83f3eeb28fb4275e148c6e93b157bcc8cd317ccab50b9166fc74"
+        },
+        "supervisor.json": {
+          "file": "wreck-off-supervisor.json.gz",
+          "sha256": "e2efbb412ff87580d18a3a03042f3b06ab4f44b2d4e365f966821696df7dc3a8",
+          "bytes": 117,
+          "originalSha256": "b782e5b93cecbcf8a35cc90e2864be0c924e4f75b2b588916ae1ec0f8a6e6642"
+        },
+        "console.txt": {
+          "file": "wreck-off-console.txt.gz",
+          "sha256": "bfdfe66c6897d571fda54670ef6bd701a88fb0c9da2b4e9094105e432ce49870",
+          "bytes": 6577,
+          "originalSha256": "ec7c564ec4ad3a6dd92b7b2b5141246a27bec74205a3d07a1acaa124bd44da0e"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "oldHarvest": true,
+        "originalWreckEntry": true,
+        "torchOn": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:47:02 2026",
+      "manifestErrors": []
+    },
+    "wreck-on": {
+      "exit": 0,
+      "files": {
+        "run.json": {
+          "file": "wreck-on-run.json.gz",
+          "sha256": "6f8260b4e0dcfb74342ecc791221e32fc4a795fa6d513b1cbb7bdbca56bd598c",
+          "bytes": 18898,
+          "originalSha256": "80c4f8f07ed29673d021ce6fa0c6b83b0cec9a9c4d0ef60fea76f69c5d4b0f6d"
+        },
+        "host.json": {
+          "file": "wreck-on-host.json.gz",
+          "sha256": "3fedc9c1baf3e8fdc019930574593c71fbc4a1f287078665507caf6942e7e631",
+          "bytes": 1337,
+          "originalSha256": "88927747f58b54fdb43ffa7da4cf4905148ebea5e78d713e90f8f130289fc57f"
+        },
+        "supervisor.json": {
+          "file": "wreck-on-supervisor.json.gz",
+          "sha256": "76cc2b3259441ce1234b2df768e598c4db15383e31f397fc5fce472a55a4ec16",
+          "bytes": 117,
+          "originalSha256": "f0c678ebea7fe8507fe1deee431b1dd3a916476654e6d4d6fb0429beb79c5d22"
+        },
+        "console.txt": {
+          "file": "wreck-on-console.txt.gz",
+          "sha256": "564ab00ea3ee19c2fc9da1f367ab0ecec995b31275093cad44996f4ea741542d",
+          "bytes": 6577,
+          "originalSha256": "bc7322210a7ea251489fb37eb88ce918600cc7d5582417914cef678f640ba4c7"
+        }
+      },
+      "exitProvenance": "run wrapper",
+      "stop": "",
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "oldHarvest": true,
+        "originalWreckEntry": true,
+        "torchOn": true
+      },
+      "abortMarker": null,
+      "bindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "isolated": true,
+      "pidAgreement": true,
+      "birth": "Tue Dec 15 18:48:07 2026",
+      "manifestErrors": []
+    }
+  },
+  "images": {
+    "bindings-final-off-herring-near.jpg": {
+      "file": "bindings-final-off-herring-near.jpg",
+      "sha256": "4d815f5a8b0eb040308948d42a00e8222927e06eb72b118fe218ce426cdbcd35",
+      "bytes": 527165
+    },
+    "bindings-final-off-herring-mid.jpg": {
+      "file": "bindings-final-off-herring-mid.jpg",
+      "sha256": "4a70fdded3c5d13764fa331346d3ffba971c097d8597f47ba45dbe8ed5f7927b",
+      "bytes": 563963
+    },
+    "bindings-final-off-wreck-star.jpg": {
+      "file": "bindings-final-off-wreck-star.jpg",
+      "sha256": "ce77d66fc659120808deb2379750afcf4c0d15f29163fe11172cb8185163f6bb",
+      "bytes": 424986
+    },
+    "bindings-final-off-conch.jpg": {
+      "file": "bindings-final-off-conch.jpg",
+      "sha256": "0c632016e1b969e78fbbf944ebecdb5b59cafd25e6d849920d863a41cc312ade",
+      "bytes": 473859
+    },
+    "bindings-final-off-cucumber.jpg": {
+      "file": "bindings-final-off-cucumber.jpg",
+      "sha256": "91ee4db6d367aa280915b079ea58481f9b749d5d244ce4f139c0fba0a1d65a5a",
+      "bytes": 504749
+    },
+    "bindings-matched-on-herring-near.jpg": {
+      "file": "bindings-matched-on-herring-near.jpg",
+      "sha256": "d68520fbae0dcd10050d3c46b91b6080db504cd7bd0b313de90a074f022fe4a8",
+      "bytes": 532573
+    },
+    "bindings-matched-on-herring-mid.jpg": {
+      "file": "bindings-matched-on-herring-mid.jpg",
+      "sha256": "fbbc21251f65fc14d50025fa05a6cfa1527d596cc5d7e0dd520b7e0672351582",
+      "bytes": 569208
+    },
+    "bindings-matched-on-wreck-star.jpg": {
+      "file": "bindings-matched-on-wreck-star.jpg",
+      "sha256": "838eeb6eec92ce67cf279f2a1b24473eed9e261f6dcc8641712a7c4ce2f68508",
+      "bytes": 424800
+    },
+    "bindings-matched-on-conch.jpg": {
+      "file": "bindings-matched-on-conch.jpg",
+      "sha256": "48f54e04518853bdcbe8c202676c086d9ee806099a8e871b09cc833167c9f9a1",
+      "bytes": 472403
+    },
+    "bindings-matched-on-cucumber.jpg": {
+      "file": "bindings-matched-on-cucumber.jpg",
+      "sha256": "660a83218c56ad417ffb6b870190b40af38c8deec1d357422a09fc711f021c93",
+      "bytes": 506493
+    },
+    "catch-final-reef-native-butterfly.jpg": {
+      "file": "catch-final-reef-native-butterfly.jpg",
+      "sha256": "8b74c99735a5dbd7b240b2c973dfa82e1b3ccfb58ddf8e7b9fbcd7148d00eda3",
+      "bytes": 536710
+    },
+    "catch-final-reef-native-journal.jpg": {
+      "file": "catch-final-reef-native-journal.jpg",
+      "sha256": "ab637e6425ef795efa90ee08d52ff6310f2ebe629fa6064369789e37bca9ff9f",
+      "bytes": 407456
+    },
+    "catch-observation-reef-native-butterfly.jpg": {
+      "file": "catch-observation-reef-native-butterfly.jpg",
+      "sha256": "382b5329a378eac1040d96c0a10229328a1cb798626814c74999dafbd59de7c8",
+      "bytes": 537594
+    },
+    "catch-observation-reef-native-journal.jpg": {
+      "file": "catch-observation-reef-native-journal.jpg",
+      "sha256": "a5f4739486b184534ba04ad4f5297dd21a00ee19e166db94c4cdafafc82e973d",
+      "bytes": 409459
+    },
+    "survey-on-herring-near.jpg": {
+      "file": "survey-on-herring-near.jpg",
+      "sha256": "28978d2678829edbb100dac6567d7d5e59d16b8e770c7c620d6fd796b0ebbd0e",
+      "bytes": 542361
+    },
+    "survey-on-herring-mid.jpg": {
+      "file": "survey-on-herring-mid.jpg",
+      "sha256": "7b793ad025b0ca7580d42d140fb9b7b6086f503c9a643695144f1cb6fafb1c27",
+      "bytes": 566636
+    },
+    "survey-on-wreck-star.jpg": {
+      "file": "survey-on-wreck-star.jpg",
+      "sha256": "68df32257270d28d2f60f22f92757d72ff7630f9b6a6e7be6dc1d9836a360bc6",
+      "bytes": 428124
+    },
+    "survey-on-conch.jpg": {
+      "file": "survey-on-conch.jpg",
+      "sha256": "e26e43d9ea80ae34b53cfa359452c29586f754e12ff34600ff6d324ba614cc8e",
+      "bytes": 470012
+    },
+    "survey-on-cucumber.jpg": {
+      "file": "survey-on-cucumber.jpg",
+      "sha256": "fe9a2080b329ddcf6a7657deb0169c666a93be0210917d8e6d66ae4683e17760",
+      "bytes": 505236
+    },
+    "survey-on-reef-up.jpg": {
+      "file": "survey-on-reef-up.jpg",
+      "sha256": "1c9455faedcece7955fc36921f6324ade385ad7e542c7d6f3311c22ea51e6089",
+      "bytes": 350136
+    },
+    "survey-on-reef-level.jpg": {
+      "file": "survey-on-reef-level.jpg",
+      "sha256": "d5bba98c9ce04118e8c9117ab54e8962ba09c7da5f849aad0e92bd38e7388ff7",
+      "bytes": 429284
+    },
+    "survey-on-reef-down.jpg": {
+      "file": "survey-on-reef-down.jpg",
+      "sha256": "00d4e1254df369c7c5663873d0777cf6fea18503f930cad4468843846088f445",
+      "bytes": 582839
+    },
+    "survey-on-reef-surface.jpg": {
+      "file": "survey-on-reef-surface.jpg",
+      "sha256": "832edbc5b51169d50b6ece6b7933d0d70c8537558f1c87839803a69b01f5e1ec",
+      "bytes": 346876
+    },
+    "survey-on-sand-star.jpg": {
+      "file": "survey-on-sand-star.jpg",
+      "sha256": "87dfa381846ff9866ed1d4472faa5b9db265d1ac365e7deeac0e77245e648a39",
+      "bytes": 451297
+    },
+    "survey-on-abalone.jpg": {
+      "file": "survey-on-abalone.jpg",
+      "sha256": "9a3d93b838e3c33303680c149dad79042bde64a3272dd49772adccabbbd8f9dd",
+      "bytes": 719508
+    },
+    "wreck-matched-off-wreck-native-headlamp.jpg": {
+      "file": "wreck-matched-off-wreck-native-headlamp.jpg",
+      "sha256": "0d0690ae7eb7c698decb27af03f242ddf934f7a1c1fed8d4f6f6ad6db8ad64d5",
+      "bytes": 476494
+    },
+    "wreck-on-wreck-native-headlamp.jpg": {
+      "file": "wreck-on-wreck-native-headlamp.jpg",
+      "sha256": "332bfdd6f37606f5a7e037d652b29d381bde4160023efadf4292baa66c0871fc",
+      "bytes": 482027
+    }
+  },
+  "dynamic": {
+    "file": "herring-native-compare.mp4",
+    "left": "bindings-final-off",
+    "right": "bindings-matched-on",
+    "fps": 10,
+    "sourceFrameCounts": [
+      33,
+      33
+    ]
+  },
+  "task": "TE-LIFE-ART-01",
+  "role": "independent L2 QA",
+  "developmentPublicSnapshot": "432f60affdf730e183ca6b42fcaa11dcb5558395",
+  "attachments": {
+    "REVIEW.md": {
+      "file": "REVIEW.md",
+      "sha256": "be35ac3636a6c6dc5d9d0af446c903718d803fa0cae494465bf2606895fbe8f3",
+      "bytes": 6740
+    },
+    "gates.json": {
+      "file": "gates.json",
+      "sha256": "592faf48d88ce6929cc3d173b519590b28c78417551a2fab055d4022f5b4ddb8",
+      "bytes": 1809
+    },
+    "performance.json": {
+      "file": "performance.json",
+      "sha256": "d58cf04c648141bc6cf34be839088e098790b403c530f9774878c123d99d7064",
+      "bytes": 6275
+    },
+    "production-proof.json": {
+      "file": "production-proof.json",
+      "sha256": "606ff5121558e039bcd29d3d1e350952fb702ca0281ab2fbdc0ff468f3d1d88f",
+      "bytes": 1301
+    },
+    "real-save-fingerprints.json": {
+      "file": "real-save-fingerprints.json",
+      "sha256": "25eaf72fe9afab0caccc82be8c5cf21a9158851d853957c5d1a5fe224cbe2fa6",
+      "bytes": 5437
+    },
+    "material-rollback.json": {
+      "file": "material-rollback.json",
+      "sha256": "fb876b55783811ce26f0af6017f891696bf9805fd1226850a8e0fefcb516647e",
+      "bytes": 52028
+    },
+    "resource-attribution.json": {
+      "file": "resource-attribution.json",
+      "sha256": "2a358cdf8cd8832b86fb042207df744ae9d5801aa8466e3b104966581509556d",
+      "bytes": 1298
+    },
+    "save-contracts.json": {
+      "file": "save-contracts.json",
+      "sha256": "3f126e0fa18d0425d3c2cac089621ecdafcbf36d8591d91e88ccd327d1c493ae",
+      "bytes": 27826
+    },
+    "herring-native-compare.mp4": {
+      "file": "herring-native-compare.mp4",
+      "sha256": "7b36adf95c2105dee6b4a7177ece82249dbb36e759edcfba99edc33a46e26aae",
+      "bytes": 586603
+    }
+  }
+}

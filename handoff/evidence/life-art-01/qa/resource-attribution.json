@@ -1,0 +1,65 @@
+{
+  "runs": [
+    "bindings-final-off",
+    "bindings-matched-on"
+  ],
+  "matchedScript": true,
+  "developmentObservations": {
+    "maxAdditionalDrawCalls": 5,
+    "renderedTrianglesDelta": 12,
+    "estimatedVramMiBDelta": 31.75
+  },
+  "samePhaseHost": {
+    "bindings-final-off": {
+      "thermal": [
+        "fair"
+      ],
+      "power": [
+        "AC_FULL"
+      ]
+    },
+    "bindings-matched-on": {
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "power": [
+        "AC_CHARGING"
+      ]
+    }
+  },
+  "independent": {
+    "peakDrawCallDelta": 1,
+    "view": "cucumber",
+    "triangleDeltaRange": [
+      0,
+      0
+    ],
+    "resourceCountDeltaRange": [
+      0,
+      0
+    ],
+    "nodeCountDeltaRange": [
+      -1,
+      2
+    ],
+    "estimatedVramMiBDeltaRange": [
+      -32.28125,
+      -32.1875
+    ]
+  },
+  "source": {
+    "cachedShaderMaterialTypes": 5,
+    "newGeometry": 0,
+    "newTextureFiles": 0,
+    "originalHoldColorSamplers": 3,
+    "existingReefColorSamplers": 2,
+    "existingConchNormalSampler": 1,
+    "sharedExistingFocusAtlas": true
+  },
+  "limits": [
+    "Renderer-wide draw/triangle/VRAM estimates include animated objects and passes",
+    "Process RSS does not measure GPU residency",
+    "No per-allocation trace or independent GPU timer"
+  ]
+}

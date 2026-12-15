@@ -1,0 +1,1570 @@
+{
+  "hold": {
+    "affected": [
+      {
+        "index": 47,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/pencil_urchin_cc0/PencilUrchin",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/urchin_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/urchin_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "pencil_urchin_cc0_PencilUrchin",
+          "source": "res://assets/reef/pencil_urchin_cc0.glb::ArrayMesh_sdx8b",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 31500,
+              "normal": 10601,
+              "tangent": 42404,
+              "uv": 10601,
+              "uvFirst": [
+                0.18168917298317,
+                0.0192111078649759
+              ],
+              "vertices": 10601
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 48,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@873/PencilUrchin",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/urchin_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/urchin_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "pencil_urchin_cc0_PencilUrchin",
+          "source": "res://assets/reef/pencil_urchin_cc0.glb::ArrayMesh_sdx8b",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 31500,
+              "normal": 10601,
+              "tangent": 42404,
+              "uv": 10601,
+              "uvFirst": [
+                0.18168917298317,
+                0.0192111078649759
+              ],
+              "vertices": 10601
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 49,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@874/PencilUrchin",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/urchin_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/urchin_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "pencil_urchin_cc0_PencilUrchin",
+          "source": "res://assets/reef/pencil_urchin_cc0.glb::ArrayMesh_sdx8b",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 31500,
+              "normal": 10601,
+              "tangent": 42404,
+              "uv": 10601,
+              "uvFirst": [
+                0.18168917298317,
+                0.0192111078649759
+              ],
+              "vertices": 10601
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 50,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@875/PencilUrchin",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/urchin_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/urchin_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "pencil_urchin_cc0_PencilUrchin",
+          "source": "res://assets/reef/pencil_urchin_cc0.glb::ArrayMesh_sdx8b",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 31500,
+              "normal": 10601,
+              "tangent": 42404,
+              "uv": 10601,
+              "uvFirst": [
+                0.18168917298317,
+                0.0192111078649759
+              ],
+              "vertices": 10601
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 51,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/sand_star_cc0/SandSeaStar",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/star_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/star_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "sand_star_cc0_SandSeaStar",
+          "source": "res://assets/reef/sand_star_cc0.glb::ArrayMesh_pdi7i",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 24468,
+              "normal": 8826,
+              "tangent": 35304,
+              "uv": 8826,
+              "uvFirst": [
+                0.64898145198822,
+                0.383413434028625
+              ],
+              "vertices": 8826
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 52,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@876/SandSeaStar",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/star_albedo_cc0.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {},
+        "originalG28Color": "res://assets/reef/star_albedo_cc0.webp",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 0,
+          "class": "ArrayMesh",
+          "name": "sand_star_cc0_SandSeaStar",
+          "source": "res://assets/reef/sand_star_cc0.glb::ArrayMesh_pdi7i",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 24468,
+              "normal": 8826,
+              "tangent": 35304,
+              "uv": 8826,
+              "uvFirst": [
+                0.64898145198822,
+                0.383413434028625
+              ],
+              "vertices": 8826
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 53,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/pacific-herring/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 54,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@877/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 55,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@878/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 56,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@879/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 57,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@880/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      },
+      {
+        "index": 58,
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@881/PacificHerring",
+        "meshSame": true,
+        "onVisibleTree": true,
+        "motionAnchorStable": true,
+        "textures": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              512,
+              512
+            ],
+            "source": "res://assets/reef/herring-color.jpg"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        },
+        "authoredAlbedo": {
+          "class": "CompressedTexture2D",
+          "size": [
+            512,
+            512
+          ],
+          "source": "res://assets/reef/herring-color.jpg"
+        },
+        "originalG28Color": "res://assets/reef/herring-color.jpg",
+        "restoredG28Albedo": true,
+        "sourceMesh": {
+          "blendShapes": 2,
+          "class": "ArrayMesh",
+          "name": "pacific-herring_PacificHerring",
+          "source": "res://assets/reef/pacific-herring.glb::ArrayMesh_i0nb4",
+          "surfaceArrays": [
+            {
+              "color": 0,
+              "indices": 3048,
+              "normal": 764,
+              "tangent": 3056,
+              "uv": 764,
+              "uvFirst": [
+                0.812744140625,
+                0.65966796875
+              ],
+              "vertices": 764
+            }
+          ]
+        },
+        "offMatchesHistorical": true
+      }
+    ],
+    "unchangedPropCandidates": [
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/AftHoldTimberStructure",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/MarinersChartChest/@MeshInstance3D@860",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/MarinersChartChest/@MeshInstance3D@861",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/MarinersChartChest/@MeshInstance3D@862",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/MarinersChartChest/@MeshInstance3D@863",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/VerdigrisStormLantern/@MeshInstance3D@864",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/VerdigrisStormLantern/@MeshInstance3D@865",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/CoiledMooringRope",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@866",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@867",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@868",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@869",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@870",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@871",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/BrokenHelmWheel/@MeshInstance3D@872",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/cp_0_23_0_16",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/cp_0_23_-0_16",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/cp_-0_23_0_16",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/cp_-0_23_-0_16",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/crate_bottom",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/crate_roll_1",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/crate_roll_2",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_b_0_07",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_b_0_17",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_b_0_27",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_f_0_07",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_f_0_17",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_f_0_27",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_l_0_07",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_l_0_17",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_l_0_27",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_r_0_07",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_r_0_17",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_wooden_crate/slat_r_0_27",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/cork_0_001",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/cork_1_001",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/cork_2_001",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/fill_0",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/fill_1",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/fill_2",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/jar_0",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/jar_1",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/grocery_jar_trio/jar_2",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/pitcher_1",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/bottle_0",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/WreckSunbeamShafts",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_light_shaft_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/WreckAcornBarnacles",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@895",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@896",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@897",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@898",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@899",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@900",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@901",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@902",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@903",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@904",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@905",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@906",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@907",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@908",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@909",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@910",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@911",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@912",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@913",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@914",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@915",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@916",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@917",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@918",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@919",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/@MeshInstance3D@920",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/A03BulkheadAndDeck",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/A03SiltDriftPort",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/A03SiltDriftStbd",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      },
+      {
+        "identity": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/A03WreckCurvedHold/A03SculptHelmWheel",
+        "matchingGeometryAndBinding": true,
+        "shader": "res://shaders/wreck_interior_timber_g28.gdshader"
+      }
+    ],
+    "witness12": true,
+    "witness77": true,
+    "fishMotionParametersSame": true
+  },
+  "nearReef": {
+    "conch": [
+      {
+        "position": [
+          38.5,
+          -2.975,
+          10.7
+        ],
+        "meshSame": true,
+        "albedoPreserved": true,
+        "normalPreserved": true,
+        "roughnessOff": 0.720000028610229,
+        "roughnessOn": "0.72000002861023",
+        "metallicOff": 0.0,
+        "metallicOn": "0.0",
+        "boundSamplers": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              2048,
+              2048
+            ],
+            "source": "res://assets/reef/conch-color.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          },
+          "normal_tex": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              1024
+            ],
+            "source": "res://assets/reef/conch-normal.jpg"
+          }
+        }
+      },
+      {
+        "position": [
+          69.0,
+          -25.035,
+          12.2
+        ],
+        "meshSame": true,
+        "albedoPreserved": true,
+        "normalPreserved": true,
+        "roughnessOff": 0.720000028610229,
+        "roughnessOn": "0.72000002861023",
+        "metallicOff": 0.0,
+        "metallicOn": "0.0",
+        "boundSamplers": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              2048,
+              2048
+            ],
+            "source": "res://assets/reef/conch-color.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          },
+          "normal_tex": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              1024
+            ],
+            "source": "res://assets/reef/conch-normal.jpg"
+          }
+        }
+      },
+      {
+        "position": [
+          57.5,
+          -25.675,
+          53.5
+        ],
+        "meshSame": true,
+        "albedoPreserved": true,
+        "normalPreserved": true,
+        "roughnessOff": 0.720000028610229,
+        "roughnessOn": "0.72000002861023",
+        "metallicOff": 0.0,
+        "metallicOn": "0.0",
+        "boundSamplers": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              2048,
+              2048
+            ],
+            "source": "res://assets/reef/conch-color.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          },
+          "normal_tex": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              1024
+            ],
+            "source": "res://assets/reef/conch-normal.jpg"
+          }
+        }
+      }
+    ],
+    "cucumber": [
+      {
+        "position": [
+          40.3,
+          -3.026,
+          8.3
+        ],
+        "meshSame": true,
+        "albedoPreserved": true,
+        "normalPreserved": true,
+        "roughnessOff": 0.779999971389771,
+        "roughnessOn": "0.77999997138977",
+        "metallicOff": 0.0,
+        "metallicOn": "0.0",
+        "boundSamplers": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              2048,
+              2048
+            ],
+            "source": "res://assets/reef/benthic-color.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        }
+      },
+      {
+        "position": [
+          74.5,
+          -25.325,
+          12.9
+        ],
+        "meshSame": true,
+        "albedoPreserved": true,
+        "normalPreserved": true,
+        "roughnessOff": 0.779999971389771,
+        "roughnessOn": "0.77999997138977",
+        "metallicOff": 0.0,
+        "metallicOn": "0.0",
+        "boundSamplers": {
+          "body_color": {
+            "class": "CompressedTexture2D",
+            "size": [
+              2048,
+              2048
+            ],
+            "source": "res://assets/reef/benthic-color.webp"
+          },
+          "focus_atlas": {
+            "class": "CompressedTexture2D",
+            "size": [
+              1024,
+              768
+            ],
+            "source": "res://assets/reef/wave-focus.webp"
+          }
+        }
+      }
+    ]
+  },
+  "nearReefControls": {
+    "g26": {
+      "offNodes": 43,
+      "onNodes": 43,
+      "nonTarget": 43,
+      "differences": []
+    },
+    "g34b": {
+      "offNodes": 7,
+      "onNodes": 7,
+      "nonTarget": 7,
+      "differences": []
+    },
+    "a02": {
+      "offNodes": 7,
+      "onNodes": 7,
+      "nonTarget": 7,
+      "differences": []
+    },
+    "forage": {
+      "offNodes": 24,
+      "onNodes": 24,
+      "nonTarget": 19,
+      "differences": []
+    }
+  },
+  "forageAnchorsSame": true,
+  "frameVaryingUniformsExcludedFromMaterialIdentity": [
+    "sim_time",
+    "solar_weight",
+    "sun_direction",
+    "tail_cycle",
+    "waterline"
+  ],
+  "legacyG34COff": {
+    "candidateBindings": {},
+    "checks": {
+      "olderEntryUnchanged": true
+    }
+  },
+  "viewDeltas": {
+    "conch": {
+      "cameraKeysMatch": true,
+      "metrics": {
+        "drawCalls": {
+          "offMin": 339,
+          "onMin": 341,
+          "offMedian": 347.5,
+          "onMedian": 349.0,
+          "offMax": 355,
+          "onMax": 356,
+          "peakDelta": 1
+        },
+        "triangles": {
+          "offMin": 1111400,
+          "onMin": 1113448,
+          "offMedian": 1115496.0,
+          "onMedian": 1117544.0,
+          "offMax": 1119592,
+          "onMax": 1119592,
+          "peakDelta": 0
+        },
+        "nodeCount": {
+          "offMin": 3895,
+          "onMin": 3897,
+          "offMedian": 3904.5,
+          "onMedian": 3906.5,
+          "offMax": 3914,
+          "onMax": 3916,
+          "peakDelta": 2
+        },
+        "resourceCount": {
+          "offMin": 2255,
+          "onMin": 2255,
+          "offMedian": 2255.0,
+          "onMedian": 2255.0,
+          "offMax": 2255,
+          "onMax": 2255,
+          "peakDelta": 0
+        },
+        "vramMiB": {
+          "offMin": 2981.75,
+          "onMin": 2949.5625,
+          "offMedian": 2982.140625,
+          "onMedian": 2950.015625,
+          "offMax": 2982.65625,
+          "onMax": 2950.46875,
+          "peakDelta": -32.1875
+        }
+      }
+    },
+    "cucumber": {
+      "cameraKeysMatch": true,
+      "metrics": {
+        "drawCalls": {
+          "offMin": 365,
+          "onMin": 364,
+          "offMedian": 373.5,
+          "onMedian": 374.0,
+          "offMax": 386,
+          "onMax": 387,
+          "peakDelta": 1
+        },
+        "triangles": {
+          "offMin": 1148328,
+          "onMin": 1148328,
+          "offMedian": 1152424.0,
+          "onMedian": 1152424.0,
+          "offMax": 1156520,
+          "onMax": 1156520,
+          "peakDelta": 0
+        },
+        "nodeCount": {
+          "offMin": 3984,
+          "onMin": 3984,
+          "offMedian": 3993.5,
+          "onMedian": 3993.5,
+          "offMax": 4003,
+          "onMax": 4003,
+          "peakDelta": 0
+        },
+        "resourceCount": {
+          "offMin": 2255,
+          "onMin": 2255,
+          "offMedian": 2255.0,
+          "onMedian": 2255.0,
+          "offMax": 2255,
+          "onMax": 2255,
+          "peakDelta": 0
+        },
+        "vramMiB": {
+          "offMin": 2985.25,
+          "onMin": 2953.0,
+          "offMedian": 2985.671875,
+          "onMedian": 2953.421875,
+          "offMax": 2986.21875,
+          "onMax": 2953.96875,
+          "peakDelta": -32.25
+        }
+      }
+    },
+    "herring-mid": {
+      "cameraKeysMatch": true,
+      "metrics": {
+        "drawCalls": {
+          "offMin": 431,
+          "onMin": 431,
+          "offMedian": 431.0,
+          "onMedian": 431.0,
+          "offMax": 431,
+          "onMax": 431,
+          "peakDelta": 0
+        },
+        "triangles": {
+          "offMin": 597782,
+          "onMin": 597782,
+          "offMedian": 597782.0,
+          "onMedian": 597782.0,
+          "offMax": 597782,
+          "onMax": 597782,
+          "peakDelta": 0
+        },
+        "nodeCount": {
+          "offMin": 4039,
+          "onMin": 4038,
+          "offMedian": 4039.0,
+          "onMedian": 4038.0,
+          "offMax": 4039,
+          "onMax": 4038,
+          "peakDelta": -1
+        },
+        "resourceCount": {
+          "offMin": 2255,
+          "onMin": 2255,
+          "offMedian": 2255.0,
+          "onMedian": 2255.0,
+          "offMax": 2255,
+          "onMax": 2255,
+          "peakDelta": 0
+        },
+        "vramMiB": {
+          "offMin": 2994.140625,
+          "onMin": 2961.859375,
+          "offMedian": 2994.140625,
+          "onMedian": 2961.859375,
+          "offMax": 2994.140625,
+          "onMax": 2961.859375,
+          "peakDelta": -32.28125
+        }
+      }
+    },
+    "herring-near": {
+      "cameraKeysMatch": true,
+      "metrics": {
+        "drawCalls": {
+          "offMin": 497,
+          "onMin": 497,
+          "offMedian": 500.0,
+          "onMedian": 500.0,
+          "offMax": 501,
+          "onMax": 501,
+          "peakDelta": 0
+        },
+        "triangles": {
+          "offMin": 687526,
+          "onMin": 689574,
+          "offMedian": 691684.0,
+          "onMedian": 691684.0,
+          "offMax": 693732,
+          "onMax": 693732,
+          "peakDelta": 0
+        },
+        "nodeCount": {
+          "offMin": 3975,
+          "onMin": 3975,
+          "offMedian": 3984.5,
+          "onMedian": 3984.5,
+          "offMax": 3994,
+          "onMax": 3994,
+          "peakDelta": 0
+        },
+        "resourceCount": {
+          "offMin": 2255,
+          "onMin": 2255,
+          "offMedian": 2255.0,
+          "onMedian": 2255.0,
+          "offMax": 2255,
+          "onMax": 2255,
+          "peakDelta": 0
+        },
+        "vramMiB": {
+          "offMin": 2990.734375,
+          "onMin": 2958.484375,
+          "offMedian": 2991.28125,
+          "onMedian": 2959.03125,
+          "offMax": 2991.828125,
+          "onMax": 2959.578125,
+          "peakDelta": -32.25
+        }
+      }
+    },
+    "wreck-star": {
+      "cameraKeysMatch": true,
+      "metrics": {
+        "drawCalls": {
+          "offMin": 145,
+          "onMin": 145,
+          "offMedian": 145.0,
+          "onMedian": 145.0,
+          "offMax": 145,
+          "onMax": 145,
+          "peakDelta": 0
+        },
+        "triangles": {
+          "offMin": 316018,
+          "onMin": 316018,
+          "offMedian": 316018.0,
+          "onMedian": 316018.0,
+          "offMax": 316018,
+          "onMax": 316018,
+          "peakDelta": 0
+        },
+        "nodeCount": {
+          "offMin": 4039,
+          "onMin": 4038,
+          "offMedian": 4039.0,
+          "onMedian": 4038.0,
+          "offMax": 4039,
+          "onMax": 4038,
+          "peakDelta": -1
+        },
+        "resourceCount": {
+          "offMin": 2255,
+          "onMin": 2255,
+          "offMedian": 2255.0,
+          "onMedian": 2255.0,
+          "offMax": 2255,
+          "onMax": 2255,
+          "peakDelta": 0
+        },
+        "vramMiB": {
+          "offMin": 2994.140625,
+          "onMin": 2961.859375,
+          "offMedian": 2994.140625,
+          "onMedian": 2961.859375,
+          "offMax": 2994.140625,
+          "onMax": 2961.859375,
+          "peakDelta": -32.28125
+        }
+      }
+    }
+  },
+  "matrixAudit": {
+    "definition": "Surface variants, not unique biological species or draws. Visible is Godot is_visible_in_tree, not occlusion/frustum proof. Batches retain authored instance counts. Phase counts must not be added across samples; different groups may represent multiple surfaces of one animal.",
+    "variants": {
+      "off": 123,
+      "on": 123
+    },
+    "summaryRows": 23,
+    "mounted": 22,
+    "representativeRows": [
+      {
+        "group": "pacific-herring",
+        "name": "太平洋鲱鱼",
+        "rights": "CC0",
+        "licenseSource": "godot/assets/reef/LICENSES.md",
+        "census": "MOUNTED_IN_CENSUS",
+        "offSurfaceVariants": "4",
+        "onSurfaceVariants": "4",
+        "seenZones": "['g26', 'g28', 'reef-legacy']"
+      },
+      {
+        "group": "crown-conch",
+        "name": "冠螺",
+        "rights": "Smithsonian CC0",
+        "licenseSource": "godot/assets/reef/LICENSES.md",
+        "census": "MOUNTED_IN_CENSUS",
+        "offSurfaceVariants": "1",
+        "onSurfaceVariants": "1",
+        "seenZones": "['forage']"
+      },
+      {
+        "group": "spiky-cucumber",
+        "name": "刺参",
+        "rights": "ffish.asia / floraZia CC0",
+        "licenseSource": "godot/assets/reef/LICENSES.md",
+        "census": "MOUNTED_IN_CENSUS",
+        "offSurfaceVariants": "1",
+        "onSurfaceVariants": "1",
+        "seenZones": "['forage']"
+      },
+      {
+        "group": "scallop",
+        "name": "扇贝",
+        "rights": "Tyler Jackson CC BY 4.0",
+        "licenseSource": "godot/assets/reef/LICENSES.md",
+        "census": "MOUNTED_IN_CENSUS",
+        "offSurfaceVariants": "1",
+        "onSurfaceVariants": "1",
+        "seenZones": "['forage']"
+      },
+      {
+        "group": "mudflat-crab",
+        "name": "礁岸泥蟹",
+        "rights": "ffish.asia / floraZia，按历史 CC BY 4.0 署名",
+        "licenseSource": "godot/assets/reef/LICENSES.md",
+        "census": "MOUNTED_IN_CENSUS",
+        "offSurfaceVariants": "11",
+        "onSurfaceVariants": "11",
+        "seenZones": "['reef-stream']"
+      }
+    ],
+    "historicalSource": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807"
+  }
+}

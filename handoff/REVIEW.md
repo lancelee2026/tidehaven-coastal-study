@@ -1,3 +1,13 @@
+# TE-LIFE-ART-01 · 独立 L2 定向复验
+
+2026-12-15 · QA **PARTIAL**，工程 **READY_TO_ADVANCE_RECOMMENDED**，产品与生产 **HOLD**，Lance 美术签收 **NOT_RUN**。锁定生产 c62fffdeea0519a3cfb441d9c8f7b5912c022b60，第一次许可过滤开发快照 432f60affdf730e183ca6b42fcaa11dcb5558395。
+
+已复核实际材质绑定及回退、原生离返、存档安全上浮、数据保全和原生游离。新鲜 C 档跨进程 **PASS_SCOPED**。近礁 30 秒 **PASS_SCOPED**，残舱 30 秒 **PASS_SCOPED**，热态等价 **PASS_SCOPED**。美术样本和资源常驻 **PARTIAL**。19 个真实路径前后相同，生产源码、资产和冻结剧本零差异。
+
+[独立报告](evidence/life-art-01/qa/REVIEW.md) · [原始证据索引](evidence/life-art-01/qa/index.json) · [独立门禁](evidence/life-art-01/qa/gates.json)
+
+---
+
 # TE-LIFE-ART-01 · 海洋材质 L2 开发交接
 
 **DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE/PRODUCTION_GATE=HOLD**

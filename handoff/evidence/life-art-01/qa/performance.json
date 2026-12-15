@@ -1,0 +1,291 @@
+{
+  "reef-controlled-off": [
+    {
+      "label": "life_art_01_reef_native_30s",
+      "count": 1829,
+      "secondsFromFrames": 30.600317999999998,
+      "fps": 59.770620684399425,
+      "floorP95": 19.199,
+      "floorP99": 21.154,
+      "nearestRankP95": 19.205,
+      "nearestRankP99": 21.286,
+      "maxMs": 62.282,
+      "longFrames": {
+        "33.333": 3,
+        "50": 1,
+        "100": 0
+      },
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797332217.82,
+        1797332242.857
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          612.8,
+          729.6
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          7.392,
+          25.781
+        ]
+      },
+      "distanceM": 45.1273334507132,
+      "depth": [
+        1.75226314926147,
+        2.24793489837646
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ],
+  "reef-controlled-on": [
+    {
+      "label": "life_art_01_reef_native_30s",
+      "count": 1847,
+      "secondsFromFrames": 30.801502,
+      "fps": 59.96460821943034,
+      "floorP95": 19.079,
+      "floorP99": 20.819,
+      "nearestRankP95": 19.093,
+      "nearestRankP99": 20.888,
+      "maxMs": 32.778,
+      "longFrames": {
+        "33.333": 0,
+        "50": 0,
+        "100": 0
+      },
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797332113.868,
+        1797332138.905
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          646.7,
+          957.0
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          14.583,
+          14.583
+        ]
+      },
+      "distanceM": 46.0974637642503,
+      "depth": [
+        1.75255163574219,
+        2.24777754211426
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ],
+  "reef-off": [
+    {
+      "label": "life_art_01_reef_native_30s",
+      "count": 1830,
+      "secondsFromFrames": 30.600406,
+      "fps": 59.803128102287275,
+      "floorP95": 19.158,
+      "floorP99": 21.556,
+      "nearestRankP95": 19.2,
+      "nearestRankP99": 21.572,
+      "maxMs": 62.561,
+      "longFrames": {
+        "33.333": 3,
+        "50": 1,
+        "100": 0
+      },
+      "thermal": [
+        "fair",
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797331884.077,
+        1797331909.117
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          487.6,
+          963.6
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          29.015,
+          29.015
+        ]
+      },
+      "distanceM": 45.1305388385663,
+      "depth": [
+        1.7525525894165,
+        2.24777205848694
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ],
+  "wreck-matched-off": [
+    {
+      "label": "life_art_01_wreck_native_30s",
+      "count": 1808,
+      "secondsFromFrames": 30.672552,
+      "fps": 58.945209384598975,
+      "floorP95": 19.555,
+      "floorP99": 23.052,
+      "nearestRankP95": 19.568,
+      "nearestRankP99": 23.073,
+      "maxMs": 29.639,
+      "longFrames": {
+        "33.333": 0,
+        "50": 0,
+        "100": 0
+      },
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797331833.889,
+        1797331858.913
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          588.9,
+          747.7
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          9.041,
+          29.015
+        ]
+      },
+      "distanceM": 46.7242498993874,
+      "depth": [
+        25.4642177429199,
+        25.8403316345215
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ],
+  "wreck-off": [
+    {
+      "label": "life_art_01_wreck_native_30s",
+      "count": 1815,
+      "secondsFromFrames": 30.599414,
+      "fps": 59.314861389175626,
+      "floorP95": 19.141,
+      "floorP99": 22.328,
+      "nearestRankP95": 19.15,
+      "nearestRankP99": 22.448,
+      "maxMs": 33.401,
+      "longFrames": {
+        "33.333": 1,
+        "50": 0,
+        "100": 0
+      },
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797331652.353,
+        1797331677.373
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          876.8,
+          972.0
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          16.228,
+          16.228
+        ]
+      },
+      "distanceM": 46.7816763482988,
+      "depth": [
+        25.4642558898926,
+        25.8402915802002
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ],
+  "wreck-on": [
+    {
+      "label": "life_art_01_wreck_native_30s",
+      "count": 1810,
+      "secondsFromFrames": 30.646128,
+      "fps": 59.06129479065022,
+      "floorP95": 19.097,
+      "floorP99": 22.887,
+      "nearestRankP95": 19.103,
+      "nearestRankP99": 22.898,
+      "maxMs": 49.352,
+      "longFrames": {
+        "33.333": 2,
+        "50": 0,
+        "100": 0
+      },
+      "thermal": [
+        "nominal"
+      ],
+      "power": [
+        "AC_FULL"
+      ],
+      "hostSamples": 6,
+      "hostSampleRangeUnix": [
+        1797331717.388,
+        1797331742.406
+      ],
+      "wholeHostAndRssRanges": {
+        "godotRssMiB": [
+          594.0,
+          752.9
+        ],
+        "deviceGpuBusy": null,
+        "systemLoadApiW": [
+          28.789,
+          29.703
+        ]
+      },
+      "distanceM": 46.9325146405026,
+      "depth": [
+        25.4628539886475,
+        25.8403430786133
+      ],
+      "nativeRouteSamplesValid": true,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "numericFloorPass": true
+    }
+  ]
+}

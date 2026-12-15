@@ -1,0 +1,36 @@
+{
+  "branch": "te-g31/home-life",
+  "lockedProductionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "previousProductionSource": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+  "developmentLocalHead": "9d356108694d160c16242f71cda74adb9d2895ad",
+  "developmentPublicSnapshot": "432f60affdf730e183ca6b42fcaa11dcb5558395",
+  "productionDiffFromPrevious": [
+    "godot/scripts/main.gd",
+    "godot/scripts/sea_art_a03.gd",
+    "godot/shaders/reef_life_surface.gdshader"
+  ],
+  "protectedGodotAndFrozenStory": {
+    "changed": [],
+    "untracked": [],
+    "treeListingEqual": true,
+    "sha256": "f65bc67fd3d19a4e26f923fa45024bb7e448a0ce07792b331923de08fe6ede02"
+  },
+  "assets": {
+    "changed": [],
+    "untracked": [],
+    "treeListingEqual": true,
+    "sha256": "dbb68e01b1fda1611c3781651883eab662094f6577e927c42de08f23a978bb84"
+  },
+  "frozenStory": {
+    "changed": [],
+    "untracked": [],
+    "treeListingEqual": true,
+    "sha256": "a651c2ad0e0757e9660335fbaf19844d3fe0ab86d808f6fb53866d203323194d"
+  },
+  "trackedProductionChangesAgainstLock": 0,
+  "worktreeInventoryUnchanged": true,
+  "registeredWorktrees": 3,
+  "newCompleteWorktrees": 0,
+  "availableKiBAfterRuntime": 41600000,
+  "workspaceState": "Only independent QA drivers, records and filtered evidence were added in this phase."
+}

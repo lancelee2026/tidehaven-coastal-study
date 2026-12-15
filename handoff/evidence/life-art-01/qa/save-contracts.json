@@ -1,0 +1,1211 @@
+{
+  "gates": {
+    "CROSS_PROCESS_FRESH_QA_FIXTURE": "PASS_SCOPED",
+    "SAVE_BYTES_AND_ROTATION": "PASS_SCOPED",
+    "SAVE_DATA_PRESERVATION": "PASS_SCOPED",
+    "SURFACE_RECOVERY": "PASS_SCOPED",
+    "POST_LOAD_NATIVE_MOVEMENT": "PASS_SCOPED",
+    "DEPARTURE_RETURN": "PASS_SCOPED",
+    "OBSERVATION_BUTTERFLY": "PASS_SCOPED"
+  },
+  "developerOriginalSeedUsedBy": [
+    "restore-on",
+    "restore-off"
+  ],
+  "freshCandidates": {
+    "catch-final": {
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "feet": [
+        39.09,
+        -2.629,
+        11.614
+      ],
+      "first": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "4378e4eaf827c7779cbcb1d706def277df64e44981d70adf4e8b00e54098dacc"
+        }
+      },
+      "inputOrder": [
+        "F5",
+        "Y",
+        "N",
+        "F5"
+      ],
+      "observed": [],
+      "second": {
+        ".bak": {
+          "dir": false,
+          "file": true,
+          "sha256": "4378e4eaf827c7779cbcb1d706def277df64e44981d70adf4e8b00e54098dacc"
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "d4703b903fda09007c0188849255d3af9a5ee3c8c8e7ad9c53af2eb488731b4d"
+        }
+      },
+      "shellValue": 4
+    },
+    "catch-observation": {
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "feet": [
+        39.089,
+        -2.63,
+        11.614
+      ],
+      "first": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "7d9d754364f679414decd28d5294ef922dae0c03e9b6f95adf54c42db728bc9c"
+        }
+      },
+      "inputOrder": [
+        "F5",
+        "Y",
+        "N",
+        "F5"
+      ],
+      "observed": [
+        "butterfly"
+      ],
+      "second": {
+        ".bak": {
+          "dir": false,
+          "file": true,
+          "sha256": "7d9d754364f679414decd28d5294ef922dae0c03e9b6f95adf54c42db728bc9c"
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+        }
+      },
+      "shellValue": 4
+    }
+  },
+  "freshPrimaryHandOff": {
+    "sourceSha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7",
+    "replayInputSha256": [
+      "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7",
+      "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+    ],
+    "distinctGamePids": [
+      46544,
+      47025,
+      47096
+    ],
+    "sameBytesAcrossThreeProcesses": true
+  },
+  "recovery": {
+    "restore-on": {
+      "after": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10"
+        }
+      },
+      "before": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10"
+        }
+      },
+      "capturedAfterF9": true,
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "inputOrder": [
+        "F9",
+        "mouse capture click",
+        "J",
+        "Esc",
+        "relative mouse",
+        "W 1.10 s",
+        "F9"
+      ],
+      "kind": "cross-process with unedited isolated slot",
+      "moveEnd": [
+        42.514,
+        -0.52,
+        11.772
+      ],
+      "movementM": 3.46074843406677,
+      "observed": [
+        "butterfly",
+        "turtle"
+      ],
+      "origin": [
+        39.057,
+        -0.355,
+        11.607
+      ],
+      "recovered": [
+        39.057,
+        -0.379,
+        11.607
+      ],
+      "savedFeet": [
+        39.057,
+        -2.637,
+        11.607
+      ],
+      "toast": "已在存档海域上浮。背包物品已保留。"
+    },
+    "restore-off": {
+      "after": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10"
+        }
+      },
+      "before": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10"
+        }
+      },
+      "capturedAfterF9": true,
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "inputOrder": [
+        "F9",
+        "mouse capture click",
+        "J",
+        "Esc",
+        "relative mouse",
+        "W 1.10 s",
+        "F9"
+      ],
+      "kind": "cross-process with unedited isolated slot",
+      "moveEnd": [
+        42.514,
+        -0.521,
+        11.772
+      ],
+      "movementM": 3.46074843406677,
+      "observed": [
+        "butterfly",
+        "turtle"
+      ],
+      "origin": [
+        39.057,
+        -0.354,
+        11.607
+      ],
+      "recovered": [
+        39.057,
+        -0.376,
+        11.607
+      ],
+      "savedFeet": [
+        39.057,
+        -2.637,
+        11.607
+      ],
+      "toast": "已在存档海域上浮。背包物品已保留。"
+    },
+    "fresh-replay-on": {
+      "after": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+        }
+      },
+      "before": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+        }
+      },
+      "capturedAfterF9": true,
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "inputOrder": [
+        "F9",
+        "mouse capture click",
+        "J",
+        "Esc",
+        "relative mouse",
+        "W 1.10 s",
+        "F9"
+      ],
+      "kind": "cross-process with unedited isolated slot",
+      "moveEnd": [
+        42.545,
+        -0.53,
+        11.791
+      ],
+      "movementM": 3.46074962615967,
+      "observed": [
+        "butterfly"
+      ],
+      "origin": [
+        39.089,
+        -0.347,
+        11.614
+      ],
+      "recovered": [
+        39.089,
+        -0.372,
+        11.614
+      ],
+      "savedFeet": [
+        39.089,
+        -2.63,
+        11.614
+      ],
+      "toast": "已在存档海域上浮。背包物品已保留。"
+    },
+    "fresh-replay-off": {
+      "after": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+        }
+      },
+      "before": {
+        ".bak": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".bak.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-previous.tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/backup": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".g34c-transaction/intent": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        ".tmp": {
+          "dir": false,
+          "file": false,
+          "sha256": null
+        },
+        "main": {
+          "dir": false,
+          "file": true,
+          "sha256": "9b39c7f9688a24133470442b12ac4d2067e6d281fda2b7fddda2c42bc64554b7"
+        }
+      },
+      "capturedAfterF9": true,
+      "counts": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "inputOrder": [
+        "F9",
+        "mouse capture click",
+        "J",
+        "Esc",
+        "relative mouse",
+        "W 1.10 s",
+        "F9"
+      ],
+      "kind": "cross-process with unedited isolated slot",
+      "moveEnd": [
+        42.604,
+        -0.524,
+        11.794
+      ],
+      "movementM": 3.51990103721619,
+      "observed": [
+        "butterfly"
+      ],
+      "origin": [
+        39.089,
+        -0.355,
+        11.614
+      ],
+      "recovered": [
+        39.089,
+        -0.38,
+        11.614
+      ],
+      "savedFeet": [
+        39.089,
+        -2.63,
+        11.614
+      ],
+      "toast": "已在存档海域上浮。背包物品已保留。"
+    }
+  },
+  "nativeLifecycle": {
+    "after": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 130.709610085186,
+          "flukeM": -0.0380414613469209,
+          "heading": [
+            -0.913708359003067,
+            -0.078865634277463,
+            -0.39864432066679
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.14600625991821,
+          "scale": 0.4,
+          "velocity": [
+            -0.904464721679688,
+            -0.0780677795410156,
+            -0.394611358642578
+          ],
+          "visible": true,
+          "xyz": [
+            45.9086151123047,
+            -1.14600622653961,
+            14.0363578796387
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 138.701450517408,
+          "flukeM": -0.0174643054643729,
+          "heading": [
+            0.978448439327231,
+            -0.110393919068475,
+            0.174504137978064
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.0785848236084,
+          "scale": 0.419,
+          "velocity": [
+            1.0357666015625,
+            -0.116860866546631,
+            0.184726715087891
+          ],
+          "visible": true,
+          "xyz": [
+            48.0812454223633,
+            -1.33473753929138,
+            8.14672565460205
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 146.69329094963,
+          "flukeM": 0.0466730388788839,
+          "heading": [
+            -0.991494348060051,
+            -0.117125797625546,
+            0.0567491204567152
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.00906506538391,
+          "scale": 0.438,
+          "velocity": [
+            -1.11236572265625,
+            -0.131404399871826,
+            0.0636672973632812
+          ],
+          "visible": true,
+          "xyz": [
+            46.9376182556152,
+            -1.00906503200531,
+            14.2928953170776
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 154.685131381852,
+          "flukeM": 0.00566386544590998,
+          "heading": [
+            0.953292755381544,
+            -0.097786742761829,
+            -0.285780566787302
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.71435729026794,
+          "scale": 0.457,
+          "velocity": [
+            1.12297058105469,
+            -0.11519193649292,
+            -0.336647033691406
+          ],
+          "visible": true,
+          "xyz": [
+            46.5980567932129,
+            -1.15982818603516,
+            8.24707984924316
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 565
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 2
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 2748
+      }
+    },
+    "away": {
+      "actors": {},
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": false,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": false,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": false,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 0,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 30593
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 1764
+      }
+    },
+    "awayFeet": [
+      8.547,
+      -0.273,
+      9.983
+    ],
+    "before": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 22.8814663,
+          "flukeM": -0.00133377554592103,
+          "heading": [
+            -0.987172275781631,
+            -0.114874569699168,
+            0.11088109575212
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -0.940023217201233,
+          "scale": 0.4,
+          "velocity": [
+            -0.98541259765625,
+            -0.114669799804688,
+            0.110683441162109
+          ],
+          "visible": true,
+          "xyz": [
+            47.5932235717773,
+            -0.940023243427277,
+            14.2765064239502
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 26.25210057,
+          "flukeM": 0.0118203046820842,
+          "heading": [
+            0.723867470438554,
+            -0.00195863472213324,
+            -0.689936139418572
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.75412574768066,
+          "scale": 0.419,
+          "velocity": [
+            0.750732421875,
+            -0.00203132629394531,
+            -0.715541839599609
+          ],
+          "visible": true,
+          "xyz": [
+            45.2647705078125,
+            -1.08000004291534,
+            9.0081958770752
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 29.62273484,
+          "flukeM": -0.0226067497689483,
+          "heading": [
+            -0.134535474047813,
+            0.117462085874658,
+            0.983922176709458
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.2315469121933,
+          "scale": 0.438,
+          "velocity": [
+            -0.146331787109375,
+            0.127761363983154,
+            1.07019424438477
+          ],
+          "visible": true,
+          "xyz": [
+            49.8969268798828,
+            -1.22373497486115,
+            11.5802974700928
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 32.99336911,
+          "flukeM": 0.0330505056690733,
+          "heading": [
+            -0.516725153839562,
+            0.0592951399948717,
+            -0.854095431855784
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.55346027374268,
+          "scale": 0.457,
+          "velocity": [
+            -0.594406127929688,
+            0.068209171295166,
+            -0.982494354248047
+          ],
+          "visible": true,
+          "xyz": [
+            44.8262481689453,
+            -1.43745040893555,
+            12.7920179367065
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 30593
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 0
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 816
+      }
+    },
+    "conservedSpecimenBinding": {
+      "albedo": "res://assets/reef/benthic-color.webp",
+      "id": "reef_canyon_cucumber_01",
+      "shader": "res://shaders/reef_life_surface.gdshader"
+    },
+    "dived": true,
+    "leftByInput": true,
+    "returnedByInput": true
+  }
+}

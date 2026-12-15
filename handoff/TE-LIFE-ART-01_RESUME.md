@@ -1,3 +1,13 @@
+# TE-LIFE-ART-01 · 独立 L2 定向复验
+
+2026-12-15 · QA **PARTIAL**，工程 **READY_TO_ADVANCE_RECOMMENDED**，产品与生产 **HOLD**，Lance 美术签收 **NOT_RUN**。锁定生产 c62fffdeea0519a3cfb441d9c8f7b5912c022b60，第一次许可过滤开发快照 432f60affdf730e183ca6b42fcaa11dcb5558395。
+
+已复核实际材质绑定及回退、原生离返、存档安全上浮、数据保全和原生游离。新鲜 C 档跨进程 **PASS_SCOPED**。近礁 30 秒 **PASS_SCOPED**，残舱 30 秒 **PASS_SCOPED**，热态等价 **PASS_SCOPED**。美术样本和资源常驻 **PARTIAL**。19 个真实路径前后相同，生产源码、资产和冻结剧本零差异。
+
+[独立报告](evidence/life-art-01/qa/REVIEW.md) · [原始证据索引](evidence/life-art-01/qa/index.json) · [独立门禁](evidence/life-art-01/qa/gates.json)
+
+---
+
 # TE-LIFE-ART-01 · 海洋生物材质与水下光学接入
 
 2026-12-15 · L2 开发快照。Lance 已批准 ENV-ART-01/R01 技术 APPROVED_PARTIAL。独立 L2 PASS_SCOPED，A 美术与常驻内存 PARTIAL，OP-17 OPEN。保留原路肩范围，无 R02。猫与海仍列最高品质优先。LIFE-ART-01 开发裁决 **PARTIAL**，残舱鲱鱼和砂海星有肉眼可辨的纹理、色层改善，浅礁冠螺与刺参仍偏淡，交总控与 Lance 实看。产品、生产 HOLD。
