@@ -44,6 +44,7 @@ var _flora_ground_records: Array = [] # [{mmi, points: [[x, z, sc, yaw]]}]
 var _rock_ground_records: Array = []  # [{mesh_node, collider_node, x, z, embed, radii}]
 var _coast_grounded := false
 var private_bay_art_enabled := false
+var private_bay_shoulder_r01_applied := false
 
 var _paused := false
 var _stopping := false
@@ -93,6 +94,8 @@ func setup(p_world_loader) -> void:
 	_build_private_coast_a02(coast_protos)
 	if private_bay_art_enabled:
 		_apply_private_bay_junction_materials()
+		if not OS.get_cmdline_user_args().has("--no-env-art-01-r01"):
+			private_bay_shoulder_r01_applied = preload("res://scripts/private_bay_shoulder_r01.gd").apply(world_loader.town)
 	_build_shallow_reef_a02(reef_protos)
 
 

@@ -1,3 +1,13 @@
+# TE-ENV-ART-01-R01 · 私湾陆侧路肩 L2 开发交接
+
+**ART_SAMPLE_GATE=PARTIAL · DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**
+
+最终 c7078db。在原 GradedVerge 内接顺限定陆侧肩面并清除部分重复支撑，碰撞来自同一面。前景原黑折痕和道路顶面交叠留下，B/C 实机保留。晴雨双向步行、原泊位登船、正常骑行、旧 C 档、接缝 F5/F9 与关闭后加载通过。原画质 30.453 秒、57.992 FPS、P95 22.317 ms，合计 +528 渲染三角/+4 draw calls。19 个真实路径一致，冻结剧本零差异。等总控外审与 Lance 判断。
+
+[RESUME](TE-ENV-ART-01-R01_RESUME.md) · [原始证据](evidence/env-art-01/r01/index.json) · [门禁](evidence/env-art-01/r01/gates.json)
+
+---
+
 # TE-ENV-ART-01 · 私人海湾样板开发交接
 
 **ART_SAMPLE_GATE=PARTIAL · DEV_GATE=PARTIAL · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

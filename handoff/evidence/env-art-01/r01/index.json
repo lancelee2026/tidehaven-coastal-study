@@ -1,0 +1,469 @@
+{
+  "task": "TE-ENV-ART-01-R01",
+  "productionBaseline": "611cbb38bb7bfb71a2e2b22bf135d42ab2636d2b",
+  "productionSource": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+  "localPlanningParent": "a1fabf6390e2cfa327abec65faa7520edf02a28b",
+  "publicParent": "31fa64f2622567207e7063bbc0fcdfaa0e41fe58",
+  "resume": "../../../TE-ENV-ART-01-R01_RESUME.md",
+  "media": {
+    "a-shoulder-before.jpg": {
+      "file": "a-shoulder-before.jpg",
+      "bytes": 547559,
+      "sha256": "b82eae878e3bed5e8d4392c4229bc8a7eb3af4096b32b8774ff037fbfd0e1ad5",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "a-shoulder-after.jpg": {
+      "file": "a-shoulder-after.jpg",
+      "bytes": 548629,
+      "sha256": "75c9d90c79297c5f2c4863a0757b756cee8ec3d6d15b419af585a231f9a7ac5d",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "a-low-reverse-before.jpg": {
+      "file": "a-low-reverse-before.jpg",
+      "bytes": 665004,
+      "sha256": "625ee4e02f00dead2d8b45ac99630db77f4a46b7a43747528e9d3261782f636a",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "a-low-reverse-after.jpg": {
+      "file": "a-low-reverse-after.jpg",
+      "bytes": 667309,
+      "sha256": "548f3270bb1559041703fea7bc9fa002ac236a3a284a3f04e622abc57681f876",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "a-rain-before.jpg": {
+      "file": "a-rain-before.jpg",
+      "bytes": 246075,
+      "sha256": "c7a15658e14feb807938c0ddd8bcec4bffd2a3118524dc4a8df58e5dc69d2d05",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "a-rain-after.jpg": {
+      "file": "a-rain-after.jpg",
+      "bytes": 236907,
+      "sha256": "0ab6f14fcff3ad5446f66e0a3ba7e34ae31b5e53bcd899658cb6e70a9eaa7d3d",
+      "scope": "Original 1920x1080 matched player.camera JPEG"
+    },
+    "preserved-b-c.jpg": {
+      "file": "preserved-b-c.jpg",
+      "bytes": 303644,
+      "sha256": "6558d65d63c66c86af646ef0c9cd3f4a7065cdf58224a4d50b1c5eb21f590bcf",
+      "scope": "Protected full-frame downsampled porch and existing rock comparison."
+    },
+    "native-crossing.mp4": {
+      "file": "native-crossing.mp4",
+      "bytes": 622845,
+      "sha256": "05f19315a9879c688613841afbc6acf4270322fd667f5d59a4e6e44f21d2236e",
+      "scope": "Reviewed native-input frames, 960x540, 12 fps presentation, recorded outside performance, no audio."
+    },
+    "a-annotated.jpg": {
+      "file": "a-annotated.jpg",
+      "bytes": 189303,
+      "sha256": "b758e3c98249e2a15594bbcd494c4286a52629d58309585922ba1a9b6f162e20",
+      "scope": "Labeled analytical overlay on an uncropped actual matched player.camera frame. See unmarked originals for player view."
+    }
+  },
+  "runs": {
+    "seed": {
+      "scope": "R01-off, native F5 on the original legal support fixture, then moving 30 s control window in the main junction.",
+      "files": {
+        "run.json": {
+          "file": "seed-run.json.gz",
+          "bytes": 18328,
+          "sha256": "b4819859b83d7efdb98e7bcdd79cef6badb0b969ee9327605b60e938eb7a2114"
+        },
+        "host.json": {
+          "file": "seed-host.json.gz",
+          "bytes": 1105,
+          "sha256": "542e82370c71c0e65148388c6950cc28e0549026d533c43aaa05b5526dd0b119"
+        },
+        "supervisor.json": {
+          "file": "seed-supervisor.json.gz",
+          "bytes": 109,
+          "sha256": "d64beaa58241f845a21a29e85538a532854dede0a003b2cf58487774ae8bc3c0"
+        },
+        "console.txt": {
+          "file": "seed-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "b07f2e556ee4cf326b02362cb89f98d74a3c866bae9354b4f703aafa911fc5b0"
+        }
+      }
+    },
+    "exercise": {
+      "scope": "Candidate, actual old isolated slot replay, native F5/F9 and moving 30 s, sunny/rain seam both ways, real berth boarding and native clip.",
+      "files": {
+        "run.json": {
+          "file": "exercise-run.json.gz",
+          "bytes": 21339,
+          "sha256": "d9211f7c8ed8ae1d42279c92c0a6e4ae444a117b50b2f3f6cda84f01ad1ad4fe"
+        },
+        "host.json": {
+          "file": "exercise-host.json.gz",
+          "bytes": 1546,
+          "sha256": "67a727a4c269e824b7392f48ce4a3fd00ebd5d92a64cf92ce8fc3bfaf345bca2"
+        },
+        "supervisor.json": {
+          "file": "exercise-supervisor.json.gz",
+          "bytes": 115,
+          "sha256": "bebc53a1d77822e58d72748a0857a7c85c3d4342b1e7edfef8486d6245f22b7b"
+        },
+        "console.txt": {
+          "file": "exercise-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "b6903dcb33d19ac49145151e3fc652acc384303d8c70f729a5b1a99bebfedf83"
+        }
+      }
+    },
+    "bicycle": {
+      "scope": "Normal home spawn, existing bicycle through the junction to the branch by native riding input and safe dismount.",
+      "files": {
+        "run.json": {
+          "file": "bicycle-run.json.gz",
+          "bytes": 7440,
+          "sha256": "02351aa411e943564557262c5591b83d02448d2dd4d05a1f0587cd6633bd4592"
+        },
+        "host.json": {
+          "file": "bicycle-host.json.gz",
+          "bytes": 977,
+          "sha256": "8fc9e4fb42e013d53a10201c13e4dbb38c1f4a780199e1a3a8bc829df0f51fe0"
+        },
+        "supervisor.json": {
+          "file": "bicycle-supervisor.json.gz",
+          "bytes": 113,
+          "sha256": "4ab3e09e28adf8331158528e67e70884bdeaa88779dde43a20439eb72c9a3258"
+        },
+        "console.txt": {
+          "file": "bicycle-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "9a667b101b9c4c75aa4354783cabe219bf9d35c1415a35292254957f6c578ee8"
+        }
+      }
+    },
+    "rollback": {
+      "scope": "Fresh R01-off process with the exact candidate F5 primary. Original shoulder contact and normal forward path.",
+      "files": {
+        "run.json": {
+          "file": "rollback-run.json.gz",
+          "bytes": 4704,
+          "sha256": "16292664fd8a02919582cf51f091ad06ecc996cb700fbc4c873d77edd03ff11a"
+        },
+        "host.json": {
+          "file": "rollback-host.json.gz",
+          "bytes": 805,
+          "sha256": "8943cce4947ee05e73d6b53a4b5c989e9afec8549fb0fae06d920d71a4021f24"
+        },
+        "supervisor.json": {
+          "file": "rollback-supervisor.json.gz",
+          "bytes": 115,
+          "sha256": "2a5c819ec5bed9b5ee390ac573a57ad5581635d9a4a5fff224d8911525397cd2"
+        },
+        "console.txt": {
+          "file": "rollback-console.txt.gz",
+          "bytes": 6582,
+          "sha256": "e1fa799b532783dc1e735f797d6cf1dda750e978f115463e68a0c2f7347600ec"
+        }
+      }
+    },
+    "matched-before": {
+      "scope": "R01 off with B/C and A material enabled. Matched image freeze allows real player.camera and ignores only host pointer motion during each fixed shot.",
+      "files": {
+        "run.json": {
+          "file": "matched-before-run.json.gz",
+          "bytes": 44831,
+          "sha256": "801b1e035a7caf68e0e86c3c23707872075009d73a9d39e222c7e54457db3dba"
+        },
+        "host.json": {
+          "file": "matched-before-host.json.gz",
+          "bytes": 855,
+          "sha256": "353b82b44d5bfe5cf63253ea77da621f7b42de8e5ae83700ab48891d6c88e28b"
+        },
+        "supervisor.json": {
+          "file": "matched-before-supervisor.json.gz",
+          "bytes": 108,
+          "sha256": "c8d80d3b6536b35cb16f6654d6e6888b3d0efdc7fb9baa77b9fb027d9662b471"
+        },
+        "console.txt": {
+          "file": "matched-before-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "e797c4d1f6bc212a501bce14d3e727e898c40ee3e1681a062222b7c8619bd8cc"
+        }
+      }
+    },
+    "matched-after": {
+      "scope": "R01 on, full original A/B/C stack, same player.camera and render conditions.",
+      "files": {
+        "run.json": {
+          "file": "matched-after-run.json.gz",
+          "bytes": 54634,
+          "sha256": "b7421067d74eb64f50672009a05af6fcd756f33d58cfa314a4529c1a8f12f561"
+        },
+        "host.json": {
+          "file": "matched-after-host.json.gz",
+          "bytes": 829,
+          "sha256": "12689834c0dd05c958184a38810cc49794e98b9067fbf1e98c2f0935dac2cc30"
+        },
+        "supervisor.json": {
+          "file": "matched-after-supervisor.json.gz",
+          "bytes": 110,
+          "sha256": "99b1796bf2a84bb0eb810afe3afa07a37d6764c9f1ed22a05462a36c7259c72a"
+        },
+        "console.txt": {
+          "file": "matched-after-console.txt.gz",
+          "bytes": 6582,
+          "sha256": "2e4ed98809e64cd81e9942e9dfe4f40d05513b195d454b64a3df48545a170744"
+        }
+      }
+    },
+    "matched-a0": {
+      "scope": "Entire ENV-ART-01 off. Mesh, material and isolated native land route matched to historical A0 contract, zero candidate geometry.",
+      "files": {
+        "run.json": {
+          "file": "matched-a0-run.json.gz",
+          "bytes": 46728,
+          "sha256": "b1774c7c95780384d006b8fe1b2e24fd32782b18cf375757143a1e00cce2a94c"
+        },
+        "host.json": {
+          "file": "matched-a0-host.json.gz",
+          "bytes": 1129,
+          "sha256": "4dc7de62118175bb5f7cc1df282be6de77e1f529add3603d7737ba98ab5b71aa"
+        },
+        "supervisor.json": {
+          "file": "matched-a0-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "976ed0b12433ec977ca1bf2901356b3a16db92a810974ce154ae7a38bf2fcfbe"
+        },
+        "console.txt": {
+          "file": "matched-a0-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "951f923acbb1c5039555fd68c54d958784f677f88fabfe840a6fa70f429ccfe0"
+        }
+      }
+    },
+    "r0-original": {
+      "scope": "Production 611cbb38, untouched R0 geometry. Raw old source, original 63/336 and real collision. Retake paired inputs after host pointer differences in the initial image pair.",
+      "files": {
+        "run.json": {
+          "file": "r0-original-run.json.gz",
+          "bytes": 44520,
+          "sha256": "eb81e70b9766c20eb31d4daf2ea53841eac9a1bd8623b5f352a8c13a940d957e"
+        },
+        "host.json": {
+          "file": "r0-original-host.json.gz",
+          "bytes": 826,
+          "sha256": "671140bb92cf292b93e51200470171ac1c80476b9f9e1a0cbd5ab43fa6c1218f"
+        },
+        "supervisor.json": {
+          "file": "r0-original-supervisor.json.gz",
+          "bytes": 109,
+          "sha256": "8a21eefa3bb9ae7999057e110b525dc233e64863d6ed3dbe746c32ba5ee6ed4f"
+        },
+        "console.txt": {
+          "file": "r0-original-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "a3f98f67f9de30fb6f714351f8d4b9f3381a68374db3e835df08f2658feea344"
+        }
+      }
+    },
+    "r0-camera-probe": {
+      "scope": "Initial candidate geometry proof. Camera-comparison INVALID for the views affected by host mouse input. Retained in the raw record. Not the published screenshot pair.",
+      "files": {
+        "run.json": {
+          "file": "r0-camera-probe-run.json.gz",
+          "bytes": 64880,
+          "sha256": "24c774ac3ca089dc015f7bc4790ebb45700bd5822a006bb3c6d70a26ec1f48d0"
+        },
+        "host.json": {
+          "file": "r0-camera-probe-host.json.gz",
+          "bytes": 826,
+          "sha256": "02f9a01a32105a13daa951afec43c549192e9030df267ada1a0f9a280b58c74e"
+        },
+        "supervisor.json": {
+          "file": "r0-camera-probe-supervisor.json.gz",
+          "bytes": 108,
+          "sha256": "9ba942bd873704b05fc3b3e15d86d0dac76f21c10e6afbfb59f626afc702254c"
+        },
+        "console.txt": {
+          "file": "r0-camera-probe-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "b92a6766eda503415651a248b8a7fdd62e87226e83b9dd93aba93ef0255afd8d"
+        }
+      }
+    },
+    "r0-parse-failure": {
+      "scope": "TEST_INVALID. First R0 diagnostic driver needed an explicit Dictionary type for the ray hit. No gameplay inference.",
+      "files": {
+        "host.json": {
+          "file": "r0-parse-failure-host.json.gz",
+          "bytes": 622,
+          "sha256": "2deb7d7d793b5d8b30d8f328c16c54f75b4cb4ecf0b2816d1ae20f6e4850c174"
+        },
+        "supervisor.json": {
+          "file": "r0-parse-failure-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "cd13c8b7e63c1b64a7b6a3fc4e5d8138952cb13ffeb9bc729190d2c05c3d728b"
+        },
+        "console.txt": {
+          "file": "r0-parse-failure-console.txt.gz",
+          "bytes": 345,
+          "sha256": "06a733854b33cb5013f8870d5f7aad0f5dffd75518c14090de645eb832a32144"
+        }
+      }
+    },
+    "seed-parse-failure": {
+      "scope": "TEST_INVALID. Extended F5/F9 diagnostic needed an explicit bool type. No gameplay inference.",
+      "files": {
+        "host.json": {
+          "file": "seed-parse-failure-host.json.gz",
+          "bytes": 620,
+          "sha256": "fc889463ff8fd2ff1cdc7b1fcee52c2f8cf34d546153554f4775ce7e40d5b154"
+        },
+        "supervisor.json": {
+          "file": "seed-parse-failure-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "52f61712e510507a1fb39f7405378fec49c3b5ccdd8d1a4c7dd5acf7cb58477f"
+        },
+        "console.txt": {
+          "file": "seed-parse-failure-console.txt.gz",
+          "bytes": 353,
+          "sha256": "83bbe5e3e2769edb8b6b610a61036c87429ceba7819fb25ec7bba2be0aa60d1d"
+        }
+      }
+    },
+    "exercise-dense": {
+      "scope": "Superseded 1c5983c geometry. Preserve initial developer observations and combined visible-triangle budget exceedance. The exact final source was rerun.",
+      "files": {
+        "run.json": {
+          "file": "exercise-dense-run.json.gz",
+          "bytes": 21258,
+          "sha256": "c4cd93ee704328cebeb0f92e859e5be289bbbfa957104d87138759e6d70d4daf"
+        },
+        "host.json": {
+          "file": "exercise-dense-host.json.gz",
+          "bytes": 1513,
+          "sha256": "57a0f78b4843d0ff1c8d0403b0d7edcf488fbf13c60cd1357a2a233147861b9c"
+        },
+        "supervisor.json": {
+          "file": "exercise-dense-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "d7019b71a8fc27c17ed933e8a355c3c55986ad1840b17f591e8afae1e29ee38f"
+        },
+        "console.txt": {
+          "file": "exercise-dense-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "451db08fc672c534387211bce29e313fb95afb6f990aa7c9b6fdc273419d0b57"
+        }
+      }
+    },
+    "bicycle-dense": {
+      "scope": "Superseded 1c5983c geometry. Preserve initial developer observations and combined visible-triangle budget exceedance. The exact final source was rerun.",
+      "files": {
+        "run.json": {
+          "file": "bicycle-dense-run.json.gz",
+          "bytes": 7421,
+          "sha256": "cb4e542400f4bcd6e33ad544fe82353b9c50238734ae7fc0739f64d19136c299"
+        },
+        "host.json": {
+          "file": "bicycle-dense-host.json.gz",
+          "bytes": 903,
+          "sha256": "e4c633f72fd90c9acf71a0dc4141e631d6de01d82515c0486d4d7612313cbb9e"
+        },
+        "supervisor.json": {
+          "file": "bicycle-dense-supervisor.json.gz",
+          "bytes": 109,
+          "sha256": "0aa4e66338c238d185505118df714d4f9a446a4771b28a22c3e1734ecba461c1"
+        },
+        "console.txt": {
+          "file": "bicycle-dense-console.txt.gz",
+          "bytes": 6582,
+          "sha256": "e4b39ed7e43177bdeb8a0125802b1ebbaeb9aac144f9a0a5069afec1991ec75a"
+        }
+      }
+    },
+    "rollback-dense": {
+      "scope": "Superseded 1c5983c geometry. Preserve initial developer observations and combined visible-triangle budget exceedance. The exact final source was rerun.",
+      "files": {
+        "run.json": {
+          "file": "rollback-dense-run.json.gz",
+          "bytes": 4698,
+          "sha256": "15f323794bec23be35d2dd26578c0fdc74be8188053dc1e41b5e9df82736cb78"
+        },
+        "host.json": {
+          "file": "rollback-dense-host.json.gz",
+          "bytes": 802,
+          "sha256": "5c22473667818652382df3c6d4d885ced6ecc425b9832b6945c6072d99cdfb7f"
+        },
+        "supervisor.json": {
+          "file": "rollback-dense-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "c1ed651dfb41ed2c0dc0ecc272c81bf91885a88fb81855238732fcc0ca777b84"
+        },
+        "console.txt": {
+          "file": "rollback-dense-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "93a0c30d41cfa34e9a734301c20ba8f94cb62b94e25ab0b0ef4207cd3fb17fe1"
+        }
+      }
+    },
+    "matched-after-dense": {
+      "scope": "Superseded 1c5983c geometry. Preserve initial developer observations and combined visible-triangle budget exceedance. The exact final source was rerun.",
+      "files": {
+        "run.json": {
+          "file": "matched-after-dense-run.json.gz",
+          "bytes": 64906,
+          "sha256": "604b607ff55c587ccc053f7c520dabf04aaae63511fe7f07edc11c2511ee0ad4"
+        },
+        "host.json": {
+          "file": "matched-after-dense-host.json.gz",
+          "bytes": 828,
+          "sha256": "7a2ef4691e492bfdf4fd7d1ed1d666034008bced6fec8420b7444272dd89fbe4"
+        },
+        "supervisor.json": {
+          "file": "matched-after-dense-supervisor.json.gz",
+          "bytes": 114,
+          "sha256": "b0497fdbb6a1a1b03d14c9bc34944cffa86d48762387f4e9dcb9e4d3dae4f139"
+        },
+        "console.txt": {
+          "file": "matched-after-dense-console.txt.gz",
+          "bytes": 6581,
+          "sha256": "a57efabe3c25c445857d8622ea29a0844eee266cfc466d1eb8e1352f217caa32"
+        }
+      }
+    }
+  },
+  "records": {
+    "geometry.json": {
+      "file": "geometry.json.gz",
+      "bytes": 16344,
+      "sha256": "1c4d19f759b7d1ad954e0b6a432358c6da62eb9126dc228475a1d49cffea3a22"
+    },
+    "performance.json": {
+      "file": "performance.json",
+      "bytes": 13931,
+      "sha256": "1740c78a8b1cddceacade696180693568126ac64d7dd429120f3f28fedbc5026"
+    },
+    "protection.json": {
+      "file": "protection.json",
+      "bytes": 13938,
+      "sha256": "39713618e954de7adbd1e3277f1069b699044ded11dba98715990a069f9c77bc"
+    },
+    "real-save-fingerprints.json": {
+      "file": "real-save-fingerprints.json",
+      "bytes": 5358,
+      "sha256": "1b34521eab05c996ac56fab27f06a99d614adadd4f6e4fadc5f25c11de3daa3e"
+    },
+    "gates.json": {
+      "file": "gates.json",
+      "bytes": 1264,
+      "sha256": "40ac29a41b184102a811b6d1de8f4d54ebcfb95b6caa2463875509fb46b42eb4"
+    },
+    "superseded-budget.json": {
+      "file": "superseded-budget.json",
+      "bytes": 14062,
+      "sha256": "3bca2e9a2d574010b4e824ca574e46182af099db03b80e3651ea0efd0f846e67"
+    }
+  },
+  "inherited": {
+    "L1 all evidence": "../index.json",
+    "L1 thresholds and camera": "../comparison.json"
+  },
+  "licenceFilter": "Local source/bake data, CC0-derived in-scope scene pixels, reviewed native frames; no cat model or cat imagery, real/isolated save body, licensed private source, private path or credential.",
+  "integrity": "Hashes of stored files. Gzip output preserves raw capture data after substituting isolated directory names."
+}

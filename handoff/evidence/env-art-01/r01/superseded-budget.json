@@ -1,0 +1,636 @@
+{
+  "originalThresholds": {
+    "fpsMin": 45,
+    "p95MaxMs": 23.012
+  },
+  "before": {
+    "seconds": 30.480854,
+    "fps": 58.2004690550993,
+    "frames": 1774,
+    "floor": {
+      "max": 51.68,
+      "mean": 17.182,
+      "n": 1774,
+      "p50": 16.741,
+      "p95": 22.227,
+      "p99": 24.578
+    },
+    "nearestRank": {
+      "0.95": 22.243,
+      "0.99": 24.619
+    },
+    "greaterThanMs": {
+      "33.333333333333336": 3,
+      "50": 1,
+      "100": 0,
+      "250": 0
+    },
+    "host": {
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "allRunThermals": [
+        "nominal"
+      ],
+      "processRssPeakMiB": 783.7
+    },
+    "coldReadyMs": 6256,
+    "distanceM": 61.9798202998936,
+    "waypointsInWindow": 20,
+    "cpuRenderMs": {
+      "max": 4.607,
+      "mean": 1.153,
+      "n": 1775,
+      "p50": 1.146,
+      "p95": 1.468,
+      "p99": 1.761
+    },
+    "gpuTimerStatus": "NOT_AVAILABLE",
+    "pass": true
+  },
+  "after": {
+    "seconds": 30.370844,
+    "fps": 58.1478736646238,
+    "frames": 1766,
+    "floor": {
+      "max": 73.398,
+      "mean": 17.198,
+      "n": 1766,
+      "p50": 16.738,
+      "p95": 22.405,
+      "p99": 24.344
+    },
+    "nearestRank": {
+      "0.95": 22.431,
+      "0.99": 24.414
+    },
+    "greaterThanMs": {
+      "33.333333333333336": 4,
+      "50": 1,
+      "100": 0,
+      "250": 0
+    },
+    "host": {
+      "power": [
+        "AC_FULL"
+      ],
+      "thermal": [
+        "nominal"
+      ],
+      "allRunThermals": [
+        "nominal"
+      ],
+      "processRssPeakMiB": 937.8
+    },
+    "coldReadyMs": 6011,
+    "distanceM": 62.3647228553891,
+    "waypointsInWindow": 20,
+    "cpuRenderMs": {
+      "max": 2.743,
+      "mean": 1.16,
+      "n": 1767,
+      "p50": 1.154,
+      "p95": 1.462,
+      "p99": 1.668
+    },
+    "gpuTimerStatus": "NOT_AVAILABLE",
+    "pass": true
+  },
+  "viewPeaks24Frames": {
+    "a-low-reverse": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          5.1,
+          3.94,
+          -10.7
+        ],
+        "forward": [
+          -0.416,
+          -0.279,
+          0.866
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 1558548,
+          "drawCalls": 1039,
+          "vramMiB": 2946.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "before": {
+          "triangles": 1569892,
+          "drawCalls": 1041,
+          "vramMiB": 2978.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "after": {
+          "triangles": 1571116,
+          "drawCalls": 1041,
+          "vramMiB": 2946.109375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 12568,
+        "drawCalls": 2,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 1224,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "a-rain": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          3.549,
+          4.639,
+          -6.464
+        ],
+        "forward": [
+          0.374,
+          -0.27,
+          -0.887
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "night"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 790871,
+          "drawCalls": 803,
+          "vramMiB": 2941.234375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "before": {
+          "triangles": 790871,
+          "drawCalls": 803,
+          "vramMiB": 2973.234375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "after": {
+          "triangles": 791483,
+          "drawCalls": 803,
+          "vramMiB": 2941.25,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 612,
+        "drawCalls": 0,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 612,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "a-shoulder": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          3.549,
+          4.639,
+          -6.464
+        ],
+        "forward": [
+          0.374,
+          -0.27,
+          -0.887
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 745129,
+          "drawCalls": 785,
+          "vramMiB": 2913.453125,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "before": {
+          "triangles": 745129,
+          "drawCalls": 785,
+          "vramMiB": 2945.453125,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "after": {
+          "triangles": 746149,
+          "drawCalls": 785,
+          "vramMiB": 2913.46875,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 1020,
+        "drawCalls": 0,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 1020,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "b-porch": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          -6.523,
+          4.32,
+          2.361
+        ],
+        "forward": [
+          0.841,
+          -0.184,
+          -0.509
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 1171353,
+          "drawCalls": 700,
+          "vramMiB": 2946.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "before": {
+          "triangles": 1171353,
+          "drawCalls": 700,
+          "vramMiB": 2978.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "after": {
+          "triangles": 1172373,
+          "drawCalls": 700,
+          "vramMiB": 2946.109375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 1020,
+        "drawCalls": 0,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 1020,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "b-window": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          -4.85,
+          4.25,
+          -0.65
+        ],
+        "forward": [
+          0.985,
+          -0.123,
+          0.125
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 836782,
+          "drawCalls": 434,
+          "vramMiB": 2946.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "before": {
+          "triangles": 836782,
+          "drawCalls": 437,
+          "vramMiB": 2978.09375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        },
+        "after": {
+          "triangles": 837590,
+          "drawCalls": 437,
+          "vramMiB": 2946.109375,
+          "resourceCount": 2255,
+          "nodeCount": 3736
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 808,
+        "drawCalls": 3,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 808,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "b-window-rain": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          -4.85,
+          4.25,
+          -0.65
+        ],
+        "forward": [
+          0.985,
+          -0.123,
+          0.125
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "night"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 2007551,
+          "drawCalls": 1120,
+          "vramMiB": 2942.234375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "before": {
+          "triangles": 2007551,
+          "drawCalls": 1122,
+          "vramMiB": 2973.734375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "after": {
+          "triangles": 2008563,
+          "drawCalls": 1122,
+          "vramMiB": 2942.25,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 1012,
+        "drawCalls": 2,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 1012,
+        "drawCalls": 0,
+        "vramMiB": -31.484375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "c-far-rock": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          0.4,
+          2.25,
+          9.8
+        ],
+        "forward": [
+          0.775,
+          -0.286,
+          0.564
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 410776,
+          "drawCalls": 138,
+          "vramMiB": 2946.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "before": {
+          "triangles": 410776,
+          "drawCalls": 141,
+          "vramMiB": 2978.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "after": {
+          "triangles": 410776,
+          "drawCalls": 141,
+          "vramMiB": 2946.390625,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 0,
+        "drawCalls": 3,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "c-near-rock": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          4.28,
+          1.004,
+          13.68
+        ],
+        "forward": [
+          0.877,
+          -0.386,
+          0.285
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 670056,
+          "drawCalls": 214,
+          "vramMiB": 2946.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "before": {
+          "triangles": 670056,
+          "drawCalls": 216,
+          "vramMiB": 2978.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "after": {
+          "triangles": 669816,
+          "drawCalls": 205,
+          "vramMiB": 2946.390625,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": -240,
+        "drawCalls": -9,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": -240,
+        "drawCalls": -11,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "c-side-rock": {
+      "matchedCamera": {
+        "activeEnvironment": "",
+        "exposure": 1.0,
+        "eye": [
+          5.8,
+          1.925,
+          15.88
+        ],
+        "forward": [
+          0.405,
+          -0.766,
+          -0.499
+        ],
+        "fov": 59.0,
+        "isPlayerCamera": true,
+        "sdfgi": true,
+        "weather": "day"
+      },
+      "peak": {
+        "a0": {
+          "triangles": 303892,
+          "drawCalls": 130,
+          "vramMiB": 2946.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "before": {
+          "triangles": 303892,
+          "drawCalls": 134,
+          "vramMiB": 2978.375,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        },
+        "after": {
+          "triangles": 304676,
+          "drawCalls": 134,
+          "vramMiB": 2946.390625,
+          "resourceCount": 2255,
+          "nodeCount": 3812
+        }
+      },
+      "deltaSinceA0": {
+        "triangles": 784,
+        "drawCalls": 4,
+        "vramMiB": 0.015625,
+        "resourceCount": 0,
+        "nodeCount": 0
+      },
+      "deltaR01Only": {
+        "triangles": 784,
+        "drawCalls": 0,
+        "vramMiB": -31.984375,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    }
+  },
+  "maxMatchedIncrease": {
+    "deltaSinceA0": {
+      "triangles": 12568,
+      "drawCalls": 4,
+      "vramMiB": 0.015625,
+      "resourceCount": 0,
+      "nodeCount": 0
+    },
+    "deltaR01Only": {
+      "triangles": 1224,
+      "drawCalls": 0,
+      "vramMiB": -31.484375,
+      "resourceCount": 0,
+      "nodeCount": 0
+    }
+  },
+  "budgetPass": false,
+  "zeroNewTexturesLightsAndPersistentUpdaters": true,
+  "limit": "Local native L2 developer windows, no new long thermal or offshore grade. Process RSS includes asynchronous startup. Frame counts are renderer totals over the same view, not ready geometry triangle counts."
+}
