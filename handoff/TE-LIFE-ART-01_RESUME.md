@@ -96,3 +96,8 @@ bash tools/godot/life_art_01/run.sh "$WRECK" "$SRC" --native --life-art-case wre
 配对正式窗各自用新目录并加 `--no-life-art-01`。手动入口从原小屋开始最多 120 秒，脚本启动选项不代表人工美术验收。G34-C OFF 旧入口使用 `--legacy`。源码可按独立增量 revert `c62fffd`，原存档 schema 和字段沿用。保留冷启动日志、录像帧及隔离档原件；唯一或失败证据须经留档完整性核验才可清理，外审用索引与压缩件可独立追溯。WSL1.0 启动及交接记录三个登记工作树与零新增完整树，根目录约 13.81 GiB、可用约 39.67 GiB。
 
 ENV R01 技术 APPROVED_PARTIAL、G34-C 原 FAIL、R01 独立 PASS_SCOPED 和当前存档 P1 CLOSED_VERIFIED_SCOPED 继续保留。QA_LEVEL=L2 / QA_STATUS=NOT_RUN，PRODUCT_GATE / PRODUCTION_GATE=HOLD。开发交接后停止。在总控和 Lance 另行批准前，原 R02、LIFE-ART-02、公共光学和其余批次保持待批。OP-01～25、新海域、章鱼洞、成熟沉船、六居民、猫商业许可 P0 等继续使用唯一质量待办。 [能力台账](../docs/engine/CAPABILITY_REGISTER.md) · [产品路线](../docs/PRODUCT_ROADMAP.md) · [唯一质量待办](../art/QUALITY_BACKLOG.md)
+
+## 2026-12-15 · Lance 批准 LIFE-ART-01 技术 APPROVED_PARTIAL 收口
+
+- Lance 已批准 **LIFE-ART-01 技术 `APPROVED_PARTIAL` 收口**（锁定生产源码 `c62fffdeea0519a3cfb441d9c8f7b5912c022b60`，本地 QA HEAD `1d7037092a624a94056329fbfb0cad63ff07565a`，公开快照 `25b0e65318e5f4c66845b4de1fa95da62a7bef71`），授权进入 `TE-LIFE-ART-02`。
+- 完整保留既有独立 L2 `PARTIAL`（存档与近礁/残舱正式性能 `PASS_SCOPED`、美术样本与资源常驻 `PARTIAL`、Lance 人工美术签收 `NOT_RUN`）、开发复合断言失败与无效样本、G34-C 原 `FAIL` / R01 独立 `PASS_SCOPED` / `G34C_SAVE_ROLLBACK_01` `CLOSED_VERIFIED_SCOPED`；不启材质 R01，不重开 ENV/G34；`PRODUCT_GATE/PRODUCTION_GATE=HOLD`。 [独立 QA 裁决](evidence/life-art-01/qa/REVIEW.md) · [接续 LIFE-ART-02](TE-LIFE-ART-02_RESUME.md)

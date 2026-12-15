@@ -518,3 +518,11 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 - **OP-15 / OP-16 / 海草形态 / SEA-01-OCTO-RETURN** · 原生样本检出浅礁龟姿态变化及鱼中心相对于礁底的异常样本，分别待完整周期、鱼体包络、实际可见性诊断。海草及章鱼留项按原状态。正式近礁两窗达线且热态等价，残舱达线但 ON 出现 fair，显存常驻目标继续 PARTIAL。OP-25、历史抖动、原 G34-C FAIL、R01 PASS_SCOPED、猫许可 P0、六居民、成熟沉船、新海域和所有其他留项保留。 [实机与门禁](../handoff/evidence/life-art-01/index.json)
 
 - **OP-13 / OP-14 · LIFE-ART-01 独立 L2**。实机复核原贴图、浅礁与残舱。保留鲱鱼偏亮、冠螺泛白、刺参细节偏淡和海胆独立近景缺测。常驻 PARTIAL，工程 READY_TO_ADVANCE_RECOMMENDED。 [独立证据](../handoff/evidence/life-art-01/qa/REVIEW.md)
+
+### LIFE-ART-01 已批准收口与 LIFE-ART-02 开发自测（2026-12-15）
+
+- **LIFE-ART-01 · 技术 `APPROVED_PARTIAL` 收口**：Lance 已批准 `c62fffde` / `1d703709` / 公开 `25b0e653` 技术收口并启动 `TE-LIFE-ART-02`；保留独立 L2 `PARTIAL`、存档与双水域性能 `PASS_SCOPED`、美术样本与常驻 `PARTIAL`、人工美术签收 `NOT_RUN`、开发复合断言失败与无效样本、G34-C 原 FAIL 与 `G34C-SAVE-ROLLBACK-01` 关闭记录，不启材质 R01，不重开 ENV/G34。
+- **OP-13 · 残舱鲱鱼行为**：开发自测 `PASS_SCOPED`（锁定 `3215def3`），仍 **OPEN 待独立 L2 QA 与 Lance 人工签收**。6 条 `pacific-herring.glb` 修正 `+X` 朝向（中位误差 `90.70°→1.70°`）、驱动内置 `StrokeSin/Cos` 尾摆（`0→0.959/0.958`）与爆发-滑行转弯倾侧，`0/132` 碰撞，保留 LA01 材质与原锚点；LA01 鲱鱼偏亮材质债仍归 `OP-14`。
+- **OP-15 · 海龟自然划水与绕岩**：开发自测 `PASS_SCOPED`（锁定 `3215def3`），仍 **OPEN 待独立 L2 QA 与 Lance 人工签收**。2 只海龟浮沉与俯仰解耦（跨度 `36.8°→23.0°/13.4°`、单步最大跳变 `15.0°–17.4°→1.60°–2.40°`、非冻结姿态），全鳍宽前瞻越岩将撞岩由 `54/201`、`86/201` 均降至 `0/200`，峰值速 `<=1.88/1.27 m/s` 无突跳。
+- **OP-16 · 近礁鱼群避障**：开发自测 `PASS_SCOPED`（锁定 `3215def3`），仍 **OPEN 待独立 L2 QA 与 Lance 人工签收**。21 蓝吊、6 小丑鱼、12 断崖鲱鱼（15 KiB 惰性 `O(1)` 礁顶缓存）及 4 铜带蝶鱼（6 向足迹+前瞻）3D 包络穿岩由 `2,900` 次（OFF）降至 `0` 次（ON，200 ticks）；近礁/残舱 30 s 配对正式性能全部达线无退化（`nominal + AC_CHARGING 100%` 如实记录）。
+- **延续保留**：`OP-14` 材质余项、海草/珊瑚形态（LIFE-ART-03）、章鱼回栖、海洋公共光学、`G30-GTM-COMMERCIAL-CAT-LICENSE` P0 发行阻断、`OP-25 / PERF-THERMAL-01`、`RENDER-JITTER-01`、`SEA-01-LIFECYCLE-EQUIV`、`ENG-12`（退出 `7 Texture RID / 5 ObjectDB`）及资源常驻 `PARTIAL` 原样保留。 [LIFE-ART-02 交接与原始证据](../handoff/TE-LIFE-ART-02_RESUME.md)

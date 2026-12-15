@@ -37,6 +37,7 @@ var world_loader = null
 var coast_stream = null
 
 var enabled := true
+var life_art_02_enabled := false
 var paused := false
 var active_visuals := false
 var _stopping := false
@@ -58,6 +59,7 @@ var _shaft_mat: ShaderMaterial = null
 var _fill_light: OmniLight3D = null
 var _barnacle_count := 0
 var _fish_agents: Array = [] # [{node, base_local, phase, speed, radius_x, radius_z, y_amp}]
+var _la02_fish_updates := 0
 var _prop_count := 0
 var _marine_count := 0
 
@@ -727,14 +729,29 @@ func _build_sheltering_marine_life() -> void:
 			_visual_group.add_child(inst)
 			var base_local := Vector3(-0.30 + float(fi) * 0.22, 1.62 + float(fi % 3) * 0.20, 0.18 + (float(fi % 2) - 0.5) * 0.48)
 			inst.position = base_local
+			var hmesh := inst.find_child("PacificHerring", true, false) as MeshInstance3D
+			if hmesh == null and inst is MeshInstance3D:
+				hmesh = inst as MeshInstance3D
+			if hmesh != null:
+				hmesh.extra_cull_margin = 0.16
+			var init_ph := float(fi) * 1.15
+			var init_dir := Vector3(-sin(init_ph), 0.0, cos(init_ph * 1.35)).normalized()
 			_fish_agents.append({
 				"node": inst,
+				"mesh_node": hmesh,
+				"scale_val": sc,
 				"base_local": base_local,
-				"phase": float(fi) * 1.15,
+				"phase": init_ph,
+				"route_t": init_ph,
+				"stroke_phase": float(fi) * 1.93,
 				"speed": 0.42 + float(fi % 3) * 0.08,
 				"radius_x": 0.58 + float(fi % 2) * 0.22,
 				"radius_z": 0.38 + float((fi + 1) % 2) * 0.18,
 				"y_amp": 0.09,
+				"dir": init_dir,
+				"yaw_rate": 0.0,
+				"bank": 0.0,
+				"effort": 0.55,
 			})
 			_marine_count += 1
 
@@ -834,29 +851,108 @@ func update(delta: float, player_pos: Vector3, cam_pos: Vector3, indoors: bool, 
 
 	# Gently animate the 6 sheltering fish beneath the broken deck beams
 	var diver_local := world_to_hold(cam_pos)
+	var dt := minf(delta, 0.05)
 	for f in _fish_agents:
 		var node: Node3D = f["node"]
 		if not is_instance_valid(node):
 			continue
-		var ph: float = float(f["phase"]) + _sim_time * float(f["speed"])
+		if not life_art_02_enabled:
+			var ph: float = float(f["phase"]) + _sim_time * float(f["speed"])
+			var base: Vector3 = f["base_local"]
+			var tx: float = base.x + cos(ph) * float(f["radius_x"])
+			var tz: float = base.z + sin(ph * 1.35) * float(f["radius_z"])
+			var ty: float = base.y + sin(ph * 0.9) * float(f["y_amp"])
+			var target := Vector3(tx, ty, tz)
+			# Softly yield away from diver inside the hold
+			var away := target - diver_local
+			var d2 := away.length()
+			if d2 < 1.35 and d2 > 0.01:
+				target += (away / d2) * (1.35 - d2) * 0.55
+				target.x = clampf(target.x, -1.75, 1.85)
+				target.y = clampf(target.y, 0.85, 2.35)
+				target.z = clampf(target.z, -1.15, 1.15)
+			var prev := node.position
+			node.position = prev.lerp(target, 1.0 - exp(-delta * 2.8))
+			var vel := node.position - prev
+			if vel.length_squared() > 0.000004:
+				node.rotation.y = atan2(vel.x, vel.z)
+			continue
+
+		# LIFE-ART-02 (OP-13): Active propulsion, +X head alignment, turn banking & built-in blend-shape tail wave.
+		var spd_param: float = float(f["speed"])
+		var ph0: float = float(f["phase"])
+		var cadence := 0.5 + 0.5 * sin(_sim_time * (1.15 + spd_param * 0.65) + ph0 * 2.31)
+		var glide_mod := 0.78 + 0.44 * pow(cadence, 1.35)
+		var ph: float = float(f["route_t"]) + dt * spd_param * glide_mod
+		f["route_t"] = ph
+
 		var base: Vector3 = f["base_local"]
-		var tx: float = base.x + cos(ph) * float(f["radius_x"])
-		var tz: float = base.z + sin(ph * 1.35) * float(f["radius_z"])
-		var ty: float = base.y + sin(ph * 0.9) * float(f["y_amp"])
+		var rx: float = float(f["radius_x"])
+		var rz: float = float(f["radius_z"])
+		var ya: float = float(f["y_amp"])
+		var tx: float = base.x + cos(ph) * rx
+		var tz: float = base.z + sin(ph * 1.35) * rz
+		var ty: float = base.y + sin(ph * 0.9) * ya
 		var target := Vector3(tx, ty, tz)
-		# Softly yield away from diver inside the hold
+
+		var yield_boost := 0.0
 		var away := target - diver_local
 		var d2 := away.length()
 		if d2 < 1.35 and d2 > 0.01:
+			var push_frac := (1.35 - d2) / 1.35
 			target += (away / d2) * (1.35 - d2) * 0.55
-			target.x = clampf(target.x, -1.75, 1.85)
-			target.y = clampf(target.y, 0.85, 2.35)
-			target.z = clampf(target.z, -1.15, 1.15)
+			target.x = clampf(target.x, -1.65, 1.75)
+			target.y = clampf(target.y, 1.05, 2.28)
+			target.z = clampf(target.z, -1.02, 1.02)
+			yield_boost = 0.35 * push_frac
+
 		var prev := node.position
-		node.position = prev.lerp(target, 1.0 - exp(-delta * 2.8))
-		var vel := node.position - prev
-		if vel.length_squared() > 0.000004:
-			node.rotation.y = atan2(vel.x, vel.z)
+		var new_pos := prev.lerp(target, 1.0 - exp(-dt * 4.2))
+		var vel := (new_pos - prev) / maxf(dt, 0.001)
+		var spd := vel.length()
+
+		var lane_tan := Vector3(-sin(ph) * rx, 0.9 * cos(ph * 0.9) * ya, 1.35 * cos(ph * 1.35) * rz)
+		var desired_dir: Vector3 = vel.normalized() if spd > 0.04 else (lane_tan.normalized() if lane_tan.length_squared() > 1e-6 else Vector3.RIGHT)
+		desired_dir.y = clampf(desired_dir.y, -0.36, 0.36)
+		desired_dir = desired_dir.normalized()
+
+		var cur_dir: Vector3 = f["dir"]
+		var prev_yaw := atan2(-cur_dir.z, cur_dir.x)
+		cur_dir = cur_dir.lerp(desired_dir, 1.0 - exp(-dt * 7.8)).normalized()
+		f["dir"] = cur_dir
+		var cur_yaw := atan2(-cur_dir.z, cur_dir.x)
+		var raw_yaw_rate := wrapf(cur_yaw - prev_yaw, -PI, PI) / maxf(dt, 0.001)
+		var yaw_rate := lerpf(float(f["yaw_rate"]), clampf(raw_yaw_rate, -2.5, 2.5), 1.0 - exp(-dt * 6.0))
+		f["yaw_rate"] = yaw_rate
+		var target_bank := clampf(-yaw_rate * 0.24, -0.28, 0.28)
+		var bank := lerpf(float(f["bank"]), target_bank, 1.0 - exp(-dt * 6.0))
+		f["bank"] = bank
+
+		var target_effort := clampf(0.34 + 0.52 * cadence + absf(yaw_rate) * 0.22 + yield_boost, 0.30, 1.0)
+		var effort := lerpf(float(f["effort"]), target_effort, 1.0 - exp(-dt * 5.5))
+		f["effort"] = effort
+		var beat_freq := clampf(9.2 + spd * 9.5 + absf(yaw_rate) * 2.4, 9.0, 16.5)
+		var stroke_ph := fposmod(float(f["stroke_phase"]) + dt * beat_freq, TAU)
+		f["stroke_phase"] = stroke_ph
+
+		# Align pacific-herring.glb local +X (head) with cur_dir, +Y dorsal, +Z across.
+		var across := cur_dir.cross(Vector3.UP)
+		if across.length_squared() < 1e-6:
+			across = Vector3.BACK
+		else:
+			across = across.normalized()
+		var up_v := across.cross(cur_dir).normalized()
+		var roll_ang := bank + 0.055 * effort * sin(stroke_ph)
+		var b := Basis(cur_dir, up_v, across).rotated(cur_dir, roll_ang)
+		var sc: float = float(f["scale_val"])
+		node.transform = Transform3D(b.scaled_local(Vector3.ONE * sc), new_pos)
+
+		var mi: MeshInstance3D = f["mesh_node"]
+		if mi != null and is_instance_valid(mi) and mi.get_blend_shape_count() >= 2:
+			var amp := 0.44 + 0.52 * effort
+			mi.set_blend_shape_value(0, amp * cos(stroke_ph))
+			mi.set_blend_shape_value(1, amp * sin(stroke_ph))
+		_la02_fish_updates += 1
 
 
 func consume_pending_toast() -> String:
@@ -868,6 +964,8 @@ func consume_pending_toast() -> String:
 func get_status() -> Dictionary:
 	return {
 		"enabled": enabled,
+		"lifeArt02Enabled": life_art_02_enabled,
+		"la02FishUpdates": _la02_fish_updates,
 		"activeVisuals": active_visuals,
 		"paused": paused,
 		"playerInsideHold": player_inside_hold,

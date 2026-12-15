@@ -1,3 +1,17 @@
+# TE-LIFE-ART-02 · 海洋生物行为与生命感 L2 开发交接
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-15（Antigravity 接管）· 同步 Lance 批准 **LIFE-ART-01 技术 `APPROVED_PARTIAL` 收口**（独立 L2 `PARTIAL`、存档与双水域正式性能 `PASS_SCOPED`、美术与常驻 `PARTIAL`、人工签收 `NOT_RUN`，不启材质 R01，保留 G34-C 原 FAIL 与 R01 关闭状态）。
+
+本轮锁定生产源码 `3215def3b1618ddf51c46ace694d0d3e1b63c24a`（仅改 5 个 `godot/scripts/*.gd`，零着色器/海洋/地形/存档/剧本/资产改动，新增 `--no-life-art-02` 独立回退且保留 LA01 材质）。OP-13 六残舱鲱鱼由 `90.70°` 横漂与零尾摆修正为 `1.70°` 中位朝向、内置 `StrokeSin/Cos` 尾摆活跃且 `0/132` 碰撞；OP-15 两只海龟解耦浮沉与俯仰（单步跳变 `15.0°–17.4°→1.60°–2.40°`）并全鳍宽前瞻越岩（撞岩 `54/201`、`86/201` 均降为 `0/200`）；OP-16 近礁 43 条鱼以 15 KiB 惰性 `O(1)` 礁顶缓存与蝶鱼前瞻将 3D 包络穿岩由 `2,900` 次降至 `0` 次。
+
+四段同源码 30 s 正式实游（M4 Metal 1080p Medium FSR2 0.77，热态均 `nominal`，供电均 `AC_CHARGING 100%` 如实披露）全部过线且零退化：近礁 ON `59.732 FPS / P95 20.391 ms`（OFF `59.667 / 20.702`），残舱 ON `59.764 FPS / P95 19.219 ms`（OFF `59.685 / 19.334`）。原生 `N/Y`、观察、三种 `E` 采集、隔离 `F5/F9`、真实离返、2×2+旧入口隔离及 19 个真实存档指纹全通。OP-13/15/16 开发 `PASS_SCOPED`，待独立 L2 QA 与 Lance 人工签收；猫商业许可 P0、OP-25、抖动及剩余质量债原样保留。等待研发总控外审，已立即停止。
+
+[RESUME](TE-LIFE-ART-02_RESUME.md) · [原始证据索引](evidence/life-art-02/index.json) · [门禁](evidence/life-art-02/gates.json)
+
+---
+
 # TE-LIFE-ART-01 · 独立 L2 定向复验
 
 2026-12-15 · QA **PARTIAL**，工程 **READY_TO_ADVANCE_RECOMMENDED**，产品与生产 **HOLD**，Lance 美术签收 **NOT_RUN**。锁定生产 c62fffdeea0519a3cfb441d9c8f7b5912c022b60，第一次许可过滤开发快照 432f60affdf730e183ca6b42fcaa11dcb5558395。
@@ -155,25 +169,6 @@ G34-C 原独立 FAIL 保留，R01 独立 L3 PASS_SCOPED 与 P1 当前阻断解�
 三店原生双向通行与真实 E 已测，六人挂载并实走避雨，放晴退出避雨。24 节点、9 标签、12 语境逐字核查。既有 A 只读导入、独立 B F5/F9、跨进程回读及 A/off 主备份拒绝已测，真实档指纹一致。雨夜三店短窗 59.735 FPS / P95 18.724 ms。六人最终美术与独立正式验收待外审。
 
 [RESUME](TE-G33B_RESUME.md) · [原始证据索引](evidence/g33b/index.json)
-
----
-# NPC-ASSET-PIPELINE-01-A · 许可过滤开发交接
-
-**DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=PARTIAL · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
-
-沿用原实验，补正一次 PF2.0 L1 快照。MPFB 成人网格、T-Pose、固定四台正交相机和 GLB 静态数据已验证。测试体 1.730 m，臂展 1.745 m。四张 Cycles 离线诊断原图的像素及 IDAT 一致，公开副本仅过滤路径元数据。老陈成品 0/4，工作服与形象仍待美术制作及签收。预计单人 24–44 人时。原始证据留受控档案，工作树、代码与冻结剧本未改。等待研发总控外审。
-
-[阶段接力](NPC-ASSET-PIPELINE-01-A_RESUME.md) · [证据索引](evidence/npc-asset-pipeline-01-a/EVIDENCE.md) · [完整报告](evidence/npc-asset-pipeline-01-a/REPORT.md)
-
----
-
-# NPC-ASSET-PIPELINE-01-A · 许可过滤开发交接
-
-**DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L1 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=PARTIAL · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS**
-
-沿用原实验，补正一次 PF2.0 L1 快照。MPFB 成人网格、T-Pose、固定四台正交相机和 GLB 静态数据已验证。测试体 1.730 m，臂展 1.745 m。四张 Cycles 离线诊断原图的像素及 IDAT 一致，公开副本仅过滤路径元数据。老陈成品 0/4，工作服与形象仍待美术制作及签收。预计单人 24–44 人时。原始证据留受控档案，工作树、代码与冻结剧本未改。等待研发总控外审。
-
-[阶段接力](NPC-ASSET-PIPELINE-01-A_RESUME.md) · [证据索引](evidence/npc-asset-pipeline-01-a/EVIDENCE.md) · [完整报告](evidence/npc-asset-pipeline-01-a/REPORT.md)
 
 ---
 
@@ -414,7 +409,7 @@ fair 动态 P95 26.174 ms 超 23.012 ms，冷却后动态 18.829 ms，保留失�
 - **视觉与动态证据（`player.camera`，零试用猫入镜）**：晴天 [V01 海面](screenshots/te-ocean-energy-01/s2b/final_s2b_V01_surface_day.jpg) · [V02 浅水](screenshots/te-ocean-energy-01/s2b/final_s2b_V02_shallow_day.jpg) · [V03 海底平视](screenshots/te-ocean-energy-01/s2b/final_s2b_V03_seabed_level_day.jpg) · [V04 海底俯视](screenshots/te-ocean-energy-01/s2b/final_s2b_V04_seabed_down_day.jpg) · [V05 仰视 Snell 窗](screenshots/te-ocean-energy-01/s2b/final_s2b_V05_seabed_up_snell_day.jpg) · [V06 水线](screenshots/te-ocean-energy-01/s2b/final_s2b_V06_waterline_meniscus_day.jpg) · [V07 岸岩](screenshots/te-ocean-energy-01/s2b/final_s2b_V07_shore_rocks_day.jpg) · [V08 小艇干舱](screenshots/te-ocean-energy-01/s2b/final_s2b_V08_boat_waterline_day.jpg) · [V09 晴窗海](screenshots/te-ocean-energy-01/s2b/final_s2b_V09_cottage_window_day.jpg) · [V09 雨夜窗海](screenshots/te-ocean-energy-01/s2b/final_s2b_V09_cottage_window_rain_night.jpg) · [V01 雨夜海面](screenshots/te-ocean-energy-01/s2b/final_s2b_V01_surface_rain_night.jpg)；无音轨动态短片：[V06 水线 6.2 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V06_waterline.mp4) · [V07 岸浪飞溅 8.0 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V07_shore_splash.mp4) · [V08 小艇浮力 7.0 s](screenshots/te-ocean-energy-01/s2b/s2b_dyn_V08_boat_buoyancy.mp4)。
 - **真全栈持续性能、功能集成与诚实边界（1080p Medium FSR2 0.77，门禁 `>=45 FPS / P95<=23.012 ms`）**：
   - **E01 雨夜 10 min**：**`58.92 → 51.42 FPS`**，全 10 分钟 **`P95 17.56–21.65 ms`**（PASS），M02–M10 **`0` 帧 `>50 ms`**，`VRAM 2,367.1→2,367.1 MiB` 零漂移（漏传 `--telem-out` 致 E01 宿主 JSON `NOT_AVAILABLE`，已补别名待 L3 QA 补采）。[E01 JSON](evidence/te-ocean-energy-01/s2b/e01_rain_night_10m_final_s2b.json)
-  - **E02 水下 10 min**：**`59.70 → 57.26 FPS`**，全 10 分钟 **`P95 17.92–19.85 ms`**（PASS），`VRAM 2,342.7→2,342.7 MiB` 零漂移，`AC_FULL` 整机 `systemLoadApiW 23.13→19.63 W`（非游戏独占）、`pmsetThermWarn=false`、20 min 连续结束后直采 `临时目录中的 check_thermal=nominal`（逐样 `thermalState=NOT_AVAILABLE` 已如实披露）。[E02 JSON](evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b.json) · [E02 Host](evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b_host.json)
+  - **E02 水下 10 min**：**`59.70 → 57.26 FPS`**，全 10 分钟 **`P95 17.92–19.85 ms`**（PASS），`VRAM 2,342.7→2,342.7 MiB` 零漂移，`AC_FULL` 整机 `systemLoadApiW 23.13→19.63 W`（非游戏独占）、`pmsetThermWarn=false`、20 min 连续结束后直采 `/tmp/check_thermal=nominal`（逐样 `thermalState=NOT_AVAILABLE` 已如实披露）。[E02 JSON](evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b.json) · [E02 Host](evidence/te-ocean-energy-01/s2b/e02_underwater_10m_final_s2b_host.json)
   - **E03 海面 45 s**：**`57.20 FPS / P95 18.59 ms / max 22.73 ms / 0 帧 >50 ms / 446 DC`**（PASS）。[E03 JSON](evidence/te-ocean-energy-01/s2b/e03_float_45s_final_s2b.json)
   - **E04 30 s 真实输入路线（`4.84→80.28 m` 岸→游→潜→浮）**：**`59.57 FPS / P95 20.59 ms / 0 帧 >100 ms`**（PASS）。[E04 JSON](evidence/te-ocean-energy-01/s2b/e04_route_30s_final_s2b.json)
   - **集成与回退**：真实输入 `modes=[0,1,2,1]`、小艇登/摇荡/干舱/入水/潜游/返同艇/货仓/存档全 `true`、真实地面夜间远镇灯恢复、雨夜小屋与冻结 51 动作 G30 猫完好、4 天气切换零资源增长、`--no-ocean-s2b` 回退 `rollbackClean=true`。[B4 集成 JSON](evidence/te-ocean-energy-01/s2b/final_s2b_b4_integration.json) · [回退 JSON](evidence/te-ocean-energy-01/s2b/rollback_check_final_s2b.json) · [完整 S2-B 交接与试玩命令](TE-OCEAN-ENERGY-01_RESUME.md#11-te-ocean-energy-01--s2-b新一代统一海洋生产开发交接锁定源码-02e0da4b)
@@ -463,7 +458,7 @@ fair 动态 P95 26.174 ms 超 23.012 ms，冷却后动态 18.829 ms，保留失�
 - **Reuse First 资产审计与真实睡眠诚实 `BLOCKED`**：核查本地、历史仓（`HS09-TE-G04..G06`）、Sketchfab API 与 BlenderKit Free API，确认无合法免费写实带真睡/闭眼同骨架猫模型；遵守禁令不重复手调失败 32 骨旧骨架、不以静坐/占位冒充真睡、不擅自采购，在 [TE-G30-CAT-ASSET-AUDIT.md](../docs/engine/TE-G30-CAT-ASSET-AUDIT.md) 提交 Fab 商业候选决策（首选 Radik Bilalov *Cats Pack* USD 59.99/179.99；备选 KasitStudio *8 Cats Pack* USD 16.99/40.99），同时引入 Wikimedia Commons **Public Domain** 轻柔高频猫叫（`cat_mew_soft_g30_pd.wav`，`1627 Hz` 峰、`SNR 33.6 dB`）。
 - **G30 非阻塞陪伴生产与 L1 最小原生自测（4/4 PASS）**：显式开关 `--g30-cat-companion`（串联 `--g29-bicycle-transit`）交付：即插即用真睡 GLB 加载与诚实安全降级（`MISSING_FALLBACK_SAFE_SIT`）、大角度原地转向（`turn_left / turn_right`）+ 起停速度缓坡（保留 G14.1 直线步速同步）、不打扰归家迎门（`65%` 概率 / `45 s` 冷却）、轻柔猫叫与克制呼噜、零新增字段读档状态清理。M4 AC `lowpowermode=0` 1080p Medium FSR2 0.77 + `--g12-space`、`benchmarkOverride=false` 实测：(1) `g30-experience` 10/10 PASS（自主 `idle/roam` 着地、室内 `turnsInPlace=3` 观测 `["walk","turn_right"]`、`1.988 m`、原生 `KEY_B` 抚摸、`softMewPlayed=true`、`homecomingsTriggered=1`、原生 `F5` 安全落盘 `state="idle"`）；(2) `g30-rain-night-perf` 短观察 PASS（雨夜壁炉 + 自购阴影灯 `luminaireCount=5` + 活跃猫走 `3.88 m`：**`15.29 s / 737 帧 / 48.20 FPS / P95 22.105 ms`**，原表留档）；(3) `g30-restore` 跨进程原生 `F9` 精确恢复 PASS；(4) `g30-fallback-g29` 移除开关原生 `F9` 加载合成 `sleep/sideLying` 档安全降级 `sit` 零崩溃 PASS。[01 自主](g30_dev_evidence/01_day_cottage_cat_autonomous.jpg) · [02 近景抚摸](g30_dev_evidence/02_day_cat_closeup_pet.jpg) · [03 雨夜炉火](g30_dev_evidence/03_rain_night_hearth_cat.jpg) · [8.27s 真音轨短片（-30.5/-13.0 dB）](g30_dev_evidence/g30-cat-motion-pet-audio.mp4) · [737 帧原表](g30_dev_evidence/g30_rain_night_perf_raw.json.gz) · [完整 G30 交接与试玩命令](TE-G30_RESUME.md)
 - **未测项与边界**：真实睡眠 `BLOCKED_WAITING_OWNER_ASSET_DECISION`；`MANUAL_PLAYTEST`、猫咪主观动作/音频听感、独立 QA、正式 3×30 s 性能、Windows 与原生分辨率保持 `NOT_RUN`；长期未完成路线全部保留。
-- **工作区治理（`WORKSPACE_GATE: PASS`，WSL1.0 / 方案 A+，2026-12-09 独立文档提交，不改 G30 六项门禁与锁定源码 `122cf4a1`）**：已将 WSL-01～06 增量合入 `AGENTS.md`；在 `<受控备份目录>/` 建立完整本地 Git 恢复备份（`3.4 GiB`，67 refs、`fsck`/bundle/独立恢复读取全 PASS）并将 480 个独有历史文件（`343.40 MiB`）SHA-256 校验归档至 `_ARCHIVE/historical-unique-20261209/` 后，以标准 `git worktree remove` 安全卸载 30 个干净历史 worktree，清理 4 个空目录及根 `dist`/`node_modules`；根目录占用由 `45.57 GiB` 降至 **`13.19 GiB`**（净释放 **`32.38 GiB`**，基线 `B = 13.19 GiB`，Mac 可用空间 `20 GiB → 49 GiB`）；剩余 3 个 worktree（`HS09-T01.6` 共享主库、`HS09-TE-G20` 生产树、`HS09-TE-RC2-FINAL` dirty 例外留待负责人处置），共享 Git 目录 `HS09-T01.6/.git`（67 refs）与 `3d-resources` 完整未动。[WSL1.0 清理台账](../docs/engine/Tidehaven-WORKSPACE-LIFECYCLE-v1.0.md)
+- **工作区治理（`WORKSPACE_GATE: PASS`，WSL1.0 / 方案 A+，2026-12-09 独立文档提交，不改 G30 六项门禁与锁定源码 `122cf4a1`）**：已将 WSL-01～06 增量合入 `AGENTS.md`；在 `/Users/lancelee/Backups/Tidehaven-Git-Backup-20261209/` 建立完整本地 Git 恢复备份（`3.4 GiB`，67 refs、`fsck`/bundle/独立恢复读取全 PASS）并将 480 个独有历史文件（`343.40 MiB`）SHA-256 校验归档至 `_ARCHIVE/historical-unique-20261209/` 后，以标准 `git worktree remove` 安全卸载 30 个干净历史 worktree，清理 4 个空目录及根 `dist`/`node_modules`；根目录占用由 `45.57 GiB` 降至 **`13.19 GiB`**（净释放 **`32.38 GiB`**，基线 `B = 13.19 GiB`，Mac 可用空间 `20 GiB → 49 GiB`）；剩余 3 个 worktree（`HS09-T01.6` 共享主库、`HS09-TE-G20` 生产树、`HS09-TE-RC2-FINAL` dirty 例外留待负责人处置），共享 Git 目录 `HS09-T01.6/.git`（67 refs）与 `3d-resources` 完整未动。[WSL1.0 清理台账](../docs/engine/Tidehaven-WORKSPACE-LIFECYCLE-v1.0.md)
 - **G30-CAT-LIVING-POLISH 滑步修复与场景化生活动作增量（2026-12-10，锁定源码 `820bff121e98367a102d1cf7db0b09bdc9a43847`）**：实测 `Walk_F_RM = 0.5894 m/s`、`Walk_F_IP` 支撑期脚速 `0.494 m/s`、`Turn_L/R_RM = 3.806 rad/s`，标定 `matureBody.locomotion` 并接入 49 条精选 `_IP` 动作与 3 件本地隔离道具（猫碗/猫抓板/猫窝），实机验证进食饮水、磨爪、猫窝睡眠→醒后伸懒腰（`CatSimple_Idle_4`）与多样梳理/洗脸全通；`CAT-SLEEP-RESTORE-01` 登记 P2，保留 `G30-GTM-COMMERCIAL-CAT-LICENSE` 发行门禁。[滑步审计 JSON](g30_dev_evidence/g30_polish_gait_audit.json) · [生活动作 JSON](g30_dev_evidence/g30_polish_verify.json)
 - **G30-CAT-MOTION-LIGHT-CLOSURE 定向修复（2026-12-10，最终锁定源码 `5fbcb2204d1b656b9f604ee0b40ddc0662ffbc3c`，`SRC_DIFF_LINES = 0`）**：针对负责人实机试玩反馈的 4 项问题定向闭环（零改公共光照/导航/碰撞/存档，保持 L1）：(1) **`CAT-GAIT-01`**：按 `Walk_F_RM = 0.5893 m/s` 精确标定并切 `ANIMATION_CALLBACK_MODE_PROCESS_MANUAL` 同帧锁步位移推进、移除 `min_walk_rate=0.22` 钳制并加 `0.05 s` 起步混合窗，真支撑相 `p50 = 0.004 m/s`（`0.2 cm/步`）、`mean = 0.055 m/s`（`2.4 cm/步`）、稳态 `mean = 0.038 m/s`、同口径 32 mm 阈值三项齐降（`p50 0.061→0.006`、`mean 0.183→0.140`、`p95 0.851→0.663 m/s`）；诚实披露支撑↔摆动换向单帧过零致 `trueStanceAllMps.p95 = 0.480 m/s`（待负责人试玩裁决）；(2) **`CAT-TURN-01`**（5/5 PASS）：增补 `Walk_L/R_IP` 弧线行走（共 51 动作）、大角度先刹停再锁定 90°/180° 剪辑（`turnMidClipSwitches=0`）并按 RM 归一化角位移曲线驱动、移除猫碗/猫抓板/猫窝 3 处直接 `rotation.y` 瞬旋（`anchorYawSnaps=0`）；(3) **`CAT-AVOID-01`**（3/3 PASS）：全方向前向防撞 + 玩家停步绕行 + 拒绝贴墙横滑，沙发边缘/家具拐角/玩家阻挡 `maxContinuousLateralSlideM = 0.000 m`、`minPlayerDistM = 0.48 m`、`stuckRecoveries = 0`；(4) **`CAT-LIGHT-01`**（PASS）：根除 GLB 误导出 `alphaMode: BLEND` 与人为 `rim`/`albedo>1`，恢复不透明哑光 PBR（保留 ORM 眼部高光），实测雨夜闭炉无直光下猫体均值亮度 `0.002`（`p95 0.004`）与暗室地面 `0.003` 一致，零暗处发光轮廓。[运动避障 JSON](g30_dev_evidence/g30_motion_light_closure.json) · [三态光照 JSON](g30_dev_evidence/g30_light_ab.json) · [G30 交接](TE-G30_RESUME.md)
 

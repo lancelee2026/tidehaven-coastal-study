@@ -1,0 +1,512 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "thresholds": {
+    "minFps": 45.0,
+    "maxP95Ms": 23.012,
+    "minSecs": 30.0
+  },
+  "equivalenceNote": "All 4 paired formal 30s runs executed on final locked 3215def3 with identical hardware/render settings (M4 16GB, Godot 4.7.2 Metal Forward+, 1920x1080 Medium FSR2 0.77, 60 cap VSync), thermalState=nominal at entry and exit, and powerMode=AC_CHARGING (100% AC ExternalConnected=True, finishing trickle charge). Difference vs historical LA01 AC_FULL baseline is disclosed honestly.",
+  "offshoreInheritance": "Offshore dolphins/whale (G34-B) and shared ocean FFT were NOT modified (0 lines changed in offshore logic); offshore 30s formal performance is inherited from G34-B/C.",
+  "la01ReferenceBaseline": {
+    "reefOnFps": 59.965,
+    "reefOnP95Ms": 19.079,
+    "wreckOnFps": 59.061,
+    "wreckOnP95Ms": 19.097
+  },
+  "nearReef": {
+    "on": {
+      "runDir": "/tmp/te-life-art-02-perf-reef-on.yuYIOjvD",
+      "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+      "lifeArt02Enabled": true,
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "errors": [],
+      "checks": {
+        "acFullAtEntry": false,
+        "activeRoute": true,
+        "entryPowerMode": "AC_CHARGING",
+        "frameBudget": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDepartureReturn": true,
+        "nativeDive": true,
+        "nativeIsolatedF5F9": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeSurface": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "observedButterfly": true,
+        "reefReady": true
+      },
+      "powerMeta": {},
+      "windowSecs": 30.804,
+      "frameStats": {
+        "n": 1840,
+        "sumMs": 30804.111,
+        "fpsExact": 59.732,
+        "meanMs": 16.741,
+        "p50FloorMs": 16.5,
+        "p95FloorMs": 20.391,
+        "p99FloorMs": 22.468,
+        "p95NearestRankMs": 20.391,
+        "p99NearestRankMs": 22.509,
+        "maxMs": 125.983,
+        "gt33_333Ms": 2,
+        "gt50Ms": 1,
+        "gt100Ms": 1
+      },
+      "cpuRenderMs": {
+        "max": 2.353,
+        "mean": 0.7,
+        "n": 1841,
+        "p50": 0.685,
+        "p95": 0.915,
+        "p99": 1.152
+      },
+      "gpuRenderMs": null,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "distanceM": 67.061,
+      "depthMinM": 0.683,
+      "depthMaxM": 0.843,
+      "inFrustumSamplesNonZero": 107,
+      "inFrustumSamplesTotal": 143,
+      "inFrustumMax": 5,
+      "finalCounters": {
+        "drawCalls": 275,
+        "nodeCount": 4117,
+        "resourceCount": 2259,
+        "triangles": 776187,
+        "vramMiB": 2926.71875
+      },
+      "windowSampleCounters": [
+        {
+          "drawCalls": 469,
+          "nodeCount": 4117,
+          "resourceCount": 2259,
+          "triangles": 1226454,
+          "unixSec": 1797334974.69427,
+          "vramMiB": 2926.71875
+        },
+        {
+          "drawCalls": 296,
+          "nodeCount": 4117,
+          "resourceCount": 2259,
+          "triangles": 842313,
+          "unixSec": 1797334989.62626,
+          "vramMiB": 2926.71875
+        }
+      ],
+      "hostTelemetry": {
+        "samples": 18,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "entryThermal": "nominal",
+        "entryPowerMode": "AC_CHARGING",
+        "exitThermal": "nominal",
+        "exitPowerMode": "AC_CHARGING",
+        "rssPeakMiB": 962.6,
+        "godotCpuMeanPct": 45.1,
+        "deviceGpuBusyMeanPct": 84.4
+      },
+      "supervisor": {
+        "gamePid": 50197,
+        "exitCode": null,
+        "stopReason": null,
+        "thermalSamples": 18
+      },
+      "animalDeltas30s": {
+        "g28FishUpdates": 0,
+        "g25TurtleUpdates": 3890,
+        "g25TurtleQueries": 5368,
+        "g26FishUpdates": 75855,
+        "g26RockQueries": 578,
+        "g26RockCachedCellsEnd": 1075,
+        "g34bRockQueries": 7800
+      }
+    },
+    "off": {
+      "runDir": "/tmp/te-life-art-02-perf-reef-off.ZYNJODIT",
+      "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+      "lifeArt02Enabled": false,
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "errors": [],
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "reefReady": true
+      },
+      "powerMeta": {
+        "acFullAtEntry": false,
+        "batteryCapacityPct": 100.0,
+        "externalConnected": true,
+        "powerMode": "AC_CHARGING",
+        "thermalState": "nominal"
+      },
+      "windowSecs": 30.805,
+      "frameStats": {
+        "n": 1838,
+        "sumMs": 30804.542,
+        "fpsExact": 59.667,
+        "meanMs": 16.76,
+        "p50FloorMs": 16.51,
+        "p95FloorMs": 20.702,
+        "p99FloorMs": 22.974,
+        "p95NearestRankMs": 20.704,
+        "p99NearestRankMs": 23.096,
+        "maxMs": 88.145,
+        "gt33_333Ms": 3,
+        "gt50Ms": 2,
+        "gt100Ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 1.985,
+        "mean": 0.778,
+        "n": 1839,
+        "p50": 0.757,
+        "p95": 1.117,
+        "p99": 1.33
+      },
+      "gpuRenderMs": null,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "distanceM": 67.107,
+      "depthMinM": 0.683,
+      "depthMaxM": 0.843,
+      "inFrustumSamplesNonZero": 107,
+      "inFrustumSamplesTotal": 143,
+      "inFrustumMax": 5,
+      "finalCounters": {
+        "drawCalls": 275,
+        "nodeCount": 4117,
+        "resourceCount": 2259,
+        "triangles": 776187,
+        "vramMiB": 2926.71875
+      },
+      "windowSampleCounters": [
+        {
+          "drawCalls": 471,
+          "nodeCount": 4117,
+          "resourceCount": 2259,
+          "triangles": 1252705,
+          "unixSec": 1797335083.35986,
+          "vramMiB": 2926.71875
+        },
+        {
+          "drawCalls": 296,
+          "nodeCount": 4117,
+          "resourceCount": 2259,
+          "triangles": 842313,
+          "unixSec": 1797335098.31041,
+          "vramMiB": 2926.71875
+        }
+      ],
+      "hostTelemetry": {
+        "samples": 10,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "entryThermal": "nominal",
+        "entryPowerMode": "AC_CHARGING",
+        "exitThermal": "nominal",
+        "exitPowerMode": "AC_CHARGING",
+        "rssPeakMiB": 1042.7,
+        "godotCpuMeanPct": 44.0,
+        "deviceGpuBusyMeanPct": 76.9
+      },
+      "supervisor": {
+        "gamePid": 50371,
+        "exitCode": null,
+        "stopReason": null,
+        "thermalSamples": 10
+      },
+      "animalDeltas30s": {
+        "g28FishUpdates": 0,
+        "g25TurtleUpdates": 0,
+        "g25TurtleQueries": 0,
+        "g26FishUpdates": 0,
+        "g26RockQueries": 0,
+        "g26RockCachedCellsEnd": 0,
+        "g34bRockQueries": 0
+      }
+    },
+    "deltaOnMinusOff": {
+      "fps": 0.065,
+      "p95FloorMs": -0.311,
+      "p99FloorMs": -0.506,
+      "drawCalls": 0,
+      "nodes": 0,
+      "resources": 0,
+      "vramMiB": 0.0
+    }
+  },
+  "wreck": {
+    "on": {
+      "runDir": "/tmp/te-life-art-02-perf-wreck-on.0Z8UWjon",
+      "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+      "lifeArt02Enabled": true,
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "errors": [],
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "oldHarvest": true,
+        "originalWreckEntry": true,
+        "torchOn": true
+      },
+      "powerMeta": {
+        "acFullAtEntry": false,
+        "batteryCapacityPct": 100.0,
+        "externalConnected": true,
+        "powerMode": "AC_CHARGING",
+        "thermalState": "nominal"
+      },
+      "windowSecs": 30.754,
+      "frameStats": {
+        "n": 1838,
+        "sumMs": 30754.214,
+        "fpsExact": 59.764,
+        "meanMs": 16.732,
+        "p50FloorMs": 16.646,
+        "p95FloorMs": 19.219,
+        "p99FloorMs": 22.134,
+        "p95NearestRankMs": 19.223,
+        "p99NearestRankMs": 22.14,
+        "maxMs": 34.356,
+        "gt33_333Ms": 1,
+        "gt50Ms": 0,
+        "gt100Ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 1.431,
+        "mean": 0.712,
+        "n": 1839,
+        "p50": 0.682,
+        "p95": 1.003,
+        "p99": 1.183
+      },
+      "gpuRenderMs": null,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "distanceM": 46.677,
+      "depthMinM": 25.466,
+      "depthMaxM": 25.84,
+      "inFrustumSamplesNonZero": 72,
+      "inFrustumSamplesTotal": 143,
+      "inFrustumMax": 6,
+      "finalCounters": {
+        "drawCalls": 190,
+        "nodeCount": 3981,
+        "resourceCount": 2216,
+        "triangles": 491467,
+        "vramMiB": 2958.734375
+      },
+      "windowSampleCounters": [
+        {
+          "drawCalls": 441,
+          "nodeCount": 3981,
+          "resourceCount": 2216,
+          "triangles": 767705,
+          "unixSec": 1797335160.98129,
+          "vramMiB": 2958.734375
+        },
+        {
+          "drawCalls": 170,
+          "nodeCount": 3981,
+          "resourceCount": 2216,
+          "triangles": 418227,
+          "unixSec": 1797335175.92634,
+          "vramMiB": 2958.734375
+        }
+      ],
+      "hostTelemetry": {
+        "samples": 13,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "entryThermal": "nominal",
+        "entryPowerMode": "AC_CHARGING",
+        "exitThermal": "nominal",
+        "exitPowerMode": "AC_CHARGING",
+        "rssPeakMiB": 982.3,
+        "godotCpuMeanPct": 48.7,
+        "deviceGpuBusyMeanPct": 73.4
+      },
+      "supervisor": {
+        "gamePid": 50585,
+        "exitCode": null,
+        "stopReason": null,
+        "thermalSamples": 13
+      },
+      "animalDeltas30s": {
+        "g28FishUpdates": 11442,
+        "g25TurtleUpdates": 3814,
+        "g25TurtleQueries": 5280,
+        "g26FishUpdates": 74373,
+        "g26RockQueries": 179,
+        "g26RockCachedCellsEnd": 1070,
+        "g34bRockQueries": 0
+      }
+    },
+    "off": {
+      "runDir": "/tmp/te-life-art-02-perf-wreck-off.yiIKjKFs",
+      "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+      "lifeArt02Enabled": false,
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "errors": [],
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "originalWreckEntry": true,
+        "torchOn": true
+      },
+      "powerMeta": {
+        "acFullAtEntry": false,
+        "batteryCapacityPct": 100.0,
+        "externalConnected": true,
+        "powerMode": "AC_CHARGING",
+        "thermalState": "nominal"
+      },
+      "windowSecs": 30.829,
+      "frameStats": {
+        "n": 1840,
+        "sumMs": 30828.631,
+        "fpsExact": 59.685,
+        "meanMs": 16.755,
+        "p50FloorMs": 16.644,
+        "p95FloorMs": 19.334,
+        "p99FloorMs": 22.285,
+        "p95NearestRankMs": 19.334,
+        "p99NearestRankMs": 22.354,
+        "maxMs": 43.155,
+        "gt33_333Ms": 1,
+        "gt50Ms": 0,
+        "gt100Ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 2.313,
+        "mean": 0.76,
+        "n": 1841,
+        "p50": 0.707,
+        "p95": 1.13,
+        "p99": 1.347
+      },
+      "gpuRenderMs": null,
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "distanceM": 46.643,
+      "depthMinM": 25.466,
+      "depthMaxM": 25.84,
+      "inFrustumSamplesNonZero": 69,
+      "inFrustumSamplesTotal": 143,
+      "inFrustumMax": 6,
+      "finalCounters": {
+        "drawCalls": 185,
+        "nodeCount": 3981,
+        "resourceCount": 2216,
+        "triangles": 489135,
+        "vramMiB": 2990.734375
+      },
+      "windowSampleCounters": [
+        {
+          "drawCalls": 459,
+          "nodeCount": 3981,
+          "resourceCount": 2216,
+          "triangles": 769641,
+          "unixSec": 1797335346.44523,
+          "vramMiB": 2990.734375
+        },
+        {
+          "drawCalls": 225,
+          "nodeCount": 3981,
+          "resourceCount": 2216,
+          "triangles": 503479,
+          "unixSec": 1797335361.39429,
+          "vramMiB": 2990.734375
+        }
+      ],
+      "hostTelemetry": {
+        "samples": 12,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_CHARGING"
+        ],
+        "entryThermal": "nominal",
+        "entryPowerMode": "AC_CHARGING",
+        "exitThermal": "nominal",
+        "exitPowerMode": "AC_CHARGING",
+        "rssPeakMiB": 1026.3,
+        "godotCpuMeanPct": 43.3,
+        "deviceGpuBusyMeanPct": 78
+      },
+      "supervisor": {
+        "gamePid": 50789,
+        "exitCode": null,
+        "stopReason": null,
+        "thermalSamples": 12
+      },
+      "animalDeltas30s": {
+        "g28FishUpdates": 0,
+        "g25TurtleUpdates": 0,
+        "g25TurtleQueries": 0,
+        "g26FishUpdates": 0,
+        "g26RockQueries": 0,
+        "g26RockCachedCellsEnd": 0,
+        "g34bRockQueries": 0
+      }
+    },
+    "deltaOnMinusOff": {
+      "fps": 0.079,
+      "p95FloorMs": -0.115,
+      "p99FloorMs": -0.151,
+      "drawCalls": 5,
+      "nodes": 0,
+      "resources": 0,
+      "vramMiB": -32.0
+    }
+  }
+}

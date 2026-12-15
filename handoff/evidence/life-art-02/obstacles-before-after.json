@@ -1,0 +1,101 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "colliderEvidence": "All tested rock obstacles (reef_rim_south, octopus_shelter_east, coral_terrace_*, dropoff_rim_*, coast_stream @StaticBody3D@91/@93) are exact 1:1 ConcavePolygonShape3D colliders on collision_layer=3 matching mask 1.",
+  "probeMethod": "3D oriented BoxShape3D intersect_shape against actual mesh AABB + shader tail-sway margin + downward ray bed check across 200+ ticks (~22s).",
+  "b0LockedBefore": {
+    "sampleTicks": 200,
+    "fishCounts": {
+      "blueTang": 21,
+      "clownfish": 6,
+      "dropoffHerring": 12,
+      "butterfly": 4
+    },
+    "totalHitEvents": 2800,
+    "inFrustumHitEvents": 844,
+    "bySpecies": {
+      "blue_tang": 997,
+      "clownfish": 1188,
+      "dropoff_herring": 614,
+      "butterfly": 1
+    },
+    "byCollider": {
+      "anemone_ridge_north_Body_1": 220,
+      "dropoff_rim_north_Body_1": 70,
+      "dropoff_rim_north_Body_0": 88,
+      "anemone_ridge_north_Body_2": 221,
+      "anemone_ridge_north_Body_0": 227,
+      "north_terrace_extension_Body_1": 9,
+      "north_terrace_extension_Body_0": 15,
+      "@StaticBody3D@91": 161,
+      "octopus_shelter_east_Body_1": 60,
+      "octopus_shelter_east_Body_0": 76,
+      "dropoff_rim_south_Body_0": 156,
+      "@StaticBody3D@93": 161,
+      "dropoff_rim_center_Body_1": 57,
+      "dropoff_rim_center_Body_0": 36,
+      "ReefCaptureShape": 2
+    }
+  },
+  "pairedOff3215def3": {
+    "sampleTicks": 204,
+    "fishCounts": {
+      "blueTang": 21,
+      "clownfish": 6,
+      "dropoffHerring": 12,
+      "butterfly": 4
+    },
+    "totalHitEvents": 2940,
+    "inFrustumHitEvents": 977,
+    "bySpecies": {
+      "blue_tang": 1115,
+      "clownfish": 1209,
+      "dropoff_herring": 614,
+      "butterfly": 2
+    },
+    "byCollider": {
+      "anemone_ridge_north_Body_1": 225,
+      "dropoff_rim_north_Body_1": 75,
+      "anemone_ridge_north_Body_2": 219,
+      "anemone_ridge_north_Body_0": 231,
+      "dropoff_rim_north_Body_0": 93,
+      "north_terrace_extension_Body_1": 9,
+      "north_terrace_extension_Body_0": 15,
+      "@StaticBody3D@91": 166,
+      "octopus_shelter_east_Body_1": 59,
+      "octopus_shelter_east_Body_0": 78,
+      "dropoff_rim_south_Body_0": 156,
+      "@StaticBody3D@93": 229,
+      "dropoff_rim_center_Body_1": 56,
+      "dropoff_rim_center_Body_0": 37,
+      "ReefCaptureShape": 2
+    }
+  },
+  "pairedOn3215def3": {
+    "sampleTicks": 200,
+    "fishCounts": {
+      "blueTang": 21,
+      "clownfish": 6,
+      "dropoffHerring": 12,
+      "butterfly": 4
+    },
+    "totalHitEvents": 0,
+    "inFrustumHitEvents": 0,
+    "bySpecies": {
+      "blue_tang": 0,
+      "clownfish": 0,
+      "dropoff_herring": 0,
+      "butterfly": 0
+    },
+    "byCollider": {}
+  },
+  "cacheBounds": {
+    "g26RockRoofCacheGrid": "72x52 float32 (3744 cells, 14.98 KiB fixed, 0.5m spacing, lazy O(1), reset on departure/re-entry)",
+    "g26CachedCellsOn": 1068,
+    "g26RockQueriesOn": 1068,
+    "g25TurtleQueriesOn": 6710,
+    "g34bButterflyQueriesOn": 5832
+  },
+  "residualLimitations": [
+    "Diagnostic check covers 22s continuous patrol and native 30s reef route; rare long-duration multi-minute phase alignments remain subject to independent QA and Lance visual review."
+  ]
+}

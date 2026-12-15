@@ -499,3 +499,9 @@ ENV-ART-01-R01 独立 L2 已确认两肩实际运行支撑、晴雨与骑行、�
 继承批准 ENV-ART-01/R01 技术 APPROVED_PARTIAL 及独立 L2 PASS_SCOPED。现役 c62fffd 将 G28 六鲱鱼和六旧底栖从 A03 道具覆盖中按实际身份分离，恢复原有 CC0 贴图；冠螺和刺参沿原生成入口应用现有水柱传输及 PBR，采集与位置索引、两瓣扇贝、G34B/C、A02、S2 和旧入口保全。原生产先点验，最终源码开关前后取七阶段实际绑定和 12 个玩家相机。近礁、残舱原画质四窗达底线，残舱热态不等价。实际 N/Y、观察 J、冠螺/盘鲍/扇贝 E、流送离返和回退有证据，F5/F9 两次复合断言未全通过，旧水柱安全上浮、字节、非空字段的实证另列。OP-13 行为、OP-14 余下美术、海龟、礁岩、植物和章鱼保留。L2 开发 PARTIAL，独立 QA NOT_RUN，产品、生产 HOLD。 [生产及验收](../../handoff/TE-LIFE-ART-01_RESUME.md)
 
 LIFE-ART-01 独立 L2 复核实际 active material、旧入口、流送离返、存档安全上浮和原生输入。短窗计数与资源常驻分别裁决。 [独立证据](../../handoff/evidence/life-art-01/qa/index.json)
+
+### LIFE-ART-01 收口与 LIFE-ART-02 · 海洋生物行为与近礁避障（2026-12-15）
+
+Lance 已批准 **LIFE-ART-01 技术 `APPROVED_PARTIAL` 收口**（`c62fffde` / `1d703709` / 公开 `25b0e653`），保留独立 L2 `PARTIAL`、存档与性能 `PASS_SCOPED`、美术与常驻 `PARTIAL`、人工签收 `NOT_RUN` 及既有历史裁决，不启材质 R01。
+
+**TE-LIFE-ART-02**（Antigravity 接管，锁定生产源码 `3215def3b1618ddf51c46ace694d0d3e1b63c24a`，独立 `--no-life-art-02` 回退且不影响 LA01 材质，仅改 5 个 `godot/scripts/*.gd`，零新增永久节点/纹理/网格/灯光）：(1) `wreck_interior_g28.gd`（OP-13）修正 6 条残舱太平洋鲱鱼 `+X` 朝向（`90.70°→1.70°` 中位误差）、驱动内置 `StrokeSin/StrokeCos` 尾摆并加入爆发-滑行与转弯倾侧（`0/132` 碰撞）；(2) `reef_g25_life.gd`（OP-15）解耦 2 只海龟浮沉与俯仰消除 `±18.4°` 跷跷板（最大单步跳变 `15.0°–17.4°→1.60°–2.40°`），增配全鳍宽前瞻越岩（撞岩 `54/201`、`86/201` → `0/200`）；(3) `reef_g26_habitat.gd` 与 `reef_marine_g34b.gd`（OP-16）以固定 `14.98 KiB`（`72×52`）惰性 `O(1)` 礁顶缓存及蝶鱼 6 向足迹+前瞻将近礁 43 条鱼 3D 包络穿岩由 `2,900` 次降至 `0` 次（零改动外海鲸豚）。配对 30 s 原画质实游（`nominal + AC_CHARGING 100%` 如实记录）近礁 ON `59.732 / P95 20.391 ms`（OFF `59.667 / 20.702`）、残舱 ON `59.764 / P95 19.219 ms`（OFF `59.685 / 19.334`），原生控制、隔离 `F5/F9`、离返、2×2+旧入口开关隔离及 19 真实路径指纹全通。`DEV_GATE=PASS_SCOPED`，`QA_LEVEL=L2 / QA_STATUS=NOT_RUN`，`ENGINEERING_GATE=READY_FOR_REVIEW`，`PRODUCT_GATE/PRODUCTION_GATE=HOLD`，待研发总控外审与 Lance 签收。 [开发交接与证据](../../handoff/TE-LIFE-ART-02_RESUME.md)

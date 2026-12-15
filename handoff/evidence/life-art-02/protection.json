@@ -1,0 +1,87 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "priorLockedSourceSha": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "changedGodotFiles": [
+    "godot/scripts/main.gd",
+    "godot/scripts/reef_g25_life.gd",
+    "godot/scripts/reef_g26_habitat.gd",
+    "godot/scripts/reef_marine_g34b.gd",
+    "godot/scripts/wreck_interior_g28.gd"
+  ],
+  "shaderOceanTerrainSaveStoryAssetsChanged": false,
+  "newPermanentNodesTexturesMeshesLights": 0,
+  "flagMatrix": {
+    "fullStackOn": {
+      "lifeArt02Enabled": true,
+      "modules": {
+        "g25": true,
+        "g26": true,
+        "g28": true,
+        "g34b": true,
+        "main": true
+      },
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      }
+    },
+    "la02Off_la01On": {
+      "lifeArt02Enabled": false,
+      "modules": {
+        "g25": false,
+        "g26": false,
+        "g28": false,
+        "g34b": false,
+        "main": false
+      },
+      "lifeBindings": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "herringAlignMedDeg": 90.7,
+      "herringBlendAbsMax": [
+        0.0,
+        0.0
+      ]
+    },
+    "la01Off_la02On": {
+      "lifeArt02Enabled": true,
+      "modules": {
+        "g25": true,
+        "g26": true,
+        "g28": true,
+        "g34b": true,
+        "main": true
+      },
+      "lifeBindings": {},
+      "herring0Blend": [
+        -0.168135404586792,
+        0.823346734046936
+      ]
+    },
+    "legacyNoG34c": {
+      "g34cEnabled": false,
+      "lifeArt02Enabled": false,
+      "modules": {
+        "g25": false,
+        "g26": false,
+        "g28": false,
+        "g34b": false,
+        "main": false
+      },
+      "lifeBindings": {},
+      "herring0Blend": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "realSavePathsUnchanged": true,
+  "realSavePathsCount": 19
+}

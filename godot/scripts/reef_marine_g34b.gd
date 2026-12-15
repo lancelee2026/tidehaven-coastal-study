@@ -17,6 +17,8 @@ var mounts := {"outer": 0, "reef": 0}
 var releases := {"outer": 0, "reef": 0}
 var updates := {"outer": 0, "reef": 0}
 var mount_usec := {"outer": 0, "reef": 0}
+var life_art_02_enabled := false
+var la02_rock_queries := 0
 var actors: Dictionary = {}
 var shells: Array[Dictionary] = []
 var _groups: Dictionary = {}
@@ -120,7 +122,7 @@ func _add_swimmer(parent: Node3D, id: String, kind: String, scale_m: float, phas
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
 	actors[id] = {"node": node, "kind": kind, "phase": phase, "beat": rate, "scale": scale_m,
-		"amplitude": bend, "cycle": 0.0, "tailM": 0.0, "velocity": Vector3.ZERO, "minY": INF}
+		"amplitude": bend, "cycle": 0.0, "tailM": 0.0, "velocity": Vector3.ZERO, "minY": INF, "smoothY": INF}
 
 
 func _spawn_group(zone: String) -> void:
@@ -215,7 +217,8 @@ func _budget(zone: String, anchor: Vector2, camera: Vector3, enabled: bool, radi
 
 
 func update(delta: float, camera: Vector3, indoors: bool, submerged_mix: float) -> void:
-	_time += minf(delta,.05)
+	var dt := minf(delta, .05)
+	_time += dt
 	var solar: float = _stream._solar
 	var sun: Vector3 = _stream._sun
 	if not is_equal_approx(solar,_solar) or sun != _sun:
@@ -249,12 +252,28 @@ func update(delta: float, camera: Vector3, indoors: bool, submerged_mix: float) 
 		if kind != "butterfly":
 			var surface: float = _reef.sample_surface_y(pos.x,pos.z,6.0)
 			pos.y = minf(pos.y,surface-(2.9 if kind=="whale" else 1.0))
-		if kind == "butterfly":
-			if probe or row.minY == INF:
-				row.minY = _clear_fish_height(pos)
-			pos.y = maxf(pos.y,row.minY)
 		var later := _position(kind,phase,cycle+row.beat*.05,_time+.05)
 		var velocity := (later-planned)*20.0
+		if kind == "butterfly":
+			if not life_art_02_enabled:
+				if probe or row.minY == INF:
+					row.minY = _clear_fish_height(pos)
+				pos.y = maxf(pos.y,row.minY)
+			else:
+				var hdir := Vector2(velocity.x, velocity.z)
+				if probe or row.minY == INF:
+					row.minY = _clear_fish_height_la02(pos, hdir)
+				var target_y := clampf(maxf(pos.y, row.minY), row.minY, maxf(row.minY, _reef.waterline() - 0.36))
+				var prev_y: float = target_y if row.smoothY == INF else float(row.smoothY)
+				var rate := 12.0 if target_y > prev_y else 2.6
+				var smooth_y := lerpf(prev_y, target_y, 1.0 - exp(-dt * rate)) if dt > 0.0 else target_y
+				# Guarantee envelope safety floor while avoiding discrete upward snaps
+				smooth_y = maxf(smooth_y, row.minY - 0.02)
+				row.smoothY = smooth_y
+				pos.y = smooth_y
+				if dt > 0.001:
+					var climb_v := clampf((smooth_y - prev_y) / dt, -0.65, 0.65)
+					velocity.y = lerpf(velocity.y, climb_v, 0.55)
 		var direction := velocity.normalized()
 		var across := direction.cross(Vector3.UP).normalized()
 		var up := across.cross(direction)
@@ -296,6 +315,32 @@ func _clear_fish_height(pos: Vector3) -> float:
 	return top+.34
 
 
+func _clear_fish_height_la02(pos: Vector3, heading_xz: Vector2) -> float:
+	# LIFE-ART-02 (OP-16): Directed footprint + forward lookahead probe covering body/tail envelope.
+	var space := get_world_3d().direct_space_state
+	var fwd := heading_xz.normalized() if heading_xz.length_squared() > 1e-6 else Vector2(1.0, 0.0)
+	var side := Vector2(-fwd.y, fwd.x)
+	var top := -8.0
+	var offsets := [
+		Vector2.ZERO,
+		fwd * 0.42,
+		fwd * 0.96,
+		-fwd * 0.34,
+		side * 0.38,
+		-side * 0.38,
+	]
+	for off: Vector2 in offsets:
+		var point := Vector3(pos.x + off.x, _reef.waterline() + 0.05, pos.z + off.y)
+		var query := PhysicsRayQueryParameters3D.create(point, point + Vector3.DOWN * 6.5, 1 | 16)
+		query.collide_with_areas = false
+		query.hit_back_faces = true
+		var hit := space.intersect_ray(query)
+		la02_rock_queries += 1
+		if not hit.is_empty():
+			top = maxf(top, hit.position.y)
+	return minf(top + 0.42, _reef.waterline() - 0.36)
+
+
 func _update_sun() -> void:
 	for material in _materials.values():
 		material.set_shader_parameter("solar_weight",_solar)
@@ -319,4 +364,5 @@ func status() -> Dictionary:
 		attachments.append({"id":s.id,"collider":s.rock,"contact":[s.contact.x,s.contact.y,s.contact.z],
 			"normal":[s.normal.x,s.normal.y,s.normal.z],"mounted":_groups.has("reef")})
 	return {"actors":rows,"attached":attachments,"mounts":mounts.duplicate(),"releases":releases.duplicate(),
-		"updates":updates.duplicate(),"mountUsec":mount_usec.duplicate(),"cachedMeshes":_meshes.size(),"liveGroups":_groups.size()}
+		"updates":updates.duplicate(),"mountUsec":mount_usec.duplicate(),"cachedMeshes":_meshes.size(),"liveGroups":_groups.size(),
+		"lifeArt02Enabled":life_art_02_enabled,"la02RockQueries":la02_rock_queries}

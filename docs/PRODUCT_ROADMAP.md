@@ -1,6 +1,6 @@
 # 《海下拾光》产品路线
 
-**2026-12-15 现行阶段。** Lance 批准 ENV-ART-01/R01 技术 APPROVED_PARTIAL，独立 L2 PASS_SCOPED，原 A 美术、常驻内存 PARTIAL，OP-17 OPEN。R02 未批准。LIFE-ART-01 已获批并完成 L2 开发点验，六残舱鲱鱼、残舱底栖和两类旧标本接回原贴图／已有光学，实际美术及独立复核待审。猫与海仍为最高品质优先，长期发行方向以 Steam 国际买断为优先，当前产品和生产 HOLD。保留原 G34-C FAIL、R01 独立通过及当前存档阻断解除。 [海洋材质交接](../handoff/TE-LIFE-ART-01_RESUME.md) · [ENV 技术收口](../handoff/TE-ENV-ART-01-R01_RESUME.md)
+**2026-12-15 现行阶段。** Lance 已批准 LIFE-ART-01 技术 APPROVED_PARTIAL 收口（独立 L2 PARTIAL，存档与双水域正式性能 PASS_SCOPED，美术样本与常驻内存 PARTIAL，人工签收 NOT_RUN；不启材质 R01，不重开 ENV/G34）并授权推进 **TE-LIFE-ART-02**。Antigravity 已接管完成 LIFE-ART-02（锁定生产源码 `3215def3`，独立 `--no-life-art-02` 回退）L2 开发自测：OP-13 六残舱鲱鱼主动游姿与尾摆、OP-15 海龟去跷跷板与越岩、OP-16 近礁 43 条鱼零穿礁均达开发 `PASS_SCOPED`，近礁/残舱四窗 30 s 实游零退化，原生控制/隔离 `F5/F9`/离返与 19 真实路径保护全通；`QA_STATUS=NOT_RUN`、`ENGINEERING_GATE=READY_FOR_REVIEW`、`PRODUCT_GATE/PRODUCTION_GATE=HOLD`，待研发总控外审与 Lance 签收。猫与海仍为最高品质优先，Steam 国际买断优先，`G30-GTM-COMMERCIAL-CAT-LICENSE` P0 发行阻断与 G34-C 原 FAIL / R01 关闭记录原样保留。 [LIFE-ART-02 交接](../handoff/TE-LIFE-ART-02_RESUME.md) · [LIFE-ART-01 收口](../handoff/TE-LIFE-ART-01_RESUME.md)
 
 [产品纲领](PRODUCT_NORTH_STAR.md)确立第一人称海边独居慢生活。玩家在私人小屋陪猫、看海，按自己的节奏赶海、浮潜、捕捞、航行和体验剧情。经过自然海岸与坡地，玩家可主动到独立小镇交易和拜访居民。场景与资产通过公共生产接口继承能力。
 
@@ -132,3 +132,5 @@ G34-C R01 独立 L3 定向复验通过受测范围。存档安全、J 模态、�
 ENV-ART-01-R01 独立 L2 通过受测工程范围。样板 A 美术与常驻内存保持 PARTIAL，OP-17 OPEN，产品和生产 HOLD，待总控与 Lance 裁决。 [独立交接](../handoff/TE-ENV-ART-01-R01_RESUME.md)
 
 LIFE-ART-01 独立 L2 PARTIAL，工程 READY_TO_ADVANCE_RECOMMENDED，产品和生产 HOLD。存档、安全上浮、原生游离和双水域短窗及热态各自裁决。 [独立交接](../handoff/evidence/life-art-01/qa/REVIEW.md)
+
+Lance 已批准 LIFE-ART-01 技术 APPROVED_PARTIAL 收口（不启材质 R01），授权进入 **TE-LIFE-ART-02**。Antigravity 接管完成锁定生产源码 `3215def3` 开发交接：`DEV_GATE=PASS_SCOPED`、`QA_LEVEL=L2`、`QA_STATUS=NOT_RUN`、`ENGINEERING_GATE=READY_FOR_REVIEW`、`PRODUCT_GATE/PRODUCTION_GATE=HOLD`。OP-13 六残舱鲱鱼主动游姿与内置尾摆、OP-15 海龟平滑划水与全鳍宽越岩、OP-16 近礁 43 鱼零穿岩、近礁/残舱配对 30 s 原画质性能、原生操作/隔离 F5/F9/离返及 `--no-life-art-02` 独立回退全部通过开发自测，等待研发总控外审与 Lance 审阅。 [LIFE-ART-02 交接](../handoff/TE-LIFE-ART-02_RESUME.md)

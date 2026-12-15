@@ -1,0 +1,372 @@
+{
+  "task": "TE-LIFE-ART-02",
+  "source": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "lockedProductionBaseline": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "priorLocalQaHead": "1d7037092a624a94056329fbfb0cad63ff07565a",
+  "publicParent": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
+  "resume": "../../TE-LIFE-ART-02_RESUME.md",
+  "media": [
+    {
+      "file": "media/herring-after-near.jpg",
+      "bytes": 547840,
+      "sha256": "a04ddb0f6e96812d61dcea37fb115522a0f6aa343fcdb4b730fe663b6dd86d80"
+    },
+    {
+      "file": "media/herring-before-after.mp4",
+      "bytes": 796772,
+      "sha256": "6dd3fa55fb238ab686b4abb1964f996ace409c32921c7988d7f71532d5cb90f8"
+    },
+    {
+      "file": "media/herring-before-near.jpg",
+      "bytes": 545069,
+      "sha256": "acbcbb063329c71e729854f11a52940631341a1d6143859f7aeea0579f167d31"
+    },
+    {
+      "file": "media/reef-avoidance-before-after.mp4",
+      "bytes": 1634406,
+      "sha256": "8cb1ad8a9a6411428bb058ba6e42724d2a80a02d33a844851ea4c2e9f599f89d"
+    },
+    {
+      "file": "media/reef-fish-after-avoidance.jpg",
+      "bytes": 169728,
+      "sha256": "431db71891d57638227e4f861ba45947f9060a580ee6eb2b90b2aaf38712ee07"
+    },
+    {
+      "file": "media/turtle-after-clearance.jpg",
+      "bytes": 177634,
+      "sha256": "bce04d2d2bf6383b3d185a392d6152bc9d28c28f0fc433193036dc94c5f78045"
+    },
+    {
+      "file": "media/turtle-before-after.mp4",
+      "bytes": 3071064,
+      "sha256": "e6a8558ab914d52be3d2bee38fd83ec7303f045512578c99456025d06f27ddc8"
+    },
+    {
+      "file": "media/wreck-native-headlamp-on.jpg",
+      "bytes": 482302,
+      "sha256": "b0dffea7b928dfe9f81d808e4452348c23719f0ec25fc61842ab3dc660f3a841"
+    }
+  ],
+  "runs": {
+    "b0_before_c62fffde": {
+      "scope": "B0 BEFORE baseline on locked c62fffde (note: reef_fish_before camera sat inside @StaticBody3D@93; fixed in paired OFF on 3215def3).",
+      "kind": "valid_b0_baseline",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b0_before_c62fffde-run.json.gz",
+          "bytes": 156440,
+          "sha256": "9b3a1784699cf3b742b87b32366f851e3a8fba9067fc8a79d9112b2b5d6b0b2e",
+          "rawBytes": 1610224,
+          "rawSha256": "de031ad7d1308ebb6b84a15cfc08cb8db6cc775c1541f1f965608d66c1aa46af"
+        },
+        "host.json": {
+          "file": "raw/b0_before_c62fffde-host.json.gz",
+          "bytes": 1248,
+          "sha256": "a30c3a1c5388dd0991d45a712a704ad30b383ac72a94e2c04557a7016028d14e",
+          "rawBytes": 12097,
+          "rawSha256": "fcc486b98fdb4a7310862792df5166425be9068ff901b42890195d47f113c3a2"
+        },
+        "supervisor.json": {
+          "file": "raw/b0_before_c62fffde-supervisor.json.gz",
+          "bytes": 150,
+          "sha256": "eadef11da83d31d95749679bc98ef32518d95a494b23f46a15d05dbd4f199bdf",
+          "rawBytes": 141,
+          "rawSha256": "03075751014f8f59aac7e1068ffaac5f16ee7c0deec24073f6c4a97db99338cb"
+        }
+      }
+    },
+    "b2_diag_on": {
+      "scope": "Final locked PROD_SRC (3215def3) LA02 ON behavior, orientation, blend shapes, turtle kinematics, and 3D envelope collision diagnostic.",
+      "kind": "valid_final_diagnostic",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_diag_on-run.json.gz",
+          "bytes": 125686,
+          "sha256": "2635db146599a6e90b27bf7615b263613c2f2fb4d6f459e70542af1ba0b38d60",
+          "rawBytes": 1130599,
+          "rawSha256": "3ff1f57497448be904320904224f0c97eeaba0a1e64782309c03e4ec9212966a"
+        },
+        "host.json": {
+          "file": "raw/b2_diag_on-host.json.gz",
+          "bytes": 1173,
+          "sha256": "92015b53ee26d928c873cf407f439205c83d9be058449a1ff32122a00d0c0737",
+          "rawBytes": 11046,
+          "rawSha256": "9b3f5e161b48899394b5c7764446066e5d97459019d9ba04ffd4446cbe8537d0"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_diag_on-supervisor.json.gz",
+          "bytes": 138,
+          "sha256": "2693930e08769ed72b79809b43e98a94982218201bd81d11d2170b671f5681ac",
+          "rawBytes": 139,
+          "rawSha256": "c0913b77361d8ef0bf0d69383d3a2ea35983b218698c116dec6a9a9d876695f0"
+        }
+      }
+    },
+    "b2_diag_off": {
+      "scope": "Final locked PROD_SRC (3215def3) --no-life-art-02 OFF paired control (verifies c62fffde motion restore while LA01 materials stay bound).",
+      "kind": "valid_final_diagnostic",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_diag_off-run.json.gz",
+          "bytes": 161989,
+          "sha256": "127a618132c4acec4a984c8d90837d508b21282abddb8051c8c6db50e8b0026f",
+          "rawBytes": 1645953,
+          "rawSha256": "d1c83bf40e73ccadb0319eb7141abace89d1ad87bcff0f886d2b64798effe334"
+        },
+        "host.json": {
+          "file": "raw/b2_diag_off-host.json.gz",
+          "bytes": 1201,
+          "sha256": "d599a9aa6bf518d6d6805bca1d424a2087a62d566462718cf9225a8c60dae9bc",
+          "rawBytes": 11052,
+          "rawSha256": "d5eaf3920a3401f5b451c0771780cd6bc213f93071ce912204ebdfba0b989108"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_diag_off-supervisor.json.gz",
+          "bytes": 138,
+          "sha256": "e6eaa42bff697d3f06630abb0adde7f6c0b72ec18aa7ed17bf864b876aee904e",
+          "rawBytes": 139,
+          "rawSha256": "4cffc1499eff465552539b87f649ee61aa343d99cdbc7bd10710f0d20e7f4468"
+        }
+      }
+    },
+    "b2_la01_off_la02_on": {
+      "scope": "Flag combination --no-life-art-01 + LA02 ON on 3215def3 (verifies LA01 rollback leaves LA02 behavior active).",
+      "kind": "valid_final_isolation",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_la01_off_la02_on-run.json.gz",
+          "bytes": 3700,
+          "sha256": "568eaff576f7adf8e09df76fd6af5e61659339573d3ee80dcbcad944f5684115",
+          "rawBytes": 9393,
+          "rawSha256": "80eac0989d881372478868626cc17bce5e853d27d67a1765921d21b2df966351"
+        },
+        "host.json": {
+          "file": "raw/b2_la01_off_la02_on-host.json.gz",
+          "bytes": 805,
+          "sha256": "08dc3b2757a007bea0f307e3a6053a251c64cc051ffbe7a5bcc10eb11a8db9db",
+          "rawBytes": 3471,
+          "rawSha256": "2fada89e75f56cf6fc848db7c97f1ed9f054008fd8546bf6836a6ace2ba14eaf"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_la01_off_la02_on-supervisor.json.gz",
+          "bytes": 147,
+          "sha256": "eb32b38d6e4630e1b3f08bd3278d673f3c39270582b142f92f1151e1f8aa4db2",
+          "rawBytes": 139,
+          "rawSha256": "c7eb0118edeff69ede8e375e41bcdde4b37ae238bdc7d4267393afbe73f3b7fe"
+        }
+      }
+    },
+    "b2_legacy_off": {
+      "scope": "Legacy entry --no-g34c-dive-journal on 3215def3 (verifies both LA01 and LA02 stay disabled).",
+      "kind": "valid_final_isolation",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_legacy_off-run.json.gz",
+          "bytes": 3625,
+          "sha256": "0d8dff88c2a6f7f3075c65f79225f2e03783209f5ad73ddff9f369e648eac9bb",
+          "rawBytes": 9293,
+          "rawSha256": "15a48ba86cf98814859b391649404657689bd64d3aea5b93c8fc66c03c161fce"
+        },
+        "host.json": {
+          "file": "raw/b2_legacy_off-host.json.gz",
+          "bytes": 802,
+          "sha256": "bf56ae1b70788b5ff5bda354819429f36a7ecee6bf4c1eb437027db4da60d451",
+          "rawBytes": 3473,
+          "rawSha256": "9e30143ed94fcdb6486374f057afd93487326154e0fa211f81e9f398cefe7356"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_legacy_off-supervisor.json.gz",
+          "bytes": 141,
+          "sha256": "fe4ed2b8624167d2aee821fcdbce77e54fc851fd8fa87390282d7c1daae009c8",
+          "rawBytes": 139,
+          "rawSha256": "d7aaabb5c96fba36c3c88d75a47bb0751fb448a3206dac584b19f9f50f23dad4"
+        }
+      }
+    },
+    "b2_perf_reef_on": {
+      "scope": "Formal 30s native near-reef ON + N/Y/dive/J observation/E abalone & conch harvest + isolated F5/F9 + true departure/return lifecycle on 3215def3 (exit 1 solely because diagnostic acFullAtEntry=false was placed inside checks before moving to powerMeta; all 14 functional/perf checks=true, errors=[]).",
+      "kind": "valid_final_formal_perf_and_gameplay",
+      "exitCode": 1,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_perf_reef_on-run.json.gz",
+          "bytes": 23538,
+          "sha256": "e1c601d2f7efc97e2589499eafbb548bd299ab7c864df733f26241c0d01074cb",
+          "rawBytes": 113576,
+          "rawSha256": "8b676a8f6f6b972ea884c09d21c0bee02006a1d48afcecd18549f73e31ae5027"
+        },
+        "host.json": {
+          "file": "raw/b2_perf_reef_on-host.json.gz",
+          "bytes": 1609,
+          "sha256": "36bb1df4debd417bd36fce3f3d1c7fad13bd4bb283eb58fae7ebcccfcdeb46cd",
+          "rawBytes": 19563,
+          "rawSha256": "f3f4d88b3553fde0f51429e804124cb21be2fd648c392b6107cd088400208c89"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_perf_reef_on-supervisor.json.gz",
+          "bytes": 148,
+          "sha256": "3687997d355655d1929e586cb5677887091f377ad0e9b360a496b7ee85c6bf0f",
+          "rawBytes": 141,
+          "rawSha256": "3dbf1b63ab0d7d65e1ae909f56e4e54405f91fccaed55c68338c37052b55826c"
+        }
+      }
+    },
+    "b2_perf_reef_off": {
+      "scope": "Formal 30s native near-reef OFF (--no-life-art-02) paired control on 3215def3.",
+      "kind": "valid_final_formal_perf",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_perf_reef_off-run.json.gz",
+          "bytes": 18842,
+          "sha256": "c61cc2771ee19627d6972a876eb4c7b8e7535ece88de3ad499c99a23c9e8cdde",
+          "rawBytes": 89101,
+          "rawSha256": "9bf279a7848ad10579899f59e57ee573825c1e9cb4c06082288e907f4d9769f3"
+        },
+        "host.json": {
+          "file": "raw/b2_perf_reef_off-host.json.gz",
+          "bytes": 1223,
+          "sha256": "5d40b0b583225df1fd01e76955b895da8344d9f518d233ed8e34cc97ed8b9389",
+          "rawBytes": 10999,
+          "rawSha256": "d69348fdf220f872dea1e33dae0369de15523c787ebfb11253ae08cebef15637"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_perf_reef_off-supervisor.json.gz",
+          "bytes": 149,
+          "sha256": "d942efd58f36a82da80cbf3d118e5f1639eedd2c7f77a622f2b924c037d316de",
+          "rawBytes": 141,
+          "rawSha256": "254b8add0acfde19afb97191411edd6b41b0d19ac180c6cd8403aed2fc5f858f"
+        }
+      }
+    },
+    "b2_perf_wreck_on": {
+      "scope": "Formal 30s native wreck ON + F headlamp + native old scallop E harvest on 3215def3.",
+      "kind": "valid_final_formal_perf_and_gameplay",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_perf_wreck_on-run.json.gz",
+          "bytes": 19375,
+          "sha256": "5ee712bf3e363d9006b3f699213d41773d7a773c610477523d92644fe93e083a",
+          "rawBytes": 88719,
+          "rawSha256": "2d993994c1e7f0da715e7302103ddf5c49633ce098d119647b9cdfcd199b7210"
+        },
+        "host.json": {
+          "file": "raw/b2_perf_wreck_on-host.json.gz",
+          "bytes": 1374,
+          "sha256": "62ae3805495c245adb919a1c5fa139f140f3b6ab5200c98959fab9e08a43d18f",
+          "rawBytes": 14237,
+          "rawSha256": "0265d36680d5889e1ce7b7e0e864014d5af7a629cd22eae1ee180c060c403cfd"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_perf_wreck_on-supervisor.json.gz",
+          "bytes": 144,
+          "sha256": "64d884247e1be6d0052aa347b13cd16d456b84cd61ef03cf705703f2b3591bd6",
+          "rawBytes": 139,
+          "rawSha256": "22b902976490fcd01a3127bcbb0c62b153c8ed375355d645948fd6d37226d2f0"
+        }
+      }
+    },
+    "b2_perf_wreck_off": {
+      "scope": "Formal 30s native wreck OFF (--no-life-art-02) paired control on 3215def3.",
+      "kind": "valid_final_formal_perf",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "raw/b2_perf_wreck_off-run.json.gz",
+          "bytes": 18809,
+          "sha256": "ce1e7715dc23b4c38d7ab55c4332ac5987a50c545b25f034aae3fec163b83f1a",
+          "rawBytes": 87128,
+          "rawSha256": "b3f7b5a63ad0df29124acf28978b8fa4d886073a6d743337dd749e64bc81beab"
+        },
+        "host.json": {
+          "file": "raw/b2_perf_wreck_off-host.json.gz",
+          "bytes": 1311,
+          "sha256": "6cd0518d7e8aef6300ecf9af2d9cba6837bc375aa01677cabee0d72051189be4",
+          "rawBytes": 13164,
+          "rawSha256": "62191aed87bcd67575bb82f804855c22320a8623053d09c06f2c2c59ef7f9485"
+        },
+        "supervisor.json": {
+          "file": "raw/b2_perf_wreck_off-supervisor.json.gz",
+          "bytes": 146,
+          "sha256": "64fd9b723a43f18dfe8306e84e558f6a00c948a9539dcd093b80d3c5edf20a87",
+          "rawBytes": 139,
+          "rawSha256": "081a8350dfb05cc2cc11212322a6fb8a1fb15dff0d9966d5ae733f2acb6df9e3"
+        }
+      }
+    }
+  },
+  "intermediateAndFailedRuns": [
+    {
+      "id": "b0_parse_fail",
+      "dir": "/tmp/te-life-art-02-b0.zwmBxG7f",
+      "status": "FAILED",
+      "reason": "GDScript type inference parse error in b0_diag.gd before explicit type annotations."
+    },
+    {
+      "id": "b1_parse_fail",
+      "dir": "/tmp/te-life-art-02-b1-after.waQexQkp",
+      "status": "FAILED",
+      "reason": "GDScript type inference parse error in reef_g25_life.gd loop before typed Vector2 loop."
+    },
+    {
+      "id": "b1_dirty_tree_fail",
+      "dir": "/tmp/te-life-art-02-b1-after.g6l65OGz",
+      "status": "FAILED",
+      "reason": "FIXED_PRODUCTION_SOURCE_MISMATCH because godot/ had uncommitted edits."
+    },
+    {
+      "id": "b1_after_4d3db4f0",
+      "dir": "/tmp/te-life-art-02-b1-after.gCUKzdzh",
+      "status": "SUPERSEDED_DIAGNOSTIC",
+      "reason": "Initial B1 commit 4d3db4f0 diagnostic (0/200 hits, caught single tick-65 vertical climb spike 2.801 m/s on turtle_dropoff_glider)."
+    },
+    {
+      "id": "b2_cli_arg_fail",
+      "dir": "/tmp/te-life-art-02-diag-on.DGc5w6HC",
+      "status": "FAILED",
+      "reason": "FIXED_PRODUCTION_SOURCE_MISMATCH because source_sha CLI argument was omitted."
+    },
+    {
+      "id": "b2_iter_31bad8eb_on",
+      "dir": "/tmp/te-life-art-02-diag-on.vuGE2dT8",
+      "status": "SUPERSEDED_DIAGNOSTIC",
+      "reason": "Intermediate commit 31bad8eb caught 17/203 side-lip hits + 5.32 m/s snap on turtle_dropoff_glider."
+    },
+    {
+      "id": "b2_iter_31bad8eb_off",
+      "dir": "/tmp/te-life-art-02-diag-off.K2h7ceMq",
+      "status": "SUPERSEDED_DIAGNOSTIC",
+      "reason": "Paired OFF diagnostic on intermediate commit 31bad8eb."
+    },
+    {
+      "id": "b2_iter_ca734251_on",
+      "dir": "/tmp/te-life-art-02-final-on.clGJP1Ub",
+      "status": "SUPERSEDED_DIAGNOSTIC",
+      "reason": "Intermediate commit ca734251 caught minSurfaceClearM=1.20 capping obstacle climb (94/202 hits on turtle_dropoff_glider)."
+    },
+    {
+      "id": "b2_la01off_script_err",
+      "dir": "/tmp/te-life-art-02-la01off.poSc0W6Z",
+      "status": "FAILED",
+      "reason": "Script error reading non-existent main.life_art_01_enabled in b0_diag.gd flags branch."
+    },
+    {
+      "id": "b2_legacy_script_err",
+      "dir": "/tmp/te-life-art-02-legacy.xKnG5p5Q",
+      "status": "FAILED",
+      "reason": "Script error reading non-existent main.life_art_01_enabled in b0_diag.gd flags branch."
+    },
+    {
+      "id": "b2_native_parse_fail",
+      "dir": "/tmp/te-life-art-02-perf-reef-on.oYPwkFzN",
+      "status": "FAILED",
+      "reason": "GDScript type inference parse error on surface_move_ok in native.gd."
+    }
+  ]
+}

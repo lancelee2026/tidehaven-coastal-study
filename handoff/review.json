@@ -1,20 +1,20 @@
 {
-  "task": "TE-LIFE-ART-01",
-  "revision": "SECOND_FILTERED_INDEPENDENT_QA_HANDOFF",
-  "status": "PARTIAL",
-  "role": "independent QA",
+  "task": "TE-LIFE-ART-02",
+  "revision": "FIRST_FILTERED_DEV_HANDOFF",
+  "status": "READY_FOR_REVIEW",
+  "role": "development (Antigravity takeover)",
   "branch": "te-g31/home-life",
-  "sourceCommit": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
-  "srcDiffLines": 129,
-  "priorLockedProductionSource": "934658a7b88eef051c148b4bb955d505d69dc79f",
-  "baselineLocal": "803369cd142d790d18efcebdc33eeeed4b1e9cc7",
-  "baselineProductionSource": "c7078db8744f9509024f49be09d2f29c2f5686ec",
-  "baselinePublicSnapshot": "01ba3245bc521a73d8afcf17676322fc9553a87f",
-  "resume": "handoff/TE-LIFE-ART-01_RESUME.md",
+  "sourceCommit": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "srcDiffLines": 580,
+  "priorLockedProductionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "baselineLocal": "1d7037092a624a94056329fbfb0cad63ff07565a",
+  "baselineProductionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "baselinePublicSnapshot": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
+  "resume": "handoff/TE-LIFE-ART-02_RESUME.md",
   "productionGate": "HOLD",
   "qaLevel": "L2",
-  "qaStatus": "PARTIAL",
-  "engineeringGate": "READY_TO_ADVANCE_RECOMMENDED",
+  "qaStatus": "NOT_RUN",
+  "engineeringGate": "READY_FOR_REVIEW",
   "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -836,9 +836,9 @@
   "trackBSourceCommit": "0c4d2f005d22b3288d5590597b3dc5b2a1e789bc",
   "preG30TreeFixCommit": "e13df20a7072fe7111d08f42a53ac7720f80e365",
   "assetAuditCommit": "bedd7a641f6c05c6266c0c4019b7d205304f935a",
-  "render": "Blender 5.3.0 Cycles CPU, 640x640, offline orthographic diagnostics",
-  "playtestOptIn": null,
-  "playtestFallback": null,
+  "render": "Godot 4.7.2 Forward+ Metal, Apple M4, Medium, 1920x1080 / 1478x832 FSR2 0.77, 60 cap VSync",
+  "playtestOptIn": "bash tools/godot/ocean_energy_s1/run_fullstack.sh",
+  "playtestFallback": "bash tools/godot/ocean_energy_s1/run_fullstack.sh -- --no-core-01",
   "teG30CatCompanion": {
     "devGate": "PASS",
     "ownerPlaytestStatus": "OWNER_PLAYTEST_ACCEPTED_FROZEN",
@@ -1854,10 +1854,10 @@
     "R01-A06": "PASS_SCOPED",
     "R01-A07": "PASS_SCOPED",
     "OP_17": "OPEN",
-    "COLLISION_GATE": "PASS_SCOPED",
-    "TECHNICAL_RECOMMENDATION": "APPROVE_PARTIAL_PENDING_EXTERNAL_REVIEW",
     "QA_SCOPE": "PASS_SCOPED",
     "GEOMETRY_GATE": "PASS_SCOPED",
+    "COLLISION_GATE": "PASS_SCOPED",
+    "TECHNICAL_RECOMMENDATION": "APPROVE_PARTIAL_PENDING_EXTERNAL_REVIEW",
     "WINDOWS": "NOT_RUN",
     "M0_AUDIT": "PASS_SCOPED",
     "M1_MATERIAL_BINDINGS": "PASS_SCOPED",
@@ -3010,16 +3010,16 @@
     "policy": "Workspace Lifecycle 1.0 (WSL-01..WSL-06 merged into AGENTS.md)",
     "workspaceGate": "PASS",
     "note": "Workspace governance only; does not alter G30 six-gate engineering/product/production status or locked source 122cf4a1",
-    "productionPath": "HS09-TE-G20",
+    "productionPath": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20",
     "branch": "te-g30/cat-companion",
     "lockedSourceCommit": "122cf4a100d53ff0a162d29307fcaecd42540ff9",
-    "sharedGitCommonDir": "HS09-T01.6/.git",
+    "sharedGitCommonDir": "/Users/lancelee/Desktop/编程/海边小屋/HS09-T01.6/.git",
     "sharedGitRefsCount": 67,
-    "publicSnapshotPath": ".hs09-github-snapshot",
-    "uniqueArchivePath": "_ARCHIVE/historical-unique-20261209",
+    "publicSnapshotPath": "/Users/lancelee/Desktop/编程/海边小屋/.hs09-github-snapshot",
+    "uniqueArchivePath": "/Users/lancelee/Desktop/编程/海边小屋/_ARCHIVE/historical-unique-20261209",
     "uniqueArchiveFiles": 480,
     "uniqueArchiveMiB": 343.4,
-    "standaloneBackupPath": "<受控备份目录>",
+    "standaloneBackupPath": "/Users/lancelee/Backups/Tidehaven-Git-Backup-20261209",
     "standaloneBackupGiB": 3.4,
     "worktreesBefore": 33,
     "worktreesUnloadedCleanly": 30,
@@ -3179,10 +3179,10 @@
     "publicBranch": "te-core/core-01",
     "priorProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
     "workspace": {
-      "productionTree": "HS09-TE-G20",
-      "sharedGitDirectory": "HS09-T01.6/.git",
-      "publicSnapshotTree": ".hs09-github-snapshot",
-      "uniqueArchive": "_ARCHIVE/historical-unique-20261209",
+      "productionTree": "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20",
+      "sharedGitDirectory": "/Users/lancelee/Desktop/编程/海边小屋/HS09-T01.6/.git",
+      "publicSnapshotTree": "/Users/lancelee/Desktop/编程/海边小屋/.hs09-github-snapshot",
+      "uniqueArchive": "/Users/lancelee/Desktop/编程/海边小屋/_ARCHIVE/historical-unique-20261209",
       "trackedWorktrees": 3,
       "newWorktrees": 0,
       "cleanAtHandoff": true,
@@ -3978,92 +3978,6 @@
       "RUNTIME_GATE": "ATTESTED"
     }
   },
-  "previousLatestHandoff": {
-    "publicCommit": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
-    "task": "NPC-ASSET-PIPELINE-01-A",
-    "revision": "HANDOFF-CORRECTION",
-    "status": "PARTIAL",
-    "role": "development-handoff",
-    "productionGate": "HOLD",
-    "productGate": "HOLD",
-    "branch": "te-g31/home-life",
-    "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-    "srcDiffLines": 0,
-    "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
-    "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-    "baselinePublicSnapshot": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
-    "resume": "handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md",
-    "evidenceIndex": "handoff/evidence/npc-asset-pipeline-01-a/index.json",
-    "render": "Blender 5.3.0 Cycles CPU, 640x640, offline orthographic diagnostics",
-    "playtestOptIn": null,
-    "playtestFallback": null,
-    "screenshots": [
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_front.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_back.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_left.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_right.png"
-    ],
-    "gateSummary": {
-      "DEV_GATE": "READY_FOR_REVIEW",
-      "QA_LEVEL": "L1",
-      "QA_STATUS": "NOT_RUN",
-      "ENGINEERING_GATE": "PARTIAL",
-      "PRODUCT_GATE": "HOLD",
-      "PRODUCTION_GATE": "HOLD",
-      "WORKSPACE_GATE": "PASS",
-      "RUNTIME_GATE": "NOT_RUN"
-    }
-  },
-  "npcAssetPipeline01AHandoff": {
-    "execution": "NPC-ASSET-PIPELINE-01-A-HANDOFF-CORRECTION",
-    "gates": {
-      "DEV_GATE": "READY_FOR_REVIEW",
-      "QA_LEVEL": "L1",
-      "QA_STATUS": "NOT_RUN",
-      "ENGINEERING_GATE": "PARTIAL",
-      "PRODUCT_GATE": "HOLD",
-      "PRODUCTION_GATE": "HOLD",
-      "WORKSPACE_GATE": "PASS"
-    },
-    "priorPublicCommit": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
-    "evidenceIndex": "handoff/evidence/npc-asset-pipeline-01-a/index.json",
-    "originalArchiveSha256": "2bdb29cf2adeea9fe92f6be291e52b276ec0aeaa088b22e9ed0da3416b91bfbe",
-    "workspace": {
-      "productionTree": "HS09-TE-G20",
-      "branch": "te-g31/home-life",
-      "productionStatus": "clean",
-      "sharedGitDirectory": "HS09-T01.6/.git",
-      "publicSnapshotTree": ".hs09-github-snapshot",
-      "controlledArchive": "_ARCHIVE/NPC-ASSET-PIPELINE-01-A-private",
-      "newFullWorktrees": 0,
-      "rootKiBBefore": 13984072,
-      "rootKiBAfterLocalArchiveBeforePublish": 14099508,
-      "availableKiBAfterLocalArchiveBeforePublish": 47600000,
-      "publicEvidenceImageBytes": 1415645,
-      "publicationLimitMiB": 5,
-      "snapshotBudgetAudit": "staged, after links and manifests; verification recorded locally"
-    },
-    "diagnosticImageCount": 4,
-    "qualifiedImageCount": 0,
-    "engineValidation": "NOT_RUN",
-    "publicSnapshotRole": "L1_FILTERED_DEV"
-  },
-  "priorPublicLead": {
-    "task": "NPC-ASSET-PIPELINE-01-A",
-    "revision": "HANDOFF-CORRECTION",
-    "status": "PARTIAL",
-    "role": "development-handoff",
-    "sourceCommit": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
-    "baselinePublicSnapshot": "b5d05e5281e7e631dc449260cd84a7fdc6764bab",
-    "resume": "handoff/NPC-ASSET-PIPELINE-01-A_RESUME.md",
-    "evidenceIndex": "handoff/evidence/npc-asset-pipeline-01-a/index.json",
-    "screenshots": [
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_front.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_back.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_left.png",
-      "handoff/evidence/npc-asset-pipeline-01-a/diagnostic-ortho/DEBUG_SURVEY_CAMERA_right.png"
-    ]
-  },
   "g33bTownResidentsDevelopment": {
     "role": "development",
     "sourceCommit": "04234fb5953398f9cb9930455310acd90738c4e4",
@@ -4091,8 +4005,7 @@
       "handoff/screenshots/te-g33b/repair-shop.jpg",
       "handoff/screenshots/te-g33b/craft-studio.jpg",
       "handoff/screenshots/te-g33b/720-craft-story.jpg"
-    ],
-    "localHead": "26a20e5a5b3f53a4a06f4e52973b09164e4aa429"
+    ]
   },
   "g33bIndependentQA": {
     "scriptGate": "PASS_SCOPED",
@@ -4274,11 +4187,9 @@
       "productionTree": "HS09-TE-G20",
       "gitCommonDir": "HS09-T01.6/.git",
       "policy": "WSL1.0",
-      "productionScopeClean": true,
-      "localFinalClean": true
+      "productionScopeClean": true
     },
-    "evidenceIndex": "handoff/evidence/g34a/independent/index.json",
-    "localFinalQaHead": "6e9154f3b54d7c37591879b4b3dee7c0c4854627"
+    "evidenceIndex": "handoff/evidence/g34a/independent/index.json"
   },
   "g34aApprovedCloseout": {
     "technical": "APPROVED_PARTIAL",
@@ -4405,8 +4316,8 @@
     ],
     "archivedPreQAActiveBaselineFields": {
       "priorLockedProductionSource": "18f0673549c76159bc0996bb7adc2266c89b1c71",
-      "baselineLocal": "baea19a8a36754c8fd8030ac32490e62f11c99d4",
-      "baselineProductionSource": "05ec513ba4017bc22575fd17a347e5cbdecfa703",
+      "baselineLocal": "480141fbffc4ee43c54d7008e9de8a4abe98f8eb",
+      "baselineProductionSource": "c6bb1c9908336355a0c2c63fb66bb70ae1a227e2",
       "baselinePublicSnapshot": "47aaf429a5d3993623ff093651f42a113b49a2a7"
     }
   },
@@ -4700,6 +4611,19 @@
       "evidence": "handoff/evidence/g34c/independent/gates.json"
     }
   },
+  "g34cApprovedCloseout": {
+    "approval": "APPROVED_PARTIAL",
+    "date": "2026-12-15",
+    "production": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+    "qaLocalHead": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
+    "publicQA": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "historicalSaveGate": "FAIL",
+    "r01Independent": "PASS_SCOPED",
+    "currentSaveBlocker": "CLOSED_VERIFIED_SCOPED"
+  },
   "envArt00": {
     "approvedScope": "Planning and quality baseline only",
     "publicParent": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
@@ -4729,19 +4653,6 @@
     },
     "proof": "handoff/evidence/env-art-00/protection.json",
     "nextImplementation": "HOLD_PENDING_APPROVAL"
-  },
-  "g34cApprovedCloseout": {
-    "approval": "APPROVED_PARTIAL",
-    "date": "2026-12-15",
-    "production": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
-    "qaLocalHead": "1ffa89f6545187374fabf25cde210c5bc1b8ce75",
-    "publicQA": "7c3f9df360c0a82abd014e237b1d236b60f519f9",
-    "engineeringGate": "READY_TO_ADVANCE",
-    "productGate": "HOLD",
-    "productionGate": "HOLD",
-    "historicalSaveGate": "FAIL",
-    "r01Independent": "PASS_SCOPED",
-    "currentSaveBlocker": "CLOSED_VERIFIED_SCOPED"
   },
   "envArt00ApprovedCloseout": {
     "status": "APPROVED_TECHNICAL",
@@ -5009,5 +4920,103 @@
       "ENG_12": "OPEN",
       "RENDER_JITTER_01": "OPEN"
     }
+  },
+  "lifeArt01ApprovedCloseout": {
+    "approvedBy": "Lance",
+    "date": "2026-12-15",
+    "verdict": "APPROVED_PARTIAL",
+    "productionSourceSha": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+    "localQaHead": "1d7037092a624a94056329fbfb0cad63ff07565a",
+    "publicSnapshot": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
+    "preservedGates": {
+      "independentL2Qa": "PARTIAL",
+      "saveAndFormalPerf": "PASS_SCOPED",
+      "artSamplesAndResidency": "PARTIAL",
+      "lanceArtSignoff": "NOT_RUN",
+      "devCompoundFailuresAndInvalidSamplesPreserved": true,
+      "g34cHistoricalFailPreserved": true,
+      "g34cR01Independent": "PASS_SCOPED",
+      "g34cSaveRollback01": "CLOSED_VERIFIED_SCOPED",
+      "materialR01Opened": false,
+      "envOrG34Reopened": false,
+      "productGate": "HOLD",
+      "productionGate": "HOLD"
+    }
+  },
+  "teLifeArt02Dev": {
+    "stage": "B2_FIRST_FILTERED_DEV_HANDOFF",
+    "agent": "Antigravity",
+    "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+    "changedGodotFiles": [
+      "godot/scripts/main.gd",
+      "godot/scripts/reef_g25_life.gd",
+      "godot/scripts/reef_g26_habitat.gd",
+      "godot/scripts/reef_marine_g34b.gd",
+      "godot/scripts/wreck_interior_g28.gd"
+    ],
+    "godotDiffAdded": 533,
+    "godotDiffDeleted": 47,
+    "toggle": "--no-life-art-02",
+    "devGate": "PASS_SCOPED",
+    "qaLevel": "L2",
+    "qaStatus": "NOT_RUN",
+    "engineeringGate": "READY_FOR_REVIEW",
+    "productGate": "HOLD",
+    "productionGate": "HOLD",
+    "workspaceGate": "PASS",
+    "lanceArtSignoff": "NOT_RUN",
+    "items": {
+      "OP-13": "PASS_SCOPED_DEV (align med 90.70->1.70 deg, StrokeSin/Cos 0->0.959/0.958, 0/132 hits; pending QA & Lance)",
+      "OP-15": "PASS_SCOPED_DEV (pitch maxStep 15.0-17.4->1.60-2.40 deg, rock hits 54/201 & 86/201 -> 0/200 both; pending QA & Lance)",
+      "OP-16": "PASS_SCOPED_DEV (43 near-reef fish 3D envelope hits 2900->0 across 200 ticks, 15 KiB bounded cache; pending QA & Lance)"
+    },
+    "formalPerf30s": {
+      "thermalStateAll4": "nominal",
+      "powerModeAll4": "AC_CHARGING (100% AC ExternalConnected=True, paired identically ON vs OFF; difference vs historical AC_FULL disclosed)",
+      "nearReefOn": {
+        "fps": 59.732,
+        "p95FloorMs": 20.391,
+        "p95NearestRankMs": 20.391,
+        "p99FloorMs": 22.468,
+        "maxMs": 125.983,
+        "distanceM": 67.061
+      },
+      "nearReefOff": {
+        "fps": 59.667,
+        "p95FloorMs": 20.702,
+        "p95NearestRankMs": 20.704,
+        "p99FloorMs": 22.974,
+        "maxMs": 88.145,
+        "distanceM": 67.107
+      },
+      "wreckOn": {
+        "fps": 59.764,
+        "p95FloorMs": 19.219,
+        "p95NearestRankMs": 19.223,
+        "p99FloorMs": 22.134,
+        "maxMs": 34.356,
+        "distanceM": 46.677
+      },
+      "wreckOff": {
+        "fps": 59.685,
+        "p95FloorMs": 19.334,
+        "p95NearestRankMs": 19.334,
+        "p99FloorMs": 22.285,
+        "maxMs": 43.155,
+        "distanceM": 46.643
+      }
+    },
+    "protection": {
+      "realSavePathsUnchanged": true,
+      "realSavePathsCount": 19,
+      "la02OffKeepsLa01Materials": true,
+      "la01OffKeepsLa02Behavior": true,
+      "legacyNoG34cDisablesBoth": true,
+      "nativeControlsAndIsolatedF5F9Pass": true,
+      "nativeDepartureReturnPass": true,
+      "catLicenseBlockerPreserved": "G30-GTM-COMMERCIAL-CAT-LICENSE (P0)"
+    },
+    "evidenceIndex": "handoff/evidence/life-art-02/index.json",
+    "gatesFile": "handoff/evidence/life-art-02/gates.json"
   }
 }

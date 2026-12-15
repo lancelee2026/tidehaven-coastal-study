@@ -48,8 +48,20 @@ var suspend_radius_m := 104.0
 var above_water_hide_margin := 1.15
 
 var budget_active := true
+var life_art_02_enabled := false
 var paused := false
 var _stopping := false
+var _la02_rock_queries := 0
+var _la02_fish_updates := 0
+
+# LIFE-ART-02 (OP-16): Strictly bounded O(1) lazy rock-roof cache over the shallow reef habitat (~15 KiB fixed).
+const ROOF_X0 := 24.0
+const ROOF_Z0 := -2.0
+const ROOF_STEP := 0.5
+const ROOF_NX := 72 # X in [24.0 .. 59.5]
+const ROOF_NZ := 52 # Z in [-2.0 .. 23.5]
+var _rock_roof_cache := PackedFloat32Array()
+var _rock_roof_cached_cells := 0
 var _sim_time := 0.0
 var _solar := 1.0
 var _sun := Vector3(0.49, 0.59, 0.63)
@@ -81,6 +93,7 @@ var _tang_fish: Array = []
 var _clown_mmi: MultiMeshInstance3D = null
 var _clown_fish: Array = []
 var _herring_nodes: Array[MeshInstance3D] = []
+var _herring_state: Array = []
 var _herring_spec: Dictionary = {}
 
 
@@ -107,6 +120,7 @@ func setup(p_world_loader) -> void:
 	above_water_hide_margin = float(b.get("aboveWaterHideMarginM", 1.15))
 
 	_focus_tex = load(FOCUS_ATLAS_PATH) as Texture2D
+	_reset_rock_roof_cache()
 
 	_build_terraces()
 	_build_corals_and_flora()
@@ -548,6 +562,9 @@ func _build_tropical_fish_and_herring() -> void:
 					"vert_off": (float((i * 3) % 5) - 2.0) * 0.14,
 					"tail_phase": float(i) * 1.41,
 					"tail_freq": 9.8 + fposmod(float(i) * 0.73, 2.2),
+					"cur_y": -2.0,
+					"cur_lat": 0.0,
+					"la02_init": false,
 				})
 		if not _tang_fish.is_empty():
 			var mm := MultiMesh.new()
@@ -593,6 +610,8 @@ func _build_tropical_fish_and_herring() -> void:
 					"vert_bias": (float(i % 3) - 1.0) * 0.16,
 					"tail_phase": float(i) * 2.13,
 					"tail_freq": 11.5 + float(i % 3) * 1.1,
+					"cur_y": anchor.y,
+					"la02_init": false,
 				})
 		if not _clown_fish.is_empty():
 			var mm := MultiMesh.new()
@@ -631,6 +650,7 @@ func _build_tropical_fish_and_herring() -> void:
 				mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 				mi.extra_cull_margin = 0.16
 				_herring_nodes.append(mi)
+				_herring_state.append({"cur_y": -2.35, "cur_lat": 0.0, "la02_init": false})
 
 	_update_fish(0.0)
 
@@ -677,6 +697,7 @@ func update(delta: float, _diver_pos: Vector3, camera_pos: Vector3, indoors: boo
 	elif not budget_active and (not above_far and horiz_dist < active_radius_m):
 		budget_active = true
 		visible = true
+		_reset_rock_roof_cache()
 	if not budget_active:
 		return
 
@@ -687,12 +708,62 @@ func update(delta: float, _diver_pos: Vector3, camera_pos: Vector3, indoors: boo
 			update_sun(cs_solar, cs_sun)
 
 	_sim_time += dt
-	_update_fish(_sim_time, _diver_pos)
+	_update_fish(_sim_time, _diver_pos, dt)
 
 
-func _update_fish(t: float, diver_pos := Vector3(0.0, 10.0, 0.0)) -> void:
+func _reset_rock_roof_cache() -> void:
+	_rock_roof_cache.resize(ROOF_NX * ROOF_NZ)
+	_rock_roof_cache.fill(-999.0)
+	_rock_roof_cached_cells = 0
+
+
+func _sample_rock_roof(wx: float, wz: float, space: PhysicsDirectSpaceState3D) -> float:
+	if _rock_roof_cache.size() != ROOF_NX * ROOF_NZ:
+		_reset_rock_roof_cache()
+	var gx := clampi(int(round((wx - ROOF_X0) / ROOF_STEP)), 0, ROOF_NX - 1)
+	var gz := clampi(int(round((wz - ROOF_Z0) / ROOF_STEP)), 0, ROOF_NZ - 1)
+	var idx := gz * ROOF_NX + gx
+	var cached := _rock_roof_cache[idx]
+	if cached > -900.0:
+		return cached
+	var cx := ROOF_X0 + float(gx) * ROOF_STEP
+	var cz := ROOF_Z0 + float(gz) * ROOF_STEP
+	var roof := _sample_bed(cx, cz)
+	if space != null and Engine.get_physics_frames() >= 5:
+		var ray := PhysicsRayQueryParameters3D.create(Vector3(cx, waterline + 0.05, cz), Vector3(cx, -20.0, cz), 1)
+		ray.collide_with_areas = false
+		ray.hit_back_faces = true
+		var hit := space.intersect_ray(ray)
+		_la02_rock_queries += 1
+		if not hit.is_empty():
+			roof = maxf(roof, float(hit["position"].y))
+		var tile_ready := true
+		if coast_stream != null and is_instance_valid(coast_stream) and coast_stream.has_method("ready_at_world"):
+			tile_ready = bool(coast_stream.ready_at_world(Vector3(cx, -3.0, cz)))
+		if tile_ready and _props_grounded:
+			_rock_roof_cache[idx] = roof
+			_rock_roof_cached_cells += 1
+	return roof
+
+
+func _sample_footprint_roof(wx: float, wz: float, r: float, dir_x: float, dir_z: float, space: PhysicsDirectSpaceState3D) -> Vector2:
+	var local_r := _sample_rock_roof(wx, wz, space)
+	local_r = maxf(local_r, _sample_rock_roof(wx + r, wz, space))
+	local_r = maxf(local_r, _sample_rock_roof(wx - r, wz, space))
+	local_r = maxf(local_r, _sample_rock_roof(wx, wz + r, space))
+	local_r = maxf(local_r, _sample_rock_roof(wx, wz - r, space))
+	var ahead_r := maxf(local_r, _sample_rock_roof(wx + dir_x * (r + 0.65), wz + dir_z * (r + 0.65), space))
+	ahead_r = maxf(ahead_r, _sample_rock_roof(wx + dir_x * (r + 1.45), wz + dir_z * (r + 1.45), space))
+	return Vector2(local_r, ahead_r)
+
+
+func _update_fish(t: float, diver_pos := Vector3(0.0, 10.0, 0.0), dt := 0.0) -> void:
 	for fm in _fish_mats:
 		fm.set_shader_parameter("sim_time", t)
+
+	var space: PhysicsDirectSpaceState3D = null
+	if life_art_02_enabled and is_inside_tree() and get_world_3d() != null:
+		space = get_world_3d().direct_space_state
 
 	# 1. Blue Tang reef schools (smooth elliptical & figure-8 sunlit tracks)
 	if _tang_mmi != null and _tang_mmi.multimesh != null:
@@ -724,9 +795,40 @@ func _update_fish(t: float, diver_pos := Vector3(0.0, 10.0, 0.0)) -> void:
 				var push := (1.0 - dd / 2.2) * 1.45
 				pos += Vector3(from_diver.x, from_diver.y * 0.4, from_diver.z).normalized() * push
 				pos.y = clampf(pos.y, bed + 0.45, waterline - 0.45)
+			var climb := 0.05 * sin(ang * 2.0)
+			if life_art_02_enabled:
+				var hdir := Vector2(dx, dz).normalized()
+				var roofs := _sample_footprint_roof(pos.x, pos.z, 0.50, hdir.x, hdir.y, space)
+				var clear_y := 0.38
+				var max_y := waterline - 0.40
+				var target_lat := 0.0
+				if roofs.x + clear_y > max_y:
+					var left_r := _sample_rock_roof(pos.x + side_v.x * 1.25, pos.z + side_v.y * 1.25, space)
+					var right_r := _sample_rock_roof(pos.x - side_v.x * 1.25, pos.z - side_v.y * 1.25, space)
+					target_lat = 1.35 if left_r <= right_r else -1.35
+				var cur_lat := lerpf(float(f["cur_lat"]), target_lat, 1.0 - exp(-dt * 3.8)) if dt > 0.0 else target_lat
+				f["cur_lat"] = cur_lat
+				if absf(cur_lat) > 0.005:
+					pos.x += side_v.x * cur_lat
+					pos.z += side_v.y * cur_lat
+					roofs = _sample_footprint_roof(pos.x, pos.z, 0.50, hdir.x, hdir.y, space)
+				var hard_y := roofs.x + clear_y
+				var look_y := maxf(hard_y, roofs.y + clear_y * 0.94)
+				var target_y := clampf(maxf(pos.y, look_y), hard_y, maxf(hard_y, max_y))
+				var prev_y := target_y if not bool(f["la02_init"]) else float(f["cur_y"])
+				f["la02_init"] = true
+				var y_rate := 10.5 if target_y > prev_y else 2.4
+				var smooth_y := lerpf(prev_y, target_y, 1.0 - exp(-dt * y_rate)) if dt > 0.0 else target_y
+				smooth_y = clampf(maxf(smooth_y, hard_y - 0.02), hard_y - 0.02, maxf(hard_y - 0.02, waterline - 0.34))
+				f["cur_y"] = smooth_y
+				pos.y = smooth_y
+				if dt > 0.001:
+					var dy := (smooth_y - prev_y) / dt
+					climb = clampf(atan2(dy, maxf(0.45, Vector2(dx, dz).length() * float(f["speed"]))), -0.32, 0.32)
+				_la02_fish_updates += 1
 			var bank := 0.08 * sin(t * 1.6 + float(f["slot"]))
 			var sc := float(f["scale"])
-			var basis := Basis.from_euler(Vector3(bank, heading, 0.05 * sin(ang * 2.0))).scaled_local(Vector3.ONE * sc)
+			var basis := Basis.from_euler(Vector3(bank, heading, climb)).scaled_local(Vector3.ONE * sc)
 			mm.set_instance_transform(i, Transform3D(basis, pos))
 			mm.set_instance_custom_data(i, Color(float(f["tail_phase"]), float(f["tail_freq"]), 0.0, 1.0))
 
@@ -744,6 +846,20 @@ func _update_fish(t: float, diver_pos := Vector3(0.0, 10.0, 0.0)) -> void:
 			var dz := 1.35 * cos(ang * 1.35) * rad * 0.82
 			var heading := atan2(-dz, dx)
 			var py := clampf(anc.y + float(f["vert_bias"]) + 0.14 * sin(ang * 1.8 + 0.4), _sample_bed(px, pz) + 0.35, waterline - 0.45)
+			if life_art_02_enabled:
+				var hdir := Vector2(dx, dz).normalized()
+				var roofs := _sample_footprint_roof(px, pz, 0.42, hdir.x, hdir.y, space)
+				var hard_y := roofs.x + 0.34
+				var look_y := maxf(hard_y, roofs.y + 0.30)
+				var target_y := clampf(maxf(py, look_y), hard_y, maxf(hard_y, waterline - 0.36))
+				var prev_y := target_y if not bool(f["la02_init"]) else float(f["cur_y"])
+				f["la02_init"] = true
+				var y_rate := 10.0 if target_y > prev_y else 3.0
+				var smooth_y := lerpf(prev_y, target_y, 1.0 - exp(-dt * y_rate)) if dt > 0.0 else target_y
+				smooth_y = clampf(maxf(smooth_y, hard_y - 0.02), hard_y - 0.02, maxf(hard_y - 0.02, waterline - 0.32))
+				f["cur_y"] = smooth_y
+				py = smooth_y
+				_la02_fish_updates += 1
 			var sc := float(f["scale"])
 			var basis := Basis.from_euler(Vector3(0.06 * sin(ang * 2.0), heading, 0.09 * cos(ang * 1.8))).scaled_local(Vector3.ONE * sc)
 			mm.set_instance_transform(i, Transform3D(basis, Vector3(px, py, pz)))
@@ -769,6 +885,34 @@ func _update_fish(t: float, diver_pos := Vector3(0.0, 10.0, 0.0)) -> void:
 			var spread := (float(i % 3) - 1.0) * 0.28 + 0.08 * sin(float(i) * 4.1 + t * 1.4)
 			var rise := (float((i * 7) % 5) - 2.0) * 0.11 + 0.07 * sin(t * 2.1 + float(i) * 1.2)
 			var pos := Vector3(px, depth_y + rise, pz) + side * spread
+			if life_art_02_enabled and i < _herring_state.size():
+				var st: Dictionary = _herring_state[i]
+				var roofs := _sample_footprint_roof(pos.x, pos.z, 0.45, tangent.x, tangent.z, space)
+				var clear_y := 0.36
+				var max_y := waterline - 0.44
+				var target_lat := 0.0
+				if roofs.x + clear_y > max_y:
+					# Bias gently seaward (+X) if a rim rock peak reaches near the surface
+					target_lat = 1.15
+				var cur_lat := lerpf(float(st["cur_lat"]), target_lat, 1.0 - exp(-dt * 3.5)) if dt > 0.0 else target_lat
+				st["cur_lat"] = cur_lat
+				if absf(cur_lat) > 0.005:
+					pos.x += cur_lat
+					roofs = _sample_footprint_roof(pos.x, pos.z, 0.45, tangent.x, tangent.z, space)
+				var hard_y := roofs.x + clear_y
+				var look_y := maxf(hard_y, roofs.y + clear_y * 0.94)
+				var target_y := clampf(maxf(pos.y, look_y), hard_y, maxf(hard_y, max_y))
+				var prev_y := target_y if not bool(st["la02_init"]) else float(st["cur_y"])
+				st["la02_init"] = true
+				var y_rate := 10.5 if target_y > prev_y else 2.5
+				var smooth_y := lerpf(prev_y, target_y, 1.0 - exp(-dt * y_rate)) if dt > 0.0 else target_y
+				smooth_y = clampf(maxf(smooth_y, hard_y - 0.02), hard_y - 0.02, maxf(hard_y - 0.02, waterline - 0.38))
+				st["cur_y"] = smooth_y
+				pos.y = smooth_y
+				if dt > 0.001:
+					var dy := clampf((smooth_y - prev_y) / dt, -0.75, 0.75)
+					tangent = Vector3(tangent.x, dy * 0.35, tangent.z).normalized()
+				_la02_fish_updates += 1
 			var sc := base_sc * (0.85 + fposmod(float(i) * 0.29, 0.30))
 			var stroke := t * (15.0 + fposmod(float(i) * 0.61, 2.0)) + float(i) * 1.83
 			var facing := Basis.looking_at(tangent, Vector3.UP) * Basis(Vector3.UP, PI * 0.5)
@@ -790,6 +934,10 @@ func get_status() -> Dictionary:
 			u_grounded += 1
 	return {
 		"enabled": true,
+		"lifeArt02Enabled": life_art_02_enabled,
+		"la02RockQueries": _la02_rock_queries,
+		"la02RockCachedCells": _rock_roof_cached_cells,
+		"la02FishUpdates": _la02_fish_updates,
 		"budgetActive": budget_active,
 		"visibleInTree": is_visible_in_tree(),
 		"aboveWaterHidden": _last_above_water_hidden,

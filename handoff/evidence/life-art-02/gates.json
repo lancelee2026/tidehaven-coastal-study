@@ -1,0 +1,43 @@
+{
+  "task": "TE-LIFE-ART-02",
+  "phase": "B2_DEV_HANDOFF",
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "DEV_GATE": "PASS_SCOPED",
+  "QA_LEVEL": "L2",
+  "QA_STATUS": "NOT_RUN",
+  "ENGINEERING_GATE": "READY_FOR_REVIEW",
+  "PRODUCT_GATE": "HOLD",
+  "PRODUCTION_GATE": "HOLD",
+  "WORKSPACE_GATE": "PASS",
+  "LANCE_ART_SIGNOFF": "NOT_RUN",
+  "items": {
+    "OP-13": {
+      "status": "PASS_SCOPED_DEV_PENDING_QA_AND_LANCE_ART",
+      "summary": "6 wreck herring now align nose (+X) to velocity (median 1.70 deg vs 90.70 deg OFF), drive built-in StrokeSin/StrokeCos tail morphs (max 0.959/0.958 vs 0/0 OFF), burst-glide & bank naturally, 0/132 collider hits, LA01 materials & anchors preserved."
+    },
+    "OP-15": {
+      "status": "PASS_SCOPED_DEV_PENDING_QA_AND_LANCE_ART",
+      "summary": "Both sea turtles decoupled body bob from climb (pitch maxStep 1.60/2.40 deg vs 15.0/17.4 deg OFF; span 23.0/13.4 deg vs 36.8 deg OFF; smooth speed <=1.88/1.27 m/s) with full flipper-width lookahead rock clearance (0/200 hits on both vs 54/201 and 86/201 OFF)."
+    },
+    "OP-16": {
+      "status": "PASS_SCOPED_DEV_PENDING_QA_AND_LANCE_ART",
+      "summary": "All 43 near-reef fish (21 blue tangs, 6 clownfish, 12 dropoff herring, 4 butterflyfish) reduced 3D envelope rock penetrations from 2,900 events (OFF) to 0 events (ON) across 200 ticks using bounded 15 KiB lazy O(1) rock-roof cache + butterfly lookahead, zero performance regression."
+    }
+  },
+  "matrix": {
+    "LA02-A01": "PASS_SCOPED",
+    "LA02-A02": "PASS_SCOPED",
+    "LA02-A03": "PASS_SCOPED",
+    "LA02-A04": "PASS_SCOPED",
+    "LA02-A05": "PASS_SCOPED",
+    "LA02-A06": "PASS_SCOPED",
+    "LA02-A07": "PASS_SCOPED",
+    "LA02-A08": "PARTIAL (dev behavior/perf ready; independent L2 QA NOT_RUN; Lance art acceptance NOT_RUN)"
+  },
+  "inheritedPreserved": {
+    "LIFE-ART-01": "APPROVED_PARTIAL (Lance approved technical closeout; independent L2 QA PARTIAL; save & formal perf PASS_SCOPED; art & residency PARTIAL; Lance art acceptance NOT_RUN; no material R01)",
+    "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+    "ENV-ART-01_R01": "PASS_SCOPED",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0_COMMERCIAL_RELEASE_BLOCKER"
+  }
+}

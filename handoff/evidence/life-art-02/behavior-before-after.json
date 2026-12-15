@@ -1,0 +1,159 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "priorLockedSourceSha": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "historicalReference": "lancelee2026/bluetime@72c124f6d396ff4caee53944c37db42bcc63d807 (local HS09-Tidehaven/baselines/reef-source.tar.gz)",
+  "cameraNote": "Diagnostic real-player camera positions (pilot.camera with reef.underwater_env) labeled explicitly; native gameplay routes verified separately in performance.json.",
+  "b0LockedBefore": {
+    "herring": {
+      "fishCount": 6,
+      "sampleTicks": 130,
+      "alignDegMedian": 90.7,
+      "alignDegP95": 92.7,
+      "alignDegMax": 97.2,
+      "speedMpsMedian": 0.326,
+      "speedMpsMax": 1.572,
+      "blendAbsMax": [
+        0.0,
+        0.0
+      ],
+      "colliderHitEvents": 0
+    },
+    "turtles": {
+      "turtle_shallow_cruiser": {
+        "sampleTicks": 200,
+        "pitchMinDeg": -18.4,
+        "pitchMaxDeg": 18.4,
+        "pitchSpanDeg": 36.8,
+        "pitchMaxStepDeg": 13.6,
+        "pitchReversals": 16,
+        "speedMaxMps": 2.087,
+        "speedMedianMps": 0.611,
+        "alignMedianDeg": 11.0,
+        "alignMaxDeg": 53.3,
+        "rockHitTicks": 52,
+        "rockColliders": [
+          "reef_rim_south_Body_0",
+          "reef_rim_south_Body_1"
+        ]
+      },
+      "turtle_dropoff_glider": {
+        "sampleTicks": 200,
+        "pitchMinDeg": -18.4,
+        "pitchMaxDeg": 18.4,
+        "pitchSpanDeg": 36.8,
+        "pitchMaxStepDeg": 17.4,
+        "pitchReversals": 6,
+        "speedMaxMps": 0.908,
+        "speedMedianMps": 0.316,
+        "alignMedianDeg": 0.6,
+        "alignMaxDeg": 27.2,
+        "rockHitTicks": 86,
+        "rockColliders": [
+          "octopus_shelter_east_Body_0"
+        ]
+      }
+    }
+  },
+  "pairedOff3215def3": {
+    "herring": {
+      "fishCount": 6,
+      "sampleTicks": 131,
+      "alignDegMedian": 90.7,
+      "alignDegP95": 92.6,
+      "alignDegMax": 96.3,
+      "speedMpsMedian": 0.328,
+      "speedMpsMax": 1.723,
+      "blendAbsMax": [
+        0.0,
+        0.0
+      ],
+      "colliderHitEvents": 0
+    },
+    "turtles": {
+      "turtle_shallow_cruiser": {
+        "sampleTicks": 204,
+        "pitchMinDeg": -18.4,
+        "pitchMaxDeg": 18.4,
+        "pitchSpanDeg": 36.8,
+        "pitchMaxStepDeg": 14.6,
+        "pitchReversals": 19,
+        "speedMaxMps": 2.009,
+        "speedMedianMps": 0.589,
+        "alignMedianDeg": 10.9,
+        "alignMaxDeg": 53.2,
+        "rockHitTicks": 54,
+        "rockColliders": [
+          "reef_rim_south_Body_0",
+          "reef_rim_south_Body_1"
+        ]
+      },
+      "turtle_dropoff_glider": {
+        "sampleTicks": 204,
+        "pitchMinDeg": -18.4,
+        "pitchMaxDeg": 18.4,
+        "pitchSpanDeg": 36.8,
+        "pitchMaxStepDeg": 19.8,
+        "pitchReversals": 6,
+        "speedMaxMps": 0.984,
+        "speedMedianMps": 0.315,
+        "alignMedianDeg": 1.7,
+        "alignMaxDeg": 23.7,
+        "rockHitTicks": 87,
+        "rockColliders": [
+          "octopus_shelter_east_Body_0"
+        ]
+      }
+    }
+  },
+  "pairedOn3215def3": {
+    "herring": {
+      "fishCount": 6,
+      "sampleTicks": 132,
+      "alignDegMedian": 1.7,
+      "alignDegP95": 7.8,
+      "alignDegMax": 34.9,
+      "speedMpsMedian": 0.315,
+      "speedMpsMax": 0.688,
+      "blendAbsMax": [
+        0.959,
+        0.958
+      ],
+      "colliderHitEvents": 0
+    },
+    "turtles": {
+      "turtle_shallow_cruiser": {
+        "sampleTicks": 200,
+        "pitchMinDeg": -12.0,
+        "pitchMaxDeg": 11.0,
+        "pitchSpanDeg": 23.0,
+        "pitchMaxStepDeg": 1.6,
+        "pitchReversals": 5,
+        "speedMaxMps": 1.884,
+        "speedMedianMps": 0.569,
+        "alignMedianDeg": 8.95,
+        "alignMaxDeg": 47.6,
+        "rockHitTicks": 0,
+        "rockColliders": []
+      },
+      "turtle_dropoff_glider": {
+        "sampleTicks": 200,
+        "pitchMinDeg": -3.0,
+        "pitchMaxDeg": 10.4,
+        "pitchSpanDeg": 13.4,
+        "pitchMaxStepDeg": 2.4,
+        "pitchReversals": 25,
+        "speedMaxMps": 1.267,
+        "speedMedianMps": 0.346,
+        "alignMedianDeg": 19.05,
+        "alignMaxDeg": 73.9,
+        "rockHitTicks": 0,
+        "rockColliders": []
+      }
+    }
+  },
+  "rootCauses": {
+    "OP-13": "pacific-herring.glb nose faces +X with 2 built-in tail morph targets (StrokeSin/StrokeCos). wreck_interior_g28.gd used atan2(vel.x, vel.z) aligning +Z flank to velocity (~90 deg sideways) and never updated blend shapes.",
+    "OP-15": "reef_g25_life.gd baked body bob and bed height into _eval_turtle_pos and took 0.25s finite-difference velocity for pitch (rot.z), slamming pitch between +-18.4 deg (36.8 deg span, 17-26 reversals) and had no rock-outcrop clearance (54/201 and 86/201 hits). Historical BlueTime engine.ts never differentiated bob into climb.",
+    "OP-16": "Reef rock outcrops/terraces/stream boulders are exact ConcavePolygonShape3D colliders on layer 3 (matching mask 1). G26 tangs/clownfish only queried smooth sand bed and G26 dropoff herring used fixed Y=-2.35 (2,898 hits in 201 ticks); G34-B butterflyfish used +-0.24m probes without lookahead (2 hits in 201 ticks)."
+  }
+}

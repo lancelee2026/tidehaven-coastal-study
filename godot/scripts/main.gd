@@ -66,6 +66,7 @@ var town_story_enabled := false
 var g33b_enabled := false
 var g33b_import_path := ""
 var g34c_enabled := false
+var life_art_02_enabled := false
 var g34c_import_path := ""
 var _g34c_imported := false
 var marine_journal: RefCounted
@@ -258,6 +259,10 @@ func _ready() -> void:
 		r01_import_path = ""
 	g34c_enabled = g33b_enabled and worlds.g34b_marine_ecology_enabled and worlds.g34a_wreck_exploration_enabled \
 		and args.has("--g34c-dive-journal") and not args.has("--no-g34c-dive-journal")
+	life_art_02_enabled = g34c_enabled and worlds.sea_art_a01_enabled and worlds.sea_art_a02_enabled \
+		and worlds.sea_art_a03_enabled and worlds.ocean_s2b_enabled and worlds.g25_sea_life_enabled \
+		and worlds.g26_reef_habitat_enabled and worlds.g28_wreck_interior_enabled \
+		and not args.has("--no-life-art-02")
 	if g34c_enabled:
 		marine_journal = DiveJournalC.new()
 		if session_path == DiveJournalC.B_SLOT:
@@ -513,6 +518,15 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 			worlds.g34b_marine.name = "G34BMarineEcology"
 			worlds.add_child(worlds.g34b_marine)
 			worlds.g34b_marine.setup(worlds, foraging if g34c_enabled else null)
+		var la02_args := OS.get_cmdline_user_args()
+		if worlds.wreck_interior != null:
+			worlds.wreck_interior.life_art_02_enabled = life_art_02_enabled and not la02_args.has("--no-la02-herring")
+		if worlds.sea_life != null:
+			worlds.sea_life.life_art_02_enabled = life_art_02_enabled and not la02_args.has("--no-la02-turtle")
+		if worlds.reef_habitat != null:
+			worlds.reef_habitat.life_art_02_enabled = life_art_02_enabled and not la02_args.has("--no-la02-avoid")
+		if worlds.g34b_marine != null:
+			worlds.g34b_marine.life_art_02_enabled = life_art_02_enabled and not la02_args.has("--no-la02-avoid")
 		if g34c_enabled:
 			dive_gear = DiveGearC.new()
 			worlds.add_child(dive_gear)

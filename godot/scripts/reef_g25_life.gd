@@ -64,8 +64,11 @@ var anemone_near_lod_dist := 11.5
 var eel_vis_dist := 22.0
 
 var budget_active := true
+var life_art_02_enabled := false
 var paused := false
 var _stopping := false
+var _la02_turtle_updates := 0
+var _la02_turtle_queries := 0
 var _sim_time := 0.0
 var _solar := 1.0
 var _sun := Vector3(0.49, 0.59, 0.63)
@@ -281,6 +284,15 @@ func _build_sea_turtles() -> void:
 			"last_bed_clear": 0.0,
 			"last_surf_clear": 0.0,
 			"last_yaw": 0.0,
+			"smooth_pos": Vector3.ZERO,
+			"smooth_cruise_y": -2.5,
+			"smooth_yaw": 0.0,
+			"smooth_pitch": 0.0,
+			"smooth_roll": 0.0,
+			"rock_roof": -10.0,
+			"ahead_roof": -10.0,
+			"next_probe": 0.0,
+			"la02_init": false,
 		}
 		_turtles.append(rec)
 		_update_single_turtle(rec, 0.0, 0.0, Vector3(0.0, 10.0, 0.0), false)
@@ -993,52 +1005,217 @@ func _eval_turtle_pos(rec: Dictionary, rt: float, cycle: float) -> Vector3:
 	return Vector3(x, y, z)
 
 
+func _probe_turtle_rock_roof(wx: float, wz: float, dir_xz: Vector2) -> Vector2:
+	var base_bed := _sample_bed(wx, wz)
+	if not is_inside_tree() or get_world_3d() == null or Engine.get_physics_frames() < 3:
+		return Vector2(base_bed, base_bed)
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return Vector2(base_bed, base_bed)
+	var fwd := dir_xz.normalized() if dir_xz.length_squared() > 1e-6 else Vector2(1.0, 0.0)
+	var side := Vector2(-fwd.y, fwd.x)
+	var local_top := base_bed
+	var ahead_top := base_bed
+	var local_probes: Array[Vector2] = [
+		Vector2.ZERO,
+		fwd * 0.80,
+		-fwd * 0.80,
+		side * 1.10,
+		-side * 1.10,
+	]
+	for off: Vector2 in local_probes:
+		var px: float = wx + off.x
+		var pz: float = wz + off.y
+		var ray := PhysicsRayQueryParameters3D.create(Vector3(px, waterline + 0.05, pz), Vector3(px, -20.0, pz), 1)
+		ray.collide_with_areas = false
+		ray.hit_back_faces = true
+		var hit := space.intersect_ray(ray)
+		_la02_turtle_queries += 1
+		if not hit.is_empty():
+			local_top = maxf(local_top, float(hit["position"].y))
+	ahead_top = local_top
+	var ahead_probes: Array[Vector2] = [
+		fwd * 1.45,
+		fwd * 1.45 + side * 1.05,
+		fwd * 1.45 - side * 1.05,
+		fwd * 2.75,
+		fwd * 2.75 + side * 1.05,
+		fwd * 2.75 - side * 1.05,
+	]
+	for off: Vector2 in ahead_probes:
+		var px: float = wx + off.x
+		var pz: float = wz + off.y
+		var ray := PhysicsRayQueryParameters3D.create(Vector3(px, waterline + 0.05, pz), Vector3(px, -20.0, pz), 1)
+		ray.collide_with_areas = false
+		ray.hit_back_faces = true
+		var hit := space.intersect_ray(ray)
+		_la02_turtle_queries += 1
+		if not hit.is_empty():
+			ahead_top = maxf(ahead_top, float(hit["position"].y))
+	return Vector2(local_top, ahead_top)
+
+
 func _update_single_turtle(rec: Dictionary, t: float, dt: float, diver_pos: Vector3, diver_underwater: bool) -> void:
 	var node: MeshInstance3D = rec["node"]
 	var mat: ShaderMaterial = rec["mat"]
-	var cycle := _turtle_cycle(t + float(rec["phase"]) * 2.1)
-	var rt := _turtle_route_time(t, cycle)
-	var base_pos := _eval_turtle_pos(rec, rt, cycle)
-	var next_pos := _eval_turtle_pos(rec, rt + 0.25, cycle + 0.15)
+	if not life_art_02_enabled:
+		var cycle := _turtle_cycle(t + float(rec["phase"]) * 2.1)
+		var rt := _turtle_route_time(t, cycle)
+		var base_pos := _eval_turtle_pos(rec, rt, cycle)
+		var next_pos := _eval_turtle_pos(rec, rt + 0.25, cycle + 0.15)
 
-	# Gentle diver personal-space steering (calmly curves aside rather than colliding)
+		# Gentle diver personal-space steering (calmly curves aside rather than colliding)
+		var target_avoid := Vector3.ZERO
+		if diver_underwater:
+			var from_diver := base_pos - diver_pos
+			var d := from_diver.length()
+			if d < 3.4 and d > 0.01:
+				var push := (1.0 - d / 3.4) * 1.35
+				target_avoid = Vector3(from_diver.x, maxf(0.0, from_diver.y) * 0.35, from_diver.z).normalized() * push
+		var avoid: Vector3 = rec["avoid_offset"]
+		if dt > 0.0:
+			avoid = avoid.lerp(target_avoid, 1.0 - exp(-dt * 2.2))
+		else:
+			avoid = target_avoid
+		rec["avoid_offset"] = avoid
+
+		var pos := base_pos + avoid
+		var bed := _sample_bed(pos.x, pos.z)
+		var min_y := bed + float(rec["min_bed_clear"])
+		var max_y := waterline - float(rec["min_surf_clear"])
+		pos.y = clampf(pos.y, min_y, maxf(min_y, max_y))
+
+		var vel := (next_pos - base_pos)
+		var horiz_spd := maxf(0.001, Vector2(vel.x, vel.z).length())
+		var yaw := atan2(-vel.z, vel.x)
+		var climb := clampf(atan2(vel.y, horiz_spd), -0.32, 0.32)
+		var stroke_roll := 0.042 * sin(cycle * TAU)
+
+		var dist_sq := pos.distance_squared_to(diver_pos)
+		node.visible = dist_sq < turtle_vis_dist * turtle_vis_dist and pos.y < waterline - 0.35
+		node.position = pos
+		# Turtle mesh forward is +X, up is +Y, left/right is +/-Z
+		node.rotation = Vector3(stroke_roll, yaw, climb)
+		mat.set_shader_parameter("swim_cycle", cycle)
+
+		rec["last_cycle"] = cycle
+		rec["last_bed_clear"] = pos.y - bed
+		rec["last_surf_clear"] = waterline - pos.y
+		rec["last_yaw"] = yaw
+		return
+
+	# LIFE-ART-02 (OP-15): Calm stroke-glide cadence, decoupled body bob (no seesaw derivative!),
+	# smooth attitude/turn banking, and throttled lookahead rock-outcrop clearance.
+	var ph := float(rec["phase"])
+	var cycle := (t + ph * 2.1) * 0.44 + 0.055 * sin((t + ph) * 0.22)
+	var rt := t - 0.145 * sin(cycle * TAU + 0.54)
+	var c: Vector2 = rec["center"]
+	var fx := float(rec["freq_x"])
+	var fz := float(rec["freq_z"])
+	var ax := float(rec["amp_x"])
+	var az := float(rec["amp_z"])
+	var x := c.x + sin(rt * fx + ph) * ax
+	var z := c.y + sin(rt * fz + ph * 1.37) * az
+	var dx := cos(rt * fx + ph) * ax * fx
+	var dz := cos(rt * fz + ph * 1.37) * az * fz
+	var route_dir := Vector2(dx, dz)
+
+	var base_bed := _sample_bed(x, z)
+	var rough_y := clampf(maxf(base_bed + float(rec["height_above_bed"]), -6.5), maxf(base_bed + float(rec["min_bed_clear"]), -7.8), waterline - float(rec["min_surf_clear"]))
+	var base_pos_approx := Vector3(x, rough_y, z)
+
 	var target_avoid := Vector3.ZERO
 	if diver_underwater:
-		var from_diver := base_pos - diver_pos
+		var from_diver := base_pos_approx - diver_pos
 		var d := from_diver.length()
 		if d < 3.4 and d > 0.01:
 			var push := (1.0 - d / 3.4) * 1.35
 			target_avoid = Vector3(from_diver.x, maxf(0.0, from_diver.y) * 0.35, from_diver.z).normalized() * push
 	var avoid: Vector3 = rec["avoid_offset"]
 	if dt > 0.0:
-		avoid = avoid.lerp(target_avoid, 1.0 - exp(-dt * 2.2))
+		avoid = avoid.lerp(target_avoid, 1.0 - exp(-dt * 2.0))
 	else:
 		avoid = target_avoid
 	rec["avoid_offset"] = avoid
 
-	var pos := base_pos + avoid
-	var bed := _sample_bed(pos.x, pos.z)
-	var min_y := bed + float(rec["min_bed_clear"])
-	var max_y := waterline - float(rec["min_surf_clear"])
-	pos.y = clampf(pos.y, min_y, maxf(min_y, max_y))
+	var px := x + avoid.x
+	var pz := z + avoid.z
+	var bed := _sample_bed(px, pz)
 
-	var vel := (next_pos - base_pos)
-	var horiz_spd := maxf(0.001, Vector2(vel.x, vel.z).length())
-	var yaw := atan2(-vel.z, vel.x)
-	var climb := clampf(atan2(vel.y, horiz_spd), -0.32, 0.32)
-	var stroke_roll := 0.042 * sin(cycle * TAU)
+	if t >= float(rec["next_probe"]) or not bool(rec["la02_init"]):
+		var roofs := _probe_turtle_rock_roof(px, pz, route_dir)
+		rec["rock_roof"] = roofs.x
+		rec["ahead_roof"] = roofs.y
+		rec["next_probe"] = t + 0.12
+	var local_roof := maxf(bed, float(rec["rock_roof"]))
+	var ahead_roof := maxf(local_roof, float(rec["ahead_roof"]))
+	var sc := float(rec["scale"])
+	var rock_clear := 0.88 * sc + 0.32
+	var bed_floor := maxf(bed + float(rec["min_bed_clear"]), -7.8)
+	var min_y := maxf(bed_floor, local_roof + rock_clear)
+	var cruise_max_y := waterline - float(rec["min_surf_clear"])
+	var surf_safe_max_y := waterline - 0.58
+	var max_y := maxf(cruise_max_y, minf(ahead_roof + rock_clear, surf_safe_max_y))
+	var desired_cruise_y := clampf(maxf(maxf(bed + float(rec["height_above_bed"]), ahead_roof + rock_clear), -6.5) + avoid.y, min_y, maxf(min_y, max_y))
+
+	if not bool(rec["la02_init"]):
+		rec["smooth_cruise_y"] = desired_cruise_y
+		rec["smooth_yaw"] = atan2(-route_dir.y, route_dir.x)
+		rec["smooth_pitch"] = 0.0
+		rec["smooth_roll"] = 0.0
+		rec["smooth_pos"] = Vector3(px, desired_cruise_y, pz)
+		rec["la02_init"] = true
+
+	var prev_cruise_y := float(rec["smooth_cruise_y"])
+	var y_rate := 3.2 if desired_cruise_y > prev_cruise_y else 1.05
+	var smooth_cruise_y := lerpf(prev_cruise_y, desired_cruise_y, 1.0 - exp(-dt * y_rate)) if dt > 0.0 else desired_cruise_y
+	if dt > 0.0:
+		var max_step := 1.45 * dt
+		smooth_cruise_y = clampf(smooth_cruise_y, prev_cruise_y - max_step, prev_cruise_y + max_step)
+	smooth_cruise_y = clampf(smooth_cruise_y, bed_floor, maxf(bed_floor, max_y))
+	rec["smooth_cruise_y"] = smooth_cruise_y
+
+	# Apply buoyant stroke-coupled vertical bob AFTER cruise height (never differentiated into climb!)
+	var bob := 0.070 * sin(rt * 0.28 + ph) + 0.045 * cos(cycle * TAU - 0.35)
+	var pos := Vector3(px, clampf(smooth_cruise_y + bob, bed_floor, maxf(bed_floor, surf_safe_max_y)), pz)
+
+	var prev_pos: Vector3 = rec["smooth_pos"]
+	rec["smooth_pos"] = pos
+	var disp := Vector2(pos.x - prev_pos.x, pos.z - prev_pos.z)
+	var h_dir := (disp / dt) if (dt > 0.001 and disp.length() > 0.0015) else route_dir
+	var target_yaw := atan2(-h_dir.y, h_dir.x)
+	var prev_yaw := float(rec["smooth_yaw"])
+	var yaw_err := wrapf(target_yaw - prev_yaw, -PI, PI)
+	var cur_yaw := prev_yaw + yaw_err * (1.0 - exp(-dt * 3.6)) if dt > 0.0 else target_yaw
+	var yaw_rate := wrapf(cur_yaw - prev_yaw, -PI, PI) / maxf(dt, 0.001) if dt > 0.001 else 0.0
+	rec["smooth_yaw"] = cur_yaw
+
+	# Low-frequency terrain/rock climb pitch + subtle living stroke-glide pitch (~+-2.6 deg, no seesaw!)
+	var cruise_dy := (smooth_cruise_y - prev_cruise_y) / maxf(dt, 0.001) if dt > 0.001 else 0.0
+	var horiz_spd := maxf(0.28, h_dir.length())
+	var terrain_pitch := clampf(atan2(cruise_dy, horiz_spd), -0.18, 0.18)
+	var stroke_pitch := 0.046 * sin(cycle * TAU - 0.55)
+	var target_pitch := clampf(terrain_pitch + stroke_pitch, -0.22, 0.22)
+	var cur_pitch := lerpf(float(rec["smooth_pitch"]), target_pitch, 1.0 - exp(-dt * 3.0)) if dt > 0.0 else target_pitch
+	rec["smooth_pitch"] = cur_pitch
+
+	# Gentle turn banking + subtle stroke roll
+	var target_roll := clampf(-yaw_rate * 0.40 + 0.028 * sin(cycle * TAU), -0.20, 0.20)
+	var cur_roll := lerpf(float(rec["smooth_roll"]), target_roll, 1.0 - exp(-dt * 2.8)) if dt > 0.0 else target_roll
+	rec["smooth_roll"] = cur_roll
 
 	var dist_sq := pos.distance_squared_to(diver_pos)
 	node.visible = dist_sq < turtle_vis_dist * turtle_vis_dist and pos.y < waterline - 0.35
-	node.position = pos
-	# Turtle mesh forward is +X, up is +Y, left/right is +/-Z
-	node.rotation = Vector3(stroke_roll, yaw, climb)
+	# Turtle mesh forward is +X, up is +Y, right is +Z
+	var basis := Basis(Vector3.UP, cur_yaw) * Basis(Vector3.BACK, cur_pitch) * Basis(Vector3.RIGHT, cur_roll)
+	node.transform = Transform3D(basis.scaled_local(Vector3.ONE * sc), pos)
 	mat.set_shader_parameter("swim_cycle", cycle)
 
 	rec["last_cycle"] = cycle
 	rec["last_bed_clear"] = pos.y - bed
 	rec["last_surf_clear"] = waterline - pos.y
-	rec["last_yaw"] = yaw
+	rec["last_yaw"] = cur_yaw
+	_la02_turtle_updates += 1
 
 
 # --- Species 2: Common Octopus (5-state machine + obstacle-checked rock shelter escape) ---
@@ -1430,6 +1607,9 @@ func get_status() -> Dictionary:
 
 	return {
 		"enabled": true,
+		"lifeArt02Enabled": life_art_02_enabled,
+		"la02TurtleUpdates": _la02_turtle_updates,
+		"la02TurtleQueries": _la02_turtle_queries,
 		"budgetActive": budget_active,
 		"visibleInTree": is_visible_in_tree(),
 		"aboveWaterHidden": _last_above_water_hidden,
