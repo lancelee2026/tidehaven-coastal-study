@@ -55,6 +55,9 @@ var sea_art_a01_enabled := false
 const SeaArtA01Script = preload("res://scripts/sea_art_a01.gd")
 var sea_art_a01: Node3D = null
 var sea_art_a02_enabled := false
+var life_art_03_enabled := false
+var life_art_03_flora_enabled := false
+var life_art_03_coral_enabled := false
 const SeaArtA02Script = preload("res://scripts/sea_art_a02.gd")
 var sea_art_a02: Node3D = null
 var sea_art_a03_enabled := false
@@ -302,6 +305,9 @@ func mount_town() -> Dictionary:
 	if sea_art_a02_enabled:
 		sea_art_a02 = SeaArtA02Script.new()
 		sea_art_a02.name = "SeaArtA02"
+		sea_art_a02.life_art_03_enabled = life_art_03_enabled
+		sea_art_a02.life_art_03_flora_enabled = life_art_03_flora_enabled
+		sea_art_a02.life_art_03_coral_enabled = life_art_03_coral_enabled
 		add_child(sea_art_a02)
 		sea_art_a02.setup(self)
 	return cottage

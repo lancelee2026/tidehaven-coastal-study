@@ -12,6 +12,7 @@ class_name SeaArtA02
 
 const COAST_PACK_PATH := "res://assets/town/coast_assets_a02_cc0.glb"
 const REEF_PACK_PATH := "res://assets/reef/reef_assets_a02_cc0.glb"
+const LA03_PACK_PATH := "res://assets/reef/reef_flora_coral_la03_cc0.glb"
 const COAST_SCANS_PATH := "res://assets/town/g11a-coast-scans.glb"
 const COAST_FLORA_SHADER_PATH := "res://shaders/coast_flora_a02.gdshader"
 const BRAIN_CORAL_SHADER_PATH := "res://shaders/reef_brain_coral_a02.gdshader"
@@ -35,14 +36,27 @@ var _brain_coral_mat: ShaderMaterial = null
 var _plate_coral_mat: ShaderMaterial = null
 var _seagrass_mat: ShaderMaterial = null
 var _kelp_mat: ShaderMaterial = null
+var _giant_kelp_mat: ShaderMaterial = null
 var _reef_mats: Array[ShaderMaterial] = []
 
 var _sg_mid_mesh: Mesh = null
 var _kelp_mesh: Mesh = null
+var _giant_kelp_mesh: Mesh = null
 
 var _flora_ground_records: Array = [] # [{mmi, points: [[x, z, sc, yaw]]}]
 var _rock_ground_records: Array = []  # [{mesh_node, collider_node, x, z, embed, radii}]
 var _coast_grounded := false
+var _la03_reef_grounded := false
+var life_art_03_enabled := false
+var life_art_03_flora_enabled := false
+var life_art_03_coral_enabled := false
+var _la03_brain_mmi: MultiMeshInstance3D = null
+var _la03_brain_specs: Array = []
+var _la03_plate_mmi: MultiMeshInstance3D = null
+var _la03_plate_specs: Array = []
+var _la03_sg_records: Array = [] # [{mmi, points, tier}]
+var _la03_dropoff_kelp_mmi: MultiMeshInstance3D = null
+var _la03_protected_sand: Array[Vector3] = []
 var private_bay_art_enabled := false
 var private_bay_shoulder_r01_applied := false
 
@@ -68,6 +82,15 @@ var summary: Dictionary = {
 	"reefMicroLedges": 0,
 	"reefRubbleCobbles": 0,
 	"rockColliderProbes": [],
+	"la03Enabled": false,
+	"la03FloraEnabled": false,
+	"la03CoralEnabled": false,
+	"la03ReefGrounded": false,
+	"la03GroundingQueries": 0,
+	"la03SeagrassUnburied": 0,
+	"la03BrainsGrounded": 0,
+	"la03PlatesGrounded": 0,
+	"la03DropoffKelpGrounded": 0,
 }
 
 
@@ -696,13 +719,33 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 	var sg_mid: Mesh = protos.get("Seagrass_MidCluster", null)
 	var sg_edge: Mesh = protos.get("Seagrass_EdgeShoots", null)
 	var kelp_mesh: Mesh = protos.get("Kelp_OceanFrond", null)
+	var giant_kelp_mesh: Mesh = kelp_mesh
 	var brain_a: Mesh = protos.get("BrainCoral_DomeA", null)
 	var brain_b: Mesh = protos.get("BrainCoral_DomeB", null)
 	var plate_mesh: Mesh = protos.get("PlateCoral_Shelf", null)
 	var ledge_mesh: Mesh = protos.get("ReefStratified_Ledge", null)
 
+	var la03_flora_on: bool = life_art_03_enabled and life_art_03_flora_enabled
+	var la03_coral_on: bool = life_art_03_enabled and life_art_03_coral_enabled
+	summary["la03Enabled"] = life_art_03_enabled
+	summary["la03FloraEnabled"] = la03_flora_on
+	summary["la03CoralEnabled"] = la03_coral_on
+	if life_art_03_enabled:
+		var la03_protos := _load_glb_meshes(LA03_PACK_PATH)
+		if la03_flora_on:
+			sg_core = la03_protos.get("LA03_Seagrass_Core", sg_core)
+			sg_mid = la03_protos.get("LA03_Seagrass_Mid", sg_mid)
+			sg_edge = la03_protos.get("LA03_Seagrass_Edge", sg_edge)
+			kelp_mesh = la03_protos.get("LA03_Kelp_Laminaria", kelp_mesh)
+			giant_kelp_mesh = la03_protos.get("LA03_Kelp_GiantDropoff", kelp_mesh)
+		if la03_coral_on:
+			brain_a = la03_protos.get("LA03_BrainCoral_DomeA", brain_a)
+			brain_b = la03_protos.get("LA03_BrainCoral_DomeB", brain_b)
+			plate_mesh = la03_protos.get("LA03_PlateCoral_Shelf", plate_mesh)
+
 	_sg_mid_mesh = sg_mid
 	_kelp_mesh = kelp_mesh
+	_giant_kelp_mesh = giant_kelp_mesh
 
 	var foliage_shader := load(FOLIAGE_SHADER_PATH) as Shader
 	if foliage_shader != null:
@@ -714,6 +757,7 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		_seagrass_mat.set_shader_parameter("broad_frond", false)
 		_seagrass_mat.set_shader_parameter("a01_art_weight", 1.0)
 		_seagrass_mat.set_shader_parameter("a02_meadow_mode", 1.0)
+		_seagrass_mat.set_shader_parameter("la03_flora_mode", 1.0 if la03_flora_on else 0.0)
 		_seagrass_mat.set_shader_parameter("waterline", wl)
 		_seagrass_mat.set_shader_parameter("solar_weight", _solar)
 		_seagrass_mat.set_shader_parameter("sun_direction", _sun)
@@ -723,14 +767,22 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		_kelp_mat.shader = foliage_shader
 		_kelp_mat.set_shader_parameter("focus_atlas", focus_tex)
 		_kelp_mat.set_shader_parameter("tissue", tissue_tex)
-		_kelp_mat.set_shader_parameter("blade_height", 1.85)
+		_kelp_mat.set_shader_parameter("blade_height", 1.55 if la03_flora_on else 1.85)
 		_kelp_mat.set_shader_parameter("broad_frond", true)
 		_kelp_mat.set_shader_parameter("a01_art_weight", 1.0)
 		_kelp_mat.set_shader_parameter("a02_meadow_mode", 1.0)
+		_kelp_mat.set_shader_parameter("la03_flora_mode", 1.0 if la03_flora_on else 0.0)
 		_kelp_mat.set_shader_parameter("waterline", wl)
 		_kelp_mat.set_shader_parameter("solar_weight", _solar)
 		_kelp_mat.set_shader_parameter("sun_direction", _sun)
 		_reef_mats.append(_kelp_mat)
+
+		if la03_flora_on:
+			_giant_kelp_mat = _kelp_mat.duplicate() as ShaderMaterial
+			_giant_kelp_mat.set_shader_parameter("blade_height", 4.75)
+			_reef_mats.append(_giant_kelp_mat)
+		else:
+			_giant_kelp_mat = _kelp_mat
 
 	var brain_shader := load(BRAIN_CORAL_SHADER_PATH) as Shader
 	if brain_shader != null:
@@ -738,6 +790,7 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		_brain_coral_mat.shader = brain_shader
 		_brain_coral_mat.set_shader_parameter("focus_atlas", focus_tex)
 		_brain_coral_mat.set_shader_parameter("plate_mode", false)
+		_brain_coral_mat.set_shader_parameter("la03_coral_mode", 1.0 if la03_coral_on else 0.0)
 		_brain_coral_mat.set_shader_parameter("waterline", wl)
 		_brain_coral_mat.set_shader_parameter("a01_art_weight", 1.0)
 		_brain_coral_mat.set_shader_parameter("solar_weight", _solar)
@@ -748,6 +801,7 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		_plate_coral_mat.shader = brain_shader
 		_plate_coral_mat.set_shader_parameter("focus_atlas", focus_tex)
 		_plate_coral_mat.set_shader_parameter("plate_mode", true)
+		_plate_coral_mat.set_shader_parameter("la03_coral_mode", 1.0 if la03_coral_on else 0.0)
 		_plate_coral_mat.set_shader_parameter("roughness_val", 0.80)
 		_plate_coral_mat.set_shader_parameter("waterline", wl)
 		_plate_coral_mat.set_shader_parameter("a01_art_weight", 1.0)
@@ -822,14 +876,22 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 			if old_a01_sg != null:
 				old_a01_sg.visible = false
 			var old_kelp := reef_habitat.flora_root.find_child("DropoffKelp", false, false) as MultiMeshInstance3D
-			if old_kelp != null and old_kelp.multimesh != null and kelp_mesh != null and _kelp_mat != null:
-				old_kelp.multimesh.mesh = kelp_mesh
-				old_kelp.material_override = _kelp_mat
+			if old_kelp != null and old_kelp.multimesh != null and giant_kelp_mesh != null and _giant_kelp_mat != null:
+				old_kelp.multimesh.mesh = giant_kelp_mesh
+				old_kelp.material_override = _giant_kelp_mat
+				if la03_flora_on:
+					old_kelp.custom_aabb = AABB(Vector3(46.0, -14.0, -2.0), Vector3(14.0, 15.0, 26.0))
+					_la03_dropoff_kelp_mmi = old_kelp
 				# Sink holdfasts slightly deeper (-0.16 m) on the steep drop-off slope so zero holdfasts float!
 				for ki in old_kelp.multimesh.instance_count:
 					var xf := old_kelp.multimesh.get_instance_transform(ki)
 					var ky := _sample_reef_y(xf.origin.x, xf.origin.z) - 0.16
 					xf.origin.y = ky
+					if la03_flora_on:
+						var max_y_sc: float = clampf((wl - 1.35 - ky) / 4.75, 0.45, 1.05)
+						var xz_sc: float = clampf(xf.basis.x.length(), 0.72, 1.05)
+						var rot_b: Basis = xf.basis.orthonormalized()
+						xf.basis = rot_b.scaled_local(Vector3(xz_sc, max_y_sc, xz_sc))
 					old_kelp.multimesh.set_instance_transform(ki, xf)
 
 	# Hide A01 uniform rubble cobbles individually so A01.update() never re-enables them!
@@ -869,6 +931,10 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		mmi.material_override = _brain_coral_mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		if la03_coral_on:
+			mmi.custom_aabb = AABB(Vector3(24.0, -10.0, -4.0), Vector3(36.0, 12.0, 30.0))
+			_la03_brain_mmi = mmi
+			_la03_brain_specs = extra_brains
 		reef_root.add_child(mmi)
 		brains_upgraded += extra_brains.size()
 	summary["brainCoralsUpgraded"] = brains_upgraded
@@ -904,6 +970,10 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		mmi.material_override = _plate_coral_mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		if la03_coral_on:
+			mmi.custom_aabb = AABB(Vector3(24.0, -10.0, -4.0), Vector3(36.0, 12.0, 30.0))
+			_la03_plate_mmi = mmi
+			_la03_plate_specs = plate_specs
 		reef_root.add_child(mmi)
 		summary["plateCoralShelves"] = plate_specs.size()
 
@@ -947,6 +1017,7 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		Vector3(47.4, 13.4, 2.0), # eel_colony_south_flat
 		Vector3(40.2, 10.4, 2.2), # central foraging conch clearing
 	]
+	_la03_protected_sand = protected_sand
 	var core_pts: Array = []
 	var mid_pts: Array = []
 	var edge_pts: Array = []
@@ -1026,6 +1097,9 @@ func _build_shallow_reef_a02(protos: Dictionary) -> void:
 		mmi.material_override = _seagrass_mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		if la03_flora_on:
+			mmi.custom_aabb = AABB(Vector3(24.0, -8.0, -2.0), Vector3(32.0, 9.0, 26.0))
+			_la03_sg_records.append({"mmi": mmi, "points": pts, "name": str(st[0])})
 		reef_root.add_child(mmi)
 		sg_total += pts.size()
 	summary["seagrassMeadowTufts"] = sg_total
@@ -1079,12 +1153,182 @@ func stop_for_exit() -> void:
 	visible = false
 
 
+func _is_clear_of_protected_sand(px: float, pz: float) -> bool:
+	var p := Vector2(px, pz)
+	for ps: Vector3 in _la03_protected_sand:
+		if p.distance_to(Vector2(ps.x, ps.y)) < ps.z:
+			return false
+	return true
+
+
+func _ground_reef_la03() -> void:
+	## One-time startup grounding for LIFE-ART-03 reef flora & corals (ZERO per-frame physics queries).
+	## Un-buries A02 brain/plate corals, dropoff kelp, and rock-buried seagrass tufts while preserving
+	## exact instance counts, zones, foraging clearings, and MultiMesh batching.
+	if _la03_reef_grounded or not life_art_03_enabled or not is_inside_tree() or get_world_3d() == null:
+		return
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	if space == null:
+		return
+	var wl: float = float(reef_water.waterline()) if reef_water != null else 0.034
+	var queries := 0
+
+	# 1. Ground A02BrainCoralBoulders (8) onto actual reef rock/bed surfaces
+	if _la03_brain_mmi != null and is_instance_valid(_la03_brain_mmi) and _la03_brain_mmi.multimesh != null:
+		var mm := _la03_brain_mmi.multimesh
+		var b_cnt := 0
+		for i in _la03_brain_specs.size():
+			var eb: Array = _la03_brain_specs[i]
+			var bx: float = float(eb[0])
+			var bz: float = float(eb[1])
+			var sc: float = float(eb[2])
+			var yaw: float = float(eb[3])
+			var ray := PhysicsRayQueryParameters3D.create(Vector3(bx, wl + 0.05, bz), Vector3(bx, -20.0, bz), 1 | 2)
+			ray.collide_with_areas = false
+			var hit: Dictionary = space.intersect_ray(ray)
+			queries += 1
+			if not hit.is_empty():
+				var hp: Vector3 = hit["position"]
+				var hn: Vector3 = hit["normal"].normalized()
+				if hp.y <= wl - 0.72 and hn.y > 0.25:
+					var up_dir: Vector3 = hn.lerp(Vector3.UP, 0.58).normalized()
+					var b: Basis = Basis(_quat_from_up_to(up_dir) * Quaternion(Vector3.UP, yaw))
+					var sc_v := Vector3(sc, sc * (0.94 + 0.12 * fposmod(float(i) * 0.37, 1.0)), sc)
+					mm.set_instance_transform(i, Transform3D(b.scaled_local(sc_v), Vector3(bx, hp.y - 0.08, bz)))
+					b_cnt += 1
+		summary["la03BrainsGrounded"] = b_cnt
+
+	# 2. Ground A02PlateCoralShelves (10) onto actual reef rock flanks & separate idx 1 from BrainCoralBoulders[0]
+	if _la03_plate_mmi != null and is_instance_valid(_la03_plate_mmi) and _la03_plate_mmi.multimesh != null:
+		var mm := _la03_plate_mmi.multimesh
+		var p_cnt := 0
+		for i in _la03_plate_specs.size():
+			var ps: Array = _la03_plate_specs[i]
+			var px: float = float(ps[0])
+			var pz: float = float(ps[1])
+			var sc: float = float(ps[2])
+			var yaw: float = float(ps[3])
+			# De-overlap PlateCoralShelves[1] (was 0.42 m from BrainCoralBoulders[0], stabbing straight through it)
+			var candidates: Array[Vector2] = [Vector2(px, pz)]
+			if i == 1:
+				candidates = [Vector2(36.85, 4.15), Vector2(38.85, 3.75), Vector2(37.95, 3.35)]
+			for cand: Vector2 in candidates:
+				var ray := PhysicsRayQueryParameters3D.create(Vector3(cand.x, wl + 0.05, cand.y), Vector3(cand.x, -20.0, cand.y), 1 | 2)
+				ray.collide_with_areas = false
+				var hit: Dictionary = space.intersect_ray(ray)
+				queries += 1
+				if not hit.is_empty():
+					var hp: Vector3 = hit["position"]
+					var hn: Vector3 = hit["normal"].normalized()
+					if hp.y <= wl - 0.68 and hn.y > 0.05:
+						var up_dir: Vector3 = hn.lerp(Vector3.UP, 0.56).normalized()
+						var b: Basis = Basis(_quat_from_up_to(up_dir) * Quaternion(Vector3.UP, yaw))
+						mm.set_instance_transform(i, Transform3D(b.scaled_local(Vector3.ONE * sc), Vector3(cand.x, hp.y - 0.045, cand.y)))
+						p_cnt += 1
+						break
+		summary["la03PlatesGrounded"] = p_cnt
+
+	# 3. Ground G26 DropoffKelp (9) onto actual drop-off rock/seabed surface & enforce safe waterline clearance (>= 1.45 m)
+	if _la03_dropoff_kelp_mmi != null and is_instance_valid(_la03_dropoff_kelp_mmi) and _la03_dropoff_kelp_mmi.multimesh != null:
+		var mm := _la03_dropoff_kelp_mmi.multimesh
+		var k_cnt := 0
+		for ki in mm.instance_count:
+			var xf: Transform3D = mm.get_instance_transform(ki)
+			var kx: float = xf.origin.x
+			var kz: float = xf.origin.z
+			var ray := PhysicsRayQueryParameters3D.create(Vector3(kx, wl + 0.05, kz), Vector3(kx, -25.0, kz), 1 | 2)
+			ray.collide_with_areas = false
+			var hit: Dictionary = space.intersect_ray(ray)
+			queries += 1
+			if not hit.is_empty():
+				var hp: Vector3 = hit["position"]
+				var new_y: float = hp.y - 0.14
+				var max_y_sc: float = clampf((wl - 1.52 - new_y) / 4.55, 0.24, 1.02)
+				var xz_sc: float = clampf(xf.basis.x.length(), 0.72, 1.05)
+				var rot_b: Basis = xf.basis.orthonormalized()
+				mm.set_instance_transform(ki, Transform3D(rot_b.scaled_local(Vector3(xz_sc, max_y_sc, xz_sc)), Vector3(kx, new_y, kz)))
+				k_cnt += 1
+		summary["la03DropoffKelpGrounded"] = k_cnt
+
+	# 4. Un-bury rock-occluded seagrass meadow tufts (keep exact 206 count & 4 protected sand clearings!)
+	var sg_unburied := 0
+	var offsets: Array[Vector2] = [
+		Vector2(0.0, 0.85), Vector2(0.0, -0.85), Vector2(0.85, 0.0), Vector2(-0.85, 0.0),
+		Vector2(0.80, 0.80), Vector2(-0.80, 0.80), Vector2(0.80, -0.80), Vector2(-0.80, -0.80),
+		Vector2(0.0, 1.45), Vector2(1.45, 0.0), Vector2(-1.45, 0.0), Vector2(0.0, -1.45),
+	]
+	for rec: Dictionary in _la03_sg_records:
+		var mmi: MultiMeshInstance3D = rec["mmi"]
+		var pts: Array = rec["points"]
+		if mmi == null or not is_instance_valid(mmi) or mmi.multimesh == null:
+			continue
+		var mm := mmi.multimesh
+		for i in pts.size():
+			var p: Array = pts[i]
+			var sx: float = float(p[0])
+			var sz: float = float(p[2])
+			var sc: float = float(p[3])
+			var yaw: float = float(p[4])
+			var bed_y: float = _sample_reef_y(sx, sz)
+			var ray := PhysicsRayQueryParameters3D.create(Vector3(sx, wl + 0.05, sz), Vector3(sx, -20.0, sz), 1 | 2)
+			ray.collide_with_areas = false
+			var hit: Dictionary = space.intersect_ray(ray)
+			queries += 1
+			var fx: float = sx
+			var fz: float = sz
+			var fy: float = bed_y - 0.045
+			var hn: Vector3 = Vector3.UP
+			var occluded: bool = (not hit.is_empty()) and (float(hit["position"].y) > bed_y + 0.22)
+			if not occluded and not hit.is_empty():
+				fy = float(hit["position"].y) - 0.045
+				hn = hit["normal"].normalized()
+			elif occluded:
+				var found := false
+				for off: Vector2 in offsets:
+					var cx: float = sx + off.x
+					var cz: float = sz + off.y
+					if not _is_clear_of_protected_sand(cx, cz):
+						continue
+					var cbed: float = _sample_reef_y(cx, cz)
+					if cbed > -0.65:
+						continue
+					var cray := PhysicsRayQueryParameters3D.create(Vector3(cx, wl + 0.05, cz), Vector3(cx, -20.0, cz), 1 | 2)
+					cray.collide_with_areas = false
+					var chit: Dictionary = space.intersect_ray(cray)
+					queries += 1
+					if chit.is_empty() or float(chit["position"].y) <= cbed + 0.20:
+						fx = cx
+						fz = cz
+						fy = (float(chit["position"].y) if not chit.is_empty() else cbed) - 0.045
+						hn = chit["normal"].normalized() if not chit.is_empty() else Vector3.UP
+						found = true
+						sg_unburied += 1
+						break
+				if not found and not hit.is_empty():
+					# Keep instance count strictly conserved; seat gently at rock surface if no sand pocket within 1.45 m
+					var r_y: float = float(hit["position"].y)
+					if r_y <= wl - 0.70:
+						fy = r_y - 0.05
+						hn = hit["normal"].normalized()
+			var up_dir: Vector3 = hn.lerp(Vector3.UP, 0.72).normalized()
+			var b: Basis = Basis(_quat_from_up_to(up_dir) * Quaternion(Vector3.UP, yaw))
+			var v_xz: float = sc * (0.94 + 0.14 * fposmod(float(i) * 0.43, 1.0))
+			var v_y: float = sc * (0.90 + 0.22 * fposmod(float(i) * 0.67, 1.0))
+			mm.set_instance_transform(i, Transform3D(b.scaled_local(Vector3(v_xz, v_y, v_xz)), Vector3(fx, fy, fz)))
+	summary["la03SeagrassUnburied"] = sg_unburied
+	summary["la03GroundingQueries"] = queries
+	summary["la03ReefGrounded"] = true
+	_la03_reef_grounded = true
+
+
 func update(_delta: float, _player_pos: Vector3, camera_pos: Vector3, weather: String, indoors: bool, water_mix: float) -> void:
 	if _stopping or _paused:
 		return
 
 	if not _coast_grounded and Engine.get_physics_frames() >= 3:
 		_ground_coast_entities()
+	if not _la03_reef_grounded and life_art_03_enabled and Engine.get_physics_frames() >= 3:
+		_ground_reef_la03()
 
 	if coast_stream != null and is_instance_valid(coast_stream):
 		var cs_solar := float(coast_stream._solar)

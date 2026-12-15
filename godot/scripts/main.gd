@@ -67,6 +67,7 @@ var g33b_enabled := false
 var g33b_import_path := ""
 var g34c_enabled := false
 var life_art_02_enabled := false
+var life_art_03_enabled := false
 var g34c_import_path := ""
 var _g34c_imported := false
 var marine_journal: RefCounted
@@ -228,7 +229,7 @@ func _ready() -> void:
 	worlds.g27_dive_experience_enabled = worlds.g26_reef_habitat_enabled and args.has("--g27-dive-experience")
 	worlds.g28_wreck_interior_enabled = worlds.g27_dive_experience_enabled and args.has("--g28-wreck-interior")
 	worlds.sea_art_a01_enabled = worlds.g28_wreck_interior_enabled and args.has("--sea-art-a01")
-	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02")
+	worlds.sea_art_a02_enabled = worlds.sea_art_a01_enabled and args.has("--sea-art-a02") and not args.has("--no-sea-art-a02")
 	worlds.sea_art_a03_enabled = worlds.sea_art_a02_enabled and args.has("--sea-art-a03")
 	worlds.g34a_wreck_exploration_enabled = worlds.sea_art_a03_enabled and args.has("--g34a-wreck-exploration") and not args.has("--no-g34a-wreck-exploration")
 	worlds.g34b_marine_ecology_enabled = worlds.sea_art_a03_enabled and args.has("--g34b-marine-ecology") and not args.has("--no-g34b-marine-ecology")
@@ -263,6 +264,13 @@ func _ready() -> void:
 		and worlds.sea_art_a03_enabled and worlds.ocean_s2b_enabled and worlds.g25_sea_life_enabled \
 		and worlds.g26_reef_habitat_enabled and worlds.g28_wreck_interior_enabled \
 		and not args.has("--no-life-art-02")
+	life_art_03_enabled = g34c_enabled and worlds.sea_art_a01_enabled and worlds.sea_art_a02_enabled \
+		and worlds.sea_art_a03_enabled and worlds.ocean_s2b_enabled and worlds.g25_sea_life_enabled \
+		and worlds.g26_reef_habitat_enabled and worlds.g28_wreck_interior_enabled \
+		and not args.has("--no-life-art-03")
+	worlds.life_art_03_enabled = life_art_03_enabled
+	worlds.life_art_03_flora_enabled = life_art_03_enabled and not args.has("--no-la03-flora")
+	worlds.life_art_03_coral_enabled = life_art_03_enabled and not args.has("--no-la03-coral")
 	if g34c_enabled:
 		marine_journal = DiveJournalC.new()
 		if session_path == DiveJournalC.B_SLOT:

@@ -1,0 +1,282 @@
+{
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "sourceRun": "/tmp/te-life-art-03-native-meadow-on.0qDTtExf",
+  "isolated": {
+    "afterF9": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "8b18785f96b813d64b0f0a44c05da43923c093ec12ccc89ebc1c3473054e0d74"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "e520df0336e24ea01053ac0f063dda717dd15bc73df07266756c8be4ea42eeaf"
+      }
+    },
+    "afterSecondF9": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "8b18785f96b813d64b0f0a44c05da43923c093ec12ccc89ebc1c3473054e0d74"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "e520df0336e24ea01053ac0f063dda717dd15bc73df07266756c8be4ea42eeaf"
+      }
+    },
+    "checks": {
+      "bytesStable": true,
+      "payloadOk": true,
+      "rotationOk": true,
+      "schemaOk": true,
+      "secondF9Ok": true,
+      "surfaceMoveOk": true,
+      "surfaceOk": true
+    },
+    "first": {
+      ".bak": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "8b18785f96b813d64b0f0a44c05da43923c093ec12ccc89ebc1c3473054e0d74"
+      }
+    },
+    "inventory": {
+      "reef_abalone": 1,
+      "reef_conch": 1
+    },
+    "moveBeforeF9": {
+      "arrived": true,
+      "elapsedS": 1.165,
+      "end": [
+        39.159,
+        -2.639,
+        11.68
+      ],
+      "from": [
+        39.741,
+        -2.639,
+        12.04
+      ],
+      "residualM": 0.0338530763983727,
+      "to": [
+        39.191,
+        -2.639,
+        11.69
+      ]
+    },
+    "moveBetweenF5": {
+      "arrived": true,
+      "elapsedS": 1.262,
+      "end": [
+        39.605,
+        -2.639,
+        11.955
+      ],
+      "from": [
+        39.047,
+        -2.639,
+        11.607
+      ],
+      "residualM": 0.00814572442322969,
+      "to": [
+        39.597,
+        -2.639,
+        11.957
+      ]
+    },
+    "observed": [
+      "blue_tang",
+      "butterfly",
+      "turtle"
+    ],
+    "recoveredFeet": [
+      39.605,
+      -0.438,
+      11.955
+    ],
+    "savedFeet": [
+      39.605,
+      -2.639,
+      11.955
+    ],
+    "schema": "2.1.0",
+    "second": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "8b18785f96b813d64b0f0a44c05da43923c093ec12ccc89ebc1c3473054e0d74"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "e520df0336e24ea01053ac0f063dda717dd15bc73df07266756c8be4ea42eeaf"
+      }
+    },
+    "secondF9Feet": [
+      39.605,
+      -0.264,
+      11.955
+    ],
+    "story": "g33b",
+    "surfaceEnd": [
+      43.115,
+      -0.234,
+      12.217
+    ],
+    "surfaceMoveM": 3.52,
+    "surfaceOrigin": [
+      39.605,
+      -0.531,
+      11.955
+    ],
+    "toast": "已在存档海域上浮。背包物品已保留。"
+  },
+  "passed": true
+}

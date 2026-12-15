@@ -1,0 +1,656 @@
+{
+  "task": "TE-LIFE-ART-03",
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "priorProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "priorQaHead": "037c8cebe716ea1459cbb123a38ffa288483d37b",
+  "parentPublicSnapshot": "89f61c96396f7a2d465279b16cde277e511ecd5f",
+  "formalRuns": [
+    {
+      "id": "f0_baseline_3215def3",
+      "dir": "/tmp/te-life-art-03-f0.DHhxQPwj",
+      "role": "F0 live mounting audit & BEFORE baseline on locked 3215def3",
+      "sourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 11,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/f0_baseline_3215def3.run.json.gz",
+          "bytes": 7122,
+          "kib": 6.96,
+          "sha256": "565e9c9bd599f0610111baf2c1127af7a3ee4600073f60b45cf363c6f14c3cef",
+          "rawBytes": 43113,
+          "rawSha256": "fa63d281acdf505094b13de19751142bec6ea779edafa124419a3b0e1b63e21d"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/f0_baseline_3215def3.host.json.gz",
+          "bytes": 1245,
+          "kib": 1.22,
+          "sha256": "2c3f2c267c55706f42f2c85015db4986b9245ed2a6726b512dcbd561e28787c5",
+          "rawBytes": 12042,
+          "rawSha256": "68da273020e3441ccbb1594e4b72c179b45d9c2fb810e5fd87d2c8bed5327ddf"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/f0_baseline_3215def3.supervisor.json.gz",
+          "bytes": 149,
+          "kib": 0.15,
+          "sha256": "53e5702db9d6a2053f569073ed9245435936d5180216ae98380aa14e29db0087",
+          "rawBytes": 139,
+          "rawSha256": "6076e7f42289b3364ff4ab7a2724dfe9ee1cbe6729f6e3e0f5eca4166c120e56"
+        }
+      }
+    },
+    {
+      "id": "f2_vis_on",
+      "dir": "/tmp/te-life-art-03-f2-vis-on.g5Jg9Fuc",
+      "role": "F2 LA03 ON live mounting audit, 6 stills, and 2x15s dynamic clips",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 11,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_on.run.json.gz",
+          "bytes": 9887,
+          "kib": 9.66,
+          "sha256": "093f39cbeb1eb182a5faabbbb54ad6235d909185d83a254c4bca8f744f8be677",
+          "rawBytes": 50921,
+          "rawSha256": "f3ac1455bf6af85a121a39a0bde3f8d61c95e0129abe491170d66036dfd6b259"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_on.host.json.gz",
+          "bytes": 1258,
+          "kib": 1.23,
+          "sha256": "2486237fa23714bad7a4750ee83e28b994b621e284fa684e8fa4247730260bb3",
+          "rawBytes": 11997,
+          "rawSha256": "c16abddfc99030d6d7d696e1d37dc7a8542120af19d92360fa1c646faf3a1271"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_on.supervisor.json.gz",
+          "bytes": 140,
+          "kib": 0.14,
+          "sha256": "672977857f884cdb2ae6a29e336df1dc3a19479afb92d4b10c858e6be6420414",
+          "rawBytes": 141,
+          "rawSha256": "e234ea0cdcc5b32de2fb56b9bacddc95b5bbeaec73c3c1c21d4b70a0686f06e0"
+        }
+      }
+    },
+    {
+      "id": "f2_vis_off",
+      "dir": "/tmp/te-life-art-03-f2-vis-off.kSSogAI1",
+      "role": "F2 LA03 OFF (--no-life-art-03) paired audit, 6 stills, and 2x15s dynamic clips",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 11,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_off.run.json.gz",
+          "bytes": 9718,
+          "kib": 9.49,
+          "sha256": "9cb9b31a00e8dff861c5b6f2521cd92a83a3646e616e1f80e71a9f2cf5fb8386",
+          "rawBytes": 50542,
+          "rawSha256": "fd6024bf0ed021d19971119650556009d4d4b0f8d730d3c6280c2e7e613daeca"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_off.host.json.gz",
+          "bytes": 1287,
+          "kib": 1.26,
+          "sha256": "1c8d5211788cddf0a295cbaf5b9f5bd41b23924f9eb00dbd91fe446c982dd94a",
+          "rawBytes": 12054,
+          "rawSha256": "2b30b48c6047ad55281f0f3e797b1980421408f91fee11633dbe5b8d61e07399"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/f2_vis_off.supervisor.json.gz",
+          "bytes": 144,
+          "kib": 0.14,
+          "sha256": "40232c72fb7e7f37df2d415a05da06c0d495b89aea1813aa904bfbdc24bc1470",
+          "rawBytes": 141,
+          "rawSha256": "dc5be1f51e1477df79c7fa5a4396d76921dcaa5986e6607f8b9ad5489892d5f7"
+        }
+      }
+    },
+    {
+      "id": "flag_no_la01",
+      "dir": "/tmp/te-life-art-03-flag-no-la01.athcCSTT",
+      "role": "Flag isolation: --no-life-art-01 (LA03 stays ON, LA02 stays ON)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 3,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la01.run.json.gz",
+          "bytes": 9254,
+          "kib": 9.04,
+          "sha256": "04120f4a0b1080cd16d77f8e5026f868a14011edc3d592cdcab3a39b5ef15bb8",
+          "rawBytes": 47824,
+          "rawSha256": "e202012988ca1c5715df39ba7ba5e3f23620b2fe826aeea894f1d635a6ccb6de"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la01.host.json.gz",
+          "bytes": 792,
+          "kib": 0.77,
+          "sha256": "14fccb51857c14c94d731eb1b734e946d9e30ffc07062e21dcbc4c5959b5c6b7",
+          "rawBytes": 3457,
+          "rawSha256": "10d9c49ec6e4fd8595a4b71b5e7c2d77cfca7e66ca0febf42294a4adbcca9622"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la01.supervisor.json.gz",
+          "bytes": 144,
+          "kib": 0.14,
+          "sha256": "0b29e16131ac99a11c6e0c9073bae9c31109c43b9678cf7dbe62ea2af94af632",
+          "rawBytes": 141,
+          "rawSha256": "7126e168897b96efae601cd92867c116467f8b3be15e3eedca9f64a66bf67164"
+        }
+      }
+    },
+    {
+      "id": "flag_no_la02",
+      "dir": "/tmp/te-life-art-03-flag-no-la02.rXtE8Zjo",
+      "role": "Flag isolation: --no-life-art-02 (LA03 stays ON, LA01 stays ON)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 3,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la02.run.json.gz",
+          "bytes": 9258,
+          "kib": 9.04,
+          "sha256": "b43da29d53ee2582fad67a3b6d7eca6a0dc0e6d5f5d9d83d0fb109d1def4c82e",
+          "rawBytes": 47995,
+          "rawSha256": "abf9a600bb3d5db1fac91ec60130cbb61321ce299a0d956008c780b2b788a84a"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la02.host.json.gz",
+          "bytes": 802,
+          "kib": 0.78,
+          "sha256": "23290e26cdc148cf791722ce4db20d0acfd51b1c6feb12b865f49ad9e09018f3",
+          "rawBytes": 3471,
+          "rawSha256": "d89bb1c73ac22a577ca3a773be4c9ddb9252508559b03ae002ff86565c7a7a1c"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_la02.supervisor.json.gz",
+          "bytes": 145,
+          "kib": 0.14,
+          "sha256": "7be805427eee451aced517e3eb39067c48c1e920818dae353c233fe7b5edce7a",
+          "rawBytes": 141,
+          "rawSha256": "35c492ca66f8b2fd8b1b5a6311a0f11accb3b52c6b73b4659633f6d32a174d3b"
+        }
+      }
+    },
+    {
+      "id": "flag_no_a02",
+      "dir": "/tmp/te-life-art-03-flag-no-a02.sPiG354l",
+      "role": "Flag isolation: --no-sea-art-a02 (A02 OFF -> LA03 safely OFF)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 2,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_a02.run.json.gz",
+          "bytes": 1289,
+          "kib": 1.26,
+          "sha256": "687988252511815587d4add3dc81b0c8b2e6bfe2b0cbb99f5a997c32aaf3a726",
+          "rawBytes": 3678,
+          "rawSha256": "5c8da648121df64494e8d0476463695f5dcb1dc93edb90e9651a353dcb53a742"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_a02.host.json.gz",
+          "bytes": 739,
+          "kib": 0.72,
+          "sha256": "41eb8a621b040d4d451f774c42b7785c72d3827b1f01d03d95ef216fdd2c6493",
+          "rawBytes": 2423,
+          "rawSha256": "424bd6be4e943d2fc95cc19eecec049849759f8212d4a9f9f9ab5bee37803ae6"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_no_a02.supervisor.json.gz",
+          "bytes": 140,
+          "kib": 0.14,
+          "sha256": "00ea3ea9f43454aa0d409a4edcc37ccd4bb7fb2763359bcd60356776757b36cc",
+          "rawBytes": 139,
+          "rawSha256": "c56cac574791ce08171aee74bea9e823e25128038e1146a76e9771de94f92e1c"
+        }
+      }
+    },
+    {
+      "id": "flag_legacy",
+      "dir": "/tmp/te-life-art-03-flag-legacy.aRV1YIuj",
+      "role": "Flag isolation: --no-g34c-dive-journal legacy entry (LA01/LA02/LA03 all OFF)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 3,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_legacy.run.json.gz",
+          "bytes": 9060,
+          "kib": 8.85,
+          "sha256": "65409105c1ada42e2393796ff8efa42f34e02e986bf1bb26ff63ba85cb106625",
+          "rawBytes": 47367,
+          "rawSha256": "e8e424958386cd7911de5adebe47a2ca509aa14a14aba43294eb4b47afb19fb4"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_legacy.host.json.gz",
+          "bytes": 802,
+          "kib": 0.78,
+          "sha256": "5f4488c422b4e9d082b19c6deb3e78e8e3582c3239a2e5354ddc59d0c463f469",
+          "rawBytes": 3470,
+          "rawSha256": "30c5b2cc67621a69a8187a73d5daa8b0a190261e41960351a1567688fbcdb298"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/flag_legacy.supervisor.json.gz",
+          "bytes": 143,
+          "kib": 0.14,
+          "sha256": "32876669afc090c7f7989a7cf225e663553fe3a6fa505dd3c7fcc367b07cf121",
+          "rawBytes": 141,
+          "rawSha256": "f7981574c69ccccde201bd2fbc3d6e5dc55428d603a3c2e39245998024923abd"
+        }
+      }
+    },
+    {
+      "id": "native_meadow_on",
+      "dir": "/tmp/te-life-art-03-native-meadow-on.0qDTtExf",
+      "role": "Formal 30s native shallow reef meadow+coral ON + controls + isolated F5/F9 + two-type lifecycle",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 20,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_on.run.json.gz",
+          "bytes": 23720,
+          "kib": 23.16,
+          "sha256": "b936692eb9334b44cab156af7efd1f9fa3d6601fbba53ba0afea9269ae165230",
+          "rawBytes": 114782,
+          "rawSha256": "1718bdcf0fdc6ba665453b8fa314207de086be838180c3c98155691b8d451c1d"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_on.host.json.gz",
+          "bytes": 1689,
+          "kib": 1.65,
+          "sha256": "46cabf1527f1a19b6f31cde07abc7d46995e99a14ed24ddeb9af2237be7532f0",
+          "rawBytes": 21656,
+          "rawSha256": "cb489a5b7690fb5b3d6ab8db9a981475c4afad8dbe664c7246184debe83dbbe0"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_on.supervisor.json.gz",
+          "bytes": 149,
+          "kib": 0.15,
+          "sha256": "8ae0049cde423cc8e89ac63ca59f442ef158fe775bacb14aa6b91821222fcb77",
+          "rawBytes": 141,
+          "rawSha256": "e200073184e7c31313225f7383731258a49f9991fd9b2f8e173ab67b4e61b46a"
+        }
+      }
+    },
+    {
+      "id": "native_meadow_off",
+      "dir": "/tmp/te-life-art-03-native-meadow-off.TpOxxmhc",
+      "role": "Formal 30s native shallow reef meadow+coral OFF (--no-life-art-03)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 11,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_off.run.json.gz",
+          "bytes": 19201,
+          "kib": 18.75,
+          "sha256": "b6166ad573153fc2ef6b9bdb77fac195672b6c35dac3585c37a05366aaecfc98",
+          "rawBytes": 88900,
+          "rawSha256": "64ebc74edae35b9ca14ab42a7595c1bff60ec5286e38d304792f5efcc7050606"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_off.host.json.gz",
+          "bytes": 1238,
+          "kib": 1.21,
+          "sha256": "c012216ac082ab1273c47efbe6223ed3d1a75e97b1db6a1713eb07760da45a34",
+          "rawBytes": 12040,
+          "rawSha256": "41ddbb41fdcdacb4171207989c1aa983cd5956af7061f6536e088666f942f8bc"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_meadow_off.supervisor.json.gz",
+          "bytes": 149,
+          "kib": 0.15,
+          "sha256": "6a602543342b6dc8abebcfa3f65593958e090ba59a0de0c428e802bffa190e70",
+          "rawBytes": 141,
+          "rawSha256": "ff4369bd0ef6d5b9a9dbf2fa5709d8990658dd128653e4996384443307b781f0"
+        }
+      }
+    },
+    {
+      "id": "native_dropoff_on",
+      "dir": "/tmp/te-life-art-03-native-dropoff-on.F3wpjwA5",
+      "role": "Formal 30s native drop-off giant kelp+coral rim ON",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 10,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_on.run.json.gz",
+          "bytes": 18952,
+          "kib": 18.51,
+          "sha256": "3774102e931096342270064ce74d6b2f2c1770f40818009d5b084e8020ccc4c6",
+          "rawBytes": 90384,
+          "rawSha256": "1c747daa91931984d599bb7bca9b6e4aa6bc70f34127738412cc7faf48d7f118"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_on.host.json.gz",
+          "bytes": 1192,
+          "kib": 1.16,
+          "sha256": "55dbf8f262b2b2512c7b7d26bfc7832c736727d55bf287a14a9f85639165e1ca",
+          "rawBytes": 10955,
+          "rawSha256": "9def617a94f910106d6b92881203a25b213d940fa5246544d1708c6e2e5f45d6"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_on.supervisor.json.gz",
+          "bytes": 145,
+          "kib": 0.14,
+          "sha256": "957004424bb63764aef8b4f3dd1f3c1d2ee68f66f3f7cb811a619467897b5aec",
+          "rawBytes": 139,
+          "rawSha256": "98e8949e2d2a83fc8c8d041a389f75d146b51c3462a9235d36734e127e6650f2"
+        }
+      }
+    },
+    {
+      "id": "native_dropoff_off",
+      "dir": "/tmp/te-life-art-03-native-dropoff-off.oXN5GYDz",
+      "role": "Formal 30s native drop-off giant kelp+coral rim OFF (--no-life-art-03)",
+      "sourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+      "exitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": [],
+      "thermalAbortTriggered": null,
+      "hostSamples": 11,
+      "archives": {
+        "run.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_off.run.json.gz",
+          "bytes": 18959,
+          "kib": 18.51,
+          "sha256": "aca7eceff790e1a26e139560602a98d84336a5ba1b865cc71f21f0795bc5b733",
+          "rawBytes": 90311,
+          "rawSha256": "de5d4e8c66c887f4c7d1cfaa71d8ae91927af3d33271d6a527d37c87f4278cd4"
+        },
+        "host.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_off.host.json.gz",
+          "bytes": 1215,
+          "kib": 1.19,
+          "sha256": "aaa0f03abf4dce7bcb8a1e00494601fbc535b74d8a7acb29935609200b5bda7d",
+          "rawBytes": 12075,
+          "rawSha256": "ab2d3de7616d5978d5eb3a03b1fa18523fca95c141454ababf6536038b67bc50"
+        },
+        "supervisor.json": {
+          "path": "handoff/evidence/life-art-03/raw/native_dropoff_off.supervisor.json.gz",
+          "bytes": 151,
+          "kib": 0.15,
+          "sha256": "91245d139a9500f3d66b78c4be4635499acda43190196b4380b9a127d500f04d",
+          "rawBytes": 141,
+          "rawSha256": "83ace6ef885e8ca150e62523dd76e19460c6420f02046f7d2bacfb2fc0e43169"
+        }
+      }
+    }
+  ],
+  "intermediateAndFailedRuns": [
+    {
+      "dir": "/tmp/te-life-art-03-f0.jbm07igA",
+      "exists": true,
+      "classification": "FAILED_RUNNER_PARSE",
+      "reason": "f0_audit.gd type annotation bool vs String on _photo(); fixed immediately",
+      "runExitCode": null,
+      "supervisorGameExit": 1,
+      "supervisorStop": null,
+      "manifestErrors": null
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-on.3SlJCvcp",
+      "exists": true,
+      "classification": "FAILED_IMPORT_SIDE_EFFECT",
+      "reason": "Godot --headless --import wrote local cat_g30_sleep_local.glb.import -> FULL_STACK_MISMATCH (catClips=9); removed Dec 16 00:59 .import/.scn cache",
+      "runExitCode": 2,
+      "supervisorGameExit": 2,
+      "supervisorStop": null,
+      "manifestErrors": [
+        "FULL_STACK_MISMATCH"
+      ]
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-on.jGzUCDDL",
+      "exists": true,
+      "classification": "INTERMEDIATE_SHADER_BUG",
+      "reason": "Pre-polish 4100d922: reef_foliage.gdshader had `return;` in fragment() causing white foliage fallback; fixed with if/else",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-v2.abRqahmD",
+      "exists": true,
+      "classification": "FAILED_UNCOMMITTED_SOURCE",
+      "reason": "Pre-commit check caught cleanly by supervisor FIXED_PRODUCTION_SOURCE_MISMATCH",
+      "runExitCode": 2,
+      "supervisorGameExit": 2,
+      "supervisorStop": null,
+      "manifestErrors": [
+        "FIXED_PRODUCTION_SOURCE_MISMATCH"
+      ]
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-v2.Hc1eGjh4",
+      "exists": true,
+      "classification": "INTERMEDIATE_VISUAL_POLISH",
+      "reason": "Commit a0417cb0: foliage/kelp/brain coral visually verified; 1/10 plate coral still buried -> fixed in final 473df382",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_la01.G0E19N8Q",
+      "exists": true,
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "reason": "zsh did not word-split $args string; re-run cleanly as flag_no_la01",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_la02.QIUxL7Ba",
+      "exists": true,
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "reason": "zsh did not word-split $args string; re-run cleanly as flag_no_la02",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_a02.K8BVgcO4",
+      "exists": true,
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "reason": "zsh did not word-split $args string; re-run cleanly as flag_no_a02",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-legacy.CGH0tx4E",
+      "exists": true,
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "reason": "zsh did not word-split $args string; re-run cleanly as flag_legacy",
+      "runExitCode": 0,
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-native-meadow-on.2LPU4Seu",
+      "exists": true,
+      "classification": "INTERMEDIATE_LIFECYCLE_THRESHOLD",
+      "reason": "Surface swim cam.y=0.254 < 1.2 intentionally keeps reef_root visible; updated runner shore walk to dry beach x=1.5 (cam.y=2.149)",
+      "runExitCode": 1,
+      "supervisorGameExit": 1,
+      "supervisorStop": null,
+      "manifestErrors": []
+    },
+    {
+      "dir": "/tmp/te-life-art-03-native-dropoff-on.DlR5NDjU",
+      "exists": true,
+      "classification": "INTERMEDIATE_ROUTE_COLLISION",
+      "reason": "Dropoff leg 4 hit dropoff_rim_center_Body_0 rock; updated dropoff route to open water x=55.4 along giant kelp wall",
+      "runExitCode": 1,
+      "supervisorGameExit": 1,
+      "supervisorStop": null,
+      "manifestErrors": []
+    }
+  ],
+  "media": {
+    "stills": {
+      "v1_meadow_sightline_before": {
+        "path": "handoff/evidence/life-art-03/media/v1_meadow_sightline_before.jpg",
+        "bytes": 191711,
+        "kib": 187.22,
+        "sha256": "fe202bcdf596090b44055a7d12755219929c6ad7dc976f172e26e68c79f112e2"
+      },
+      "v1_meadow_sightline_after": {
+        "path": "handoff/evidence/life-art-03/media/v1_meadow_sightline_after.jpg",
+        "bytes": 195234,
+        "kib": 190.66,
+        "sha256": "7b5c7467acc2770d441476a2cff7921d45474f5c9524187f2f71dbda63f475f7"
+      },
+      "v2_seagrass_roots_before": {
+        "path": "handoff/evidence/life-art-03/media/v2_seagrass_roots_before.jpg",
+        "bytes": 186193,
+        "kib": 181.83,
+        "sha256": "db395b2f9e53a2fafaa2944a0d94789a1c33f86b830c66a24cd2a894e4797465"
+      },
+      "v2_seagrass_roots_after": {
+        "path": "handoff/evidence/life-art-03/media/v2_seagrass_roots_after.jpg",
+        "bytes": 198832,
+        "kib": 194.17,
+        "sha256": "11c83b813cf8ca1519fe455b4f80ba7aac45071d7bbfda7ebc44b051240bbddf"
+      },
+      "v3_dropoff_kelp_before": {
+        "path": "handoff/evidence/life-art-03/media/v3_dropoff_kelp_before.jpg",
+        "bytes": 101566,
+        "kib": 99.19,
+        "sha256": "6e2d0a776bb760aba3a966c76f229c05b6151f9bc78316d274849b9967b3bbb3"
+      },
+      "v3_dropoff_kelp_after": {
+        "path": "handoff/evidence/life-art-03/media/v3_dropoff_kelp_after.jpg",
+        "bytes": 114581,
+        "kib": 111.9,
+        "sha256": "1230bcc6577e8bd0e5ac0396b677e204eafeac67a3140790f940d6d0e511856e"
+      },
+      "v4_brain_coral_close_before": {
+        "path": "handoff/evidence/life-art-03/media/v4_brain_coral_close_before.jpg",
+        "bytes": 177404,
+        "kib": 173.25,
+        "sha256": "849a2785fe686893fb0eafdf9ed0e1b7b4163466e393d8f89c94cbae4f1cf590"
+      },
+      "v4_brain_coral_close_after": {
+        "path": "handoff/evidence/life-art-03/media/v4_brain_coral_close_after.jpg",
+        "bytes": 215555,
+        "kib": 210.5,
+        "sha256": "ab1160e42c6530f2b3331d91b1c5d195a64e5db30a124d7f2a186e653eec2c9d"
+      },
+      "v5_coral_colony_mid_before": {
+        "path": "handoff/evidence/life-art-03/media/v5_coral_colony_mid_before.jpg",
+        "bytes": 146289,
+        "kib": 142.86,
+        "sha256": "486f32c69574a2873fb021740497b029550776aa444b8e6c9559651cffe6a9ce"
+      },
+      "v5_coral_colony_mid_after": {
+        "path": "handoff/evidence/life-art-03/media/v5_coral_colony_mid_after.jpg",
+        "bytes": 152117,
+        "kib": 148.55,
+        "sha256": "c9ebfeac4fab86c910a1851de51fb285c5ea0922cab08ebedba46d4c68d3192b"
+      },
+      "v6_foraging_clearing_before": {
+        "path": "handoff/evidence/life-art-03/media/v6_foraging_clearing_before.jpg",
+        "bytes": 155511,
+        "kib": 151.87,
+        "sha256": "1066c6a5d2c0527c0a8bbb0e291588ee54bd7b19c83858084feacf2916f9094b"
+      },
+      "v6_foraging_clearing_after": {
+        "path": "handoff/evidence/life-art-03/media/v6_foraging_clearing_after.jpg",
+        "bytes": 154120,
+        "kib": 150.51,
+        "sha256": "efbc65a1757534265b1b537def5336ebc210b8c243a6c0cacfefea6498fd1b0b"
+      },
+      "la03_native_meadow": {
+        "path": "handoff/evidence/life-art-03/media/la03-native-meadow.jpg",
+        "bytes": 172045,
+        "kib": 168.01,
+        "sha256": "22e40e9bd45b07d6d497ba44bf218984e6a9e0a0dde5ffaa70217a9eb2e65342"
+      },
+      "la03_native_dropoff": {
+        "path": "handoff/evidence/life-art-03/media/la03-native-dropoff.jpg",
+        "bytes": 146503,
+        "kib": 143.07,
+        "sha256": "e8c9b91d532dacc78ad02f4f0065bd0e0d2da6cc71f086276528c41f4f5afbfa"
+      }
+    },
+    "clips": {
+      "meadow_before_after": {
+        "path": "handoff/evidence/life-art-03/media/meadow-before-after.mp4",
+        "bytes": 4157895,
+        "kib": 4060.44,
+        "sha256": "8635a7a9a7925ff5db45e6d4130cc9c8d07ffc32b5922b2578e473ab629f1c2d",
+        "layout": "1280x360 side-by-side (LEFT=BEFORE --no-life-art-03 | RIGHT=AFTER LA03 ON)"
+      },
+      "kelp_before_after": {
+        "path": "handoff/evidence/life-art-03/media/kelp-before-after.mp4",
+        "bytes": 1613589,
+        "kib": 1575.77,
+        "sha256": "bfb19178f9aa2cc8d443179035e5b52f5494bb43ad66358ab25bff833921315b",
+        "layout": "1280x360 side-by-side (LEFT=BEFORE --no-life-art-03 | RIGHT=AFTER LA03 ON)"
+      }
+    }
+  },
+  "artifacts": [
+    "handoff/evidence/life-art-03/index.json",
+    "handoff/evidence/life-art-03/gates.json",
+    "handoff/evidence/life-art-03/flora-coral-audit.json",
+    "handoff/evidence/life-art-03/performance.json",
+    "handoff/evidence/life-art-03/protection.json",
+    "handoff/evidence/life-art-03/isolated-replay.json",
+    "handoff/evidence/life-art-03/real-save-fingerprints.json"
+  ]
+}

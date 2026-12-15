@@ -146,3 +146,11 @@ bash tools/godot/life_art_02/qa_run.sh "$(mktemp -d /tmp/la02-qa-perf-reef.XXXXX
 bash tools/godot/life_art_02/qa_run.sh "$(mktemp -d /tmp/la02-qa-perf-wreck.XXXXXXXX)" "$SRC" --perf --life-art-case wreck
 ```
 - **独立 QA 停机声明**：完成第二次许可过滤 GitHub 快照及匿名 SHA256 核验后立即停止，等待研发总控最终外审与 Lance 审批；未改任何生产源码或资产，未启动 LIFE-ART-03。
+
+---
+
+## 7. 最终技术收口裁决（2026-12-16 · Lance 批准 `APPROVED_PARTIAL`）
+
+- **最终裁决**：Lance 正式批准 **TE-LIFE-ART-02 技术 `APPROVED_PARTIAL` 收口**（锁定生产源码 `3215def3b1618ddf51c46ace694d0d3e1b63c24a` · 本地独立 QA HEAD `037c8cebe716ea1459cbb123a38ffa288483d37b` · 公开父快照 `89f61c96396f7a2d465279b16cde277e511ecd5f`），不启动 LA02-R01，正式授权进入 **TE-LIFE-ART-03**。
+- **收口门禁**：`ENGINEERING_GATE=READY_TO_ADVANCE` · `QA_LEVEL=L2` · `QA_STATUS=PARTIAL` · `LANCE_ART_SIGNOFF=NOT_RUN` · `PRODUCT_GATE=HOLD` · `PRODUCTION_GATE=HOLD` · `WORKSPACE_GATE=PASS`。
+- **保留留项**：完整保留 QA-0 开发口径勘误、`OP-16` 陡崖垂向突跳非阻断 P2（`143/9,804 = 1.46%`、蓝吊峰 `13.36 m/s`、断崖鲱鱼 `3.61 m/s`）、残舱深潜期间 G25/G26 水平预算半径内更新 P3 观察项、近礁 ON 单次 `103.602 ms` 尖峰、3 份独立 QA 负样本及全部既有历史债务。

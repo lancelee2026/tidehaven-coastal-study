@@ -1,0 +1,500 @@
+{
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "resolution": "1920x1080",
+  "quality": "medium",
+  "upsampling": "fsr2-77",
+  "equivalenceCheck": {
+    "allFourNominal": true,
+    "allFourAcFull": true,
+    "allFourZeroErrors": true,
+    "allFourZeroPerFrameFloraPhysics": true
+  },
+  "meadow": {
+    "on": {
+      "runDir": "/tmp/te-life-art-03-native-meadow-on.0qDTtExf",
+      "label": "life_art_01_meadow_native_30s",
+      "secs": 30.726,
+      "frames": 1824,
+      "fpsExact": 59.363,
+      "fpsReported": 59.363,
+      "frameMs": {
+        "mean": 16.846,
+        "p50Floor": 16.64,
+        "p95Floor": 19.609,
+        "p99Floor": 21.665,
+        "p95NearestRank": 19.651,
+        "p99NearestRank": 21.689,
+        "max": 130.927,
+        "gt33_333ms": 4,
+        "gt50ms": 4,
+        "gt100ms": 3
+      },
+      "cpuRenderMs": {
+        "max": 4.357,
+        "mean": 0.731,
+        "n": 1825,
+        "p50": 0.714,
+        "p95": 0.951,
+        "p99": 1.15
+      },
+      "counters": {
+        "drawCalls": 367,
+        "triangles": 824805,
+        "nodeCount": 4126,
+        "resourceCount": 2262,
+        "vramMiB": 2958.02,
+        "visibleMeshInstancesAfter": 843,
+        "visibleMultiMeshesAfter": 77,
+        "visibleMultiMeshInstancesAfter": 1278
+      },
+      "host": {
+        "sampleCountWindow": 7,
+        "rssMeanMiB": 655.3,
+        "rssPeakMiB": 880.8,
+        "gpuBusyMeanPct": 90.7,
+        "gpuBusyPeakPct": 93.0,
+        "systemLoadMeanW": 11.66,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "thermalAbortTriggered": null,
+        "powerMetaAtEntry": {
+          "acFullAtEntry": true,
+          "batteryCapacityPct": 100.0,
+          "externalConnected": true,
+          "powerMode": "AC_FULL",
+          "thermalState": "nominal"
+        }
+      },
+      "la03WindowCounters": {
+        "after": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 422,
+          "la03ReefGrounded": true,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 24
+        },
+        "before": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 422,
+          "la03ReefGrounded": true,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 24
+        },
+        "groundingQueryDeltaDuringWindow": 0
+      },
+      "checks": {
+        "aboveWaterHideRestore": true,
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDepartureReturn": true,
+        "nativeDive": true,
+        "nativeIsolatedF5F9": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeSurface": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "observedButterfly": true,
+        "reefReady": true,
+        "zeroPerFrameFloraPhysics": true
+      },
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null
+      },
+      "exitCode": 0,
+      "manifestErrors": []
+    },
+    "off": {
+      "runDir": "/tmp/te-life-art-03-native-meadow-off.TpOxxmhc",
+      "label": "life_art_01_meadow_native_30s",
+      "secs": 30.785,
+      "frames": 1844,
+      "fpsExact": 59.898,
+      "fpsReported": 59.898,
+      "frameMs": {
+        "mean": 16.695,
+        "p50Floor": 16.605,
+        "p95Floor": 19.841,
+        "p99Floor": 21.487,
+        "p95NearestRank": 19.841,
+        "p99NearestRank": 21.509,
+        "max": 48.357,
+        "gt33_333ms": 2,
+        "gt50ms": 0,
+        "gt100ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 4.144,
+        "mean": 0.685,
+        "n": 1845,
+        "p50": 0.675,
+        "p95": 0.852,
+        "p99": 1.099
+      },
+      "counters": {
+        "drawCalls": 329,
+        "triangles": 909885,
+        "nodeCount": 4126,
+        "resourceCount": 2260,
+        "vramMiB": 2957.81,
+        "visibleMeshInstancesAfter": 843,
+        "visibleMultiMeshesAfter": 77,
+        "visibleMultiMeshInstancesAfter": 1278
+      },
+      "host": {
+        "sampleCountWindow": 7,
+        "rssMeanMiB": 943.1,
+        "rssPeakMiB": 1004.6,
+        "gpuBusyMeanPct": 89.9,
+        "gpuBusyPeakPct": 91.0,
+        "systemLoadMeanW": 24.41,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "thermalAbortTriggered": null,
+        "powerMetaAtEntry": {
+          "acFullAtEntry": true,
+          "batteryCapacityPct": 100.0,
+          "externalConnected": true,
+          "powerMode": "AC_FULL",
+          "thermalState": "nominal"
+        }
+      },
+      "la03WindowCounters": {
+        "after": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 0,
+          "la03ReefGrounded": false,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 23
+        },
+        "before": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 0,
+          "la03ReefGrounded": false,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 23
+        },
+        "groundingQueryDeltaDuringWindow": 0
+      },
+      "checks": {
+        "activeRoute": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "reefReady": true,
+        "zeroPerFrameFloraPhysics": true
+      },
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null
+      },
+      "exitCode": 0,
+      "manifestErrors": []
+    },
+    "deltaOnMinusOff": {
+      "fpsDelta": -0.535,
+      "fpsDeltaPct": -0.89,
+      "p95FloorDeltaMs": -0.232,
+      "p99FloorDeltaMs": 0.178,
+      "drawCallsDelta": 38,
+      "trianglesDelta": -85080,
+      "vramDeltaMiB": 0.21,
+      "rssPeakDeltaMiB": -123.8,
+      "perFrameFloraPhysicsDeltaOn": 0,
+      "perFrameFloraPhysicsDeltaOff": 0
+    }
+  },
+  "dropoff": {
+    "on": {
+      "runDir": "/tmp/te-life-art-03-native-dropoff-on.F3wpjwA5",
+      "label": "life_art_01_dropoff_native_30s",
+      "secs": 30.611,
+      "frames": 1827,
+      "fpsExact": 59.684,
+      "fpsReported": 59.684,
+      "frameMs": {
+        "mean": 16.755,
+        "p50Floor": 16.507,
+        "p95Floor": 21.094,
+        "p99Floor": 22.541,
+        "p95NearestRank": 21.112,
+        "p99NearestRank": 22.579,
+        "max": 33.891,
+        "gt33_333ms": 1,
+        "gt50ms": 0,
+        "gt100ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 1.507,
+        "mean": 0.699,
+        "n": 1828,
+        "p50": 0.686,
+        "p95": 0.895,
+        "p99": 1.094
+      },
+      "counters": {
+        "drawCalls": 297,
+        "triangles": 708635,
+        "nodeCount": 4068,
+        "resourceCount": 2219,
+        "vramMiB": 2959.45,
+        "visibleMeshInstancesAfter": 900,
+        "visibleMultiMeshesAfter": 82,
+        "visibleMultiMeshInstancesAfter": 1439
+      },
+      "host": {
+        "sampleCountWindow": 7,
+        "rssMeanMiB": 440.4,
+        "rssPeakMiB": 590.5,
+        "gpuBusyMeanPct": 96.9,
+        "gpuBusyPeakPct": 98.0,
+        "systemLoadMeanW": 9.68,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "thermalAbortTriggered": null,
+        "powerMetaAtEntry": {
+          "acFullAtEntry": true,
+          "batteryCapacityPct": 100.0,
+          "externalConnected": true,
+          "powerMode": "AC_FULL",
+          "thermalState": "nominal"
+        }
+      },
+      "la03WindowCounters": {
+        "after": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 422,
+          "la03ReefGrounded": true,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 27
+        },
+        "before": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 422,
+          "la03ReefGrounded": true,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 27
+        },
+        "groundingQueryDeltaDuringWindow": 0
+      },
+      "checks": {
+        "activeRoute": true,
+        "dropoffReady": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "zeroPerFrameFloraPhysics": true
+      },
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null
+      },
+      "exitCode": 0,
+      "manifestErrors": []
+    },
+    "off": {
+      "runDir": "/tmp/te-life-art-03-native-dropoff-off.oXN5GYDz",
+      "label": "life_art_01_dropoff_native_30s",
+      "secs": 30.823,
+      "frames": 1845,
+      "fpsExact": 59.859,
+      "fpsReported": 59.859,
+      "frameMs": {
+        "mean": 16.706,
+        "p50Floor": 16.484,
+        "p95Floor": 20.923,
+        "p99Floor": 22.797,
+        "p95NearestRank": 20.932,
+        "p99NearestRank": 22.805,
+        "max": 32.906,
+        "gt33_333ms": 0,
+        "gt50ms": 0,
+        "gt100ms": 0
+      },
+      "cpuRenderMs": {
+        "max": 1.981,
+        "mean": 0.703,
+        "n": 1846,
+        "p50": 0.687,
+        "p95": 0.922,
+        "p99": 1.153
+      },
+      "counters": {
+        "drawCalls": 286,
+        "triangles": 701627,
+        "nodeCount": 4068,
+        "resourceCount": 2217,
+        "vramMiB": 2927.25,
+        "visibleMeshInstancesAfter": 900,
+        "visibleMultiMeshesAfter": 81,
+        "visibleMultiMeshInstancesAfter": 1019
+      },
+      "host": {
+        "sampleCountWindow": 7,
+        "rssMeanMiB": 810.4,
+        "rssPeakMiB": 891.6,
+        "gpuBusyMeanPct": 96.3,
+        "gpuBusyPeakPct": 97.0,
+        "systemLoadMeanW": 28.59,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "thermalAbortTriggered": null,
+        "powerMetaAtEntry": {
+          "acFullAtEntry": true,
+          "batteryCapacityPct": 100.0,
+          "externalConnected": true,
+          "powerMode": "AC_FULL",
+          "thermalState": "nominal"
+        }
+      },
+      "la03WindowCounters": {
+        "after": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 0,
+          "la03ReefGrounded": false,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 29
+        },
+        "before": {
+          "a02Mounted": true,
+          "brainBoulders": 8,
+          "branchingCorals": 12,
+          "dropoffKelp": 9,
+          "la03GroundingQueries": 0,
+          "la03ReefGrounded": false,
+          "massiveCorals": 10,
+          "multiMeshNodeCount": 7,
+          "plateShelves": 10,
+          "reefRootVisible": true,
+          "seagrassCore": 72,
+          "seagrassEdge": 56,
+          "seagrassMid": 78,
+          "seagrassTotal": 206,
+          "streamedTilesUpgraded": 29
+        },
+        "groundingQueryDeltaDuringWindow": 0
+      },
+      "checks": {
+        "activeRoute": true,
+        "dropoffReady": true,
+        "frameBudget": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalAtEntry": true,
+        "zeroPerFrameFloraPhysics": true
+      },
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null
+      },
+      "exitCode": 0,
+      "manifestErrors": []
+    },
+    "deltaOnMinusOff": {
+      "fpsDelta": -0.175,
+      "fpsDeltaPct": -0.29,
+      "p95FloorDeltaMs": 0.171,
+      "p99FloorDeltaMs": -0.256,
+      "drawCallsDelta": 11,
+      "trianglesDelta": 7008,
+      "vramDeltaMiB": 32.2,
+      "rssPeakDeltaMiB": -301.1,
+      "perFrameFloraPhysicsDeltaOn": 0,
+      "perFrameFloraPhysicsDeltaOff": 0
+    }
+  }
+}

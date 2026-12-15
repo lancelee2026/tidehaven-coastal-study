@@ -1,0 +1,3824 @@
+{
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "priorProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "glbAsset": {
+    "path": "godot/assets/reef/reef_flora_coral_la03_cc0.glb",
+    "bytes": 266408,
+    "kib": 260.16,
+    "sha256": "36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3",
+    "license": "CC0-1.0 (original deterministic Blender 5.3.0 procedural geometry)",
+    "builderScript": "tools/blender/build_life_art_03_flora_coral.py",
+    "builderSha256": "e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6"
+  },
+  "f0Baseline3215def3": {
+    "multiMeshes": {
+      "A02BrainCoralBoulders": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 8,
+        "buriedUnderRockCount": 8,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.625,
+        "mesh": {
+          "aabbPos": [
+            -0.757,
+            -0.1,
+            -0.704
+          ],
+          "aabbSize": [
+            1.467,
+            0.549,
+            1.344
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeB",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_5huh3",
+          "tris": 1280,
+          "uvBounds": [
+            0.122,
+            0.148,
+            0.855,
+            0.82
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02PlateCoralShelves": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 10,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.562,
+        "mesh": {
+          "aabbPos": [
+            -0.605,
+            0.024,
+            -0.537
+          ],
+          "aabbSize": [
+            1.21,
+            0.363,
+            1.1
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_PlateCoral_Shelf",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_h8yxx",
+          "tris": 960,
+          "uvBounds": [
+            0.016,
+            0.071,
+            0.984,
+            0.951
+          ],
+          "verts": 486
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02ReefStratifiedLedges": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 10,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.718,
+        "mesh": {
+          "aabbPos": [
+            -1.544,
+            -0.243,
+            -1.211
+          ],
+          "aabbSize": [
+            3.096,
+            0.798,
+            2.295
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_ReefStratified_Ledge",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_1nf1l",
+          "tris": 320,
+          "uvBounds": [
+            -0.695,
+            0.455,
+            0.698,
+            1.488
+          ],
+          "verts": 268
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassCore": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 72,
+        "buriedUnderRockCount": 20,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.196,
+        "mesh": {
+          "aabbPos": [
+            -0.358,
+            -0.05,
+            -0.541
+          ],
+          "aabbSize": [
+            0.8,
+            0.758,
+            1.038
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_CoreTall",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_dnekw",
+          "tris": 472,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 423
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassMid": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 78,
+        "buriedUnderRockCount": 15,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.896,
+        "mesh": {
+          "aabbPos": [
+            -0.296,
+            -0.05,
+            -0.317
+          ],
+          "aabbSize": [
+            0.708,
+            0.574,
+            0.729
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_ii5q3",
+          "tris": 336,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 312
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassEdge": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 56,
+        "buriedUnderRockCount": 15,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.929,
+        "mesh": {
+          "aabbPos": [
+            -0.259,
+            -0.05,
+            -0.262
+          ],
+          "aabbSize": [
+            0.534,
+            0.392,
+            0.479
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_EdgeShoots",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_jdcjj",
+          "tris": 204,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 201
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02ReefRubbleFans": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 46,
+        "buriedUnderRockCount": 42,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.751,
+        "mesh": {
+          "aabbPos": [
+            -1.023,
+            -0.969,
+            -0.947
+          ],
+          "aabbSize": [
+            1.965,
+            1.919,
+            1.884
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 720,
+          "uvBounds": [
+            -1.023,
+            -0.947,
+            0.942,
+            0.937
+          ],
+          "verts": 362
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "BranchingCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 12,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 0.855,
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "MassiveCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.146,
+        "mesh": {
+          "aabbPos": [
+            -0.645,
+            -0.116,
+            -0.567
+          ],
+          "aabbSize": [
+            1.275,
+            0.729,
+            1.142
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_8k7ej",
+          "tris": 1280,
+          "uvBounds": [
+            0.177,
+            0.217,
+            0.815,
+            0.788
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "SeagrassBorders": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 14,
+        "buriedUnderRockCount": 6,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.791,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "DropoffKelp": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 9,
+        "buriedUnderRockCount": 1,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 5.334,
+        "mesh": {
+          "aabbPos": [
+            -0.2,
+            -0.06,
+            -0.817
+          ],
+          "aabbSize": [
+            1.068,
+            1.985,
+            1.6
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_fwxi2",
+          "tris": 276,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 249
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A01SeagrassEdgeClusters": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 17,
+        "buriedUnderRockCount": 2,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.169,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      }
+    },
+    "legacyReefWaterEcology": {
+      "ReefBrainCoralA02|vis": {
+        "count": 17,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "plate_mode": false,
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.645,
+            -0.116,
+            -0.567
+          ],
+          "aabbSize": [
+            1.275,
+            0.729,
+            1.142
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_8k7ej",
+          "tris": 1280,
+          "uvBounds": [
+            0.177,
+            0.217,
+            0.815,
+            0.788
+          ],
+          "verts": 642
+        },
+        "minTopToWaterlineM": 2.66756096957425,
+        "profile": "ReefBrainCoralA02",
+        "visible": true
+      },
+      "ReefSeagrassA02|vis": {
+        "count": 30,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "a02_meadow_mode": 1.0,
+            "blade_height": 1.85,
+            "broad_frond": true,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.2,
+            -0.06,
+            -0.817
+          ],
+          "aabbSize": [
+            1.068,
+            1.985,
+            1.6
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_fwxi2",
+          "tris": 276,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 249
+        },
+        "minTopToWaterlineM": 2.43698638402183,
+        "profile": "ReefSeagrassA02",
+        "visible": true
+      },
+      "branching|vis": {
+        "count": 20,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "branching",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_cfhkl"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "minTopToWaterlineM": 0.859712113219197,
+        "profile": "branching",
+        "visible": true
+      },
+      "herring|hidden": {
+        "count": 16,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "herring",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_vba7i"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.526,
+            -0.136,
+            -0.074
+          ],
+          "aabbSize": [
+            1.066,
+            0.282,
+            0.151
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_herring",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_hl3fs",
+          "tris": 1016,
+          "uvBounds": [
+            0.001,
+            0.001,
+            0.999,
+            0.999
+          ],
+          "verts": 764
+        },
+        "minTopToWaterlineM": 3.52432921965045,
+        "profile": "herring",
+        "visible": false
+      },
+      "seagrass|hidden": {
+        "count": 10,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "blade_height": 0.624741017818451,
+            "broad_frond": false,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.677,
+            -0.008,
+            -0.706
+          ],
+          "aabbSize": [
+            1.643,
+            0.625,
+            1.68
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_seagrass",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_f5l3n",
+          "tris": 3456,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 1944
+        },
+        "minTopToWaterlineM": 1.82244938956118,
+        "profile": "seagrass",
+        "visible": false
+      }
+    },
+    "streamedTileFlora": [
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 5,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1079",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1080",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1083",
+        "tile": [
+          -2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1086",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 10,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1087",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1101",
+        "tile": [
+          1,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1106",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1107",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1110",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1111",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1114",
+        "tile": [
+          -3,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1117",
+        "tile": [
+          1,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1120",
+        "tile": [
+          -3,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1132",
+        "tile": [
+          0,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1135",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1136",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1139",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1140",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1158",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1159",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1174",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1175",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1178",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1179",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1185",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1186",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1201",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1202",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1205",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1206",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1215",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1216",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 11,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1225",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1226",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1229",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1230",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1233",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1234",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1237",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1238",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1241",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1242",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      }
+    ],
+    "g21SeagrassVisibility": {
+      "hidden": 1,
+      "visible": 0
+    }
+  },
+  "f2OffNoLifeArt03": {
+    "multiMeshes": {
+      "A02BrainCoralBoulders": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 8,
+        "buriedUnderRockCount": 8,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.625,
+        "mesh": {
+          "aabbPos": [
+            -0.757,
+            -0.1,
+            -0.704
+          ],
+          "aabbSize": [
+            1.467,
+            0.549,
+            1.344
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeB",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_5huh3",
+          "tris": 1280,
+          "uvBounds": [
+            0.122,
+            0.148,
+            0.855,
+            0.82
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": 0.0
+      },
+      "A02PlateCoralShelves": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 10,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.562,
+        "mesh": {
+          "aabbPos": [
+            -0.605,
+            0.024,
+            -0.537
+          ],
+          "aabbSize": [
+            1.21,
+            0.363,
+            1.1
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_PlateCoral_Shelf",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_h8yxx",
+          "tris": 960,
+          "uvBounds": [
+            0.016,
+            0.071,
+            0.984,
+            0.951
+          ],
+          "verts": 486
+        },
+        "shader": null,
+        "la03ModeParam": 0.0
+      },
+      "A02ReefStratifiedLedges": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 10,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.718,
+        "mesh": {
+          "aabbPos": [
+            -1.544,
+            -0.243,
+            -1.211
+          ],
+          "aabbSize": [
+            3.096,
+            0.798,
+            2.295
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_ReefStratified_Ledge",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_1nf1l",
+          "tris": 320,
+          "uvBounds": [
+            -0.695,
+            0.455,
+            0.698,
+            1.488
+          ],
+          "verts": 268
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassCore": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 72,
+        "buriedUnderRockCount": 20,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.196,
+        "mesh": {
+          "aabbPos": [
+            -0.358,
+            -0.05,
+            -0.541
+          ],
+          "aabbSize": [
+            0.8,
+            0.758,
+            1.038
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_CoreTall",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_dnekw",
+          "tris": 472,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 423
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassMid": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 78,
+        "buriedUnderRockCount": 15,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.896,
+        "mesh": {
+          "aabbPos": [
+            -0.296,
+            -0.05,
+            -0.317
+          ],
+          "aabbSize": [
+            0.708,
+            0.574,
+            0.729
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_ii5q3",
+          "tris": 336,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 312
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassEdge": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 56,
+        "buriedUnderRockCount": 15,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.929,
+        "mesh": {
+          "aabbPos": [
+            -0.259,
+            -0.05,
+            -0.262
+          ],
+          "aabbSize": [
+            0.534,
+            0.392,
+            0.479
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_EdgeShoots",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_jdcjj",
+          "tris": 204,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 201
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02ReefRubbleFans": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 46,
+        "buriedUnderRockCount": 42,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.751,
+        "mesh": {
+          "aabbPos": [
+            -1.023,
+            -0.969,
+            -0.947
+          ],
+          "aabbSize": [
+            1.965,
+            1.919,
+            1.884
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 720,
+          "uvBounds": [
+            -1.023,
+            -0.947,
+            0.942,
+            0.937
+          ],
+          "verts": 362
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "BranchingCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 12,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 0.855,
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "MassiveCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.146,
+        "mesh": {
+          "aabbPos": [
+            -0.645,
+            -0.116,
+            -0.567
+          ],
+          "aabbSize": [
+            1.275,
+            0.729,
+            1.142
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_8k7ej",
+          "tris": 1280,
+          "uvBounds": [
+            0.177,
+            0.217,
+            0.815,
+            0.788
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": 0.0
+      },
+      "SeagrassBorders": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 14,
+        "buriedUnderRockCount": 6,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.791,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "DropoffKelp": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 9,
+        "buriedUnderRockCount": 1,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 5.334,
+        "mesh": {
+          "aabbPos": [
+            -0.2,
+            -0.06,
+            -0.817
+          ],
+          "aabbSize": [
+            1.068,
+            1.985,
+            1.6
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_fwxi2",
+          "tris": 276,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 249
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A01SeagrassEdgeClusters": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 17,
+        "buriedUnderRockCount": 2,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.169,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      }
+    },
+    "a02Summary": {
+      "brainCoralsUpgraded": 35,
+      "coastCobbleClusters": 11,
+      "coastDriftwood": 2,
+      "coastFloraClusters": 100,
+      "coastFloraGrounded": 80,
+      "coastRockColliders": 13,
+      "coastRocksPlaced": 13,
+      "la03BrainsGrounded": 0,
+      "la03CoralEnabled": false,
+      "la03DropoffKelpGrounded": 0,
+      "la03Enabled": false,
+      "la03FloraEnabled": false,
+      "la03GroundingQueries": 0,
+      "la03PlatesGrounded": 0,
+      "la03ReefGrounded": false,
+      "la03SeagrassUnburied": 0,
+      "legacyBanksReseated": 0,
+      "legacyEcologyReseated": 40,
+      "plateCoralShelves": 10,
+      "reefMicroLedges": 10,
+      "reefRubbleCobbles": 46,
+      "seagrassMeadowTufts": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "legacyReefWaterEcology": {
+      "ReefBrainCoralA02|vis": {
+        "count": 17,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "la03_coral_mode": 0.0,
+            "plate_mode": false,
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.645,
+            -0.116,
+            -0.567
+          ],
+          "aabbSize": [
+            1.275,
+            0.729,
+            1.142
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_8k7ej",
+          "tris": 1280,
+          "uvBounds": [
+            0.177,
+            0.217,
+            0.815,
+            0.788
+          ],
+          "verts": 642
+        },
+        "minTopToWaterlineM": 2.66756096957425,
+        "profile": "ReefBrainCoralA02",
+        "visible": true
+      },
+      "ReefSeagrassA02|vis": {
+        "count": 30,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "a02_meadow_mode": 1.0,
+            "blade_height": 1.85,
+            "broad_frond": true,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "la03_flora_mode": 0.0,
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.2,
+            -0.06,
+            -0.817
+          ],
+          "aabbSize": [
+            1.068,
+            1.985,
+            1.6
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_fwxi2",
+          "tris": 276,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 249
+        },
+        "minTopToWaterlineM": 2.43698638402183,
+        "profile": "ReefSeagrassA02",
+        "visible": true
+      },
+      "branching|vis": {
+        "count": 20,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "branching",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_cfhkl"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "minTopToWaterlineM": 0.859712113219197,
+        "profile": "branching",
+        "visible": true
+      },
+      "herring|hidden": {
+        "count": 16,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "herring",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_vba7i"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.526,
+            -0.136,
+            -0.074
+          ],
+          "aabbSize": [
+            1.066,
+            0.282,
+            0.151
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_herring",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_hl3fs",
+          "tris": 1016,
+          "uvBounds": [
+            0.001,
+            0.001,
+            0.999,
+            0.999
+          ],
+          "verts": 764
+        },
+        "minTopToWaterlineM": 3.52432921965045,
+        "profile": "herring",
+        "visible": false
+      },
+      "seagrass|hidden": {
+        "count": 10,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "blade_height": 0.624741017818451,
+            "broad_frond": false,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.677,
+            -0.008,
+            -0.706
+          ],
+          "aabbSize": [
+            1.643,
+            0.625,
+            1.68
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_seagrass",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_f5l3n",
+          "tris": 3456,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 1944
+        },
+        "minTopToWaterlineM": 1.82244938956118,
+        "profile": "seagrass",
+        "visible": false
+      }
+    },
+    "streamedTileFlora": [
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 5,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1079",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1080",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1083",
+        "tile": [
+          -2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1086",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 10,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1087",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1101",
+        "tile": [
+          1,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1106",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1107",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1110",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1111",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1114",
+        "tile": [
+          -3,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1117",
+        "tile": [
+          1,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1120",
+        "tile": [
+          -3,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1132",
+        "tile": [
+          0,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1135",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1136",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1139",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1140",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1158",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1159",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1174",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1175",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1178",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1179",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1188",
+        "tile": [
+          -3,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1189",
+        "tile": [
+          -3,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1192",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1193",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1202",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1203",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1221",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1222",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1225",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1226",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1229",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1230",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 11,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1239",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1240",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1243",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1244",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1247",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1248",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+        "meshTris": 276,
+        "name": "@MultiMeshInstance3D@1251",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+        "meshTris": 336,
+        "name": "@MultiMeshInstance3D@1252",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      }
+    ]
+  },
+  "f2OnLifeArt03": {
+    "multiMeshes": {
+      "A02BrainCoralBoulders": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 8,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.161,
+        "mesh": {
+          "aabbPos": [
+            -0.705,
+            -0.144,
+            -0.644
+          ],
+          "aabbSize": [
+            1.431,
+            0.587,
+            1.255
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeB",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_p857h",
+          "tris": 1280,
+          "uvBounds": [
+            0.148,
+            0.178,
+            0.863,
+            0.805
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": 1.0
+      },
+      "A02PlateCoralShelves": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.215,
+        "mesh": {
+          "aabbPos": [
+            -0.598,
+            -0.01,
+            -0.473
+          ],
+          "aabbSize": [
+            1.145,
+            0.356,
+            1.002
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_PlateCoral_Shelf",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_vperd",
+          "tris": 1152,
+          "uvBounds": [
+            0.0,
+            0.042,
+            1.0,
+            1.0
+          ],
+          "verts": 726
+        },
+        "shader": null,
+        "la03ModeParam": 1.0
+      },
+      "A02ReefStratifiedLedges": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 10,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.718,
+        "mesh": {
+          "aabbPos": [
+            -1.544,
+            -0.243,
+            -1.211
+          ],
+          "aabbSize": [
+            3.096,
+            0.798,
+            2.295
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_assets_a02_cc0_ReefStratified_Ledge",
+          "resourcePath": "res://assets/reef/reef_assets_a02_cc0.glb::ArrayMesh_1nf1l",
+          "tris": 320,
+          "uvBounds": [
+            -0.695,
+            0.455,
+            0.698,
+            1.488
+          ],
+          "verts": 268
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassCore": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 72,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.289,
+        "mesh": {
+          "aabbPos": [
+            -0.41,
+            -0.045,
+            -0.468
+          ],
+          "aabbSize": [
+            1.105,
+            0.662,
+            0.667
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Core",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_se32w",
+          "tris": 560,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 576
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassMid": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 78,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.392,
+        "mesh": {
+          "aabbPos": [
+            -0.156,
+            -0.045,
+            -0.261
+          ],
+          "aabbSize": [
+            0.57,
+            0.499,
+            0.551
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_urxid",
+          "tris": 408,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 438
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02SeagrassEdge": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 56,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.509,
+        "mesh": {
+          "aabbPos": [
+            -0.083,
+            -0.045,
+            -0.168
+          ],
+          "aabbSize": [
+            0.295,
+            0.253,
+            0.267
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Edge",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_3dmxt",
+          "tris": 248,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 276
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A02ReefRubbleFans": {
+        "owner": "sea_art_a02",
+        "visible": true,
+        "instanceCount": 46,
+        "buriedUnderRockCount": 42,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.751,
+        "mesh": {
+          "aabbPos": [
+            -1.023,
+            -0.969,
+            -0.947
+          ],
+          "aabbSize": [
+            1.965,
+            1.919,
+            1.884
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 720,
+          "uvBounds": [
+            -1.023,
+            -0.947,
+            0.942,
+            0.937
+          ],
+          "verts": 362
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "BranchingCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 12,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 0.855,
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "MassiveCorals": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 10,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.2,
+        "mesh": {
+          "aabbPos": [
+            -0.619,
+            -0.163,
+            -0.551
+          ],
+          "aabbSize": [
+            1.248,
+            0.721,
+            1.103
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_ugspd",
+          "tris": 1280,
+          "uvBounds": [
+            0.191,
+            0.225,
+            0.815,
+            0.776
+          ],
+          "verts": 642
+        },
+        "shader": null,
+        "la03ModeParam": 1.0
+      },
+      "SeagrassBorders": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 14,
+        "buriedUnderRockCount": 6,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.791,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "DropoffKelp": {
+        "owner": "reef_g26_habitat",
+        "visible": true,
+        "instanceCount": 9,
+        "buriedUnderRockCount": 0,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 1.506,
+        "mesh": {
+          "aabbPos": [
+            -0.801,
+            -0.11,
+            -1.138
+          ],
+          "aabbSize": [
+            2.297,
+            4.711,
+            2.539
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Kelp_GiantDropoff",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_hpbx2",
+          "tris": 2088,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 1811
+        },
+        "shader": null,
+        "la03ModeParam": null
+      },
+      "A01SeagrassEdgeClusters": {
+        "owner": "reef_g26_habitat",
+        "visible": false,
+        "instanceCount": 17,
+        "buriedUnderRockCount": 2,
+        "floatingAboveRayCount": 0,
+        "minTopToWaterlineM": 2.169,
+        "mesh": {
+          "aabbPos": [
+            -0.326,
+            0.0,
+            -0.349
+          ],
+          "aabbSize": [
+            0.617,
+            0.77,
+            0.737
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "",
+          "resourcePath": "",
+          "tris": 132,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 396
+        },
+        "shader": null,
+        "la03ModeParam": null
+      }
+    },
+    "a02Summary": {
+      "brainCoralsUpgraded": 35,
+      "coastCobbleClusters": 11,
+      "coastDriftwood": 2,
+      "coastFloraClusters": 100,
+      "coastFloraGrounded": 80,
+      "coastRockColliders": 13,
+      "coastRocksPlaced": 13,
+      "la03BrainsGrounded": 8,
+      "la03CoralEnabled": true,
+      "la03DropoffKelpGrounded": 1,
+      "la03Enabled": true,
+      "la03FloraEnabled": true,
+      "la03GroundingQueries": 422,
+      "la03PlatesGrounded": 10,
+      "la03ReefGrounded": true,
+      "la03SeagrassUnburied": 48,
+      "legacyBanksReseated": 0,
+      "legacyEcologyReseated": 40,
+      "plateCoralShelves": 10,
+      "reefMicroLedges": 10,
+      "reefRubbleCobbles": 46,
+      "seagrassMeadowTufts": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "legacyReefWaterEcology": {
+      "LA03_BrainCoral|vis": {
+        "count": 17,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "la03_coral_mode": 1.0,
+            "plate_mode": false,
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.619,
+            -0.163,
+            -0.551
+          ],
+          "aabbSize": [
+            1.248,
+            0.721,
+            1.103
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeA",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_ugspd",
+          "tris": 1280,
+          "uvBounds": [
+            0.191,
+            0.225,
+            0.815,
+            0.776
+          ],
+          "verts": 642
+        },
+        "minTopToWaterlineM": 2.70368797256806,
+        "profile": "LA03_BrainCoral",
+        "visible": true
+      },
+      "LA03_MarineFlora|vis": {
+        "count": 30,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "a02_meadow_mode": 1.0,
+            "blade_height": 1.55,
+            "broad_frond": true,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "la03_flora_mode": 1.0,
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.207,
+            -0.077,
+            -1.074
+          ],
+          "aabbSize": [
+            1.517,
+            1.505,
+            2.072
+          ],
+          "hasUV": true,
+          "hasVertexColor": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+          "resourcePath": "res://assets/reef/reef_flora_coral_la03_cc0.glb::ArrayMesh_1f1sm",
+          "tris": 580,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 448
+        },
+        "minTopToWaterlineM": 2.66706941456377,
+        "profile": "LA03_MarineFlora",
+        "visible": true
+      },
+      "branching|vis": {
+        "count": 20,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "branching",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_cfhkl"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_branching",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_mqh5o",
+          "tris": 10499,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 11554
+        },
+        "minTopToWaterlineM": 0.859712113219197,
+        "profile": "branching",
+        "visible": true
+      },
+      "herring|hidden": {
+        "count": 16,
+        "material": {
+          "class": "StandardMaterial3D",
+          "name": "herring",
+          "path": "res://assets/reef/reef-canyon-ecology.glb::StandardMaterial3D_vba7i"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.526,
+            -0.136,
+            -0.074
+          ],
+          "aabbSize": [
+            1.066,
+            0.282,
+            0.151
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_herring",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_hl3fs",
+          "tris": 1016,
+          "uvBounds": [
+            0.001,
+            0.001,
+            0.999,
+            0.999
+          ],
+          "verts": 764
+        },
+        "minTopToWaterlineM": 3.52432921965045,
+        "profile": "herring",
+        "visible": false
+      },
+      "seagrass|hidden": {
+        "count": 10,
+        "material": {
+          "class": "ShaderMaterial",
+          "name": "",
+          "params": {
+            "a01_art_weight": 1.0,
+            "blade_height": 0.624741017818451,
+            "broad_frond": false,
+            "focus_atlas": "res://assets/reef/wave-focus.webp",
+            "solar_weight": 1.0,
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "tissue": "res://assets/reef/living-tissue-atlas.jpg",
+            "waterline": 0.034
+          },
+          "path": "",
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.677,
+            -0.008,
+            -0.706
+          ],
+          "aabbSize": [
+            1.643,
+            0.625,
+            1.68
+          ],
+          "hasUV": true,
+          "hasVertexColor": false,
+          "resourceName": "reef-canyon-ecology_seagrass",
+          "resourcePath": "res://assets/reef/reef-canyon-ecology.glb::ArrayMesh_f5l3n",
+          "tris": 3456,
+          "uvBounds": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "verts": 1944
+        },
+        "minTopToWaterlineM": 1.82244938956118,
+        "profile": "seagrass",
+        "visible": false
+      }
+    },
+    "streamedTileFlora": [
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 5,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1079",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1080",
+        "tile": [
+          -1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1083",
+        "tile": [
+          -2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1086",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 10,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1087",
+        "tile": [
+          0,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 1,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1101",
+        "tile": [
+          1,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1106",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1107",
+        "tile": [
+          -1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1110",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1111",
+        "tile": [
+          1,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1114",
+        "tile": [
+          -3,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1117",
+        "tile": [
+          1,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1120",
+        "tile": [
+          -3,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1132",
+        "tile": [
+          0,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1135",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1136",
+        "tile": [
+          -2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1139",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 9,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1140",
+        "tile": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1158",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1159",
+        "tile": [
+          -3,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1174",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1175",
+        "tile": [
+          1,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1178",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1179",
+        "tile": [
+          1,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1188",
+        "tile": [
+          -3,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1189",
+        "tile": [
+          -3,
+          4
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1192",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1193",
+        "tile": [
+          -1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1202",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1203",
+        "tile": [
+          2,
+          2
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 7,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1221",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 2,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1222",
+        "tile": [
+          2,
+          1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1225",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1226",
+        "tile": [
+          0,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1229",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 1,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1230",
+        "tile": [
+          2,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 11,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1239",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 6,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1240",
+        "tile": [
+          1,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 8,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1243",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 3,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1244",
+        "tile": [
+          -2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1247",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1248",
+        "tile": [
+          2,
+          3
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": true,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Kelp_Laminaria",
+        "meshTris": 580,
+        "name": "@MultiMeshInstance3D@1251",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      },
+      {
+        "a02MeadowMode": 1.0,
+        "broadFrond": false,
+        "instances": 4,
+        "meshName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+        "meshTris": 408,
+        "name": "@MultiMeshInstance3D@1252",
+        "tile": [
+          2,
+          -1
+        ],
+        "visible": true
+      }
+    ],
+    "vantages": {
+      "v1_meadow_sightline": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "clipFrames": 173,
+        "clipLabel": "clip_meadow_after",
+        "clipSecs": 15.2,
+        "depth": 1.634,
+        "exposure": 1.0,
+        "eye": [
+          37.2,
+          -1.6,
+          8.9
+        ],
+        "fov": 59.0,
+        "look": [
+          0.644,
+          -0.22,
+          -0.732
+        ],
+        "mode": "v1_meadow_sightline",
+        "photo": "v1_meadow_sightline_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 274,
+          "nodeCount": 4108,
+          "resourceCount": 2256,
+          "triangles": 881011,
+          "vramMiB": 2923.59375
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "v2_seagrass_roots": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "depth": 2.184,
+        "exposure": 1.0,
+        "eye": [
+          38.1,
+          -2.15,
+          7.35
+        ],
+        "fov": 59.0,
+        "look": [
+          0.457,
+          -0.372,
+          -0.808
+        ],
+        "mode": "v2_seagrass_roots",
+        "photo": "v2_seagrass_roots_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 273,
+          "nodeCount": 4118,
+          "resourceCount": 2256,
+          "triangles": 789357,
+          "vramMiB": 2924.1875
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "v3_dropoff_kelp": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "clipFrames": 177,
+        "clipLabel": "clip_kelp_after",
+        "clipSecs": 15.2,
+        "depth": 4.434,
+        "exposure": 1.0,
+        "eye": [
+          52.0,
+          -4.4,
+          15.8
+        ],
+        "fov": 59.0,
+        "look": [
+          0.301,
+          -0.248,
+          -0.921
+        ],
+        "mode": "v3_dropoff_kelp",
+        "photo": "v3_dropoff_kelp_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 293,
+          "nodeCount": 4122,
+          "resourceCount": 2256,
+          "triangles": 664095,
+          "vramMiB": 2928.125
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "v4_brain_coral_close": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "depth": 2.154,
+        "exposure": 1.0,
+        "eye": [
+          37.75,
+          -2.12,
+          5.15
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.142,
+          -0.355,
+          -0.924
+        ],
+        "mode": "v4_brain_coral_close",
+        "photo": "v4_brain_coral_close_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 381,
+          "nodeCount": 4112,
+          "resourceCount": 2256,
+          "triangles": 892404,
+          "vramMiB": 2928.125
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "v5_coral_colony_mid": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "depth": 1.454,
+        "exposure": 1.0,
+        "eye": [
+          47.8,
+          -1.42,
+          13.5
+        ],
+        "fov": 59.0,
+        "look": [
+          0.712,
+          -0.166,
+          -0.682
+        ],
+        "mode": "v5_coral_colony_mid",
+        "photo": "v5_coral_colony_mid_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 248,
+          "nodeCount": 4116,
+          "resourceCount": 2256,
+          "triangles": 719317,
+          "vramMiB": 2928.125
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "v6_foraging_clearing": {
+        "actualPlayerCamera": true,
+        "cameraInsideCollider": false,
+        "classification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+        "depth": 1.534,
+        "exposure": 1.0,
+        "eye": [
+          38.2,
+          -1.5,
+          12.2
+        ],
+        "fov": 59.0,
+        "look": [
+          0.698,
+          -0.333,
+          -0.634
+        ],
+        "mode": "v6_foraging_clearing",
+        "photo": "v6_foraging_clearing_after.jpg",
+        "photoSaved": true,
+        "renderCounters": {
+          "drawCalls": 359,
+          "nodeCount": 4113,
+          "resourceCount": 2256,
+          "triangles": 1053880,
+          "vramMiB": 2928.15625
+        },
+        "solar": 1.0,
+        "underwaterEnv": true,
+        "weather": "day"
+      }
+    }
+  }
+}

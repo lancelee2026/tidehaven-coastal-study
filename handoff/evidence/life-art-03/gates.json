@@ -1,0 +1,36 @@
+{
+  "task": "TE-LIFE-ART-03",
+  "stage": "DEV_HANDOFF_1ST_FILTERED_SNAPSHOT",
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "priorProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "priorQaHead": "037c8cebe716ea1459cbb123a38ffa288483d37b",
+  "parentPublicSnapshot": "89f61c96396f7a2d465279b16cde277e511ecd5f",
+  "verdicts": {
+    "LA03-A01_RuntimeMountingAuditAndToggle": "PASS_SCOPED",
+    "LA03-A02_SeagrassEelgrassQuality": "PASS_SCOPED",
+    "LA03-A03_KelpAndGiantKelpQuality": "PASS_SCOPED",
+    "LA03-A04_BrainAndPlateCoralQuality": "PASS_SCOPED",
+    "LA03-A05_PairedNativePerfAndZeroPerFramePhysics": "PASS_SCOPED",
+    "LA03-A06_NativeGameplayIsolatedSaveAndTwoTypeLifecycle": "PASS_SCOPED",
+    "LA03-A07_ProtectionOfLA01LA02AndFrozenSystems": "PASS_SCOPED"
+  },
+  "gates": {
+    "ENGINEERING_GATE": "READY_FOR_EXTERNAL_REVIEW",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "NOT_RUN",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD"
+  },
+  "assertions": {
+    "zeroBuriedSeagrass": true,
+    "seagrassCount206": true,
+    "zeroBuriedBrainBoulders": true,
+    "zeroBuriedPlateShelves": true,
+    "zeroBuriedDropoffKelp": true,
+    "dropoffKelpSafeWaterlineClearance": true,
+    "allFourPerfWindowsEquivalentNominalAcFull": true,
+    "isolatedF5F9Passed": true,
+    "realSaves19Unchanged": true
+  }
+}

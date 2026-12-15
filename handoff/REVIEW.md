@@ -1,3 +1,17 @@
+# TE-LIFE-ART-03 · 海底植物与珊瑚品质生产 L2 开发交接
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-16 · 同步 Lance 批准 **TE-LIFE-ART-02 技术 `APPROVED_PARTIAL` 收口**（`ENGINEERING_GATE=READY_TO_ADVANCE`，不启 LA02-R01，保留 `OP-16` 垂向突跳 P2 `143/9,804 (1.46%)`、QA-0 勘误与全部历史债）。
+
+本轮锁定生产源码 `473df3822a494d2b8b3e25f64319b7d0c3b7fdf2`（相对 `3215def3` 共改 9 文件 `+1,190/-52` 行，含原创 CC0-1.0 资产包 `reef_flora_coral_la03_cc0.glb` `260.16 KiB` 及 Blender 5.3 脚本；零修改共享海洋/FFT/`reef_optics.gdshaderinc`/地形/存档/冻结剧本/猫咪/LA01/LA02，新增独立开关 `--no-life-art-03`）。重点完成：(1) 浅礁 206 丛海草换为带状弯曲 `Zostera/Posidonia` 簇与根锁单叶错相行波/弧长守恒着色，岩下掩埋 `50→0`，4 处采摘留白完整；(2) 分化浅中水无气囊 `Laminaria` 海带与深水断崖 9 株带气囊 `Macrocystis` 巨藻并修复 `broad_frond` 行波，断崖巨藻掩埋 `1→0` 且 `minTopToWaterlineM=1.506 m`；(3) 消除脑珊瑚 `floor(world_point*0.5)` 中缝横切，改用各向同性 3D Gyroid 细密生物沟纹与 4 层盘珊瑚，脑珊瑚/盘珊瑚岩下掩埋 `8→0 / 10→0` 并解除 `PlateCoralShelves[1]` 穿刺，`BranchingCorals` 12+20 株原样保护；(4) 启动一次性贴岩 `422` 射线，**运行期逐帧植物物理查询 `= 0`**。
+
+四窗正式 30 s 原画质实游（M4 Metal `1920×1080` Medium FSR2 `0.77`，全 `exit=0 / nominal / AC_FULL`）全部过线：浅礁草甸 ON `59.363 FPS / P95 19.609 ms`（OFF `59.898 / 19.841`），断崖巨藻 ON `59.684 FPS / P95 21.094 ms`（OFF `59.859 / 20.923`），诚实披露浅礁 ON 4 次等间隔长帧（`max 130.927 ms`）及 11 次中间/失败运行。原生 16/16 操作、7/7 隔离 `F5/F9`、干岸显隐+离返两类生命周期、6 组合开关隔离及 19 真实档指纹全通；全部摘要数据经脚本直接由最终原件复算核验。等待研发总控实际外审，已立即停止。
+
+[RESUME](TE-LIFE-ART-03_RESUME.md) · [原始证据索引](evidence/life-art-03/index.json) · [门禁](evidence/life-art-03/gates.json) · [性能](evidence/life-art-03/performance.json)
+
+---
+
 # TE-LIFE-ART-02 · 独立 L2 定向 QA
 
 **QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**

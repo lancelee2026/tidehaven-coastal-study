@@ -1,25 +1,25 @@
 {
-  "task": "TE-LIFE-ART-02",
-  "revision": "SECOND_FILTERED_INDEPENDENT_L2_QA",
-  "status": "READY_TO_ADVANCE_RECOMMENDED",
-  "role": "independent_l2_qa",
+  "task": "TE-LIFE-ART-03",
+  "revision": "FIRST_FILTERED_DEV_SNAPSHOT",
+  "status": "READY_FOR_EXTERNAL_REVIEW",
+  "role": "developer_l2",
   "branch": "te-g31/home-life",
-  "sourceCommit": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "sourceCommit": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
   "srcDiffLines": 0,
   "devLocalHead": "15260c24ae7644fe0adf8b1397390941b7696d76",
   "devPublicSnapshot": "2ea631ac7123970d234d44d6ad492ab35f38e4ad",
-  "priorLockedProductionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "priorLockedProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
   "baselineLocal": "1d7037092a624a94056329fbfb0cad63ff07565a",
   "baselineProductionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
   "baselinePublicSnapshot": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
-  "resume": "handoff/TE-LIFE-ART-02_RESUME.md",
+  "resume": "handoff/TE-LIFE-ART-03_RESUME.md",
   "qaReport": "handoff/evidence/life-art-02/qa/REVIEW.md",
   "qaGates": "handoff/evidence/life-art-02/qa/gates.json",
   "qaIndex": "handoff/evidence/life-art-02/qa/index.json",
   "productionGate": "HOLD",
   "qaLevel": "L2",
-  "qaStatus": "PARTIAL",
-  "engineeringGate": "READY_TO_ADVANCE_RECOMMENDED",
+  "qaStatus": "NOT_RUN",
+  "engineeringGate": "READY_FOR_EXTERNAL_REVIEW",
   "productGate": "HOLD",
   "workspaceGate": "PASS",
   "lanceArtSignoff": "NOT_RUN",
@@ -5042,5 +5042,65 @@
     },
     "evidenceIndex": "handoff/evidence/life-art-02/index.json",
     "gatesFile": "handoff/evidence/life-art-02/gates.json"
+  },
+  "priorLocalQaHead": "037c8cebe716ea1459cbb123a38ffa288483d37b",
+  "parentPublicSnapshot": "89f61c96396f7a2d465279b16cde277e511ecd5f",
+  "devGates": "handoff/evidence/life-art-03/gates.json",
+  "devIndex": "handoff/evidence/life-art-03/index.json",
+  "devGate": "PASS_SCOPED",
+  "teLifeArt03Dev": {
+    "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+    "priorProductionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+    "priorLa02ApprovedPartialSynced": true,
+    "op16VerticalVelocityJumpP2Preserved": true,
+    "realSave19PathsUnchanged": true,
+    "newFullWorktrees": 0,
+    "glbAsset": {
+      "path": "godot/assets/reef/reef_flora_coral_la03_cc0.glb",
+      "bytes": 266408,
+      "kib": 260.16,
+      "sha256": "36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3",
+      "license": "CC0-1.0 (original deterministic Blender 5.3.0 procedural geometry)",
+      "builderScript": "tools/blender/build_life_art_03_flora_coral.py",
+      "builderSha256": "e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6"
+    },
+    "burialBeforeVsAfter": {
+      "seagrass206": [
+        50,
+        0
+      ],
+      "brainCoralBoulders8": [
+        8,
+        0
+      ],
+      "plateCoralShelves10": [
+        10,
+        0
+      ],
+      "dropoffKelp9": [
+        1,
+        0
+      ],
+      "dropoffKelpMinTopToWaterlineM": 1.506,
+      "branchingCorals12Untouched": true
+    },
+    "perfWindowsAllNominalAcFullExit0": {
+      "meadowOn": "59.363 FPS / P95 19.609 ms / Max 130.927 ms",
+      "meadowOff": "59.898 FPS / P95 19.841 ms / Max 48.357 ms",
+      "dropoffOn": "59.684 FPS / P95 21.094 ms / Max 33.891 ms",
+      "dropoffOff": "59.859 FPS / P95 20.923 ms / Max 32.906 ms"
+    },
+    "zeroPerFrameFloraPhysicsDelta": true,
+    "isolatedF5F9Passed": true,
+    "twoTypeLifecyclePassed": true,
+    "evidence": {
+      "index": "handoff/evidence/life-art-03/index.json",
+      "gates": "handoff/evidence/life-art-03/gates.json",
+      "floraCoralAudit": "handoff/evidence/life-art-03/flora-coral-audit.json",
+      "performance": "handoff/evidence/life-art-03/performance.json",
+      "protection": "handoff/evidence/life-art-03/protection.json",
+      "isolatedReplay": "handoff/evidence/life-art-03/isolated-replay.json",
+      "realSaveFingerprints": "handoff/evidence/life-art-03/real-save-fingerprints.json"
+    }
   }
 }

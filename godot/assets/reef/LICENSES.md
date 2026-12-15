@@ -78,3 +78,8 @@ The pinned archive records the crab under CC BY 4.0. The [current Sketchfab mode
 - Mudflat crab geometry and source licensing remain the G21 entries above. The G34-B addition ports the historical repeated-startle probability and restores a local procedural sediment puff and a transient, non-catchable bury/reappear transition.
 
 All four runtime meshes, original source links, asset changes, XYZ dimensions, texture roles and byte fingerprints are recorded in [g34b/provenance.json](g34b/provenance.json). The authoring originals remain in the pinned BlueTime tree.
+
+### TE-LIFE-ART-03 · Marine Eelgrass, Laminaria/Macrocystis Kelp & Biological Brain/Plate Corals (CC0-1.0)
+
+- `reef_flora_coral_la03_cc0.glb` (235.87 KiB, SHA-256 `8b677d6b6fc399510d35dc88c221c0fa7b5ef0cd31727d2eec46abd45960c6c1`): 100% project-original procedural/sculpted CC0-1.0 Blender 5.3.0 meshes (`LA03_Seagrass_Core`, `LA03_Seagrass_Mid`, `LA03_Seagrass_Edge`, `LA03_Kelp_Laminaria`, `LA03_Kelp_GiantDropoff`, `LA03_BrainCoral_DomeA`, `LA03_BrainCoral_DomeB`, `LA03_PlateCoral_Shelf`), architecturally inspired by the owner's pinned `bluetime@72c124f6` (`ecology.ts` `meadowGeometry` / `kelpGeometry`), deterministically reproducible via `/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/build_life_art_03_flora_coral.py` (script SHA-256 `b195d060f4a5da875c995e29f4eb8a36ca00b0ca4d4f2b698cff23889bf55a14`).
+- Shaded via gated `la03_flora_mode` in `reef_foliage.gdshader` and `la03_coral_mode` in `reef_brain_coral_a02.gdshader` (default `0.0`, preserving `--no-life-art-03` rollback to `3215def3`), reusing shared `reef_optics.gdshaderinc` and existing `wave-focus.webp` / `living-tissue-atlas.jpg`. Zero new third-party restricted binaries.

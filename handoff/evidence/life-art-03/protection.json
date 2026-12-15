@@ -1,0 +1,1529 @@
+{
+  "lockedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "flagIsolationMatrix": {
+    "f2_vis_on": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": true,
+      "seaArtA02Enabled": true,
+      "lifeArt01BoundKinds": 5,
+      "lifeArt02Enabled": true,
+      "lifeArt03Enabled": true,
+      "a02La03Applied": true
+    },
+    "f2_vis_off": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": true,
+      "seaArtA02Enabled": true,
+      "lifeArt01BoundKinds": 5,
+      "lifeArt02Enabled": true,
+      "lifeArt03Enabled": false,
+      "a02La03Applied": false
+    },
+    "flag_no_la01": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": true,
+      "seaArtA02Enabled": true,
+      "lifeArt01BoundKinds": 0,
+      "lifeArt02Enabled": true,
+      "lifeArt03Enabled": true,
+      "a02La03Applied": true
+    },
+    "flag_no_la02": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": true,
+      "seaArtA02Enabled": true,
+      "lifeArt01BoundKinds": 5,
+      "lifeArt02Enabled": false,
+      "lifeArt03Enabled": true,
+      "a02La03Applied": true
+    },
+    "flag_no_a02": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": false,
+      "seaArtA02Enabled": false,
+      "lifeArt01BoundKinds": 0,
+      "lifeArt02Enabled": false,
+      "lifeArt03Enabled": false,
+      "a02La03Applied": false
+    },
+    "flag_legacy": {
+      "exitCode": 0,
+      "errors": [],
+      "g34cEnabled": false,
+      "seaArtA02Enabled": true,
+      "lifeArt01BoundKinds": 0,
+      "lifeArt02Enabled": false,
+      "lifeArt03Enabled": false,
+      "a02La03Applied": false
+    }
+  },
+  "la01MaterialProtection": {
+    "conch": 1,
+    "cucumber": 1,
+    "herring": 6,
+    "wreck_pencil_urchin": 4,
+    "wreck_sand_star": 2
+  },
+  "la02BehaviorProtection": {
+    "lifeArt02EnabledOn": true,
+    "lifeArt02EnabledWhenLa03Off": true,
+    "g26La02RockCachedCells": 450,
+    "g26FishCounts": {
+      "blueTangs": 21,
+      "clownfish": 6,
+      "herringRim": 12,
+      "total": 39
+    },
+    "g25Turtles": {
+      "items": [
+        {
+          "bedClearanceM": 2.38,
+          "cycle": 1.65,
+          "id": "turtle_shallow_cruiser",
+          "pos": [
+            43.23,
+            -0.55,
+            16.13
+          ],
+          "surfaceClearanceM": 0.58,
+          "visible": true
+        },
+        {
+          "bedClearanceM": 3.3,
+          "cycle": 3.98,
+          "id": "turtle_dropoff_glider",
+          "pos": [
+            50.44,
+            -0.79,
+            4.11
+          ],
+          "surfaceClearanceM": 0.82,
+          "visible": true
+        }
+      ],
+      "mounted": 2,
+      "visible": 2
+    },
+    "op16VerticalVelocityJumpP2Preserved": true
+  },
+  "twoTypeDepartureReturnLifecycle": {
+    "aboveWaterHideRestore": {
+      "dryShoreEyeY": 2.149,
+      "hiddenAboveWater": true,
+      "midRediveVisible": true,
+      "restoredUnderwater": true,
+      "surfaceEyeY": 0.254,
+      "surfaceVisible": true
+    },
+    "after": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 416.982847633329,
+          "flukeM": 0.0435806125386486,
+          "heading": [
+            -0.953346416354179,
+            -0.0203205714933574,
+            0.301193781197071
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -0.885782794952393,
+          "scale": 0.4,
+          "velocity": [
+            -0.943069458007812,
+            -0.0201015193015337,
+            0.297946929931641
+          ],
+          "visible": true,
+          "xyz": [
+            48.215690612793,
+            -0.888891756534576,
+            14.1397008895874
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 437.243541103328,
+          "flukeM": 0.0135252873457325,
+          "heading": [
+            0.852513213715291,
+            -0.0650964961842876,
+            0.518636480151611
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.61730058670044,
+          "scale": 0.419,
+          "velocity": [
+            0.891876220703125,
+            -0.0681021958589554,
+            0.542583465576172
+          ],
+          "visible": true,
+          "xyz": [
+            49.2071647644043,
+            -1.40988528728485,
+            8.56123542785645
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 457.504234573328,
+          "flukeM": -0.0432252218869773,
+          "heading": [
+            -0.137018175906242,
+            0.115706274906794,
+            -0.983787658007722
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.5097182559967,
+          "scale": 0.438,
+          "velocity": [
+            -0.149002075195312,
+            0.125826194882393,
+            -1.06983184814453
+          ],
+          "visible": true,
+          "xyz": [
+            43.5536689758301,
+            -1.33289349079132,
+            11.6411876678467
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 477.764928043328,
+          "flukeM": -0.0290921324725094,
+          "heading": [
+            -0.687177841199044,
+            0.0157303062697599,
+            0.72631885499349
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.15141578197479,
+          "scale": 0.457,
+          "velocity": [
+            -0.794296264648438,
+            0.0181823708117008,
+            0.83953857421875
+          ],
+          "visible": true,
+          "xyz": [
+            49.9508438110352,
+            -1.08279597759247,
+            13.2734975814819
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 4,
+      "la02RockQueries": 15954,
+      "lifeArt02Enabled": true,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 778,
+        "reef": 775
+      },
+      "mounts": {
+        "outer": 1,
+        "reef": 2
+      },
+      "releases": {
+        "outer": 1,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 393,
+        "reef": 15710
+      }
+    },
+    "animalsConserved": true,
+    "away": {
+      "actors": {},
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": false,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": false,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": false,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 4,
+      "la02RockQueries": 14640,
+      "lifeArt02Enabled": true,
+      "liveGroups": 0,
+      "mountUsec": {
+        "outer": 778,
+        "reef": 28288
+      },
+      "mounts": {
+        "outer": 1,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 1,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 393,
+        "reef": 14406
+      }
+    },
+    "awayFeet": [
+      1.896,
+      0.509,
+      8.066
+    ],
+    "before": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 270.498053233333,
+          "flukeM": -0.0225810223833587,
+          "heading": [
+            0.982954874634743,
+            -0.104028107598424,
+            -0.151584492996335
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.52696009159088,
+          "scale": 0.4,
+          "velocity": [
+            0.979690551757812,
+            -0.103682637214661,
+            -0.151081085205078
+          ],
+          "visible": true,
+          "xyz": [
+            46.6724433898926,
+            -1.17174255847931,
+            8.14241790771484
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 284.480826943333,
+          "flukeM": 0.0354494783332609,
+          "heading": [
+            -0.982895102307449,
+            -0.119030404489194,
+            -0.140531810982984
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -0.94231279373169,
+          "scale": 0.419,
+          "velocity": [
+            -1.0418701171875,
+            -0.12617239356041,
+            -0.148963928222656
+          ],
+          "visible": true,
+          "xyz": [
+            47.0866432189941,
+            -0.892844796180725,
+            14.2704076766968
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 298.463600653333,
+          "flukeM": 0.0361235047070374,
+          "heading": [
+            0.902125756490176,
+            -0.0845840345370715,
+            0.423100917306665
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.17547924995422,
+          "scale": 0.438,
+          "velocity": [
+            1.00303649902344,
+            -0.0940454974770546,
+            0.470428466796875
+          ],
+          "visible": true,
+          "xyz": [
+            48.0904273986816,
+            -1.37788772583008,
+            8.39816284179688
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 312.446374363333,
+          "flukeM": -0.0270723313385986,
+          "heading": [
+            -0.724565474157521,
+            -0.195809328190868,
+            -0.660805068339508
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.46924503326416,
+          "scale": 0.457,
+          "velocity": [
+            -0.855941772460938,
+            -0.231312975287437,
+            -0.780620574951172
+          ],
+          "visible": true,
+          "xyz": [
+            45.3999633789062,
+            -1.30372369289398,
+            13.4764842987061
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 4,
+      "la02RockQueries": 13008,
+      "lifeArt02Enabled": true,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 778,
+        "reef": 28288
+      },
+      "mounts": {
+        "outer": 1,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 1,
+        "reef": 0
+      },
+      "updates": {
+        "outer": 393,
+        "reef": 12924
+      }
+    },
+    "cacheResetOk": true,
+    "conservedSpecimenBinding": {
+      "albedo": "res://assets/reef/benthic-color.webp",
+      "id": "reef_canyon_cucumber_01",
+      "shader": "res://shaders/reef_life_surface.gdshader"
+    },
+    "dived": true,
+    "floraCoralConserved": true,
+    "la02After": {
+      "g25": {
+        "aboveWaterHidden": false,
+        "anemones": {
+          "mounted": 14,
+          "nearLod": 14,
+          "rayGrounded": 14,
+          "visible": 14
+        },
+        "budgetActive": true,
+        "cameraDistM": 0.6,
+        "enabled": true,
+        "gardenEels": {
+          "everReemerged": 10,
+          "everRetracted": 10,
+          "exposed": 28,
+          "maxExposure": 1.0,
+          "minExposure": 1.0,
+          "mounted": 28,
+          "retracted": 0,
+          "visibleInstances": 28
+        },
+        "la02TurtleQueries": 12892,
+        "la02TurtleUpdates": 9140,
+        "lifeArt02Enabled": true,
+        "octopuses": {
+          "items": [
+            {
+              "camouflage": 0.44,
+              "glide": 0.04,
+              "id": "octopus_east_alcove",
+              "pos": [
+                43.9,
+                -3.1,
+                6.85
+              ],
+              "retreats": 1,
+              "returns": 1,
+              "state": "alert",
+              "statesVisited": [
+                "resting",
+                "alert",
+                "retreating",
+                "sheltered",
+                "returning"
+              ],
+              "visible": true
+            },
+            {
+              "camouflage": 0.26,
+              "glide": 0.0,
+              "id": "octopus_south_ledge",
+              "pos": [
+                42.4,
+                -2.92,
+                15.8
+              ],
+              "retreats": 0,
+              "returns": 0,
+              "state": "resting",
+              "statesVisited": [
+                "resting"
+              ],
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "outcropClusters": 3,
+        "paused": false,
+        "simTimeS": 77.88,
+        "turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.58,
+              "cycle": 34.58,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                44.78,
+                -0.68,
+                4.17
+              ],
+              "surfaceClearanceM": 0.72,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 14.28,
+              "cycle": 36.9,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                54.8,
+                -6.5,
+                22.0
+              ],
+              "surfaceClearanceM": 6.54,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "visibleInTree": true
+      },
+      "g26": {
+        "aboveWaterHidden": false,
+        "budgetActive": true,
+        "cameraDistM": 0.9,
+        "corals": {
+          "mounted": 22,
+          "rayGrounded": 22
+        },
+        "dropoffKelp": 9,
+        "enabled": true,
+        "fish": {
+          "blueTangs": 21,
+          "clownfish": 6,
+          "herringRim": 12,
+          "total": 39
+        },
+        "la02FishUpdates": 178230,
+        "la02RockCachedCells": 725,
+        "la02RockQueries": 1805,
+        "lifeArt02Enabled": true,
+        "paused": false,
+        "pencilUrchins": {
+          "mounted": 8,
+          "rayGrounded": 8
+        },
+        "sandStars": 4,
+        "seagrassBorders": 14,
+        "simTimeS": 77.88,
+        "terraceRocks": 12,
+        "visibleInTree": true,
+        "zones": [
+          "entry_sand_apron_and_seagrass_border",
+          "north_coral_and_anemone_terrace",
+          "central_foraging_clearing_protected",
+          "east_octopus_alcove_and_south_coral_garden",
+          "reef_dropoff_overlook_and_kelp_wall"
+        ]
+      },
+      "g28": {
+        "activeVisuals": false,
+        "barnacleCount": 137,
+        "clueObserved": false,
+        "enabled": true,
+        "enteredHoldEver": false,
+        "holdOrigin": [
+          67.75,
+          -27.2800006866455,
+          60.060001373291
+        ],
+        "la02FishUpdates": 0,
+        "lifeArt02Enabled": true,
+        "marineCount": 12,
+        "observationPointWorld": [
+          67.1,
+          -26.43,
+          60.13
+        ],
+        "paused": false,
+        "playerInsideHold": false,
+        "propCount": 10,
+        "starboardBreachWorld": [
+          68.53,
+          -26.33,
+          58.08
+        ],
+        "sternEntryWorld": [
+          70.1,
+          -26.33,
+          59.98
+        ]
+      },
+      "g34b": {
+        "actors": {
+          "butterfly_01": {
+            "cycle": 416.982847633329,
+            "flukeM": 0.0435806125386486,
+            "heading": [
+              -0.953346416354179,
+              -0.0203205714933574,
+              0.301193781197071
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -0.885782794952393,
+            "scale": 0.4,
+            "velocity": [
+              -0.943069458007812,
+              -0.0201015193015337,
+              0.297946929931641
+            ],
+            "visible": true,
+            "xyz": [
+              48.215690612793,
+              -0.888891756534576,
+              14.1397008895874
+            ]
+          },
+          "butterfly_02": {
+            "cycle": 437.243541103328,
+            "flukeM": 0.0135252873457325,
+            "heading": [
+              0.852513213715291,
+              -0.0650964961842876,
+              0.518636480151611
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -2.61730058670044,
+            "scale": 0.419,
+            "velocity": [
+              0.891876220703125,
+              -0.0681021958589554,
+              0.542583465576172
+            ],
+            "visible": true,
+            "xyz": [
+              49.2071647644043,
+              -1.40988528728485,
+              8.56123542785645
+            ]
+          },
+          "butterfly_03": {
+            "cycle": 457.504234573328,
+            "flukeM": -0.0432252218869773,
+            "heading": [
+              -0.137018175906242,
+              0.115706274906794,
+              -0.983787658007722
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -2.5097182559967,
+            "scale": 0.438,
+            "velocity": [
+              -0.149002075195312,
+              0.125826194882393,
+              -1.06983184814453
+            ],
+            "visible": true,
+            "xyz": [
+              43.5536689758301,
+              -1.33289349079132,
+              11.6411876678467
+            ]
+          },
+          "butterfly_04": {
+            "cycle": 477.764928043328,
+            "flukeM": -0.0290921324725094,
+            "heading": [
+              -0.687177841199044,
+              0.0157303062697599,
+              0.72631885499349
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -1.15141578197479,
+            "scale": 0.457,
+            "velocity": [
+              -0.794296264648438,
+              0.0181823708117008,
+              0.83953857421875
+            ],
+            "visible": true,
+            "xyz": [
+              49.9508438110352,
+              -1.08279597759247,
+              13.2734975814819
+            ]
+          }
+        },
+        "attached": [
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              49.0,
+              -2.4453706741333,
+              10.0
+            ],
+            "id": "abalone_01",
+            "mounted": true,
+            "normal": [
+              -0.503807604312897,
+              0.295231580734253,
+              -0.811798214912415
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              50.0,
+              -1.81357634067535,
+              12.0
+            ],
+            "id": "abalone_02",
+            "mounted": true,
+            "normal": [
+              0.283972829580307,
+              0.757622480392456,
+              0.587679862976074
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              51.0,
+              -1.82434451580048,
+              11.0
+            ],
+            "id": "abalone_03",
+            "mounted": true,
+            "normal": [
+              -0.548214912414551,
+              0.80590832233429,
+              -0.223544880747795
+            ]
+          }
+        ],
+        "cachedMeshes": 4,
+        "la02RockQueries": 15954,
+        "lifeArt02Enabled": true,
+        "liveGroups": 1,
+        "mountUsec": {
+          "outer": 778,
+          "reef": 775
+        },
+        "mounts": {
+          "outer": 1,
+          "reef": 2
+        },
+        "releases": {
+          "outer": 1,
+          "reef": 1
+        },
+        "updates": {
+          "outer": 393,
+          "reef": 15710
+        }
+      }
+    },
+    "la02Away": {
+      "g25": {
+        "aboveWaterHidden": true,
+        "anemones": {
+          "mounted": 14,
+          "nearLod": 0,
+          "rayGrounded": 14,
+          "visible": 0
+        },
+        "budgetActive": false,
+        "cameraDistM": 39.7,
+        "enabled": true,
+        "gardenEels": {
+          "everReemerged": 10,
+          "everRetracted": 10,
+          "exposed": 28,
+          "maxExposure": 1.0,
+          "minExposure": 1.0,
+          "mounted": 28,
+          "retracted": 0,
+          "visibleInstances": 0
+        },
+        "la02TurtleQueries": 11110,
+        "la02TurtleUpdates": 7840,
+        "lifeArt02Enabled": true,
+        "octopuses": {
+          "items": [
+            {
+              "camouflage": 0.46,
+              "glide": 0.08,
+              "id": "octopus_east_alcove",
+              "pos": [
+                43.94,
+                -3.24,
+                4.04
+              ],
+              "retreats": 1,
+              "returns": 0,
+              "state": "returning",
+              "statesVisited": [
+                "resting",
+                "alert",
+                "retreating",
+                "sheltered",
+                "returning"
+              ],
+              "visible": false
+            },
+            {
+              "camouflage": 0.26,
+              "glide": 0.0,
+              "id": "octopus_south_ledge",
+              "pos": [
+                42.4,
+                -2.92,
+                15.8
+              ],
+              "retreats": 0,
+              "returns": 0,
+              "state": "resting",
+              "statesVisited": [
+                "resting"
+              ],
+              "visible": false
+            }
+          ],
+          "mounted": 2,
+          "visible": 0
+        },
+        "outcropClusters": 3,
+        "paused": false,
+        "simTimeS": 67.0,
+        "turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.1,
+              "cycle": 29.9,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                38.91,
+                -1.04,
+                2.82
+              ],
+              "surfaceClearanceM": 1.08,
+              "visible": false
+            },
+            {
+              "bedClearanceM": 16.16,
+              "cycle": 32.18,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                55.94,
+                -6.44,
+                20.62
+              ],
+              "surfaceClearanceM": 6.48,
+              "visible": false
+            }
+          ],
+          "mounted": 2,
+          "visible": 0
+        },
+        "visibleInTree": false
+      },
+      "g26": {
+        "aboveWaterHidden": true,
+        "budgetActive": false,
+        "cameraDistM": 40.7,
+        "corals": {
+          "mounted": 22,
+          "rayGrounded": 22
+        },
+        "dropoffKelp": 9,
+        "enabled": true,
+        "fish": {
+          "blueTangs": 21,
+          "clownfish": 6,
+          "herringRim": 12,
+          "total": 39
+        },
+        "la02FishUpdates": 152880,
+        "la02RockCachedCells": 1080,
+        "la02RockQueries": 1080,
+        "lifeArt02Enabled": true,
+        "paused": false,
+        "pencilUrchins": {
+          "mounted": 8,
+          "rayGrounded": 8
+        },
+        "sandStars": 4,
+        "seagrassBorders": 14,
+        "simTimeS": 67.0,
+        "terraceRocks": 12,
+        "visibleInTree": false,
+        "zones": [
+          "entry_sand_apron_and_seagrass_border",
+          "north_coral_and_anemone_terrace",
+          "central_foraging_clearing_protected",
+          "east_octopus_alcove_and_south_coral_garden",
+          "reef_dropoff_overlook_and_kelp_wall"
+        ]
+      },
+      "g28": {
+        "activeVisuals": false,
+        "barnacleCount": 137,
+        "clueObserved": false,
+        "enabled": true,
+        "enteredHoldEver": false,
+        "holdOrigin": [
+          67.75,
+          -27.2800006866455,
+          60.060001373291
+        ],
+        "la02FishUpdates": 0,
+        "lifeArt02Enabled": true,
+        "marineCount": 12,
+        "observationPointWorld": [
+          67.1,
+          -26.43,
+          60.13
+        ],
+        "paused": false,
+        "playerInsideHold": false,
+        "propCount": 10,
+        "starboardBreachWorld": [
+          68.53,
+          -26.33,
+          58.08
+        ],
+        "sternEntryWorld": [
+          70.1,
+          -26.33,
+          59.98
+        ]
+      },
+      "g34b": {
+        "actors": {},
+        "attached": [
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              49.0,
+              -2.4453706741333,
+              10.0
+            ],
+            "id": "abalone_01",
+            "mounted": false,
+            "normal": [
+              -0.503807604312897,
+              0.295231580734253,
+              -0.811798214912415
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              50.0,
+              -1.81357634067535,
+              12.0
+            ],
+            "id": "abalone_02",
+            "mounted": false,
+            "normal": [
+              0.283972829580307,
+              0.757622480392456,
+              0.587679862976074
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              51.0,
+              -1.82434451580048,
+              11.0
+            ],
+            "id": "abalone_03",
+            "mounted": false,
+            "normal": [
+              -0.548214912414551,
+              0.80590832233429,
+              -0.223544880747795
+            ]
+          }
+        ],
+        "cachedMeshes": 4,
+        "la02RockQueries": 14640,
+        "lifeArt02Enabled": true,
+        "liveGroups": 0,
+        "mountUsec": {
+          "outer": 778,
+          "reef": 28288
+        },
+        "mounts": {
+          "outer": 1,
+          "reef": 1
+        },
+        "releases": {
+          "outer": 1,
+          "reef": 1
+        },
+        "updates": {
+          "outer": 393,
+          "reef": 14406
+        }
+      }
+    },
+    "la02Before": {
+      "g25": {
+        "aboveWaterHidden": false,
+        "anemones": {
+          "mounted": 14,
+          "nearLod": 14,
+          "rayGrounded": 14,
+          "visible": 14
+        },
+        "budgetActive": true,
+        "cameraDistM": 2.4,
+        "enabled": true,
+        "gardenEels": {
+          "everReemerged": 8,
+          "everRetracted": 8,
+          "exposed": 28,
+          "maxExposure": 1.0,
+          "minExposure": 1.0,
+          "mounted": 28,
+          "retracted": 0,
+          "visibleInstances": 28
+        },
+        "la02TurtleQueries": 8998,
+        "la02TurtleUpdates": 6464,
+        "lifeArt02Enabled": true,
+        "octopuses": {
+          "items": [
+            {
+              "camouflage": 0.46,
+              "glide": 0.08,
+              "id": "octopus_east_alcove",
+              "pos": [
+                43.21,
+                -3.17,
+                5.18
+              ],
+              "retreats": 1,
+              "returns": 0,
+              "state": "returning",
+              "statesVisited": [
+                "resting",
+                "alert",
+                "retreating",
+                "sheltered",
+                "returning"
+              ],
+              "visible": true
+            },
+            {
+              "camouflage": 0.26,
+              "glide": 0.0,
+              "id": "octopus_south_ledge",
+              "pos": [
+                42.4,
+                -2.92,
+                15.8
+              ],
+              "retreats": 0,
+              "returns": 0,
+              "state": "resting",
+              "statesVisited": [
+                "resting"
+              ],
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "outcropClusters": 3,
+        "paused": false,
+        "simTimeS": 54.38,
+        "turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.26,
+              "cycle": 24.27,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                32.35,
+                -0.83,
+                5.55
+              ],
+              "surfaceClearanceM": 0.86,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 7.24,
+              "cycle": 26.6,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                53.19,
+                -2.51,
+                16.15
+              ],
+              "surfaceClearanceM": 2.54,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "visibleInTree": true
+      },
+      "g26": {
+        "aboveWaterHidden": false,
+        "budgetActive": true,
+        "cameraDistM": 3.2,
+        "corals": {
+          "mounted": 22,
+          "rayGrounded": 22
+        },
+        "dropoffKelp": 9,
+        "enabled": true,
+        "fish": {
+          "blueTangs": 21,
+          "clownfish": 6,
+          "herringRim": 12,
+          "total": 39
+        },
+        "la02FishUpdates": 126048,
+        "la02RockCachedCells": 1076,
+        "la02RockQueries": 1076,
+        "lifeArt02Enabled": true,
+        "paused": false,
+        "pencilUrchins": {
+          "mounted": 8,
+          "rayGrounded": 8
+        },
+        "sandStars": 4,
+        "seagrassBorders": 14,
+        "simTimeS": 54.38,
+        "terraceRocks": 12,
+        "visibleInTree": true,
+        "zones": [
+          "entry_sand_apron_and_seagrass_border",
+          "north_coral_and_anemone_terrace",
+          "central_foraging_clearing_protected",
+          "east_octopus_alcove_and_south_coral_garden",
+          "reef_dropoff_overlook_and_kelp_wall"
+        ]
+      },
+      "g28": {
+        "activeVisuals": false,
+        "barnacleCount": 137,
+        "clueObserved": false,
+        "enabled": true,
+        "enteredHoldEver": false,
+        "holdOrigin": [
+          67.75,
+          -27.2800006866455,
+          60.060001373291
+        ],
+        "la02FishUpdates": 0,
+        "lifeArt02Enabled": true,
+        "marineCount": 12,
+        "observationPointWorld": [
+          67.1,
+          -26.43,
+          60.13
+        ],
+        "paused": false,
+        "playerInsideHold": false,
+        "propCount": 10,
+        "starboardBreachWorld": [
+          68.53,
+          -26.33,
+          58.08
+        ],
+        "sternEntryWorld": [
+          70.1,
+          -26.33,
+          59.98
+        ]
+      },
+      "g34b": {
+        "actors": {
+          "butterfly_01": {
+            "cycle": 270.498053233333,
+            "flukeM": -0.0225810223833587,
+            "heading": [
+              0.982954874634743,
+              -0.104028107598424,
+              -0.151584492996335
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -1.52696009159088,
+            "scale": 0.4,
+            "velocity": [
+              0.979690551757812,
+              -0.103682637214661,
+              -0.151081085205078
+            ],
+            "visible": true,
+            "xyz": [
+              46.6724433898926,
+              -1.17174255847931,
+              8.14241790771484
+            ]
+          },
+          "butterfly_02": {
+            "cycle": 284.480826943333,
+            "flukeM": 0.0354494783332609,
+            "heading": [
+              -0.982895102307449,
+              -0.119030404489194,
+              -0.140531810982984
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -0.94231279373169,
+            "scale": 0.419,
+            "velocity": [
+              -1.0418701171875,
+              -0.12617239356041,
+              -0.148963928222656
+            ],
+            "visible": true,
+            "xyz": [
+              47.0866432189941,
+              -0.892844796180725,
+              14.2704076766968
+            ]
+          },
+          "butterfly_03": {
+            "cycle": 298.463600653333,
+            "flukeM": 0.0361235047070374,
+            "heading": [
+              0.902125756490176,
+              -0.0845840345370715,
+              0.423100917306665
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -2.17547924995422,
+            "scale": 0.438,
+            "velocity": [
+              1.00303649902344,
+              -0.0940454974770546,
+              0.470428466796875
+            ],
+            "visible": true,
+            "xyz": [
+              48.0904273986816,
+              -1.37788772583008,
+              8.39816284179688
+            ]
+          },
+          "butterfly_04": {
+            "cycle": 312.446374363333,
+            "flukeM": -0.0270723313385986,
+            "heading": [
+              -0.724565474157521,
+              -0.195809328190868,
+              -0.660805068339508
+            ],
+            "kind": "butterfly",
+            "rockFloorLimit": -2.46924503326416,
+            "scale": 0.457,
+            "velocity": [
+              -0.855941772460938,
+              -0.231312975287437,
+              -0.780620574951172
+            ],
+            "visible": true,
+            "xyz": [
+              45.3999633789062,
+              -1.30372369289398,
+              13.4764842987061
+            ]
+          }
+        },
+        "attached": [
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              49.0,
+              -2.4453706741333,
+              10.0
+            ],
+            "id": "abalone_01",
+            "mounted": true,
+            "normal": [
+              -0.503807604312897,
+              0.295231580734253,
+              -0.811798214912415
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              50.0,
+              -1.81357634067535,
+              12.0
+            ],
+            "id": "abalone_02",
+            "mounted": true,
+            "normal": [
+              0.283972829580307,
+              0.757622480392456,
+              0.587679862976074
+            ]
+          },
+          {
+            "collider": "dropoff_rim_center_Body_0",
+            "contact": [
+              51.0,
+              -1.82434451580048,
+              11.0
+            ],
+            "id": "abalone_03",
+            "mounted": true,
+            "normal": [
+              -0.548214912414551,
+              0.80590832233429,
+              -0.223544880747795
+            ]
+          }
+        ],
+        "cachedMeshes": 4,
+        "la02RockQueries": 13008,
+        "lifeArt02Enabled": true,
+        "liveGroups": 1,
+        "mountUsec": {
+          "outer": 778,
+          "reef": 28288
+        },
+        "mounts": {
+          "outer": 1,
+          "reef": 1
+        },
+        "releases": {
+          "outer": 1,
+          "reef": 0
+        },
+        "updates": {
+          "outer": 393,
+          "reef": 12924
+        }
+      }
+    },
+    "la03After": {
+      "a02Mounted": true,
+      "brainBoulders": 8,
+      "branchingCorals": 12,
+      "dropoffKelp": 9,
+      "la03GroundingQueries": 422,
+      "la03ReefGrounded": true,
+      "massiveCorals": 10,
+      "multiMeshNodeCount": 7,
+      "plateShelves": 10,
+      "reefRootVisible": true,
+      "seagrassCore": 72,
+      "seagrassEdge": 56,
+      "seagrassMid": 78,
+      "seagrassTotal": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "la03Away": {
+      "a02Mounted": true,
+      "brainBoulders": 8,
+      "branchingCorals": 12,
+      "dropoffKelp": 9,
+      "la03GroundingQueries": 422,
+      "la03ReefGrounded": true,
+      "massiveCorals": 10,
+      "multiMeshNodeCount": 7,
+      "plateShelves": 10,
+      "reefRootVisible": false,
+      "seagrassCore": 72,
+      "seagrassEdge": 56,
+      "seagrassMid": 78,
+      "seagrassTotal": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "la03Before": {
+      "a02Mounted": true,
+      "brainBoulders": 8,
+      "branchingCorals": 12,
+      "dropoffKelp": 9,
+      "la03GroundingQueries": 422,
+      "la03ReefGrounded": true,
+      "massiveCorals": 10,
+      "multiMeshNodeCount": 7,
+      "plateShelves": 10,
+      "reefRootVisible": true,
+      "seagrassCore": 72,
+      "seagrassEdge": 56,
+      "seagrassMid": 78,
+      "seagrassTotal": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "leftByInput": true,
+    "returnedByInput": true
+  },
+  "nativeChecksMeadowOn": {
+    "aboveWaterHideRestore": true,
+    "activeRoute": true,
+    "frameBudget": true,
+    "nativeAbalone": true,
+    "nativeConch": true,
+    "nativeDepartureReturn": true,
+    "nativeDive": true,
+    "nativeIsolatedF5F9": true,
+    "nativeJournal": true,
+    "nativeN": true,
+    "nativeSurface": true,
+    "nativeY": true,
+    "nominalAtEntry": true,
+    "observedButterfly": true,
+    "reefReady": true,
+    "zeroPerFrameFloraPhysics": true
+  }
+}
