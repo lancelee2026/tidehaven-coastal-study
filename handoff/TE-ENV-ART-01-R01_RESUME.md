@@ -1,5 +1,8 @@
 # TE-ENV-ART-01-R01 · 私湾陆侧路肩几何补正
 
+**负责人最终裁决（2026-12-15）。** 总控已完成外审，Lance 批准 ENV-ART-01/R01 技术 APPROVED_PARTIAL，独立 L2 PASS_SCOPED。A 美术、常驻内存 PARTIAL，OP-17 OPEN；不启动 R02，不扩大原路肩范围。产品与生产 HOLD。固定独立证据为 `01ba3245bc521a73d8afcf17676322fc9553a87f`。以下保留原开发和原独立复验。 [接续 LIFE-ART-01](TE-LIFE-ART-01_RESUME.md)
+
+
 ## 第二次许可过滤交接 · 独立 L2
 
 锁定 `c7078db8744f9509024f49be09d2f29c2f5686ec`，开发本地 `031525b177a75f31cc02ed829df5ead97eb6bab2`，公开父 `0839ffd0c7cb9b0dc4ba7bcb7b5bc905af5bc168`。独立 QA 本地 HEAD 见第二次公开快照提交说明。受测几何、碰撞、晴雨斜切、骑行停车下车、登原艇、两处旧脚点 C 档、双级回退和同版 ON/OFF 30 秒通过。OFF P95 22.934 ms，ON 22.314 ms，原画质。组合 +11,872 三角/+4 DC，常驻内存证据仍 PARTIAL。A 美术 PARTIAL，OP-17 OPEN，产品生产 HOLD。技术建议 APPROVE_PARTIAL 待外审及 Lance。 [独立复验](evidence/env-art-01/r01/qa/REVIEW.md) · [原始证据索引](evidence/env-art-01/r01/qa/index.json) · [门禁](evidence/env-art-01/r01/qa/gates.json)

@@ -1,0 +1,401 @@
+{
+  "task": "TE-LIFE-ART-01",
+  "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "lockedProductionBaseline": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+  "localParent": "803369cd142d790d18efcebdc33eeeed4b1e9cc7",
+  "publicParent": "01ba3245bc521a73d8afcf17676322fc9553a87f",
+  "resume": "../../TE-LIFE-ART-01_RESUME.md",
+  "media": [
+    {
+      "file": "conch-after.jpg",
+      "bytes": 239921,
+      "sha256": "17dcbd6850986290d307a8753eccd71e51d8bbdb1195a4f18a021f4d336d60d7",
+      "cameraOriginalSha256": "afac6086e5e16c91e37cea7abda73174dc6bae32e80f6f1a380cf640eef7a398",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "conch-before.jpg",
+      "bytes": 239177,
+      "sha256": "6426b5a69b493ba6535a751d81bffea231139d339864bcee858f8f59c61c4b21",
+      "cameraOriginalSha256": "d7ffe9280d6a01aa726d9b260af804be5e2539e5d5c3843cfed054ffe148eb3a",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "cucumber-after.jpg",
+      "bytes": 267779,
+      "sha256": "19b29fc6db6986fcb1a4fe9e086059bff57bcb1a86c86dfb02a11129e1f8df23",
+      "cameraOriginalSha256": "487d16e1e3a65357ecd54591dd3d95daeb0dbee5296c31bbfad61fa8c4349618",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "cucumber-before.jpg",
+      "bytes": 267467,
+      "sha256": "d0413dc0b5d2d81623ff75695304915bf849378cbd1f562f46b6c90412327014",
+      "cameraOriginalSha256": "39ceadf802713a34e230d9a9988c48175d26104b2cb30da19c154eb149332fcd",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "herring-dynamic-before-after.mp4",
+      "bytes": 258145,
+      "sha256": "0cf4ae36a6ea1075b67dae54a031814943f6a5cb12e529cd061ce65bcd882dc1"
+    },
+    {
+      "file": "herring-mid-after.jpg",
+      "bytes": 286516,
+      "sha256": "91e108e4153b0df09db43b65a60d5f7beee60fccc0f509224fe22dc80742b20a",
+      "cameraOriginalSha256": "af0fe16949c6049dc8faf90ae0da1d2d9fd31e4eef6c199d627af3401a21d314",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "herring-mid-before.jpg",
+      "bytes": 283538,
+      "sha256": "e17f4689185f9b5fedf052edd1afe11a08eb6401a6b941069a460358d9941b54",
+      "cameraOriginalSha256": "3c8365842d8212087e06686de6807f5bbe25f331c85203545b2a33280444e1cb",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "herring-near-after.jpg",
+      "bytes": 543373,
+      "sha256": "86b5fb2db0a854fb5c62c74870b9b0579d06a229d7c85f69fac6a63f68b91da2",
+      "cameraOriginalSha256": "86b5fb2db0a854fb5c62c74870b9b0579d06a229d7c85f69fac6a63f68b91da2",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": true
+    },
+    {
+      "file": "herring-near-before.jpg",
+      "bytes": 537856,
+      "sha256": "a6c4dd5824b2162030270b1a3929058a018d57a97650632256f90a20dbe021bc",
+      "cameraOriginalSha256": "a6c4dd5824b2162030270b1a3929058a018d57a97650632256f90a20dbe021bc",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": true
+    },
+    {
+      "file": "native-held-flashlight.jpg",
+      "bytes": 93031,
+      "sha256": "eae86a0c42346d4901a6dd99f5f158b52635bd1c75454196a01a528f9fda2074"
+    },
+    {
+      "file": "protected-water-views.jpg",
+      "bytes": 382029,
+      "sha256": "400aa2d3d4ad561c6464a008217d008982fdf107ab01559aec9cf40f5d24d185"
+    },
+    {
+      "file": "where-to-look.jpg",
+      "bytes": 168234,
+      "sha256": "78c2df2881e7029ae96f113467d4dca760306cce8173c2350428b4737eb9a515"
+    },
+    {
+      "file": "wreck-star-after.jpg",
+      "bytes": 209895,
+      "sha256": "a2f713b9a51d0af5bfc49bcdab34cb3e8fa9d9bc3f405ce82c0d9eab684b2cb4",
+      "cameraOriginalSha256": "604f6997934d189a8dc0d1be3d47e88b9c39d081af47ce8b21cb4bcf92a6815b",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    },
+    {
+      "file": "wreck-star-before.jpg",
+      "bytes": 207911,
+      "sha256": "f47e70792d824f2fb355440e9c5cd9dc5f4ccf07bc006aad8c85a3f66e7bc37a",
+      "cameraOriginalSha256": "a066e43448bb89e2dc1c7cbe40d78acfe1eadd79815dd2a282d4878d8338ea43",
+      "uncropped1920x1080": true,
+      "sourceRetainedByteIdentical": false
+    }
+  ],
+  "runs": {
+    "m0": {
+      "scope": "Locked c7078db runtime resources and original complaint observations before production edit.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "m0-run.json.gz",
+          "bytes": 163519,
+          "sha256": "cc3ae8fe76cf544a5479c870826d6c0cf218ad0fad84699cb8deafde2e8a95ca"
+        },
+        "host.json": {
+          "file": "m0-host.json.gz",
+          "bytes": 1023,
+          "sha256": "b8ff0182fb946e83b571fda03264962e1a1cdc0c69c2dc7c697089770a3a970b"
+        },
+        "supervisor.json": {
+          "file": "m0-supervisor.json.gz",
+          "bytes": 115,
+          "sha256": "616ec3347d921e10a74124c75c5724b89595d3edd35813a43d818d508ff33551"
+        },
+        "console.txt": {
+          "file": "m0-console.txt.gz",
+          "bytes": 6498,
+          "sha256": "85cc0d7043c689dd87f8007d0edf040811e09e516134fd5068fefd23bd9021f0"
+        }
+      }
+    },
+    "visual-off": {
+      "scope": "Final source with LIFE-ART-01 OFF, unchanged ENV and full G34-C. Seven-phase census with real player camera.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "visual-off-run.json.gz",
+          "bytes": 163858,
+          "sha256": "2d7d619b9a4029a284d112785232a4e8c03fcc6b952902120bba2213b0c0f87d"
+        },
+        "host.json": {
+          "file": "visual-off-host.json.gz",
+          "bytes": 1031,
+          "sha256": "374effd583277a43d4fbc0b373f023b4f7f1a659fd3c79a96ca39c4a10e0d9e1"
+        },
+        "supervisor.json": {
+          "file": "visual-off-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "32e10ce3f37a47fca4efe80e1a6726105a48a36b69725de7a7664b64858e5674"
+        },
+        "console.txt": {
+          "file": "visual-off-console.txt.gz",
+          "bytes": 6498,
+          "sha256": "a61e7436d532b319d47d0a5f645eebd8d61f4b9e095c04d880b8db02ea3edfd9"
+        }
+      }
+    },
+    "visual-on": {
+      "scope": "Final source active. Seven-phase material census, paired cameras and live herring still sequence.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "visual-on-run.json.gz",
+          "bytes": 164225,
+          "sha256": "afe807b88c1b55036d2a2c39d3bc5de89f84a9a723d5bffcf32e304d27a8bc87"
+        },
+        "host.json": {
+          "file": "visual-on-host.json.gz",
+          "bytes": 1085,
+          "sha256": "7a8fd85704973f1eab384e2cfaafee08094dd62b39578dbac7a7afeeeaeeb400"
+        },
+        "supervisor.json": {
+          "file": "visual-on-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "72f7f0c87752e90da273eae2c0cf6161fc119f044379945fae7e0a1b6a0da8e7"
+        },
+        "console.txt": {
+          "file": "visual-on-console.txt.gz",
+          "bytes": 6498,
+          "sha256": "46aad131a15544a022e75206c83512ed1f29d2ac88fe4341cd573479d57f25c4"
+        }
+      }
+    },
+    "reef-off": {
+      "scope": "Native surface descent and formal 30 s OFF reef.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "reef-off-run.json.gz",
+          "bytes": 15477,
+          "sha256": "962ca5a40e619a61c048397bb7848f6507ea2f389a7be464a7a58b9a2f7cff34"
+        },
+        "host.json": {
+          "file": "reef-off-host.json.gz",
+          "bytes": 1142,
+          "sha256": "43990b3968cf5b53525ffcc2cffed73bd64a57634dfc755c4af9b0c3ad6327a1"
+        },
+        "supervisor.json": {
+          "file": "reef-off-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "25b68c913e2cb9c8987689a81477f799c5879a1b6569fae83c9404f7970e5bf7"
+        },
+        "console.txt": {
+          "file": "reef-off-console.txt.gz",
+          "bytes": 6498,
+          "sha256": "b90ca1d31d546bef6abe00c7a10187978ea3c6b3c5538cb45045b6d7330f5502"
+        }
+      }
+    },
+    "reef-on": {
+      "scope": "Native 30 s ON reef and real observations/catches. Initial save assertion assumed a restored dive depth; away marker also fired before actual release. Both failures retained.",
+      "exitCode": 1,
+      "files": {
+        "run.json": {
+          "file": "reef-on-run.json.gz",
+          "bytes": 31371,
+          "sha256": "af3140372ea5ad61c696021a5599346bc2b936c81a26f2790f3f5f0f5135640f"
+        },
+        "host.json": {
+          "file": "reef-on-host.json.gz",
+          "bytes": 1521,
+          "sha256": "ef4b4051315c7189cd391446170b23b3b9ea113343f27a7da40ec3ff2f8522f2"
+        },
+        "supervisor.json": {
+          "file": "reef-on-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "4432ef74f82f28f2a4edb11d505d040832a7f2810cd80eb8d16d9bf14f0b2c6c"
+        },
+        "console.txt": {
+          "file": "reef-on-console.txt.gz",
+          "bytes": 6498,
+          "sha256": "8a1f64e7cf3f761f94dcb56c971e2b35eecd3e650af83b89cf9d3a058f34a047"
+        }
+      }
+    },
+    "wreck-off": {
+      "scope": "Native descent, wreck approach, held flashlight and 30 s route OFF.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "wreck-off-run.json.gz",
+          "bytes": 16612,
+          "sha256": "5e21142e0145cbb95b9b868d22bfba944c0be924ede40fa4da96c52d4e963e78"
+        },
+        "host.json": {
+          "file": "wreck-off-host.json.gz",
+          "bytes": 1262,
+          "sha256": "7438b8229d5c959aff978035a13a8b2e908bfdd7ebe275cd934691a98e55a1ee"
+        },
+        "supervisor.json": {
+          "file": "wreck-off-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "b8552284af9a78b783ceaacd6f7d36a56d4b1faa3a002c12241d018d772a5317"
+        },
+        "console.txt": {
+          "file": "wreck-off-console.txt.gz",
+          "bytes": 6577,
+          "sha256": "092ecee5ead525d9de672024353f7f54ab5c8ea00cdce75eb8cb3e92373fa56c"
+        }
+      }
+    },
+    "wreck-on": {
+      "scope": "Native descent and flashlight, 30 s route ON and legacy sea scallop E.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "wreck-on-run.json.gz",
+          "bytes": 16942,
+          "sha256": "71edac0883d958648dcca41483b0c689527161020875703a2edd8d2e4a436a64"
+        },
+        "host.json": {
+          "file": "wreck-on-host.json.gz",
+          "bytes": 1325,
+          "sha256": "ece07dcf32ce253bdab18f57b3e5bb5060987155f5f0a97868e7777456c5c17b"
+        },
+        "supervisor.json": {
+          "file": "wreck-on-supervisor.json.gz",
+          "bytes": 115,
+          "sha256": "4ff88bbcd45d2384b7f386311863fe4561a7e22e09ad0325a7ab18788a919a07"
+        },
+        "console.txt": {
+          "file": "wreck-on-console.txt.gz",
+          "bytes": 6577,
+          "sha256": "b670cdd1205a78e351a86a6d93b69be541dedb870a9052c093a87f75e663184c"
+        }
+      }
+    },
+    "recovery": {
+      "scope": "Candidate process reads the exact isolated slot from reef-on. Existing same-column safety surfacing, cargo, observations, native F5 with backup, F9 and actual ecosystem departure/return. The exact diagnostic detour waypoint was missed even though the player moved and the save read restored position. Keep the false compound assertion.",
+      "exitCode": 1,
+      "files": {
+        "run.json": {
+          "file": "recovery-run.json.gz",
+          "bytes": 3858,
+          "sha256": "c4670b698a9fd3cbbdf11b313277603be0d37317c532e92d86ff98a3dbbf2775"
+        },
+        "host.json": {
+          "file": "recovery-host.json.gz",
+          "bytes": 1054,
+          "sha256": "b2d554d28144971b059f98b03c60587402e08e578e19319c2ae436e0376f6381"
+        },
+        "supervisor.json": {
+          "file": "recovery-supervisor.json.gz",
+          "bytes": 113,
+          "sha256": "aa3e02357068bcf276d93ff8c1997650218c69a40f7300d8f353bce1883b3d76"
+        },
+        "console.txt": {
+          "file": "recovery-console.txt.gz",
+          "bytes": 6577,
+          "sha256": "689bab5a5d87d2760fba761c4a0a8aeb35332ef2fdcf914f8850b055acaff719"
+        }
+      }
+    },
+    "legacy": {
+      "scope": "Same final source with G34-C disabled. Confirms restoration uses original materials without activating the new bindings.",
+      "exitCode": 0,
+      "files": {
+        "run.json": {
+          "file": "legacy-run.json.gz",
+          "bytes": 28373,
+          "sha256": "474db7a74a047a24a5b448b86a8634fcbd7cab03ddef73837e1d9c7d9857ed0a"
+        },
+        "host.json": {
+          "file": "legacy-host.json.gz",
+          "bytes": 771,
+          "sha256": "e5d3952ccc29f3c402cf10159397ab5e5a394aa7cbb4a571f5fcacfe4e6bc817"
+        },
+        "supervisor.json": {
+          "file": "legacy-supervisor.json.gz",
+          "bytes": 116,
+          "sha256": "b05596a7c8e0ca494c8b182e3a1f49233bbb1a3f27c0968a8c507ab4e20c5dbd"
+        },
+        "console.txt": {
+          "file": "legacy-console.txt.gz",
+          "bytes": 6577,
+          "sha256": "e17a59aff772fc036682dca6350e2f97833c211cd322969c1b1d1f74abb120c1"
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "file": "protection.json",
+      "bytes": 38920,
+      "sha256": "85349acc5c1fcdfdfb64dba8d017b72f704e64966ab137dbc52e7f16f8e75a54"
+    },
+    {
+      "file": "performance.json",
+      "bytes": 22326,
+      "sha256": "2dda69d4d2612990b75dfdcfbaefe9d1e483b86dedd299a0246c79c44f3b68dd"
+    },
+    {
+      "file": "real-save-fingerprints.json",
+      "bytes": 5356,
+      "sha256": "22113e5c7d8efe57c5db7ff91f9f1781d4cb7436c3bd81d4df2be37d3754dcd6"
+    },
+    {
+      "file": "isolated-replay.json",
+      "bytes": 2706,
+      "sha256": "cd86d303920f1a0dc9a48ab676ef81af6dfa7208bd829f3f5c4d71fe7d013bb0"
+    },
+    {
+      "file": "species-matrix.json.gz",
+      "bytes": 37767,
+      "sha256": "2bd2568407dd943ae75306f4590dc1f0986b0c6250d8071b015960cb0b7855e6"
+    },
+    {
+      "file": "species-summary.csv",
+      "bytes": 2879,
+      "sha256": "23179a6155feebc0985824832d1f3ad4925fd1cb3c0b6f103cc26ea3b7940779"
+    },
+    {
+      "file": "gates.json",
+      "bytes": 1321,
+      "sha256": "6b807eda76004aa96547adb6efa4481233d0c164bea6dd58d17097012e5d28ce"
+    }
+  ],
+  "diagnostics": {
+    "motionFrameSamples": 14,
+    "see": "reef-on-run.json.gz#diagnosticOnlyMotion",
+    "limits": "Center-only probe is not a fish-mesh overlap verdict. No natural octopus complete cycle or turtle behavior closure."
+  },
+  "inherited": {
+    "envR01Independent": "../env-art-01/r01/qa/REVIEW.md",
+    "g34cR01Independent": "../g34c/r01/independent/REVIEW.md",
+    "originalG34CPerformance": "../g34c/independent/performance.json",
+    "historical": "bluetime@72c124f6d396ff4caee53944c37db42bcc63d807"
+  },
+  "licenses": [
+    "../../../godot/assets/reef/LICENSES.md",
+    "../../../godot/assets/reef/g25_sea_life_licenses.json",
+    "../../../godot/assets/reef/g26_reef_habitat_licenses.json",
+    "../../../godot/assets/reef/g34b/provenance.json"
+  ],
+  "filter": "Only scoped production source, permission-cleared underwater media, sanitized original measurements and save digests. No source model or texture files, trial-cat frames or raw save files."
+}

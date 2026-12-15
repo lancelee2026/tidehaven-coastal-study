@@ -1,0 +1,112 @@
+{
+  "reefEntryOriginal": {
+    "inventory": {
+      "reef_abalone": 1,
+      "reef_conch": 1
+    },
+    "loadedFeet": [
+      39.057,
+      -0.5,
+      11.607
+    ],
+    "observed": [
+      "butterfly",
+      "turtle"
+    ],
+    "savedFeet": [
+      39.057,
+      -2.637,
+      11.607
+    ],
+    "schema": "2.1.0",
+    "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10",
+    "story": "g33b"
+  },
+  "targetedReplay": {
+    "artifactsAfterF9": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "primary": {
+        "dir": false,
+        "file": true,
+        "sha256": "9efab32c027e87a33efbd298d648a1777f9489d6f4923ef236d7fb3de4fc5b53"
+      }
+    },
+    "inventory": {
+      "reef_abalone": 1,
+      "reef_conch": 1
+    },
+    "loadedFeet": [
+      39.057,
+      -0.352,
+      11.607
+    ],
+    "movementBeforeF9": {
+      "arrived": false,
+      "elapsedS": 4.087,
+      "end": [
+        39.784,
+        -0.276,
+        11.482
+      ],
+      "from": [
+        39.057,
+        -0.411,
+        11.607
+      ],
+      "residualM": 0.800873994827271,
+      "to": [
+        39.737,
+        -0.911,
+        11.967
+      ]
+    },
+    "observed": [
+      "butterfly",
+      "turtle"
+    ],
+    "savedFeet": [
+      39.057,
+      -0.371,
+      11.607
+    ],
+    "schema": "2.1.0",
+    "sha256": "9efab32c027e87a33efbd298d648a1777f9489d6f4923ef236d7fb3de4fc5b53",
+    "story": "g33b",
+    "surfaceRecovery": true,
+    "waterMode": 1
+  },
+  "unchangedOriginalAndRotatedBackupSha256": "8d9f85c37d6521064e55530a37ee62f18153b71f07b4a9b5800e9e2c21511d10",
+  "newPrimarySha256": "9efab32c027e87a33efbd298d648a1777f9489d6f4923ef236d7fb3de4fc5b53",
+  "savedObservedAndItemsEqual": true,
+  "nativeDetourHorizontalM": 0.7376679469788526,
+  "qualification": "Existing underwater pose restoration surfaces in the same water column. Original full assertion remained false. The retest proved valid water-column load and preservation of non-empty inventory/J, backup rotation, stable primary bytes, and actual movement, but exact underwater detour arrival was false. No third attempt."
+}

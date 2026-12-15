@@ -1,0 +1,1038 @@
+{
+  "thresholds": {
+    "fpsMin": 45,
+    "p95MaxMs": 23.012
+  },
+  "movingPairedWindows": {
+    "reef-off": {
+      "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+      "secs": 30.820255,
+      "frames": 1839,
+      "fps": 59.668552385436136,
+      "floor": {
+        "p95": 20.935,
+        "p99": 22.805,
+        "max": 108.699
+      },
+      "nearestRank": {
+        "0.95": 20.951,
+        "0.99": 22.931
+      },
+      "longFrames": {
+        "33.333333333333336": 3,
+        "50": 1,
+        "100": 1
+      },
+      "gpuTimer": "NOT_AVAILABLE",
+      "rssMiBFormalRange": [
+        782.4,
+        1004.2
+      ],
+      "thermalStates": [
+        "nominal"
+      ],
+      "power": "AC_FULL",
+      "samples": 7,
+      "distanceM": 66.9658512272872,
+      "depthM": [
+        0.682694574832916,
+        0.843105932712555
+      ],
+      "coldReadyMs": 6391,
+      "mounts": [
+        {
+          "atUsec": 10952314,
+          "counters": {
+            "drawCalls": 92,
+            "nodeCount": 3732,
+            "resourceCount": 2254,
+            "triangles": 247202,
+            "vramMiB": 2910.703125
+          },
+          "feet": [
+            42.0,
+            -0.397,
+            10.0
+          ],
+          "mountUsec": {
+            "outer": 0,
+            "reef": 29013
+          },
+          "mounts": {
+            "outer": 0,
+            "reef": 1
+          },
+          "previousFrameMs": 63.993
+        },
+        {
+          "atUsec": 16483180,
+          "counters": {
+            "drawCalls": 200,
+            "nodeCount": 4076,
+            "resourceCount": 2258,
+            "triangles": 580397,
+            "vramMiB": 2924.890625
+          },
+          "feet": [
+            48.973,
+            -1.342,
+            9.531
+          ],
+          "mountUsec": {
+            "outer": 546,
+            "reef": 29013
+          },
+          "mounts": {
+            "outer": 1,
+            "reef": 1
+          },
+          "previousFrameMs": 21.593
+        }
+      ],
+      "inFrustumRange": [
+        0,
+        5
+      ],
+      "maxWindowCounters": {
+        "triangles": 1265081,
+        "drawCalls": 513,
+        "vramMiB": 2926.96875,
+        "resourceCount": 2258,
+        "nodeCount": 4117
+      }
+    },
+    "reef-on": {
+      "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+      "secs": 30.800303,
+      "frames": 1842,
+      "fps": 59.80460646767014,
+      "floor": {
+        "p95": 20.785,
+        "p99": 22.806,
+        "max": 105.61
+      },
+      "nearestRank": {
+        "0.95": 20.789,
+        "0.99": 22.961
+      },
+      "longFrames": {
+        "33.333333333333336": 2,
+        "50": 1,
+        "100": 1
+      },
+      "gpuTimer": "NOT_AVAILABLE",
+      "rssMiBFormalRange": [
+        943.8,
+        966.4
+      ],
+      "thermalStates": [
+        "nominal"
+      ],
+      "power": "AC_FULL",
+      "samples": 6,
+      "distanceM": 67.1115675056353,
+      "depthM": [
+        0.682703634738922,
+        0.842912217617035
+      ],
+      "coldReadyMs": 6219,
+      "mounts": [
+        {
+          "atUsec": 9230999,
+          "counters": {
+            "drawCalls": 92,
+            "nodeCount": 3752,
+            "resourceCount": 2254,
+            "triangles": 247202,
+            "vramMiB": 2910.640625
+          },
+          "feet": [
+            42.0,
+            -0.396,
+            10.0
+          ],
+          "mountUsec": {
+            "outer": 0,
+            "reef": 10650
+          },
+          "mounts": {
+            "outer": 0,
+            "reef": 1
+          },
+          "previousFrameMs": 30.939
+        },
+        {
+          "atUsec": 14749778,
+          "counters": {
+            "drawCalls": 200,
+            "nodeCount": 4076,
+            "resourceCount": 2258,
+            "triangles": 580397,
+            "vramMiB": 2924.765625
+          },
+          "feet": [
+            48.974,
+            -1.342,
+            9.53
+          ],
+          "mountUsec": {
+            "outer": 885,
+            "reef": 10650
+          },
+          "mounts": {
+            "outer": 1,
+            "reef": 1
+          },
+          "previousFrameMs": 20.952
+        },
+        {
+          "atUsec": 73597446,
+          "counters": {
+            "drawCalls": 450,
+            "nodeCount": 4153,
+            "resourceCount": 2258,
+            "triangles": 1440191,
+            "vramMiB": 2960.546875
+          },
+          "feet": [
+            19.138,
+            -0.351,
+            9.891
+          ],
+          "mountUsec": {
+            "outer": 885,
+            "reef": 713
+          },
+          "mounts": {
+            "outer": 1,
+            "reef": 2
+          },
+          "previousFrameMs": 15.269
+        }
+      ],
+      "inFrustumRange": [
+        0,
+        5
+      ],
+      "maxWindowCounters": {
+        "triangles": 1280017,
+        "drawCalls": 504,
+        "vramMiB": 2926.71875,
+        "resourceCount": 2258,
+        "nodeCount": 4117
+      }
+    },
+    "wreck-off": {
+      "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+      "secs": 30.605787,
+      "frames": 1821,
+      "fps": 59.49855169546857,
+      "floor": {
+        "p95": 19.462,
+        "p99": 22.098,
+        "max": 35.083
+      },
+      "nearestRank": {
+        "0.95": 19.462,
+        "0.99": 22.106
+      },
+      "longFrames": {
+        "33.333333333333336": 1,
+        "50": 0,
+        "100": 0
+      },
+      "gpuTimer": "NOT_AVAILABLE",
+      "rssMiBFormalRange": [
+        879.1,
+        987.0
+      ],
+      "thermalStates": [
+        "nominal"
+      ],
+      "power": "AC_FULL",
+      "samples": 6,
+      "distanceM": 46.7290670329239,
+      "depthM": [
+        25.4643417205811,
+        25.8402934875488
+      ],
+      "coldReadyMs": 6238,
+      "mounts": [
+        {
+          "atUsec": 9359702,
+          "counters": {
+            "drawCalls": 29,
+            "nodeCount": 3523,
+            "resourceCount": 2211,
+            "triangles": 120355,
+            "vramMiB": 2944.234375
+          },
+          "feet": [
+            74.8,
+            -0.385,
+            58.2
+          ],
+          "mountUsec": {
+            "outer": 12095,
+            "reef": 0
+          },
+          "mounts": {
+            "outer": 1,
+            "reef": 0
+          },
+          "previousFrameMs": 100.327
+        }
+      ],
+      "inFrustumRange": [
+        0,
+        6
+      ],
+      "maxWindowCounters": {
+        "triangles": 797859,
+        "drawCalls": 492,
+        "vramMiB": 2990.984375,
+        "resourceCount": 2215,
+        "nodeCount": 3981
+      }
+    },
+    "wreck-on": {
+      "source": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+      "secs": 30.636292,
+      "frames": 1820,
+      "fps": 59.406667099269065,
+      "floor": {
+        "p95": 19.403,
+        "p99": 22.19,
+        "max": 30.214
+      },
+      "nearestRank": {
+        "0.95": 19.403,
+        "0.99": 22.202
+      },
+      "longFrames": {
+        "33.333333333333336": 0,
+        "50": 0,
+        "100": 0
+      },
+      "gpuTimer": "NOT_AVAILABLE",
+      "rssMiBFormalRange": [
+        804.7,
+        994.5
+      ],
+      "thermalStates": [
+        "fair",
+        "nominal"
+      ],
+      "power": "AC_FULL",
+      "samples": 6,
+      "distanceM": 46.8703424818814,
+      "depthM": [
+        25.4658580627441,
+        25.8401656951904
+      ],
+      "coldReadyMs": 6245,
+      "mounts": [
+        {
+          "atUsec": 9392476,
+          "counters": {
+            "drawCalls": 29,
+            "nodeCount": 3504,
+            "resourceCount": 2211,
+            "triangles": 120355,
+            "vramMiB": 2911.828125
+          },
+          "feet": [
+            74.8,
+            -0.388,
+            58.2
+          ],
+          "mountUsec": {
+            "outer": 10733,
+            "reef": 0
+          },
+          "mounts": {
+            "outer": 1,
+            "reef": 0
+          },
+          "previousFrameMs": 92.612
+        }
+      ],
+      "inFrustumRange": [
+        0,
+        6
+      ],
+      "maxWindowCounters": {
+        "triangles": 843750,
+        "drawCalls": 489,
+        "vramMiB": 2958.734375,
+        "resourceCount": 2215,
+        "nodeCount": 3981
+      }
+    }
+  },
+  "sameThermalNearReef": true,
+  "sameThermalWreck": false,
+  "matchedViews": {
+    "abalone": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 0.853597065448761,
+        "exposure": 1.0,
+        "eye": [
+          50.571,
+          -0.82,
+          13.02
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.372,
+          -0.648,
+          -0.665
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          50.0,
+          -1.814,
+          12.0
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 811634,
+          "drawCalls": 224,
+          "vramMiB": 2926.84375,
+          "resourceCount": 2253,
+          "nodeCount": 4117
+        },
+        "on": {
+          "triangles": 811634,
+          "drawCalls": 221,
+          "vramMiB": 2958.59375,
+          "resourceCount": 2253,
+          "nodeCount": 4117
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": -3,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "conch": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 2.66400011444092,
+        "exposure": 1.0,
+        "eye": [
+          38.93,
+          -2.63,
+          11.28
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.558,
+          -0.35,
+          -0.752
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          38.5,
+          -2.9,
+          10.7
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 1149572,
+          "drawCalls": 387,
+          "vramMiB": 2925.5625,
+          "resourceCount": 2253,
+          "nodeCount": 4088
+        },
+        "on": {
+          "triangles": 1149572,
+          "drawCalls": 387,
+          "vramMiB": 2957.3125,
+          "resourceCount": 2253,
+          "nodeCount": 4088
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "cucumber": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 2.70400007629395,
+        "exposure": 1.0,
+        "eye": [
+          40.78,
+          -2.67,
+          8.88
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.603,
+          -0.326,
+          -0.728
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          40.3,
+          -2.93,
+          8.3
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 1159324,
+          "drawCalls": 391,
+          "vramMiB": 2926.34375,
+          "resourceCount": 2253,
+          "nodeCount": 4105
+        },
+        "on": {
+          "triangles": 1159324,
+          "drawCalls": 391,
+          "vramMiB": 2958.09375,
+          "resourceCount": 2253,
+          "nodeCount": 4105
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "herring-dynamic-view": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 25.8339992370605,
+        "exposure": 1.0,
+        "eye": [
+          70.25,
+          -25.8,
+          60.55
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.974,
+          0.052,
+          -0.219
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          67.8,
+          -25.67,
+          60.0
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 641432,
+          "drawCalls": 446,
+          "vramMiB": 2928.21875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        },
+        "on": {
+          "triangles": 641432,
+          "drawCalls": 451,
+          "vramMiB": 2959.96875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 5,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "herring-mid": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 25.8339992370605,
+        "exposure": 1.0,
+        "eye": [
+          70.25,
+          -25.8,
+          60.55
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.974,
+          0.052,
+          -0.219
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          67.8,
+          -25.67,
+          60.0
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 641980,
+          "drawCalls": 449,
+          "vramMiB": 2928.21875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        },
+        "on": {
+          "triangles": 641992,
+          "drawCalls": 453,
+          "vramMiB": 2959.96875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        }
+      },
+      "delta": {
+        "triangles": 12,
+        "drawCalls": 4,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "herring-near": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 26.0039993133545,
+        "exposure": 1.0,
+        "eye": [
+          69.0,
+          -25.97,
+          60.55
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.886,
+          0.222,
+          -0.406
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          67.8,
+          -25.67,
+          60.0
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 729898,
+          "drawCalls": 521,
+          "vramMiB": 2928.21875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        },
+        "on": {
+          "triangles": 729898,
+          "drawCalls": 522,
+          "vramMiB": 2959.96875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 1,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "reef-down": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 1.18399985694885,
+        "exposure": 1.0,
+        "eye": [
+          47.65,
+          -1.15,
+          10.4
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.319,
+          -0.789,
+          0.526
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          46.8,
+          -3.25,
+          11.8
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 504561,
+          "drawCalls": 141,
+          "vramMiB": 2922.078125,
+          "resourceCount": 2253,
+          "nodeCount": 4041
+        },
+        "on": {
+          "triangles": 504561,
+          "drawCalls": 141,
+          "vramMiB": 2953.796875,
+          "resourceCount": 2253,
+          "nodeCount": 4040
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.71875,
+        "resourceCount": 0,
+        "nodeCount": -1
+      }
+    },
+    "reef-level": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 1.21399982833862,
+        "exposure": 1.0,
+        "eye": [
+          44.1,
+          -1.18,
+          9.2
+        ],
+        "fov": 59.0,
+        "look": [
+          0.966,
+          -0.024,
+          0.259
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          48.2,
+          -1.28,
+          10.3
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 719009,
+          "drawCalls": 216,
+          "vramMiB": 2918.234375,
+          "resourceCount": 2253,
+          "nodeCount": 4005
+        },
+        "on": {
+          "triangles": 719009,
+          "drawCalls": 215,
+          "vramMiB": 2949.953125,
+          "resourceCount": 2253,
+          "nodeCount": 4004
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": -1,
+        "vramMiB": 31.71875,
+        "resourceCount": 0,
+        "nodeCount": -1
+      }
+    },
+    "reef-surface": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 0.0,
+        "exposure": 1.0,
+        "eye": [
+          44.0,
+          1.52,
+          10.4
+        ],
+        "fov": 59.0,
+        "look": [
+          0.667,
+          -0.704,
+          -0.244
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          47.0,
+          -1.65,
+          9.3
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 280137,
+          "drawCalls": 59,
+          "vramMiB": 2914.390625,
+          "resourceCount": 2253,
+          "nodeCount": 3914
+        },
+        "on": {
+          "triangles": 280137,
+          "drawCalls": 59,
+          "vramMiB": 2946.109375,
+          "resourceCount": 2253,
+          "nodeCount": 3913
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.71875,
+        "resourceCount": 0,
+        "nodeCount": -1
+      }
+    },
+    "reef-up": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 1.65399988555908,
+        "exposure": 1.0,
+        "eye": [
+          44.0,
+          -1.62,
+          9.8
+        ],
+        "fov": 59.0,
+        "look": [
+          0.74,
+          0.486,
+          0.465
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          48.3,
+          1.2,
+          12.5
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 284244,
+          "drawCalls": 46,
+          "vramMiB": 2924.515625,
+          "resourceCount": 2253,
+          "nodeCount": 4088
+        },
+        "on": {
+          "triangles": 284244,
+          "drawCalls": 46,
+          "vramMiB": 2956.265625,
+          "resourceCount": 2253,
+          "nodeCount": 4088
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "sand-star": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 2.68547352218628,
+        "exposure": 1.0,
+        "eye": [
+          31.18,
+          -2.651,
+          11.42
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.502,
+          -0.494,
+          -0.71
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          30.6,
+          -3.221,
+          10.6
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 732881,
+          "drawCalls": 234,
+          "vramMiB": 2926.34375,
+          "resourceCount": 2253,
+          "nodeCount": 4105
+        },
+        "on": {
+          "triangles": 732881,
+          "drawCalls": 234,
+          "vramMiB": 2958.09375,
+          "resourceCount": 2253,
+          "nodeCount": 4105
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    },
+    "wreck-star": {
+      "camera": {
+        "actualPlayerCamera": true,
+        "captured": true,
+        "depth": 26.5839992370605,
+        "exposure": 1.0,
+        "eye": [
+          68.97,
+          -26.55,
+          60.48
+        ],
+        "fov": 59.0,
+        "look": [
+          -0.65,
+          -0.39,
+          -0.652
+        ],
+        "screen": [
+          1920,
+          1080
+        ],
+        "scuba": false,
+        "solar": 1.0,
+        "target": [
+          68.188,
+          -27.02,
+          59.695
+        ],
+        "underwaterEnv": true,
+        "weather": "day"
+      },
+      "peaks": {
+        "off": {
+          "triangles": 340244,
+          "drawCalls": 160,
+          "vramMiB": 2928.21875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        },
+        "on": {
+          "triangles": 340244,
+          "drawCalls": 160,
+          "vramMiB": 2959.96875,
+          "resourceCount": 2253,
+          "nodeCount": 4083
+        }
+      },
+      "delta": {
+        "triangles": 0,
+        "drawCalls": 0,
+        "vramMiB": 31.75,
+        "resourceCount": 0,
+        "nodeCount": 0
+      }
+    }
+  },
+  "interpretation": "RenderTotal peak includes changing actor and shadow-pass phases. The same 89 Wreck meshes use the same topology, instance counts and number of surfaces; 12 existing overrides change shader only. Same actual slotted techniques verified. Up to +5 sampled draw calls, +12 rendered triangles and +31.75 MiB estimated VRAM in visual processes are reported, not assumed all sourced by the patch. Stable residency not attested. No new formal offshore performance, retained unaffected original G34-C."
+}

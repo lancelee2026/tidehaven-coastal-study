@@ -46,6 +46,14 @@ var _spray_mat: ShaderMaterial = null
 var _wreck_a03_root: Node3D = null
 var wreck_exploration: Node3D = null
 var _wreck_prop_mats: Array[ShaderMaterial] = []
+var life_art_01_bound: Dictionary = {}
+
+const LIFE_SURFACE := preload("res://shaders/reef_life_surface.gdshader")
+const WRECK_LIFE_MODELS := {
+	"res://assets/reef/pacific-herring.glb": "herring",
+	"res://assets/reef/sand_star_cc0.glb": "wreck_sand_star",
+	"res://assets/reef/pencil_urchin_cc0.glb": "wreck_pencil_urchin",
+}
 var _boat_hull_mat: ShaderMaterial = null
 var _boat_patched_hull_id := -1
 
@@ -70,7 +78,7 @@ var summary: Dictionary = {
 }
 
 
-func setup(p_world_loader, p_audio_env = null) -> void:
+func setup(p_world_loader, p_audio_env = null, complete_dive_stack := false) -> void:
 	world_loader = p_world_loader
 	audio_env = p_audio_env
 	if world_loader == null:
@@ -91,7 +99,13 @@ func setup(p_world_loader, p_audio_env = null) -> void:
 
 	_setup_slice_a_surf_and_spray()
 	_setup_slice_a_audio()
-	_setup_slice_b_wreck_visuals()
+	var bind_marine_life: bool = complete_dive_stack and is_instance_valid(reef_water) \
+		and is_instance_valid(coast_stream) and is_instance_valid(wreck_interior) \
+		and world_loader.sea_art_a01_enabled and world_loader.sea_art_a02_enabled \
+		and world_loader.ocean_s2b_enabled and not OS.get_cmdline_user_args().has("--no-life-art-01")
+	_setup_slice_b_wreck_visuals(bind_marine_life)
+	if bind_marine_life:
+		_bind_reef_specimens()
 	if world_loader.g34a_wreck_exploration_enabled and wreck_interior != null:
 		wreck_exploration = WreckExploration.new()
 		wreck_exploration.name = "G34AWreckExploration"
@@ -348,7 +362,7 @@ func _make_wreck_optics_mat(albedo: Color, use_vcol: bool, rough: float, metal: 
 	return mat
 
 
-func _setup_slice_b_wreck_visuals() -> void:
+func _setup_slice_b_wreck_visuals(bind_marine_life: bool) -> void:
 	## Upgrades Point Reyes breached aft hold visuals in-place while leaving 100% of G28
 	## colliders, breach clearances (>=2.50 m), clues, Point Reyes scan, and 26 m optics untouched.
 	if wreck_interior == null or not is_instance_valid(wreck_interior):
@@ -578,11 +592,18 @@ func _setup_slice_b_wreck_visuals() -> void:
 	var brass_mat := _make_wreck_optics_mat(Color(0.52, 0.46, 0.28), false, 0.56, 0.45, 0.35)
 	var ceramic_mat := _make_wreck_optics_mat(Color(0.46, 0.48, 0.42), false, 0.72, 0.0, 0.42)
 	var rope_mat := _make_wreck_optics_mat(Color(0.40, 0.38, 0.30), false, 0.96, 0.0, 0.55)
+	var life_materials: Dictionary = {}
+	var fish_roots: Array[Node] = []
+	if bind_marine_life:
+		for fish in wreck_interior._fish_agents:
+			fish_roots.append(fish.node)
 	for child in visual_group.find_children("*", "MeshInstance3D", true, false):
 		var mi := child as MeshInstance3D
 		if mi == null or mi.material_override == null:
 			continue
 		if mi.material_override is StandardMaterial3D:
+			if bind_marine_life and _bind_hold_life(mi, visual_group, fish_roots, life_materials):
+				continue
 			var nm := mi.name.to_lower()
 			var pnm := mi.get_parent().name.to_lower() if mi.get_parent() != null else ""
 			if "rope" in nm:
@@ -599,6 +620,70 @@ func _setup_slice_b_wreck_visuals() -> void:
 	summary["wreckBrokenStrakes"] = strake_count
 	summary["wreckSiltDrifts"] = silt_count
 	summary["wreckPropsOpticsUpgraded"] = prop_upgraded
+
+
+func _bind_hold_life(mesh_node: MeshInstance3D, visuals: Node3D, fish_roots: Array[Node], cache: Dictionary) -> bool:
+	if mesh_node.mesh == null or mesh_node.get_parent().get_parent() != visuals:
+		return false
+	var life_id: String = WRECK_LIFE_MODELS.get(mesh_node.mesh.resource_path.get_slice("::", 0), "")
+	if life_id.is_empty() or (life_id == "herring" and mesh_node.get_parent() not in fish_roots):
+		return false
+	if not cache.has(life_id):
+		var source := mesh_node.material_override as StandardMaterial3D
+		# The herring's authored flank markings are the source of color. The former
+		# G28 tint predates downwelling optics, unlike the star and urchin scan factors.
+		var base := Color.WHITE if life_id == "herring" else source.albedo_color
+		cache[life_id] = _make_life_surface(mesh_node, source, base, 0.0)
+	if cache[life_id] == null:
+		return false
+	mesh_node.material_override = cache[life_id]
+	life_art_01_bound[life_id] = int(life_art_01_bound.get(life_id, 0)) + 1
+	return true
+
+
+func _bind_reef_specimens() -> void:
+	# ReefWater.spawn_mesh duplicates these two recovered scan prototypes.
+	# Their bindings therefore survive normal scene capture, regeneration and remount.
+	var prototypes: Node3D = reef_water.specimens
+	if not is_instance_valid(prototypes):
+		return
+	for species in ["conch", "cucumber"]:
+		var node := prototypes.find_child(species, true, false) as MeshInstance3D
+		if node == null:
+			push_warning("LIFE-ART-01 missing reef scan prototype: " + species)
+			continue
+		var source := node.get_active_material(0) as StandardMaterial3D
+		if source == null:
+			push_warning("LIFE-ART-01 unexpected reef scan binding: " + species)
+			continue
+		var optical := _make_life_surface(node, source, source.albedo_color, 1.0)
+		if optical != null:
+			node.material_override = optical
+			life_art_01_bound[species] = 1
+
+
+func _make_life_surface(node: MeshInstance3D, source: StandardMaterial3D, factor: Color, shallow: float) -> ShaderMaterial:
+	if node.mesh == null or node.mesh.get_surface_count() != 1 or source.albedo_texture == null \
+		or node.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV] == null:
+		push_warning("LIFE-ART-01 texture binding skipped: " + str(node.name))
+		return null
+	var optical := ShaderMaterial.new()
+	optical.shader = LIFE_SURFACE
+	optical.set_shader_parameter("body_color", source.albedo_texture)
+	optical.set_shader_parameter("base_factor", Vector3(factor.r, factor.g, factor.b))
+	if source.normal_enabled and source.normal_texture != null:
+		optical.set_shader_parameter("normal_tex", source.normal_texture)
+		optical.set_shader_parameter("normal_strength", source.normal_scale)
+	optical.set_shader_parameter("roughness_val", source.roughness)
+	optical.set_shader_parameter("metallic_val", source.metallic)
+	optical.set_shader_parameter("specular_val", minf(source.metallic_specular, 0.35))
+	optical.set_shader_parameter("focus_atlas", load(FOCUS_ATLAS_PATH))
+	optical.set_shader_parameter("waterline", reef_water.waterline())
+	optical.set_shader_parameter("solar_weight", _solar)
+	optical.set_shader_parameter("sun_direction", _sun)
+	optical.set_shader_parameter("a01_art_weight", shallow)
+	_wreck_prop_mats.append(optical)
+	return optical
 
 
 func _setup_slice_b_dive_polish() -> void:

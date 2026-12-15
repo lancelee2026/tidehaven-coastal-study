@@ -1,6 +1,6 @@
 # 《海下拾光》产品路线
 
-**2026-12-15 现行阶段。** Lance 批准 ENV-ART-01-R01 私湾陆侧路肩 L2 补正。A 的有界几何和碰撞已有开发自测，原前景折痕及两道路顶面交叠保留，整体 PARTIAL。B/C 继承 L1 成果。G34-C 技术 APPROVED_PARTIAL、R01 独立 L3 PASS_SCOPED 和当前存档 P1 解除保留，原独立 FAIL 保留。猫和海仍是品质优先。产品/生产 HOLD，待外审与人工美术判断。 [R01 交接](../handoff/TE-ENV-ART-01-R01_RESUME.md) · [固定 L1](../handoff/TE-ENV-ART-01_RESUME.md) · [集中规划](../handoff/TE-ENV-ART-00_RESUME.md)
+**2026-12-15 现行阶段。** Lance 批准 ENV-ART-01/R01 技术 APPROVED_PARTIAL，独立 L2 PASS_SCOPED，原 A 美术、常驻内存 PARTIAL，OP-17 OPEN。R02 未批准。LIFE-ART-01 已获批并完成 L2 开发点验，六残舱鲱鱼、残舱底栖和两类旧标本接回原贴图／已有光学，实际美术及独立复核待审。猫与海仍为最高品质优先，长期发行方向以 Steam 国际买断为优先，当前产品和生产 HOLD。保留原 G34-C FAIL、R01 独立通过及当前存档阻断解除。 [海洋材质交接](../handoff/TE-LIFE-ART-01_RESUME.md) · [ENV 技术收口](../handoff/TE-ENV-ART-01-R01_RESUME.md)
 
 [产品纲领](PRODUCT_NORTH_STAR.md)确立第一人称海边独居慢生活。玩家在私人小屋陪猫、看海，按自己的节奏赶海、浮潜、捕捞、航行和体验剧情。经过自然海岸与坡地，玩家可主动到独立小镇交易和拜访居民。场景与资产通过公共生产接口继承能力。
 

@@ -507,7 +507,7 @@ func load_world(world_name: String, with_samples: bool = true, layout_variant: S
 			worlds.sea_art_a03 = worlds.SeaArtA03Script.new()
 			worlds.sea_art_a03.name = "SeaArtA03"
 			worlds.add_child(worlds.sea_art_a03)
-			worlds.sea_art_a03.setup(worlds, audio_env)
+			worlds.sea_art_a03.setup(worlds, audio_env, g34c_enabled)
 		if worlds.g34b_marine_ecology_enabled and world_name == "town" and worlds.reef_water != null and worlds.reef_water.g20_stream != null:
 			worlds.g34b_marine = worlds.G34BMarine.new()
 			worlds.g34b_marine.name = "G34BMarineEcology"

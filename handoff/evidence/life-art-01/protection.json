@@ -1,0 +1,1324 @@
+{
+  "productionSource": "c62fffdeea0519a3cfb441d9c8f7b5912c022b60",
+  "lockedBaseline": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+  "onlyProductionPaths": [
+    "godot/scripts/main.gd",
+    "godot/scripts/sea_art_a03.gd",
+    "godot/shaders/reef_life_surface.gdshader"
+  ],
+  "zeroDiffProtectedPaths": [
+    "godot/assets",
+    "godot/scenes",
+    "godot/project.godot",
+    "godot/scripts/shore_foraging.gd",
+    "godot/scripts/player_controller.gd",
+    "godot/scripts/reef_water.gd",
+    "godot/scripts/world_loader.gd",
+    "godot/scripts/wreck_interior_g28.gd",
+    "godot/scripts/reef_marine_g34b.gd",
+    "godot/scripts/coastal_story.gd",
+    "godot/scripts/coastal_town.gd",
+    "godot/scripts/sea_art_a02.gd",
+    "godot/shaders/reef_optics.gdshaderinc",
+    "godot/shaders/coastal_ocean.gdshader",
+    "docs/story",
+    "web"
+  ],
+  "holdOriginalPathOrderAndGeometryIdentical": true,
+  "holdTwelveMarineSurfaceBindings": [
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/pencil_urchin_cc0/PencilUrchin",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.62, 0.72, 0.74)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/urchin_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.85000002384186",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@873/PencilUrchin",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.62, 0.72, 0.74)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/urchin_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.85000002384186",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@874/PencilUrchin",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.62, 0.72, 0.74)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/urchin_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.85000002384186",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@875/PencilUrchin",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.62, 0.72, 0.74)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/urchin_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.85000002384186",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/sand_star_cc0/SandSeaStar",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.68, 0.78, 0.78)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/star_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.87999999523163",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@876/SandSeaStar",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(0.68, 0.78, 0.78)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/star_albedo_cc0.webp"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.87999999523163",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/pacific-herring/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@877/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@878/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@879/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@880/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "node": "/root/Main/WorldLoader/G28WreckInterior/WreckAftHoldRoot/Visuals/@Node3D@881/PacificHerring",
+      "old": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "<null>",
+            "base_albedo": "(0.42, 0.39, 0.32, 1.0)",
+            "floor_y": "-27.28",
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.0",
+            "roughness_val": "0.92",
+            "silt_amount": "0.5",
+            "solar_weight": "1.0",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "use_vertex_color": "0.0",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/wreck_barnacle_prop_a03.gdshader",
+          "source": ""
+        }
+      ],
+      "new": [
+        {
+          "class": "ShaderMaterial",
+          "name": "",
+          "parameters": {
+            "a01_art_weight": "0.0",
+            "base_factor": "(1.0, 1.0, 1.0)",
+            "body_color": {
+              "class": "CompressedTexture2D",
+              "size": [
+                512,
+                512
+              ],
+              "source": "res://assets/reef/herring-color.jpg"
+            },
+            "focus_atlas": {
+              "class": "CompressedTexture2D",
+              "size": [
+                1024,
+                768
+              ],
+              "source": "res://assets/reef/wave-focus.webp"
+            },
+            "metallic_val": "0.10000000149012",
+            "normal_strength": "<null>",
+            "normal_tex": "<null>",
+            "roughness_val": "0.47999998927116",
+            "solar_weight": "1.0",
+            "specular_val": "0.35",
+            "sun_direction": "(0.495171, 0.594205, 0.633819)",
+            "waterline": "0.034"
+          },
+          "shader": "res://shaders/reef_life_surface.gdshader",
+          "source": ""
+        }
+      ]
+    }
+  ],
+  "holdingPropsAndOtherSurfaceNodesSame": 77,
+  "forageAnchorsAndMeshArrayDimensionsSame": true,
+  "animatedScallopValvePositionToleranceM": 0.002,
+  "affectedExistingSampledRendersByPhase": {
+    "wreck": [
+      "/root/Main/ShoreForaging/reef_canyon_conch_01/conch",
+      "/root/Main/ShoreForaging/reef_canyon_cucumber_01/cucumber",
+      "/root/Main/ShoreForaging/reef_canyon_conch_02/conch",
+      "/root/Main/ShoreForaging/reef_canyon_cucumber_02/cucumber",
+      "/root/Main/ShoreForaging/reef_coast_s2_0_wreck_conch/conch"
+    ],
+    "reef-close": [
+      "/root/Main/ShoreForaging/reef_canyon_conch_01/conch",
+      "/root/Main/ShoreForaging/reef_canyon_cucumber_01/cucumber",
+      "/root/Main/ShoreForaging/reef_canyon_conch_02/conch",
+      "/root/Main/ShoreForaging/reef_canyon_cucumber_02/cucumber",
+      "/root/Main/ShoreForaging/reef_coast_s2_0_wreck_conch/conch"
+    ]
+  },
+  "g34bOuterPreviousBindingsPreserved": true,
+  "knownControls": {
+    "g25": {
+      "offMeshes": 29,
+      "onMeshes": 29,
+      "sameGeometryMaterialInventory": true
+    },
+    "g26": {
+      "offMeshes": 43,
+      "onMeshes": 43,
+      "sameGeometryMaterialInventory": true
+    },
+    "a02": {
+      "offMeshes": 7,
+      "onMeshes": 7,
+      "sameGeometryMaterialInventory": true
+    },
+    "g34a": {
+      "offMeshes": 3,
+      "onMeshes": 3,
+      "sameGeometryMaterialInventory": true
+    },
+    "g34b": {
+      "offMeshes": 7,
+      "onMeshes": 7,
+      "sameGeometryMaterialInventory": true
+    }
+  },
+  "rollback": {
+    "m0": {
+      "herring": [
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      ],
+      "liveStageBindings": {}
+    },
+    "legacy": {
+      "herring": [
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      ],
+      "liveStageBindings": {}
+    },
+    "visual-off": {
+      "herring": [
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader",
+        "res://shaders/wreck_barnacle_prop_a03.gdshader"
+      ],
+      "liveStageBindings": {}
+    }
+  },
+  "nativeReturn": {
+    "after": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 136.676114866665,
+          "flukeM": -0.0292644998671041,
+          "heading": [
+            -0.707521960139275,
+            0.00367605884093791,
+            -0.706681758165359
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.54552522659302,
+          "scale": 0.4,
+          "velocity": [
+            -0.69061279296875,
+            0.00358819961547852,
+            -0.689792633056641
+          ],
+          "visible": true,
+          "xyz": [
+            44.9204025268555,
+            -1.45997881889343,
+            13.375581741333
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 144.923662646665,
+          "flukeM": -0.0200309350817524,
+          "heading": [
+            0.84185486477144,
+            -0.0471945469732216,
+            0.537636634273575
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.70466986656189,
+          "scale": 0.419,
+          "velocity": [
+            0.879287719726562,
+            -0.049293041229248,
+            0.561542510986328
+          ],
+          "visible": true,
+          "xyz": [
+            49.2669372558594,
+            -1.44336259365082,
+            8.59782600402832
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 153.171210426665,
+          "flukeM": 0.048104383749269,
+          "heading": [
+            -0.934122836208779,
+            -0.0884811729873152,
+            -0.34581169009753
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.55019656181335,
+          "scale": 0.438,
+          "velocity": [
+            -1.04095458984375,
+            -0.0986003875732422,
+            -0.385360717773438
+          ],
+          "visible": true,
+          "xyz": [
+            45.6048469543457,
+            -1.39422857761383,
+            14.1052780151367
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 161.418758206665,
+          "flukeM": -0.0166474224820153,
+          "heading": [
+            0.983497833005709,
+            -0.11298351430006,
+            0.141303994462579
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.07564559936523,
+          "scale": 0.457,
+          "velocity": [
+            1.16279602050781,
+            -0.133581161499023,
+            0.167064666748047
+          ],
+          "visible": true,
+          "xyz": [
+            48.0123710632324,
+            -1.32179284095764,
+            8.12948989868164
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 439
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 2
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 3176
+      }
+    },
+    "away": {
+      "actors": {},
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": false,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": false,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": false,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 0,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 28913
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 1
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 2050
+      }
+    },
+    "awayFeet": [
+      8.293,
+      -0.258,
+      9.967
+    ],
+    "before": {
+      "actors": {
+        "butterfly_01": {
+          "cycle": 30.6801392545454,
+          "flukeM": -0.0439862606632816,
+          "heading": [
+            -0.929853767156601,
+            -0.086445240303874,
+            -0.357630178332329
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.10324731826782,
+          "scale": 0.4,
+          "velocity": [
+            -0.922012329101562,
+            -0.0857162475585938,
+            -0.3546142578125
+          ],
+          "visible": true,
+          "xyz": [
+            46.0422592163086,
+            -1.10324728488922,
+            14.0899991989136
+          ]
+        },
+        "butterfly_02": {
+          "cycle": 34.3850023654545,
+          "flukeM": 0.0395725044054493,
+          "heading": [
+            0.964723794158717,
+            -0.103458015332643,
+            -0.24208335788267
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.72187868118286,
+          "scale": 0.419,
+          "velocity": [
+            1.01951599121094,
+            -0.109333992004395,
+            -0.255832672119141
+          ],
+          "visible": true,
+          "xyz": [
+            46.699878692627,
+            -1.17503750324249,
+            8.20553874969482
+          ]
+        },
+        "butterfly_03": {
+          "cycle": 38.0898654763636,
+          "flukeM": -0.0217876821454738,
+          "heading": [
+            -0.645198642391048,
+            0.0239024597930309,
+            0.76364082832859
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -1.31973842144012,
+          "scale": 0.438,
+          "velocity": [
+            -0.705795288085938,
+            0.0261473655700684,
+            0.835361480712891
+          ],
+          "visible": true,
+          "xyz": [
+            49.2148857116699,
+            -1.08442854881287,
+            13.1425819396973
+          ]
+        },
+        "butterfly_04": {
+          "cycle": 41.7947285872727,
+          "flukeM": -0.00471962985113614,
+          "heading": [
+            0.0558574184677533,
+            0.120941288687729,
+            -0.991086860715169
+          ],
+          "kind": "butterfly",
+          "rockFloorLimit": -2.59695449829102,
+          "scale": 0.457,
+          "velocity": [
+            0.0640869140625,
+            0.138759613037109,
+            -1.13710403442383
+          ],
+          "visible": true,
+          "xyz": [
+            44.3753204345703,
+            -1.25278842449188,
+            11.0594444274902
+          ]
+        }
+      },
+      "attached": [
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            49.0,
+            -2.4453706741333,
+            10.0
+          ],
+          "id": "abalone_01",
+          "mounted": true,
+          "normal": [
+            -0.503807604312897,
+            0.295231580734253,
+            -0.811798214912415
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            50.0,
+            -1.81357634067535,
+            12.0
+          ],
+          "id": "abalone_02",
+          "mounted": true,
+          "normal": [
+            0.283972829580307,
+            0.757622480392456,
+            0.587679862976074
+          ]
+        },
+        {
+          "collider": "dropoff_rim_center_Body_0",
+          "contact": [
+            51.0,
+            -1.82434451580048,
+            11.0
+          ],
+          "id": "abalone_03",
+          "mounted": true,
+          "normal": [
+            -0.548214912414551,
+            0.80590832233429,
+            -0.223544880747795
+          ]
+        }
+      ],
+      "cachedMeshes": 2,
+      "liveGroups": 1,
+      "mountUsec": {
+        "outer": 0,
+        "reef": 28913
+      },
+      "mounts": {
+        "outer": 0,
+        "reef": 1
+      },
+      "releases": {
+        "outer": 0,
+        "reef": 0
+      },
+      "updates": {
+        "outer": 0,
+        "reef": 1176
+      }
+    },
+    "conservedSpecimenBinding": {
+      "albedo": "res://assets/reef/benthic-color.webp",
+      "id": "reef_canyon_cucumber_01",
+      "shader": "res://shaders/reef_life_surface.gdshader"
+    },
+    "dived": true,
+    "leftByInput": true,
+    "returnedByInput": true
+  },
+  "envArtR01AllValidProcesses": true,
+  "noNewFullWorktree": true,
+  "registeredWorktreesBeforeAndAfter": 3
+}

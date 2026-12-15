@@ -1,3 +1,13 @@
+# TE-LIFE-ART-01 · 海洋材质 L2 开发交接
+
+**DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE/PRODUCTION_GATE=HOLD**
+
+ENV-ART-01/R01 技术 APPROVED_PARTIAL，原 A 美术／常驻 PARTIAL，OP-17 OPEN。c62fffd 恢复六残舱鲱鱼与六底栖材质，两类旧采集扫描接入现有光学。123 个表面变体可查。原画质四窗达线，残舱 ON 热态进入 fair。原生观察与三种采集、离返回退通过，隔离 F5/F9 有字节和字段证据而复合路线断言仍失败。19 个实际路径和冻结剧本一致。等总控外审及 Lance 美术判断。
+
+[RESUME](TE-LIFE-ART-01_RESUME.md) · [原始证据](evidence/life-art-01/index.json) · [门禁](evidence/life-art-01/gates.json)
+
+---
+
 # TE-ENV-ART-01-R01 · 独立 L2
 
 **QA_STATUS=PASS_SCOPED · ART_SAMPLE_GATE=PARTIAL · RESOURCE_RESIDENCE_GATE=PARTIAL · PRODUCT/PRODUCTION=HOLD**
