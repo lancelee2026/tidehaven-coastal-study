@@ -1,0 +1,43 @@
+{
+  "task": "TE-LIFE-ART-03",
+  "phase": "INDEPENDENT_L2_QA",
+  "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "devLocalHeadSha": "138021a510a48e00c7cdbe65910be0743f2eba55",
+  "devPublicSnapshotSha": "e3b15ecc077a677201f3468a72c9097ed81d8a4f",
+  "parentQaPublicSnapshotSha": "89f61c96396f7a2d465279b16cde277e511ecd5f",
+  "DEV_GATE": "PASS_SCOPED (historical dev record preserved; errata applied in qa0-errata.json)",
+  "QA_LEVEL": "L2",
+  "QA_STATUS": "PARTIAL",
+  "ART_SAMPLE_GATE": "PARTIAL",
+  "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+  "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+  "PRODUCT_GATE": "HOLD",
+  "PRODUCTION_GATE": "HOLD",
+  "WORKSPACE_GATE": "PASS",
+  "LANCE_ART_SIGNOFF": "NOT_RUN",
+  "qaSections": {
+    "QA-0": "PARTIAL (LICENSES.md still lists old 235.87 KiB / 8b677d6b / b195d060 hashes vs actual 260.16 KiB / 36978ab7 / e1ed6d86; CC0 originality verified; controlled metadata remediation deferred to dev; 11/11 failed dev runs present locally)",
+    "QA-A": "PARTIAL (all 206 seagrass, 8 brain, 10 plate, 9 dropoff kelp mounted with verified shaders/uniforms/vertex colors, 0 center-buried/floating, 0 waterline breaches [full 8-corner min 0.978-2.055m], 0 root centers in 4 foraging clearings, TheRLab branching corals protected; P2/ART PARTIAL: 20 coral pairs still have 3D AABB overlap incl. brain_0_vs_plate_1, steep-slope 5-pt perimeter overhang >0.35m, visual polish pending Lance signoff)",
+    "QA-B": "PASS_SCOPED (6/6 rollback branches verified on actual meshes & shader uniforms, native controls 16/16, isolated F5/F9 7/7, two-type lifecycle PASS, real streamed tile unload->remount upgraded +5 tiles [25->30], 19 real save paths unchanged, zero prod diff)",
+    "QA-C": "PARTIAL (4/4 formal 30s windows exit=0, nominal + AC_FULL, groundingQueryDelta=0: meadow ON 59.869 FPS/P95 19.758ms vs OFF 59.968/19.711ms; dropoff ON 59.821/20.686ms vs OFF 59.996/20.907ms; 460-frame periodicity vanished on asymmetric route; fixed-cam ON-OFF delta is -2..0 DC / +4.2k-5.7k tris / +0.08-0.20 MiB VRAM; isolated 90.806ms ON spike root cause, Metal GPU timer NA, and long-term residency remain PARTIAL)"
+  },
+  "matrixMapping": {
+    "LA03-A01": "PASS_SCOPED",
+    "LA03-A02": "PARTIAL (mounted, 0 buried/breach, 0 clearing root intrusion; steep-slope perimeter overhang & visual polish PARTIAL)",
+    "LA03-A03": "PARTIAL (Laminaria & Macrocystis differentiated, 0 buried/breach; steep cliff perimeter & visual polish PARTIAL)",
+    "LA03-A04": "PARTIAL (2m grid seam fixed, 0 buried; 20 coral pairs still have 3D AABB overlap incl. brain_0_vs_plate_1; visual polish PARTIAL)",
+    "LA03-A05": "PARTIAL (4/4 formal 30s windows pass thresholds, fixed-cam DC +0/-2, 460-frame periodicity eliminated on asymmetric route; isolated ON tail spike & GPU timer NA remain PARTIAL)",
+    "LA03-A06": "PASS_SCOPED (native controls 16/16, isolated F5/F9 7/7, two-type lifecycle & +5 streamed tile remount verified)",
+    "LA03-A07": "PASS_SCOPED (6/6 rollback matrix, LA01/LA02/TheRLab/19 real saves protected, zero prod diff)",
+    "LA03-A08": "PARTIAL (LICENSES.md hash errata logged for controlled dev metadata fix; independent L2 QA PARTIAL; Lance art signoff NOT_RUN)"
+  },
+  "inheritedPreserved": {
+    "LIFE-ART-02": "APPROVED_PARTIAL (OP-16 P2 143/9,804 vertical jump spikes retained)",
+    "LIFE-ART-01": "APPROVED_PARTIAL",
+    "OP-12_13_14_15_16_17_25": "OPEN",
+    "RENDER-JITTER-01": "P0_OPEN_INTERMITTENT",
+    "ENG-12": "OPEN (7 Texture RID / 5 ObjectDB exit warnings)",
+    "SEA-01-LIFECYCLE-EQUIV": "OPEN",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0_COMMERCIAL_RELEASE_BLOCKER"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "qaPhase": "QA-0",
+  "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "devPublicSnapshotSha": "e3b15ecc077a677201f3468a72c9097ed81d8a4f",
+  "devLocalHeadSha": "138021a510a48e00c7cdbe65910be0743f2eba55",
+  "licensesMdErrata": {
+    "file": "godot/assets/reef/LICENSES.md",
+    "qaDidNotModifyLockedFile": true,
+    "glbPath": "godot/assets/reef/reef_flora_coral_la03_cc0.glb",
+    "glbRecordedInLicenses": {
+      "kib": 235.87,
+      "sha256": "8b677d6b6fc399510d35dc88c221c0fa7b5ef0cd31727d2eec46abd45960c6c1"
+    },
+    "glbActualLocked": {
+      "bytes": 266408,
+      "kib": 260.16,
+      "sha256": "36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3"
+    },
+    "builderPath": "tools/blender/build_life_art_03_flora_coral.py",
+    "builderRecordedInLicenses": {
+      "sha256": "b195d060f4a5da875c995e29f4eb8a36ca00b0ca4d4f2b698cff23889bf55a14"
+    },
+    "builderActualLocked": {
+      "bytes": 29980,
+      "sha256": "e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6"
+    },
+    "provenanceVerified": "100% project-original procedural CC0-1.0 Blender script with fixed seed and zero external asset/image imports; historical CC-BY-4.0 TheRLab attributions preserved. Controlled LICENSES.md metadata update deferred to authorized dev remediation."
+  },
+  "otherErrata": [
+    "Dev audit JSON reported shader=null on some MultiMesh summaries due to lookup path; independent QA verified actual ShaderMaterial resource paths (res://shaders/reef_foliage.gdshader and res://shaders/reef_brain_coral_a02.gdshader) and active uniforms.",
+    "Dev RESUME claimed waterline clearance 'locked >= 1.50 m'; actual full 8-corner transformed AABB minimum waterline clearance is 0.978 m (brain), 0.993 m (plate), 1.308 m (seagrass mid), and 1.371 m (dropoff kelp) — all safely submerged, zero breach, without a uniform 1.50 m floor.",
+    "Dev RESUME claimed PlateCoralShelves[1] cleared overlap with BrainCoralBoulders[0]; independent 3D AABB overlap check confirmed brain_0_vs_plate_1 still overlaps by [1.030, 0.905, 1.438] m (20 coral pairs overlap ON vs 22 OFF).",
+    "Dev gates.json used 7 keys (LA03-A01..A07) rather than 8 (LA03-A01..A08); QA gates.json maps both explicitly.",
+    "All 11 intermediate/failed dev runs in index.json verified present locally (11/11)."
+  ],
+  "devPerfRecalculation": {
+    "native_meadow_on": {
+      "gameExit": 0,
+      "stop": null,
+      "pid": 56877,
+      "frames": 1824,
+      "durationS": 30.726434,
+      "fps": 59.362567,
+      "p95FloorMs": 19.609,
+      "p95NrMs": 19.651,
+      "p99FloorMs": 21.665,
+      "p99NrMs": 21.689,
+      "maxMs": 130.927,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 429,
+          "ms": 111.642,
+          "tS": 7.134
+        },
+        {
+          "idx0": 889,
+          "ms": 130.927,
+          "tS": 14.894
+        },
+        {
+          "idx0": 1349,
+          "ms": 53.638,
+          "tS": 22.677
+        },
+        {
+          "idx0": 1809,
+          "ms": 119.418,
+          "tS": 30.377
+        }
+      ]
+    },
+    "native_meadow_off": {
+      "gameExit": 0,
+      "stop": null,
+      "pid": 57096,
+      "frames": 1844,
+      "durationS": 30.785414,
+      "fps": 59.898496,
+      "p95FloorMs": 19.841,
+      "p95NrMs": 19.841,
+      "p99FloorMs": 21.487,
+      "p99NrMs": 21.509,
+      "maxMs": 48.357,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 429,
+          "ms": 48.357,
+          "tS": 7.136
+        },
+        {
+          "idx0": 1809,
+          "ms": 43.493,
+          "tS": 30.185
+        }
+      ]
+    },
+    "native_dropoff_on": {
+      "gameExit": 0,
+      "stop": null,
+      "pid": 57367,
+      "frames": 1827,
+      "durationS": 30.61116,
+      "fps": 59.684115,
+      "p95FloorMs": 21.094,
+      "p95NrMs": 21.112,
+      "p99FloorMs": 22.541,
+      "p99NrMs": 22.579,
+      "maxMs": 33.891,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 499,
+          "ms": 33.891,
+          "tS": 8.361
+        }
+      ]
+    },
+    "native_dropoff_off": {
+      "gameExit": 0,
+      "stop": null,
+      "pid": 57548,
+      "frames": 1845,
+      "durationS": 30.822581,
+      "fps": 59.858712,
+      "p95FloorMs": 20.923,
+      "p95NrMs": 20.932,
+      "p99FloorMs": 22.797,
+      "p99NrMs": 22.805,
+      "maxMs": 32.906,
+      "spikesGt33_333ms": []
+    }
+  },
+  "devIntermediateFailedRunsLocalCheck": [
+    {
+      "dir": "/tmp/te-life-art-03-f0.jbm07igA",
+      "classification": "FAILED_RUNNER_PARSE",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-on.3SlJCvcp",
+      "classification": "FAILED_IMPORT_SIDE_EFFECT",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-on.jGzUCDDL",
+      "classification": "INTERMEDIATE_SHADER_BUG",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-v2.abRqahmD",
+      "classification": "FAILED_UNCOMMITTED_SOURCE",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-f1-v2.Hc1eGjh4",
+      "classification": "INTERMEDIATE_VISUAL_POLISH",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_la01.G0E19N8Q",
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_la02.QIUxL7Ba",
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-no_a02.K8BVgcO4",
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-flag-legacy.CGH0tx4E",
+      "classification": "DISCARDED_SHELL_SPLIT",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-native-meadow-on.2LPU4Seu",
+      "classification": "INTERMEDIATE_LIFECYCLE_THRESHOLD",
+      "existsLocally": true
+    },
+    {
+      "dir": "/tmp/te-life-art-03-native-dropoff-on.DlR5NDjU",
+      "classification": "INTERMEDIATE_ROUTE_COLLISION",
+      "existsLocally": true
+    }
+  ]
+}

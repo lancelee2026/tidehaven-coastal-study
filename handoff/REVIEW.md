@@ -1,3 +1,15 @@
+# TE-LIFE-ART-03 · 独立 L2 定向 QA
+
+**QA_LEVEL=L2 · QA_STATUS=PARTIAL · ART_SAMPLE_GATE=PARTIAL · RESOURCE_RESIDENCE_GATE=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-16 · 零生产源码/资产/生成器/着色器/`LICENSES.md`/冻结剧本改动验证锁定源码 `473df3822a494d2b8b3e25f64319b7d0c3b7fdf2`（开发公开快照 `e3b15ecc`）。QA-0 核实 `LICENSES.md` 仍记旧哈希（`235.87 KiB / 8b677d6b / b195d060` vs 实际 `260.16 KiB / 36978ab7 / e1ed6d86`），生成器确属 100% 原创 CC0-1.0 无外部导入，勘误留待开发方受控补正；11 项开发失败/中间样本本地全在。
+
+QA-A 独立实测 PARTIAL：206 海草、8 脑、10 盘、9 巨藻真实 shader/uniform/顶点色与 TheRLab 枝珊瑚保护核验通过，中心掩埋/悬空与全 8 角包络出水均 0（最小水线净空 `0.978–2.055 m`），4 采摘留白根中心侵入 0；新记非阻断 P2/ART 留项为 20 对珊瑚仍有 3D AABB 重叠（含 `brain_0_vs_plate_1`）、陡坡 5 点边缘高差 `>0.35 m` 及近景视觉待 Lance 签收。QA-B PASS_SCOPED：6 组回退矩阵（实际网格+uniform）、16/16 原生控制、7/7 隔离 `F5/F9`、两类离返、真实流式分块卸载重挂（`streamedTilesUpgraded 25→30`）及 19 真实档指纹全通。QA-C PARTIAL：四窗独立非对称路线全 `exit=0 / nominal / AC_FULL / groundingQueryDelta=0` 过线（浅礁 ON `59.869 / P95 19.758 ms` vs OFF `59.968 / 19.711`；断崖 ON `59.821 / 20.686` vs OFF `59.996 / 20.907`）；证实开发 460 帧长帧与固定 3 航腿 `x≈39.0` 折返强相关，独立非对称路线上周期消失（保留 ON 单次 `90.806 ms` 偶发尖峰未完全隔离）；3 固定机位 ON−OFF 实测 `DC -2..+0 / Tris +4.2k..5.7k / VRAM +0.08..0.20 MiB`。建议技术 PARTIAL 收口，等待研发总控最终外审与 Lance 审批。
+
+[独立报告](evidence/life-art-03/qa/REVIEW.md) · [独立门禁](evidence/life-art-03/qa/gates.json) · [QA-0 勘误](evidence/life-art-03/qa/qa0-errata.json) · [独立索引](evidence/life-art-03/qa/index.json) · [RESUME](TE-LIFE-ART-03_RESUME.md#5-独立-l2-定向-qa-复验与-qa-0-勘误2026-12-16--零生产改动验证-473df382)
+
+---
+
 # TE-LIFE-ART-03 · 海底植物与珊瑚品质生产 L2 开发交接
 
 **DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**

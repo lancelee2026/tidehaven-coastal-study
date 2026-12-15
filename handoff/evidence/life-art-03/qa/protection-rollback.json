@@ -1,0 +1,203 @@
+{
+  "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "godotDiffVsLockedSha": "ZERO_DIFF",
+  "worktreeCount": 3,
+  "newFullWorktrees": 0,
+  "realSave19PathsUnchangedVsDevBefore": true,
+  "realSaveFingerprintsAfterQa": {
+    "primaryAndBackup": {
+      "tidehaven_save_v2.json": {
+        "type": "file",
+        "bytes": 5273,
+        "sha256": "2ee30d2dcfef6fd9bedca6d0e3f8fd20133771f1485a4c4bd385f69ca967e78a"
+      },
+      "tidehaven_save_v2.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g31_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g31_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g32_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g32_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33b_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33b_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      }
+    },
+    "auxiliary": {
+      "tidehaven_g34c_candidate_save.json.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.bak.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-previous": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-previous.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction/intent": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction/backup": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      }
+    }
+  },
+  "nativeMeadowOnChecks": {
+    "aboveWaterHideRestore": true,
+    "activeRoute": true,
+    "frameBudget": true,
+    "nativeAbalone": true,
+    "nativeConch": true,
+    "nativeDepartureReturn": true,
+    "nativeDive": true,
+    "nativeIsolatedF5F9": true,
+    "nativeJournal": true,
+    "nativeN": true,
+    "nativeSurface": true,
+    "nativeY": true,
+    "nominalAtEntry": true,
+    "observedButterfly": true,
+    "reefReady": true
+  },
+  "isolatedF5F9Checks": {
+    "bytesStable": true,
+    "payloadOk": true,
+    "rotationOk": true,
+    "schemaOk": true,
+    "secondF9Ok": true,
+    "surfaceMoveOk": true,
+    "surfaceOk": true
+  },
+  "twoTypeLifecycle": {},
+  "rollbackMatrixActualBindings": {
+    "no_la01": {
+      "g34cEnabled": true,
+      "seaArtA02Mounted": true,
+      "la01BindingsCount": 0,
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "seagrassMesh": "reef_flora_coral_la03_cc0_LA03_Seagrass_Core",
+      "seagrassFloraMode": 1.0,
+      "brainCoralMesh": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeB",
+      "brainCoralMode": 1.0
+    },
+    "no_la02": {
+      "g34cEnabled": true,
+      "seaArtA02Mounted": true,
+      "la01BindingsCount": 5,
+      "la02Enabled": false,
+      "la03Enabled": true,
+      "seagrassMesh": "reef_flora_coral_la03_cc0_LA03_Seagrass_Core",
+      "seagrassFloraMode": 1.0,
+      "brainCoralMesh": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeB",
+      "brainCoralMode": 1.0
+    },
+    "no_a02": {
+      "g34cEnabled": false,
+      "seaArtA02Mounted": false,
+      "la01BindingsCount": 0,
+      "la02Enabled": false,
+      "la03Enabled": false,
+      "seagrassMesh": null,
+      "seagrassFloraMode": null,
+      "brainCoralMesh": null,
+      "brainCoralMode": null
+    },
+    "no_flora": {
+      "g34cEnabled": true,
+      "seaArtA02Mounted": true,
+      "la01BindingsCount": 5,
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "seagrassMesh": "reef_assets_a02_cc0_Seagrass_CoreTall",
+      "seagrassFloraMode": 0.0,
+      "brainCoralMesh": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeB",
+      "brainCoralMode": 1.0
+    },
+    "no_coral": {
+      "g34cEnabled": true,
+      "seaArtA02Mounted": true,
+      "la01BindingsCount": 5,
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "seagrassMesh": "reef_flora_coral_la03_cc0_LA03_Seagrass_Core",
+      "seagrassFloraMode": 1.0,
+      "brainCoralMesh": "reef_assets_a02_cc0_BrainCoral_DomeB",
+      "brainCoralMode": 0.0
+    },
+    "legacy": {
+      "g34cEnabled": false,
+      "seaArtA02Mounted": true,
+      "la01BindingsCount": 0,
+      "la02Enabled": false,
+      "la03Enabled": false,
+      "seagrassMesh": "reef_assets_a02_cc0_Seagrass_CoreTall",
+      "seagrassFloraMode": 0.0,
+      "brainCoralMesh": "reef_assets_a02_cc0_BrainCoral_DomeB",
+      "brainCoralMode": 0.0
+    }
+  }
+}

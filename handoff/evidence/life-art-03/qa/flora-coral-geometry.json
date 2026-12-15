@@ -1,0 +1,1940 @@
+{
+  "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "bindingsOn": {
+    "a02MultiMeshes": {
+      "A02BrainCoralBoulders": {
+        "castShadow": 1,
+        "count": 8,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 1.0,
+          "plate_mode": false,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.705,
+            -0.144,
+            -0.644
+          ],
+          "aabbSize": [
+            1.431,
+            0.587,
+            1.255
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeB",
+          "surfaces": 1,
+          "tris": 1280
+        },
+        "name": "A02BrainCoralBoulders",
+        "present": true,
+        "visible": true
+      },
+      "A02PlateCoralShelves": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 1.0,
+          "plate_mode": true,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.598,
+            -0.01,
+            -0.473
+          ],
+          "aabbSize": [
+            1.145,
+            0.356,
+            1.002
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_PlateCoral_Shelf",
+          "surfaces": 1,
+          "tris": 1152
+        },
+        "name": "A02PlateCoralShelves",
+        "present": true,
+        "visible": true
+      },
+      "A02ReefRubbleFans": {
+        "castShadow": 0,
+        "count": 46,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_substrate.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -1.023,
+            -0.969,
+            -0.947
+          ],
+          "aabbSize": [
+            1.965,
+            1.919,
+            1.884
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "",
+          "surfaces": 1,
+          "tris": 720
+        },
+        "name": "A02ReefRubbleFans",
+        "present": true,
+        "visible": true
+      },
+      "A02ReefStratifiedLedges": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_substrate.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -1.544,
+            -0.243,
+            -1.211
+          ],
+          "aabbSize": [
+            3.096,
+            0.798,
+            2.295
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_ReefStratified_Ledge",
+          "surfaces": 1,
+          "tris": 320
+        },
+        "name": "A02ReefStratifiedLedges",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassCore": {
+        "castShadow": 0,
+        "count": 72,
+        "customAabbPos": [
+          24.0,
+          -8.0,
+          -2.0
+        ],
+        "customAabbSize": [
+          32.0,
+          9.0,
+          26.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 1.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.41,
+            -0.045,
+            -0.468
+          ],
+          "aabbSize": [
+            1.105,
+            0.662,
+            0.667
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Core",
+          "surfaces": 1,
+          "tris": 560
+        },
+        "name": "A02SeagrassCore",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassEdge": {
+        "castShadow": 0,
+        "count": 56,
+        "customAabbPos": [
+          24.0,
+          -8.0,
+          -2.0
+        ],
+        "customAabbSize": [
+          32.0,
+          9.0,
+          26.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 1.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.083,
+            -0.045,
+            -0.168
+          ],
+          "aabbSize": [
+            0.295,
+            0.253,
+            0.267
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Edge",
+          "surfaces": 1,
+          "tris": 248
+        },
+        "name": "A02SeagrassEdge",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassMid": {
+        "castShadow": 0,
+        "count": 78,
+        "customAabbPos": [
+          24.0,
+          -8.0,
+          -2.0
+        ],
+        "customAabbSize": [
+          32.0,
+          9.0,
+          26.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 1.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.156,
+            -0.045,
+            -0.261
+          ],
+          "aabbSize": [
+            0.57,
+            0.499,
+            0.551
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Seagrass_Mid",
+          "surfaces": 1,
+          "tris": 408
+        },
+        "name": "A02SeagrassMid",
+        "present": true,
+        "visible": true
+      }
+    },
+    "a02Summary": {
+      "brainCoralsUpgraded": 35,
+      "coastCobbleClusters": 11,
+      "coastDriftwood": 2,
+      "coastFloraClusters": 100,
+      "coastFloraGrounded": 80,
+      "coastRockColliders": 13,
+      "coastRocksPlaced": 13,
+      "la03BrainsGrounded": 8,
+      "la03CoralEnabled": true,
+      "la03DropoffKelpGrounded": 1,
+      "la03Enabled": true,
+      "la03FloraEnabled": true,
+      "la03GroundingQueries": 422,
+      "la03PlatesGrounded": 10,
+      "la03ReefGrounded": true,
+      "la03SeagrassUnburied": 48,
+      "legacyBanksReseated": 0,
+      "legacyEcologyReseated": 40,
+      "plateCoralShelves": 10,
+      "reefMicroLedges": 10,
+      "reefRubbleCobbles": 46,
+      "rockColliderProbes": [
+        {
+          "halfExtents": [
+            1.22252655029297,
+            0.241426452994347,
+            0.832643866539001
+          ],
+          "id": "berm_anchor_n1",
+          "pos": [
+            3.90000009536743,
+            0.515426158905029,
+            2.20000004768372
+          ]
+        },
+        {
+          "halfExtents": [
+            0.787647008895874,
+            0.254431694746017,
+            0.53932124376297
+          ],
+          "id": "berm_anchor_n2",
+          "pos": [
+            4.90000009536743,
+            0.531927466392517,
+            0.899999976158142
+          ]
+        },
+        {
+          "halfExtents": [
+            0.459644198417664,
+            0.216421872377396,
+            0.409937918186188
+          ],
+          "id": "berm_anchor_n3",
+          "pos": [
+            5.80000019073486,
+            0.596162378787994,
+            -0.400000005960464
+          ]
+        },
+        {
+          "halfExtents": [
+            0.718148708343506,
+            0.210564151406288,
+            0.469731420278549
+          ],
+          "id": "berm_anchor_mid",
+          "pos": [
+            2.90000009536743,
+            0.343345999717712,
+            4.90000009536743
+          ]
+        },
+        {
+          "halfExtents": [
+            1.66979229450226,
+            0.342020779848099,
+            1.10269057750702
+          ],
+          "id": "north_head_main",
+          "pos": [
+            11.3999996185303,
+            -0.314971923828125,
+            -4.09999990463257
+          ]
+        },
+        {
+          "halfExtents": [
+            0.996141850948334,
+            0.342166751623154,
+            0.695898294448853
+          ],
+          "id": "north_head_step",
+          "pos": [
+            12.6000003814697,
+            -0.333014249801636,
+            -4.80000019073486
+          ]
+        },
+        {
+          "halfExtents": [
+            0.501430034637451,
+            0.230849996209145,
+            0.450931698083878
+          ],
+          "id": "north_head_toe",
+          "pos": [
+            10.3999996185303,
+            -0.120677083730698,
+            -3.09999990463257
+          ]
+        },
+        {
+          "halfExtents": [
+            1.46106827259064,
+            0.281664192676544,
+            0.990171074867249
+          ],
+          "id": "north_bluff_ledge",
+          "pos": [
+            7.59999990463257,
+            0.528344392776489,
+            -3.5
+          ]
+        },
+        {
+          "halfExtents": [
+            0.833979249000549,
+            0.271978706121445,
+            0.556718647480011
+          ],
+          "id": "north_bluff_cap",
+          "pos": [
+            6.5,
+            0.757651209831238,
+            -2.5
+          ]
+        },
+        {
+          "halfExtents": [
+            1.55052149295807,
+            0.295076787471771,
+            1.03517889976501
+          ],
+          "id": "south_cove_main",
+          "pos": [
+            5.80000019073486,
+            -0.296084582805634,
+            13.8000001907349
+          ]
+        },
+        {
+          "halfExtents": [
+            0.857145309448242,
+            0.280752211809158,
+            0.591513574123383
+          ],
+          "id": "south_cove_side",
+          "pos": [
+            6.90000009536743,
+            -0.280305743217468,
+            14.6000003814697
+          ]
+        },
+        {
+          "halfExtents": [
+            0.480537086725235,
+            0.216421872377396,
+            0.430434823036194
+          ],
+          "id": "south_cove_toe",
+          "pos": [
+            4.69999980926514,
+            0.0622677095234394,
+            14.8000001907349
+          ]
+        },
+        {
+          "halfExtents": [
+            0.67181658744812,
+            0.201790660619736,
+            0.452333927154541
+          ],
+          "id": "south_shore_boulder",
+          "pos": [
+            7.80000019073486,
+            -0.341289609670639,
+            12.8999996185303
+          ]
+        }
+      ],
+      "seagrassMeadowTufts": 206,
+      "streamedTilesUpgraded": 25
+    },
+    "g26MultiMeshes": {
+      "G26Corals/BranchingCorals": {
+        "castShadow": 1,
+        "count": 12,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_coral_g26.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef-canyon-ecology_branching",
+          "surfaces": 1,
+          "tris": 10499
+        },
+        "name": "BranchingCorals",
+        "present": true,
+        "visible": true
+      },
+      "G26Corals/MassiveCorals": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 1.0,
+          "plate_mode": false,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.619,
+            -0.163,
+            -0.551
+          ],
+          "aabbSize": [
+            1.248,
+            0.721,
+            1.103
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_BrainCoral_DomeA",
+          "surfaces": 1,
+          "tris": 1280
+        },
+        "name": "MassiveCorals",
+        "present": true,
+        "visible": true
+      },
+      "G26Flora/DropoffKelp": {
+        "castShadow": 0,
+        "count": 9,
+        "customAabbPos": [
+          46.0,
+          -14.0,
+          -2.0
+        ],
+        "customAabbSize": [
+          14.0,
+          15.0,
+          26.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 4.75,
+          "broad_frond": true,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 1.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.801,
+            -0.11,
+            -1.138
+          ],
+          "aabbSize": [
+            2.297,
+            4.711,
+            2.539
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_flora_coral_la03_cc0_LA03_Kelp_GiantDropoff",
+          "surfaces": 1,
+          "tris": 2088
+        },
+        "name": "DropoffKelp",
+        "present": true,
+        "visible": true
+      }
+    },
+    "g34cEnabled": true,
+    "legacyEcologyKelpCount": 0,
+    "lifeArt01Bound": {
+      "conch": 1,
+      "cucumber": 1,
+      "herring": 6,
+      "wreck_pencil_urchin": 4,
+      "wreck_sand_star": 2
+    },
+    "lifeArt02Enabled": true,
+    "lifeArt03Enabled": true,
+    "seaArtA02Mounted": true,
+    "streamTilesWithFlora": 0
+  },
+  "bindingsOff": {
+    "a02MultiMeshes": {
+      "A02BrainCoralBoulders": {
+        "castShadow": 1,
+        "count": 8,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 0.0,
+          "plate_mode": false,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.757,
+            -0.1,
+            -0.704
+          ],
+          "aabbSize": [
+            1.467,
+            0.549,
+            1.344
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeB",
+          "surfaces": 1,
+          "tris": 1280
+        },
+        "name": "A02BrainCoralBoulders",
+        "present": true,
+        "visible": true
+      },
+      "A02PlateCoralShelves": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 0.0,
+          "plate_mode": true,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.605,
+            0.024,
+            -0.537
+          ],
+          "aabbSize": [
+            1.21,
+            0.363,
+            1.1
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_PlateCoral_Shelf",
+          "surfaces": 1,
+          "tris": 960
+        },
+        "name": "A02PlateCoralShelves",
+        "present": true,
+        "visible": true
+      },
+      "A02ReefRubbleFans": {
+        "castShadow": 0,
+        "count": 46,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_substrate.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -1.023,
+            -0.969,
+            -0.947
+          ],
+          "aabbSize": [
+            1.965,
+            1.919,
+            1.884
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "",
+          "surfaces": 1,
+          "tris": 720
+        },
+        "name": "A02ReefRubbleFans",
+        "present": true,
+        "visible": true
+      },
+      "A02ReefStratifiedLedges": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_substrate.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -1.544,
+            -0.243,
+            -1.211
+          ],
+          "aabbSize": [
+            3.096,
+            0.798,
+            2.295
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_ReefStratified_Ledge",
+          "surfaces": 1,
+          "tris": 320
+        },
+        "name": "A02ReefStratifiedLedges",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassCore": {
+        "castShadow": 0,
+        "count": 72,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 0.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.358,
+            -0.05,
+            -0.541
+          ],
+          "aabbSize": [
+            0.8,
+            0.758,
+            1.038
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_CoreTall",
+          "surfaces": 1,
+          "tris": 472
+        },
+        "name": "A02SeagrassCore",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassEdge": {
+        "castShadow": 0,
+        "count": 56,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 0.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.259,
+            -0.05,
+            -0.262
+          ],
+          "aabbSize": [
+            0.534,
+            0.392,
+            0.479
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_EdgeShoots",
+          "surfaces": 1,
+          "tris": 204
+        },
+        "name": "A02SeagrassEdge",
+        "present": true,
+        "visible": true
+      },
+      "A02SeagrassMid": {
+        "castShadow": 0,
+        "count": 78,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 0.72,
+          "broad_frond": false,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 0.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.296,
+            -0.05,
+            -0.317
+          ],
+          "aabbSize": [
+            0.708,
+            0.574,
+            0.729
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_Seagrass_MidCluster",
+          "surfaces": 1,
+          "tris": 336
+        },
+        "name": "A02SeagrassMid",
+        "present": true,
+        "visible": true
+      }
+    },
+    "a02Summary": {
+      "brainCoralsUpgraded": 35,
+      "coastCobbleClusters": 11,
+      "coastDriftwood": 2,
+      "coastFloraClusters": 100,
+      "coastFloraGrounded": 80,
+      "coastRockColliders": 13,
+      "coastRocksPlaced": 13,
+      "la03BrainsGrounded": 0,
+      "la03CoralEnabled": false,
+      "la03DropoffKelpGrounded": 0,
+      "la03Enabled": false,
+      "la03FloraEnabled": false,
+      "la03GroundingQueries": 0,
+      "la03PlatesGrounded": 0,
+      "la03ReefGrounded": false,
+      "la03SeagrassUnburied": 0,
+      "legacyBanksReseated": 0,
+      "legacyEcologyReseated": 40,
+      "plateCoralShelves": 10,
+      "reefMicroLedges": 10,
+      "reefRubbleCobbles": 46,
+      "rockColliderProbes": [
+        {
+          "halfExtents": [
+            1.22252655029297,
+            0.241426452994347,
+            0.832643866539001
+          ],
+          "id": "berm_anchor_n1",
+          "pos": [
+            3.90000009536743,
+            0.515426158905029,
+            2.20000004768372
+          ]
+        },
+        {
+          "halfExtents": [
+            0.787647008895874,
+            0.254431694746017,
+            0.53932124376297
+          ],
+          "id": "berm_anchor_n2",
+          "pos": [
+            4.90000009536743,
+            0.531927466392517,
+            0.899999976158142
+          ]
+        },
+        {
+          "halfExtents": [
+            0.459644198417664,
+            0.216421872377396,
+            0.409937918186188
+          ],
+          "id": "berm_anchor_n3",
+          "pos": [
+            5.80000019073486,
+            0.596162378787994,
+            -0.400000005960464
+          ]
+        },
+        {
+          "halfExtents": [
+            0.718148708343506,
+            0.210564151406288,
+            0.469731420278549
+          ],
+          "id": "berm_anchor_mid",
+          "pos": [
+            2.90000009536743,
+            0.343345999717712,
+            4.90000009536743
+          ]
+        },
+        {
+          "halfExtents": [
+            1.66979229450226,
+            0.342020779848099,
+            1.10269057750702
+          ],
+          "id": "north_head_main",
+          "pos": [
+            11.3999996185303,
+            -0.314971923828125,
+            -4.09999990463257
+          ]
+        },
+        {
+          "halfExtents": [
+            0.996141850948334,
+            0.342166751623154,
+            0.695898294448853
+          ],
+          "id": "north_head_step",
+          "pos": [
+            12.6000003814697,
+            -0.333014249801636,
+            -4.80000019073486
+          ]
+        },
+        {
+          "halfExtents": [
+            0.501430034637451,
+            0.230849996209145,
+            0.450931698083878
+          ],
+          "id": "north_head_toe",
+          "pos": [
+            10.3999996185303,
+            -0.120677083730698,
+            -3.09999990463257
+          ]
+        },
+        {
+          "halfExtents": [
+            1.46106827259064,
+            0.281664192676544,
+            0.990171074867249
+          ],
+          "id": "north_bluff_ledge",
+          "pos": [
+            7.59999990463257,
+            0.528344392776489,
+            -3.5
+          ]
+        },
+        {
+          "halfExtents": [
+            0.833979249000549,
+            0.271978706121445,
+            0.556718647480011
+          ],
+          "id": "north_bluff_cap",
+          "pos": [
+            6.5,
+            0.757651209831238,
+            -2.5
+          ]
+        },
+        {
+          "halfExtents": [
+            1.55052149295807,
+            0.295076787471771,
+            1.03517889976501
+          ],
+          "id": "south_cove_main",
+          "pos": [
+            5.80000019073486,
+            -0.296084582805634,
+            13.8000001907349
+          ]
+        },
+        {
+          "halfExtents": [
+            0.857145309448242,
+            0.280752211809158,
+            0.591513574123383
+          ],
+          "id": "south_cove_side",
+          "pos": [
+            6.90000009536743,
+            -0.280305743217468,
+            14.6000003814697
+          ]
+        },
+        {
+          "halfExtents": [
+            0.480537086725235,
+            0.216421872377396,
+            0.430434823036194
+          ],
+          "id": "south_cove_toe",
+          "pos": [
+            4.69999980926514,
+            0.0622677095234394,
+            14.8000001907349
+          ]
+        },
+        {
+          "halfExtents": [
+            0.67181658744812,
+            0.201790660619736,
+            0.452333927154541
+          ],
+          "id": "south_shore_boulder",
+          "pos": [
+            7.80000019073486,
+            -0.341289609670639,
+            12.8999996185303
+          ]
+        }
+      ],
+      "seagrassMeadowTufts": 206,
+      "streamedTilesUpgraded": 24
+    },
+    "g26MultiMeshes": {
+      "G26Corals/BranchingCorals": {
+        "castShadow": 1,
+        "count": 12,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "shader": "res://shaders/reef_coral_g26.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.586,
+            0.0,
+            -0.294
+          ],
+          "aabbSize": [
+            1.176,
+            0.708,
+            0.588
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef-canyon-ecology_branching",
+          "surfaces": 1,
+          "tris": 10499
+        },
+        "name": "BranchingCorals",
+        "present": true,
+        "visible": true
+      },
+      "G26Corals/MassiveCorals": {
+        "castShadow": 1,
+        "count": 10,
+        "customAabbPos": [
+          24.0,
+          -10.0,
+          -4.0
+        ],
+        "customAabbSize": [
+          36.0,
+          12.0,
+          30.0
+        ],
+        "material": {
+          "class": "ShaderMaterial",
+          "la03_coral_mode": 0.0,
+          "plate_mode": false,
+          "shader": "res://shaders/reef_brain_coral_a02.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.645,
+            -0.116,
+            -0.567
+          ],
+          "aabbSize": [
+            1.275,
+            0.729,
+            1.142
+          ],
+          "hasVertexColors": false,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_BrainCoral_DomeA",
+          "surfaces": 1,
+          "tris": 1280
+        },
+        "name": "MassiveCorals",
+        "present": true,
+        "visible": true
+      },
+      "G26Flora/DropoffKelp": {
+        "castShadow": 0,
+        "count": 9,
+        "customAabbPos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "customAabbSize": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "material": {
+          "a02_meadow_mode": 1.0,
+          "blade_height": 1.85,
+          "broad_frond": true,
+          "class": "ShaderMaterial",
+          "la03_flora_mode": 0.0,
+          "shader": "res://shaders/reef_foliage.gdshader"
+        },
+        "mesh": {
+          "aabbPos": [
+            -0.2,
+            -0.06,
+            -0.817
+          ],
+          "aabbSize": [
+            1.068,
+            1.985,
+            1.6
+          ],
+          "hasVertexColors": true,
+          "present": true,
+          "resourceName": "reef_assets_a02_cc0_Kelp_OceanFrond",
+          "surfaces": 1,
+          "tris": 276
+        },
+        "name": "DropoffKelp",
+        "present": true,
+        "visible": true
+      }
+    },
+    "g34cEnabled": true,
+    "legacyEcologyKelpCount": 0,
+    "lifeArt01Bound": {
+      "conch": 1,
+      "cucumber": 1,
+      "herring": 6,
+      "wreck_pencil_urchin": 4,
+      "wreck_sand_star": 2
+    },
+    "lifeArt02Enabled": true,
+    "lifeArt03Enabled": false,
+    "seaArtA02Mounted": true,
+    "streamTilesWithFlora": 0
+  },
+  "geometryOn": {
+    "foragingClearings": [
+      {
+        "centerXZ": [
+          33.4000015258789,
+          13.6000003814697
+        ],
+        "idx": 0,
+        "minTuftDistM": 2.112,
+        "outerSwayInsideRadiusPlus035m": 3,
+        "radiusM": 2.0,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          41.2000007629395,
+          4.40000009536743
+        ],
+        "idx": 1,
+        "minTuftDistM": 1.836,
+        "outerSwayInsideRadiusPlus035m": 1,
+        "radiusM": 1.79999995231628,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          47.4000015258789,
+          13.3999996185303
+        ],
+        "idx": 2,
+        "minTuftDistM": 2.097,
+        "outerSwayInsideRadiusPlus035m": 1,
+        "radiusM": 2.0,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          40.2000007629395,
+          10.3999996185303
+        ],
+        "idx": 3,
+        "minTuftDistM": 2.205,
+        "outerSwayInsideRadiusPlus035m": 6,
+        "radiusM": 2.20000004768372,
+        "rootCentersInside": 0
+      }
+    ],
+    "coralAabbOverlapCount": 20,
+    "coralAabbOverlaps": [
+      {
+        "overlapSize": [
+          1.03,
+          0.905,
+          1.438
+        ],
+        "pair": "brain_0_vs_plate_1"
+      },
+      {
+        "overlapSize": [
+          0.133,
+          0.416,
+          0.582
+        ],
+        "pair": "brain_0_vs_plate_2"
+      },
+      {
+        "overlapSize": [
+          0.909,
+          0.416,
+          1.027
+        ],
+        "pair": "brain_1_vs_plate_2"
+      },
+      {
+        "overlapSize": [
+          0.792,
+          0.783,
+          0.968
+        ],
+        "pair": "brain_2_vs_plate_1"
+      },
+      {
+        "overlapSize": [
+          0.293,
+          0.56,
+          0.932
+        ],
+        "pair": "brain_3_vs_plate_3"
+      },
+      {
+        "overlapSize": [
+          1.425,
+          0.222,
+          1.383
+        ],
+        "pair": "brain_4_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          0.269,
+          0.462,
+          0.684
+        ],
+        "pair": "brain_4_vs_plate_5"
+      },
+      {
+        "overlapSize": [
+          1.19,
+          0.544,
+          0.177
+        ],
+        "pair": "brain_4_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          1.137,
+          0.215,
+          0.239
+        ],
+        "pair": "brain_5_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          0.963,
+          0.455,
+          1.328
+        ],
+        "pair": "brain_5_vs_plate_5"
+      },
+      {
+        "overlapSize": [
+          0.218,
+          0.414,
+          1.288
+        ],
+        "pair": "brain_5_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          0.711,
+          0.047,
+          0.562
+        ],
+        "pair": "brain_6_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          1.292,
+          0.77,
+          0.922
+        ],
+        "pair": "brain_6_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          1.201,
+          0.54,
+          0.276
+        ],
+        "pair": "brain_7_vs_plate_8"
+      },
+      {
+        "overlapSize": [
+          0.848,
+          0.496,
+          1.184
+        ],
+        "pair": "brain_0_vs_brain_1"
+      },
+      {
+        "overlapSize": [
+          0.342,
+          0.726,
+          1.431
+        ],
+        "pair": "brain_0_vs_brain_2"
+      },
+      {
+        "overlapSize": [
+          0.74,
+          0.577,
+          0.423
+        ],
+        "pair": "brain_4_vs_brain_5"
+      },
+      {
+        "overlapSize": [
+          0.999,
+          0.54,
+          0.745
+        ],
+        "pair": "brain_4_vs_brain_6"
+      },
+      {
+        "overlapSize": [
+          0.026,
+          0.409,
+          1.168
+        ],
+        "pair": "brain_5_vs_brain_6"
+      },
+      {
+        "overlapSize": [
+          0.666,
+          0.592,
+          0.5
+        ],
+        "pair": "plate_4_vs_plate_5"
+      }
+    ],
+    "groups": {
+      "A02BrainCoralBoulders": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.081,
+          -0.081
+        ],
+        "centerFloatingGt012": 0,
+        "count": 8,
+        "minFullEnvelopeWaterlineClearM": 0.978,
+        "perimeterSlopeOverhangGt035": 4,
+        "present": true
+      },
+      "A02PlateCoralShelves": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.045,
+          -0.045
+        ],
+        "centerFloatingGt012": 0,
+        "count": 10,
+        "minFullEnvelopeWaterlineClearM": 0.993,
+        "perimeterSlopeOverhangGt035": 7,
+        "present": true
+      },
+      "A02SeagrassCore": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.045,
+          -0.045
+        ],
+        "centerFloatingGt012": 0,
+        "count": 72,
+        "minFullEnvelopeWaterlineClearM": 2.055,
+        "perimeterSlopeOverhangGt035": 11,
+        "present": true
+      },
+      "A02SeagrassEdge": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.051,
+          -0.045
+        ],
+        "centerFloatingGt012": 0,
+        "count": 56,
+        "minFullEnvelopeWaterlineClearM": 1.428,
+        "perimeterSlopeOverhangGt035": 8,
+        "present": true
+      },
+      "A02SeagrassMid": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.162,
+          -0.045
+        ],
+        "centerFloatingGt012": 0,
+        "count": 78,
+        "minFullEnvelopeWaterlineClearM": 1.308,
+        "perimeterSlopeOverhangGt035": 9,
+        "present": true
+      },
+      "DropoffKelp": {
+        "centerBuriedLtNeg025": 0,
+        "centerDzRangeM": [
+          -0.159,
+          -0.141
+        ],
+        "centerFloatingGt012": 0,
+        "count": 9,
+        "minFullEnvelopeWaterlineClearM": 1.371,
+        "perimeterSlopeOverhangGt035": 9,
+        "present": true
+      }
+    }
+  },
+  "geometryOff": {
+    "foragingClearings": [
+      {
+        "centerXZ": [
+          33.4000015258789,
+          13.6000003814697
+        ],
+        "idx": 0,
+        "minTuftDistM": 2.112,
+        "outerSwayInsideRadiusPlus035m": 3,
+        "radiusM": 2.0,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          41.2000007629395,
+          4.40000009536743
+        ],
+        "idx": 1,
+        "minTuftDistM": 1.836,
+        "outerSwayInsideRadiusPlus035m": 1,
+        "radiusM": 1.79999995231628,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          47.4000015258789,
+          13.3999996185303
+        ],
+        "idx": 2,
+        "minTuftDistM": 2.097,
+        "outerSwayInsideRadiusPlus035m": 4,
+        "radiusM": 2.0,
+        "rootCentersInside": 0
+      },
+      {
+        "centerXZ": [
+          40.2000007629395,
+          10.3999996185303
+        ],
+        "idx": 3,
+        "minTuftDistM": 2.205,
+        "outerSwayInsideRadiusPlus035m": 6,
+        "radiusM": 2.20000004768372,
+        "rootCentersInside": 0
+      }
+    ],
+    "coralAabbOverlapCount": 22,
+    "coralAabbOverlaps": [
+      {
+        "overlapSize": [
+          1.4,
+          0.375,
+          1.576
+        ],
+        "pair": "brain_0_vs_plate_1"
+      },
+      {
+        "overlapSize": [
+          0.111,
+          0.341,
+          0.689
+        ],
+        "pair": "brain_0_vs_plate_2"
+      },
+      {
+        "overlapSize": [
+          0.98,
+          0.253,
+          1.342
+        ],
+        "pair": "brain_1_vs_plate_1"
+      },
+      {
+        "overlapSize": [
+          0.944,
+          0.291,
+          1.081
+        ],
+        "pair": "brain_1_vs_plate_2"
+      },
+      {
+        "overlapSize": [
+          0.333,
+          0.27,
+          1.049
+        ],
+        "pair": "brain_3_vs_plate_3"
+      },
+      {
+        "overlapSize": [
+          1.544,
+          0.336,
+          1.504
+        ],
+        "pair": "brain_4_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          0.418,
+          0.37,
+          0.815
+        ],
+        "pair": "brain_4_vs_plate_5"
+      },
+      {
+        "overlapSize": [
+          1.217,
+          0.342,
+          0.287
+        ],
+        "pair": "brain_4_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          1.207,
+          0.251,
+          0.315
+        ],
+        "pair": "brain_5_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          1.098,
+          0.352,
+          1.29
+        ],
+        "pair": "brain_5_vs_plate_5"
+      },
+      {
+        "overlapSize": [
+          0.322,
+          0.256,
+          1.403
+        ],
+        "pair": "brain_5_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          0.8,
+          0.295,
+          0.699
+        ],
+        "pair": "brain_6_vs_plate_4"
+      },
+      {
+        "overlapSize": [
+          1.314,
+          0.3,
+          0.977
+        ],
+        "pair": "brain_6_vs_plate_6"
+      },
+      {
+        "overlapSize": [
+          1.233,
+          0.283,
+          0.355
+        ],
+        "pair": "brain_7_vs_plate_8"
+      },
+      {
+        "overlapSize": [
+          0.805,
+          0.455,
+          1.268
+        ],
+        "pair": "brain_0_vs_brain_1"
+      },
+      {
+        "overlapSize": [
+          0.448,
+          0.472,
+          1.439
+        ],
+        "pair": "brain_0_vs_brain_2"
+      },
+      {
+        "overlapSize": [
+          0.831,
+          0.452,
+          0.451
+        ],
+        "pair": "brain_4_vs_brain_5"
+      },
+      {
+        "overlapSize": [
+          0.982,
+          0.483,
+          0.835
+        ],
+        "pair": "brain_4_vs_brain_6"
+      },
+      {
+        "overlapSize": [
+          0.087,
+          0.439,
+          1.141
+        ],
+        "pair": "brain_5_vs_brain_6"
+      },
+      {
+        "overlapSize": [
+          0.287,
+          0.304,
+          0.763
+        ],
+        "pair": "plate_1_vs_plate_2"
+      },
+      {
+        "overlapSize": [
+          0.794,
+          0.269,
+          0.679
+        ],
+        "pair": "plate_4_vs_plate_5"
+      },
+      {
+        "overlapSize": [
+          1.035,
+          0.343,
+          0.151
+        ],
+        "pair": "plate_4_vs_plate_6"
+      }
+    ],
+    "groups": {
+      "A02BrainCoralBoulders": {
+        "centerBuriedLtNeg025": 8,
+        "centerDzRangeM": [
+          -1.761,
+          -0.492
+        ],
+        "centerFloatingGt012": 0,
+        "count": 8,
+        "minFullEnvelopeWaterlineClearM": 2.49,
+        "perimeterSlopeOverhangGt035": 4,
+        "present": true
+      },
+      "A02PlateCoralShelves": {
+        "centerBuriedLtNeg025": 10,
+        "centerDzRangeM": [
+          -1.578,
+          -0.522
+        ],
+        "centerFloatingGt012": 0,
+        "count": 10,
+        "minFullEnvelopeWaterlineClearM": 2.433,
+        "perimeterSlopeOverhangGt035": 7,
+        "present": true
+      },
+      "A02SeagrassCore": {
+        "centerBuriedLtNeg025": 20,
+        "centerDzRangeM": [
+          -1.602,
+          -0.069
+        ],
+        "centerFloatingGt012": 0,
+        "count": 72,
+        "minFullEnvelopeWaterlineClearM": 1.986,
+        "perimeterSlopeOverhangGt035": 14,
+        "present": true
+      },
+      "A02SeagrassEdge": {
+        "centerBuriedLtNeg025": 15,
+        "centerDzRangeM": [
+          -1.65,
+          -0.069
+        ],
+        "centerFloatingGt012": 0,
+        "count": 56,
+        "minFullEnvelopeWaterlineClearM": 1.887,
+        "perimeterSlopeOverhangGt035": 7,
+        "present": true
+      },
+      "A02SeagrassMid": {
+        "centerBuriedLtNeg025": 15,
+        "centerDzRangeM": [
+          -1.554,
+          -0.069
+        ],
+        "centerFloatingGt012": 0,
+        "count": 78,
+        "minFullEnvelopeWaterlineClearM": 1.854,
+        "perimeterSlopeOverhangGt035": 8,
+        "present": true
+      },
+      "DropoffKelp": {
+        "centerBuriedLtNeg025": 1,
+        "centerDzRangeM": [
+          -4.881,
+          -0.159
+        ],
+        "centerFloatingGt012": 0,
+        "count": 9,
+        "minFullEnvelopeWaterlineClearM": 5.283,
+        "perimeterSlopeOverhangGt035": 9,
+        "present": true
+      }
+    }
+  },
+  "fixedCameraAttribution": [
+    {
+      "label": "meadow_coral",
+      "eye": [
+        41.2,
+        -1.65,
+        9.8
+      ],
+      "look": [
+        44.2,
+        -2.15,
+        7.6
+      ],
+      "off": {
+        "dcMed": 240,
+        "trisMed": 802051,
+        "vramMiB": 2954.54,
+        "nodes": 4077,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 240,
+        "trisMed": 807339,
+        "vramMiB": 2954.72,
+        "nodes": 4076,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": 0,
+        "tris": 5288,
+        "vramMiB": 0.18,
+        "nodes": -1,
+        "res": 2
+      }
+    },
+    {
+      "label": "laminaria_shallow",
+      "eye": [
+        36.2,
+        -1.45,
+        11.5
+      ],
+      "look": [
+        39.5,
+        -2.05,
+        10.8
+      ],
+      "off": {
+        "dcMed": 372,
+        "trisMed": 1175167,
+        "vramMiB": 2955.98,
+        "nodes": 4103,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 370,
+        "trisMed": 1180831,
+        "vramMiB": 2956.06,
+        "nodes": 4103,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": -2,
+        "tris": 5664,
+        "vramMiB": 0.08,
+        "nodes": 0,
+        "res": 2
+      }
+    },
+    {
+      "label": "dropoff_kelp",
+      "eye": [
+        54.8,
+        -3.2,
+        12.2
+      ],
+      "look": [
+        51.2,
+        -3.4,
+        10.6
+      ],
+      "off": {
+        "dcMed": 479,
+        "trisMed": 1173776,
+        "vramMiB": 2957.4,
+        "nodes": 4085,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 477,
+        "trisMed": 1178008,
+        "vramMiB": 2957.6,
+        "nodes": 4085,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": -2,
+        "tris": 4232,
+        "vramMiB": 0.2,
+        "nodes": 0,
+        "res": 2
+      }
+    }
+  ],
+  "streamTileReload": {
+    "sampleTileAfter": null,
+    "sampleTileBefore": null,
+    "summaryStreamedUpgradedAfter": 30,
+    "summaryStreamedUpgradedBefore": 25,
+    "tilesBeforeCount": 0,
+    "tilesRemountedWithLa03": 0,
+    "tilesUnloadedWhenInTown": 0
+  },
+  "dynamicClips": {
+    "dropoffFrames": 177,
+    "meadowFrames": 172
+  }
+}

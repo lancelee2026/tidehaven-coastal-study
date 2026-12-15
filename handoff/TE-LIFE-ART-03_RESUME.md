@@ -120,3 +120,24 @@ bash tools/godot/life_art_03/run.sh "$(mktemp -d /tmp/la03-dropoff-off.XXXXXXXX)
 - **原始证据入口**：[index.json](evidence/life-art-03/index.json) · [gates.json](evidence/life-art-03/gates.json) · [flora-coral-audit.json](evidence/life-art-03/flora-coral-audit.json) · [performance.json](evidence/life-art-03/performance.json) · [protection.json](evidence/life-art-03/protection.json) · [isolated-replay.json](evidence/life-art-03/isolated-replay.json) · [real-save-fingerprints.json](evidence/life-art-03/real-save-fingerprints.json)
 
 **停机声明**：完成本轮第一次许可过滤 GitHub 开发快照与匿名 HTTP 200 / SHA-256 逐字节核验后立即停止，等待研发总控实际外审与 Lance 审阅；未自行启动独立 QA、OCEAN-ART、CAT-ART 或任何后续阶段。
+
+---
+
+## 5. 独立 L2 定向 QA 复验与 QA-0 勘误（2026-12-16 · 零生产改动验证 `473df382`）
+
+- **独立门禁裁决**：`DEV_GATE=PASS_SCOPED`（开发原记录保留）· `QA_LEVEL=L2` · **`QA_STATUS=PARTIAL`** · **`ART_SAMPLE_GATE=PARTIAL`** · **`RESOURCE_RESIDENCE_GATE=PARTIAL`** · **`ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED`** · `PRODUCT_GATE=HOLD` · `PRODUCTION_GATE=HOLD` · `WORKSPACE_GATE=PASS` · `LANCE_ART_SIGNOFF=NOT_RUN`
+- **锁定与保护**：相对 `473df3822a494d2b8b3e25f64319b7d0c3b7fdf2` 生产源码、场景、资产、生成器、着色器、`LICENSES.md`、共享光学/地形/存档/冻结剧本零差异；19 个真实存档路径前后逐字节一致；工作树 3 个、新增完整 worktree = `0`。
+- **QA-0 许可与口径勘误（不修改锁定 `LICENSES.md` 或开发原件）**：
+  - `godot/assets/reef/LICENSES.md` 仍记旧版 `235.87 KiB / 8b677d6b... / b195d060...`，实际锁定 `reef_flora_coral_la03_cc0.glb` 为 `266,408 B (260.16 KiB) / 36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3`，生成器 `build_life_art_03_flora_coral.py` 为 `29,980 B / e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6`（已核实无外部导入、固定种子、100% 原创 CC0-1.0，须后续开发方受控元数据补正）。
+  - 纠正开发 `shader=null` 摘要遗漏、水线「锁死 `>=1.50 m`」口径（全 8 角包络实测 `0.978–2.055 m`，安全无出水）及 `gates.json` 7 项→8 项映射；11 项开发失败/中间运行本地 `11/11` 全部存在。
+- **QA-A / QA-B 独立实测**：
+  - 实际挂载与保护：206 海草、8 脑珊瑚、10 盘珊瑚、9 断崖巨藻均已绑定真实 LA03 网格/着色器/uniform/顶点色，中心掩埋/悬空均 `0`，全 8 角包络零出水，4 处采摘留白根中心侵入 `0`（外摆 `+0.35 m` 处有 1–6 丛轻触边沿），TheRLab 枝状珊瑚（`10,499 tris`）100% 保护。
+  - 独立发现非阻断 P2 / ART 留项：全对 3D AABB 检测显示 ON 仍有 `20` 对珊瑚重叠（含 `brain_0_vs_plate_1` 重叠 `[1.030, 0.905, 1.438] m`，OFF 为 22 对）；陡坡 5 点边缘支撑存在 `>0.35 m` 高差（脑 4/8、盘 7/10、草 28/206、巨藻 9/9）；近景视觉仍需 Lance 签收，故 `ART_SAMPLE_GATE=PARTIAL`。
+  - 6 组回退矩阵（实际网格+uniform）、16/16 原生控制、7/7 隔离 `F5/F9`、两类离返及**真实流式分块卸载重挂**（离区至镇区返回后 `streamedTilesUpgraded` 由 `25→30`）全通。
+- **QA-C 正式性能、460 帧长帧归因与固定机位资源归因（`PARTIAL`，四窗全 `exit=0 / nominal / AC_FULL / groundingQueryDelta=0`）**：
+  - 浅礁 ON（独立非对称路线，移动 `60.59 m`）：`59.869 FPS / P95 19.758 ms / Max 90.806 ms`（0 帧 `>100 ms`）vs OFF `59.968 / 19.711 ms / Max 35.167 ms`。
+  - 断崖 ON（移动 `62.88 m`）：`59.821 FPS / P95 20.686 ms / Max 38.063 ms` vs OFF `59.996 / 20.907 ms / Max 35.273 ms`。
+  - **460 帧周期长帧归因**：证实开发 `429/889/1349/1809` 全部落在固定 3 航腿折返点 `feet≈[38.9–39.1, -1.48, 9.65–9.71]`；独立非对称路线上 460 帧周期完全消失；偶发 ON 尾帧（`90.806 ms`）受 Metal GPU timer `NA` 限制未彻底隔离，保留 `PARTIAL` 与既有 `RENDER-JITTER-01 P0`。
+  - **3 固定机位 ON−OFF 资源归因**：DC `-2..+0`、Tris `+4,232..+5,664`、VRAM `+0.08..+0.20 MiB`、Res `+2`，证实开发 `+38 DC / +32 MiB` 非 LA03 常驻开销。
+- **独立 QA 证据入口**：[独立报告](evidence/life-art-03/qa/REVIEW.md) · [独立门禁](evidence/life-art-03/qa/gates.json) · [QA-0 勘误](evidence/life-art-03/qa/qa0-errata.json) · [几何与绑定](evidence/life-art-03/qa/flora-coral-geometry.json) · [性能与长帧归因](evidence/life-art-03/qa/performance-spikes.json) · [回退与保护](evidence/life-art-03/qa/protection-rollback.json) · [索引](evidence/life-art-03/qa/index.json)
+- **独立 QA 停机声明**：完成第二次许可过滤 GitHub 快照及匿名 SHA256 核验后立即停止，等待研发总控最终外审与 Lance 审批；未启动 LA03-R01、OCEAN-ART、CAT-ART 或任何后续阶段。

@@ -1,0 +1,367 @@
+{
+  "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "hardware": "Apple M4 16GB (fanless)",
+  "engine": "Godot 4.7.2 Forward+ Metal, 1920x1080 Medium FSR2 0.77, 60 cap / VSync",
+  "thresholds": {
+    "minFps": 45.0,
+    "maxP95Ms": 23.012,
+    "minDurationS": 30.0
+  },
+  "windows": {
+    "qa_perf_meadow_on": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 59280,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 19,
+        "rssPeakMiB": 1008.5,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1842,
+      "durationS": 30.767,
+      "fps": 59.869,
+      "p95FloorMs": 19.758,
+      "p95NrMs": 19.778,
+      "p99FloorMs": 21.375,
+      "p99NrMs": 21.381,
+      "maxMs": 90.806,
+      "gt33_333ms": 2,
+      "gt50ms": 1,
+      "gt100ms": 0,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 394,
+          "ms": 90.806,
+          "tS": 6.55
+        },
+        {
+          "idx0": 1201,
+          "ms": 34.088,
+          "tS": 20.068
+        }
+      ],
+      "movementDistanceM": 60.59,
+      "cameraDepthRangeM": [
+        1.02,
+        1.12
+      ],
+      "drawCallsPeakAndEnd": [
+        470,
+        303
+      ],
+      "trianglesPeakAndEnd": [
+        1130693,
+        876687
+      ],
+      "vramMiBPeakAndEnd": [
+        2958.02,
+        2958.02
+      ],
+      "nodeCountEnd": 4127,
+      "resourceCountEnd": 2263,
+      "la03GroundingQueryDelta": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_meadow_off": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 59485,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 10,
+        "rssPeakMiB": 1029.3,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1846,
+      "durationS": 30.783,
+      "fps": 59.968,
+      "p95FloorMs": 19.711,
+      "p95NrMs": 19.735,
+      "p99FloorMs": 21.428,
+      "p99NrMs": 21.433,
+      "maxMs": 35.167,
+      "gt33_333ms": 1,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 1201,
+          "ms": 35.167,
+          "tS": 20.016
+        }
+      ],
+      "movementDistanceM": 60.73,
+      "cameraDepthRangeM": [
+        1.02,
+        1.12
+      ],
+      "drawCallsPeakAndEnd": [
+        463,
+        293
+      ],
+      "trianglesPeakAndEnd": [
+        1157818,
+        867577
+      ],
+      "vramMiBPeakAndEnd": [
+        2957.81,
+        2957.81
+      ],
+      "nodeCountEnd": 4126,
+      "resourceCountEnd": 2261,
+      "la03GroundingQueryDelta": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_dropoff_on": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 59623,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 10,
+        "rssPeakMiB": 989.1,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1832,
+      "durationS": 30.625,
+      "fps": 59.821,
+      "p95FloorMs": 20.686,
+      "p95NrMs": 20.786,
+      "p99FloorMs": 22.993,
+      "p99NrMs": 23.042,
+      "maxMs": 38.063,
+      "gt33_333ms": 1,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 1676,
+          "ms": 38.063,
+          "tS": 27.982
+        }
+      ],
+      "movementDistanceM": 62.88,
+      "cameraDepthRangeM": [
+        2.52,
+        2.91
+      ],
+      "drawCallsPeakAndEnd": [
+        571,
+        312
+      ],
+      "trianglesPeakAndEnd": [
+        1174192,
+        570785
+      ],
+      "vramMiBPeakAndEnd": [
+        2959.45,
+        2959.45
+      ],
+      "nodeCountEnd": 4068,
+      "resourceCountEnd": 2220,
+      "la03GroundingQueryDelta": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_dropoff_off": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 59762,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 10,
+        "rssPeakMiB": 1300.9,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1846,
+      "durationS": 30.769,
+      "fps": 59.996,
+      "p95FloorMs": 20.907,
+      "p95NrMs": 20.917,
+      "p99FloorMs": 23.062,
+      "p99NrMs": 23.094,
+      "maxMs": 35.273,
+      "gt33_333ms": 1,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "spikesGt33_333ms": [
+        {
+          "idx0": 119,
+          "ms": 35.273,
+          "tS": 1.97
+        }
+      ],
+      "movementDistanceM": 62.98,
+      "cameraDepthRangeM": [
+        2.52,
+        2.93
+      ],
+      "drawCallsPeakAndEnd": [
+        525,
+        198
+      ],
+      "trianglesPeakAndEnd": [
+        1183368,
+        571365
+      ],
+      "vramMiBPeakAndEnd": [
+        2927.25,
+        2927.25
+      ],
+      "nodeCountEnd": 4068,
+      "resourceCountEnd": 2218,
+      "la03GroundingQueryDelta": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    }
+  },
+  "periodic460FrameSpikeAttribution": {
+    "devObservation": "Dev native_meadow_on had 4 spikes at exact 460-frame intervals (0-based 429/889/1349/1809 = 111.642/130.927/53.638/119.418 ms); native_meadow_off also spiked at 429 (48.357 ms) and 1809 (43.493 ms).",
+    "coordinateCorrelation": "All 4 dev spikes occurred at the exact same world turnaround coordinate feet=[38.89..39.08, -1.48, 9.65..9.71] (every 3-leg ~7.7 s loop cycle).",
+    "qaAsymmetricRouteResult": "On QA's independent 4-waypoint asymmetric meadow route, the 460-frame periodic cadence vanished completely (ON: 0 frames >100 ms, 1 isolated spike 90.806 ms at idx 394 + 34.088 ms at idx 1201; OFF: 35.167 ms at the same idx 1201; groundingQueryDelta=0). Dropoff ON/OFF had 0 frames >50 ms.",
+    "verdict": "PARTIAL (proved 460-frame periodicity is tied to dev's fixed 3-leg x≈39.0 loop rather than a fixed LA03 timer; why isolated ON spikes reached 90.8-130.9 ms vs OFF 35.2-48.4 ms is not fully isolated without Metal GPU timer, so tail-spike attribution remains PARTIAL and RENDER-JITTER-01 P0 remains OPEN)."
+  },
+  "fixedCameraResourceAttributionSummary": [
+    {
+      "label": "meadow_coral",
+      "eye": [
+        41.2,
+        -1.65,
+        9.8
+      ],
+      "look": [
+        44.2,
+        -2.15,
+        7.6
+      ],
+      "off": {
+        "dcMed": 240,
+        "trisMed": 802051,
+        "vramMiB": 2954.54,
+        "nodes": 4077,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 240,
+        "trisMed": 807339,
+        "vramMiB": 2954.72,
+        "nodes": 4076,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": 0,
+        "tris": 5288,
+        "vramMiB": 0.18,
+        "nodes": -1,
+        "res": 2
+      }
+    },
+    {
+      "label": "laminaria_shallow",
+      "eye": [
+        36.2,
+        -1.45,
+        11.5
+      ],
+      "look": [
+        39.5,
+        -2.05,
+        10.8
+      ],
+      "off": {
+        "dcMed": 372,
+        "trisMed": 1175167,
+        "vramMiB": 2955.98,
+        "nodes": 4103,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 370,
+        "trisMed": 1180831,
+        "vramMiB": 2956.06,
+        "nodes": 4103,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": -2,
+        "tris": 5664,
+        "vramMiB": 0.08,
+        "nodes": 0,
+        "res": 2
+      }
+    },
+    {
+      "label": "dropoff_kelp",
+      "eye": [
+        54.8,
+        -3.2,
+        12.2
+      ],
+      "look": [
+        51.2,
+        -3.4,
+        10.6
+      ],
+      "off": {
+        "dcMed": 479,
+        "trisMed": 1173776,
+        "vramMiB": 2957.4,
+        "nodes": 4085,
+        "res": 2254
+      },
+      "on": {
+        "dcMed": 477,
+        "trisMed": 1178008,
+        "vramMiB": 2957.6,
+        "nodes": 4085,
+        "res": 2256
+      },
+      "deltaOnMinusOff": {
+        "dc": -2,
+        "tris": 4232,
+        "vramMiB": 0.2,
+        "nodes": 0,
+        "res": 2
+      }
+    }
+  ]
+}
