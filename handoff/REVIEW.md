@@ -1,3 +1,13 @@
+# TE-LIFE-ART-03 · 受控元数据补正（`TE-LIFE-ART-03-METADATA-CLOSURE`）
+
+**CONTROLLER_VERDICT=APPROVE_PARTIAL_CONDITIONAL · TESTED_PROD_SHA=473df382 · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-16 · 仅执行受控元数据补正与总控终审勘误（零运行、零重导、零逻辑改动、零新 worktree，保留全部开发与独立 QA 历史原件）：(1) 修正 `godot/assets/reef/LICENSES.md` 中 LA03 资产与生成器指纹为实际锁定值（GLB `266,408 B / 260.16 KiB / 36978ab7...`；生成器 `29,980 B / e1ed6d86...`），核实除 `LICENSES.md` 外全部 Godot 代码/资产/场景/着色器及生成器 Blob SHA 与受测源码 `473df382` 完全一致；(2) 追加四项总控勘误：独立草甸 ON 原始检查为 `15/15`（查询零增量另有计数证据）；流式升级累计 `25→30` 但逐分块检测为 `0`，完整重挂降为 `PARTIAL`；珊瑚 AABB 重叠与外围高差属几何风险指标而非已证网格穿刺/悬空；固定机位资源结论仅限受测范围。不将元数据提交冒充重测源码，等待总控核验与 Lance 最终审批。
+
+[元数据勘误](evidence/life-art-03/qa/metadata-closure-errata.json) · [独立报告](evidence/life-art-03/qa/REVIEW.md#6-总控最终外审勘误与受控元数据补正te-life-art-03-metadata-closure--2026-12-16) · [RESUME](TE-LIFE-ART-03_RESUME.md#6-受控元数据补正与总控终审勘误te-life-art-03-metadata-closure--2026-12-16)
+
+---
+
 # TE-LIFE-ART-03 · 独立 L2 定向 QA
 
 **QA_LEVEL=L2 · QA_STATUS=PARTIAL · ART_SAMPLE_GATE=PARTIAL · RESOURCE_RESIDENCE_GATE=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**

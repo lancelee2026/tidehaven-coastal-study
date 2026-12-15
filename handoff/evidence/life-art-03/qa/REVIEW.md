@@ -85,3 +85,16 @@
 
 - **无新增 P0 或当前阻断 P1**。`QA_STATUS=PARTIAL`、`ART_SAMPLE_GATE=PARTIAL`、`RESOURCE_RESIDENCE_GATE=PARTIAL`，建议 **`ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED`**（附 `LICENSES.md` 受控元数据补正待总控授权），**`PRODUCT_GATE=HOLD` / `PRODUCTION_GATE=HOLD`**，`LANCE_ART_SIGNOFF=NOT_RUN`。
 - 保留全部历史债务与发行阻断（LA02 `OP-16` 陡崖垂向突跳 P2、`OP-12/13/14/15/16/17/25`、章鱼回栖、`RENDER-JITTER-01` P0、`ENG-12`、`SEA-01-LIFECYCLE-EQUIV`、`G30-GTM-COMMERCIAL-CAT-LICENSE` P0 等）。未启动 LA03-R01、OCEAN-ART、CAT-ART 或任何后续阶段。
+
+---
+
+## 6. 总控最终外审勘误与受控元数据补正（`TE-LIFE-ART-03-METADATA-CLOSURE` · 2026-12-16）
+
+研发总控完成 `d4c5a182` 最终外审，裁决 `APPROVE_PARTIAL_CONDITIONAL`，授权仅执行元数据补正与口径勘误（零游戏运行、零重导、零生产逻辑改动；所有实机验证结论仍锚定受测生产源码 SHA `473df3822a494d2b8b3e25f64319b7d0c3b7fdf2`，不将本元数据提交冒充重测源码版本），详见 [metadata-closure-errata.json](metadata-closure-errata.json)：
+
+1. **`godot/assets/reef/LICENSES.md` 已受控补正**：LA03 条目已更新为实际锁定 GLB `266,408 B / 260.16 KiB`（SHA-256 `36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3`）与生成器 `29,980 B`（SHA-256 `e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6`）；除 `LICENSES.md` 外，全部 Godot 运行时脚本、资产、场景、着色器及 Blender 生成器 Blob SHA 与 `473df382` 逐字节完全一致。
+2. **总控终审四项口径勘误（保留全部开发与独立 QA 历史原件不篡改）**：
+   - 独立草甸 ON 原始 `checks` 字典为 **`15/15`**（原报告误写 16/16），运行期植物物理查询零增量由 `la03WindowCounters.groundingQueryDelta = 0` 独立证明。
+   - 流式分块升级累计计数 `streamedTilesUpgraded` 由 `25 → 30`，但逐分块检测计数（`tilesBeforeCount / tilesUnloadedWhenInTown / tilesRemountedWithLa03`）均为 `0`，故**完整逐分块重挂证据降级为 `PARTIAL`**。
+   - 珊瑚 3D AABB 重叠（20 对）与 5 点外围地形高差（`>0.35 m`）属于**几何风险指标**，不等同于已证实的实际网格穿刺或悬空。
+   - 固定机位资源成本结论（`DC -2..+0 / Tris +4,232..+5,664 / VRAM +0.08..+0.20 MiB`）**仅限受测 3 个固定机位与受测范围**。

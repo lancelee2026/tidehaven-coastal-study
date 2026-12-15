@@ -141,3 +141,13 @@ bash tools/godot/life_art_03/run.sh "$(mktemp -d /tmp/la03-dropoff-off.XXXXXXXX)
   - **3 固定机位 ON−OFF 资源归因**：DC `-2..+0`、Tris `+4,232..+5,664`、VRAM `+0.08..+0.20 MiB`、Res `+2`，证实开发 `+38 DC / +32 MiB` 非 LA03 常驻开销。
 - **独立 QA 证据入口**：[独立报告](evidence/life-art-03/qa/REVIEW.md) · [独立门禁](evidence/life-art-03/qa/gates.json) · [QA-0 勘误](evidence/life-art-03/qa/qa0-errata.json) · [几何与绑定](evidence/life-art-03/qa/flora-coral-geometry.json) · [性能与长帧归因](evidence/life-art-03/qa/performance-spikes.json) · [回退与保护](evidence/life-art-03/qa/protection-rollback.json) · [索引](evidence/life-art-03/qa/index.json)
 - **独立 QA 停机声明**：完成第二次许可过滤 GitHub 快照及匿名 SHA256 核验后立即停止，等待研发总控最终外审与 Lance 审批；未启动 LA03-R01、OCEAN-ART、CAT-ART 或任何后续阶段。
+
+---
+
+## 6. 受控元数据补正与总控终审勘误（`TE-LIFE-ART-03-METADATA-CLOSURE` · 2026-12-16）
+
+- **总控终审裁决**：`APPROVE_PARTIAL_CONDITIONAL`（基于 `d4c5a182b9079acb5f71be4ef83c0bfeb2c9f04d`，不启 LA03-R01，零运行/零重导/零生产逻辑返工）。
+- **受测生产源码锚点不变**：实机证据仍锚定 `473df3822a494d2b8b3e25f64319b7d0c3b7fdf2`（本补正仅更新 `godot/assets/reef/LICENSES.md` 与追加勘误，不冒充重测源码版本）。除 `LICENSES.md` 外，全部 Godot 运行时代码、资产、场景、着色器及 Blender 生成器 Blob SHA 与 `473df382` 100% 一致。
+- **`LICENSES.md` 已补正**：GLB `266,408 B / 260.16 KiB`（SHA-256 `36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3`）；生成器 `29,980 B`（SHA-256 `e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6`）。
+- **总控四项勘误（保留原件）**：(1) 独立草甸 ON 原始 `checks` 为 `15/15`（植物查询零增量由 `groundingQueryDelta=0` 另证）；(2) 流式升级累计 `25→30` 但逐分块检测计数均为 `0`，完整重挂证据降为 `PARTIAL`；(3) 珊瑚 AABB 重叠与外围地形高差为几何风险指标，不等同于实际网格穿刺或悬空；(4) 固定机位资源成本结论仅限受测范围。 [元数据补正勘误](evidence/life-art-03/qa/metadata-closure-errata.json)
+- **停机声明**：发布单次元数据补正快照并匿名校验后立即停止，等待总控核验与 Lance 最终审批；未启动 OCEAN-ART 或其他阶段。`PRODUCT_GATE/PRODUCTION_GATE=HOLD`。

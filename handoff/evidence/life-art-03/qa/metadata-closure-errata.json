@@ -1,0 +1,37 @@
+{
+  "task": "TE-LIFE-ART-03-METADATA-CLOSURE",
+  "controllerVerdict": "APPROVE_PARTIAL_CONDITIONAL",
+  "date": "2026-12-16",
+  "runtimeTestedProductionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "noteOnSourceSha": "Metadata-only closure commit updates godot/assets/reef/LICENSES.md and appends controller errata; it is NOT a runtime-retested source version. All runtime evidence remains anchored to locked tested production SHA 473df3822a494d2b8b3e25f64319b7d0c3b7fdf2.",
+  "priorLocalQaHead": "7fecd86bb5134cbe73a44bad737a8fa8b38c4494",
+  "priorPublicQaSnapshot": "d4c5a182b9079acb5f71be4ef83c0bfeb2c9f04d",
+  "licensesMdRemediation": {
+    "file": "godot/assets/reef/LICENSES.md",
+    "glb": {
+      "path": "godot/assets/reef/reef_flora_coral_la03_cc0.glb",
+      "oldRecorded": "235.87 KiB / 8b677d6b6fc399510d35dc88c221c0fa7b5ef0cd31727d2eec46abd45960c6c1",
+      "updatedActual": "266,408 B / 260.16 KiB / 36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3"
+    },
+    "builder": {
+      "path": "tools/blender/build_life_art_03_flora_coral.py",
+      "oldRecorded": "b195d060f4a5da875c995e29f4eb8a36ca00b0ca4d4f2b698cff23889bf55a14",
+      "updatedActual": "29,980 B / e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6"
+    }
+  },
+  "controllerFinalAuditErrata": [
+    "Independent meadow ON raw checks dictionary contains 15/15 passing checks (not 16/16); zero per-frame flora physics query delta is proven separately by la03WindowCounters.groundingQueryDelta = 0.",
+    "Streamed tile upgrade cumulative counter rose 25 -> 30, while per-tile inspection counts were 0 (tilesBeforeCount=0, tilesUnloadedWhenInTown=0, tilesRemountedWithLa03=0); full per-tile remount evidence is downgraded to PARTIAL.",
+    "Coral 3D AABB overlaps (20 pairs ON) and 5-point perimeter terrain elevation spans (>0.35 m) are geometric risk indicators, NOT equivalent to proven actual mesh-to-mesh interpenetration or floating.",
+    "Fixed-camera resource cost conclusions (DC -2..+0, Tris +4,232..+5,664, VRAM +0.08..+0.20 MiB, Res +2) apply strictly to the 3 tested vantages and scope."
+  ],
+  "runtimeExecutionCount": 0,
+  "glbRegenerated": false,
+  "assetsReimported": false,
+  "newFullWorktrees": 0,
+  "gates": {
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN"
+  }
+}
