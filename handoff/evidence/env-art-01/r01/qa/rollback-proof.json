@@ -1,0 +1,27 @@
+{
+  "r01OffToFrozen611": "geometry.json",
+  "fullOffHistoricalSource": "4bb8b58264cc9100f7009f48ba095d116e8b3198",
+  "a0FrozenRuntimeFields": {
+    "boat": true,
+    "coast_walk": true,
+    "flora": true,
+    "rock": true,
+    "saltwind_commute": true,
+    "sampleLines": true
+  },
+  "onOffNavigationVertices": {
+    "coast_walk": true,
+    "saltwind_commute": true
+  },
+  "onOffMaterials": {
+    "coast_walk": true,
+    "coast_walk/GradedVerge": true,
+    "saltwind_commute": true,
+    "saltwind_commute/GradedVerge": true
+  },
+  "onOffSwitch": [
+    true,
+    false
+  ],
+  "sameFinalSource": true
+}

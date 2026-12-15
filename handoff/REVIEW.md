@@ -1,3 +1,13 @@
+# TE-ENV-ART-01-R01 · 独立 L2
+
+**QA_STATUS=PASS_SCOPED · ART_SAMPLE_GATE=PARTIAL · RESOURCE_RESIDENCE_GATE=PARTIAL · PRODUCT/PRODUCTION=HOLD**
+
+独立复验确认限定肩面的实际支撑、晴雨和骑行通行、原泊位、C 存档及双级回退。同版 ON/OFF 正式 30 秒达线，九机位组合预算通过。原折痕、道路叠层与 OP-17 保留。建议技术 APPROVE_PARTIAL，等待总控最终外审与 Lance 审批。
+
+[RESUME](TE-ENV-ART-01-R01_RESUME.md) · [独立证据](evidence/env-art-01/r01/qa/index.json) · [门禁](evidence/env-art-01/r01/qa/gates.json)
+
+---
+
 # TE-ENV-ART-01-R01 · 私湾陆侧路肩 L2 开发交接
 
 **ART_SAMPLE_GATE=PARTIAL · DEV_GATE=PARTIAL · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD**

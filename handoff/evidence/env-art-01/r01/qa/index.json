@@ -1,0 +1,474 @@
+{
+  "role": "independent L2",
+  "source": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+  "development": "0839ffd0c7cb9b0dc4ba7bcb7b5bc905af5bc168",
+  "runs": {
+    "bicycle-on": {
+      "files": {
+        "run.json": {
+          "file": "bicycle-on-run.json.gz",
+          "sha256": "ef4ece76339f60055623732ff1856484faf96586b39f4a60961dc196f41e72a6",
+          "originalSha256": "bf696a9bdbb2762fd416e708b17de364859291b03f78dd6e1cb1bdf433fa861e"
+        },
+        "host.json": {
+          "file": "bicycle-on-host.json.gz",
+          "sha256": "7d346bfec6853cb24da37cb9c0fc449bcc3757a604d4eb8fda21f741d018cec8",
+          "originalSha256": "89c2dc81c2f1c9c3590feeefb79930dfa632b93457f5b6d84cb4c331bfbf9152"
+        },
+        "supervisor.json": {
+          "file": "bicycle-on-supervisor.json.gz",
+          "sha256": "5bdf59b1de9bc40121f0be28b823c0778b41fe1de2fb723427ba8a066644901b",
+          "originalSha256": "0d45860bf0144e7e5a336bf6abeb612ea9e0d197a015f368f7edc0e350d68dfe"
+        },
+        "phase": {
+          "file": "bicycle-on-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "cad90790976ef76d700332bf08963950682fc27de03828a43bf288ef3f7dce25",
+      "attested": true,
+      "checks": {
+        "bikeDismountSafe": true,
+        "bikeHomeApproach": true,
+        "bikeMounted": true,
+        "bikeParked": true,
+        "bikeThroughJunction": true,
+        "bikeYardApproach": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "exercise-on": {
+      "files": {
+        "run.json": {
+          "file": "exercise-on-run.json.gz",
+          "sha256": "d678fb1663c5b3d288b6706378d4bc5ec06aa6c0ac22a918d3f572b60f70c46e",
+          "originalSha256": "5a12805c783501ed79076cf3e8071f97d73204cf4fd016f8a2d74a0e73d2eab8"
+        },
+        "host.json": {
+          "file": "exercise-on-host.json.gz",
+          "sha256": "e6544f9da8e6199dd2ee9a57b0988eafd5969d1c57de117b547411d2aa791112",
+          "originalSha256": "1582651ac133ccf9554912c3b5a46c6d46bf606ebc079daccc004c3924d39a7b"
+        },
+        "supervisor.json": {
+          "file": "exercise-on-supervisor.json.gz",
+          "sha256": "f161a6db37dc3667ee1f3db9d3d3b9c113385f8ec5a1d0adbef3f541e9e40dc2",
+          "originalSha256": "c14a12e177ea51377be13a0fec065fdc651104abee54f7229ffbd1491e29e4ad"
+        },
+        "phase": {
+          "file": "exercise-on-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "db34d2c38b1a66d41195b10d6446fbcf639dc62d619a01ba9d7e36c7092ea244",
+      "attested": true,
+      "checks": {
+        "candidateSeamF5F9": true,
+        "dayShoulder": true,
+        "disconnectForReload": true,
+        "dockPass": true,
+        "dynamicPass": true,
+        "oldSlotOnCandidate": true,
+        "originalBoard": true,
+        "rainShoulder": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "geom-on": {
+      "files": {
+        "console": {
+          "file": "geom-on-console.txt.gz",
+          "sha256": "4da5735901ebf8e99bcc265c738b0e0726f7a673ee8160329e968feab59a3608",
+          "originalSha256": "73c3a3f08bb200cf5c7d4699b673dde221d9631c6bd2cdf02badda8bea5ac270"
+        }
+      },
+      "exit": 1,
+      "consoleSha": "73c3a3f08bb200cf5c7d4699b673dde221d9631c6bd2cdf02badda8bea5ac270",
+      "attested": false,
+      "checks": {},
+      "stop": null,
+      "gameExit": null
+    },
+    "geometry-a0": {
+      "files": {
+        "run.json": {
+          "file": "geometry-a0-run.json.gz",
+          "sha256": "76102913c76be6ddd3e8741a68bb900bdc90946a3c81198d4debaa13d6fd042c",
+          "originalSha256": "34ddc2c5bf3ef98d6c855d39b1e513f38901a5ecedee17b41903c2061ab9b2d6"
+        },
+        "host.json": {
+          "file": "geometry-a0-host.json.gz",
+          "sha256": "d81b0c083e6fb2f0a34bfcf2473bb655d22cca7d3308286e77b7975be2724efc",
+          "originalSha256": "2711e78b576a5110f9f733ba69222ee019eb32d3040eb09d04d6f3d17a5fadfc"
+        },
+        "supervisor.json": {
+          "file": "geometry-a0-supervisor.json.gz",
+          "sha256": "75ce89cfbbd3715206e4b9228aa0493a4a9e2058e87fb3d80d7848506c838e48",
+          "originalSha256": "27718ceac1657a4792d8ebf7bf2ddfacb8a89ba55fcc3243ccb3da1d3191f1d6"
+        },
+        "phase": {
+          "file": "geometry-a0-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "be76aa4cfc98ddb639d8458bf2542b415a78b6acb9831b3537c3627dbbeefca8",
+      "attested": true,
+      "checks": {
+        "a-low-reverse": true,
+        "a-rain": true,
+        "a-shoulder": true,
+        "a0Traversal": true,
+        "b-porch": true,
+        "b-window": true,
+        "b-window-rain": true,
+        "c-far-rock": true,
+        "c-near-rock": true,
+        "c-side-rock": true,
+        "homeInterior": true,
+        "meshSource": true,
+        "naturalApproach": true,
+        "porchAccess": true,
+        "porchGear": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "geometry-off": {
+      "files": {
+        "run.json": {
+          "file": "geometry-off-run.json.gz",
+          "sha256": "ec6923f0645c904e14f9fba8afe75662726a0a754fba95dc92ea01eed9605e2f",
+          "originalSha256": "41a7e7a12d21dae5db1444a451f04ca2bd7fa37a4539695ddc30c5962e207eff"
+        },
+        "host.json": {
+          "file": "geometry-off-host.json.gz",
+          "sha256": "6d77aa7926232ee23f125ba8c46f7739d6642a8773e5e99f11155a70ece38ddf",
+          "originalSha256": "78efe93faa53ab9a8ed5c36a9087783e7d76a134bcd098fd56d4fea11a49d680"
+        },
+        "supervisor.json": {
+          "file": "geometry-off-supervisor.json.gz",
+          "sha256": "c642f371b5c331ccc150fd76a0c699864c646deefe1c596087a14bd3ac6eda4e",
+          "originalSha256": "d6838cf91c10c8ce3780977e4d4d8334775e11cd8e8529b90fd14a2dd9ae4683"
+        },
+        "phase": {
+          "file": "geometry-off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "2fad2781fadbf4b1436ddbc19578e56e9c40553010863795eea7f7efe392819b",
+      "attested": true,
+      "checks": {
+        "a-low-reverse": true,
+        "a-rain": true,
+        "a-shoulder": true,
+        "b-porch": true,
+        "b-window": true,
+        "b-window-rain": true,
+        "c-far-rock": true,
+        "c-near-rock": true,
+        "c-side-rock": true,
+        "meshSource": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "geometry-on": {
+      "files": {
+        "run.json": {
+          "file": "geometry-on-run.json.gz",
+          "sha256": "dced93607b96ba2e5ef83e4b549ae2b9f4356abcc6fcf84f84a1112fe80af53b",
+          "originalSha256": "4c9cda818b22a84d9d8a87d7af218bdf81d50817adac13e165b854359a45dcf8"
+        },
+        "host.json": {
+          "file": "geometry-on-host.json.gz",
+          "sha256": "3e9009dce9033cd2b537352196e54bc24fa2528af83059070e5ef82ad607c777",
+          "originalSha256": "244349a4ad18f1441a1aabc64f89aa0e119e4312ce87c5c4f3ef1451524c19b8"
+        },
+        "supervisor.json": {
+          "file": "geometry-on-supervisor.json.gz",
+          "sha256": "7ed172b0ec7554052bf7e1ba7078306a73943bee91e5338e2b419c6d8270dc07",
+          "originalSha256": "2e7065000809e80a7567ee65269f04d4830ecc16a15e0ced73da5b969916622d"
+        },
+        "phase": {
+          "file": "geometry-on-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "7dd021d4d5856aa9720756ed8fde517fe994c665fe89a580ab95e82368ed1614",
+      "attested": true,
+      "checks": {
+        "a-low-reverse": true,
+        "a-rain": true,
+        "a-shoulder": true,
+        "b-porch": true,
+        "b-window": true,
+        "b-window-rain": true,
+        "c-far-rock": true,
+        "c-near-rock": true,
+        "c-side-rock": true,
+        "meshSource": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "perf-off": {
+      "files": {
+        "run.json": {
+          "file": "perf-off-run.json.gz",
+          "sha256": "581e15bc9dc995f83fe5fdbe5ac306d16fae9906e7b159368dfbf322ad3a3bf7",
+          "originalSha256": "7c02816c075d2d0d3931b41ee28d16ead67f70061f1fc0f35c1d1e985c28da90"
+        },
+        "host.json": {
+          "file": "perf-off-host.json.gz",
+          "sha256": "5fe2701b3ba4a29d98a310fb7679d046704214bfee6d7dce7c3f50a4dd81d50d",
+          "originalSha256": "06e3b23dcbb229287c5ff56a8891b6d7ff37090d7abc6ca31956eb3e4b38b2c4"
+        },
+        "supervisor.json": {
+          "file": "perf-off-supervisor.json.gz",
+          "sha256": "268c9df3a36a04f97ca4f44918d1cd3663224a1ba1c9dd8ee364ee2d05377399",
+          "originalSha256": "9a68da54ee315d5b2e2cff99ffe85642678d80d5040bebaf7781d5209d499b74"
+        },
+        "phase": {
+          "file": "perf-off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "de60c6d81050eb9c97bdd7b6c34b8cab0a9de81945b308419624f3d9de7c8ca6",
+      "attested": true,
+      "checks": {
+        "formalNativeMovement": true,
+        "formalThresholds": true,
+        "matchedStart": true,
+        "timedRoute": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "perf-on": {
+      "files": {
+        "run.json": {
+          "file": "perf-on-run.json.gz",
+          "sha256": "b7fb89c6b4972846c2bdbfc1b739e20b35d3fb9b2889b3040a3ef0dca39fb903",
+          "originalSha256": "32bb97be5a6b66db55f0f4158612ffaa6d6f180d4134143fb54e08544cee3a32"
+        },
+        "host.json": {
+          "file": "perf-on-host.json.gz",
+          "sha256": "fd0d5e704b681570b945d5da9e24c77817209a7ba42d8f7895c13886a3b21bb2",
+          "originalSha256": "b98f06a587eda8f7633975a5b741a734351bcb8caf7a9beb4918d8ff598abaa8"
+        },
+        "supervisor.json": {
+          "file": "perf-on-supervisor.json.gz",
+          "sha256": "e647b99f9417cc4dcb930bb62bed99b820f88fb07dea8c1e4cabf8ff2ba2a076",
+          "originalSha256": "96d9e7e623b623c194bb8a940a3ef3779cae81b2622dc80ea9be21e782a785ac"
+        },
+        "phase": {
+          "file": "perf-on-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "6fa3b954aa99ca05c4144b8f80869c7d59af6c340ef7798b9f5c04fd0a6e954d",
+      "attested": true,
+      "checks": {
+        "formalNativeMovement": true,
+        "formalThresholds": true,
+        "matchedStart": true,
+        "timedRoute": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "rollback-off": {
+      "files": {
+        "run.json": {
+          "file": "rollback-off-run.json.gz",
+          "sha256": "0007c29c06be44a6f6748dc27b9626b076021678146ee55aec23ed385afbcd5b",
+          "originalSha256": "5a4cb22df3b76bd572dd6b52f1795d3faf8cd0ddbb6c82e32cc2c9676316a858"
+        },
+        "host.json": {
+          "file": "rollback-off-host.json.gz",
+          "sha256": "1986ceb26d95f7d959858723ad2dfafb8c499e3f8ddb6e7a41c898b46d5dd23f",
+          "originalSha256": "aa7ba9f4bebca92a9e942e77058a276a51791756947965be78034f2f7f4fb59a"
+        },
+        "supervisor.json": {
+          "file": "rollback-off-supervisor.json.gz",
+          "sha256": "1aa93ccfc5174a35adaae090f2a3f38cc2aeb9384a799f518dc26ce1a221680c",
+          "originalSha256": "62e791a6ae4b3ad09a372a0f671a522aed2d7d204863b52af9cd3361c5721c7a"
+        },
+        "phase": {
+          "file": "rollback-off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "e44b09c58d0c1b8127818e45e1265f694f908cdfb015c22c61467f87bf5989ca",
+      "attested": true,
+      "checks": {
+        "candidateOnOldGeometry": true,
+        "rollbackTraversal": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "seam-exit-on": {
+      "files": {
+        "run.json": {
+          "file": "seam-exit-on-run.json.gz",
+          "sha256": "603b3e12732f44de19d15c2f2dde53590c3ee93506d5c4e2fb76528b416488c4",
+          "originalSha256": "be6566ced9c199d14aa8c47aa7b148aa6deedba01e8bdb93e853303e81f58591"
+        },
+        "host.json": {
+          "file": "seam-exit-on-host.json.gz",
+          "sha256": "faccdf17ae2c5309172543e417c3e7b2c451d6ccee96de4e0754bdbd814f2415",
+          "originalSha256": "95dfef8cafa0561dcd3759e4eb3db4044fb30f008bbdce95a832216d66965701"
+        },
+        "supervisor.json": {
+          "file": "seam-exit-on-supervisor.json.gz",
+          "sha256": "65691dfe4afd730e8f3bfc12c247b4710283406df398b5f4fb1ca0b637600388",
+          "originalSha256": "f713a0aa0995bbd6beffe639b6fa4b4069a50945309ee779662f8a41c4aefa2f"
+        },
+        "phase": {
+          "file": "seam-exit-on-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "e40b3ca40100e5bde5ce91f090f53e0afb94b1ff8a12bc1b27ae9fc94efdfc1b",
+      "attested": true,
+      "checks": {
+        "seamF9": true,
+        "seamFootExit": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "seam-seed-off": {
+      "files": {
+        "run.json": {
+          "file": "seam-seed-off-run.json.gz",
+          "sha256": "3b6c4201fd955a49a3045b01f391ed682291d47165cff4da1e6bdffd2c5548b4",
+          "originalSha256": "37fcae84f6b9d0f79bc14061ee19eb190a746d0509a301d5f178f5cf85a305e4"
+        },
+        "host.json": {
+          "file": "seam-seed-off-host.json.gz",
+          "sha256": "094f2c23be1066ce2464e27a8dd43bd7e2d288b5d90c98ad5409c17cf0323f26",
+          "originalSha256": "2ed3330b6b459a7617999c7e09fb982f353a103e4446c0e39da2449e5db70ebc"
+        },
+        "supervisor.json": {
+          "file": "seam-seed-off-supervisor.json.gz",
+          "sha256": "233e26c65c7e7db4810d0bcdcf3109e4b125bfbda932d35f3820d8fa9a8b98dd",
+          "originalSha256": "9f9a689ec49d5bb0fd3796682d5930d2b16ccc37ce1f7b96f075980abc6f3a0a"
+        },
+        "phase": {
+          "file": "seam-seed-off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "583b955b4fe8a3ab3382c157596d6562491bb8ee0b2534e44428eeb2d2c95614",
+      "attested": true,
+      "checks": {
+        "legacySeamF5F9": true,
+        "secondLegacyHasSupport": true
+      },
+      "stop": null,
+      "gameExit": 0
+    },
+    "seed-off": {
+      "files": {
+        "run.json": {
+          "file": "seed-off-run.json.gz",
+          "sha256": "27f82b897fe45e46731cfd58dec5ed568ac2e418bf443de56c9722ab540d982a",
+          "originalSha256": "892bf35d74b5cee2a07784b49193fd071683f89ac5c6300f0355a865540c647b"
+        },
+        "host.json": {
+          "file": "seed-off-host.json.gz",
+          "sha256": "2824311dc5082ef9620c529efac9371d0fc829d4ed508a24e813d2ad197cdca7",
+          "originalSha256": "bd6443eb0aa40364968d71d47ffc2171ab26f3fd0d395e941a37d9060ce97723"
+        },
+        "supervisor.json": {
+          "file": "seed-off-supervisor.json.gz",
+          "sha256": "7f592d4501169e273b9cc2fd77ec4cdd2ee5de32c487ec59aeed7367b6800934",
+          "originalSha256": "657cf61073ff38e9c680c7a485d203128a0c66ef1227d0bdc49406f1d5995a27"
+        },
+        "phase": {
+          "file": "seed-off-phase.gz",
+          "sha256": "2a6d45b68c0aa00335ae1e36c083f4e7fdd318ecb8ab7bbe385dddcf0e581d14",
+          "originalSha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+        }
+      },
+      "exit": 0,
+      "consoleSha": "a001c472057f6ec58330c4e1a8cf2dcdfbda3fe260a6b7bee85571fc29b8d386",
+      "attested": true,
+      "checks": {
+        "legacyFootFixture": true,
+        "legacySlot": true
+      },
+      "stop": null,
+      "gameExit": 0
+    }
+  },
+  "images": {
+    "geometry-on-a-shoulder.jpg": {
+      "run": "geometry-on",
+      "sha256": "fc65060c364f8794090c429b1101ad4bfaae1cde565d1583b2a24bc98855292a"
+    },
+    "geometry-on-a-low-reverse.jpg": {
+      "run": "geometry-on",
+      "sha256": "3a304cfe6333f907cd9ca2c565aae11422721de54c4e38f2640c60aff852a712"
+    },
+    "geometry-on-a-rain.jpg": {
+      "run": "geometry-on",
+      "sha256": "d854fbfc6d141d9ae2e5ae8aad40f6d3dff505be593f2b8e974e71f8ff2ad69f"
+    },
+    "geometry-off-a-shoulder.jpg": {
+      "run": "geometry-off",
+      "sha256": "754ee26d321ddbd5da2e9aff01a9dbc8cfe649784d58febd1157edfbe1693c13"
+    },
+    "geometry-off-a-low-reverse.jpg": {
+      "run": "geometry-off",
+      "sha256": "d767f21bf7c3b405fb46e16610887888ad9d1ff0430eae05096acc5825f3a93c"
+    },
+    "geometry-off-a-rain.jpg": {
+      "run": "geometry-off",
+      "sha256": "585149fc5923bbc0b353585183d6ee369965ce6840b7bb5f16117557e30b97a5"
+    }
+  },
+  "geometry": "geometry.json",
+  "performance": "performance.json",
+  "gates": "gates.json",
+  "report": "REVIEW.md",
+  "realSaves": "real-save-fingerprints.json",
+  "saveCompatibility": "save-compatibility.json",
+  "workspace": "workspace.json",
+  "productionProof": "production-proof.json",
+  "rollback": "rollback-proof.json",
+  "movie": {
+    "file": "native-crossing.mp4",
+    "sha256": "411ae8ae4a947474dd3c032a59ce38c9fdf79f13f5dce90889fb896faefdfc29",
+    "rawFrameCount": 49,
+    "fps": 12,
+    "source": "exercise-on",
+    "camera": "player.camera"
+  },
+  "failures": {
+    "geom-on": "missing staging fixture before Godot launch, preserved as preflight failure"
+  }
+}

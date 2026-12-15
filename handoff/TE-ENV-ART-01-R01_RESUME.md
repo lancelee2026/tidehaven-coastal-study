@@ -1,5 +1,13 @@
 # TE-ENV-ART-01-R01 · 私湾陆侧路肩几何补正
 
+## 第二次许可过滤交接 · 独立 L2
+
+锁定 `c7078db8744f9509024f49be09d2f29c2f5686ec`，开发本地 `031525b177a75f31cc02ed829df5ead97eb6bab2`，公开父 `0839ffd0c7cb9b0dc4ba7bcb7b5bc905af5bc168`。独立 QA 本地 HEAD 见第二次公开快照提交说明。受测几何、碰撞、晴雨斜切、骑行停车下车、登原艇、两处旧脚点 C 档、双级回退和同版 ON/OFF 30 秒通过。OFF P95 22.934 ms，ON 22.314 ms，原画质。组合 +11,872 三角/+4 DC，常驻内存证据仍 PARTIAL。A 美术 PARTIAL，OP-17 OPEN，产品生产 HOLD。技术建议 APPROVE_PARTIAL 待外审及 Lance。 [独立复验](evidence/env-art-01/r01/qa/REVIEW.md) · [原始证据索引](evidence/env-art-01/r01/qa/index.json) · [门禁](evidence/env-art-01/r01/qa/gates.json)
+
+每次均经严格热监督，唯一正式树内使用新临时槽。用 `tools/godot/env_art_01_r01/run_independent.sh "$D"`。默认采几何与九机位，分别追加 `--no-env-art-01-r01`、`--no-env-art-01` 复演回退。存档用 `--env-art-01-r01-case seed` 叠加 R01-off，再以原字节置入新目录 `slot.json` 后运行 `exercise`，随后 `rollback` 叠加 R01-off。第二脚点用 `junction-seed` 和 `junction-exit`。配对性能以同一隔离 seed 文件冷 F9 并运行 `paired`，两进程分别 ON 与 R01-off。骑行用 `bicycle`。每次通过 `mktemp -d /tmp/te-env-r01-iqa.XXXXXXXX` 创建独立目录。生产、资产、冻结剧本和 19 真实路径已校验，工作树新增 0。
+
+---
+
 2026-12-15。Lance 批准一次局部 L2 施工。批准包络内完成了肩面接续和重复支撑裁切。**A 整体仍为 PARTIAL**，正视前景原折痕有明显残段，两条道路本体仍互叠。B 门廊、C 岸岩继承 ENV-ART-01。产品、生产 HOLD，等待总控外审及 Lance 实际美术判断。
 
 | 固定节点 | SHA |

@@ -1,0 +1,40 @@
+{
+  "gates": {
+    "QA_SCOPE": "PASS_SCOPED",
+    "GEOMETRY": "PASS_SCOPED",
+    "COLLISION": "PASS_SCOPED",
+    "TRAVERSAL": "PASS_SCOPED",
+    "SAVE_PROTECTION": "PASS_SCOPED",
+    "ROLLBACK": "PASS_SCOPED",
+    "PERFORMANCE": "PASS_SCOPED",
+    "RESOURCE_RESIDENCE": "PARTIAL",
+    "ART_SAMPLE": "PARTIAL",
+    "ASSET": "PASS_SCOPED",
+    "WORKSPACE": "PASS",
+    "HANDOFF": "SECOND_FILTERED_QA_SNAPSHOT",
+    "RUNTIME_GATE": "PASS_SCOPED",
+    "DEV_GATE": "PARTIAL",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "PASS_SCOPED",
+    "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+    "TECHNICAL_RECOMMENDATION": "APPROVE_PARTIAL_PENDING_EXTERNAL_REVIEW",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_ACCEPTANCE": "NOT_RUN",
+    "OP_17": "OPEN_SCOPED",
+    "OP_25_LONG_THERMAL": "OPEN",
+    "RENDER_JITTER_01": "OPEN",
+    "G30_CAT_COMMERCIAL_RELEASE_GATE": "BLOCKED",
+    "ORIGINAL_G34C_INDEPENDENT_SAVE_GATE": "FAIL",
+    "G34C_R01_INDEPENDENT_QA": "PASS_SCOPED",
+    "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+    "OFFSHORE_NEAR_REEF_30S": "INHERITED_PASS_SCOPED",
+    "WINDOWS": "NOT_RUN"
+  },
+  "detail": {
+    "GEOMETRY": "Physical scoped equivalence. Local coast normals differ and appearance remains partial.",
+    "PERFORMANCE": "Same final source pairs within formal limits. 24-frame peak combined budget pass.",
+    "ART_SAMPLE": "Remaining historic dark crease and road deck layering. Owner acceptance pending.",
+    "RESOURCE_RESIDENCE": "Aligned phase sampled; stable residence not established."
+  }
+}

@@ -1,0 +1,1778 @@
+{
+  "runs": {
+    "perf-off": {
+      "frames": 1747,
+      "durationS": 30.480961,
+      "fps": 57.31446590545488,
+      "p95Ms": 22.934,
+      "p99Ms": 25.33,
+      "nearestP95Ms": 22.94,
+      "nearestP99Ms": 25.706,
+      "maxMs": 68.614,
+      "overMs": {
+        "33.333": 6,
+        "50": 2,
+        "100": 0
+      },
+      "movementM": 62.3884241431952,
+      "waypoints": 20,
+      "visible": {
+        "before": {
+          "activeCameraSdfgi": true,
+          "activeShadowLights": [
+            {
+              "distToPlayerM": 26.9,
+              "energy": 2.03,
+              "name": "WorldSun",
+              "type": "DirectionalLight3D"
+            },
+            {
+              "distToPlayerM": 12.4,
+              "energy": 0.46,
+              "name": "HearthFireLight",
+              "type": "OmniLight3D"
+            }
+          ],
+          "activeShadowLightsCount": 2,
+          "audioMuted": false,
+          "cameraUsesOverrideEnvironment": false,
+          "cap": 60,
+          "catState": "idle",
+          "catStats": {
+            "anchorYawSnaps": 0,
+            "avoidanceTriggers": 0,
+            "blockedPathReplans": 0,
+            "chirpsPlayed": 0,
+            "distanceWalkedM": 0.0,
+            "eatDrinksPlayed": 0,
+            "groomsPlayed": 0,
+            "homecomingsTriggered": 0,
+            "lateralSlideRejects": 0,
+            "pathRequests": 1,
+            "petAccepted": 0,
+            "petAttempts": 0,
+            "petRejected": 0,
+            "scratchesPlayed": 0,
+            "stateTransitions": 3,
+            "stretchesPlayed": 0,
+            "stuckRecoveries": 0,
+            "turnMidClipSwitches": 0,
+            "turnsInPlace": 1,
+            "visitedAnchors": {
+              "living_rug_center": 2
+            },
+            "visitedStates": {
+              "approach": 1,
+              "idle": 2
+            }
+          },
+          "chunkActive": 63,
+          "chunkLoads": 63,
+          "chunkReleases": 0,
+          "direction": [
+            0.154702469706535,
+            -0.00985914282500744,
+            0.987911939620972
+          ],
+          "eye": [
+            3.52010178565979,
+            4.71415281295776,
+            -6.66732883453369
+          ],
+          "fixtures": true,
+          "focused": true,
+          "hearth": true,
+          "ocean": {
+            "cascades": 2,
+            "contract": {
+              "fftActive": true,
+              "fftCascades": 2,
+              "fftMapSize": 128,
+              "fftUpdateHz": 30.0,
+              "storm": 0.0,
+              "surfaceClock": 2.734,
+              "swell": 0.92,
+              "waterlineY": 0.034,
+              "wind": [
+                -0.55,
+                0.22
+              ]
+            },
+            "dispatchCount": 115,
+            "fftEnabled": true,
+            "mapSize": 128,
+            "pausedByVisibility": false,
+            "updateHz": 30.0,
+            "weather": "day"
+          },
+          "physicsProcessingNodes": 6,
+          "playerPos": [
+            3.52,
+            3.08,
+            -6.66
+          ],
+          "processingNodes": 5,
+          "residentActors": 6,
+          "scale": 0.769999980926514,
+          "scalingMode": 2,
+          "sdfgiEnabled": true,
+          "seat": "",
+          "submerged": false,
+          "visibleLightsCount": 2,
+          "visibleMeshInstances": 1279,
+          "visibleMultiMeshInstances": 2519,
+          "visibleMultiMeshes": 38,
+          "vsync": 1,
+          "waterMode": 0,
+          "weather": "day"
+        },
+        "after": {
+          "activeCameraSdfgi": true,
+          "activeShadowLights": [
+            {
+              "distToPlayerM": 29.5,
+              "energy": 2.03,
+              "name": "WorldSun",
+              "type": "DirectionalLight3D"
+            },
+            {
+              "distToPlayerM": 14.7,
+              "energy": 0.4,
+              "name": "HearthFireLight",
+              "type": "OmniLight3D"
+            }
+          ],
+          "activeShadowLightsCount": 2,
+          "audioMuted": false,
+          "cameraUsesOverrideEnvironment": false,
+          "cap": 60,
+          "catState": "sleep",
+          "catStats": {
+            "anchorYawSnaps": 0,
+            "avoidanceTriggers": 0,
+            "blockedPathReplans": 0,
+            "chirpsPlayed": 0,
+            "distanceWalkedM": 0.901,
+            "eatDrinksPlayed": 0,
+            "groomsPlayed": 0,
+            "homecomingsTriggered": 0,
+            "lateralSlideRejects": 0,
+            "pathRequests": 2,
+            "petAccepted": 0,
+            "petAttempts": 0,
+            "petRejected": 0,
+            "scratchesPlayed": 0,
+            "stateTransitions": 6,
+            "stretchesPlayed": 0,
+            "stuckRecoveries": 0,
+            "turnMidClipSwitches": 0,
+            "turnsInPlace": 3,
+            "visitedAnchors": {
+              "cat_bed_spot": 1,
+              "living_rug_center": 2
+            },
+            "visitedStates": {
+              "approach": 1,
+              "idle": 2,
+              "lie_down": 1,
+              "roam": 1,
+              "sleep": 1
+            }
+          },
+          "chunkActive": 63,
+          "chunkLoads": 63,
+          "chunkReleases": 0,
+          "direction": [
+            0.0314677059650421,
+            -3.41821555593924e-06,
+            -0.999504804611206
+          ],
+          "eye": [
+            5.17466640472412,
+            4.89032983779907,
+            -10.2528696060181
+          ],
+          "fixtures": true,
+          "focused": true,
+          "hearth": true,
+          "ocean": {
+            "cascades": 2,
+            "contract": {
+              "fftActive": true,
+              "fftCascades": 2,
+              "fftMapSize": 128,
+              "fftUpdateHz": 30.0,
+              "storm": 0.0,
+              "surfaceClock": 33.238,
+              "swell": 0.92,
+              "waterlineY": 0.034,
+              "wind": [
+                -0.55,
+                0.22
+              ]
+            },
+            "dispatchCount": 1801,
+            "fftEnabled": true,
+            "mapSize": 128,
+            "pausedByVisibility": false,
+            "updateHz": 30.0,
+            "weather": "day"
+          },
+          "physicsProcessingNodes": 6,
+          "playerPos": [
+            5.18,
+            3.26,
+            -10.26
+          ],
+          "processingNodes": 5,
+          "residentActors": 6,
+          "scale": 0.769999980926514,
+          "scalingMode": 2,
+          "sdfgiEnabled": true,
+          "seat": "",
+          "submerged": false,
+          "visibleLightsCount": 2,
+          "visibleMeshInstances": 1279,
+          "visibleMultiMeshInstances": 2519,
+          "visibleMultiMeshes": 38,
+          "vsync": 1,
+          "waterMode": 0,
+          "weather": "day"
+        },
+        "finalCounters": {
+          "drawCalls": 827,
+          "nodeCount": 3722,
+          "resourceCount": 2256,
+          "triangles": 723415,
+          "vramMiB": 2946.3125
+        },
+        "gpuRenderMs": null,
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "cpuRenderMs": {
+          "max": 9.461,
+          "mean": 1.14,
+          "n": 1748,
+          "p50": 1.131,
+          "p95": 1.437,
+          "p99": 1.626
+        }
+      },
+      "source": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+      "hostSamples": [
+        {
+          "tSec": 15.062,
+          "unixSec": 1797323765.041,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 4.998,
+          "observerCpuSec": 0.0232,
+          "readWallSec": 0.047,
+          "godotCpuPct": 36.4,
+          "godotRssMiB": 928.6,
+          "deviceGpuBusy": {
+            "devicePct": 98,
+            "rendererPct": 98,
+            "tilerPct": 98
+          },
+          "systemPowerInApiW": 17.178,
+          "systemLoadApiW": 27.643,
+          "batteryPowerSignedApiW": -10.465,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 10.465,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 20.074,
+          "unixSec": 1797323770.053,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.012,
+          "observerCpuSec": 0.03007,
+          "readWallSec": 0.054,
+          "godotCpuPct": 53.6,
+          "godotRssMiB": 902.4,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.178,
+          "systemLoadApiW": 27.643,
+          "batteryPowerSignedApiW": -10.465,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 10.465,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 25.081,
+          "unixSec": 1797323775.06,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.007,
+          "observerCpuSec": 0.03765,
+          "readWallSec": 0.056,
+          "godotCpuPct": 52.1,
+          "godotRssMiB": 835.9,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.178,
+          "systemLoadApiW": 27.643,
+          "batteryPowerSignedApiW": -10.465,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 10.465,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 30.082,
+          "unixSec": 1797323780.061,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.001,
+          "observerCpuSec": 0.04404,
+          "readWallSec": 0.052,
+          "godotCpuPct": 46.7,
+          "godotRssMiB": 837.7,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.178,
+          "systemLoadApiW": 27.643,
+          "batteryPowerSignedApiW": -10.465,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 10.465,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 35.172,
+          "unixSec": 1797323785.151,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.09,
+          "observerCpuSec": 0.05599,
+          "readWallSec": 0.142,
+          "godotCpuPct": 49.0,
+          "godotRssMiB": 344.9,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.178,
+          "systemLoadApiW": 27.643,
+          "batteryPowerSignedApiW": -10.465,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 10.465,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 40.087,
+          "unixSec": 1797323790.066,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 4.915,
+          "observerCpuSec": 0.06345,
+          "readWallSec": 0.056,
+          "godotCpuPct": 38.3,
+          "godotRssMiB": 318.2,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      ],
+      "rssWindowMiB": [
+        928.6,
+        902.4,
+        835.9,
+        837.7,
+        344.9,
+        318.2
+      ],
+      "rssWindowMedianMiB": 836.8,
+      "savedStartSha": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39",
+      "withinThreshold": true,
+      "validMovement": true,
+      "supervised": true
+    },
+    "perf-on": {
+      "frames": 1766,
+      "durationS": 30.510682,
+      "fps": 57.88136758136052,
+      "p95Ms": 22.314,
+      "p99Ms": 24.39,
+      "nearestP95Ms": 22.34,
+      "nearestP99Ms": 24.716,
+      "maxMs": 57.861,
+      "overMs": {
+        "33.333": 4,
+        "50": 2,
+        "100": 0
+      },
+      "movementM": 62.2475337684155,
+      "waypoints": 20,
+      "visible": {
+        "before": {
+          "activeCameraSdfgi": true,
+          "activeShadowLights": [
+            {
+              "distToPlayerM": 26.8,
+              "energy": 2.03,
+              "name": "WorldSun",
+              "type": "DirectionalLight3D"
+            },
+            {
+              "distToPlayerM": 12.4,
+              "energy": 0.45,
+              "name": "HearthFireLight",
+              "type": "OmniLight3D"
+            }
+          ],
+          "activeShadowLightsCount": 2,
+          "audioMuted": false,
+          "cameraUsesOverrideEnvironment": false,
+          "cap": 60,
+          "catState": "idle",
+          "catStats": {
+            "anchorYawSnaps": 0,
+            "avoidanceTriggers": 0,
+            "blockedPathReplans": 0,
+            "chirpsPlayed": 0,
+            "distanceWalkedM": 0.0,
+            "eatDrinksPlayed": 0,
+            "groomsPlayed": 0,
+            "homecomingsTriggered": 0,
+            "lateralSlideRejects": 0,
+            "pathRequests": 1,
+            "petAccepted": 0,
+            "petAttempts": 0,
+            "petRejected": 0,
+            "scratchesPlayed": 0,
+            "stateTransitions": 3,
+            "stretchesPlayed": 0,
+            "stuckRecoveries": 0,
+            "turnMidClipSwitches": 0,
+            "turnsInPlace": 1,
+            "visitedAnchors": {
+              "living_rug_center": 2
+            },
+            "visitedStates": {
+              "approach": 1,
+              "idle": 2
+            }
+          },
+          "chunkActive": 63,
+          "chunkLoads": 63,
+          "chunkReleases": 0,
+          "direction": [
+            0.146189272403717,
+            -0.00443845614790916,
+            0.989246726036072
+          ],
+          "eye": [
+            3.54092597961426,
+            4.70741653442383,
+            -6.57678890228271
+          ],
+          "fixtures": true,
+          "focused": true,
+          "hearth": true,
+          "ocean": {
+            "cascades": 2,
+            "contract": {
+              "fftActive": true,
+              "fftCascades": 2,
+              "fftMapSize": 128,
+              "fftUpdateHz": 30.0,
+              "storm": 0.0,
+              "surfaceClock": 2.672,
+              "swell": 0.92,
+              "waterlineY": 0.034,
+              "wind": [
+                -0.55,
+                0.22
+              ]
+            },
+            "dispatchCount": 110,
+            "fftEnabled": true,
+            "mapSize": 128,
+            "pausedByVisibility": false,
+            "updateHz": 30.0,
+            "weather": "day"
+          },
+          "physicsProcessingNodes": 6,
+          "playerPos": [
+            3.54,
+            3.06,
+            -6.58
+          ],
+          "processingNodes": 5,
+          "residentActors": 6,
+          "scale": 0.769999980926514,
+          "scalingMode": 2,
+          "sdfgiEnabled": true,
+          "seat": "",
+          "submerged": false,
+          "visibleLightsCount": 2,
+          "visibleMeshInstances": 1279,
+          "visibleMultiMeshInstances": 2519,
+          "visibleMultiMeshes": 38,
+          "vsync": 1,
+          "waterMode": 0,
+          "weather": "day"
+        },
+        "after": {
+          "activeCameraSdfgi": true,
+          "activeShadowLights": [
+            {
+              "distToPlayerM": 29.6,
+              "energy": 2.03,
+              "name": "WorldSun",
+              "type": "DirectionalLight3D"
+            },
+            {
+              "distToPlayerM": 14.7,
+              "energy": 0.4,
+              "name": "HearthFireLight",
+              "type": "OmniLight3D"
+            }
+          ],
+          "activeShadowLightsCount": 2,
+          "audioMuted": false,
+          "cameraUsesOverrideEnvironment": false,
+          "cap": 60,
+          "catState": "sleep",
+          "catStats": {
+            "anchorYawSnaps": 0,
+            "avoidanceTriggers": 0,
+            "blockedPathReplans": 0,
+            "chirpsPlayed": 0,
+            "distanceWalkedM": 0.901,
+            "eatDrinksPlayed": 0,
+            "groomsPlayed": 0,
+            "homecomingsTriggered": 0,
+            "lateralSlideRejects": 0,
+            "pathRequests": 2,
+            "petAccepted": 0,
+            "petAttempts": 0,
+            "petRejected": 0,
+            "scratchesPlayed": 0,
+            "stateTransitions": 6,
+            "stretchesPlayed": 0,
+            "stuckRecoveries": 0,
+            "turnMidClipSwitches": 0,
+            "turnsInPlace": 3,
+            "visitedAnchors": {
+              "cat_bed_spot": 1,
+              "living_rug_center": 2
+            },
+            "visitedStates": {
+              "approach": 1,
+              "idle": 2,
+              "lie_down": 1,
+              "roam": 1,
+              "sleep": 1
+            }
+          },
+          "chunkActive": 63,
+          "chunkLoads": 63,
+          "chunkReleases": 0,
+          "direction": [
+            0.0159460324794054,
+            -1.90088894669316e-06,
+            -0.999872863292694
+          ],
+          "eye": [
+            5.16596555709839,
+            4.89025211334229,
+            -10.4184694290161
+          ],
+          "fixtures": true,
+          "focused": true,
+          "hearth": true,
+          "ocean": {
+            "cascades": 2,
+            "contract": {
+              "fftActive": true,
+              "fftCascades": 2,
+              "fftMapSize": 128,
+              "fftUpdateHz": 30.0,
+              "storm": 0.0,
+              "surfaceClock": 33.241,
+              "swell": 0.92,
+              "waterlineY": 0.034,
+              "wind": [
+                -0.55,
+                0.22
+              ]
+            },
+            "dispatchCount": 1872,
+            "fftEnabled": true,
+            "mapSize": 128,
+            "pausedByVisibility": false,
+            "updateHz": 30.0,
+            "weather": "day"
+          },
+          "physicsProcessingNodes": 6,
+          "playerPos": [
+            5.16,
+            3.26,
+            -10.42
+          ],
+          "processingNodes": 5,
+          "residentActors": 6,
+          "scale": 0.769999980926514,
+          "scalingMode": 2,
+          "sdfgiEnabled": true,
+          "seat": "",
+          "submerged": false,
+          "visibleLightsCount": 2,
+          "visibleMeshInstances": 1279,
+          "visibleMultiMeshInstances": 2519,
+          "visibleMultiMeshes": 38,
+          "vsync": 1,
+          "waterMode": 0,
+          "weather": "day"
+        },
+        "finalCounters": {
+          "drawCalls": 831,
+          "nodeCount": 3722,
+          "resourceCount": 2256,
+          "triangles": 726503,
+          "vramMiB": 2945.8125
+        },
+        "gpuRenderMs": null,
+        "gpuTimerStatus": "NOT_AVAILABLE",
+        "cpuRenderMs": {
+          "max": 2.645,
+          "mean": 1.131,
+          "n": 1767,
+          "p50": 1.138,
+          "p95": 1.435,
+          "p99": 1.646
+        }
+      },
+      "source": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+      "hostSamples": [
+        {
+          "tSec": 15.074,
+          "unixSec": 1797323810.259,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.022,
+          "observerCpuSec": 0.02516,
+          "readWallSec": 0.059,
+          "godotCpuPct": 45.8,
+          "godotRssMiB": 877.2,
+          "deviceGpuBusy": {
+            "devicePct": 95,
+            "rendererPct": 94,
+            "tilerPct": 94
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 20.08,
+          "unixSec": 1797323815.265,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.006,
+          "observerCpuSec": 0.03306,
+          "readWallSec": 0.059,
+          "godotCpuPct": 44.8,
+          "godotRssMiB": 714.8,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 25.084,
+          "unixSec": 1797323820.269,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.004,
+          "observerCpuSec": 0.04099,
+          "readWallSec": 0.059,
+          "godotCpuPct": 48.5,
+          "godotRssMiB": 670.0,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 30.087,
+          "unixSec": 1797323825.272,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.003,
+          "observerCpuSec": 0.04819,
+          "readWallSec": 0.057,
+          "godotCpuPct": 45.0,
+          "godotRssMiB": 618.0,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 35.094,
+          "unixSec": 1797323830.279,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.007,
+          "observerCpuSec": 0.05615,
+          "readWallSec": 0.059,
+          "godotCpuPct": 50.0,
+          "godotRssMiB": 619.4,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 98,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        },
+        {
+          "tSec": 40.095,
+          "unixSec": 1797323835.28,
+          "phase": "r01_native_junction_walk_30s",
+          "elapsedSinceSampleSec": 5.001,
+          "observerCpuSec": 0.06375,
+          "readWallSec": 0.056,
+          "godotCpuPct": 50.9,
+          "godotRssMiB": 560.3,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "systemPowerInApiW": 17.137,
+          "systemLoadApiW": 40.658,
+          "batteryPowerSignedApiW": -23.521,
+          "batteryChargeApiW": 0.0,
+          "batteryDischargeApiW": 23.521,
+          "externalConnected": true,
+          "isCharging": false,
+          "fullyCharged": true,
+          "batteryCapacityPct": 100,
+          "batteryCapacityRaw": 100,
+          "batteryMaxCapacityRaw": 100,
+          "powerMode": "AC_FULL",
+          "outliersFiltered": [],
+          "thermalStateRaw": 0,
+          "thermalState": "nominal",
+          "pmsetThermWarn": false,
+          "pmsetThermOutput": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      ],
+      "rssWindowMiB": [
+        877.2,
+        714.8,
+        670.0,
+        618.0,
+        619.4,
+        560.3
+      ],
+      "rssWindowMedianMiB": 644.7,
+      "savedStartSha": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39",
+      "withinThreshold": true,
+      "validMovement": true,
+      "supervised": true
+    }
+  },
+  "budget": {
+    "matchedCameraWeatherAndExposure": true,
+    "poses": {
+      "geometry-on": {
+        "a-low-reverse": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.1,
+            3.94,
+            -10.7
+          ],
+          "forward": [
+            -0.416,
+            -0.279,
+            0.866
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "a-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "a-shoulder": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-porch": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -6.523,
+            4.32,
+            2.361
+          ],
+          "forward": [
+            0.841,
+            -0.184,
+            -0.509
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "c-far-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            0.4,
+            2.25,
+            9.8
+          ],
+          "forward": [
+            0.775,
+            -0.286,
+            0.564
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-near-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            4.28,
+            1.004,
+            13.68
+          ],
+          "forward": [
+            0.877,
+            -0.386,
+            0.285
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-side-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.8,
+            1.925,
+            15.88
+          ],
+          "forward": [
+            0.405,
+            -0.766,
+            -0.499
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        }
+      },
+      "geometry-off": {
+        "a-low-reverse": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.1,
+            3.94,
+            -10.7
+          ],
+          "forward": [
+            -0.416,
+            -0.279,
+            0.866
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "a-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "a-shoulder": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-porch": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -6.523,
+            4.32,
+            2.361
+          ],
+          "forward": [
+            0.841,
+            -0.184,
+            -0.509
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "c-far-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            0.4,
+            2.25,
+            9.8
+          ],
+          "forward": [
+            0.775,
+            -0.286,
+            0.564
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-near-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            4.28,
+            1.004,
+            13.68
+          ],
+          "forward": [
+            0.877,
+            -0.386,
+            0.285
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-side-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.8,
+            1.925,
+            15.88
+          ],
+          "forward": [
+            0.405,
+            -0.766,
+            -0.499
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        }
+      },
+      "geometry-a0": {
+        "a-low-reverse": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.1,
+            3.94,
+            -10.7
+          ],
+          "forward": [
+            -0.416,
+            -0.279,
+            0.866
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "a-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "a-shoulder": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            3.549,
+            4.639,
+            -6.464
+          ],
+          "forward": [
+            0.374,
+            -0.27,
+            -0.887
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-porch": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -6.523,
+            4.32,
+            2.361
+          ],
+          "forward": [
+            0.841,
+            -0.184,
+            -0.509
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "b-window-rain": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            -4.85,
+            4.25,
+            -0.65
+          ],
+          "forward": [
+            0.985,
+            -0.123,
+            0.125
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "night"
+        },
+        "c-far-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            0.4,
+            2.25,
+            9.8
+          ],
+          "forward": [
+            0.775,
+            -0.286,
+            0.564
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-near-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            4.28,
+            1.004,
+            13.68
+          ],
+          "forward": [
+            0.877,
+            -0.386,
+            0.285
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        },
+        "c-side-rock": {
+          "activeEnvironment": "",
+          "exposure": 1.0,
+          "eye": [
+            5.8,
+            1.925,
+            15.88
+          ],
+          "forward": [
+            0.405,
+            -0.766,
+            -0.499
+          ],
+          "fov": 59.0,
+          "isPlayerCamera": true,
+          "sdfgi": true,
+          "weather": "day"
+        }
+      }
+    },
+    "peaks": {
+      "geometry-on": {
+        "a-low-reverse": {
+          "drawCalls": 1041,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1570420,
+          "vramMiB": 2946.09375
+        },
+        "a-rain": {
+          "drawCalls": 803,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 791135,
+          "vramMiB": 2941.234375
+        },
+        "a-shoulder": {
+          "drawCalls": 785,
+          "nodeCount": 3735,
+          "resourceCount": 2256,
+          "triangles": 745569,
+          "vramMiB": 2913.265625
+        },
+        "b-porch": {
+          "drawCalls": 700,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1171793,
+          "vramMiB": 2946.09375
+        },
+        "b-window": {
+          "drawCalls": 437,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 837126,
+          "vramMiB": 2946.09375
+        },
+        "b-window-rain": {
+          "drawCalls": 1122,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 2007983,
+          "vramMiB": 2941.734375
+        },
+        "c-far-rock": {
+          "drawCalls": 141,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 410776,
+          "vramMiB": 2946.375
+        },
+        "c-near-rock": {
+          "drawCalls": 205,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 669816,
+          "vramMiB": 2946.375
+        },
+        "c-side-rock": {
+          "drawCalls": 134,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 304212,
+          "vramMiB": 2946.375
+        }
+      },
+      "geometry-off": {
+        "a-low-reverse": {
+          "drawCalls": 1041,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1569892,
+          "vramMiB": 2946.09375
+        },
+        "a-rain": {
+          "drawCalls": 803,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 790871,
+          "vramMiB": 2941.234375
+        },
+        "a-shoulder": {
+          "drawCalls": 785,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 745129,
+          "vramMiB": 2913.296875
+        },
+        "b-porch": {
+          "drawCalls": 700,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1171353,
+          "vramMiB": 2946.09375
+        },
+        "b-window": {
+          "drawCalls": 437,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 836782,
+          "vramMiB": 2946.09375
+        },
+        "b-window-rain": {
+          "drawCalls": 1122,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 2007551,
+          "vramMiB": 2941.734375
+        },
+        "c-far-rock": {
+          "drawCalls": 141,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 410776,
+          "vramMiB": 2946.375
+        },
+        "c-near-rock": {
+          "drawCalls": 205,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 669816,
+          "vramMiB": 2946.375
+        },
+        "c-side-rock": {
+          "drawCalls": 134,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 303892,
+          "vramMiB": 2946.375
+        }
+      },
+      "geometry-a0": {
+        "a-low-reverse": {
+          "drawCalls": 1039,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1558548,
+          "vramMiB": 2946.09375
+        },
+        "a-rain": {
+          "drawCalls": 803,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 790871,
+          "vramMiB": 2941.234375
+        },
+        "a-shoulder": {
+          "drawCalls": 785,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 745129,
+          "vramMiB": 2913.453125
+        },
+        "b-porch": {
+          "drawCalls": 700,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 1171353,
+          "vramMiB": 2946.09375
+        },
+        "b-window": {
+          "drawCalls": 434,
+          "nodeCount": 3736,
+          "resourceCount": 2256,
+          "triangles": 836782,
+          "vramMiB": 2946.09375
+        },
+        "b-window-rain": {
+          "drawCalls": 1120,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 2007551,
+          "vramMiB": 2942.234375
+        },
+        "c-far-rock": {
+          "drawCalls": 138,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 410776,
+          "vramMiB": 2946.375
+        },
+        "c-near-rock": {
+          "drawCalls": 208,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 669936,
+          "vramMiB": 2946.375
+        },
+        "c-side-rock": {
+          "drawCalls": 130,
+          "nodeCount": 3812,
+          "resourceCount": 2256,
+          "triangles": 303892,
+          "vramMiB": 2946.375
+        }
+      }
+    },
+    "deltasFromControl": {
+      "geometry-off": {
+        "a-low-reverse": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 528,
+          "vramMiB": 0.0
+        },
+        "a-rain": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 264,
+          "vramMiB": 0.0
+        },
+        "a-shoulder": {
+          "drawCalls": 0,
+          "nodeCount": -1,
+          "resourceCount": 0,
+          "triangles": 440,
+          "vramMiB": -0.03125
+        },
+        "b-porch": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 440,
+          "vramMiB": 0.0
+        },
+        "b-window": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 344,
+          "vramMiB": 0.0
+        },
+        "b-window-rain": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 432,
+          "vramMiB": 0.0
+        },
+        "c-far-rock": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 0,
+          "vramMiB": 0.0
+        },
+        "c-near-rock": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 0,
+          "vramMiB": 0.0
+        },
+        "c-side-rock": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 320,
+          "vramMiB": 0.0
+        }
+      },
+      "geometry-a0": {
+        "a-low-reverse": {
+          "drawCalls": 2,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 11872,
+          "vramMiB": 0.0
+        },
+        "a-rain": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 264,
+          "vramMiB": 0.0
+        },
+        "a-shoulder": {
+          "drawCalls": 0,
+          "nodeCount": -1,
+          "resourceCount": 0,
+          "triangles": 440,
+          "vramMiB": -0.1875
+        },
+        "b-porch": {
+          "drawCalls": 0,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 440,
+          "vramMiB": 0.0
+        },
+        "b-window": {
+          "drawCalls": 3,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 344,
+          "vramMiB": 0.0
+        },
+        "b-window-rain": {
+          "drawCalls": 2,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 432,
+          "vramMiB": -0.5
+        },
+        "c-far-rock": {
+          "drawCalls": 3,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 0,
+          "vramMiB": 0.0
+        },
+        "c-near-rock": {
+          "drawCalls": -3,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": -120,
+          "vramMiB": 0.0
+        },
+        "c-side-rock": {
+          "drawCalls": 4,
+          "nodeCount": 0,
+          "resourceCount": 0,
+          "triangles": 320,
+          "vramMiB": 0.0
+        }
+      }
+    },
+    "maxIncreaseByControl": {
+      "geometry-off": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 528,
+        "vramMiB": 0.0
+      },
+      "geometry-a0": {
+        "drawCalls": 4,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 11872,
+        "vramMiB": 0.0
+      }
+    }
+  }
+}

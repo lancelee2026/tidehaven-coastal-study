@@ -1,0 +1,229 @@
+{
+  "geometry": {
+    "coast_walk": {
+      "visualCollisionHashEqual": true,
+      "beforeFaces": 68,
+      "afterFaces": 68,
+      "navPolygonsUnchanged": true,
+      "geometryUnchanged": true,
+      "a0ShoulderGeometryEqual": true,
+      "a0Material": "res://shaders/coastal_track.gdshader",
+      "onMaterial": "res://shaders/private_bay_junction.gdshader",
+      "changedTriangleCount": 0,
+      "identicalTriangleDuplicates": 0,
+      "minChangedProjectedAreaM2": null,
+      "maxSameBodyProjectedOverlapM2": 0,
+      "nonUpwardNewFaces": 0,
+      "maxCoincidentEdgeEndpointDeltaM": 0,
+      "triangleAreaOutsideEnvelopeM2": 0.0,
+      "outsideSurface": {
+        "projectedSymmetricDifferenceM2": 0.0,
+        "maxHeightDeltaAtOutsideIntersectionVerticesM": 0.0
+      },
+      "oldTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "newTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "oldChannels": {
+        "maxUvDeltaAtCoincidentVertices": 0.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      },
+      "newChannels": {
+        "maxUvDeltaAtCoincidentVertices": 0.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      }
+    },
+    "coast_walk/GradedVerge": {
+      "visualCollisionHashEqual": true,
+      "beforeFaces": 2292,
+      "afterFaces": 2372,
+      "navPolygonsUnchanged": true,
+      "geometryUnchanged": false,
+      "a0ShoulderGeometryEqual": true,
+      "a0Material": "res://shaders/coastal_track.gdshader",
+      "onMaterial": "res://shaders/private_bay_junction.gdshader",
+      "changedTriangleCount": 127,
+      "identicalTriangleDuplicates": 0,
+      "minChangedProjectedAreaM2": 1.158264240074028e-07,
+      "maxSameBodyProjectedOverlapM2": 8.861723299396704e-09,
+      "nonUpwardNewFaces": 0,
+      "maxCoincidentEdgeEndpointDeltaM": 0.0,
+      "triangleAreaOutsideEnvelopeM2": 0.35918887191561455,
+      "outsideSurface": {
+        "projectedSymmetricDifferenceM2": 1.3481642337856086e-08,
+        "maxHeightDeltaAtOutsideIntersectionVerticesM": 1.2526530568379712e-07
+      },
+      "oldTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "newTJunctions": {
+        "projectedTJunctionContacts": 9,
+        "maxHeightDeltaM": 1.1895201909584152e-07
+      },
+      "oldChannels": {
+        "maxUvDeltaAtCoincidentVertices": 1.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      },
+      "newChannels": {
+        "maxUvDeltaAtCoincidentVertices": 1.0000000484979452,
+        "maxNormalDeltaAtCoincidentVertices": 0.691922325414745
+      }
+    },
+    "saltwind_commute": {
+      "visualCollisionHashEqual": true,
+      "beforeFaces": 344,
+      "afterFaces": 344,
+      "navPolygonsUnchanged": true,
+      "geometryUnchanged": true,
+      "a0ShoulderGeometryEqual": true,
+      "a0Material": "res://shaders/coastal_track.gdshader",
+      "onMaterial": "res://shaders/private_bay_junction.gdshader",
+      "changedTriangleCount": 0,
+      "identicalTriangleDuplicates": 0,
+      "minChangedProjectedAreaM2": null,
+      "maxSameBodyProjectedOverlapM2": 0,
+      "nonUpwardNewFaces": 0,
+      "maxCoincidentEdgeEndpointDeltaM": 0,
+      "triangleAreaOutsideEnvelopeM2": 0.0,
+      "outsideSurface": {
+        "projectedSymmetricDifferenceM2": 0.0,
+        "maxHeightDeltaAtOutsideIntersectionVerticesM": 0.0
+      },
+      "oldTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "newTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "oldChannels": {
+        "maxUvDeltaAtCoincidentVertices": 0.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      },
+      "newChannels": {
+        "maxUvDeltaAtCoincidentVertices": 0.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      }
+    },
+    "saltwind_commute/GradedVerge": {
+      "visualCollisionHashEqual": true,
+      "beforeFaces": 1520,
+      "afterFaces": 1528,
+      "navPolygonsUnchanged": true,
+      "geometryUnchanged": false,
+      "a0ShoulderGeometryEqual": true,
+      "a0Material": "res://shaders/coastal_track.gdshader",
+      "onMaterial": "res://shaders/private_bay_junction.gdshader",
+      "changedTriangleCount": 10,
+      "identicalTriangleDuplicates": 0,
+      "minChangedProjectedAreaM2": 1.3940811186330725e-05,
+      "maxSameBodyProjectedOverlapM2": 0.0,
+      "nonUpwardNewFaces": 0,
+      "maxCoincidentEdgeEndpointDeltaM": 0.0,
+      "triangleAreaOutsideEnvelopeM2": 0.10304410292989408,
+      "outsideSurface": {
+        "projectedSymmetricDifferenceM2": 5.8194420383184033e-08,
+        "maxHeightDeltaAtOutsideIntersectionVerticesM": 2.023025933439726e-07
+      },
+      "oldTJunctions": {
+        "projectedTJunctionContacts": 0,
+        "maxHeightDeltaM": 0.0
+      },
+      "newTJunctions": {
+        "projectedTJunctionContacts": 6,
+        "maxHeightDeltaM": 2.0250587962067357e-07
+      },
+      "oldChannels": {
+        "maxUvDeltaAtCoincidentVertices": 1.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      },
+      "newChannels": {
+        "maxUvDeltaAtCoincidentVertices": 1.0,
+        "maxNormalDeltaAtCoincidentVertices": 0.0
+      }
+    }
+  },
+  "saltwindDeletedProjectionM2": 0.02560001984527998,
+  "uncoveredByFinalCoastShoulderM2": 2.2899072919148745e-08,
+  "uncoveredBounds": [
+    2.5680114838517456,
+    -6.618402959206358,
+    2.92127633094788,
+    -6.25596046447754
+  ],
+  "sampleSets": {
+    "grid63": {
+      "points": 63,
+      "lostTopHits": 0,
+      "fewerLayerHits": 2,
+      "largestSurfaceDropM": 0.03339242935179998,
+      "maxExternalOrBoundaryChangeM": 9.53674316983566e-06,
+      "maxMeshRayHeightErrorM": 7.481441012657797e-05,
+      "shoulderRayHitsWithoutMeshProjection": 0,
+      "maxRaySlopeDegrees": 49.454481098621834
+    },
+    "dense336": {
+      "points": 336,
+      "lostTopHits": 0,
+      "fewerLayerHits": 46,
+      "largestSurfaceDropM": 0.047710895538329634,
+      "maxExternalOrBoundaryChangeM": 4.720687867010298e-05,
+      "maxMeshRayHeightErrorM": 5.3242250242835354e-05,
+      "shoulderRayHitsWithoutMeshProjection": 0,
+      "maxRaySlopeDegrees": 42.88767431880163
+    },
+    "border50mm": {
+      "points": 178,
+      "lostTopHits": 0,
+      "fewerLayerHits": 0,
+      "largestSurfaceDropM": 4.5299530029740964e-05,
+      "maxExternalOrBoundaryChangeM": 4.5299530029740964e-05,
+      "maxMeshRayHeightErrorM": 5.623654749964402e-05,
+      "shoulderRayHitsWithoutMeshProjection": 0,
+      "maxRaySlopeDegrees": 42.93448210131244
+    },
+    "saltwindSeam8mm": {
+      "points": 552,
+      "lostTopHits": 0,
+      "fewerLayerHits": 400,
+      "largestSurfaceDropM": 5.221366882013356e-05,
+      "maxExternalOrBoundaryChangeM": 0,
+      "maxMeshRayHeightErrorM": 4.720478046804644e-05,
+      "shoulderRayHitsWithoutMeshProjection": 0,
+      "maxRaySlopeDegrees": 40.708124747911086
+    }
+  },
+  "structures": {
+    "coast_walk": {
+      "bodyClass": "StaticBody3D",
+      "bodyLayer": 3,
+      "collisionEnabled": true,
+      "collisionShape": "ConcavePolygonShape3D",
+      "navVerticesHash": "3f7673f0b0e985129829348ae5752a799af490b030c664e80706b00edbc5e17d"
+    },
+    "saltwind_commute": {
+      "bodyClass": "StaticBody3D",
+      "bodyLayer": 3,
+      "collisionEnabled": true,
+      "collisionShape": "ConcavePolygonShape3D",
+      "navVerticesHash": "1f76354c9e504bbc3e4af865a9331219ee7a55b112dc0671eae806573701eb7d"
+    }
+  },
+  "protectedComparable": {
+    "boat": true,
+    "rock": true,
+    "flora": true
+  },
+  "rollbackAgainstFrozen611": {
+    "coast_walk": true,
+    "coast_walk/GradedVerge": true,
+    "saltwind_commute": true,
+    "saltwind_commute/GradedVerge": true
+  }
+}

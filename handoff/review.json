@@ -1,8 +1,8 @@
 {
   "task": "TE-ENV-ART-01-R01",
   "revision": "FIRST_FILTERED_DEVELOPMENT_HANDOFF",
-  "status": "PARTIAL",
-  "role": "development",
+  "status": "READY_FOR_EXTERNAL_REVIEW",
+  "role": "independentQA",
   "branch": "te-g31/home-life",
   "sourceCommit": "c7078db8744f9509024f49be09d2f29c2f5686ec",
   "srcDiffLines": 608,
@@ -13,8 +13,8 @@
   "resume": "handoff/TE-ENV-ART-01-R01_RESUME.md",
   "productionGate": "HOLD",
   "qaLevel": "L2",
-  "qaStatus": "NOT_RUN",
-  "engineeringGate": "READY_FOR_REVIEW",
+  "qaStatus": "PASS_SCOPED",
+  "engineeringGate": "READY_TO_ADVANCE_RECOMMENDED",
   "productGate": "HOLD",
   "s2bSourceCommits": [
     "3ce9fb8",
@@ -1777,8 +1777,8 @@
     "independentQA": "NOT_RUN",
     "DEV_GATE": "PARTIAL",
     "QA_LEVEL": "L2",
-    "QA_STATUS": "NOT_RUN",
-    "ENGINEERING_GATE": "READY_FOR_REVIEW",
+    "QA_STATUS": "PASS_SCOPED",
+    "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
     "PRODUCT_GATE": "HOLD",
     "PRODUCTION_GATE": "HOLD",
     "WORKSPACE_GATE": "PASS",
@@ -1818,7 +1818,7 @@
     "LIFE_LOOP_GATE": "PASS_SCOPED",
     "PERFORMANCE_GATE": "PASS_SCOPED",
     "LIFECYCLE_GATE": "PARTIAL",
-    "HANDOFF_GATE": "FIRST_R01_FILTERED_DEVELOPMENT_SNAPSHOT",
+    "HANDOFF_GATE": "SECOND_FILTERED_QA_SNAPSHOT",
     "HUMAN_AUDIO_VISUAL": "NOT_RUN",
     "WINDOWS_GATE": "NOT_RUN",
     "FROZEN_STORY_GATE": "PASS_SCOPED",
@@ -1853,7 +1853,12 @@
     "R01-A05": "PASS_SCOPED",
     "R01-A06": "PASS_SCOPED",
     "R01-A07": "PASS_SCOPED",
-    "OP_17": "OPEN_SCOPED"
+    "OP_17": "OPEN_SCOPED",
+    "COLLISION_GATE": "PASS_SCOPED",
+    "TECHNICAL_RECOMMENDATION": "APPROVE_PARTIAL_PENDING_EXTERNAL_REVIEW",
+    "QA_SCOPE": "PASS_SCOPED",
+    "GEOMETRY_GATE": "PASS_SCOPED",
+    "WINDOWS": "NOT_RUN"
   },
   "performance": {
     "street-walk": {
@@ -1898,8 +1903,8 @@
     "handoff/evidence/env-art-01/r01/a-rain-before.jpg",
     "handoff/evidence/env-art-01/r01/a-rain-after.jpg"
   ],
-  "developmentLocalHead": "68ce408f6f5e8189c0282b93fc4b328a8a9a0d00",
-  "developmentPublicSnapshot": "c112fadd124feefc71d17e0238bb3f97df9487d4",
+  "developmentLocalHead": "031525b177a75f31cc02ed829df5ead97eb6bab2",
+  "developmentPublicSnapshot": "0839ffd0c7cb9b0dc4ba7bcb7b5bc905af5bc168",
   "temporaryP1Attempt": "fff6a24e3eccf08ab8ccfdfbdb1f58858ba04238",
   "temporaryP1Revert": "8965c8b6ea177c7837ed96c53a333715f14a0b9e",
   "finalWorktree": "HS09-TE-G20",
@@ -3441,7 +3446,7 @@
       }
     }
   },
-  "evidenceIndex": "handoff/evidence/env-art-01/r01/index.json",
+  "evidenceIndex": "handoff/evidence/env-art-01/r01/qa/index.json",
   "teG32ResidentLife": {
     "stage": "G32_RESIDENT_AUTONOMOUS_LIFE",
     "devGate": "PARTIAL",
@@ -4835,5 +4840,43 @@
     "sourceGeometry": "handoff/evidence/env-art-01/r01/geometry.json.gz",
     "nextStageStarted": false,
     "independentQaStarted": false
+  },
+  "envArt01R01IndependentL2QA": {
+    "source": "c7078db8744f9509024f49be09d2f29c2f5686ec",
+    "development": "0839ffd0c7cb9b0dc4ba7bcb7b5bc905af5bc168",
+    "gates": {
+      "QA_SCOPE": "PASS_SCOPED",
+      "GEOMETRY": "PASS_SCOPED",
+      "COLLISION": "PASS_SCOPED",
+      "TRAVERSAL": "PASS_SCOPED",
+      "SAVE_PROTECTION": "PASS_SCOPED",
+      "ROLLBACK": "PASS_SCOPED",
+      "PERFORMANCE": "PASS_SCOPED",
+      "RESOURCE_RESIDENCE": "PARTIAL",
+      "ART_SAMPLE": "PARTIAL",
+      "ASSET": "PASS_SCOPED",
+      "WORKSPACE": "PASS",
+      "HANDOFF": "SECOND_FILTERED_QA_SNAPSHOT",
+      "RUNTIME_GATE": "PASS_SCOPED",
+      "DEV_GATE": "PARTIAL",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "PASS_SCOPED",
+      "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+      "TECHNICAL_RECOMMENDATION": "APPROVE_PARTIAL_PENDING_EXTERNAL_REVIEW",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "LANCE_ART_ACCEPTANCE": "NOT_RUN",
+      "OP_17": "OPEN_SCOPED",
+      "OP_25_LONG_THERMAL": "OPEN",
+      "RENDER_JITTER_01": "OPEN",
+      "G30_CAT_COMMERCIAL_RELEASE_GATE": "BLOCKED",
+      "ORIGINAL_G34C_INDEPENDENT_SAVE_GATE": "FAIL",
+      "G34C_R01_INDEPENDENT_QA": "PASS_SCOPED",
+      "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED",
+      "OFFSHORE_NEAR_REEF_30S": "INHERITED_PASS_SCOPED",
+      "WINDOWS": "NOT_RUN"
+    },
+    "report": "handoff/evidence/env-art-01/r01/qa/REVIEW.md",
+    "index": "handoff/evidence/env-art-01/r01/qa/index.json"
   }
 }

@@ -1,0 +1,429 @@
+{
+  "artifacts": {
+    "seed": {
+      "primary": {
+        "type": "file",
+        "sha256": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39",
+        "size": 8324
+      },
+      ".bak": {
+        "type": "absent"
+      },
+      ".tmp": {
+        "type": "absent"
+      },
+      ".bak.tmp": {
+        "type": "absent"
+      },
+      ".g34c-previous": {
+        "type": "absent"
+      },
+      ".g34c-previous.tmp": {
+        "type": "absent"
+      },
+      ".g34c-transaction": {
+        "type": "absent"
+      },
+      ".g34c-transaction/intent": {
+        "type": "absent"
+      },
+      ".g34c-transaction/backup": {
+        "type": "absent"
+      }
+    },
+    "candidate": {
+      "primary": {
+        "type": "file",
+        "sha256": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0",
+        "size": 8323
+      },
+      ".bak": {
+        "type": "file",
+        "sha256": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39",
+        "size": 8324
+      },
+      ".tmp": {
+        "type": "absent"
+      },
+      ".bak.tmp": {
+        "type": "absent"
+      },
+      ".g34c-previous": {
+        "type": "absent"
+      },
+      ".g34c-previous.tmp": {
+        "type": "absent"
+      },
+      ".g34c-transaction": {
+        "type": "absent"
+      },
+      ".g34c-transaction/intent": {
+        "type": "absent"
+      },
+      ".g34c-transaction/backup": {
+        "type": "absent"
+      }
+    },
+    "rollback": {
+      "primary": {
+        "type": "file",
+        "sha256": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0",
+        "size": 8323
+      },
+      ".bak": {
+        "type": "absent"
+      },
+      ".tmp": {
+        "type": "absent"
+      },
+      ".bak.tmp": {
+        "type": "absent"
+      },
+      ".g34c-previous": {
+        "type": "absent"
+      },
+      ".g34c-previous.tmp": {
+        "type": "absent"
+      },
+      ".g34c-transaction": {
+        "type": "absent"
+      },
+      ".g34c-transaction/intent": {
+        "type": "absent"
+      },
+      ".g34c-transaction/backup": {
+        "type": "absent"
+      }
+    }
+  },
+  "chain": {
+    "seedByteMatch": true,
+    "rotationCopiedPriorBytes": true,
+    "rollbackByteMatch": true,
+    "candidateLocalReloadByteMatch": true
+  },
+  "compatibility": {
+    "schema": true,
+    "story": true,
+    "weather": true,
+    "placements": true,
+    "journal": true,
+    "observations": true
+  },
+  "residentVersion": [
+    3,
+    3,
+    3
+  ],
+  "inventoryStableKeys": {
+    "stacks": true,
+    "renewable": true,
+    "collectedForage": true
+  },
+  "backupReadOnlyRollbackInNewSlot": true,
+  "scope": "Isolated fixture. Primary alone staged in subsequent run; no unexercised claim about backup restore or production economy.",
+  "oldToOn": {
+    "artifactsAfterLoad": {
+      ".bak": {
+        "exists": false,
+        "sha256": null
+      },
+      ".bak.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "exists": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      "primary": {
+        "exists": true,
+        "sha256": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39"
+      }
+    },
+    "inventoryTypes": 0,
+    "keyFieldsMatch": true,
+    "loaded": {
+      "feet": [
+        3.29999995231628,
+        3.06385922431946,
+        -8.10000038146973
+      ],
+      "grounded": true,
+      "mounted": false,
+      "support": {
+        "at": [
+          3.29999995231628,
+          3.0472583770752,
+          -8.10000038146973
+        ],
+        "body": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+        "face": 493,
+        "normal": [
+          -0.332749634981155,
+          0.89746218919754,
+          -0.289550304412842
+        ]
+      },
+      "waterMode": 0
+    },
+    "observations": 0,
+    "residentLifeVersion": 3.0,
+    "savedFeet": [
+      3.29999995231628,
+      3.08299994468689,
+      -8.10000038146973
+    ],
+    "schema": "2.1.0",
+    "slotSha": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39",
+    "story": "g33b"
+  },
+  "candidateF5F9": {
+    "artifactsAfterLoad": {
+      ".bak": {
+        "exists": true,
+        "sha256": "f17068f9764466e081e412c36ff6e529832e0ace602e7f1d50fd2ec36addcc39"
+      },
+      ".bak.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "exists": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      "primary": {
+        "exists": true,
+        "sha256": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0"
+      }
+    },
+    "inventoryTypes": 0,
+    "keyFieldsMatch": true,
+    "loaded": {
+      "feet": [
+        3.29999995231628,
+        3.06399989128113,
+        -8.10000038146973
+      ],
+      "grounded": true,
+      "mounted": false,
+      "support": {
+        "at": [
+          3.29999995231628,
+          3.0472583770752,
+          -8.10000038146973
+        ],
+        "body": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+        "face": 493,
+        "normal": [
+          -0.332749634981155,
+          0.89746218919754,
+          -0.289550304412842
+        ]
+      },
+      "waterMode": 0
+    },
+    "observations": 0,
+    "residentLifeVersion": 3.0,
+    "savedFeet": [
+      3.29999995231628,
+      3.06399989128113,
+      -8.10000038146973
+    ],
+    "schema": "2.1.0",
+    "slotSha": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0",
+    "story": "g33b"
+  },
+  "candidateToOff": {
+    "artifactsAfterLoad": {
+      ".bak": {
+        "exists": false,
+        "sha256": null
+      },
+      ".bak.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "exists": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      "primary": {
+        "exists": true,
+        "sha256": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0"
+      }
+    },
+    "inventoryTypes": 0,
+    "keyFieldsMatch": true,
+    "loaded": {
+      "feet": [
+        3.29823613166809,
+        3.08141112327576,
+        -8.09740161895752
+      ],
+      "grounded": true,
+      "mounted": false,
+      "support": {
+        "at": [
+          3.29823613166809,
+          3.07899928092957,
+          -8.09740161895752
+        ],
+        "body": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+        "face": 456,
+        "normal": [
+          -0.125616773962975,
+          0.988537013530731,
+          0.0837559401988983
+        ]
+      },
+      "waterMode": 0
+    },
+    "observations": 0,
+    "residentLifeVersion": 3.0,
+    "savedFeet": [
+      3.29999995231628,
+      3.06399989128113,
+      -8.10000038146973
+    ],
+    "schema": "2.1.0",
+    "slotSha": "83239844b39936bd6508b23fa41cbac54dd7ce31acbd908871f6d505268d4ba0",
+    "story": "g33b"
+  },
+  "secondSeamFromOff": {
+    "artifactsAfterLoad": {
+      ".bak": {
+        "exists": false,
+        "sha256": null
+      },
+      ".bak.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "exists": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "exists": false,
+        "sha256": null
+      },
+      "primary": {
+        "exists": true,
+        "sha256": "a86b28044687ae6b71b734e4fbeacb82e0a3ba819f297a10976cd2846fc7422a"
+      }
+    },
+    "inventoryTypes": 0,
+    "keyFieldsMatch": true,
+    "loaded": {
+      "feet": [
+        2.5,
+        2.92899990081787,
+        -6.59000015258789
+      ],
+      "grounded": true,
+      "mounted": false,
+      "support": {
+        "at": [
+          2.5,
+          2.92802834510803,
+          -6.59000015258789
+        ],
+        "body": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+        "face": 408,
+        "normal": [
+          -0.080026276409626,
+          0.995394885540009,
+          0.0527716428041458
+        ]
+      },
+      "waterMode": 0
+    },
+    "observations": 0,
+    "residentLifeVersion": 3.0,
+    "savedFeet": [
+      2.5,
+      2.92899990081787,
+      -6.59000015258789
+    ],
+    "schema": "2.1.0",
+    "slotSha": "a86b28044687ae6b71b734e4fbeacb82e0a3ba819f297a10976cd2846fc7422a",
+    "story": "g33b"
+  },
+  "secondSeamSeed": {
+    "planned": [
+      2.5,
+      2.92799997329712,
+      -6.59000015258789
+    ],
+    "scope": "Legacy isolated save seed only; settled on real support before native F5.",
+    "settled": {
+      "feet": [
+        2.5,
+        2.92935562133789,
+        -6.59000015258789
+      ],
+      "grounded": true,
+      "mounted": false,
+      "support": {
+        "at": [
+          2.5,
+          2.92806339263916,
+          -6.59000015258789
+        ],
+        "body": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+        "face": 408,
+        "normal": [
+          -0.0798078328371048,
+          0.995401501655579,
+          0.0529774576425552
+        ]
+      },
+      "waterMode": 0
+    }
+  }
+}
