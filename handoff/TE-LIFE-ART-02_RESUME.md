@@ -120,3 +120,29 @@ bash tools/godot/life_art_02/run.sh "$(mktemp -d /tmp/la02-wreck-off.XXXXXXXX)" 
 - **原始证据入口**：[index.json](evidence/life-art-02/index.json) · [gates.json](evidence/life-art-02/gates.json) · [behavior-before-after.json](evidence/life-art-02/behavior-before-after.json) · [obstacles-before-after.json](evidence/life-art-02/obstacles-before-after.json) · [performance.json](evidence/life-art-02/performance.json) · [isolated-replay.json](evidence/life-art-02/isolated-replay.json) · [protection.json](evidence/life-art-02/protection.json) · [real-save-fingerprints.json](evidence/life-art-02/real-save-fingerprints.json)
 
 **停机声明**：本轮开发交接与第一次许可过滤 GitHub 快照发布后立即停止，等待研发总控实际外审与 Lance 审阅；未自行启动独立 QA 或任何后续阶段。
+
+---
+
+## 6. 独立 L2 定向 QA 复验与 QA-0 勘误（2026-12-15 · 零生产改动验证 `3215def3`）
+
+- **独立门禁裁决**：`DEV_GATE=PASS_SCOPED`（开发原记录保留，附 QA-0 勘误）· `QA_LEVEL=L2` · **`QA_STATUS=PARTIAL`** · **`ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED`** · `PRODUCT_GATE=HOLD` · `PRODUCTION_GATE=HOLD` · `WORKSPACE_GATE=PASS` · `LANCE_ART_SIGNOFF=NOT_RUN`
+- **锁定与保护**：相对 `3215def3b1618ddf51c46ace694d0d3e1b63c24a` 生产源码、场景、资产、着色器、海洋/地形/存档/冻结剧本零差异；19 个真实存档路径前后逐字节一致；工作树 3 个、新增完整 worktree = `0`。
+- **QA-0 勘误（不修改开发原始文件）**：开发正文曾混入中间诊断数，以最终原始 gzip 复算为准：近礁异常总事件 B0=`2,800`（200 ticks：蓝吊 997、小丑 1,188、断崖鲱鱼 614、蝶鱼 1）、OFF=`2,940`（204 ticks：1,115 / 1,209 / 614 / 2，其中 `1,508` 仅中心低净空、`447` 仅包络、`985` 兼具、另含 2 次非岩体 layer 16 `ReefCaptureShape`）、ON=`0`（200 ticks）；OFF 双龟最大步变实为 `14.60°/19.80°`、命中 `54/87`（204 样本）；G26 缓存 `3,744×4=14,976 B` 实为 `14.625 KiB`（非 14.98 KiB）；`b2_perf_reef_on` 原始 `gameExit=1`（`acFullAtEntry=false`，`stop=null`），11 项失败/中间诊断均已核验本地存在。
+- **QA-A / QA-B / QA-C 独立实测**：
+  - **OP-13 鲱鱼（`PASS_SCOPED`）**：`StrokeSin/Cos` 峰值 `(0.960, 0.960)`，右手正交基 `det=1.000 / maxDot=0.0000`，`+X` 朝向中位 `1.80°`（OFF `91.10°`），船体碰撞 `0/996`（15 次为停驻玩家 layer 4 胶囊）。
+  - **OP-15 双海龟（`PASS_SCOPED`）**：连续 `30.89 s / 13.64` 完整划水周期，水平朝向中位 `0.60° / 0.10°`（最大 `2.00° / 1.80°`；澄清开发 `19.1°/73.9°` 系 3D 速度混入 `vel.y`），躯干与左右鳍尖岩体命中均 `0`，玩家靠近避让激活（`0→0.369 m`）。
+  - **OP-16 近礁 43 鱼与 G26 缓存（`PARTIAL`，新发现非阻断 P2）**：`33.62 s / 9,804` 样本真岩体命中 `0`、低净空 `0`、出水 `0`（最小水线净空 `0.697 m`）、栖息深度分层保持；G26 缓存抽检 63/27 格与新鲜射线偏差 `0.000 m`，水上暂停与离岸返区 2 次往返均正常清空重建。独立检出 `143/9,804`（1.46%）陡崖肩部垂向突跳（`|vy|>1.8 m/s`，蓝吊峰 `13.36 m/s`、断崖鲱鱼 `3.61 m/s`），源于硬下限 `maxf(smooth_y, hard_y - 0.02)`，登记为非阻断 P2 归 `OP-16`。
+  - **原生控制、隔离 `F5/F9`、离返与回退矩阵（`PASS_SCOPED`）**：全部原生输入、7/7 隔离 `F5/F9`、原生离返、2×2+旧入口开关隔离及外海无污染全通。
+- **QA-D 四窗正式 30 秒性能（`PASS_SCOPED`，全部 `gameExit=0`、`nominal`、`AC_FULL`）**：
+  - 近礁 ON（相机深 `1.21–1.29 m`，移动 `65.45 m`）：`59.825 FPS / P95 20.150 ms / Max 103.602 ms`（30 s 生产射线 `13,714` 次 ≈ `448/s`）vs 近礁 OFF `59.894 FPS / P95 19.945 ms / Max 69.785 ms`。
+  - 残舱 ON（深 `25.47–25.84 m`，移动 `46.63 m`）：`59.846 FPS / P95 19.851 ms / Max 29.679 ms` vs 残舱 OFF `59.662 FPS / P95 19.268 ms / Max 31.113 ms`。另观测残舱下潜时 G25/G26 仍在水平预算半径内执行更新与射线（非阻断 P3）。保留 3 份独立 QA 负样本/失败记录（解析错误、礁石阻挡航段、热态 `fair` 入口拦截）。
+- **独立 QA 证据入口**：[独立报告](evidence/life-art-02/qa/REVIEW.md) · [独立门禁](evidence/life-art-02/qa/gates.json) · [QA-0 勘误](evidence/life-art-02/qa/qa0-errata.json) · [行为与避障](evidence/life-art-02/qa/behavior-clearance.json) · [性能](evidence/life-art-02/qa/performance.json) · [回退与保护](evidence/life-art-02/qa/protection-rollback.json) · [索引](evidence/life-art-02/qa/index.json)
+- **复现命令**：
+```bash
+cd "/Users/lancelee/Desktop/编程/海边小屋/HS09-TE-G20"
+SRC=3215def3b1618ddf51c46ace694d0d3e1b63c24a
+bash tools/godot/life_art_02/qa_run.sh "$(mktemp -d /tmp/la02-qa-suite.XXXXXXXX)" "$SRC" --suite --la02-tag qa_on
+bash tools/godot/life_art_02/qa_run.sh "$(mktemp -d /tmp/la02-qa-perf-reef.XXXXXXXX)" "$SRC" --perf --life-art-case reef
+bash tools/godot/life_art_02/qa_run.sh "$(mktemp -d /tmp/la02-qa-perf-wreck.XXXXXXXX)" "$SRC" --perf --life-art-case wreck
+```
+- **独立 QA 停机声明**：完成第二次许可过滤 GitHub 快照及匿名 SHA256 核验后立即停止，等待研发总控最终外审与 Lance 审批；未改任何生产源码或资产，未启动 LIFE-ART-03。

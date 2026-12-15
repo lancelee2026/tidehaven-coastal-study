@@ -1,0 +1,261 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "hardware": "Apple M4 16GB (fanless)",
+  "engine": "Godot 4.7.2 Forward+ Metal, 1920x1080 Medium FSR2 0.77, 60 cap / VSync",
+  "thresholds": {
+    "minFps": 45.0,
+    "maxP95Ms": 23.012,
+    "minDurationS": 30.0
+  },
+  "windows": {
+    "qa_perf_reef_on": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 53104,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 18,
+        "rssPeakMiB": 1028.4,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1832,
+      "durationS": 30.622,
+      "fps": 59.825,
+      "p95FloorMs": 20.15,
+      "p95NearestRankMs": 20.16,
+      "p99FloorMs": 21.959,
+      "p99NearestRankMs": 22.001,
+      "maxMs": 103.602,
+      "gt33_333ms": 1,
+      "gt50ms": 1,
+      "gt100ms": 1,
+      "movementDistanceM": 65.45,
+      "cameraDepthRangeM": [
+        1.21,
+        1.29
+      ],
+      "drawCallsPeakAndEnd": [
+        494,
+        279
+      ],
+      "trianglesPeakAndEnd": [
+        1277964,
+        791203
+      ],
+      "vramMiBPeakAndEnd": [
+        2958.72,
+        2958.72
+      ],
+      "nodeCountEnd": 4117,
+      "resourceCountEnd": 2259,
+      "productionQueryAndUpdateDelta": {
+        "g25TurtleUpdates": 3874,
+        "g25TurtleQueries": 5346,
+        "g26FishUpdates": 75543,
+        "g26RockQueries": 592,
+        "g26CachedCellsEnd": 1077,
+        "g34bRockQueries": 7776,
+        "g28HerringUpdates": 0
+      },
+      "diagProbeCountInWindow": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_reef_off": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 53271,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 10,
+        "rssPeakMiB": 835.1,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1843,
+      "durationS": 30.771,
+      "fps": 59.894,
+      "p95FloorMs": 19.945,
+      "p95NearestRankMs": 19.959,
+      "p99FloorMs": 21.991,
+      "p99NearestRankMs": 22.012,
+      "maxMs": 69.785,
+      "gt33_333ms": 1,
+      "gt50ms": 1,
+      "gt100ms": 0,
+      "movementDistanceM": 65.45,
+      "cameraDepthRangeM": [
+        1.21,
+        1.29
+      ],
+      "drawCallsPeakAndEnd": [
+        492,
+        278
+      ],
+      "trianglesPeakAndEnd": [
+        1265698,
+        791203
+      ],
+      "vramMiBPeakAndEnd": [
+        2958.72,
+        2958.72
+      ],
+      "nodeCountEnd": 4117,
+      "resourceCountEnd": 2259,
+      "productionQueryAndUpdateDelta": {
+        "g25TurtleUpdates": 0,
+        "g25TurtleQueries": 0,
+        "g26FishUpdates": 0,
+        "g26RockQueries": 0,
+        "g26CachedCellsEnd": 0,
+        "g34bRockQueries": 0,
+        "g28HerringUpdates": 0
+      },
+      "diagProbeCountInWindow": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_wreck_on": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 53359,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 13,
+        "rssPeakMiB": 984.5,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1844,
+      "durationS": 30.812,
+      "fps": 59.846,
+      "p95FloorMs": 19.851,
+      "p95NearestRankMs": 19.854,
+      "p99FloorMs": 21.924,
+      "p99NearestRankMs": 22.04,
+      "maxMs": 29.679,
+      "gt33_333ms": 0,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "movementDistanceM": 46.63,
+      "cameraDepthRangeM": [
+        25.47,
+        25.84
+      ],
+      "drawCallsPeakAndEnd": [
+        491,
+        189
+      ],
+      "trianglesPeakAndEnd": [
+        800858,
+        488159
+      ],
+      "vramMiBPeakAndEnd": [
+        2990.86,
+        2990.86
+      ],
+      "nodeCountEnd": 3981,
+      "resourceCountEnd": 2216,
+      "productionQueryAndUpdateDelta": {
+        "g25TurtleUpdates": 3820,
+        "g25TurtleQueries": 5280,
+        "g26FishUpdates": 74490,
+        "g26RockQueries": 181,
+        "g26CachedCellsEnd": 1070,
+        "g34bRockQueries": 0,
+        "g28HerringUpdates": 11460
+      },
+      "diagProbeCountInWindow": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    },
+    "qa_perf_wreck_off": {
+      "supervisor": {
+        "gameExit": 0,
+        "stop": null,
+        "pid": 53638,
+        "birth": null
+      },
+      "host": {
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "sampleCount": 12,
+        "rssPeakMiB": 1024.2,
+        "gpuTimeMs": "NOT_AVAILABLE_METAL_4_7_2"
+      },
+      "frames": 1837,
+      "durationS": 30.79,
+      "fps": 59.662,
+      "p95FloorMs": 19.268,
+      "p95NearestRankMs": 19.319,
+      "p99FloorMs": 22.199,
+      "p99NearestRankMs": 22.251,
+      "maxMs": 31.113,
+      "gt33_333ms": 0,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "movementDistanceM": 46.58,
+      "cameraDepthRangeM": [
+        25.47,
+        25.84
+      ],
+      "drawCallsPeakAndEnd": [
+        485,
+        192
+      ],
+      "trianglesPeakAndEnd": [
+        804234,
+        490715
+      ],
+      "vramMiBPeakAndEnd": [
+        2958.73,
+        2958.73
+      ],
+      "nodeCountEnd": 3981,
+      "resourceCountEnd": 2216,
+      "productionQueryAndUpdateDelta": {
+        "g25TurtleUpdates": 0,
+        "g25TurtleQueries": 0,
+        "g26FishUpdates": 0,
+        "g26RockQueries": 0,
+        "g26CachedCellsEnd": 0,
+        "g34bRockQueries": 0,
+        "g28HerringUpdates": 0
+      },
+      "diagProbeCountInWindow": 0,
+      "falseChecks": [],
+      "manifestErrors": [],
+      "thresholdsPass": true
+    }
+  },
+  "outerSeaInheritance": "Outer sea logic (dolphin_01, dolphin_02, whale_01) untouched by LA02 (rockFloorLimit=null); formal outer sea 30s performance inherited from G34-B/C."
+}

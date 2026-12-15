@@ -1,0 +1,50 @@
+{
+  "task": "TE-LIFE-ART-02",
+  "phase": "INDEPENDENT_L2_QA",
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "devLocalHeadSha": "15260c24ae7644fe0adf8b1397390941b7696d76",
+  "devPublicSnapshotSha": "2ea631ac7123970d234d44d6ad492ab35f38e4ad",
+  "priorQaPublicSnapshotSha": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
+  "DEV_GATE": "PASS_SCOPED (historical dev record preserved; errata applied in qa0-errata.json)",
+  "QA_LEVEL": "L2",
+  "QA_STATUS": "PARTIAL",
+  "ENGINEERING_GATE": "READY_TO_ADVANCE_RECOMMENDED",
+  "PRODUCT_GATE": "HOLD",
+  "PRODUCTION_GATE": "HOLD",
+  "WORKSPACE_GATE": "PASS",
+  "LANCE_ART_SIGNOFF": "NOT_RUN",
+  "qaSections": {
+    "QA-0": "PASS_SCOPED (dev raw gzip recalculated; errata documented without altering dev raw files; 11 failed runs verified locally)",
+    "QA-A": "PASS_SCOPED (6 herring +X align med 1.80 deg, StrokeSin/Cos 0.960, right-handed ortho det=1.000, 0 hull hits; 2 turtles 30.89s/13.64 full cycles, horiz align med 0.60/0.10 deg, 0 body/flipper rock hits, diver avoid PASS)",
+    "QA-B": "PARTIAL (0 true rock hits, 0 low-clearance, 0 waterline breaches [min 0.697m], stratification preserved, G26 cache 14.625 KiB / 0.000m staleness across 2 round-trips; non-blocking P2: 143/9,804 [1.46%] vertical jump spikes >1.8 m/s on steep shoulders from hard floor clamp)",
+    "QA-C": "PASS_SCOPED (all native controls N/Y/Ctrl/Space/W/F/J/Esc/E, isolated F5/F9 7/7, departure/return, 2x2+legacy rollback matrix, 19 real save paths unchanged, zero prod diff)",
+    "QA-D": "PASS_SCOPED (4/4 formal 30s windows exit=0, nominal + AC_FULL: reef ON 59.825 FPS/P95 20.150ms vs OFF 59.894/19.945ms; wreck ON 59.846/P95 19.851ms vs OFF 59.662/19.268ms; isolated 103.602ms spike, Metal GPU timer NA & resource residency PARTIAL preserved)"
+  },
+  "matrix": {
+    "LA02-A01": "PASS_SCOPED",
+    "LA02-A02": "PASS_SCOPED",
+    "LA02-A03": "PASS_SCOPED",
+    "LA02-A04": "PARTIAL (0 rock/waterline hits; 1.46% vertical jump spikes on steep shoulders logged as P2 under OP-16)",
+    "LA02-A05": "PASS_SCOPED",
+    "LA02-A06": "PASS_SCOPED",
+    "LA02-A07": "PASS_SCOPED (resource residency & long-term thermal remain PARTIAL)",
+    "LA02-A08": "PARTIAL (independent L2 QA PARTIAL; Lance art signoff NOT_RUN; no P0 or blocking P1)"
+  },
+  "backlogVerdicts": {
+    "OP-13": "OPEN (independent L2 QA PASS_SCOPED; pending Lance art signoff; LA01 brightness debt remains OP-14)",
+    "OP-15": "OPEN (independent L2 QA PASS_SCOPED across 30.89s/13.64 full cycles; pending Lance art signoff)",
+    "OP-16": "OPEN (independent L2 QA PARTIAL: 0 rock hits & 0 waterline breaches, P2 vertical jump spikes on steep reef shoulders logged; pending Lance art signoff)"
+  },
+  "inheritedPreserved": {
+    "LIFE-ART-01": "APPROVED_PARTIAL",
+    "G34C_SAVE_ROLLBACK_01": "CLOSED_VERIFIED_SCOPED (prior G34-C FAIL & R01 PASS_SCOPED preserved)",
+    "ENV-ART-01_R01": "PASS_SCOPED",
+    "OP-14": "OPEN",
+    "OP-17": "OPEN",
+    "OP-25_PERF_THERMAL_01": "P1_OPEN",
+    "RENDER-JITTER-01": "P0_OPEN_INTERMITTENT",
+    "ENG-12": "OPEN (7 Texture RID / 5 ObjectDB exit warnings)",
+    "SEA-01-LIFECYCLE-EQUIV": "OPEN",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0_COMMERCIAL_RELEASE_BLOCKER"
+  }
+}

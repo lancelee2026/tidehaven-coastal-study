@@ -1,3 +1,15 @@
+# TE-LIFE-ART-02 · 独立 L2 定向 QA
+
+**QA_LEVEL=L2 · QA_STATUS=PARTIAL · ENGINEERING_GATE=READY_TO_ADVANCE_RECOMMENDED · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-15 · 零生产源码/资产/冻结剧本改动验证锁定源码 `3215def3b1618ddf51c46ace694d0d3e1b63c24a`（开发公开快照 `2ea631ac`）。QA-0 复算勘误开发摘要旧值（最终近礁异常事件 B0=2,800、OFF=2,940 [51.3% 仅低净空 + 2 次 layer 16 非岩体]、ON=0；OFF 龟最大步变 14.60°/19.80°；G26 缓存 14.625 KiB；`b2_perf_reef_on` exit 1 与 supervisor 键映射；11 项失败记录本地全在）。
+
+QA-A 独立实测 PASS_SCOPED：6 鲱鱼 `StrokeSin/Cos` 峰值 0.960、右手正交 `det=1.000`、`+X` 朝向中位 `1.80°`、船体碰撞 0；双龟 30.89 s / 13.64 完整周期水平朝向中位 `0.60°/0.10°`、躯干及左右鳍尖 0 撞岩、玩家避让激活。QA-B PARTIAL：43 鱼 33.62 s / 9,804 样本真岩体 0 命中、0 出水（最小 0.697 m）、栖息分层保持、G26 缓存两次往返 0.000 m 偏差；新发现非阻断 P2 为陡崖硬下限引发 143/9,804（1.46%）垂向突跳（蓝吊峰 13.36 m/s），归入 `OP-16`。QA-C 原生控制、7/7 隔离 `F5/F9`、离返、2×2+旧入口回退及 19 真实档指纹全通。QA-D 四窗正式 30 s 全 `exit=0 / nominal / AC_FULL` 过线（近礁 ON `59.825 FPS / P95 20.150 ms` vs OFF `59.894 / 19.945`；残舱 ON `59.846 / 19.851` vs OFF `59.662 / 19.268`），保留单次 `103.602 ms` 尖峰、3 份 QA 负样本、资源常驻 PARTIAL 与全部历史债务。建议技术 PARTIAL 收口，等待研发总控最终外审与 Lance 审批。
+
+[独立报告](evidence/life-art-02/qa/REVIEW.md) · [独立门禁](evidence/life-art-02/qa/gates.json) · [QA-0 勘误](evidence/life-art-02/qa/qa0-errata.json) · [独立索引](evidence/life-art-02/qa/index.json) · [RESUME](TE-LIFE-ART-02_RESUME.md#6-独立-l2-定向-qa-复验与-qa-0-勘误2026-12-15--零生产改动验证-3215def3)
+
+---
+
 # TE-LIFE-ART-02 · 海洋生物行为与生命感 L2 开发交接
 
 **DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN**

@@ -1,0 +1,320 @@
+{
+  "qaPhase": "QA-0",
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "devPublicSnapshotSha": "2ea631ac7123970d234d44d6ad492ab35f38e4ad",
+  "devLocalHeadSha": "15260c24ae7644fe0adf8b1397390941b7696d76",
+  "correctionsVsDevResume": [
+    "Dev RESUME cited intermediate obstacle counts (B0=1,344 / OFF=2,900); authoritative final raw gzip runs give B0=2,800 (200 ticks: tang 997, clown 1,188, dropoff_herring 614, butterfly 1) and OFF=2,940 (204 ticks: tang 1,115, clown 1,209, dropoff_herring 614, butterfly 2), ON=0 (200 ticks).",
+    "In final OFF 2,940 anomalous events, 1,508 (51.3%) were center-below-rayBed+0.05 only (no 3D box collider hit), 447 were box-only, 985 were both, and 2 box hits were non-rock layer 16 ReefCaptureShape; anomalous events must not be equated to 2,940 visible rock penetrations.",
+    "Dev RESUME cited OFF turtle maxPitchStep 15.0/17.4 deg and hits 54/86 over 201 ticks; final raw b2_diag_off has 204 ticks with maxPitchStep 14.60/19.80 deg and hits 54/87.",
+    "Dev RESUME reported G26 cache size as '14.98 KiB'; 3,744 float32 entries = 14,976 bytes = 14.625 KiB (14.98 is decimal kB).",
+    "Dev b2_perf_reef_on exited with gameExit=1 (acFullAtEntry=false in checks, entry powerMode=AC_CHARGING, manifestErrors=[], supervisor stop=null); performance.json supervisor.exitCode/stopReason showed null due to key mapping (raw supervisor uses gameExit/stop).",
+    "Herring ticks 130/131/132 are sample tick counts, not collision counts. B0 reef_fish_before camera sat inside @StaticBody3D@93 and is excluded from visual comparison.",
+    "All 11 intermediate/failed dev runs indexed in handoff/evidence/life-art-02/index.json were verified present locally under /tmp/."
+  ],
+  "diagnosticRecalculation": {
+    "b0_before_c62fffde": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "herringTicks": 130,
+      "herringAlignMedDeg": 90.7,
+      "herringAlignP95Deg": 92.7,
+      "herringMaxBlend": [
+        0.0,
+        0.0
+      ],
+      "turtles": {
+        "turtle_shallow_cruiser": {
+          "samples": 200,
+          "pitchSpanDeg": 36.8,
+          "maxPitchStepDeg": 13.6,
+          "hitTicks": 52,
+          "align3dMedDeg": 11.0,
+          "align3dMaxDeg": 53.3
+        },
+        "turtle_dropoff_glider": {
+          "samples": 200,
+          "pitchSpanDeg": 36.8,
+          "maxPitchStepDeg": 17.4,
+          "hitTicks": 86,
+          "align3dMedDeg": 0.6,
+          "align3dMaxDeg": 27.2
+        }
+      },
+      "reefObstacleTicks": 200,
+      "reefAnomalousEventsTotal": 2800,
+      "reefAnomalousBreakdown": {
+        "boxOnly": 397,
+        "lowCenterOnly": 1456,
+        "both": 947,
+        "nonRockColliderHits": {
+          "ReefCaptureShape": 2
+        }
+      },
+      "reefBySpecies": {
+        "blue_tang": 997,
+        "clownfish": 1188,
+        "dropoff_herring": 614,
+        "butterfly": 1
+      }
+    },
+    "b2_diag_off": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "herringTicks": 131,
+      "herringAlignMedDeg": 90.7,
+      "herringAlignP95Deg": 92.6,
+      "herringMaxBlend": [
+        0.0,
+        0.0
+      ],
+      "turtles": {
+        "turtle_shallow_cruiser": {
+          "samples": 204,
+          "pitchSpanDeg": 36.8,
+          "maxPitchStepDeg": 14.6,
+          "hitTicks": 54,
+          "align3dMedDeg": 10.9,
+          "align3dMaxDeg": 53.2
+        },
+        "turtle_dropoff_glider": {
+          "samples": 204,
+          "pitchSpanDeg": 36.8,
+          "maxPitchStepDeg": 19.8,
+          "hitTicks": 87,
+          "align3dMedDeg": 1.7,
+          "align3dMaxDeg": 23.7
+        }
+      },
+      "reefObstacleTicks": 204,
+      "reefAnomalousEventsTotal": 2940,
+      "reefAnomalousBreakdown": {
+        "boxOnly": 447,
+        "lowCenterOnly": 1508,
+        "both": 985,
+        "nonRockColliderHits": {
+          "ReefCaptureShape": 2
+        }
+      },
+      "reefBySpecies": {
+        "blue_tang": 1115,
+        "clownfish": 1209,
+        "dropoff_herring": 614,
+        "butterfly": 2
+      }
+    },
+    "b2_diag_on": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "herringTicks": 132,
+      "herringAlignMedDeg": 1.7,
+      "herringAlignP95Deg": 7.8,
+      "herringMaxBlend": [
+        0.959,
+        0.958
+      ],
+      "turtles": {
+        "turtle_shallow_cruiser": {
+          "samples": 200,
+          "pitchSpanDeg": 23.0,
+          "maxPitchStepDeg": 1.6,
+          "hitTicks": 0,
+          "align3dMedDeg": 9.0,
+          "align3dMaxDeg": 47.6
+        },
+        "turtle_dropoff_glider": {
+          "samples": 200,
+          "pitchSpanDeg": 13.4,
+          "maxPitchStepDeg": 2.4,
+          "hitTicks": 0,
+          "align3dMedDeg": 19.1,
+          "align3dMaxDeg": 73.9
+        }
+      },
+      "reefObstacleTicks": 200,
+      "reefAnomalousEventsTotal": 0,
+      "reefAnomalousBreakdown": {
+        "boxOnly": 0,
+        "lowCenterOnly": 0,
+        "both": 0,
+        "nonRockColliderHits": {}
+      },
+      "reefBySpecies": {}
+    }
+  },
+  "devPerfRecalculation": {
+    "b2_perf_reef_on": {
+      "supervisorGameExit": 1,
+      "supervisorStop": null,
+      "frames": 1840,
+      "durationS": 30.804,
+      "fps": 59.732,
+      "p95FloorMs": 20.391,
+      "p95NearestRankMs": 20.391,
+      "p99FloorMs": 22.468,
+      "p99NearestRankMs": 22.509,
+      "maxMs": 125.983,
+      "gt33_333ms": 2,
+      "gt50ms": 1,
+      "gt100ms": 1,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_CHARGING"
+      ],
+      "falseChecks": [
+        "acFullAtEntry"
+      ],
+      "manifestErrors": []
+    },
+    "b2_perf_reef_off": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "frames": 1838,
+      "durationS": 30.805,
+      "fps": 59.667,
+      "p95FloorMs": 20.702,
+      "p95NearestRankMs": 20.704,
+      "p99FloorMs": 22.974,
+      "p99NearestRankMs": 23.096,
+      "maxMs": 88.145,
+      "gt33_333ms": 3,
+      "gt50ms": 2,
+      "gt100ms": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_CHARGING"
+      ],
+      "falseChecks": [],
+      "manifestErrors": []
+    },
+    "b2_perf_wreck_on": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "frames": 1838,
+      "durationS": 30.754,
+      "fps": 59.764,
+      "p95FloorMs": 19.219,
+      "p95NearestRankMs": 19.223,
+      "p99FloorMs": 22.134,
+      "p99NearestRankMs": 22.14,
+      "maxMs": 34.356,
+      "gt33_333ms": 1,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_CHARGING"
+      ],
+      "falseChecks": [],
+      "manifestErrors": []
+    },
+    "b2_perf_wreck_off": {
+      "supervisorGameExit": 0,
+      "supervisorStop": null,
+      "frames": 1840,
+      "durationS": 30.829,
+      "fps": 59.685,
+      "p95FloorMs": 19.334,
+      "p95NearestRankMs": 19.334,
+      "p99FloorMs": 22.285,
+      "p99NearestRankMs": 22.354,
+      "maxMs": 43.155,
+      "gt33_333ms": 1,
+      "gt50ms": 0,
+      "gt100ms": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerModes": [
+        "AC_CHARGING"
+      ],
+      "falseChecks": [],
+      "manifestErrors": []
+    }
+  },
+  "devIntermediateFailedRunsLocalCheck": [
+    {
+      "id": "b0_parse_fail",
+      "dir": "/tmp/te-life-art-02-b0.zwmBxG7f",
+      "existsLocally": true,
+      "fileCount": 2,
+      "status": "FAILED"
+    },
+    {
+      "id": "b1_parse_fail",
+      "dir": "/tmp/te-life-art-02-b1-after.waQexQkp",
+      "existsLocally": true,
+      "fileCount": 4,
+      "status": "FAILED"
+    },
+    {
+      "id": "b1_dirty_tree_fail",
+      "dir": "/tmp/te-life-art-02-b1-after.g6l65OGz",
+      "existsLocally": true,
+      "fileCount": 4,
+      "status": "FAILED"
+    },
+    {
+      "id": "b1_after_4d3db4f0",
+      "dir": "/tmp/te-life-art-02-b1-after.gCUKzdzh",
+      "existsLocally": true,
+      "fileCount": 405,
+      "status": "SUPERSEDED_DIAGNOSTIC"
+    },
+    {
+      "id": "b2_cli_arg_fail",
+      "dir": "/tmp/te-life-art-02-diag-on.DGc5w6HC",
+      "existsLocally": true,
+      "fileCount": 4,
+      "status": "FAILED"
+    },
+    {
+      "id": "b2_iter_31bad8eb_on",
+      "dir": "/tmp/te-life-art-02-diag-on.vuGE2dT8",
+      "existsLocally": true,
+      "fileCount": 407,
+      "status": "SUPERSEDED_DIAGNOSTIC"
+    },
+    {
+      "id": "b2_iter_31bad8eb_off",
+      "dir": "/tmp/te-life-art-02-diag-off.K2h7ceMq",
+      "existsLocally": true,
+      "fileCount": 408,
+      "status": "SUPERSEDED_DIAGNOSTIC"
+    },
+    {
+      "id": "b2_iter_ca734251_on",
+      "dir": "/tmp/te-life-art-02-final-on.clGJP1Ub",
+      "existsLocally": true,
+      "fileCount": 409,
+      "status": "SUPERSEDED_DIAGNOSTIC"
+    },
+    {
+      "id": "b2_la01off_script_err",
+      "dir": "/tmp/te-life-art-02-la01off.poSc0W6Z",
+      "existsLocally": true,
+      "fileCount": 4,
+      "status": "FAILED"
+    },
+    {
+      "id": "b2_legacy_script_err",
+      "dir": "/tmp/te-life-art-02-legacy.xKnG5p5Q",
+      "existsLocally": true,
+      "fileCount": 4,
+      "status": "FAILED"
+    },
+    {
+      "id": "b2_native_parse_fail",
+      "dir": "/tmp/te-life-art-02-perf-reef-on.oYPwkFzN",
+      "existsLocally": true,
+      "fileCount": 2,
+      "status": "FAILED"
+    }
+  ]
+}

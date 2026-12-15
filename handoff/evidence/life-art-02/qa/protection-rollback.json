@@ -1,0 +1,191 @@
+{
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "godotDiffVsLockedSha": "ZERO_DIFF",
+  "worktreeCount": 3,
+  "newFullWorktrees": 0,
+  "realSave19PathsUnchangedVsDevBefore": true,
+  "realSaveFingerprintsAfterQa": {
+    "primaryAndBackup": {
+      "tidehaven_save_v2.json": {
+        "type": "file",
+        "bytes": 5273,
+        "sha256": "2ee30d2dcfef6fd9bedca6d0e3f8fd20133771f1485a4c4bd385f69ca967e78a"
+      },
+      "tidehaven_save_v2.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g31_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g31_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g32_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g32_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33b_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g33b_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.bak": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      }
+    },
+    "auxiliary": {
+      "tidehaven_g34c_candidate_save.json.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.bak.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-previous": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-previous.tmp": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction/intent": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      },
+      "tidehaven_g34c_candidate_save.json.g34c-transaction/backup": {
+        "type": "absent",
+        "bytes": null,
+        "sha256": null
+      }
+    }
+  },
+  "nativeGameplayChecks": {
+    "reefOnChecks": {
+      "activeRoute": true,
+      "frameBudget": true,
+      "nativeAbalone": true,
+      "nativeConch": true,
+      "nativeDepartureReturn": true,
+      "nativeDive": true,
+      "nativeIsolatedF5F9": true,
+      "nativeJournal": true,
+      "nativeN": true,
+      "nativeSurface": true,
+      "nativeY": true,
+      "nominalAtEntry": true,
+      "observedButterfly": true,
+      "reefReady": true
+    },
+    "wreckOnChecks": {
+      "activeRoute": true,
+      "frameBudget": true,
+      "nativeDive": true,
+      "nativeN": true,
+      "nativeY": true,
+      "nominalAtEntry": true,
+      "oldHarvest": true,
+      "originalWreckEntry": true,
+      "torchOn": true
+    },
+    "isolatedF5F9Checks": {
+      "bytesStable": true,
+      "payloadOk": true,
+      "rotationOk": true,
+      "schemaOk": true,
+      "secondF9Ok": true,
+      "surfaceMoveOk": true,
+      "surfaceOk": true
+    },
+    "nativeDepartureReturn": {
+      "animalsConserved": true,
+      "cacheResetOk": true,
+      "leftByInput": true,
+      "returnedByInput": true,
+      "dived": true
+    }
+  },
+  "rollbackMatrix": {
+    "fullStackOn": {
+      "g25": true,
+      "g26": true,
+      "g28": true,
+      "g34b": true,
+      "main": true
+    },
+    "la02Off_la01On": {
+      "lifeArt02Modules": {
+        "g25": false,
+        "g26": false,
+        "g28": false,
+        "g34b": false,
+        "main": false
+      },
+      "herringBlendRestoredZero": true,
+      "la01MaterialsPreserved": true
+    },
+    "la01Off_la02On": {
+      "g34cEnabled": true,
+      "lifeArt01Bound": {},
+      "lifeArt02Enabled": true,
+      "herring0BlendActive": [
+        -0.618,
+        0.648
+      ]
+    },
+    "g34cOff_legacy": {
+      "g34cEnabled": false,
+      "lifeArt01Bound": {},
+      "lifeArt02Enabled": false,
+      "herring0BlendZero": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

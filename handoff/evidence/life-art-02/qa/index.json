@@ -1,0 +1,342 @@
+{
+  "task": "TE-LIFE-ART-02",
+  "phase": "INDEPENDENT_L2_QA",
+  "productionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
+  "devLocalHeadSha": "15260c24ae7644fe0adf8b1397390941b7696d76",
+  "devPublicSnapshotSha": "2ea631ac7123970d234d44d6ad492ab35f38e4ad",
+  "priorQaPublicSnapshotSha": "25b0e65318e5f4c66845b4de1fa95da62a7bef71",
+  "reports": [
+    "REVIEW.md",
+    "gates.json",
+    "qa0-errata.json",
+    "behavior-clearance.json",
+    "performance.json",
+    "protection-rollback.json"
+  ],
+  "media": [
+    {
+      "file": "media/qa-herring-on-live.mp4",
+      "bytes": 1413387,
+      "sha256": "337aa33f3519c2b603055410e7b66976cf824a2d6b82297c1064bcf6645a865c"
+    },
+    {
+      "file": "media/qa-herring-on-near.jpg",
+      "bytes": 163498,
+      "sha256": "718206de15915c39124d3e41e57526a2e4db90dc9538b467c8a08149936bd71e"
+    },
+    {
+      "file": "media/qa-reef-fish-on-live.mp4",
+      "bytes": 1950647,
+      "sha256": "675d52b0a751cb7267ce1f3d5b8e2e7e119e0f17560afa4ac16f56eb050b7947"
+    },
+    {
+      "file": "media/qa-reef-native-perf.jpg",
+      "bytes": 134284,
+      "sha256": "81487ea9384c9c19c792018a63c9862dd10c74b9ae4319defadcfeb3601a06be"
+    },
+    {
+      "file": "media/qa-turtle-on-view.jpg",
+      "bytes": 153879,
+      "sha256": "f025914bedbbece77616ce19988c8833bd63761ab6af015c6c170f4fdab31c60"
+    },
+    {
+      "file": "media/qa-wreck-native-headlamp.jpg",
+      "bytes": 151979,
+      "sha256": "488517f38a1935bf61cfd8b8b1967e5a1e9e075ed3ff3126fc8cdc267f8b2d6f"
+    }
+  ],
+  "runs": {
+    "qa_suite_on": {
+      "dir": "/tmp/la02-qa-suite-on.Jzu8IE4v",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_suite_on-run.json.gz",
+          "bytes": 49079,
+          "sha256": "60c3d297379e654a6c818936e05188edcec142546d7330eec85ee65fa0397a3d",
+          "rawBytes": 418699,
+          "rawSha256": "ee8d175e0ed93972158ee3bd32c76f029d8b0d7b1a9c74108b07aeaf9b2e97f9"
+        },
+        "host.json": {
+          "file": "raw/qa_suite_on-host.json.gz",
+          "bytes": 1461,
+          "sha256": "2e8331bc5d6a204c5cdc1a35224ae79a87219b20943665eed27fc45afcdd78bc",
+          "rawBytes": 17079,
+          "rawSha256": "b7b717e3af0a536d8efee6449bc2092ec7fcd04c20cb7228dad4014fb29a264d"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_suite_on-supervisor.json.gz",
+          "bytes": 144,
+          "sha256": "ba9768c19697deb4eba250140d6dbd727ce0ac20224395ba93bfc2bfee8fd967",
+          "rawBytes": 141,
+          "rawSha256": "1085a0e13072f20ce5ebbacf00e4fa3f7c20e98e92e791c0339607ba36e5bba4"
+        }
+      }
+    },
+    "qa_reef_on": {
+      "dir": "/tmp/la02-qa-reef-on.rf3XxprK",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_reef_on-run.json.gz",
+          "bytes": 9173,
+          "sha256": "0cac3a80d82c2564b53947d668a6f990c920633a7fd4499ce83df4e58629e438",
+          "rawBytes": 33508,
+          "rawSha256": "9b144ac28a0cfc63becad384f34fd967bdd87a8a947c4806632885945093e7d3"
+        },
+        "host.json": {
+          "file": "raw/qa_reef_on-host.json.gz",
+          "bytes": 1155,
+          "sha256": "1bc92965ee8d061a2c979eaf64fc4e92841f8e85bde5c52fe3a548cb6b8d21c4",
+          "rawBytes": 11861,
+          "rawSha256": "c6c4c8c2a368a19d579737208d8651765e8ab4a3687d778124ae2ae9de3ac1d8"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_reef_on-supervisor.json.gz",
+          "bytes": 138,
+          "sha256": "14156b5fd81de8721294dee846b186e087ab8967e77b8f9cea1e4a38950c5516",
+          "rawBytes": 139,
+          "rawSha256": "e07b68d13df5264d4c73500c683f120d6a484510fe1813bf2cb3d0231ed61169"
+        }
+      }
+    },
+    "qa_suite_off": {
+      "dir": "/tmp/la02-qa-suite-off.640D8KUf",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_suite_off-run.json.gz",
+          "bytes": 34127,
+          "sha256": "14ad8698ad39fcfc41aadf3f02f9a0311284c195bd95f88ca3281938e3bd4943",
+          "rawBytes": 284500,
+          "rawSha256": "67bba2849f3f0e3693b15856412e7862acaf049964d616b910edb8ac7363f539"
+        },
+        "host.json": {
+          "file": "raw/qa_suite_off-host.json.gz",
+          "bytes": 1419,
+          "sha256": "ea60d04de8fa02893322031803bbaa54431458174a4d152fd6bc2c2372b6c103",
+          "rawBytes": 17134,
+          "rawSha256": "0203f38c6f6aaa29f7401fb438b9f3f0f28766c396e7cc6b15247a2e7d30736d"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_suite_off-supervisor.json.gz",
+          "bytes": 144,
+          "sha256": "d4220780e4b9f05f7397c7d339211be63e67cd9630b73e8028c47cd6333c7dbd",
+          "rawBytes": 141,
+          "rawSha256": "cda12b00096d20f0e576026a3d9196c8f2251156ea15828e82397e874cebea7c"
+        }
+      }
+    },
+    "qa_flags_la01off": {
+      "dir": "/tmp/la02-qa-la01off.bkmaDo2L",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_flags_la01off-run.json.gz",
+          "bytes": 3704,
+          "sha256": "589ec5f7425fa2be2c0e58aeeb29a53d57ea722d8f3b4a0b98f8402f9202e162",
+          "rawBytes": 9314,
+          "rawSha256": "6ef7b06b2d961a078a16cdacc20004c6133606a21462a454f23028933b7a0d77"
+        },
+        "host.json": {
+          "file": "raw/qa_flags_la01off-host.json.gz",
+          "bytes": 808,
+          "sha256": "26fa4e08714a966b8db8801234dd91926e3b60848afdfed11a01b0e927588ca9",
+          "rawBytes": 3471,
+          "rawSha256": "0049a842e94e0937ee953ede890dde578d12eeb9f666ca1e097a69bd8bc8cb7e"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_flags_la01off-supervisor.json.gz",
+          "bytes": 143,
+          "sha256": "69aa3b69e56aaa8ba4140be9d78215385e13df3508eb1d7e14c3a534952b1264",
+          "rawBytes": 139,
+          "rawSha256": "0bdcb87e5adfa252a4aac40c351f4a7aa45220f71cce7e7b4767fc5729b6a1aa"
+        }
+      }
+    },
+    "qa_flags_legacy": {
+      "dir": "/tmp/la02-qa-legacy.q2Mno6p1",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_flags_legacy-run.json.gz",
+          "bytes": 3681,
+          "sha256": "264342cb17d6d83680d899188f24764c7f567d58a10fdf5191d353261f77db97",
+          "rawBytes": 9261,
+          "rawSha256": "f32ba3c9a229372a7a5ea692808c38e6c912b8ec0eaf01607dfe8adaa9aae74c"
+        },
+        "host.json": {
+          "file": "raw/qa_flags_legacy-host.json.gz",
+          "bytes": 806,
+          "sha256": "8c4453a0c60ae9d3fc1606777a17492f0d0651b1705761de459d3d1f96a55e12",
+          "rawBytes": 3471,
+          "rawSha256": "7939437b5996345b3ecc17e565e44b4f0080bccf7adec0faf07a99dd367857e1"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_flags_legacy-supervisor.json.gz",
+          "bytes": 143,
+          "sha256": "bcb78f278fd158f47865ce0421c5572a530759ce23ce595dcfec34dc2709c22e",
+          "rawBytes": 139,
+          "rawSha256": "2d3fec97c9067349c22e3b2488051d260105540c03d50d596cf1217c5d4b6ac4"
+        }
+      }
+    },
+    "qa_perf_reef_on": {
+      "dir": "/tmp/la02-qa-perf-reef-on2.CH9buOoz",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_perf_reef_on-run.json.gz",
+          "bytes": 23018,
+          "sha256": "5459c6ecdc43688d029d3bb3e45f4545881fc8ac0053efb6acb4a65240d3a001",
+          "rawBytes": 113144,
+          "rawSha256": "929cbf2a260d243cb4a44bbeaf5c132b63ed665be7ab78eb2ce12369b20e7991"
+        },
+        "host.json": {
+          "file": "raw/qa_perf_reef_on-host.json.gz",
+          "bytes": 1594,
+          "sha256": "afbc916728bce7afe6402870a8bed17e9d89baf6a2944a0b6575f7dbcb9097cd",
+          "rawBytes": 19442,
+          "rawSha256": "fb467dfd895c33636b760165ddc3d86b5b0b141beda7694e9f45c9c648d75ff6"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_perf_reef_on-supervisor.json.gz",
+          "bytes": 148,
+          "sha256": "8fab61c9b560f0117ce98b68e6680f935f0b33d517ff92229162dadde976b4ba",
+          "rawBytes": 141,
+          "rawSha256": "062dd4515d9c447371328835d11d01ec80df8c23e9e6eb52cb4f424ba9ca93dc"
+        }
+      }
+    },
+    "qa_perf_reef_off": {
+      "dir": "/tmp/la02-qa-perf-reef-off.C3FT6Vo6",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_perf_reef_off-run.json.gz",
+          "bytes": 18092,
+          "sha256": "930e0fca47b5558e197592f858578d9d80895216e021c551388ddd1c8e62a554",
+          "rawBytes": 88605,
+          "rawSha256": "3a4700587013ddd07ab2ace0d33c75c434a7465926504164b6cdd9d98cd636ad"
+        },
+        "host.json": {
+          "file": "raw/qa_perf_reef_off-host.json.gz",
+          "bytes": 1189,
+          "sha256": "5ccba3bd4da25ab2d5f2ce280efc2090cf8500b86ce4d3e842f8e2276b64143c",
+          "rawBytes": 10968,
+          "rawSha256": "6c5489de5fbe8c381759c58c0022be40f29d54b1236f70297e39a54e57331987"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_perf_reef_off-supervisor.json.gz",
+          "bytes": 149,
+          "sha256": "dc1dbbcc7430e440613c2ba3091254adf5e4298d5082c23c4c664282fe5dcf9c",
+          "rawBytes": 141,
+          "rawSha256": "3a37f013392ca627241bfd6bf0f081b3d35a7b08529c9ffeadeb352ab6d1a056"
+        }
+      }
+    },
+    "qa_perf_wreck_on": {
+      "dir": "/tmp/la02-qa-perf-wreck-on.Qqc7bnGd",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_perf_wreck_on-run.json.gz",
+          "bytes": 19121,
+          "sha256": "fca34439a3291f37b9b64ee78da1cf629a0d8a32ea2b5e92458c8b4476cf9d83",
+          "rawBytes": 87940,
+          "rawSha256": "f7b3e816e15af6fedb45fc1d716e4cc6908eedd828eae0f4951fd24d75dfb746"
+        },
+        "host.json": {
+          "file": "raw/qa_perf_wreck_on-host.json.gz",
+          "bytes": 1347,
+          "sha256": "e706f390a9e3f7afe82ba65ad5a7ae1568c76719c08f5237c52631813f014d57",
+          "rawBytes": 14167,
+          "rawSha256": "64b12b6969e9d8fe5df3ad1a0a623c7a097709edc801f44cab58aef4d3800a13"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_perf_wreck_on-supervisor.json.gz",
+          "bytes": 150,
+          "sha256": "1bcb2f327514cca3f14f23ae9782056dcf201b7a4f32f35cc763c88096a800ac",
+          "rawBytes": 141,
+          "rawSha256": "21e5de1575d6d5459f6bf2747237810da690fab5ce6d449cb8aa63d2fe08a725"
+        }
+      }
+    },
+    "qa_perf_wreck_off": {
+      "dir": "/tmp/la02-qa-perf-wreck-off2.ae2MMRs4",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_perf_wreck_off-run.json.gz",
+          "bytes": 18616,
+          "sha256": "2c91141a1176bc5e2c802ce37825f9465eb8010a287f5c88b7d5273a9f7cc3ea",
+          "rawBytes": 86120,
+          "rawSha256": "a72803dbc1e115fb96b9d2a3dc815348e2559321935ae83a737c6d0e8a000557"
+        },
+        "host.json": {
+          "file": "raw/qa_perf_wreck_off-host.json.gz",
+          "bytes": 1254,
+          "sha256": "d96b4746d7c7354a110d2899430d0c8404a84ea47034aa548d1153cbd1aa3565",
+          "rawBytes": 13020,
+          "rawSha256": "ff091b5b4b3296c472004f100205eaaa2281837299f52c15ebdc727b451e025d"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_perf_wreck_off-supervisor.json.gz",
+          "bytes": 150,
+          "sha256": "cc1f22e8e89b4d0b7758bc768e813a073f34d2213cc66585797a73f2733dd666",
+          "rawBytes": 141,
+          "rawSha256": "251b5e6bc5459cce5a763d8ae38a91e5cf3534a2bfb2e7c79b3c544744b6fef1"
+        }
+      }
+    }
+  },
+  "negativeAndFailedRuns": {
+    "qa_neg_parse_fail": {
+      "dir": "/tmp/la02-qa-suite-on.QGF8Txrg",
+      "status": "TEST_HARNESS_PARSE_ERROR",
+      "reason": "GDScript type inference parse error on Variant locals in initial qa_suite.gd draft.",
+      "files": {
+        "supervisor.json": {
+          "file": "raw/qa_neg_parse_fail-supervisor.json.gz",
+          "bytes": 151,
+          "sha256": "2478432f8596cbae123adb4f8e70f5d0df48f492b3c0500abc5bb3609e01c7ac",
+          "rawBytes": 141,
+          "rawSha256": "f00ddfc1afc66da96b45b403bf9072044f4c8c977b268b1ee68939f2ee4b28aa"
+        }
+      }
+    },
+    "qa_neg_reef_route_blocked": {
+      "dir": "/tmp/la02-qa-perf-reef-on.VftuR68Y",
+      "status": "ROUTE_BLOCKED_NEGATIVE_SAMPLE",
+      "reason": "QA reef route leg 2 blocked by coral rock at (48.62,-1.65,12.73) (activeRoute=false, dist=10.60m); all native controls, isolated F5/F9 (7/7), and departure/return passed.",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_neg_reef_route_blocked-run.json.gz",
+          "bytes": 19532,
+          "sha256": "4f20b0c0bf0cf250d4f5c9913f341a5d0eb10e36522c34c64a11695fcad9a4d5",
+          "rawBytes": 107480,
+          "rawSha256": "66379aa269854f014eb123455fa1c3cd02a4c214ef459ab8824879cd96b20b69"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_neg_reef_route_blocked-supervisor.json.gz",
+          "bytes": 156,
+          "sha256": "9963130aca2096bc455f4eac1c54dfafa0817ee7d2305ddefbe069430452d4c4",
+          "rawBytes": 139,
+          "rawSha256": "1d0f93195bc89b40ec1442d70368f525ea92aa6c4f681fa54cc20d7475eea8dc"
+        }
+      }
+    },
+    "qa_neg_wreck_off_thermal_fair": {
+      "dir": "/tmp/la02-qa-perf-wreck-off.4mTGd2pz",
+      "status": "THERMAL_ENTRY_REJECTED",
+      "reason": "Entry thermalState=fair rejected by fail-closed nominalAtEntry gate before sampling; succeeded after 90s cooldown.",
+      "files": {
+        "run.json": {
+          "file": "raw/qa_neg_wreck_off_thermal_fair-run.json.gz",
+          "bytes": 3923,
+          "sha256": "3c532a0a1955a491daf5dfb90558233624b6e283d4ef7c6c95446084b04965ff",
+          "rawBytes": 13266,
+          "rawSha256": "c73f496370c5cbef00cde21f5379c591d0cbe96658f2eccebea80779940309a6"
+        },
+        "supervisor.json": {
+          "file": "raw/qa_neg_wreck_off_thermal_fair-supervisor.json.gz",
+          "bytes": 161,
+          "sha256": "f0d8a15acab02c8be6f186af8d697d50b4ef1d50da8bb4f86ac94cd78646e698",
+          "rawBytes": 141,
+          "rawSha256": "a2ef4dd91e0ed6f6fea1adc0e8b929f1030ed6cc07a54a845824683ca490cbab"
+        }
+      }
+    }
+  }
+}
