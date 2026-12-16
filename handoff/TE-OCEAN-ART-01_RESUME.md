@@ -1,3 +1,24 @@
+# 2026-12-17 · HOLD 独立 L2 · 当前接力
+
+受测生产 11f9ac060c4beb33ad23804d4b56cabf2d2fdda9，前序实机 473df3822a494d2b8b3e25f64319b7d0c3b7fdf2，许可补正 8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf，开发 HEAD 123010e4c8b9feb6a55659a1d5231e7d0eb74c7f，公开父快照 2fe860220ee97c1820c37d8f71b960329be0a370，独立证据提交 b3f9e24cce12477a62876da73d85ba2cc4730f4c。本地交接 HEAD 与公开 SHA 以交接回执为准，避免自引用。实机 manifest.sourceSha 对应各次 QA 提交，productionSourceSha 固定。正式进程均来自 c38371c，六窗及保护没有更新生产文件。QA_STATUS=FAIL，工程、产品、生产 HOLD，WORKSPACE_GATE=PASS，Lance NOT_RUN。
+
+[独立报告](evidence/ocean-art-01-qa/REVIEW.md) · [绝对门禁](evidence/ocean-art-01-qa/gates.json) · [原件](evidence/ocean-art-01-qa/index.json) · [勘误](evidence/ocean-art-01-qa/qa0-errata.md) · [技术提案](evidence/ocean-art-01-qa/proposal.md)。仅等待研发总控实际 GitHub 外审与 Lance 决策。以下为已执行命令记录，不授权再启动。首次 views on/off，protect on，计时按 v09 off/on，surface on/off，reef off/on。series.py 遇非零收尾会停，检查后仅继续尚未执行项。每窗一个新的 /tmp/oa01-l2-* 目录。关闭候选追加 --no-ocean-art-01，仅为同版分支，绝非历史回退。
+
+```sh
+bash tools/godot/ocean_art_01_qa/run.sh views on
+bash tools/godot/ocean_art_01_qa/run.sh views off
+bash tools/godot/ocean_art_01_qa/run.sh protect on
+python3 -B tools/godot/ocean_art_01_qa/series.py v09-off v09-on surface-on surface-off reef-off reef-on
+python3 -B tools/godot/ocean_art_01_qa/score.py handoff/evidence/ocean-art-01-qa/raw/{surface,reef,v09}-{on,off}
+python3 -B tools/godot/ocean_art_01_qa/turns.py handoff/evidence/ocean-art-01-qa/raw/surface-{on,off}
+```
+
+WSL1.0 沿用下方登记的唯一生产路径与分支，公用库 ../HS09-T01.6/.git，过滤树 ../.hs09-github-snapshot，归档 ../_ARCHIVE，原包 ../3d-resources。开工两树 clean，3 棵登记工作树，临时 0，未增删工作树。根目录 du 从 14,721,584 至证据提交后 14,731,700 KiB，Mac 可用约 38→36 GiB。过滤仓库父树文件合计 1,865,302,838 B，本地过滤库 objects 约 2,490,084 KiB，不推算服务端存储。新增 QA 工具与证据约 4.80 MiB，最大单文件不足 1 MiB。原始含私有内容的材料仅本地。匿名验证通过 curl -q 在公开树使用 verify_remote.py 固定 SHA 并对比完整 Git blob。发布后核对字节增量、实际 HEAD、dirty、磁盘与远端，外部回执独立保存。
+
+下方原开发陈述与本轮接管过程按历史保留，当前结论以上方独立报告为准。
+
+---
+
 # 《海下拾光》TE-OCEAN-ART-01 · 海面与水下仰视光学品质生产（L2）开发交接
 
 - **日期**：2026-12-16
@@ -104,3 +125,12 @@
 - 本轮全部 8 项开发门禁 `OA01-A01..A08 = PASS_SCOPED`；`QA_LEVEL=L2`、`QA_STATUS=NOT_RUN`、`LANCE_ART_SIGNOFF=NOT_RUN`、`ENGINEERING_GATE=READY_FOR_EXTERNAL_REVIEW`、`PRODUCT_GATE=HOLD`、`PRODUCTION_GATE=HOLD`。
 - 原样保留 `OUT-05`、`REEF-OPTICS`、`OP-11/14/16/17/25`、`RENDER-JITTER-01`、`ENG-12`、`SEA-01-LIFECYCLE-EQUIV` 与 `G30-GTM-COMMERCIAL-CAT-LICENSE`（P0）及全部历史质量债。
 - 发布第一次许可过滤开发快照并完成匿名 HTTP 200 / SHA-256 校验后**立即停止**，等待研发总控实际 GitHub 外审；未自行启动独立 QA、OCEAN-ART-02、CAT-ART 或其他后续阶段。
+
+## 2026-12-17 · 独立 L2 接管记录
+固定 11f9ac060c4beb33ad23804d4b56cabf2d2fdda9，开发 HEAD 123010e4c8b9feb6a55659a1d5231e7d0eb74c7f，公开基线 2fe860220ee97c1820c37d8f71b960329be0a370。总控 ACCEPTED_PARTIAL，PERFORMANCE_GATE=FAIL，工程、产品、生产 HOLD。开发自述保留供溯源。独立入口 bash tools/godot/ocean_art_01_qa/run.sh views on，严格监督、唯一槽，生产零修改。下一核查为六个独立窗及跨系统保护，禁止自动重测或推进。
+
+独立驱动追加 paired.gd。用 run.sh 后接 surface、reef、v09 的 on/off 及 protect on，单窗单进程。固定视角 views on 完成，退出伴随 UID 回退、Texture RID 和 ObjectDB 警告，留作历史债核查。正式门禁从 rawFrameMs 离线独立计算，退出状态只表征驱动。
+
+QA-0 独立复算入口 python3 tools/godot/ocean_art_01_qa/score.py handoff/evidence/ocean-art-01/raw/native_{surface,reef}_{on,off}。开发海面 ON/OFF NR P95 25.028/25.050 ms 均 FAIL，V09 15 s 39.6535 FPS 风险未解除。两侧视觉采集完成。后续独立正式窗按 series.py 串行、单进程、连续 nominal 冷却，不循环跑分。
+
+独立实机归档于 [ocean-art-01-qa](evidence/ocean-art-01-qa/index.json)。9 个独立目录，含六个计时窗，零补跑。海面 P95 25.671/25.832 ms 均 FAIL，回退公式不等价 FAIL。QA_STATUS=FAIL，工程、产品、生产 HOLD。跨系统 shoreLoop=false 与退出日志非零分别保留。无生产差异。下一项仅为许可过滤第二次交接、匿名核查并停机。

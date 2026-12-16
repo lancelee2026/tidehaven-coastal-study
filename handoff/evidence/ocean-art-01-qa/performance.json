@@ -1,0 +1,1867 @@
+{
+  "pairs": {
+    "v09": {
+      "ONminusOFF": {
+        "fps": -0.06638,
+        "meanMs": 0.02746,
+        "maxMs": 0.36,
+        "powerMeanW": -0.19,
+        "rssPeakMiB": -173.6,
+        "gpuBusy": -0.3333,
+        "pairRateProxy": -0.064
+      },
+      "deltaNRms": {
+        "50": -0.017,
+        "95": 0.15,
+        "99": 0.373
+      },
+      "powerCategoryMatched": true,
+      "entryCatEqual": true,
+      "bothNumericPass": true
+    },
+    "surface": {
+      "ONminusOFF": {
+        "fps": -0.1782,
+        "meanMs": 0.07033,
+        "maxMs": 10.34,
+        "powerMeanW": 3.5817,
+        "rssPeakMiB": 57.5,
+        "gpuBusy": 0,
+        "pairRateProxy": 0.086
+      },
+      "deltaNRms": {
+        "50": 0.19,
+        "95": -0.161,
+        "99": 0.121
+      },
+      "powerCategoryMatched": true,
+      "entryCatEqual": true,
+      "bothNumericPass": false
+    },
+    "reef": {
+      "ONminusOFF": {
+        "fps": 0.65122,
+        "meanMs": -0.18309,
+        "maxMs": -10.138,
+        "powerMeanW": -13.0933,
+        "rssPeakMiB": 318.9,
+        "gpuBusy": -2.3333,
+        "pairRateProxy": 0.028
+      },
+      "deltaNRms": {
+        "50": -0.124,
+        "95": -0.501,
+        "99": -0.87
+      },
+      "powerCategoryMatched": true,
+      "entryCatEqual": true,
+      "bothNumericPass": true
+    }
+  },
+  "runs": {
+    "protect-on": {
+      "supervisor": {
+        "gamePid": 71757,
+        "gameBirth": "Thu Dec 17 00:21:37 2026",
+        "gameExit": 1,
+        "loggerPid": 71759,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 7,
+      "failed": [
+        "shoreLoop"
+      ],
+      "observedProcessUnix": [
+        1797438097.735,
+        1797438207.827
+      ],
+      "processNominalStart": true,
+      "windows": []
+    },
+    "reef-off": {
+      "supervisor": {
+        "gamePid": 73404,
+        "gameBirth": "Thu Dec 17 00:30:45 2026",
+        "gameExit": 0,
+        "loggerPid": 73406,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 9,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438645.128,
+        1797438700.21
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_reef",
+          "unix": [
+            1797438663.25663,
+            1797438694.036
+          ],
+          "warmFromFirstSample": 18.129,
+          "n": 1825,
+          "seconds": 30.767776,
+          "wallSeconds": 30.77937,
+          "fps": 59.3153,
+          "meanMs": 16.85906,
+          "quantiles": {
+            "floor": {
+              "50": 16.541,
+              "95": 21.635,
+              "99": 23.443
+            },
+            "nr": {
+              "50": 16.541,
+              "95": 21.635,
+              "99": 23.443
+            }
+          },
+          "maxMs": 42.972,
+          "overIndices0": {
+            "33.333": [
+              339,
+              448
+            ],
+            "50": [],
+            "100": []
+          },
+          "tail": {
+            "339": {
+              "endSec": 5.8098,
+              "ms": 42.972
+            },
+            "448": {
+              "endSec": 7.6778,
+              "ms": 34.95
+            }
+          },
+          "absoluteNumbers": "PASS_SCOPED",
+          "screenOnly": false,
+          "entry": [
+            -3.093,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              1.938,
+              "nominal",
+              7.52
+            ],
+            [
+              6.932,
+              "nominal",
+              7.52
+            ],
+            [
+              11.938,
+              "nominal",
+              26.692
+            ],
+            [
+              16.935,
+              "nominal",
+              26.692
+            ],
+            [
+              21.943,
+              "nominal",
+              26.692
+            ],
+            [
+              26.953,
+              "nominal",
+              26.692
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 30.7794
+          },
+          "postSec": 1.176,
+          "maxGap": 5.031,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 20.3013,
+          "gpuBusy": 96.8333,
+          "rssPeakMiB": 737.3,
+          "cpuMeanPct": 38.6,
+          "cpuRender": {
+            "max": 2.421,
+            "mean": 0.708,
+            "n": 1826,
+            "p50": 0.701,
+            "p95": 0.896,
+            "p99": 0.994
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 1517,
+          "pairRateProxy": 24.643,
+          "final": {
+            "drawCalls": 385,
+            "nodeCount": 4126,
+            "resourceCount": 2265,
+            "triangles": 877513,
+            "vramMiB": 2926.015625
+          },
+          "legStats": {},
+          "alerts": [],
+          "distanceM": 67.8338240366429,
+          "entryTicksMs": 17908,
+          "catSequence": [
+            "sit",
+            "stand_up",
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                39.2381744384766,
+                -0.793679893016815,
+                9.19758701324463
+              ],
+              "direction": [
+                -0.226985514163971,
+                -0.23794150352478,
+                -0.944384157657623
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 300,
+              "chunkLoads": 300,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 2,
+              "cameraUsesOverrideEnvironment": true
+            },
+            "after": {
+              "eye": [
+                43.8455924987793,
+                -0.858581006526947,
+                12.046932220459
+              ],
+              "direction": [
+                -0.992916822433472,
+                0.00580115709453821,
+                -0.118669673800468
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 306,
+              "chunkLoads": 306,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 2,
+              "cameraUsesOverrideEnvironment": true
+            }
+          },
+          "tileRanges": {
+            "active": [
+              300,
+              306
+            ],
+            "visible": [
+              300,
+              306
+            ],
+            "loaded": [
+              300,
+              306
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": []
+        }
+      ]
+    },
+    "reef-on": {
+      "supervisor": {
+        "gamePid": 73738,
+        "gameBirth": "Thu Dec 17 00:32:28 2026",
+        "gameExit": 0,
+        "loggerPid": 73740,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 16,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438748.527,
+        1797438823.623
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_reef",
+          "unix": [
+            1797438767.56392,
+            1797438798.36953
+          ],
+          "warmFromFirstSample": 19.037,
+          "n": 1847,
+          "seconds": 30.800519,
+          "wallSeconds": 30.80561,
+          "fps": 59.96652,
+          "meanMs": 16.67597,
+          "quantiles": {
+            "floor": {
+              "50": 16.417,
+              "95": 21.134,
+              "99": 22.573
+            },
+            "nr": {
+              "50": 16.417,
+              "95": 21.134,
+              "99": 22.573
+            }
+          },
+          "maxMs": 32.834,
+          "overIndices0": {
+            "33.333": [],
+            "50": [],
+            "100": []
+          },
+          "tail": {},
+          "absoluteNumbers": "PASS_SCOPED",
+          "screenOnly": false,
+          "entry": [
+            -4.009,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              1.003,
+              "nominal",
+              7.208
+            ],
+            [
+              6.011,
+              "nominal",
+              7.208
+            ],
+            [
+              11.012,
+              "nominal",
+              7.208
+            ],
+            [
+              16.021,
+              "nominal",
+              7.208
+            ],
+            [
+              21.027,
+              "nominal",
+              7.208
+            ],
+            [
+              26.032,
+              "nominal",
+              7.208
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 30.8056
+          },
+          "postSec": 0.227,
+          "maxGap": 5.012,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 7.208,
+          "gpuBusy": 94.5,
+          "rssPeakMiB": 1056.2,
+          "cpuMeanPct": 44.8333,
+          "cpuRender": {
+            "max": 2.968,
+            "mean": 0.662,
+            "n": 1848,
+            "p50": 0.649,
+            "p95": 0.827,
+            "p99": 1.081
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 1520,
+          "pairRateProxy": 24.671,
+          "final": {
+            "drawCalls": 433,
+            "nodeCount": 4126,
+            "resourceCount": 2265,
+            "triangles": 881737,
+            "vramMiB": 2958.015625
+          },
+          "legStats": {},
+          "alerts": [],
+          "distanceM": 67.9563332183752,
+          "entryTicksMs": 18781,
+          "catSequence": [
+            "sit",
+            "stand_up",
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                39.2381820678711,
+                -0.793690025806427,
+                9.19759559631348
+              ],
+              "direction": [
+                0.743240654468536,
+                0.558396279811859,
+                -0.368492931127548
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 300,
+              "chunkLoads": 300,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 2,
+              "cameraUsesOverrideEnvironment": true
+            },
+            "after": {
+              "eye": [
+                43.8270683288574,
+                -0.859321177005768,
+                12.0784759521484
+              ],
+              "direction": [
+                -0.906028866767883,
+                0.00964522641152143,
+                -0.423105984926224
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 306,
+              "chunkLoads": 306,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 2,
+              "cameraUsesOverrideEnvironment": true
+            }
+          },
+          "tileRanges": {
+            "active": [
+              300,
+              306
+            ],
+            "visible": [
+              300,
+              306
+            ],
+            "loaded": [
+              300,
+              306
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": []
+        }
+      ]
+    },
+    "surface-off": {
+      "supervisor": {
+        "gamePid": 73125,
+        "gameBirth": "Thu Dec 17 00:28:46 2026",
+        "gameExit": 0,
+        "loggerPid": 73127,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438526.797,
+        1797438591.924
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_surface",
+          "unix": [
+            1797438542.97268,
+            1797438588.57488
+          ],
+          "warmFromFirstSample": 16.176,
+          "n": 2299,
+          "seconds": 45.590235,
+          "wallSeconds": 45.6022,
+          "fps": 50.42747,
+          "meanMs": 19.83046,
+          "quantiles": {
+            "floor": {
+              "50": 19.252,
+              "95": 25.832,
+              "99": 29.332
+            },
+            "nr": {
+              "50": 19.252,
+              "95": 25.832,
+              "99": 29.332
+            }
+          },
+          "maxMs": 117.693,
+          "overIndices0": {
+            "33.333": [
+              220,
+              296,
+              447,
+              448,
+              456,
+              460,
+              573,
+              575,
+              1176,
+              1778
+            ],
+            "50": [
+              296,
+              573,
+              1176
+            ],
+            "100": [
+              573,
+              1176
+            ]
+          },
+          "tail": {
+            "220": {
+              "endSec": 4.7687,
+              "ms": 33.994,
+              "leg": 3,
+              "offsetMs": 87.68
+            },
+            "296": {
+              "endSec": 6.1766,
+              "ms": 52.191,
+              "leg": 3,
+              "offsetMs": 1495.55
+            },
+            "447": {
+              "endSec": 8.8486,
+              "ms": 39.506,
+              "leg": 4,
+              "offsetMs": 162.63
+            },
+            "448": {
+              "endSec": 8.8883,
+              "ms": 39.699,
+              "leg": 4,
+              "offsetMs": 202.33
+            },
+            "456": {
+              "endSec": 9.0465,
+              "ms": 34.77,
+              "leg": 4,
+              "offsetMs": 360.54
+            },
+            "460": {
+              "endSec": 9.1489,
+              "ms": 42.022,
+              "leg": 4,
+              "offsetMs": 462.85
+            },
+            "573": {
+              "endSec": 11.5211,
+              "ms": 117.693,
+              "leg": 5,
+              "offsetMs": 231.11
+            },
+            "575": {
+              "endSec": 11.5803,
+              "ms": 33.531,
+              "leg": 5,
+              "offsetMs": 290.29
+            },
+            "1176": {
+              "endSec": 23.5306,
+              "ms": 113.537,
+              "leg": 9,
+              "offsetMs": 226.58
+            },
+            "1778": {
+              "endSec": 35.4479,
+              "ms": 41.092,
+              "leg": 13,
+              "offsetMs": 154.88
+            }
+          },
+          "absoluteNumbers": "FAIL",
+          "screenOnly": false,
+          "entry": [
+            -1.135,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              3.883,
+              "nominal",
+              7.755
+            ],
+            [
+              8.882,
+              "nominal",
+              7.755
+            ],
+            [
+              13.903,
+              "nominal",
+              28.11
+            ],
+            [
+              18.908,
+              "nominal",
+              28.11
+            ],
+            [
+              23.914,
+              "nominal",
+              28.11
+            ],
+            [
+              28.928,
+              "nominal",
+              28.11
+            ],
+            [
+              33.932,
+              "nominal",
+              28.11
+            ],
+            [
+              38.942,
+              "nominal",
+              28.11
+            ],
+            [
+              43.958,
+              "nominal",
+              28.11
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 45.6022
+          },
+          "postSec": 3.349,
+          "maxGap": 5.021,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 23.5867,
+          "gpuBusy": 99,
+          "rssPeakMiB": 856.6,
+          "cpuMeanPct": 42.9222,
+          "cpuRender": {
+            "max": 4.911,
+            "mean": 1.014,
+            "n": 2300,
+            "p50": 0.946,
+            "p95": 1.473,
+            "p99": 1.698
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 2275,
+          "pairRateProxy": 24.944,
+          "final": {
+            "drawCalls": 1562,
+            "nodeCount": 4123,
+            "resourceCount": 2261,
+            "triangles": 1763635,
+            "vramMiB": 2927.296875
+          },
+          "legStats": {
+            "1": {
+              "frames": 512,
+              "p95": 26.724,
+              "over100": 2
+            },
+            "2": {
+              "frames": 460,
+              "p95": 26.72,
+              "over100": 0
+            },
+            "3": {
+              "frames": 884,
+              "p95": 22.92,
+              "over100": 0
+            },
+            "4": {
+              "frames": 443,
+              "p95": 25.612,
+              "over100": 0
+            }
+          },
+          "alerts": [],
+          "distanceM": 157.859236240387,
+          "entryTicksMs": 15976,
+          "catSequence": [
+            "sit",
+            "stand_up",
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                19.5,
+                0.406693905591965,
+                6.19999980926514
+              ],
+              "direction": [
+                0.958405315876007,
+                -0.0134242633357644,
+                -0.285094857215881
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 273,
+              "chunkLoads": 273,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                25.1284160614014,
+                0.359084248542786,
+                8.87555503845215
+              ],
+              "direction": [
+                -0.971758127212524,
+                -0.0432936288416386,
+                -0.23197366297245
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 295,
+              "chunkLoads": 295,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              273,
+              295
+            ],
+            "visible": [
+              273,
+              295
+            ],
+            "loaded": [
+              273,
+              295
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": [
+            {
+              "aboveFar": false,
+              "active": 289,
+              "cat": "stand_up",
+              "counters": {
+                "drawCalls": 383,
+                "nodeCount": 4045,
+                "resourceCount": 2261,
+                "triangles": 1024043,
+                "vramMiB": 2924.1875
+              },
+              "eye": [
+                33.48,
+                0.28,
+                1.311
+              ],
+              "feet": [
+                33.48,
+                -0.38,
+                1.311
+              ],
+              "fft": 584,
+              "focused": true,
+              "frameEnd": 296,
+              "lastCommitUs": 198,
+              "loaded": 289,
+              "look": [
+                -0.573,
+                -0.005,
+                0.819
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 6187,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 289
+            },
+            {
+              "aboveFar": false,
+              "active": 292,
+              "cat": "lie_down",
+              "counters": {
+                "drawCalls": 2140,
+                "nodeCount": 4120,
+                "resourceCount": 2261,
+                "triangles": 2025112,
+                "vramMiB": 2927.203125
+              },
+              "eye": [
+                18.903,
+                0.076,
+                7.167
+              ],
+              "feet": [
+                18.903,
+                -0.584,
+                7.167
+              ],
+              "fft": 857,
+              "focused": true,
+              "frameEnd": 573,
+              "lastCommitUs": 182,
+              "loaded": 292,
+              "look": [
+                -0.701,
+                -0.09,
+                -0.707
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 11531,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 292
+            },
+            {
+              "aboveFar": false,
+              "active": 292,
+              "cat": "sleep",
+              "counters": {
+                "drawCalls": 2171,
+                "nodeCount": 4120,
+                "resourceCount": 2261,
+                "triangles": 2023017,
+                "vramMiB": 2927.203125
+              },
+              "eye": [
+                19.048,
+                0.396,
+                7.223
+              ],
+              "feet": [
+                19.048,
+                -0.264,
+                7.223
+              ],
+              "fft": 1439,
+              "focused": true,
+              "frameEnd": 1176,
+              "lastCommitUs": 182,
+              "loaded": 292,
+              "look": [
+                -0.708,
+                -0.085,
+                -0.702
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 23541,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 292
+            }
+          ]
+        }
+      ]
+    },
+    "surface-on": {
+      "supervisor": {
+        "gamePid": 72699,
+        "gameBirth": "Thu Dec 17 00:26:51 2026",
+        "gameExit": 0,
+        "loggerPid": 72701,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438411.927,
+        1797438477.028
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_surface",
+          "unix": [
+            1797438426.5149,
+            1797438472.22
+          ],
+          "warmFromFirstSample": 14.588,
+          "n": 2296,
+          "seconds": 45.692208,
+          "wallSeconds": 45.7051,
+          "fps": 50.24927,
+          "meanMs": 19.90079,
+          "quantiles": {
+            "floor": {
+              "50": 19.444,
+              "95": 25.671,
+              "99": 29.453
+            },
+            "nr": {
+              "50": 19.442,
+              "95": 25.671,
+              "99": 29.453
+            }
+          },
+          "maxMs": 128.033,
+          "overIndices0": {
+            "33.333": [
+              294,
+              439,
+              440,
+              448,
+              449,
+              563,
+              816,
+              1170,
+              1765,
+              1957,
+              2091,
+              2211
+            ],
+            "50": [
+              563,
+              1170,
+              1765,
+              2091
+            ],
+            "100": [
+              563,
+              1170,
+              1765
+            ]
+          },
+          "tail": {
+            "294": {
+              "endSec": 6.1231,
+              "ms": 47.995,
+              "leg": 3,
+              "offsetMs": 1466.15
+            },
+            "439": {
+              "endSec": 8.6865,
+              "ms": 37.572,
+              "leg": 4,
+              "offsetMs": 158.46
+            },
+            "440": {
+              "endSec": 8.7251,
+              "ms": 38.617,
+              "leg": 4,
+              "offsetMs": 197.08
+            },
+            "448": {
+              "endSec": 8.8849,
+              "ms": 34.675,
+              "leg": 4,
+              "offsetMs": 356.9
+            },
+            "449": {
+              "endSec": 8.9329,
+              "ms": 48.006,
+              "leg": 4,
+              "offsetMs": 404.9
+            },
+            "563": {
+              "endSec": 11.3513,
+              "ms": 124.036,
+              "leg": 5,
+              "offsetMs": 236.31
+            },
+            "816": {
+              "endSec": 16.6941,
+              "ms": 33.933,
+              "leg": 7,
+              "offsetMs": 44.12
+            },
+            "1170": {
+              "endSec": 23.3627,
+              "ms": 102.311,
+              "leg": 9,
+              "offsetMs": 212.7
+            },
+            "1765": {
+              "endSec": 35.2318,
+              "ms": 128.033,
+              "leg": 13,
+              "offsetMs": 239.79
+            },
+            "1957": {
+              "endSec": 39.2494,
+              "ms": 33.87,
+              "leg": 14,
+              "offsetMs": 1245.42
+            },
+            "2091": {
+              "endSec": 41.9694,
+              "ms": 51.935,
+              "leg": 15,
+              "offsetMs": 1497.41
+            },
+            "2211": {
+              "endSec": 44.1149,
+              "ms": 33.518,
+              "leg": 15,
+              "offsetMs": 3642.94
+            }
+          },
+          "absoluteNumbers": "FAIL",
+          "screenOnly": false,
+          "entry": [
+            -4.576,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              0.435,
+              "nominal",
+              25.402
+            ],
+            [
+              5.447,
+              "nominal",
+              25.402
+            ],
+            [
+              10.456,
+              "nominal",
+              27.61
+            ],
+            [
+              15.468,
+              "nominal",
+              27.61
+            ],
+            [
+              20.461,
+              "nominal",
+              27.61
+            ],
+            [
+              25.477,
+              "nominal",
+              27.61
+            ],
+            [
+              30.488,
+              "nominal",
+              27.61
+            ],
+            [
+              35.488,
+              "nominal",
+              27.61
+            ],
+            [
+              40.507,
+              "nominal",
+              27.61
+            ],
+            [
+              45.504,
+              "nominal",
+              27.61
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 45.7051
+          },
+          "postSec": 4.808,
+          "maxGap": 5.019,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 27.1684,
+          "gpuBusy": 99,
+          "rssPeakMiB": 914.1,
+          "cpuMeanPct": 44.71,
+          "cpuRender": {
+            "max": 5.676,
+            "mean": 1.002,
+            "n": 2297,
+            "p50": 0.931,
+            "p95": 1.474,
+            "p99": 1.722
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 2288,
+          "pairRateProxy": 25.03,
+          "final": {
+            "drawCalls": 1564,
+            "nodeCount": 4127,
+            "resourceCount": 2261,
+            "triangles": 1757156,
+            "vramMiB": 2959.046875
+          },
+          "legStats": {
+            "1": {
+              "frames": 521,
+              "p95": 25.563,
+              "over100": 3
+            },
+            "2": {
+              "frames": 458,
+              "p95": 27.18,
+              "over100": 0
+            },
+            "3": {
+              "frames": 867,
+              "p95": 23.378,
+              "over100": 0
+            },
+            "4": {
+              "frames": 450,
+              "p95": 25.872,
+              "over100": 0
+            }
+          },
+          "alerts": [],
+          "distanceM": 159.177336215973,
+          "entryTicksMs": 14285,
+          "catSequence": [
+            "sit",
+            "stand_up",
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                19.5,
+                0.419353246688843,
+                6.19999980926514
+              ],
+              "direction": [
+                0.95842307806015,
+                -0.0119617776945233,
+                -0.285100132226944
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 273,
+              "chunkLoads": 273,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                24.3319282531738,
+                0.348321408033371,
+                8.68540000915527
+              ],
+              "direction": [
+                -0.970851600170135,
+                -0.0465579256415367,
+                -0.235116109251976
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 299,
+              "chunkLoads": 299,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              273,
+              299
+            ],
+            "visible": [
+              273,
+              299
+            ],
+            "loaded": [
+              273,
+              299
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": [
+            {
+              "aboveFar": false,
+              "active": 299,
+              "cat": "lie_down",
+              "counters": {
+                "drawCalls": 2162,
+                "nodeCount": 4127,
+                "resourceCount": 2261,
+                "triangles": 2029600,
+                "vramMiB": 2959.046875
+              },
+              "eye": [
+                18.962,
+                0.108,
+                7.185
+              ],
+              "feet": [
+                18.962,
+                -0.552,
+                7.185
+              ],
+              "fft": 850,
+              "focused": true,
+              "frameEnd": 563,
+              "lastCommitUs": 175,
+              "loaded": 299,
+              "look": [
+                -0.699,
+                -0.087,
+                -0.71
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 11363,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 299
+            },
+            {
+              "aboveFar": false,
+              "active": 299,
+              "cat": "sleep",
+              "counters": {
+                "drawCalls": 2180,
+                "nodeCount": 4127,
+                "resourceCount": 2261,
+                "triangles": 2020814,
+                "vramMiB": 2959.046875
+              },
+              "eye": [
+                19.09,
+                0.4,
+                7.235
+              ],
+              "feet": [
+                19.09,
+                -0.26,
+                7.235
+              ],
+              "fft": 1447,
+              "focused": true,
+              "frameEnd": 1170,
+              "lastCommitUs": 175,
+              "loaded": 299,
+              "look": [
+                -0.707,
+                -0.083,
+                -0.703
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 23374,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 299
+            },
+            {
+              "aboveFar": false,
+              "active": 299,
+              "cat": "sleep",
+              "counters": {
+                "drawCalls": 2121,
+                "nodeCount": 4127,
+                "resourceCount": 2261,
+                "triangles": 2018430,
+                "vramMiB": 2959.046875
+              },
+              "eye": [
+                18.961,
+                0.186,
+                7.164
+              ],
+              "feet": [
+                18.961,
+                -0.474,
+                7.164
+              ],
+              "fft": 2043,
+              "focused": true,
+              "frameEnd": 1765,
+              "lastCommitUs": 175,
+              "loaded": 299,
+              "look": [
+                -0.706,
+                -0.086,
+                -0.703
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 35243,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 299
+            },
+            {
+              "aboveFar": false,
+              "active": 299,
+              "cat": "sleep",
+              "counters": {
+                "drawCalls": 415,
+                "nodeCount": 4127,
+                "resourceCount": 2261,
+                "triangles": 1154288,
+                "vramMiB": 2959.046875
+              },
+              "eye": [
+                33.474,
+                0.198,
+                1.343
+              ],
+              "feet": [
+                33.474,
+                -0.462,
+                1.343
+              ],
+              "fft": 2370,
+              "focused": true,
+              "frameEnd": 2091,
+              "lastCommitUs": 175,
+              "loaded": 299,
+              "look": [
+                -0.575,
+                -0.005,
+                0.818
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 41981,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 299
+            }
+          ]
+        }
+      ]
+    },
+    "v09-off": {
+      "supervisor": {
+        "gamePid": 72237,
+        "gameBirth": "Thu Dec 17 00:24:16 2026",
+        "gameExit": 0,
+        "loggerPid": 72239,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438256.281,
+        1797438301.344
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_v09",
+          "unix": [
+            1797438283.91244,
+            1797438299.31222
+          ],
+          "warmFromFirstSample": 27.631,
+          "n": 757,
+          "seconds": 15.387199,
+          "wallSeconds": 15.39978,
+          "fps": 49.19674,
+          "meanMs": 20.32655,
+          "quantiles": {
+            "floor": {
+              "50": 20.152,
+              "95": 22.111,
+              "99": 22.884
+            },
+            "nr": {
+              "50": 20.152,
+              "95": 22.111,
+              "99": 22.884
+            }
+          },
+          "maxMs": 24.065,
+          "overIndices0": {
+            "33.333": [],
+            "50": [],
+            "100": []
+          },
+          "tail": {},
+          "absoluteNumbers": "PASS_SCOPED",
+          "screenOnly": true,
+          "entry": [
+            -2.587,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              2.416,
+              "nominal",
+              7.352
+            ],
+            [
+              7.422,
+              "nominal",
+              7.352
+            ],
+            [
+              12.427,
+              "nominal",
+              7.352
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 15.3998
+          },
+          "postSec": 2.032,
+          "maxGap": 5.006,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 7.352,
+          "gpuBusy": 99.3333,
+          "rssPeakMiB": 836.3,
+          "cpuMeanPct": 40.2333,
+          "cpuRender": {
+            "max": 2.572,
+            "mean": 1.327,
+            "n": 758,
+            "p50": 1.24,
+            "p95": 1.882,
+            "p99": 1.991
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 759,
+          "pairRateProxy": 24.643,
+          "final": {
+            "drawCalls": 470,
+            "nodeCount": 3736,
+            "resourceCount": 2261,
+            "triangles": 1138803,
+            "vramMiB": 2974.375
+          },
+          "legStats": {},
+          "alerts": [],
+          "distanceM": null,
+          "entryTicksMs": 27429,
+          "catSequence": [
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                -1.45000004768372,
+                4.31975793838501,
+                -2.09676265716553
+              ],
+              "direction": [
+                0.987771093845367,
+                -0.154894664883614,
+                0.0177747830748558
+              ],
+              "weather": "night",
+              "hearth": true,
+              "fixtures": true,
+              "visibleLightsCount": 11,
+              "activeShadowLightsCount": 5,
+              "chunkActive": 63,
+              "chunkLoads": 63,
+              "chunkReleases": 0,
+              "catState": "roam",
+              "waterMode": 0,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                -1.45000004768372,
+                4.31975793838501,
+                -2.09676265716553
+              ],
+              "direction": [
+                0.987771093845367,
+                -0.154894664883614,
+                0.0177747830748558
+              ],
+              "weather": "night",
+              "hearth": true,
+              "fixtures": true,
+              "visibleLightsCount": 11,
+              "activeShadowLightsCount": 5,
+              "chunkActive": 63,
+              "chunkLoads": 63,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 0,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              63,
+              63
+            ],
+            "visible": [
+              20,
+              20
+            ],
+            "loaded": [
+              63,
+              63
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              true,
+              true
+            ],
+            "outcropShadows": [
+              false,
+              false
+            ]
+          },
+          "lateFrames": []
+        }
+      ]
+    },
+    "v09-on": {
+      "supervisor": {
+        "gamePid": 72497,
+        "gameBirth": "Thu Dec 17 00:25:26 2026",
+        "gameExit": 0,
+        "loggerPid": 72499,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797438326.776,
+        1797438371.868
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "qa_v09",
+          "unix": [
+            1797438352.03063,
+            1797438367.59264
+          ],
+          "warmFromFirstSample": 25.255,
+          "n": 764,
+          "seconds": 15.550467,
+          "wallSeconds": 15.56201,
+          "fps": 49.13036,
+          "meanMs": 20.35401,
+          "quantiles": {
+            "floor": {
+              "50": 20.142,
+              "95": 22.261,
+              "99": 23.257
+            },
+            "nr": {
+              "50": 20.135,
+              "95": 22.261,
+              "99": 23.257
+            }
+          },
+          "maxMs": 24.425,
+          "overIndices0": {
+            "33.333": [],
+            "50": [],
+            "100": []
+          },
+          "tail": {},
+          "absoluteNumbers": "PASS_SCOPED",
+          "screenOnly": true,
+          "entry": [
+            -0.203,
+            "nominal",
+            "AC_CHARGING"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              4.807,
+              "nominal",
+              7.162
+            ],
+            [
+              9.812,
+              "nominal",
+              7.162
+            ],
+            [
+              14.83,
+              "nominal",
+              7.162
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 15.562
+          },
+          "postSec": 4.275,
+          "maxGap": 5.018,
+          "power": [
+            "AC_CHARGING"
+          ],
+          "powerMeanW": 7.162,
+          "gpuBusy": 99,
+          "rssPeakMiB": 662.7,
+          "cpuMeanPct": 39.8667,
+          "cpuRender": {
+            "max": 2.414,
+            "mean": 1.344,
+            "n": 765,
+            "p50": 1.255,
+            "p95": 1.921,
+            "p99": 2.062
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 765,
+          "pairRateProxy": 24.579,
+          "final": {
+            "drawCalls": 470,
+            "nodeCount": 3736,
+            "resourceCount": 2261,
+            "triangles": 1138803,
+            "vramMiB": 2942.375
+          },
+          "legStats": {},
+          "alerts": [],
+          "distanceM": null,
+          "entryTicksMs": 25067,
+          "catSequence": [
+            "roam",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                -1.45000004768372,
+                4.31975793838501,
+                -2.09676265716553
+              ],
+              "direction": [
+                0.987771093845367,
+                -0.154894664883614,
+                0.0177747830748558
+              ],
+              "weather": "night",
+              "hearth": true,
+              "fixtures": true,
+              "visibleLightsCount": 11,
+              "activeShadowLightsCount": 5,
+              "chunkActive": 63,
+              "chunkLoads": 63,
+              "chunkReleases": 0,
+              "catState": "roam",
+              "waterMode": 0,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                -1.45000004768372,
+                4.31975793838501,
+                -2.09676265716553
+              ],
+              "direction": [
+                0.987771093845367,
+                -0.154894664883614,
+                0.0177747830748558
+              ],
+              "weather": "night",
+              "hearth": true,
+              "fixtures": true,
+              "visibleLightsCount": 11,
+              "activeShadowLightsCount": 5,
+              "chunkActive": 63,
+              "chunkLoads": 63,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 0,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              63,
+              63
+            ],
+            "visible": [
+              20,
+              20
+            ],
+            "loaded": [
+              63,
+              63
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              true,
+              true
+            ],
+            "outcropShadows": [
+              false,
+              false
+            ]
+          },
+          "lateFrames": []
+        }
+      ]
+    },
+    "views-off": {
+      "supervisor": {
+        "gamePid": 71456,
+        "gameBirth": "Thu Dec 17 00:19:55 2026",
+        "gameExit": 0,
+        "loggerPid": 71458,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 0,
+      "failed": [],
+      "observedProcessUnix": [
+        1797437995.622,
+        1797438085.715
+      ],
+      "processNominalStart": true,
+      "windows": []
+    },
+    "views-on": {
+      "supervisor": {
+        "gamePid": 71112,
+        "gameBirth": "Thu Dec 17 00:17:52 2026",
+        "gameExit": 0,
+        "loggerPid": 71114,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 0,
+      "failed": [],
+      "observedProcessUnix": [
+        1797437872.712,
+        1797437962.798
+      ],
+      "processNominalStart": true,
+      "windows": []
+    }
+  }
+}

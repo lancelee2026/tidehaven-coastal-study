@@ -1,0 +1,66 @@
+{
+  "task": "TE-OCEAN-ART-01 HOLD",
+  "source": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "development": "123010e4c8b9feb6a55659a1d5231e7d0eb74c7f",
+  "first": "2fe860220ee97c1820c37d8f71b960329be0a370",
+  "gates": {
+    "DEV_GATE": "ACCEPTED_PARTIAL",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "FAIL",
+    "PERFORMANCE_GATE": "FAIL",
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "WORKSPACE_GATE": "PASS",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+    "RUNTIME_GATE": "PARTIAL",
+    "ROLLBACK_EQUIVALENCE": "FAIL",
+    "V09_15S": "PARTIAL",
+    "E01_10MIN": "NOT_RUN",
+    "GITHUB_EXTERNAL_REVIEW": "NOT_RUN"
+  },
+  "absolute": {
+    "FPSmin": 45,
+    "P95maxMs": 23.012,
+    "surface": "FAIL",
+    "reef": "PASS_SCOPED",
+    "v09": "screen only, ON relative warning"
+  },
+  "originalOrder": {
+    "OA01-A01": [
+      "PASS_SCOPED",
+      "town, Metal, actual roots, inherited license metadata"
+    ],
+    "OA01-A02": [
+      "PARTIAL",
+      "V02 clearer, V01 soft, clocks not locked"
+    ],
+    "OA01-A03": [
+      "PARTIAL",
+      "moving Snell/TIR, visible hard boundaries"
+    ],
+    "OA01-A04": [
+      "PARTIAL",
+      "foam not invariant, water-column transfer unisolated"
+    ],
+    "OA01-A05": [
+      "PARTIAL",
+      "V06 and V08 controls, shoreLoop false and submerged color boundary"
+    ],
+    "OA01-A06": [
+      "FAIL",
+      "surface both P95, repeatable turn spikes, V09 warning"
+    ],
+    "OA01-A07": [
+      "FAIL",
+      "OFF differs from previous S2-B, lifetime partial, user save fingerprints unchanged"
+    ],
+    "OA01-A08": [
+      "PARTIAL",
+      "filtered handoff, post-push external receipt and controller review separate"
+    ]
+  },
+  "noProductionChanges": true,
+  "authorizedNextStage": false
+}

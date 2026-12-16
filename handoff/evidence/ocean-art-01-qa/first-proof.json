@@ -1,0 +1,859 @@
+{
+  "head": "2fe860220ee97c1820c37d8f71b960329be0a370",
+  "parent": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+  "changed": 85,
+  "verified": 85,
+  "errors": [],
+  "results": [
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "art/QUALITY_BACKLOG.md",
+      "status": "200",
+      "bytes": 147139,
+      "expectedBytes": 147139,
+      "gitSHA256": "02b09d1fd7ac9d6666d32dd632ffed94dd4b2471deabb37919ccafee4596f297",
+      "httpSHA256": "02b09d1fd7ac9d6666d32dd632ffed94dd4b2471deabb37919ccafee4596f297",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "docs/PRODUCT_ROADMAP.md",
+      "status": "200",
+      "bytes": 38826,
+      "expectedBytes": 38826,
+      "gitSHA256": "a9f8fda4cf3d59a78ec6d3126bf46ab57dbf5acd23ee57400ec47d41ab3c4755",
+      "httpSHA256": "a9f8fda4cf3d59a78ec6d3126bf46ab57dbf5acd23ee57400ec47d41ab3c4755",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "docs/engine/CAPABILITY_REGISTER.md",
+      "status": "200",
+      "bytes": 129089,
+      "expectedBytes": 129089,
+      "gitSHA256": "766ba1fd8a7e325bf5421d6986b4c7f4ce95eaeb8e71f146e0f3ca282e3fd142",
+      "httpSHA256": "766ba1fd8a7e325bf5421d6986b4c7f4ce95eaeb8e71f146e0f3ca282e3fd142",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "godot/scripts/main.gd",
+      "status": "200",
+      "bytes": 131970,
+      "expectedBytes": 131970,
+      "gitSHA256": "2a2756578e2729cab5b53ab16dda517b53ede38effcd490ecd3f3d21fa70050d",
+      "httpSHA256": "2a2756578e2729cab5b53ab16dda517b53ede38effcd490ecd3f3d21fa70050d",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "godot/scripts/world_loader.gd",
+      "status": "200",
+      "bytes": 88168,
+      "expectedBytes": 88168,
+      "gitSHA256": "54d134a778bba8f999b59910e37ec8a59d51835db82c1102f0259e66ba4ad128",
+      "httpSHA256": "54d134a778bba8f999b59910e37ec8a59d51835db82c1102f0259e66ba4ad128",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "godot/shaders/coastal_ocean.gdshader",
+      "status": "200",
+      "bytes": 55464,
+      "expectedBytes": 55464,
+      "gitSHA256": "f07bd59304176f2b5613dde817bdf57c729a0005f610719c39b3b94c5d990307",
+      "httpSHA256": "f07bd59304176f2b5613dde817bdf57c729a0005f610719c39b3b94c5d990307",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/REVIEW.md",
+      "status": "200",
+      "bytes": 134447,
+      "expectedBytes": 134447,
+      "gitSHA256": "be723ad0d1bc42648957c94f736a08524b51a4417cdbb8bda77e47a42658db8d",
+      "httpSHA256": "be723ad0d1bc42648957c94f736a08524b51a4417cdbb8bda77e47a42658db8d",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/TE-LIFE-ART-03_RESUME.md",
+      "status": "200",
+      "bytes": 24430,
+      "expectedBytes": 24430,
+      "gitSHA256": "5d588e69ae7f6a4aadf9e196549a658927f29fb5e185464c5c7c08e680340139",
+      "httpSHA256": "5d588e69ae7f6a4aadf9e196549a658927f29fb5e185464c5c7c08e680340139",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/TE-OCEAN-ART-01_RESUME.md",
+      "status": "200",
+      "bytes": 14700,
+      "expectedBytes": 14700,
+      "gitSHA256": "0103b5fb65f410ffc428f8014b162609472104d351da771ea637850abe7b1be5",
+      "httpSHA256": "0103b5fb65f410ffc428f8014b162609472104d351da771ea637850abe7b1be5",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/gates.json",
+      "status": "200",
+      "bytes": 1683,
+      "expectedBytes": 1683,
+      "gitSHA256": "eda7ac193e3bf6c1d31059bfe483b4c90dbcccfdbfe211ce477d54c4b45cda2e",
+      "httpSHA256": "eda7ac193e3bf6c1d31059bfe483b4c90dbcccfdbfe211ce477d54c4b45cda2e",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/index.json",
+      "status": "200",
+      "bytes": 38714,
+      "expectedBytes": 38714,
+      "gitSHA256": "f84b4da5dd265ded3e8419430a4d76764fd42f44b29cfbb4a86eff1fbe249233",
+      "httpSHA256": "f84b4da5dd265ded3e8419430a4d76764fd42f44b29cfbb4a86eff1fbe249233",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/isolated-replay.json",
+      "status": "200",
+      "bytes": 6268,
+      "expectedBytes": 6268,
+      "gitSHA256": "f22b401305a1103f3466b84958bd560af6d91b8779d460dee4e1257ae5b00a08",
+      "httpSHA256": "f22b401305a1103f3466b84958bd560af6d91b8779d460dee4e1257ae5b00a08",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/o0-v01-native10-ablation.jpg",
+      "status": "200",
+      "bytes": 74850,
+      "expectedBytes": 74850,
+      "gitSHA256": "602545d3ab9cd1f7b24c558552f0698f59346df6362b36121d7f00fed181e2cd",
+      "httpSHA256": "602545d3ab9cd1f7b24c558552f0698f59346df6362b36121d7f00fed181e2cd",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/o0-v05-native10-ablation.jpg",
+      "status": "200",
+      "bytes": 136305,
+      "expectedBytes": 136305,
+      "gitSHA256": "c650ea8f52091e693dc9b0a54a0ad2f736147a931d56f01654b22e84db05f639",
+      "httpSHA256": "c650ea8f52091e693dc9b0a54a0ad2f736147a931d56f01654b22e84db05f639",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v01-day-before-after.mp4",
+      "status": "200",
+      "bytes": 1616760,
+      "expectedBytes": 1616760,
+      "gitSHA256": "f6371038e9561428182ebb3c0ea3cacd96113e6ff05e3bbd44686c112206bc34",
+      "httpSHA256": "f6371038e9561428182ebb3c0ea3cacd96113e6ff05e3bbd44686c112206bc34",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v01-surface-day-after.jpg",
+      "status": "200",
+      "bytes": 60762,
+      "expectedBytes": 60762,
+      "gitSHA256": "956ed7d1c5909b3d9805fa58fa37ff7b24138c675246302706ab94dfef3a97a1",
+      "httpSHA256": "956ed7d1c5909b3d9805fa58fa37ff7b24138c675246302706ab94dfef3a97a1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v01-surface-day-before.jpg",
+      "status": "200",
+      "bytes": 75592,
+      "expectedBytes": 75592,
+      "gitSHA256": "4f0303aa8c6609d30dcd592868391ceecaa2458f180a71618d3290de67276555",
+      "httpSHA256": "4f0303aa8c6609d30dcd592868391ceecaa2458f180a71618d3290de67276555",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v01-surface-night-after.jpg",
+      "status": "200",
+      "bytes": 42234,
+      "expectedBytes": 42234,
+      "gitSHA256": "fc75e17e6973fa25d7a476463ab5c83462d6ea24468a9a76be8ec16cb6e0af42",
+      "httpSHA256": "fc75e17e6973fa25d7a476463ab5c83462d6ea24468a9a76be8ec16cb6e0af42",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v01-surface-night-before.jpg",
+      "status": "200",
+      "bytes": 86493,
+      "expectedBytes": 86493,
+      "gitSHA256": "22c7f414285cf7b964d95e5c75d5774ca241223d29d1a2cd0489e8ac77d06ee9",
+      "httpSHA256": "22c7f414285cf7b964d95e5c75d5774ca241223d29d1a2cd0489e8ac77d06ee9",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v02-day-before-after.mp4",
+      "status": "200",
+      "bytes": 2116801,
+      "expectedBytes": 2116801,
+      "gitSHA256": "f7e7f6334b4e91a922e6869af9e69e29804917f2d32dbc9068894e177c8f9fdb",
+      "httpSHA256": "f7e7f6334b4e91a922e6869af9e69e29804917f2d32dbc9068894e177c8f9fdb",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v02-shallow-day-after.jpg",
+      "status": "200",
+      "bytes": 146757,
+      "expectedBytes": 146757,
+      "gitSHA256": "575840a5b5c37f5ee36c837dcbb628f4e0e0ec7aeb5fb5c42e82955c314a3609",
+      "httpSHA256": "575840a5b5c37f5ee36c837dcbb628f4e0e0ec7aeb5fb5c42e82955c314a3609",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v02-shallow-day-before.jpg",
+      "status": "200",
+      "bytes": 144448,
+      "expectedBytes": 144448,
+      "gitSHA256": "a74a8d272de9ce48c68711bb0085c6f22eed54bf26de1d26ef5a9bbbf0c4bbfa",
+      "httpSHA256": "a74a8d272de9ce48c68711bb0085c6f22eed54bf26de1d26ef5a9bbbf0c4bbfa",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v03-seabed-level-day-after.jpg",
+      "status": "200",
+      "bytes": 117527,
+      "expectedBytes": 117527,
+      "gitSHA256": "df9aafb432ded482e611c63f3a171faa9216bfa37f6b5c7db9031c908a481d3c",
+      "httpSHA256": "df9aafb432ded482e611c63f3a171faa9216bfa37f6b5c7db9031c908a481d3c",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v04-seabed-down-day-after.jpg",
+      "status": "200",
+      "bytes": 178964,
+      "expectedBytes": 178964,
+      "gitSHA256": "1be46ca1011db803e77b114055372c9e21ab6367061dff5f2aaea0d4fe3e1c57",
+      "httpSHA256": "1be46ca1011db803e77b114055372c9e21ab6367061dff5f2aaea0d4fe3e1c57",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-day-before-after.mp4",
+      "status": "200",
+      "bytes": 3128630,
+      "expectedBytes": 3128630,
+      "gitSHA256": "9120d8db3af512e7dca8d55cb6c91664a3c9c4aa39f377a62bf77cc554819a2f",
+      "httpSHA256": "9120d8db3af512e7dca8d55cb6c91664a3c9c4aa39f377a62bf77cc554819a2f",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-night-before-after.mp4",
+      "status": "200",
+      "bytes": 1605378,
+      "expectedBytes": 1605378,
+      "gitSHA256": "76f7d2682254463a770629167f74a343933898f2901f73319e7270edf1ee061d",
+      "httpSHA256": "76f7d2682254463a770629167f74a343933898f2901f73319e7270edf1ee061d",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-seabed-up-day-after.jpg",
+      "status": "200",
+      "bytes": 72156,
+      "expectedBytes": 72156,
+      "gitSHA256": "4841ed610af25eb58a2cc22b798d4a20c13f2b93e267e5b3386cbe74af055739",
+      "httpSHA256": "4841ed610af25eb58a2cc22b798d4a20c13f2b93e267e5b3386cbe74af055739",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-seabed-up-day-before.jpg",
+      "status": "200",
+      "bytes": 113280,
+      "expectedBytes": 113280,
+      "gitSHA256": "d662e12fc4c8ab69f21ba9f5520cda5c0d3e6fffe861036945560dcc095635bf",
+      "httpSHA256": "d662e12fc4c8ab69f21ba9f5520cda5c0d3e6fffe861036945560dcc095635bf",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-seabed-up-night-after.jpg",
+      "status": "200",
+      "bytes": 17721,
+      "expectedBytes": 17721,
+      "gitSHA256": "bc0cd5b7dbab4432a92a89c8182f1ff5f3337ad862aa3ccd9257dc0540f874b8",
+      "httpSHA256": "bc0cd5b7dbab4432a92a89c8182f1ff5f3337ad862aa3ccd9257dc0540f874b8",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v05-seabed-up-night-before.jpg",
+      "status": "200",
+      "bytes": 56018,
+      "expectedBytes": 56018,
+      "gitSHA256": "f0532766d639c77da7feedeb2241db34d0a5fbb7c3cb6fe312419fc8b3a94c92",
+      "httpSHA256": "f0532766d639c77da7feedeb2241db34d0a5fbb7c3cb6fe312419fc8b3a94c92",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v06-waterline-day-after.jpg",
+      "status": "200",
+      "bytes": 36502,
+      "expectedBytes": 36502,
+      "gitSHA256": "bdb915f283be50846d3fddbc87b58bbe4329ba5d5927653c87bfb213d51b25a9",
+      "httpSHA256": "bdb915f283be50846d3fddbc87b58bbe4329ba5d5927653c87bfb213d51b25a9",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v07-day-protection-before-after.mp4",
+      "status": "200",
+      "bytes": 1092066,
+      "expectedBytes": 1092066,
+      "gitSHA256": "762395c08b9ef2cc3170ad414f5cef151a5601b8b59a928cfd39cb0cf40dd0c8",
+      "httpSHA256": "762395c08b9ef2cc3170ad414f5cef151a5601b8b59a928cfd39cb0cf40dd0c8",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v07-shore-rocks-day-after.jpg",
+      "status": "200",
+      "bytes": 144698,
+      "expectedBytes": 144698,
+      "gitSHA256": "bedd809cbe2cb159710bbd7b3be088a59def8dcadb9cf5f0d43636b27cf6365b",
+      "httpSHA256": "bedd809cbe2cb159710bbd7b3be088a59def8dcadb9cf5f0d43636b27cf6365b",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v08-boat-waterline-day-after.jpg",
+      "status": "200",
+      "bytes": 144464,
+      "expectedBytes": 144464,
+      "gitSHA256": "0e45cc6cc8c2a3c0238aba435dc7ddf7f56b73c4181d2edfec5563bad2d5d754",
+      "httpSHA256": "0e45cc6cc8c2a3c0238aba435dc7ddf7f56b73c4181d2edfec5563bad2d5d754",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v09-cottage-window-day-after.jpg",
+      "status": "200",
+      "bytes": 103837,
+      "expectedBytes": 103837,
+      "gitSHA256": "e1ca72c512c568e8e54950bd8b82779be79e110b683d031b7946c24b4bef1498",
+      "httpSHA256": "e1ca72c512c568e8e54950bd8b82779be79e110b683d031b7946c24b4bef1498",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/media/v09-cottage-window-night-after.jpg",
+      "status": "200",
+      "bytes": 62666,
+      "expectedBytes": 62666,
+      "gitSHA256": "39e912499e1fb633d63b7a3ebf3713cdf9363303792e895d2847fcee9c0e6b6a",
+      "httpSHA256": "39e912499e1fb633d63b7a3ebf3713cdf9363303792e895d2847fcee9c0e6b6a",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/o0-root-causes.json",
+      "status": "200",
+      "bytes": 5689,
+      "expectedBytes": 5689,
+      "gitSHA256": "540754597169f856cd31b1b60fea9209ae56e009b803814dd014afddaeb7b7d1",
+      "httpSHA256": "540754597169f856cd31b1b60fea9209ae56e009b803814dd014afddaeb7b7d1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/performance.json",
+      "status": "200",
+      "bytes": 9609,
+      "expectedBytes": 9609,
+      "gitSHA256": "014544955ad1565d3bcbfd57f8b638a89da6bfeca90f2b5a5e6383154e1386e5",
+      "httpSHA256": "014544955ad1565d3bcbfd57f8b638a89da6bfeca90f2b5a5e6383154e1386e5",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/protection.json",
+      "status": "200",
+      "bytes": 43627,
+      "expectedBytes": 43627,
+      "gitSHA256": "0664d7108731af8aae2c067d9c31a2cac1dc632ad3a3840d7ee4fda9cc5658e5",
+      "httpSHA256": "0664d7108731af8aae2c067d9c31a2cac1dc632ad3a3840d7ee4fda9cc5658e5",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_legacy.host.json.gz",
+      "status": "200",
+      "bytes": 796,
+      "expectedBytes": 796,
+      "gitSHA256": "4749358f17328061eff7de46dde71e4206e9a2a762c41f8fedea387eb20c68d1",
+      "httpSHA256": "4749358f17328061eff7de46dde71e4206e9a2a762c41f8fedea387eb20c68d1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_legacy.run.json.gz",
+      "status": "200",
+      "bytes": 2224,
+      "expectedBytes": 2224,
+      "gitSHA256": "91a8d6a81b1f6bbdf9eb79a994dafc1146ac86a4cdcd67e31b9d76c90e1f917b",
+      "httpSHA256": "91a8d6a81b1f6bbdf9eb79a994dafc1146ac86a4cdcd67e31b9d76c90e1f917b",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_legacy.supervisor.json.gz",
+      "status": "200",
+      "bytes": 144,
+      "expectedBytes": 144,
+      "gitSHA256": "6510c5b2c210b921c56a124305b3d894f7a300c542fcca3d34e218aa3259f019",
+      "httpSHA256": "6510c5b2c210b921c56a124305b3d894f7a300c542fcca3d34e218aa3259f019",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la01.host.json.gz",
+      "status": "200",
+      "bytes": 785,
+      "expectedBytes": 785,
+      "gitSHA256": "014b9bb7f88e83609fd0ad3879b45bc693361a905634b6619d444a180f615f77",
+      "httpSHA256": "014b9bb7f88e83609fd0ad3879b45bc693361a905634b6619d444a180f615f77",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la01.run.json.gz",
+      "status": "200",
+      "bytes": 2212,
+      "expectedBytes": 2212,
+      "gitSHA256": "9418a1ba17545c8b3ff8092492b372c60569617d3954750c3be6d2e7729e6ea2",
+      "httpSHA256": "9418a1ba17545c8b3ff8092492b372c60569617d3954750c3be6d2e7729e6ea2",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la01.supervisor.json.gz",
+      "status": "200",
+      "bytes": 143,
+      "expectedBytes": 143,
+      "gitSHA256": "079c6dcbe2cc01db1c7bb6d993b1940959333504bfc05fbe99a199581eab8700",
+      "httpSHA256": "079c6dcbe2cc01db1c7bb6d993b1940959333504bfc05fbe99a199581eab8700",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la02.host.json.gz",
+      "status": "200",
+      "bytes": 790,
+      "expectedBytes": 790,
+      "gitSHA256": "22ad00fe00c3cb5bd6ddabc8f04e6074f9438c49d1bb7eaea5f50b2c367a6914",
+      "httpSHA256": "22ad00fe00c3cb5bd6ddabc8f04e6074f9438c49d1bb7eaea5f50b2c367a6914",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la02.run.json.gz",
+      "status": "200",
+      "bytes": 2273,
+      "expectedBytes": 2273,
+      "gitSHA256": "ba018d27470ba76f23f01f9e46773eed145f545ffe4731d9bc12a4808cb7d2d3",
+      "httpSHA256": "ba018d27470ba76f23f01f9e46773eed145f545ffe4731d9bc12a4808cb7d2d3",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la02.supervisor.json.gz",
+      "status": "200",
+      "bytes": 144,
+      "expectedBytes": 144,
+      "gitSHA256": "2deb940bfd61e566fee9f30c3c00ff5cf9ac75067d0acacb7f7f9ec7fa396c07",
+      "httpSHA256": "2deb940bfd61e566fee9f30c3c00ff5cf9ac75067d0acacb7f7f9ec7fa396c07",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la03.host.json.gz",
+      "status": "200",
+      "bytes": 788,
+      "expectedBytes": 788,
+      "gitSHA256": "777b4a743778ff344f0f5001f6ac062a3d08304e813a13cc6160cc17cde42d80",
+      "httpSHA256": "777b4a743778ff344f0f5001f6ac062a3d08304e813a13cc6160cc17cde42d80",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la03.run.json.gz",
+      "status": "200",
+      "bytes": 2269,
+      "expectedBytes": 2269,
+      "gitSHA256": "60bac24b7214f36ab8dd713bddde244719060035f054ef33da35c129c9ad2d06",
+      "httpSHA256": "60bac24b7214f36ab8dd713bddde244719060035f054ef33da35c129c9ad2d06",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_la03.supervisor.json.gz",
+      "status": "200",
+      "bytes": 144,
+      "expectedBytes": 144,
+      "gitSHA256": "450244d1e9b85ef58d8f5bdafbe05f7dc0c63fb677d4277380464e62eb974af4",
+      "httpSHA256": "450244d1e9b85ef58d8f5bdafbe05f7dc0c63fb677d4277380464e62eb974af4",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_s2b.host.json.gz",
+      "status": "200",
+      "bytes": 872,
+      "expectedBytes": 872,
+      "gitSHA256": "6078477768bc465a70aed140611c47df987dfe09a80f77ff321df3bedc1d77d1",
+      "httpSHA256": "6078477768bc465a70aed140611c47df987dfe09a80f77ff321df3bedc1d77d1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_s2b.run.json.gz",
+      "status": "200",
+      "bytes": 2059,
+      "expectedBytes": 2059,
+      "gitSHA256": "9baf05eef792037d4019eed0cbf0a20663cf551abe7b1fbbd4b3f22626a8cad8",
+      "httpSHA256": "9baf05eef792037d4019eed0cbf0a20663cf551abe7b1fbbd4b3f22626a8cad8",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/flag_no_s2b.supervisor.json.gz",
+      "status": "200",
+      "bytes": 144,
+      "expectedBytes": 144,
+      "gitSHA256": "f154c58a1be38f1b654e6ad94d0cfe9a8d98e689cc811334ef40fd80af30e4d7",
+      "httpSHA256": "f154c58a1be38f1b654e6ad94d0cfe9a8d98e689cc811334ef40fd80af30e4d7",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_off.host.json.gz",
+      "status": "200",
+      "bytes": 1209,
+      "expectedBytes": 1209,
+      "gitSHA256": "2e3774834d86abec16fb05fd2edd4e8712adcee84367aae0b5cf8e0340ff8ff1",
+      "httpSHA256": "2e3774834d86abec16fb05fd2edd4e8712adcee84367aae0b5cf8e0340ff8ff1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_off.run.json.gz",
+      "status": "200",
+      "bytes": 19244,
+      "expectedBytes": 19244,
+      "gitSHA256": "13ded8a13cee7c3f3da4a7fb81c2a6776df1710095cde22ac5b6382143e7effa",
+      "httpSHA256": "13ded8a13cee7c3f3da4a7fb81c2a6776df1710095cde22ac5b6382143e7effa",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_off.supervisor.json.gz",
+      "status": "200",
+      "bytes": 148,
+      "expectedBytes": 148,
+      "gitSHA256": "21aa800b458e244b6f6dbccb166576610db661f9d6b8be7536a00087d3570a6c",
+      "httpSHA256": "21aa800b458e244b6f6dbccb166576610db661f9d6b8be7536a00087d3570a6c",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_on.host.json.gz",
+      "status": "200",
+      "bytes": 1667,
+      "expectedBytes": 1667,
+      "gitSHA256": "5e0ff761853c31fd0e8c1d6803e050c674b57f71ec8210dd06a1c0937ca7d0eb",
+      "httpSHA256": "5e0ff761853c31fd0e8c1d6803e050c674b57f71ec8210dd06a1c0937ca7d0eb",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_on.run.json.gz",
+      "status": "200",
+      "bytes": 24450,
+      "expectedBytes": 24450,
+      "gitSHA256": "63e6e4628201b23acc04cdc389e9b30ed7d81164a209e49ca89138bbcda60bfb",
+      "httpSHA256": "63e6e4628201b23acc04cdc389e9b30ed7d81164a209e49ca89138bbcda60bfb",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_reef_on.supervisor.json.gz",
+      "status": "200",
+      "bytes": 146,
+      "expectedBytes": 146,
+      "gitSHA256": "4cded88d9cae691e317e69424724a1d51a235a95c2a55d5790778e0308d87375",
+      "httpSHA256": "4cded88d9cae691e317e69424724a1d51a235a95c2a55d5790778e0308d87375",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_off.host.json.gz",
+      "status": "200",
+      "bytes": 1244,
+      "expectedBytes": 1244,
+      "gitSHA256": "dceb6558d56cb3f65695321feb32b8c5cac6482f7cfe6e12e700df1707837f3a",
+      "httpSHA256": "dceb6558d56cb3f65695321feb32b8c5cac6482f7cfe6e12e700df1707837f3a",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_off.run.json.gz",
+      "status": "200",
+      "bytes": 10048,
+      "expectedBytes": 10048,
+      "gitSHA256": "60f59eb48782b84f22b253f1b20d4361387a713ce1143498e06cf05209541645",
+      "httpSHA256": "60f59eb48782b84f22b253f1b20d4361387a713ce1143498e06cf05209541645",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_off.supervisor.json.gz",
+      "status": "200",
+      "bytes": 146,
+      "expectedBytes": 146,
+      "gitSHA256": "520d5f3e08777f5ea7cbaa183fd9f8310e10b9928383b484877ad996b8c1c6d7",
+      "httpSHA256": "520d5f3e08777f5ea7cbaa183fd9f8310e10b9928383b484877ad996b8c1c6d7",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_on.host.json.gz",
+      "status": "200",
+      "bytes": 2057,
+      "expectedBytes": 2057,
+      "gitSHA256": "27fa07593211c38b759a12cf044b5c2d11750550aea79353e236ecf07a5ddaf9",
+      "httpSHA256": "27fa07593211c38b759a12cf044b5c2d11750550aea79353e236ecf07a5ddaf9",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_on.run.json.gz",
+      "status": "200",
+      "bytes": 12974,
+      "expectedBytes": 12974,
+      "gitSHA256": "3f672ec593b9331d6224f3852449fe1784ef5fc6c047b2a45b28b7d8bc465eaf",
+      "httpSHA256": "3f672ec593b9331d6224f3852449fe1784ef5fc6c047b2a45b28b7d8bc465eaf",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/native_surface_on.supervisor.json.gz",
+      "status": "200",
+      "bytes": 150,
+      "expectedBytes": 150,
+      "gitSHA256": "d88ad9a46339de764ff228a5e222254b78f2631bcc8ff6077d77712c31f93c55",
+      "httpSHA256": "d88ad9a46339de764ff228a5e222254b78f2631bcc8ff6077d77712c31f93c55",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_fsr2_baseline.host.json.gz",
+      "status": "200",
+      "bytes": 1655,
+      "expectedBytes": 1655,
+      "gitSHA256": "c301eb47078a3aeebdd3de408196a422f73773498d2d1a0ab124af31917d5da9",
+      "httpSHA256": "c301eb47078a3aeebdd3de408196a422f73773498d2d1a0ab124af31917d5da9",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_fsr2_baseline.run.json.gz",
+      "status": "200",
+      "bytes": 3450,
+      "expectedBytes": 3450,
+      "gitSHA256": "fc944fcdacdc9411e07e947665b8d3c86d5d21360d50622a3d24b44cf5deb9e5",
+      "httpSHA256": "fc944fcdacdc9411e07e947665b8d3c86d5d21360d50622a3d24b44cf5deb9e5",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_fsr2_baseline.supervisor.json.gz",
+      "status": "200",
+      "bytes": 144,
+      "expectedBytes": 144,
+      "gitSHA256": "e8cfd674786fd97f5091a956feefce6e9b917ba421985f3d24cdd8c46ba111f6",
+      "httpSHA256": "e8cfd674786fd97f5091a956feefce6e9b917ba421985f3d24cdd8c46ba111f6",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_native10_ablation.host.json.gz",
+      "status": "200",
+      "bytes": 926,
+      "expectedBytes": 926,
+      "gitSHA256": "69a1bbf45c988c28fd2d0a8ce26b1d27ec46b8e0319edc1ffb75544022cc16f1",
+      "httpSHA256": "69a1bbf45c988c28fd2d0a8ce26b1d27ec46b8e0319edc1ffb75544022cc16f1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_native10_ablation.run.json.gz",
+      "status": "200",
+      "bytes": 2766,
+      "expectedBytes": 2766,
+      "gitSHA256": "8d5bb86e6c7541b35d1b09c82c08866bba8e14718cd73f363299ffa33301e8d9",
+      "httpSHA256": "8d5bb86e6c7541b35d1b09c82c08866bba8e14718cd73f363299ffa33301e8d9",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o0_native10_ablation.supervisor.json.gz",
+      "status": "200",
+      "bytes": 153,
+      "expectedBytes": 153,
+      "gitSHA256": "74f9e53a7ce9c8b1e3c832b96a92ebe3a7ddcd44a7f3bfb91498ca01f8547cf6",
+      "httpSHA256": "74f9e53a7ce9c8b1e3c832b96a92ebe3a7ddcd44a7f3bfb91498ca01f8547cf6",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_after.host.json.gz",
+      "status": "200",
+      "bytes": 1629,
+      "expectedBytes": 1629,
+      "gitSHA256": "28f691cb5438afa3300818453b61cf154366b600a4ae11aba881e2e077827571",
+      "httpSHA256": "28f691cb5438afa3300818453b61cf154366b600a4ae11aba881e2e077827571",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_after.run.json.gz",
+      "status": "200",
+      "bytes": 3431,
+      "expectedBytes": 3431,
+      "gitSHA256": "a82a4a7ba7bd3b6cfe660cd85499f38131248ba1d0060c5469f16070dd73ab06",
+      "httpSHA256": "a82a4a7ba7bd3b6cfe660cd85499f38131248ba1d0060c5469f16070dd73ab06",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_after.supervisor.json.gz",
+      "status": "200",
+      "bytes": 142,
+      "expectedBytes": 142,
+      "gitSHA256": "b1c6d568a66eb943c31ecc91aa54fe40f3914ce542dc4828c3bf97b6529e5dcb",
+      "httpSHA256": "b1c6d568a66eb943c31ecc91aa54fe40f3914ce542dc4828c3bf97b6529e5dcb",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_before.host.json.gz",
+      "status": "200",
+      "bytes": 1688,
+      "expectedBytes": 1688,
+      "gitSHA256": "23fb447fd69d03d90bc5cc71c28a855f4d6d6cb2c9688fa2ebd4eee0094ac51d",
+      "httpSHA256": "23fb447fd69d03d90bc5cc71c28a855f4d6d6cb2c9688fa2ebd4eee0094ac51d",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_before.run.json.gz",
+      "status": "200",
+      "bytes": 3441,
+      "expectedBytes": 3441,
+      "gitSHA256": "082dfbf1a02abc9900358e5e856d78e0076f4d383bed586331b0eb6e1a10b23f",
+      "httpSHA256": "082dfbf1a02abc9900358e5e856d78e0076f4d383bed586331b0eb6e1a10b23f",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/raw/o2_before.supervisor.json.gz",
+      "status": "200",
+      "bytes": 142,
+      "expectedBytes": 142,
+      "gitSHA256": "bba4c7e9a1c25e9351ca81775320a2c89413d230010ebcf657954623049306b1",
+      "httpSHA256": "bba4c7e9a1c25e9351ca81775320a2c89413d230010ebcf657954623049306b1",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/real-save-fingerprints.json",
+      "status": "200",
+      "bytes": 5522,
+      "expectedBytes": 5522,
+      "gitSHA256": "1e310ac245fbf9e3240c82e57051c084a98bf1a349b2fd3759760e7caf455be2",
+      "httpSHA256": "1e310ac245fbf9e3240c82e57051c084a98bf1a349b2fd3759760e7caf455be2",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/evidence/ocean-art-01/v01-v09-audit.json",
+      "status": "200",
+      "bytes": 12487,
+      "expectedBytes": 12487,
+      "gitSHA256": "1015df9b72731e81e603d3db964c4c03275382eb9ef2c97f6d5e71da62ae28ed",
+      "httpSHA256": "1015df9b72731e81e603d3db964c4c03275382eb9ef2c97f6d5e71da62ae28ed",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "handoff/review.json",
+      "status": "200",
+      "bytes": 195377,
+      "expectedBytes": 195377,
+      "gitSHA256": "626c40bc456884f01eb7952e29c1cc25db0fc58206310af65e527bf31e6ace15",
+      "httpSHA256": "626c40bc456884f01eb7952e29c1cc25db0fc58206310af65e527bf31e6ace15",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "tools/godot/ocean_art_01/build_evidence.py",
+      "status": "200",
+      "bytes": 42042,
+      "expectedBytes": 42042,
+      "gitSHA256": "d740e2fcde3539813f2183dcf959b6d479d586bdc9fa46a83c9f057a8db46358",
+      "httpSHA256": "d740e2fcde3539813f2183dcf959b6d479d586bdc9fa46a83c9f057a8db46358",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "tools/godot/ocean_art_01/native.gd",
+      "status": "200",
+      "bytes": 16556,
+      "expectedBytes": 16556,
+      "gitSHA256": "da84da243883edfa25e0e1d79f52b6bc7d0144de915fcc0ad275d395aa67fc2a",
+      "httpSHA256": "da84da243883edfa25e0e1d79f52b6bc7d0144de915fcc0ad275d395aa67fc2a",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "tools/godot/ocean_art_01/o0_audit.gd",
+      "status": "200",
+      "bytes": 13834,
+      "expectedBytes": 13834,
+      "gitSHA256": "1702883232343fb0db98222b9a84fe3d8e2417693637ed6d785583eeee3dba12",
+      "httpSHA256": "1702883232343fb0db98222b9a84fe3d8e2417693637ed6d785583eeee3dba12",
+      "match": true
+    },
+    {
+      "commit": "2fe860220ee97c1820c37d8f71b960329be0a370",
+      "path": "tools/godot/ocean_art_01/run.sh",
+      "status": "200",
+      "bytes": 1010,
+      "expectedBytes": 1010,
+      "gitSHA256": "19d99239196a855d8897cec8768f140a9e85a1c001de7afed2ee898543fd901f",
+      "httpSHA256": "19d99239196a855d8897cec8768f140a9e85a1c001de7afed2ee898543fd901f",
+      "match": true
+    }
+  ]
+}

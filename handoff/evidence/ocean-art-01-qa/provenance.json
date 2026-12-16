@@ -1,0 +1,152 @@
+{
+  "protect-on": {
+    "dir": "/tmp/oa01-l2-protect-on.T6vyNjbu",
+    "qaCommit": "8daf4ab88f4688fefd8b43fab5ad55f10dbbe739",
+    "originalSHA256": {
+      "host": "b16d1bd8d84a063d4ed2384a52a084d0fd0a214971436c9526b891d5086edcc5",
+      "supervisor": "b3b654e573ef775645a3103dcb564173b82530865e77a4650d7ff2b8fe39a227",
+      "run": "18c45b48ccd27232198a3cefe0f41d231a5c44ec51b63599e7ec91e23b0b81e9"
+    },
+    "checks": {
+      "dryStart": true,
+      "fftPauseResume": true,
+      "nativeSurface": true,
+      "sea": true,
+      "shoreLoop": false,
+      "v06WaterlineCrossings": true,
+      "v08BoatLifecycle": true
+    }
+  },
+  "reef-off": {
+    "dir": "/tmp/oa01-l2-reef-off.DgkfKbGQ",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "9d2eec6cd405f92d93de2f43dd9a56b94bcb37107a78ec4454c9e3f03900b2cf",
+      "supervisor": "a43b2027f99e51ab835188110c7c03207c0ba8e1aa28d9eb57df3c22d12e73b5",
+      "run": "d1250c00246d827c67e8a5049c9500d903f5cd0769e5a011738a51cdaecffe82"
+    },
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nativeDive": true,
+      "nativeN": true,
+      "nativeY": true,
+      "nominalEntry": true,
+      "recorded": true,
+      "reefReady": true,
+      "validReef": true
+    }
+  },
+  "reef-on": {
+    "dir": "/tmp/oa01-l2-reef-on.FnHcvxQl",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "83caddd9facb25c0704086342cd0e59070b0bcfb8d7095a3ebba99f130694932",
+      "supervisor": "a2c3e6fc806a7f8d43be04505970277d1f50da409045f588c52ccbe2ec40c43b",
+      "run": "cc6c72e73694538c104ec4e1597154009b16a61cfdea3ae8532bc4defa12ee50"
+    },
+    "checks": {
+      "boatPreserved": true,
+      "entryCamera": true,
+      "focus": true,
+      "nativeAbalone": true,
+      "nativeConch": true,
+      "nativeDive": true,
+      "nativeIsolatedF5F9": true,
+      "nativeJournal": true,
+      "nativeN": true,
+      "nativeY": true,
+      "nominalEntry": true,
+      "observedButterfly": true,
+      "recorded": true,
+      "reefReady": true,
+      "torch": true,
+      "validReef": true
+    },
+    "minimized": "isolated and boatBeforeAfter omitted except checks and movement metrics"
+  },
+  "surface-off": {
+    "dir": "/tmp/oa01-l2-surface-off.DmdME68w",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "b054cf2c26fb29765b5c79829ba9e69cd9ce80a8375f25e9ea060623038a27fa",
+      "supervisor": "d7941a589e955daadb8e079b6a0b2572d5bbd127ca8a7f59d8837482789cd5a2",
+      "run": "8cbed8cc007974a840cc51af211a7a2d8a32b6c5fd23a6cafbc6b8f2e50114de"
+    },
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "recorded": true,
+      "validSurface": true
+    }
+  },
+  "surface-on": {
+    "dir": "/tmp/oa01-l2-surface-on.nzMuNsdv",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "87d1e7bdd6283d8b61a466e9c60f2c6db03b3884e04297e2db9a36e92f42e4ac",
+      "supervisor": "bc8bb68bf7ce6170a0baa11c57dce068b28e697ca59aea415f9855f9176f5a52",
+      "run": "49c710fe388c3e27d2a4837c5183b0995045092181cf27881dbf691da7439537"
+    },
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "recorded": true,
+      "validSurface": true
+    }
+  },
+  "v09-off": {
+    "dir": "/tmp/oa01-l2-v09-off.exlyY4uU",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "598f0b5d95944d62c02ccb6bb829d9ccd73e488fcac0fb9f58647d524acbd911",
+      "supervisor": "fcc1dd2ad985930ee1d57cd1c58c0124ca72f07a9156d19f473d97f0b97ca1e9",
+      "run": "f2886da9e9850fffeb4af23aab4609a14dde6d4d6f35dcda1ecbd8067598dcad"
+    },
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "rainNight": true,
+      "recorded": true
+    }
+  },
+  "v09-on": {
+    "dir": "/tmp/oa01-l2-v09-on.6cjajqek",
+    "qaCommit": "c38371c6ed88b3311e82b728b5d46aa8c604b71e",
+    "originalSHA256": {
+      "host": "d58b2ac6d6fadcd8d84c83e1f5cf1324409d69164ba0dbca027b6c93e2b3729b",
+      "supervisor": "8d256139e509223c2aee3602aac50734b54b2fe55feda9f625690a2dddd744b2",
+      "run": "bb56fb73fd4c87b0eaa4d8b1c3f9fd0d72a218e52fba6ea35356d0767495af9c"
+    },
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "rainNight": true,
+      "recorded": true
+    }
+  },
+  "views-off": {
+    "dir": "/tmp/oa01-l2-views-off.Wlv8Adbk",
+    "qaCommit": "8daf4ab88f4688fefd8b43fab5ad55f10dbbe739",
+    "originalSHA256": {
+      "host": "c433c82861db08c5a37f389095fb786687ffaefa55f3bbea41a1c214dcd38843",
+      "supervisor": "79314f27f0eaee635331835e3d72e7421b97884c7bacb7c848441db97ca31e7a",
+      "run": "08ec18eb9d1398161228b5018ef048458fab45dbd4561edbed17e1ee4f0ad9bb"
+    },
+    "checks": {}
+  },
+  "views-on": {
+    "dir": "/tmp/oa01-l2-views-on.cUOhqUZb",
+    "qaCommit": "6de1c31ef1e7a982d3dcf5aee50e3a60358a9796",
+    "originalSHA256": {
+      "host": "77575e810a2453524fdef00748e7954e41bc15b745baecbadd19b31e12029032",
+      "supervisor": "2078fbe6972c07744a322a84bbadb1b223fff9d0d2b8c7f289b3646bd1f96984",
+      "run": "fe0f7fdf0c6cf73f3bc9c3d3bfc8de55b840f2c28e309f1507fc0657c9719998"
+    },
+    "checks": {}
+  }
+}

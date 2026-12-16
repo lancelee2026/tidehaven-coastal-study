@@ -1,0 +1,840 @@
+{
+  "native_surface_on": {
+    "supervisor": {
+      "gamePid": 66928,
+      "gameBirth": "Wed Dec 16 18:12:09 2026",
+      "gameExit": 0,
+      "loggerPid": 66930,
+      "loggerExit": -15,
+      "stop": null
+    },
+    "runtimeErrors": [],
+    "checks": 8,
+    "failed": [],
+    "observedProcessUnix": [
+      1797415929.458,
+      1797416074.614
+    ],
+    "processNominalStart": true,
+    "windows": [
+      {
+        "label": "ocean_art_01_surface_45s",
+        "unix": [
+          1797415944.92682,
+          1797415990.54446
+        ],
+        "warmFromFirstSample": 15.469,
+        "n": 2363,
+        "seconds": 45.605168,
+        "wallSeconds": 45.61764,
+        "fps": 51.8143,
+        "meanMs": 19.29969,
+        "quantiles": {
+          "floor": {
+            "50": 18.788,
+            "95": 25.028,
+            "99": 29.548
+          },
+          "nr": {
+            "50": 18.788,
+            "95": 25.028,
+            "99": 29.548
+          }
+        },
+        "maxMs": 148.889,
+        "overIndices0": {
+          "33.333": [
+            228,
+            303,
+            431,
+            462,
+            470,
+            472,
+            590,
+            592,
+            1542,
+            1667,
+            1696,
+            1829
+          ],
+          "50": [
+            590,
+            1542,
+            1696,
+            1829
+          ],
+          "100": [
+            590,
+            1829
+          ]
+        },
+        "tail": {
+          "228": {
+            "endSec": 4.7457,
+            "ms": 33.483,
+            "leg": 3,
+            "offsetMs": 81.66
+          },
+          "303": {
+            "endSec": 6.0999,
+            "ms": 36.014,
+            "leg": 3,
+            "offsetMs": 1435.92
+          },
+          "431": {
+            "endSec": 8.2878,
+            "ms": 35.901,
+            "leg": 3,
+            "offsetMs": 3623.75
+          },
+          "462": {
+            "endSec": 8.8384,
+            "ms": 38.822,
+            "leg": 4,
+            "offsetMs": 187.35
+          },
+          "470": {
+            "endSec": 8.9998,
+            "ms": 39.954,
+            "leg": 4,
+            "offsetMs": 348.76
+          },
+          "472": {
+            "endSec": 9.0603,
+            "ms": 43.259,
+            "leg": 4,
+            "offsetMs": 409.3
+          },
+          "590": {
+            "endSec": 11.4929,
+            "ms": 148.889,
+            "leg": 5,
+            "offsetMs": 259.85
+          },
+          "592": {
+            "endSec": 11.5515,
+            "ms": 33.809,
+            "leg": 5,
+            "offsetMs": 318.49
+          },
+          "1542": {
+            "endSec": 30.0706,
+            "ms": 71.742,
+            "leg": 11,
+            "offsetMs": 1491.64
+          },
+          "1667": {
+            "endSec": 32.2324,
+            "ms": 48.672,
+            "leg": 11,
+            "offsetMs": 3653.38
+          },
+          "1696": {
+            "endSec": 32.7542,
+            "ms": 52.52,
+            "leg": 12,
+            "offsetMs": 168.22
+          },
+          "1829": {
+            "endSec": 35.4372,
+            "ms": 134.104,
+            "leg": 13,
+            "offsetMs": 253.18
+          }
+        },
+        "absoluteNumbers": "FAIL",
+        "screenOnly": false,
+        "entry": [
+          -0.459,
+          "nominal",
+          "AC_FULL"
+        ],
+        "sampleOffsetsStateLoadW": [
+          [
+            4.553,
+            "nominal",
+            32.178
+          ],
+          [
+            9.553,
+            "nominal",
+            32.178
+          ],
+          [
+            14.568,
+            "nominal",
+            32.178
+          ],
+          [
+            19.569,
+            "nominal",
+            32.178
+          ],
+          [
+            24.565,
+            "nominal",
+            32.178
+          ],
+          [
+            29.58,
+            "nominal",
+            32.178
+          ],
+          [
+            34.578,
+            "nominal",
+            32.178
+          ],
+          [
+            39.592,
+            "nominal",
+            32.178
+          ],
+          [
+            44.595,
+            "fair",
+            34.91
+          ]
+        ],
+        "firstFairSec": 44.595,
+        "holdLastStateSeconds": {
+          "nominal": 44.5952,
+          "fair": 1.0225
+        },
+        "postSec": 3.977,
+        "maxGap": 5.015,
+        "power": [
+          "AC_FULL"
+        ],
+        "powerMeanW": 32.4816,
+        "gpuBusy": 99.1111,
+        "rssPeakMiB": 886.7,
+        "cpuMeanPct": 43.9667,
+        "cpuRender": {
+          "max": 6.506,
+          "mean": 0.953,
+          "n": 2364,
+          "p50": 0.887,
+          "p95": 1.4,
+          "p99": 1.645
+        },
+        "gpuRender": null,
+        "fftDispatchDelta": 2307,
+        "pairRateProxy": 25.286,
+        "final": {
+          "drawCalls": 1535,
+          "nodeCount": 4113,
+          "resourceCount": 2259,
+          "triangles": 1726477,
+          "vramMiB": 2959.890625
+        },
+        "legStats": {
+          "1": {
+            "frames": 534,
+            "p95": 25.238,
+            "over100": 2
+          },
+          "2": {
+            "frames": 472,
+            "p95": 26.107,
+            "over100": 0
+          },
+          "3": {
+            "frames": 905,
+            "p95": 22.321,
+            "over100": 0
+          },
+          "4": {
+            "frames": 452,
+            "p95": 24.616,
+            "over100": 0
+          }
+        },
+        "alerts": []
+      },
+      {
+        "label": "ocean_art_01_v09_night_15s",
+        "unix": [
+          1797416053.48365,
+          1797416068.93332
+        ],
+        "warmFromFirstSample": 124.026,
+        "n": 612,
+        "seconds": 15.433689,
+        "wallSeconds": 15.44967,
+        "fps": 39.65351,
+        "meanMs": 25.21845,
+        "quantiles": {
+          "floor": {
+            "50": 25.429,
+            "95": 27.548,
+            "99": 29.071
+          },
+          "nr": {
+            "50": 25.419,
+            "95": 27.548,
+            "99": 29.071
+          }
+        },
+        "maxMs": 29.751,
+        "overIndices0": {
+          "33.333": [],
+          "50": [],
+          "100": []
+        },
+        "tail": {},
+        "absoluteNumbers": "FAIL",
+        "screenOnly": true,
+        "entry": [
+          -3.905,
+          "fair",
+          "AC_FULL"
+        ],
+        "sampleOffsetsStateLoadW": [
+          [
+            1.108,
+            "fair",
+            28.808
+          ],
+          [
+            6.113,
+            "fair",
+            28.808
+          ],
+          [
+            11.119,
+            "fair",
+            28.808
+          ]
+        ],
+        "firstFairSec": 1.108,
+        "holdLastStateSeconds": {
+          "fair": 15.4497
+        },
+        "postSec": 0.668,
+        "maxGap": 5.013,
+        "power": [
+          "AC_FULL"
+        ],
+        "powerMeanW": 28.808,
+        "gpuBusy": 99.6667,
+        "rssPeakMiB": 333.0,
+        "cpuMeanPct": 39.8,
+        "cpuRender": {
+          "max": 3.331,
+          "mean": 1.891,
+          "n": 613,
+          "p50": 1.888,
+          "p95": 2.41,
+          "p99": 2.61
+        },
+        "gpuRender": null,
+        "fftDispatchDelta": 613,
+        "pairRateProxy": 19.839,
+        "final": {
+          "drawCalls": 387,
+          "nodeCount": 4145,
+          "resourceCount": 2259,
+          "triangles": 933516,
+          "vramMiB": 3003.890625
+        },
+        "legStats": {},
+        "alerts": []
+      }
+    ]
+  },
+  "native_surface_off": {
+    "supervisor": {
+      "gamePid": 67371,
+      "gameBirth": "Wed Dec 16 18:16:36 2026",
+      "gameExit": 0,
+      "loggerPid": 67373,
+      "loggerExit": 0,
+      "stop": null
+    },
+    "runtimeErrors": [],
+    "checks": 3,
+    "failed": [],
+    "observedProcessUnix": [
+      1797416196.108,
+      1797416251.205
+    ],
+    "processNominalStart": true,
+    "windows": [
+      {
+        "label": "ocean_art_01_surface_45s",
+        "unix": [
+          1797416209.69713,
+          1797416255.34147
+        ],
+        "warmFromFirstSample": 13.589,
+        "n": 2343,
+        "seconds": 45.630367,
+        "wallSeconds": 45.64434,
+        "fps": 51.34738,
+        "meanMs": 19.47519,
+        "quantiles": {
+          "floor": {
+            "50": 18.91,
+            "95": 25.05,
+            "99": 27.963
+          },
+          "nr": {
+            "50": 18.91,
+            "95": 25.05,
+            "99": 27.963
+          }
+        },
+        "maxMs": 131.671,
+        "overIndices0": {
+          "33.333": [
+            297,
+            422,
+            452,
+            453,
+            461,
+            580,
+            1039,
+            1198,
+            1823
+          ],
+          "50": [
+            297,
+            452,
+            461,
+            580,
+            1198,
+            1823
+          ],
+          "100": [
+            580,
+            1198,
+            1823
+          ]
+        },
+        "tail": {
+          "297": {
+            "endSec": 6.1512,
+            "ms": 74.85,
+            "leg": 3,
+            "offsetMs": 1502.16
+          },
+          "422": {
+            "endSec": 8.2987,
+            "ms": 35.297,
+            "leg": 3,
+            "offsetMs": 3649.7
+          },
+          "452": {
+            "endSec": 8.8267,
+            "ms": 52.329,
+            "leg": 4,
+            "offsetMs": 166.71
+          },
+          "453": {
+            "endSec": 8.8661,
+            "ms": 39.433,
+            "leg": 4,
+            "offsetMs": 206.14
+          },
+          "461": {
+            "endSec": 9.0526,
+            "ms": 59.767,
+            "leg": 4,
+            "offsetMs": 392.64
+          },
+          "580": {
+            "endSec": 11.466,
+            "ms": 123.114,
+            "leg": 5,
+            "offsetMs": 230.97
+          },
+          "1039": {
+            "endSec": 20.384,
+            "ms": 35.079,
+            "leg": 7,
+            "offsetMs": 3649.04
+          },
+          "1198": {
+            "endSec": 23.5449,
+            "ms": 118.473,
+            "leg": 9,
+            "offsetMs": 225.94
+          },
+          "1823": {
+            "endSec": 35.694,
+            "ms": 131.671,
+            "leg": 13,
+            "offsetMs": 238.96
+          }
+        },
+        "absoluteNumbers": "FAIL",
+        "screenOnly": false,
+        "entry": [
+          -3.521,
+          "nominal",
+          "AC_FULL"
+        ],
+        "sampleOffsetsStateLoadW": [
+          [
+            1.451,
+            "nominal",
+            13.818
+          ],
+          [
+            6.468,
+            "nominal",
+            13.818
+          ],
+          [
+            11.459,
+            "nominal",
+            13.818
+          ],
+          [
+            16.471,
+            "nominal",
+            32.825
+          ],
+          [
+            21.474,
+            "nominal",
+            32.825
+          ],
+          [
+            26.489,
+            "nominal",
+            32.825
+          ],
+          [
+            31.501,
+            "nominal",
+            32.825
+          ],
+          [
+            36.501,
+            "fair",
+            32.825
+          ],
+          [
+            41.508,
+            "fair",
+            32.825
+          ]
+        ],
+        "firstFairSec": 36.501,
+        "holdLastStateSeconds": {
+          "nominal": 36.5009,
+          "fair": 9.1435
+        },
+        "postSec": null,
+        "maxGap": 5.017,
+        "power": [
+          "AC_FULL"
+        ],
+        "powerMeanW": 26.4893,
+        "gpuBusy": 98.7778,
+        "rssPeakMiB": 947.2,
+        "cpuMeanPct": 47.5333,
+        "cpuRender": {
+          "max": 6.61,
+          "mean": 0.994,
+          "n": 2344,
+          "p50": 0.918,
+          "p95": 1.454,
+          "p99": 1.72
+        },
+        "gpuRender": null,
+        "fftDispatchDelta": 2314,
+        "pairRateProxy": 25.348,
+        "final": {
+          "drawCalls": 1516,
+          "nodeCount": 4134,
+          "resourceCount": 2259,
+          "triangles": 1743838,
+          "vramMiB": 2959.390625
+        },
+        "legStats": {
+          "1": {
+            "frames": 533,
+            "p95": 25.198,
+            "over100": 3
+          },
+          "2": {
+            "frames": 471,
+            "p95": 26.186,
+            "over100": 0
+          },
+          "3": {
+            "frames": 903,
+            "p95": 22.708,
+            "over100": 0
+          },
+          "4": {
+            "frames": 436,
+            "p95": 24.972,
+            "over100": 0
+          }
+        },
+        "alerts": []
+      }
+    ]
+  },
+  "native_reef_on": {
+    "supervisor": {
+      "gamePid": 67557,
+      "gameBirth": "Wed Dec 16 18:18:26 2026",
+      "gameExit": 0,
+      "loggerPid": 67559,
+      "loggerExit": -15,
+      "stop": null
+    },
+    "runtimeErrors": [],
+    "checks": 17,
+    "failed": [],
+    "observedProcessUnix": [
+      1797416306.388,
+      1797416401.582
+    ],
+    "processNominalStart": true,
+    "windows": [
+      {
+        "label": "life_art_01_oa01_reef_native_30s",
+        "unix": [
+          1797416321.4875,
+          1797416352.28435
+        ],
+        "warmFromFirstSample": 15.099,
+        "n": 1846,
+        "seconds": 30.784631,
+        "wallSeconds": 30.79685,
+        "fps": 59.96499,
+        "meanMs": 16.6764,
+        "quantiles": {
+          "floor": {
+            "50": 16.526,
+            "95": 21.159,
+            "99": 22.839
+          },
+          "nr": {
+            "50": 16.525,
+            "95": 21.159,
+            "99": 22.839
+          }
+        },
+        "maxMs": 32.237,
+        "overIndices0": {
+          "33.333": [],
+          "50": [],
+          "100": []
+        },
+        "tail": {},
+        "absoluteNumbers": "PASS_SCOPED",
+        "screenOnly": false,
+        "entry": [
+          -0.069,
+          "nominal",
+          "AC_FULL"
+        ],
+        "sampleOffsetsStateLoadW": [
+          [
+            4.951,
+            "nominal",
+            13.792
+          ],
+          [
+            9.961,
+            "nominal",
+            13.792
+          ],
+          [
+            14.959,
+            "nominal",
+            13.792
+          ],
+          [
+            19.97,
+            "nominal",
+            13.792
+          ],
+          [
+            24.979,
+            "nominal",
+            35.611
+          ],
+          [
+            29.987,
+            "fair",
+            35.611
+          ]
+        ],
+        "firstFairSec": 29.987,
+        "holdLastStateSeconds": {
+          "nominal": 29.9875,
+          "fair": 0.8094
+        },
+        "postSec": 4.197,
+        "maxGap": 5.019,
+        "power": [
+          "AC_FULL"
+        ],
+        "powerMeanW": 21.065,
+        "gpuBusy": 95.8333,
+        "rssPeakMiB": 980.5,
+        "cpuMeanPct": 42.9,
+        "cpuRender": {
+          "max": 2.195,
+          "mean": 0.682,
+          "n": 1847,
+          "p50": 0.672,
+          "p95": 0.863,
+          "p99": 1.015
+        },
+        "gpuRender": null,
+        "fftDispatchDelta": 1515,
+        "pairRateProxy": 24.597,
+        "final": {
+          "drawCalls": 364,
+          "nodeCount": 4126,
+          "resourceCount": 2263,
+          "triangles": 697032,
+          "vramMiB": 2926.015625
+        },
+        "legStats": {},
+        "alerts": []
+      }
+    ]
+  },
+  "native_reef_off": {
+    "supervisor": {
+      "gamePid": 67801,
+      "gameBirth": "Wed Dec 16 18:21:09 2026",
+      "gameExit": 0,
+      "loggerPid": 67803,
+      "loggerExit": -15,
+      "stop": null
+    },
+    "runtimeErrors": [],
+    "checks": 8,
+    "failed": [],
+    "observedProcessUnix": [
+      1797416469.808,
+      1797416519.917
+    ],
+    "processNominalStart": true,
+    "windows": [
+      {
+        "label": "life_art_01_oa01_reef_native_30s",
+        "unix": [
+          1797416486.63775,
+          1797416517.45434
+        ],
+        "warmFromFirstSample": 16.83,
+        "n": 1847,
+        "seconds": 30.804915,
+        "wallSeconds": 30.81659,
+        "fps": 59.95796,
+        "meanMs": 16.67835,
+        "quantiles": {
+          "floor": {
+            "50": 16.436,
+            "95": 21.161,
+            "99": 23.161
+          },
+          "nr": {
+            "50": 16.436,
+            "95": 21.161,
+            "99": 23.161
+          }
+        },
+        "maxMs": 35.991,
+        "overIndices0": {
+          "33.333": [
+            1471
+          ],
+          "50": [],
+          "100": []
+        },
+        "tail": {
+          "1471": {
+            "endSec": 24.556,
+            "ms": 35.991
+          }
+        },
+        "absoluteNumbers": "PASS_SCOPED",
+        "screenOnly": false,
+        "entry": [
+          -1.791,
+          "nominal",
+          "AC_FULL"
+        ],
+        "sampleOffsetsStateLoadW": [
+          [
+            3.226,
+            "nominal",
+            13.379
+          ],
+          [
+            8.238,
+            "nominal",
+            13.379
+          ],
+          [
+            13.241,
+            "nominal",
+            13.379
+          ],
+          [
+            18.251,
+            "nominal",
+            13.379
+          ],
+          [
+            23.254,
+            "nominal",
+            13.379
+          ],
+          [
+            28.271,
+            "fair",
+            13.379
+          ]
+        ],
+        "firstFairSec": 28.271,
+        "holdLastStateSeconds": {
+          "nominal": 28.2713,
+          "fair": 2.5453
+        },
+        "postSec": 2.463,
+        "maxGap": 5.017,
+        "power": [
+          "AC_FULL"
+        ],
+        "powerMeanW": 13.379,
+        "gpuBusy": 96.3333,
+        "rssPeakMiB": 897.5,
+        "cpuMeanPct": 41.9833,
+        "cpuRender": {
+          "max": 2.084,
+          "mean": 0.687,
+          "n": 1848,
+          "p50": 0.669,
+          "p95": 0.902,
+          "p99": 1.078
+        },
+        "gpuRender": null,
+        "fftDispatchDelta": 1514,
+        "pairRateProxy": 24.565,
+        "final": {
+          "drawCalls": 355,
+          "nodeCount": 4126,
+          "resourceCount": 2263,
+          "triangles": 699080,
+          "vramMiB": 2958.015625
+        },
+        "legStats": {},
+        "alerts": []
+      }
+    ]
+  }
+}

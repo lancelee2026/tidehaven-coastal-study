@@ -1,0 +1,842 @@
+{
+  "localChain": [
+    "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+    "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+    "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+    "123010e4c8b9feb6a55659a1d5231e7d0eb74c7f"
+  ],
+  "publicChain": [
+    "0296d6c20f1ddc6149a0e090f701776409ab3262",
+    "2fe860220ee97c1820c37d8f71b960329be0a370"
+  ],
+  "trees": {
+    "godot": "4122f841d13ac0df51fdf65503b009996f795d02",
+    "tools/godot/ocean_art_01": "a50795dfb9ca5ef68574e28f9e5ea2d34cd72dec",
+    "handoff/evidence/ocean-art-01": "f475de674d651b130285bef26ddad7c764fac2a0",
+    "godot/assets/reef/LICENSES.md": "779c786b68506326a271a3141888e23bf7d89933",
+    "art": "db5efb0f0bfff76afdfbc31c0d2e051ac41a98ce",
+    "experiments": "c470bbec89b34bd943954a45ef517a081ac687ed",
+    "reference": "42d4263d1067bccb9143469e6b52339bf04425a1",
+    "web": "9b26f830369529236ebba9986b48bc5e1f5f9a19"
+  },
+  "production": {
+    "godot/scripts/main.gd": [
+      4,
+      0,
+      "ff45bc9a8172c74cb2e848dc1c7450a7e2d0bd89",
+      "7d5ddf082b426ef917855f4a7249903cd3526950"
+    ],
+    "godot/scripts/world_loader.gd": [
+      2,
+      0,
+      "17eecc86f2898d4e57e3af34cbaa35104620bb25",
+      "4bab46a85b112b19ddde2a7b4575d398e895a310"
+    ],
+    "godot/shaders/coastal_ocean.gdshader": [
+      393,
+      76,
+      "f02e9f3535828457492cadede2daab35e611f8b7",
+      "3af664c40112f469def039187cd7ad734a6d1100"
+    ]
+  },
+  "archive": {
+    "o0_fsr2_baseline": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": 0,
+      "stop": null,
+      "production": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "o0_native10_ablation": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "o2_after": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "o2_before": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "flag_no_s2b": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "flag_no_la01": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "flag_no_la02": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "flag_no_la03": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "flag_legacy": {
+      "checks": 0,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "native_surface_on": {
+      "checks": 8,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "native_surface_off": {
+      "checks": 3,
+      "gameExit": 0,
+      "loggerExit": 0,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "native_reef_on": {
+      "checks": 17,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    },
+    "native_reef_off": {
+      "checks": 8,
+      "gameExit": 0,
+      "loggerExit": -15,
+      "stop": null,
+      "production": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+      "actualWorld": "town",
+      "errors": []
+    }
+  },
+  "intermediate": [
+    {
+      "id": "te-ocean-art-01-o0-fsr2.4moEW5BA",
+      "status": "FAILED_RUNNER_API",
+      "present": true,
+      "files": {
+        "host.json": "0885955204ede30994ac505db1364eb4c0f2f327e045eb7d7f33bf873a4d1614",
+        "supervisor.json": "976d981255551c810d29c77fa8a1675ea38ff0ef0fe34e0cc256b1a011023adc"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o0-fsr2.NsifYI4s",
+      "status": "FAILED_RUNNER_PARSE",
+      "present": true,
+      "files": {
+        "host.json": "4898b6677b7e67d830ac8af8207c384ced5fa6f7131e5d393eb30d50a2f82629",
+        "supervisor.json": "d6c8ad9423aa6749cd3555ef110fa2220dfa2747c339932c24c9c654eb4deaf2"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o0-native.pqt0ZY7d",
+      "status": "REJECTED_BY_FSR2_GUARD",
+      "present": true,
+      "files": {
+        "host.json": "4c33d77677e591d878e3cefd1c232182cc3c5ff901d0e6874dceecf2d3e38743",
+        "run.json": "76787438636029673aa778b560ad228698e9421994f0e02edde2f9e8ea86ee83",
+        "supervisor.json": "a4c8a1da30db8100e87487f9bcc68b0918c6088108fe7435e09b3ab6593b85cf"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o1-cand1.rkkJR77J",
+      "status": "REJECTED_DIRTY_TREE",
+      "present": true,
+      "files": {
+        "host.json": "84e54aaf5a7bd5b19356a27f9025d66b51cc7f484f0b43660767888bd42f54cb",
+        "run.json": "9ad57066d09a65ae220b50d6795b99d6005f0e4c1b38d5b65cd8ecfdc6d71947",
+        "supervisor.json": "7791a18cd13f684c3403a2096a09a34336bcbe8395b37ef0fbdd8aff5a07c34a"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o1-cand1.2HGPevbd",
+      "status": "INTERMEDIATE_O1_CAND1",
+      "present": true,
+      "files": {
+        "host.json": "5fe45630d0cca355b8848c073bcad63019a92d7eaeb731dda86ad5109b7ebf6f",
+        "run.json": "6a638cb06f717e1294e187d9c35ae52d90be722fa5692cc635b23a65f5bea26a",
+        "supervisor.json": "20ddf11b0d61972344c1ae13d00c6aefb81886728a2dc82f51bdec01946b1f7b"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o1-cand2.Cafg1ss9",
+      "status": "INTERMEDIATE_O1_CAND2",
+      "present": true,
+      "files": {
+        "host.json": "38a5b743ec75678e8668b3efd47d74504b97cbaf0df7895f6dad1ebe21e9389c",
+        "run.json": "4be7d39e5b4a2972e83841959ac4b7ca0933a93edc2b920118532d190c4d3b03",
+        "supervisor.json": "c120ca6f49656d88f4d25a72a96a8ca0a09273bb5522e462ed7c25b5d668c9fd"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o1-cand3.p4H02lYQ",
+      "status": "INTERMEDIATE_O1_CAND3",
+      "present": true,
+      "files": {
+        "host.json": "c5dc8859a9c97769bb2ccabbc85d8dd1d2f267e1e70e91a431106d2794090a5a",
+        "run.json": "967e046d5a5f1e29401e53dd19bb2cef6ca667e0e55e666879f52b14451b770c",
+        "supervisor.json": "982f135b4df859b4c7e168f4557b0aa4e982a7514030b6edfe941a3c686647c2"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o2-after.C0AKAvIW",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "986e94f48b057d2fc4d46726f83ae52557f61a771d95a81512ac94d9174b0f48",
+        "run.json": "817d75bfa8670500c9db2b0abcf434d48b41bffbcf1103f6dd15a74559b733d1",
+        "supervisor.json": "ea21cabe655523dbe98f3c8eee069d6a531fb2921ee25ca0adc4d3ac36ae4de1"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-o2-before.MUAVjcoI",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "9613bd76843a6a87a3c2f02ab09cef5508bc817c3b543d2cca73787079450e64",
+        "run.json": "a1bb1bc17d9564b29ee6b0827ff4c1ab682fce19dee0636b6f90319ea746033e",
+        "supervisor.json": "be4bc05298478699fee33bc07ff54069f374b8c99affd04f2b70ed8a9cb04fa9"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-no-s2b.aOwSjWwV",
+      "status": "FAILED_FLAG_FILTER",
+      "present": true,
+      "files": {
+        "host.json": "adff1140b11f6531fc7f7db1b820bea29c594029f9355e9910dfc77a8dc21ef3",
+        "run.json": "d47174d70b72e12443ee424a8d01875b64f8c45621bebba729edeb910b88cdcb",
+        "supervisor.json": "ab69caafe3100da2e6fbda544da56c5ee98c25944cf2fe91521a5fc04516d126"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-no-s2b.w9UnUmQr",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "09e2a1ca3a3c4ad9089e78753452fd62d7c9dc4244cb3f2247314ee81dbea04d",
+        "run.json": "a0b0ae6cf8e38e67d3f1fb8c307460a1c89715cab33ec492423ca2b327d060f7",
+        "supervisor.json": "edcdc4b29919b3a67af1507a8f00e2aefe24b045fe89f1525aba074e41811783"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-no-la01.fc6LFdCE",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "6001971532989fb965058cc1495b183a15a227b76e5fe6eddddce4ca984f288d",
+        "run.json": "81e11cc338891590da54d45f9a5917357fcd044cd7d974049a250cd4e9af0170",
+        "supervisor.json": "322fec6cec89eecc5885c946be839bba8769b57b85ffd9df3f22ae1df9fdb5cf"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-no-la02.92CafeIG",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "41e541081a3573aeb7665a7e3d5405e79663fa36cd62e76ee90821daae2e82cc",
+        "run.json": "b91f6d50fa1b33fef5e9e08553dd30014536d1787f85d4ea71edc8b17f03c14b",
+        "supervisor.json": "2e2bbc62c13d264f64325f0d055e7a5de5d14c4d0c30dae2053606053aaa9b91"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-no-la03.c5u6k3Ox",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "f3ed3119379ea2cda5e980a22e2d8ec3ca9cbe33c182aaf8d7656e9bf2ff1269",
+        "run.json": "d2c94ae940e5ed4b09c5e8ecaccf137a2c7016e66ec0fbdbe5610c8f25d1bcde",
+        "supervisor.json": "aac8e3f589c5fdce965b931156575d6b62c32e46acdab5d891283499493e8dfb"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-flag-legacy.3NfHQDX7",
+      "status": "SUPERSEDED_BY_ALU_OPT",
+      "present": true,
+      "files": {
+        "host.json": "bac1015765114176e22822d2b4122b7814bbcc1e53350181e977ed599e8497bd",
+        "run.json": "2e2831e743a5ebcb3d9d500031caca5a1993832e1024b4b659aace41bfedc53f",
+        "supervisor.json": "d726266a2b74476a0414c4159fadf0702022387da3712d58837be7624525f933"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-perf-surface-on.8tZC5ufh",
+      "status": "FAILED_RUNNER_PARSE",
+      "present": true,
+      "files": {
+        "host.json": "3e390a72f9b796d79bedd2be642e9a10660966e5012702fe37178d3d79595df5",
+        "supervisor.json": "6320a475047cb84b0e29f7262e6d1e12d5bd93278ce1ab6bc54098944949f589"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-perf-surface-on.D0Xf2V0p",
+      "status": "FAILED_RUNNER_SAMPLER",
+      "present": true,
+      "files": {
+        "host.json": "d8bcf99ae7bdb378a3d040063fb978b6722de7f9c619e35d1a43648cf7b96ee4",
+        "run.json": "525e46c2c6cc8014248cbbfdd9ee765f71ef7d38cee0503681df0f5ed117c7d2",
+        "supervisor.json": "ad6f1459f38cd3dfa961903f11654a0596eff9d1b86b0585b5cee5fe2fbc9173"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-perf-surface-on.M3qYHA9d",
+      "status": "DIAGNOSTIC_ALU_OVERHEAD",
+      "present": true,
+      "files": {
+        "host.json": "1a1d9c95d9ebe576ee4692a9ae6a679ef05b13ecfd2e1cf0780e36d423982f83",
+        "run.json": "9afc9e93e03e054447b0053c1187341633de7cb65beddc442abac8d1117c872c",
+        "supervisor.json": "5182bd8ab1f0be8338cbc6ef031d0914e9fab6cebfafca243c5b2d7aacc0a756"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-perf-surface-off.2hfe9Avn",
+      "status": "DIAGNOSTIC_ALU_BASELINE",
+      "present": true,
+      "files": {
+        "host.json": "9f1c31fc64c49861587fde7fffbe32dcf5fa5fc7b88bb015aabe9e64a1765fd3",
+        "run.json": "f4cd290d1b0d65476af4731f5f6675e7f357242456a7f68cdbe2011862f5e0c7",
+        "supervisor.json": "536596881f343bdd016153ee65fc43cc1a0277b3dbe657dc8988ebcf4897fe0c"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-perf-surface-on-final.LUyHDnEn",
+      "status": "INTERMEDIATE_V08_OVERRIDE",
+      "present": true,
+      "files": {
+        "host.json": "cabffd67e31c165f67e2b8ed8ac8d3ea1a2c96a0458b3e8e49ca7e3667c63dd6",
+        "run.json": "ab05ffde808a3c1217aab3b99781906962eca7b4dd07f7436ba22a4db92689d3",
+        "supervisor.json": "1d4c2a4f68da6f0a48392ea6fac4a45e09ce45cf0d8c51afcdf05b37363d3608"
+      }
+    },
+    {
+      "id": "te-ocean-art-01-formal-surface-off.Tvhmqf7u",
+      "status": "DISCARDED_WARM_FAIR_STATE",
+      "present": true,
+      "files": {
+        "host.json": "9dbba843d22e41eb007bcd45e784a22d7fe6f99cb2bef0073ba6a9fb4cfe369d",
+        "run.json": "6ec97cab6b982339e262569835d2411209f32be276517c7c72995e62d577fa33",
+        "supervisor.json": "8e22bf57920076c8e360de49091885150112d19cfa7bd51d4486148c94c45c36"
+      }
+    }
+  ],
+  "binding": {
+    "o0_fsr2_baseline": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": null,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.58,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.13,
+                -0.55,
+                16.06
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.9,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -0.8,
+                4.14
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 448
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "o0_native10_ablation": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": null,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.58,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.14,
+                -0.55,
+                16.07
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.91,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -0.8,
+                4.14
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 446
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "o2_after": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 1.0,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.59,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.15,
+                -0.55,
+                16.08
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.92,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -0.8,
+                4.14
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 445
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "o2_before": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 0.0,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.6,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.16,
+                -0.55,
+                16.09
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.93,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.47,
+                -0.8,
+                4.13
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 449
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "flag_no_s2b": {
+      "s2b": 0.0,
+      "fft": null,
+      "oa01": 0.0,
+      "la01": {},
+      "la02": {
+        "enabled": false,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 1.58,
+              "cycle": 2.18,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.0,
+                -1.34,
+                15.97
+              ],
+              "surfaceClearanceM": 1.38,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 2.14,
+              "cycle": 5.39,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.5,
+                -1.96,
+                4.15
+              ],
+              "surfaceClearanceM": 2.0,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 0
+      },
+      "la03": {
+        "la03Enabled": false,
+        "la03ReefGrounded": false,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "A03_LEGACY_WISPS"
+    },
+    "flag_no_la01": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 1.0,
+      "la01": {},
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.58,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.14,
+                -0.55,
+                16.07
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.91,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -0.8,
+                4.14
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 446
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "flag_no_la02": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 1.0,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": false,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 1.58,
+              "cycle": 2.2,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.02,
+                -1.35,
+                15.98
+              ],
+              "surfaceClearanceM": 1.38,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 2.14,
+              "cycle": 5.41,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -1.96,
+                4.14
+              ],
+              "surfaceClearanceM": 2.0,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 0
+      },
+      "la03": {
+        "la03Enabled": true,
+        "la03ReefGrounded": true,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "flag_no_la03": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 1.0,
+      "la01": {
+        "conch": 1,
+        "cucumber": 1,
+        "herring": 6,
+        "wreck_pencil_urchin": 4,
+        "wreck_sand_star": 2
+      },
+      "la02": {
+        "enabled": true,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 2.38,
+              "cycle": 1.59,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.14,
+                -0.55,
+                16.07
+              ],
+              "surfaceClearanceM": 0.58,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 3.3,
+              "cycle": 3.91,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.48,
+                -0.8,
+                4.14
+              ],
+              "surfaceClearanceM": 0.84,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 445
+      },
+      "la03": {
+        "la03Enabled": false,
+        "la03ReefGrounded": false,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": true,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    },
+    "flag_legacy": {
+      "s2b": 1.0,
+      "fft": 1.0,
+      "oa01": 0.0,
+      "la01": {},
+      "la02": {
+        "enabled": false,
+        "g25Turtles": {
+          "items": [
+            {
+              "bedClearanceM": 1.58,
+              "cycle": 2.19,
+              "id": "turtle_shallow_cruiser",
+              "pos": [
+                43.01,
+                -1.34,
+                15.98
+              ],
+              "surfaceClearanceM": 1.38,
+              "visible": true
+            },
+            {
+              "bedClearanceM": 2.14,
+              "cycle": 5.4,
+              "id": "turtle_dropoff_glider",
+              "pos": [
+                50.49,
+                -1.96,
+                4.15
+              ],
+              "surfaceClearanceM": 2.0,
+              "visible": true
+            }
+          ],
+          "mounted": 2,
+          "visible": 2
+        },
+        "g26RockCachedCells": 0
+      },
+      "la03": {
+        "la03Enabled": false,
+        "la03ReefGrounded": false,
+        "mounted": true,
+        "seagrassMeadowTufts": 206
+      },
+      "g34c": false,
+      "splash": "S2B_BALLISTIC_DROPLETS"
+    }
+  },
+  "firstDiffFiles": 85,
+  "vertexSHA256": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22"
+}

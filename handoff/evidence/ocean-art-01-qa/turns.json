@@ -1,0 +1,1875 @@
+{
+  "surface-on": {
+    "n": 2296,
+    "aboveBudget": 272,
+    "allowedForNR": 114,
+    "legs": {
+      "1": {
+        "n": 521,
+        "p95": 25.563,
+        "overBudget": 77,
+        "over100": 3,
+        "routeSamples": 54,
+        "medianDraw": 468,
+        "medianPrimitives": 1393671
+      },
+      "2": {
+        "n": 458,
+        "p95": 27.18,
+        "overBudget": 86,
+        "over100": 0,
+        "routeSamples": 46,
+        "medianDraw": 252,
+        "medianPrimitives": 801115
+      },
+      "3": {
+        "n": 867,
+        "p95": 23.378,
+        "overBudget": 55,
+        "over100": 0,
+        "routeSamples": 76,
+        "medianDraw": 386,
+        "medianPrimitives": 988046
+      },
+      "4": {
+        "n": 450,
+        "p95": 25.872,
+        "overBudget": 54,
+        "over100": 0,
+        "routeSamples": 47,
+        "medianDraw": 1562,
+        "medianPrimitives": 1745658
+      }
+    },
+    "events": [
+      {
+        "frame0": 563,
+        "ms": 124.036,
+        "turn": {
+          "atMs": 25406,
+          "from": [
+            19.708,
+            -0.522,
+            7.528
+          ],
+          "legIndex": 5,
+          "target": [
+            27.5,
+            3.79999995231628
+          ]
+        },
+        "sinceTurnMs": 248,
+        "row": {
+          "aboveFar": false,
+          "active": 299,
+          "cat": "lie_down",
+          "counters": {
+            "drawCalls": 2162,
+            "nodeCount": 4127,
+            "resourceCount": 2261,
+            "triangles": 2029600,
+            "vramMiB": 2959.046875
+          },
+          "eye": [
+            18.962,
+            0.108,
+            7.185
+          ],
+          "feet": [
+            18.962,
+            -0.552,
+            7.185
+          ],
+          "fft": 850,
+          "focused": true,
+          "frameEnd": 563,
+          "lastCommitUs": 175,
+          "loaded": 299,
+          "look": [
+            -0.699,
+            -0.087,
+            -0.71
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 11363,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 299
+        },
+        "cpuRenderAtSample": 5.67600011825562,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 1598,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1713334,
+              "vramMiB": 2958.140625
+            },
+            "eye": [
+              19.937,
+              0.146,
+              7.59
+            ],
+            "feet": [
+              19.937,
+              -0.514,
+              7.59
+            ],
+            "fft": 839,
+            "focused": true,
+            "frameEnd": 552,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.951,
+              -0.168,
+              -0.258
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11037,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 2425,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 2025616,
+              "vramMiB": 2958.140625
+            },
+            "eye": [
+              19.294,
+              0.121,
+              7.391
+            ],
+            "feet": [
+              19.294,
+              -0.539,
+              7.391
+            ],
+            "fft": 849,
+            "focused": true,
+            "frameEnd": 562,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.81,
+              -0.113,
+              -0.575
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11239,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 2162,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 2029600,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.962,
+              0.108,
+              7.185
+            ],
+            "feet": [
+              18.962,
+              -0.552,
+              7.185
+            ],
+            "fft": 850,
+            "focused": true,
+            "frameEnd": 563,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.699,
+              -0.087,
+              -0.71
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11363,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 1447,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1468123,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.451,
+              0.099,
+              6.589
+            ],
+            "feet": [
+              18.451,
+              -0.561,
+              6.589
+            ],
+            "fft": 861,
+            "focused": true,
+            "frameEnd": 572,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.074,
+              -0.032,
+              -0.997
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11566,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 374,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1049314,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.447,
+              0.113,
+              5.96
+            ],
+            "feet": [
+              18.447,
+              -0.547,
+              5.96
+            ],
+            "fft": 871,
+            "focused": true,
+            "frameEnd": 582,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              0.719,
+              -0.012,
+              -0.695
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11771,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          }
+        ]
+      },
+      {
+        "frame0": 1170,
+        "ms": 102.311,
+        "turn": {
+          "atMs": 37441,
+          "from": [
+            19.794,
+            -0.251,
+            7.537
+          ],
+          "legIndex": 9,
+          "target": [
+            27.5,
+            3.79999995231628
+          ]
+        },
+        "sinceTurnMs": 224,
+        "row": {
+          "aboveFar": false,
+          "active": 299,
+          "cat": "sleep",
+          "counters": {
+            "drawCalls": 2180,
+            "nodeCount": 4127,
+            "resourceCount": 2261,
+            "triangles": 2020814,
+            "vramMiB": 2959.046875
+          },
+          "eye": [
+            19.09,
+            0.4,
+            7.235
+          ],
+          "feet": [
+            19.09,
+            -0.26,
+            7.235
+          ],
+          "fft": 1447,
+          "focused": true,
+          "frameEnd": 1170,
+          "lastCommitUs": 175,
+          "loaded": 299,
+          "look": [
+            -0.707,
+            -0.083,
+            -0.703
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 23374,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 299
+        },
+        "cpuRenderAtSample": 1.92400002479553,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1605,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1772846,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              20.596,
+              0.425,
+              7.745
+            ],
+            "feet": [
+              20.596,
+              -0.235,
+              7.745
+            ],
+            "fft": 1428,
+            "focused": true,
+            "frameEnd": 1151,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.96,
+              -0.126,
+              -0.249
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 22915,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1635,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1744826,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              19.794,
+              0.409,
+              7.537
+            ],
+            "feet": [
+              19.794,
+              -0.251,
+              7.537
+            ],
+            "fft": 1439,
+            "focused": true,
+            "frameEnd": 1162,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.951,
+              -0.186,
+              -0.248
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23131,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 2180,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 2020814,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              19.09,
+              0.4,
+              7.235
+            ],
+            "feet": [
+              19.09,
+              -0.26,
+              7.235
+            ],
+            "fft": 1447,
+            "focused": true,
+            "frameEnd": 1170,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.707,
+              -0.083,
+              -0.703
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23374,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1537,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1483827,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.619,
+              0.382,
+              6.689
+            ],
+            "feet": [
+              18.619,
+              -0.278,
+              6.689
+            ],
+            "fft": 1458,
+            "focused": true,
+            "frameEnd": 1180,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              0.092,
+              -0.025,
+              -0.995
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23580,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 385,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1131718,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.665,
+              0.347,
+              6.025
+            ],
+            "feet": [
+              18.665,
+              -0.313,
+              6.025
+            ],
+            "fft": 1469,
+            "focused": true,
+            "frameEnd": 1191,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              0.795,
+              -0.011,
+              -0.606
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23796,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          }
+        ]
+      },
+      {
+        "frame0": 1765,
+        "ms": 128.033,
+        "turn": {
+          "atMs": 49283,
+          "from": [
+            19.759,
+            -0.49,
+            7.53
+          ],
+          "legIndex": 13,
+          "target": [
+            27.5,
+            3.79999995231628
+          ]
+        },
+        "sinceTurnMs": 251,
+        "row": {
+          "aboveFar": false,
+          "active": 299,
+          "cat": "sleep",
+          "counters": {
+            "drawCalls": 2121,
+            "nodeCount": 4127,
+            "resourceCount": 2261,
+            "triangles": 2018430,
+            "vramMiB": 2959.046875
+          },
+          "eye": [
+            18.961,
+            0.186,
+            7.164
+          ],
+          "feet": [
+            18.961,
+            -0.474,
+            7.164
+          ],
+          "fft": 2043,
+          "focused": true,
+          "frameEnd": 1765,
+          "lastCommitUs": 175,
+          "loaded": 299,
+          "look": [
+            -0.706,
+            -0.086,
+            -0.703
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 35243,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 299
+        },
+        "cpuRenderAtSample": 1.69000005722046,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1589,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1718813,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              19.988,
+              0.164,
+              7.589
+            ],
+            "feet": [
+              19.988,
+              -0.496,
+              7.589
+            ],
+            "fft": 2032,
+            "focused": true,
+            "frameEnd": 1754,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.954,
+              -0.166,
+              -0.249
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 34914,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 2116,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 2012546,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              19.293,
+              0.182,
+              7.373
+            ],
+            "feet": [
+              19.293,
+              -0.478,
+              7.373
+            ],
+            "fft": 2042,
+            "focused": true,
+            "frameEnd": 1764,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.816,
+              -0.112,
+              -0.567
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 35115,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 2121,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 2018430,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.961,
+              0.186,
+              7.164
+            ],
+            "feet": [
+              18.961,
+              -0.474,
+              7.164
+            ],
+            "fft": 2043,
+            "focused": true,
+            "frameEnd": 1765,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.706,
+              -0.086,
+              -0.703
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 35243,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1488,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1483755,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.47,
+              0.189,
+              6.558
+            ],
+            "feet": [
+              18.47,
+              -0.471,
+              6.558
+            ],
+            "fft": 2054,
+            "focused": true,
+            "frameEnd": 1775,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              0.093,
+              -0.025,
+              -0.995
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 35455,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 390,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1043340,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              18.492,
+              0.208,
+              5.984
+            ],
+            "feet": [
+              18.492,
+              -0.452,
+              5.984
+            ],
+            "fft": 2064,
+            "focused": true,
+            "frameEnd": 1785,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              0.799,
+              -0.011,
+              -0.601
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 35655,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          }
+        ]
+      },
+      {
+        "frame0": 2091,
+        "ms": 51.935,
+        "turn": {
+          "atMs": 54763,
+          "from": [
+            33.058,
+            -0.319,
+            -1.296
+          ],
+          "legIndex": 15,
+          "target": [
+            27.5,
+            9.60000038146973
+          ]
+        },
+        "sinceTurnMs": 1509,
+        "row": {
+          "aboveFar": false,
+          "active": 299,
+          "cat": "sleep",
+          "counters": {
+            "drawCalls": 415,
+            "nodeCount": 4127,
+            "resourceCount": 2261,
+            "triangles": 1154288,
+            "vramMiB": 2959.046875
+          },
+          "eye": [
+            33.474,
+            0.198,
+            1.343
+          ],
+          "feet": [
+            33.474,
+            -0.462,
+            1.343
+          ],
+          "fft": 2370,
+          "focused": true,
+          "frameEnd": 2091,
+          "lastCommitUs": 175,
+          "loaded": 299,
+          "look": [
+            -0.575,
+            -0.005,
+            0.818
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 41981,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 299
+        },
+        "cpuRenderAtSample": 1.31299996376038,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 430,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1251098,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              34.267,
+              0.167,
+              0.173
+            ],
+            "feet": [
+              34.267,
+              -0.493,
+              0.173
+            ],
+            "fft": 2349,
+            "focused": true,
+            "frameEnd": 2070,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.572,
+              -0.005,
+              0.821
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 41568,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 428,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1248978,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              33.878,
+              0.184,
+              0.761
+            ],
+            "feet": [
+              33.878,
+              -0.476,
+              0.761
+            ],
+            "fft": 2360,
+            "focused": true,
+            "frameEnd": 2081,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.575,
+              -0.005,
+              0.818
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 41768,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 415,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1154288,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              33.474,
+              0.198,
+              1.343
+            ],
+            "feet": [
+              33.474,
+              -0.462,
+              1.343
+            ],
+            "fft": 2370,
+            "focused": true,
+            "frameEnd": 2091,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.575,
+              -0.005,
+              0.818
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 41981,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 404,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1029427,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              33.033,
+              0.214,
+              1.973
+            ],
+            "feet": [
+              33.033,
+              -0.446,
+              1.973
+            ],
+            "fft": 2381,
+            "focused": true,
+            "frameEnd": 2102,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.578,
+              -0.005,
+              0.816
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 42187,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          },
+          {
+            "aboveFar": false,
+            "active": 299,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 396,
+              "nodeCount": 4127,
+              "resourceCount": 2261,
+              "triangles": 1025669,
+              "vramMiB": 2959.046875
+            },
+            "eye": [
+              32.59,
+              0.228,
+              2.601
+            ],
+            "feet": [
+              32.59,
+              -0.432,
+              2.601
+            ],
+            "fft": 2392,
+            "focused": true,
+            "frameEnd": 2113,
+            "lastCommitUs": 175,
+            "loaded": 299,
+            "look": [
+              -0.578,
+              -0.005,
+              0.816
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 42395,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 299
+          }
+        ]
+      }
+    ],
+    "counterCaveat": "200 ms and slow frames. Renderer counters are asynchronous, not exact pass attribution."
+  },
+  "surface-off": {
+    "n": 2299,
+    "aboveBudget": 264,
+    "allowedForNR": 114,
+    "legs": {
+      "1": {
+        "n": 512,
+        "p95": 26.724,
+        "overBudget": 92,
+        "over100": 2,
+        "routeSamples": 53,
+        "medianDraw": 471,
+        "medianPrimitives": 1389231
+      },
+      "2": {
+        "n": 460,
+        "p95": 26.72,
+        "overBudget": 79,
+        "over100": 0,
+        "routeSamples": 48,
+        "medianDraw": 254,
+        "medianPrimitives": 823369
+      },
+      "3": {
+        "n": 884,
+        "p95": 22.92,
+        "overBudget": 41,
+        "over100": 0,
+        "routeSamples": 76,
+        "medianDraw": 388,
+        "medianPrimitives": 982276
+      },
+      "4": {
+        "n": 443,
+        "p95": 25.612,
+        "overBudget": 52,
+        "over100": 0,
+        "routeSamples": 44,
+        "medianDraw": 1557,
+        "medianPrimitives": 1742930
+      }
+    },
+    "events": [
+      {
+        "frame0": 296,
+        "ms": 52.191,
+        "turn": {
+          "atMs": 20664,
+          "from": [
+            33.085,
+            -0.449,
+            -1.323
+          ],
+          "legIndex": 3,
+          "target": [
+            27.5,
+            9.60000038146973
+          ]
+        },
+        "sinceTurnMs": 1506,
+        "row": {
+          "aboveFar": false,
+          "active": 289,
+          "cat": "stand_up",
+          "counters": {
+            "drawCalls": 383,
+            "nodeCount": 4045,
+            "resourceCount": 2261,
+            "triangles": 1024043,
+            "vramMiB": 2924.1875
+          },
+          "eye": [
+            33.48,
+            0.28,
+            1.311
+          ],
+          "feet": [
+            33.48,
+            -0.38,
+            1.311
+          ],
+          "fft": 584,
+          "focused": true,
+          "frameEnd": 296,
+          "lastCommitUs": 198,
+          "loaded": 289,
+          "look": [
+            -0.573,
+            -0.005,
+            0.819
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 6187,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 289
+        },
+        "cpuRenderAtSample": 1.26400005817413,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 289,
+            "cat": "stand_up",
+            "counters": {
+              "drawCalls": 406,
+              "nodeCount": 4045,
+              "resourceCount": 2261,
+              "triangles": 1138033,
+              "vramMiB": 2924.1875
+            },
+            "eye": [
+              34.146,
+              0.281,
+              0.337
+            ],
+            "feet": [
+              34.146,
+              -0.379,
+              0.337
+            ],
+            "fft": 566,
+            "focused": true,
+            "frameEnd": 278,
+            "lastCommitUs": 198,
+            "loaded": 289,
+            "look": [
+              -0.573,
+              -0.005,
+              0.819
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 5835,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 289
+          },
+          {
+            "aboveFar": false,
+            "active": 289,
+            "cat": "stand_up",
+            "counters": {
+              "drawCalls": 389,
+              "nodeCount": 4045,
+              "resourceCount": 2261,
+              "triangles": 1106145,
+              "vramMiB": 2924.1875
+            },
+            "eye": [
+              33.716,
+              0.278,
+              0.971
+            ],
+            "feet": [
+              33.716,
+              -0.382,
+              0.971
+            ],
+            "fft": 578,
+            "focused": true,
+            "frameEnd": 290,
+            "lastCommitUs": 198,
+            "loaded": 289,
+            "look": [
+              -0.573,
+              -0.005,
+              0.819
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 6050,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 289
+          },
+          {
+            "aboveFar": false,
+            "active": 289,
+            "cat": "stand_up",
+            "counters": {
+              "drawCalls": 383,
+              "nodeCount": 4045,
+              "resourceCount": 2261,
+              "triangles": 1024043,
+              "vramMiB": 2924.1875
+            },
+            "eye": [
+              33.48,
+              0.28,
+              1.311
+            ],
+            "feet": [
+              33.48,
+              -0.38,
+              1.311
+            ],
+            "fft": 584,
+            "focused": true,
+            "frameEnd": 296,
+            "lastCommitUs": 198,
+            "loaded": 289,
+            "look": [
+              -0.573,
+              -0.005,
+              0.819
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 6187,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 289
+          },
+          {
+            "aboveFar": false,
+            "active": 289,
+            "cat": "roam",
+            "counters": {
+              "drawCalls": 373,
+              "nodeCount": 4045,
+              "resourceCount": 2261,
+              "triangles": 920182,
+              "vramMiB": 2924.1875
+            },
+            "eye": [
+              33.04,
+              0.289,
+              1.941
+            ],
+            "feet": [
+              33.04,
+              -0.371,
+              1.941
+            ],
+            "fft": 595,
+            "focused": true,
+            "frameEnd": 307,
+            "lastCommitUs": 198,
+            "loaded": 289,
+            "look": [
+              -0.576,
+              -0.005,
+              0.817
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 6387,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 289
+          },
+          {
+            "aboveFar": false,
+            "active": 289,
+            "cat": "roam",
+            "counters": {
+              "drawCalls": 363,
+              "nodeCount": 4045,
+              "resourceCount": 2261,
+              "triangles": 916424,
+              "vramMiB": 2924.1875
+            },
+            "eye": [
+              32.597,
+              0.295,
+              2.57
+            ],
+            "feet": [
+              32.597,
+              -0.365,
+              2.57
+            ],
+            "fft": 607,
+            "focused": true,
+            "frameEnd": 319,
+            "lastCommitUs": 198,
+            "loaded": 289,
+            "look": [
+              -0.576,
+              -0.005,
+              0.817
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 6597,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 289
+          }
+        ]
+      },
+      {
+        "frame0": 573,
+        "ms": 117.693,
+        "turn": {
+          "atMs": 27273,
+          "from": [
+            19.65,
+            -0.572,
+            7.508
+          ],
+          "legIndex": 5,
+          "target": [
+            27.5,
+            3.79999995231628
+          ]
+        },
+        "sinceTurnMs": 241,
+        "row": {
+          "aboveFar": false,
+          "active": 292,
+          "cat": "lie_down",
+          "counters": {
+            "drawCalls": 2140,
+            "nodeCount": 4120,
+            "resourceCount": 2261,
+            "triangles": 2025112,
+            "vramMiB": 2927.203125
+          },
+          "eye": [
+            18.903,
+            0.076,
+            7.167
+          ],
+          "feet": [
+            18.903,
+            -0.584,
+            7.167
+          ],
+          "fft": 857,
+          "focused": true,
+          "frameEnd": 573,
+          "lastCommitUs": 182,
+          "loaded": 292,
+          "look": [
+            -0.701,
+            -0.09,
+            -0.707
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 11531,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 292
+        },
+        "cpuRenderAtSample": 4.91099977493286,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 1593,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1701005,
+              "vramMiB": 2926.296875
+            },
+            "eye": [
+              20.393,
+              0.113,
+              7.706
+            ],
+            "feet": [
+              20.393,
+              -0.547,
+              7.706
+            ],
+            "fft": 838,
+            "focused": true,
+            "frameEnd": 554,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.957,
+              -0.136,
+              -0.255
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11051,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 1634,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1773487,
+              "vramMiB": 2926.296875
+            },
+            "eye": [
+              19.707,
+              0.09,
+              7.523
+            ],
+            "feet": [
+              19.707,
+              -0.57,
+              7.523
+            ],
+            "fft": 848,
+            "focused": true,
+            "frameEnd": 564,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.949,
+              -0.189,
+              -0.254
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11251,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 2140,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 2025112,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.903,
+              0.076,
+              7.167
+            ],
+            "feet": [
+              18.903,
+              -0.584,
+              7.167
+            ],
+            "fft": 857,
+            "focused": true,
+            "frameEnd": 573,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.701,
+              -0.09,
+              -0.707
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11531,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 2181,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 2035316,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.728,
+              0.078,
+              7.022
+            ],
+            "feet": [
+              18.728,
+              -0.582,
+              7.022
+            ],
+            "fft": 860,
+            "focused": true,
+            "frameEnd": 575,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.568,
+              -0.069,
+              -0.82
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11590,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "lie_down",
+            "counters": {
+              "drawCalls": 1011,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1051406,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.367,
+              0.102,
+              6.407
+            ],
+            "feet": [
+              18.367,
+              -0.558,
+              6.407
+            ],
+            "fft": 870,
+            "focused": true,
+            "frameEnd": 585,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              0.271,
+              -0.021,
+              -0.962
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 11802,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 421,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1189755,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.55,
+              0.141,
+              5.764
+            ],
+            "feet": [
+              18.55,
+              -0.519,
+              5.764
+            ],
+            "fft": 881,
+            "focused": true,
+            "frameEnd": 596,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              0.859,
+              -0.01,
+              -0.512
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 12018,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          }
+        ]
+      },
+      {
+        "frame0": 1176,
+        "ms": 113.537,
+        "turn": {
+          "atMs": 39287,
+          "from": [
+            19.753,
+            -0.254,
+            7.524
+          ],
+          "legIndex": 9,
+          "target": [
+            27.5,
+            3.79999995231628
+          ]
+        },
+        "sinceTurnMs": 237,
+        "row": {
+          "aboveFar": false,
+          "active": 292,
+          "cat": "sleep",
+          "counters": {
+            "drawCalls": 2171,
+            "nodeCount": 4120,
+            "resourceCount": 2261,
+            "triangles": 2023017,
+            "vramMiB": 2927.203125
+          },
+          "eye": [
+            19.048,
+            0.396,
+            7.223
+          ],
+          "feet": [
+            19.048,
+            -0.264,
+            7.223
+          ],
+          "fft": 1439,
+          "focused": true,
+          "frameEnd": 1176,
+          "lastCommitUs": 182,
+          "loaded": 292,
+          "look": [
+            -0.708,
+            -0.085,
+            -0.702
+          ],
+          "menu": false,
+          "mode": 1,
+          "ms": 23541,
+          "outcropShadows": true,
+          "released": 0,
+          "visible": 292
+        },
+        "cpuRenderAtSample": 1.94200003147125,
+        "halfSecondEitherSide": [
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1611,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1715698,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              20.383,
+              0.418,
+              7.687
+            ],
+            "feet": [
+              20.383,
+              -0.242,
+              7.687
+            ],
+            "fft": 1422,
+            "focused": true,
+            "frameEnd": 1159,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.959,
+              -0.137,
+              -0.248
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23105,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1633,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1750892,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              19.645,
+              0.404,
+              7.497
+            ],
+            "feet": [
+              19.645,
+              -0.256,
+              7.497
+            ],
+            "fft": 1433,
+            "focused": true,
+            "frameEnd": 1170,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.95,
+              -0.191,
+              -0.246
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23323,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 2171,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 2023017,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              19.048,
+              0.396,
+              7.223
+            ],
+            "feet": [
+              19.048,
+              -0.264,
+              7.223
+            ],
+            "fft": 1439,
+            "focused": true,
+            "frameEnd": 1176,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              -0.708,
+              -0.085,
+              -0.702
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23541,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 1542,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1484649,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.543,
+              0.372,
+              6.634
+            ],
+            "feet": [
+              18.543,
+              -0.288,
+              6.634
+            ],
+            "fft": 1451,
+            "focused": true,
+            "frameEnd": 1186,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              0.09,
+              -0.025,
+              -0.996
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23747,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          },
+          {
+            "aboveFar": false,
+            "active": 292,
+            "cat": "sleep",
+            "counters": {
+              "drawCalls": 356,
+              "nodeCount": 4120,
+              "resourceCount": 2261,
+              "triangles": 1034378,
+              "vramMiB": 2927.203125
+            },
+            "eye": [
+              18.571,
+              0.34,
+              6.013
+            ],
+            "feet": [
+              18.571,
+              -0.32,
+              6.013
+            ],
+            "fft": 1461,
+            "focused": true,
+            "frameEnd": 1196,
+            "lastCommitUs": 182,
+            "loaded": 292,
+            "look": [
+              0.796,
+              -0.011,
+              -0.605
+            ],
+            "menu": false,
+            "mode": 1,
+            "ms": 23947,
+            "outcropShadows": true,
+            "released": 0,
+            "visible": 292
+          }
+        ]
+      }
+    ],
+    "counterCaveat": "200 ms and slow frames. Renderer counters are asynchronous, not exact pass attribution."
+  }
+}

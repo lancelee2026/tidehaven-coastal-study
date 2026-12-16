@@ -1,3 +1,15 @@
+# TE-OCEAN-ART-01 · 独立 L2 复验 · 2026-12-17
+
+**QA_STATUS=FAIL，PERFORMANCE_GATE=FAIL，ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD。** 开发外审 ACCEPTED_PARTIAL。WORKSPACE_GATE=PASS，Lance 美术 NOT_RUN。
+
+锁定 11f9ac06，原画质晴海 ON/OFF 的 P95 为 25.671/25.832 ms，均超过 23.012 ms。开发和复验十次百毫秒长帧均在同类折返。浅礁数值过线，V09 短窗相对恶化待查。关闭 OA01 仍有新着色公式。建议保留 ON，先申请补正回退，再按共同瓶颈证据裁决。未实施修复，等待总控 GitHub 外审和 Lance 审批。
+
+[独立报告](evidence/ocean-art-01-qa/REVIEW.md) · [诊断](evidence/ocean-art-01-qa/diagnosis.md) · [提案](evidence/ocean-art-01-qa/proposal.md) · [接力](TE-OCEAN-ART-01_RESUME.md)
+
+下方开发自述及历次结论仅供追溯。
+
+---
+
 # TE-OCEAN-ART-01 · 海面与水下仰视光学品质生产 L2 开发交接
 
 **DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**
