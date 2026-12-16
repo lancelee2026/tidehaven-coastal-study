@@ -1,0 +1,751 @@
+{
+  "task": "TE-OCEAN-ART-01-R01-HOLD-INDEPENDENT-QA",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "shoreLoopGate": "FAIL",
+  "triageConclusion": {
+    "downReachedFalseCause": "DIAGNOSTIC_ROUTE_DEPTH_MISMATCH: After 5.0s W walk from settled beach position (4.839, 2.956), player reaches x~21.1, z~2.96 where seabed CoastalTerrainCollider sits at y=-0.915/-0.911m (water depth ~0.92m). Hardcoded dive target y=-1.35m lies ~0.44-0.46m below solid terrain; player correctly enters SUBMERGED (mode=2) and rests on seabed without clipping.",
+    "backReachedFalseCause": "DIAGNOSTIC_ROUTE_TARGET_INSIDE_STATIC_ROCK: Hardcoded shore target (4.5, 2.2) is occupied vertically (y=1.956m) by SeaArtA02 static berm rock /root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1. During 0.65s initial settle, physics pushes player 0.8287m away to (4.839, 0.543, 2.956) (already >0.65m). On return, player cleanly transitions SURFACE_SWIM->LAND and stops against the rock east face (normal [0.913, 0, -0.408]) at (5.415, 0.388, 2.003), dist=0.936m > 0.65m.",
+    "onOffParity": "Identical failure mode and colliders in both OA01 ON (0.9362m, bed -0.915m) and OA01 OFF (0.9359m, bed -0.911m). Not an OA01/R01 shader or water-mode/collision regression; SHORE_LOOP remains FAIL under unmodified original route criteria."
+  },
+  "runs": {
+    "shore-on": {
+      "supervisor": {
+        "gamePid": 78286,
+        "gameBirth": "Thu Dec 17 01:57:43 2026",
+        "gameExit": 1,
+        "loggerPid": 78288,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "manifestErrors": [],
+      "oa01Enabled": true,
+      "oaWeight": 1.0,
+      "s2bWeight": 1.0,
+      "checks": {
+        "dryStart": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreLoop": false
+      },
+      "shoreLoopDiag": {
+        "backReached": false,
+        "downReached": false,
+        "finalDistXZ": 0.9362,
+        "finalFeet": [
+          5.415,
+          0.388,
+          2.003
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "targetXZ": [
+          4.5,
+          2.2
+        ]
+      },
+      "stages": {
+        "afterDescend": {
+          "bedY": -0.915,
+          "downReached": false,
+          "elapsedMs": 14183,
+          "eye": [
+            21.519,
+            -0.254,
+            2.957
+          ],
+          "feet": [
+            21.519,
+            -0.914,
+            2.957
+          ],
+          "mode": 2,
+          "onFloor": false,
+          "shortfallToTargetY": 0.436
+        },
+        "afterReturn": {
+          "backReached": false,
+          "elapsedMs": 15085,
+          "eye": [
+            5.415,
+            1.988,
+            2.003
+          ],
+          "feet": [
+            5.415,
+            0.388,
+            2.003
+          ],
+          "finalDistXZ": 0.9362,
+          "mode": 0,
+          "onFloor": true,
+          "onWall": true,
+          "radiusM": 0.65,
+          "targetXZ": [
+            4.5,
+            2.2
+          ]
+        },
+        "afterRise": {
+          "blend": 0.0,
+          "eye": [
+            21.519,
+            0.372,
+            2.957
+          ],
+          "feet": [
+            21.519,
+            -0.288,
+            2.957
+          ],
+          "mode": 1
+        },
+        "afterSettle": {
+          "bedAtSettledXZ": 0.313,
+          "displacementFromTargetXZ": 0.8287,
+          "eye": [
+            4.839,
+            2.143,
+            2.956
+          ],
+          "feet": [
+            4.839,
+            0.543,
+            2.956
+          ],
+          "mode": 0
+        },
+        "afterWalkIntoSea": {
+          "bedY": -0.89,
+          "diveTargetBelowBedM": 0.46,
+          "diveTargetY": -1.35,
+          "eye": [
+            21.117,
+            0.293,
+            2.957
+          ],
+          "feet": [
+            21.117,
+            -0.367,
+            2.957
+          ],
+          "mode": 1,
+          "waterDepthM": 0.924,
+          "waterlineY": 0.034
+        },
+        "placedImmediate": {
+          "bedAt4_5_2_2": 0.557,
+          "placedEye": [
+            4.5,
+            2.277,
+            2.2
+          ],
+          "placedFeet": [
+            4.5,
+            0.677,
+            2.2
+          ],
+          "waterlineY": 0.034
+        }
+      },
+      "rayProbes": {
+        "returnChestToTarget": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "A02RockCollider_berm_anchor_n1",
+          "colliderPath": "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1",
+          "hit": true,
+          "normal": [
+            0.913,
+            0.0,
+            -0.408
+          ],
+          "position": [
+            5.174,
+            1.483,
+            2.055
+          ]
+        },
+        "returnKneeToTarget": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "@StaticBody3D@214",
+          "colliderPath": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+          "hit": true,
+          "normal": [
+            0.768,
+            0.588,
+            0.254
+          ],
+          "position": [
+            4.561,
+            1.096,
+            2.187
+          ]
+        },
+        "verticalAboveTarget4_5_2_2": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "A02RockCollider_berm_anchor_n1",
+          "colliderPath": "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1",
+          "hit": true,
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "position": [
+            4.5,
+            1.956,
+            2.2
+          ]
+        },
+        "verticalBelowDivePos": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "CoastalTerrainCollider",
+          "colliderPath": "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider",
+          "hit": true,
+          "normal": [
+            0.06,
+            0.997,
+            0.04
+          ],
+          "position": [
+            21.519,
+            -0.915,
+            2.957
+          ]
+        }
+      },
+      "phaseCollisionSummary": {
+        "descend_to_neg1_35": {
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 833,
+            "firstPoint": [
+              21.505,
+              -0.913,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        },
+        "return_to_shore": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 59,
+            "firstPoint": [
+              5.393,
+              0.324,
+              2.104
+            ],
+            "firstNormal": [
+              0.374,
+              0.91,
+              0.177
+            ]
+          },
+          "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1": {
+            "count": 538,
+            "firstPoint": [
+              5.289,
+              1.705,
+              2.313
+            ],
+            "firstNormal": [
+              0.913,
+              0.0,
+              -0.408
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 435,
+            "firstPoint": [
+              13.777,
+              -0.432,
+              2.525
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.042
+            ]
+          }
+        },
+        "rise_to_surface": {
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 2,
+            "firstPoint": [
+              21.505,
+              -0.913,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        },
+        "spawn_settle": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 38,
+            "firstPoint": [
+              4.693,
+              0.608,
+              2.88
+            ],
+            "firstNormal": [
+              0.604,
+              0.73,
+              0.319
+            ]
+          },
+          "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1": {
+            "count": 2,
+            "firstPoint": [
+              4.74,
+              1.956,
+              2.737
+            ],
+            "firstNormal": [
+              0.408,
+              0.0,
+              0.913
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor": {
+            "count": 1,
+            "firstPoint": [
+              -5.03,
+              2.68,
+              -0.92
+            ],
+            "firstNormal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "walk_into_sea": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 1,
+            "firstPoint": [
+              4.693,
+              0.608,
+              2.88
+            ],
+            "firstNormal": [
+              0.604,
+              0.73,
+              0.319
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 20,
+            "firstPoint": [
+              11.646,
+              -0.322,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        }
+      }
+    },
+    "shore-off": {
+      "supervisor": {
+        "gamePid": 78414,
+        "gameBirth": "Thu Dec 17 01:59:00 2026",
+        "gameExit": 1,
+        "loggerPid": 78416,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "manifestErrors": [],
+      "oa01Enabled": false,
+      "oaWeight": 0.0,
+      "s2bWeight": 1.0,
+      "checks": {
+        "dryStart": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreLoop": false
+      },
+      "shoreLoopDiag": {
+        "backReached": false,
+        "downReached": false,
+        "finalDistXZ": 0.9359,
+        "finalFeet": [
+          5.415,
+          0.389,
+          2.002
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "targetXZ": [
+          4.5,
+          2.2
+        ]
+      },
+      "stages": {
+        "afterDescend": {
+          "bedY": -0.911,
+          "downReached": false,
+          "elapsedMs": 14172,
+          "eye": [
+            21.462,
+            -0.25,
+            2.957
+          ],
+          "feet": [
+            21.462,
+            -0.91,
+            2.957
+          ],
+          "mode": 2,
+          "onFloor": false,
+          "shortfallToTargetY": 0.44
+        },
+        "afterReturn": {
+          "backReached": false,
+          "elapsedMs": 15127,
+          "eye": [
+            5.415,
+            1.989,
+            2.002
+          ],
+          "feet": [
+            5.415,
+            0.389,
+            2.002
+          ],
+          "finalDistXZ": 0.9359,
+          "mode": 0,
+          "onFloor": true,
+          "onWall": true,
+          "radiusM": 0.65,
+          "targetXZ": [
+            4.5,
+            2.2
+          ]
+        },
+        "afterRise": {
+          "blend": 0.0,
+          "eye": [
+            21.462,
+            0.367,
+            2.957
+          ],
+          "feet": [
+            21.462,
+            -0.293,
+            2.957
+          ],
+          "mode": 1
+        },
+        "afterSettle": {
+          "bedAtSettledXZ": 0.313,
+          "displacementFromTargetXZ": 0.8287,
+          "eye": [
+            4.839,
+            2.143,
+            2.956
+          ],
+          "feet": [
+            4.839,
+            0.543,
+            2.956
+          ],
+          "mode": 0
+        },
+        "afterWalkIntoSea": {
+          "bedY": -0.887,
+          "diveTargetBelowBedM": 0.463,
+          "diveTargetY": -1.35,
+          "eye": [
+            21.058,
+            0.281,
+            2.957
+          ],
+          "feet": [
+            21.058,
+            -0.379,
+            2.957
+          ],
+          "mode": 1,
+          "waterDepthM": 0.921,
+          "waterlineY": 0.034
+        },
+        "placedImmediate": {
+          "bedAt4_5_2_2": 0.557,
+          "placedEye": [
+            4.5,
+            2.277,
+            2.2
+          ],
+          "placedFeet": [
+            4.5,
+            0.677,
+            2.2
+          ],
+          "waterlineY": 0.034
+        }
+      },
+      "rayProbes": {
+        "returnChestToTarget": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "A02RockCollider_berm_anchor_n1",
+          "colliderPath": "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1",
+          "hit": true,
+          "normal": [
+            0.913,
+            0.0,
+            -0.408
+          ],
+          "position": [
+            5.174,
+            1.483,
+            2.054
+          ]
+        },
+        "returnKneeToTarget": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "@StaticBody3D@214",
+          "colliderPath": "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214",
+          "hit": true,
+          "normal": [
+            0.768,
+            0.588,
+            0.254
+          ],
+          "position": [
+            4.561,
+            1.096,
+            2.187
+          ]
+        },
+        "verticalAboveTarget4_5_2_2": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "A02RockCollider_berm_anchor_n1",
+          "colliderPath": "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1",
+          "hit": true,
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "position": [
+            4.5,
+            1.956,
+            2.2
+          ]
+        },
+        "verticalBelowDivePos": {
+          "colliderClass": "StaticBody3D",
+          "colliderName": "CoastalTerrainCollider",
+          "colliderPath": "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider",
+          "hit": true,
+          "normal": [
+            0.06,
+            0.997,
+            0.04
+          ],
+          "position": [
+            21.462,
+            -0.911,
+            2.957
+          ]
+        }
+      },
+      "phaseCollisionSummary": {
+        "descend_to_neg1_35": {
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 832,
+            "firstPoint": [
+              21.448,
+              -0.91,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        },
+        "return_to_shore": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 60,
+            "firstPoint": [
+              5.394,
+              0.324,
+              2.105
+            ],
+            "firstNormal": [
+              0.374,
+              0.91,
+              0.177
+            ]
+          },
+          "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1": {
+            "count": 538,
+            "firstPoint": [
+              5.289,
+              1.705,
+              2.313
+            ],
+            "firstNormal": [
+              0.913,
+              0.0,
+              -0.408
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 432,
+            "firstPoint": [
+              13.632,
+              -0.423,
+              2.52
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.042
+            ]
+          }
+        },
+        "rise_to_surface": {
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 2,
+            "firstPoint": [
+              21.448,
+              -0.91,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        },
+        "spawn_settle": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 39,
+            "firstPoint": [
+              4.693,
+              0.608,
+              2.88
+            ],
+            "firstNormal": [
+              0.604,
+              0.73,
+              0.319
+            ]
+          },
+          "/root/Main/WorldLoader/SeaArtA02/A02PrivateCoastEntities/A02RockCollider_berm_anchor_n1": {
+            "count": 2,
+            "firstPoint": [
+              4.74,
+              1.956,
+              2.737
+            ],
+            "firstNormal": [
+              0.408,
+              0.0,
+              0.913
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CottageInteriorFloor": {
+            "count": 1,
+            "firstPoint": [
+              -5.03,
+              2.68,
+              -0.92
+            ],
+            "firstNormal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "walk_into_sea": {
+          "/root/Main/WorldLoader/CoastalTown/coast_walk/GradedVerge/@StaticBody3D@214": {
+            "count": 1,
+            "firstPoint": [
+              4.693,
+              0.608,
+              2.88
+            ],
+            "firstNormal": [
+              0.604,
+              0.73,
+              0.319
+            ]
+          },
+          "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider": {
+            "count": 22,
+            "firstPoint": [
+              11.635,
+              -0.321,
+              2.947
+            ],
+            "firstNormal": [
+              0.06,
+              0.997,
+              0.04
+            ]
+          }
+        }
+      }
+    }
+  },
+  "g34cOffCleanProbe": {
+    "supervisor": {
+      "gamePid": 78162,
+      "gameBirth": "Thu Dec 17 01:55:34 2026",
+      "gameExit": 2,
+      "loggerPid": 78164,
+      "loggerExit": 0,
+      "stop": null
+    },
+    "manifestErrors": [
+      "G34C_CANDIDATE_MISMATCH"
+    ],
+    "hasConflictingG34cFlags": false,
+    "g34cFlagOn": false,
+    "g34cFlagOff": true,
+    "g34cEnabled": false,
+    "g34cGear": false,
+    "g34cCatalog": false,
+    "oceanS2bEnabled": true,
+    "oceanArt01Enabled": false,
+    "lifeArt02Enabled": false,
+    "lifeArt03Enabled": false,
+    "s2bWeight": 1.0,
+    "waveWeight": 1.0,
+    "oaWeight": 0.0,
+    "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+    "exit2RootCause": "Zero conflicting CLI flags; gameExit=2 came strictly from inherited tools/godot/g34c/independent_performance.gd:5 checking `_arg('--g34c-case','outer') != 'outer-off'` while probe passed `--g34c-case off` (and o0_audit.gd:28 does not strip G34C_CANDIDATE_MISMATCH). Live cascade bindings verified; 0 retries per 1-probe budget cap."
+  },
+  "realSaveProtection": {
+    "pathsChecked": 19,
+    "presentCount": 1,
+    "absentCount": 18,
+    "allIdenticalBeforeAfter": true,
+    "beforeAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "afterAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "matchesR01BeforeAfterAggregate": true,
+    "privacyNote": "Save contents and per-file hashes omitted from public snapshot."
+  },
+  "inheritedProtectionNotRerun": {
+    "v06WaterlineCrossings": "Inherited PASS_SCOPED from R01 protect-on on 26b08b63 (3/3 cycles).",
+    "v08BoatLifecycle": "Inherited PASS_SCOPED from R01 protect-on on 26b08b63 (13.86m sail, dryHullActive=true, reboardedSameHull=true).",
+    "fftPauseResume": "Inherited PASS_SCOPED from R01 protect-on on 26b08b63 (away delta=0, sea resume delta=62)."
+  }
+}

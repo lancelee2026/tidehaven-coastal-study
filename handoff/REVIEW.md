@@ -1,3 +1,15 @@
+# TE-OCEAN-ART-01-R01 · HOLD 状态独立定向 QA（L2）· 2026-12-17
+
+**ROLLBACK_EQUIVALENCE=PASS_SCOPED · SURFACE_PERFORMANCE_GATE=FAIL · SHORE_LOOP=FAIL · V06_V08_PROTECTION=PASS_SCOPED · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_LEVEL=L2 · QA_STATUS=FAIL（原 OA01 FAIL 保留）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+零生产改动复验锁定源码 `26b08b63a9db1f0c3e27241d77d334912c94aa9d`（首次公开开发快照 `e511ba49`，本地开发 HEAD `71edf1ca`；干净独立 Antigravity Neon 会话，已披露模型独立性边界，0 次重试，4 组 QA 运行全 `loggerExit=0`）。直接解析原始 GLSL 源码完成 22 组端点核验（`R01 OFF == 8848c1f2`、`R01 ON == 11f9ac06`，误差 `0.0`）并查验全片元其余分支与 7 张三联图；无冲突 flag 的 G34-C OFF 短探针实证级联绑定正确，并定位 `gameExit=2` 为继承守卫 `g34c/independent_performance.gd:5` 仅认 `outer-off`（`G34C_OFF_PROBE_EXIT=PARTIAL`）。
+
+继承三方 45 s 正式海面性能全 **FAIL**（A `23.300` / B `25.061` / C `25.258 ms > 23.012 ms`）。单进程 V01 固定机位 A/B/A 12.2 s 短诊断（100% `nominal + AC_FULL`、289 块、4045 节点）干净复现并反转合并着色器 OFF 相对历史着色器的 **`+2.0 ms` 均值 / `+2.3 ms` P95** 开销（A1 `56.441 FPS / P95 18.618 ms` → B `50.695 / 20.946 ms` → A2 `56.407 / 18.585 ms`，GPU 分通道仍 `UNKNOWN`，不解除 HOLD）。ON/OFF 配对返岸分诊实证两项失败均为既有诊断路线与世界实体不匹配（5 s 入水点海床 `CoastalTerrainCollider` 位于 `-0.915/-0.911 m` 高于 `-1.35 m`；目标 `(4.5, 2.2)` 落入 `A02RockCollider_berm_anchor_n1` 内部导致停于 `0.936 m > 0.65 m`），非 OA01/R01 回归，`SHORE_LOOP` 按原判据维持 `FAIL`。19 项真实存档 100% 未变。建议在审批后并行评估着色器路径拆分与已证公共瓶颈治理。立即停止，等待研发总控实际外审与 Lance 审批。
+
+[独立报告](evidence/ocean-art-01-r01-qa/report.md) · [门禁](evidence/ocean-art-01-r01-qa/gates.json) · [GLSL 核查](evidence/ocean-art-01-r01-qa/glsl-equivalence.json) · [A/B/A 归因](evidence/ocean-art-01-r01-qa/aba-attribution.json) · [返岸分诊](evidence/ocean-art-01-r01-qa/shore-triage.json) · [索引](evidence/ocean-art-01-r01-qa/index.json)
+
+---
+
 # TE-OCEAN-ART-01-R01 · 回退契约定向补正 L2 开发交接 · 2026-12-17
 
 **ROLLBACK_EQUIVALENCE=PASS_SCOPED · SURFACE_PERFORMANCE_GATE=FAIL · SHORE_LOOP=FAIL · V06_V08_PROTECTION=PASS_SCOPED · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_STATUS=NOT_RUN（原 OA01 FAIL 保留）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

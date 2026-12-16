@@ -1,0 +1,492 @@
+{
+  "task": "TE-OCEAN-ART-01-R01-HOLD-INDEPENDENT-QA",
+  "classification": "SINGLE_PROCESS_FIXED_VANTAGE_SHORT_DIAGNOSTIC_ATTRIBUTION",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "vantage": {
+    "eye": [
+      24.0,
+      0.55,
+      4.0
+    ],
+    "id": "V01_surface_day",
+    "lookTarget": [
+      58.0,
+      0.2,
+      -6.0
+    ],
+    "weather": "day"
+  },
+  "supervisor": {
+    "gamePid": 78533,
+    "gameBirth": "Thu Dec 17 02:01:31 2026",
+    "gameExit": 0,
+    "loggerPid": 78535,
+    "loggerExit": 0,
+    "stop": null
+  },
+  "manifestErrors": [],
+  "checks": {
+    "allBindingsVerified": true,
+    "allWindowsRecorded": true,
+    "entryCamera": true,
+    "focusAndCameraStable": true,
+    "nominalEntry": true
+  },
+  "segments": [
+    {
+      "label": "aba_A1_hist",
+      "mode": "hist",
+      "n": 692,
+      "seconds": 12.260666,
+      "wallSeconds": 12.27328,
+      "fps": 56.44065,
+      "meanMs": 17.71773,
+      "quantiles": {
+        "floor": {
+          "50": 17.665,
+          "95": 18.618,
+          "99": 19.587
+        },
+        "nr": {
+          "50": 17.663,
+          "95": 18.618,
+          "99": 19.587
+        }
+      },
+      "maxMs": 21.428,
+      "over23_012Count": 0,
+      "over33_333Count": 0,
+      "warmupIsolated": {
+        "first10FramesMs": [
+          18.309,
+          17.058,
+          17.927,
+          17.052,
+          17.448,
+          17.07,
+          17.51,
+          17.177,
+          17.887,
+          16.869
+        ],
+        "frameCount": 170,
+        "maxMs": 18.889,
+        "targetSec": 3.0
+      },
+      "binding": {
+        "assignUs": 23739,
+        "hasOa01Uniform": false,
+        "mode": "hist",
+        "oa01OpticsWeight": null,
+        "reboundParamCount": 34,
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "",
+        "shaderSha256": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+        "shaderUniformCount": 34,
+        "texturesBound": true,
+        "verified": true
+      },
+      "fftDelta": 692,
+      "surfaceClockBeforeAfter": [
+        7.257,
+        19.53
+      ],
+      "chunksBeforeAfter": {
+        "active": [
+          289,
+          289
+        ],
+        "visible": [
+          289,
+          289
+        ],
+        "loads": [
+          289,
+          289
+        ],
+        "releases": [
+          0,
+          0
+        ]
+      },
+      "countersBeforeAfter": {
+        "drawCalls": [
+          487,
+          462
+        ],
+        "triangles": [
+          1362518,
+          1359917
+        ],
+        "nodeCount": [
+          4045,
+          4045
+        ],
+        "resourceCount": [
+          2260,
+          2260
+        ],
+        "vramMiB": [
+          2955.9375,
+          2955.9375
+        ]
+      },
+      "catBeforeAfter": [
+        "sit",
+        "sleep"
+      ],
+      "cpuRenderMs": {
+        "n": 693,
+        "p50": 0.867,
+        "p95": 1.206,
+        "max": 2.115
+      },
+      "gpuRenderPassTiming": "UNKNOWN (Godot 4.7.2 Metal viewport_get_measured_render_time_gpu returned 0.0 for all frames)",
+      "gpuNonzeroSamples": 0,
+      "hostSamplesInWindow": [
+        {
+          "offsetSec": 4.801,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 5.671,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 42.8,
+          "godotRssMiB": 1014.6
+        },
+        {
+          "offsetSec": 9.809,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 5.671,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 45.5,
+          "godotRssMiB": 1013.2
+        }
+      ]
+    },
+    {
+      "label": "aba_B_r01_off",
+      "mode": "r01_off",
+      "n": 624,
+      "seconds": 12.308883,
+      "wallSeconds": 12.32048,
+      "fps": 50.6951,
+      "meanMs": 19.72577,
+      "quantiles": {
+        "floor": {
+          "50": 19.637,
+          "95": 20.946,
+          "99": 22.074
+        },
+        "nr": {
+          "50": 19.634,
+          "95": 20.946,
+          "99": 22.074
+        }
+      },
+      "maxMs": 23.119,
+      "over23_012Count": 2,
+      "over33_333Count": 0,
+      "warmupIsolated": {
+        "first10FramesMs": [
+          19.167,
+          19.498,
+          19.608,
+          19.414,
+          18.759,
+          19.979,
+          18.621,
+          19.665,
+          19.689,
+          18.856
+        ],
+        "frameCount": 154,
+        "maxMs": 26.063,
+        "targetSec": 3.0
+      },
+      "binding": {
+        "assignUs": 49,
+        "hasOa01Uniform": true,
+        "mode": "r01_off",
+        "oa01OpticsWeight": 0.0,
+        "reboundParamCount": 34,
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+        "shaderSha256": "4f4a35b4630d2b5df46cc2fc76a5f59b8bf958de62c0a75deec84f7a848beb35",
+        "shaderUniformCount": 35,
+        "texturesBound": true,
+        "verified": true
+      },
+      "fftDelta": 625,
+      "surfaceClockBeforeAfter": [
+        22.542,
+        34.872
+      ],
+      "chunksBeforeAfter": {
+        "active": [
+          289,
+          289
+        ],
+        "visible": [
+          289,
+          289
+        ],
+        "loads": [
+          289,
+          289
+        ],
+        "releases": [
+          0,
+          0
+        ]
+      },
+      "countersBeforeAfter": {
+        "drawCalls": [
+          462,
+          456
+        ],
+        "triangles": [
+          1359951,
+          1360320
+        ],
+        "nodeCount": [
+          4045,
+          4045
+        ],
+        "resourceCount": [
+          2260,
+          2260
+        ],
+        "vramMiB": [
+          2955.9375,
+          2955.9375
+        ]
+      },
+      "catBeforeAfter": [
+        "sleep",
+        "sleep"
+      ],
+      "cpuRenderMs": {
+        "n": 625,
+        "p50": 0.896,
+        "p95": 1.507,
+        "max": 1.795
+      },
+      "gpuRenderPassTiming": "UNKNOWN (Godot 4.7.2 Metal viewport_get_measured_render_time_gpu returned 0.0 for all frames)",
+      "gpuNonzeroSamples": 0,
+      "hostSamplesInWindow": [
+        {
+          "offsetSec": 4.52,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 5.671,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 41.4,
+          "godotRssMiB": 989.5
+        },
+        {
+          "offsetSec": 9.525,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 5.671,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 42.9,
+          "godotRssMiB": 989.5
+        }
+      ]
+    },
+    {
+      "label": "aba_A2_hist",
+      "mode": "hist",
+      "n": 698,
+      "seconds": 12.374313,
+      "wallSeconds": 12.38544,
+      "fps": 56.40717,
+      "meanMs": 17.72824,
+      "quantiles": {
+        "floor": {
+          "50": 17.696,
+          "95": 18.585,
+          "99": 20.0
+        },
+        "nr": {
+          "50": 17.692,
+          "95": 18.585,
+          "99": 20.0
+        }
+      },
+      "maxMs": 20.593,
+      "over23_012Count": 0,
+      "over33_333Count": 0,
+      "warmupIsolated": {
+        "first10FramesMs": [
+          16.98,
+          17.839,
+          17.873,
+          17.57,
+          17.286,
+          17.838,
+          16.872,
+          17.482,
+          19.729,
+          18.762
+        ],
+        "frameCount": 169,
+        "maxMs": 20.457,
+        "targetSec": 3.0
+      },
+      "binding": {
+        "assignUs": 68,
+        "hasOa01Uniform": false,
+        "mode": "hist",
+        "oa01OpticsWeight": null,
+        "reboundParamCount": 34,
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "",
+        "shaderSha256": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+        "shaderUniformCount": 34,
+        "texturesBound": true,
+        "verified": true
+      },
+      "fftDelta": 699,
+      "surfaceClockBeforeAfter": [
+        37.881,
+        50.323
+      ],
+      "chunksBeforeAfter": {
+        "active": [
+          289,
+          289
+        ],
+        "visible": [
+          289,
+          289
+        ],
+        "loads": [
+          289,
+          289
+        ],
+        "releases": [
+          0,
+          0
+        ]
+      },
+      "countersBeforeAfter": {
+        "drawCalls": [
+          451,
+          502
+        ],
+        "triangles": [
+          1364138,
+          1401048
+        ],
+        "nodeCount": [
+          4045,
+          4045
+        ],
+        "resourceCount": [
+          2260,
+          2260
+        ],
+        "vramMiB": [
+          2955.9375,
+          2955.9375
+        ]
+      },
+      "catBeforeAfter": [
+        "sleep",
+        "sleep"
+      ],
+      "cpuRenderMs": {
+        "n": 699,
+        "p50": 0.868,
+        "p95": 1.383,
+        "max": 1.772
+      },
+      "gpuRenderPassTiming": "UNKNOWN (Godot 4.7.2 Metal viewport_get_measured_render_time_gpu returned 0.0 for all frames)",
+      "gpuNonzeroSamples": 0,
+      "hostSamplesInWindow": [
+        {
+          "offsetSec": 4.195,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 23.641,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 45.8,
+          "godotRssMiB": 942.8
+        },
+        {
+          "offsetSec": 9.201,
+          "thermalState": "nominal",
+          "powerMode": "AC_FULL",
+          "systemLoadApiW": 23.641,
+          "deviceGpuBusy": {
+            "devicePct": 99,
+            "rendererPct": 99,
+            "tilerPct": 99
+          },
+          "godotCpuPct": 45.1,
+          "godotRssMiB": 943.0
+        }
+      ]
+    }
+  ],
+  "deltas": {
+    "B_minus_A1": {
+      "fps": -5.7456,
+      "meanMs": 2.008,
+      "p50NrMs": 1.971,
+      "p95NrMs": 2.328,
+      "p99NrMs": 2.487
+    },
+    "A2_minus_B": {
+      "fps": 5.7121,
+      "meanMs": -1.9975,
+      "p50NrMs": -1.942,
+      "p95NrMs": -2.361,
+      "p99NrMs": -2.074
+    },
+    "A2_minus_A1_drift": {
+      "fps": -0.0335,
+      "meanMs": 0.0105,
+      "p95NrMs": -0.033
+    },
+    "B_minus_A_mean": {
+      "fps": -5.7288,
+      "meanMs": 2.0028,
+      "p95NrMs": 2.345
+    }
+  },
+  "caveats": [
+    "Short fixed-vantage A/B/A diagnostic ONLY; does NOT replace 45s formal moving surface windows and does NOT lift SURFACE_PERFORMANCE_GATE=FAIL or ENGINEERING_GATE=HOLD.",
+    "Confirms the ~+2.0 ms mean / +2.3 ms P95 runtime cost of the compiled combined shader (26b08b63, oa01_w=0.0) vs standalone historical 8848c1f2 is cleanly reproducible and reversible within 0.033 ms P95 inside one process under identical visible set, chunks (289), nodes (4045), VRAM (2955.9 MiB), and nominal AC_FULL state.",
+    "Does NOT prove a specific Metal hardware micro-bottleneck because Godot 4.7.2 Metal GPU per-pass timer returns 0.0 (UNKNOWN) and no Metal ISA/occupancy profiler was installed.",
+    "Host SMC power readout stayed cached at 5.671 W through A1/B and refreshed to 23.641 W during A2 warmup; wattage delta across short windows is NOT used for attribution."
+  ]
+}

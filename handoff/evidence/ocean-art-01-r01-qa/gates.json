@@ -1,0 +1,50 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "date": "2026-12-17",
+  "independenceDisclosure": {
+    "sessionType": "Clean independent Antigravity Gemini 4 Neon (High) session with zero prior development context; no Astra High or extra high-reasoning subagents invoked.",
+    "modelIndependenceBoundary": "Codex Medium window was not used; same-vendor model family boundary explicitly disclosed per Section 1.",
+    "productionCodeDiffLines": 0,
+    "retriesUsed": 0
+  },
+  "anchors": {
+    "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+    "r01FirstPublicDevSnapshot": "e511ba49f6cc4c8d7ce8ab1e62de42f486aa7fbc",
+    "parentPublicSnapshot": "2280303277ab9939915e20ce63b50418ee947ebd",
+    "devLocalHead": "71edf1caf6203631daafca365a1f0e81bf6418e1",
+    "priorOa01ProdSha": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+    "historicalPreOa01PublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+    "historicalLocalMetadataBaseline": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf"
+  },
+  "gates": {
+    "ROLLBACK_EQUIVALENCE": "PASS_SCOPED",
+    "G34C_OFF_PROBE_EXIT": "PARTIAL",
+    "SURFACE_PERFORMANCE_GATE": "FAIL",
+    "ABA_SHORT_ATTRIBUTION": "PASS_SCOPED_DIAGNOSTIC_ONLY",
+    "V06_V08_PROTECTION": "PASS_SCOPED",
+    "SHORE_LOOP": "FAIL",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+    "SUPERVISION_EXIT_STATUS": "PASS_QA_RUNS_LOGGER_ZERO",
+    "WORKSPACE_GATE": "PASS",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "FAIL",
+    "PRIOR_OA01_QA_STATUS": "FAIL",
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN"
+  },
+  "retainedDebtAndBlockers": [
+    "PRIOR_OA01_QA_STATUS=FAIL (retained verbatim)",
+    "SURFACE_PERFORMANCE_GATE=FAIL (A 23.300 / B 25.061 / C 25.258 ms > 23.012 ms; Leg-5 >100ms turn spike in all three)",
+    "SHORE_LOOP=FAIL under unmodified (4.5,2.2)<=0.65m & -1.35m criteria (triaged to diagnostic route vs A02RockCollider_berm_anchor_n1 & -0.91m seabed)",
+    "RENDER-JITTER-01 (P0, OPEN)",
+    "ENG-12 (Texture RID / ObjectDB exit warnings, OPEN)",
+    "OP-25 / PERF-THERMAL-01 (GPU pass timing UNKNOWN, long-term thermal/release equivalence OPEN)",
+    "SEA-01-LIFECYCLE-EQUIV (OPEN)",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE (P0 commercial release blocker, OPEN)",
+    "REEF-OPTICS / OUT-05 / OP-11 / OP-14 / OP-16 / OP-17 (OPEN)"
+  ],
+  "authorizedNextStage": false
+}

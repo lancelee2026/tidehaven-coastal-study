@@ -1,0 +1,800 @@
+{
+  "method": "DIRECT_GLSL_SOURCE_EXTRACTION_AND_EVALUATION",
+  "shaderSha256": {
+    "8848c1f2": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+    "11f9ac06": "f07bd59304176f2b5613dde817bdf57c729a0005f610719c39b3b94c5d990307",
+    "26b08b63": "4f4a35b4630d2b5df46cc2fc76a5f59b8bf958de62c0a75deec84f7a848beb35"
+  },
+  "vertexBlockSha256": {
+    "8848c1f2": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+    "11f9ac06": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+    "26b08b63": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22"
+  },
+  "vertexIdenticalAcrossAllThree": true,
+  "uniformAudit": {
+    "histTotalUniformDecls": 36,
+    "histBuiltInHintSamplers": [
+      "depth_tex",
+      "screen_tex"
+    ],
+    "histUserBindableUniforms": 34,
+    "r01TotalUniformDecls": 37,
+    "addedUniforms": [
+      "oa01_optics_weight"
+    ],
+    "removedUniforms": []
+  },
+  "summary": {
+    "totalCases": 22,
+    "reusedDevInputCases": 12,
+    "qaIndependentCases": 10,
+    "pre11f9OffMaxAbsErrVsHist": 0.02812183,
+    "r01OffMaxAbsErrVsHist": 0.0,
+    "r01OnMaxAbsErrVs11f9ac06": 0.0,
+    "s2bOffWithOa01FlagMaxAbsErr": 0.0,
+    "newCounterexampleFound": false,
+    "mathematicalVsGpuCaveat": "Exact IEEE-754 algebraic equivalence is confirmed directly from the extracted GLSL source at oa01_w=0 (vs 8848c1f2) and oa01_w=1 (vs 11f9ac06). This does NOT imply compiled GPU bitwise identity or runtime performance equivalence: 26b08b63 still compiles all OA01 branches into the same Metal fragment shader and executes unconditional footprint derivatives/roughness (dFdx/dFdy, oa01_c1_aa, oa01_cap_aa, oa01_graz_rough, oa01_rough) and inline mix(..., oa01_w) instructions even at oa01_w=0."
+  },
+  "branchAudit": {
+    "unconditionalOa01OpsAtW0": [
+      {
+        "line": 391,
+        "code": "vec2 dpx = dFdx(p);"
+      },
+      {
+        "line": 392,
+        "code": "vec2 dpy = dFdy(p);"
+      },
+      {
+        "line": 393,
+        "code": "float fp_minor = min(length(dpx), length(dpy));"
+      },
+      {
+        "line": 394,
+        "code": "float fp_major = max(length(dpx), length(dpy));"
+      },
+      {
+        "line": 395,
+        "code": "float oa01_c1_aa = 1.0 - smoothstep(0.18, 1.15, fp_minor);"
+      },
+      {
+        "line": 396,
+        "code": "float oa01_cap_aa = (1.0 - smoothstep(0.035, 0.24, fp_minor)) * (1.0 - smoothstep(26.0, 96.0, dist));"
+      },
+      {
+        "line": 397,
+        "code": "float oa01_graz_rough = smoothstep(0.25, 2.20, fp_major);"
+      },
+      {
+        "line": 448,
+        "code": "float oa01_rough = clamp(sea_roughness + 0.11 * (1.0 - oa01_c1_aa) + 0.07 * oa01_graz_rough + 0.06 * (1.0 - oa01_cap_aa) + 0.08 * storm, 0.04, 0.42);"
+      }
+    ],
+    "branchChecks": [
+      {
+        "check": "all_non_body_oa01_branches_at_w0_and_w1",
+        "coveredBranches": [
+          "fft_slope cascade-1 rotation (guarded by oa01_w > 0.001)",
+          "slope eff_ripple_slope & oa01_extra_slope & broad_slope mix(1.0, 0.62, oa01_w)",
+          "reflection (oa01_w > 0.999 / oa01_w > 0.001)",
+          "refract_strength & ref_valid dz_jump & final_uv ref_blend (guarded by oa01_w > 0.001)",
+          "refl_mix oa01_fres (guarded by oa01_w > 0.001)",
+          "specular GGX vs legacy lobe (guarded by oa01_w > 0.001)",
+          "far_fog & haze (oa01_w > 0.999 / oa01_w > 0.001 / mix endpoints)",
+          "underwater s2b_under & s2b_snell_cap (oa01_w < 0.999 vs oa01_w > 0.001)",
+          "uw_exposure mix(mix(0.85,0.29,storm), mix(0.92,0.52,storm), oa01_w)",
+          "tir_alpha mix(mix(0.992,0.84,s2b_snell_cap), mix(0.996,0.985,s2b_snell_cap), oa01_w)",
+          "s2b_optics_weight=0 with oa01_optics_weight=1 => oa01_w=0"
+        ],
+        "pass": true
+      }
+    ],
+    "diff11f9To26b0HunkHeaderCount": 14
+  },
+  "cases": [
+    {
+      "case": "qa_counterexample_near_trough_010",
+      "source": "reused_dev_input",
+      "histTrough": 1.042,
+      "pre11f9OffTrough": 1.048,
+      "r01OffTrough": 1.042,
+      "r01OnTrough": 1.048,
+      "histBody": [
+        0.082084,
+        0.385311,
+        0.382859
+      ],
+      "pre11f9OffBody": [
+        0.08018,
+        0.388906,
+        0.382598
+      ],
+      "r01OffBody": [
+        0.082084,
+        0.385311,
+        0.382859
+      ],
+      "r01OnBody": [
+        0.085485,
+        0.4199,
+        0.40783
+      ],
+      "pre11f9OffMaxAbsErr": 0.0035945,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_day_neg_trough_clamp_lo",
+      "source": "reused_dev_input",
+      "histTrough": 0.84,
+      "pre11f9OffTrough": 0.8,
+      "r01OffTrough": 0.84,
+      "r01OnTrough": 0.8,
+      "histBody": [
+        0.034855,
+        0.205326,
+        0.221515
+      ],
+      "pre11f9OffBody": [
+        0.033195,
+        0.195548,
+        0.210967
+      ],
+      "r01OffBody": [
+        0.034855,
+        0.205326,
+        0.221515
+      ],
+      "r01OnBody": [
+        0.032897,
+        0.189898,
+        0.20313
+      ],
+      "pre11f9OffMaxAbsErr": 0.010548347,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_day_pos_crest_clamp_hi",
+      "source": "reused_dev_input",
+      "histTrough": 1.12,
+      "pre11f9OffTrough": 1.15,
+      "r01OffTrough": 1.12,
+      "r01OnTrough": 1.15,
+      "histBody": [
+        0.200536,
+        0.491919,
+        0.450002
+      ],
+      "pre11f9OffBody": [
+        0.202697,
+        0.504282,
+        0.456578
+      ],
+      "r01OffBody": [
+        0.200536,
+        0.491919,
+        0.450002
+      ],
+      "r01OnBody": [
+        0.214349,
+        0.554537,
+        0.500303
+      ],
+      "pre11f9OffMaxAbsErr": 0.012363304,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_rain_night_trough",
+      "source": "reused_dev_input",
+      "histTrough": 0.895,
+      "pre11f9OffTrough": 0.88,
+      "r01OffTrough": 0.895,
+      "r01OnTrough": 0.88,
+      "histBody": [
+        0.005219,
+        0.033073,
+        0.054201
+      ],
+      "pre11f9OffBody": [
+        0.005132,
+        0.032519,
+        0.053293
+      ],
+      "r01OffBody": [
+        0.005219,
+        0.033073,
+        0.054201
+      ],
+      "r01OnBody": [
+        0.004947,
+        0.032056,
+        0.052756
+      ],
+      "pre11f9OffMaxAbsErr": 0.000908396,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_sunlight_edge_inactive",
+      "source": "reused_dev_input",
+      "histTrough": 1.0504,
+      "pre11f9OffTrough": 1.0576,
+      "r01OffTrough": 1.0504,
+      "r01OnTrough": 1.0576,
+      "histBody": [
+        0.127076,
+        0.324243,
+        0.303724
+      ],
+      "pre11f9OffBody": [
+        0.127947,
+        0.326465,
+        0.305806
+      ],
+      "r01OffBody": [
+        0.127076,
+        0.324243,
+        0.303724
+      ],
+      "r01OnBody": [
+        0.134215,
+        0.324963,
+        0.301208
+      ],
+      "pre11f9OffMaxAbsErr": 0.002222532,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_sunlight_edge_active",
+      "source": "reused_dev_input",
+      "histTrough": 1.0504,
+      "pre11f9OffTrough": 1.0576,
+      "r01OffTrough": 1.0504,
+      "r01OnTrough": 1.0576,
+      "histBody": [
+        0.127824,
+        0.33143,
+        0.310623
+      ],
+      "pre11f9OffBody": [
+        0.128522,
+        0.333796,
+        0.312562
+      ],
+      "r01OffBody": [
+        0.127824,
+        0.33143,
+        0.310623
+      ],
+      "r01OnBody": [
+        0.135025,
+        0.335293,
+        0.310727
+      ],
+      "pre11f9OffMaxAbsErr": 0.002366275,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_counterexample_far_rain_base",
+      "source": "reused_dev_input",
+      "histTrough": 1.0,
+      "pre11f9OffTrough": 1.0,
+      "r01OffTrough": 1.0,
+      "r01OnTrough": 1.0,
+      "histBody": [
+        0.003,
+        0.009,
+        0.016
+      ],
+      "pre11f9OffBody": [
+        0.002,
+        0.008,
+        0.015
+      ],
+      "r01OffBody": [
+        0.003,
+        0.009,
+        0.016
+      ],
+      "r01OnBody": [
+        0.002,
+        0.008,
+        0.015
+      ],
+      "pre11f9OffMaxAbsErr": 0.001,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_crest_threshold_0035",
+      "source": "reused_dev_input",
+      "histTrough": 1.016535,
+      "pre11f9OffTrough": 1.018635,
+      "r01OffTrough": 1.016535,
+      "r01OnTrough": 1.018553,
+      "histBody": [
+        0.011649,
+        0.131736,
+        0.198269
+      ],
+      "pre11f9OffBody": [
+        0.011807,
+        0.133388,
+        0.199944
+      ],
+      "r01OffBody": [
+        0.011649,
+        0.131736,
+        0.198269
+      ],
+      "r01OnBody": [
+        0.008279,
+        0.099754,
+        0.169407
+      ],
+      "pre11f9OffMaxAbsErr": 0.001674723,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_high_crest_clamp_hi",
+      "source": "reused_dev_input",
+      "histTrough": 1.14,
+      "pre11f9OffTrough": 1.18,
+      "r01OffTrough": 1.14,
+      "r01OnTrough": 1.18,
+      "histBody": [
+        0.029244,
+        0.338617,
+        0.402171
+      ],
+      "pre11f9OffBody": [
+        0.029644,
+        0.358789,
+        0.419083
+      ],
+      "r01OffBody": [
+        0.029244,
+        0.338617,
+        0.402171
+      ],
+      "r01OnBody": [
+        0.027441,
+        0.35013,
+        0.419078
+      ],
+      "pre11f9OffMaxAbsErr": 0.020171601,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_deep_trough_clamp_lo",
+      "source": "reused_dev_input",
+      "histTrough": 0.763868,
+      "pre11f9OffTrough": 0.723868,
+      "r01OffTrough": 0.763868,
+      "r01OnTrough": 0.718904,
+      "histBody": [
+        0.004583,
+        0.05729,
+        0.110761
+      ],
+      "pre11f9OffBody": [
+        0.004343,
+        0.05429,
+        0.104961
+      ],
+      "r01OffBody": [
+        0.004583,
+        0.05729,
+        0.110761
+      ],
+      "r01OnBody": [
+        0.002157,
+        0.034507,
+        0.082674
+      ],
+      "pre11f9OffMaxAbsErr": 0.0058,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_rain_night_trough",
+      "source": "reused_dev_input",
+      "histTrough": 0.856,
+      "pre11f9OffTrough": 0.838,
+      "r01OffTrough": 0.856,
+      "r01OnTrough": 0.838,
+      "histBody": [
+        0.002568,
+        0.007704,
+        0.013696
+      ],
+      "pre11f9OffBody": [
+        0.001676,
+        0.006704,
+        0.01257
+      ],
+      "r01OffBody": [
+        0.002568,
+        0.007704,
+        0.013696
+      ],
+      "r01OnBody": [
+        0.001676,
+        0.006704,
+        0.01257
+      ],
+      "pre11f9OffMaxAbsErr": 0.001126,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_twilight_storm_05",
+      "source": "reused_dev_input",
+      "histTrough": 1.03138,
+      "pre11f9OffTrough": 1.04218,
+      "r01OffTrough": 1.03138,
+      "r01OnTrough": 1.02525,
+      "histBody": [
+        0.007767,
+        0.076456,
+        0.113715
+      ],
+      "pre11f9OffBody": [
+        0.008295,
+        0.08794,
+        0.124357
+      ],
+      "r01OffBody": [
+        0.007767,
+        0.076456,
+        0.113715
+      ],
+      "r01OnBody": [
+        0.00661,
+        0.073139,
+        0.110796
+      ],
+      "pre11f9OffMaxAbsErr": 0.011484059,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_near_fft_neg_clamp_edge_lo",
+      "source": "qa_independent",
+      "histTrough": 0.84,
+      "pre11f9OffTrough": 0.808,
+      "r01OffTrough": 0.84,
+      "r01OnTrough": 0.808,
+      "histBody": [
+        0.048788,
+        0.224085,
+        0.230515
+      ],
+      "pre11f9OffBody": [
+        0.04693,
+        0.215548,
+        0.221734
+      ],
+      "r01OffBody": [
+        0.048788,
+        0.224085,
+        0.230515
+      ],
+      "r01OnBody": [
+        0.047965,
+        0.210855,
+        0.214845
+      ],
+      "pre11f9OffMaxAbsErr": 0.00878153,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_near_fft_pos_clamp_edge_hi",
+      "source": "qa_independent",
+      "histTrough": 1.12,
+      "pre11f9OffTrough": 1.15,
+      "r01OffTrough": 1.12,
+      "r01OnTrough": 1.15,
+      "histBody": [
+        0.077513,
+        0.418603,
+        0.422384
+      ],
+      "pre11f9OffBody": [
+        0.076379,
+        0.429003,
+        0.42822
+      ],
+      "r01OffBody": [
+        0.077513,
+        0.418603,
+        0.422384
+      ],
+      "r01OnBody": [
+        0.082276,
+        0.478718,
+        0.470389
+      ],
+      "pre11f9OffMaxAbsErr": 0.010399492,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_near_fft_mid_neg",
+      "source": "qa_independent",
+      "histTrough": 0.790888,
+      "pre11f9OffTrough": 0.769888,
+      "r01OffTrough": 0.790888,
+      "r01OnTrough": 0.747302,
+      "histBody": [
+        0.007692,
+        0.087346,
+        0.130178
+      ],
+      "pre11f9OffBody": [
+        0.007488,
+        0.085026,
+        0.126722
+      ],
+      "r01OffBody": [
+        0.007692,
+        0.087346,
+        0.130178
+      ],
+      "r01OnBody": [
+        0.004339,
+        0.066991,
+        0.108881
+      ],
+      "pre11f9OffMaxAbsErr": 0.003456549,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_near_raylen_35_99",
+      "source": "qa_independent",
+      "histTrough": 1.0924,
+      "pre11f9OffTrough": 1.1056,
+      "r01OffTrough": 1.0924,
+      "r01OnTrough": 1.1056,
+      "histBody": [
+        0.021644,
+        0.22978,
+        0.308486
+      ],
+      "pre11f9OffBody": [
+        0.01888,
+        0.233505,
+        0.308427
+      ],
+      "r01OffBody": [
+        0.021644,
+        0.22978,
+        0.308486
+      ],
+      "r01OnBody": [
+        0.018245,
+        0.24457,
+        0.317937
+      ],
+      "pre11f9OffMaxAbsErr": 0.003725131,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_raylen_36_00_exact",
+      "source": "qa_independent",
+      "histTrough": 1.1056,
+      "pre11f9OffTrough": 1.1188,
+      "r01OffTrough": 1.1056,
+      "r01OnTrough": 1.1188,
+      "histBody": [
+        0.02644,
+        0.307253,
+        0.370328
+      ],
+      "pre11f9OffBody": [
+        0.027351,
+        0.332621,
+        0.390418
+      ],
+      "r01OffBody": [
+        0.02644,
+        0.307253,
+        0.370328
+      ],
+      "r01OnBody": [
+        0.025397,
+        0.32632,
+        0.391417
+      ],
+      "pre11f9OffMaxAbsErr": 0.02536768,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_fft_neg_clamp_edge_lo",
+      "source": "qa_independent",
+      "histTrough": 0.78,
+      "pre11f9OffTrough": 0.7462,
+      "r01OffTrough": 0.78,
+      "r01OnTrough": 0.7462,
+      "histBody": [
+        0.005177,
+        0.06347,
+        0.117656
+      ],
+      "pre11f9OffBody": [
+        0.00459,
+        0.05709,
+        0.10923
+      ],
+      "r01OffBody": [
+        0.005177,
+        0.06347,
+        0.117656
+      ],
+      "r01OnBody": [
+        0.002342,
+        0.03682,
+        0.086844
+      ],
+      "pre11f9OffMaxAbsErr": 0.00842614,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_fft_pos_clamp_edge_hi",
+      "source": "qa_independent",
+      "histTrough": 1.14,
+      "pre11f9OffTrough": 1.18,
+      "r01OffTrough": 1.14,
+      "r01OnTrough": 1.18,
+      "histBody": [
+        0.02784,
+        0.324582,
+        0.389305
+      ],
+      "pre11f9OffBody": [
+        0.029036,
+        0.352704,
+        0.413506
+      ],
+      "r01OffBody": [
+        0.02784,
+        0.324582,
+        0.389305
+      ],
+      "r01OnBody": [
+        0.027292,
+        0.350963,
+        0.419248
+      ],
+      "pre11f9OffMaxAbsErr": 0.02812183,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_sunlight_005_inactive",
+      "source": "qa_independent",
+      "histTrough": 1.12,
+      "pre11f9OffTrough": 1.135,
+      "r01OffTrough": 1.12,
+      "r01OnTrough": 1.135,
+      "histBody": [
+        0.01806,
+        0.1974,
+        0.26635
+      ],
+      "pre11f9OffBody": [
+        0.019383,
+        0.210851,
+        0.279823
+      ],
+      "r01OffBody": [
+        0.01806,
+        0.1974,
+        0.26635
+      ],
+      "r01OnBody": [
+        0.01493,
+        0.166585,
+        0.245773
+      ],
+      "pre11f9OffMaxAbsErr": 0.013473395,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_sunlight_0051_active",
+      "source": "qa_independent",
+      "histTrough": 1.12,
+      "pre11f9OffTrough": 1.135,
+      "r01OffTrough": 1.12,
+      "r01OnTrough": 1.135,
+      "histBody": [
+        0.018497,
+        0.203228,
+        0.271935
+      ],
+      "pre11f9OffBody": [
+        0.019795,
+        0.217163,
+        0.285621
+      ],
+      "r01OffBody": [
+        0.018497,
+        0.203228,
+        0.271935
+      ],
+      "r01OnBody": [
+        0.015459,
+        0.174685,
+        0.253211
+      ],
+      "pre11f9OffMaxAbsErr": 0.013935258,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_far_rain_clear_mix_storm085",
+      "source": "qa_independent",
+      "histTrough": 0.896143,
+      "pre11f9OffTrough": 0.885343,
+      "r01OffTrough": 0.896143,
+      "r01OnTrough": 0.879972,
+      "histBody": [
+        0.003113,
+        0.017154,
+        0.031877
+      ],
+      "pre11f9OffBody": [
+        0.002305,
+        0.016009,
+        0.03057
+      ],
+      "r01OffBody": [
+        0.003113,
+        0.017154,
+        0.031877
+      ],
+      "r01OnBody": [
+        0.001895,
+        0.012345,
+        0.026425
+      ],
+      "pre11f9OffMaxAbsErr": 0.001307282,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffWithOa01FlagMaxAbsErr": 0.0
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "task": "TE-OCEAN-ART-01-R01-HOLD-INDEPENDENT-QA",
+  "date": "2026-12-17",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "retriesUsed": 0,
+  "protectedVerification": {
+    "godotDiffVsLockedProdSha": [],
+    "godotBlobsVerifiedUnchanged": 472,
+    "historicalEvidenceAndToolsDiffVs71edf1ca": [],
+    "protectedPathsChecked": [
+      "handoff/evidence/ocean-art-01-r01",
+      "handoff/evidence/ocean-art-01-qa",
+      "handoff/evidence/ocean-art-01",
+      "tools/godot/ocean_art_01",
+      "tools/godot/ocean_art_01_qa",
+      "tools/godot/ocean_art_01_r01",
+      "tools/godot/ocean_energy_s1"
+    ],
+    "allProtectedUnchanged": true
+  },
+  "files": {
+    "report": "report.md",
+    "gates": "gates.json",
+    "glslEquivalence": "glsl-equivalence.json",
+    "abaAttribution": "aba-attribution.json",
+    "shoreTriage": "shore-triage.json"
+  },
+  "abortedInvocations": [
+    {
+      "tmpDir": "/tmp/oa01-r01-qa-shore-on.kAYjGAvS",
+      "reason": "GDScript parse error before world load (member name _trace collided with parent life_runner.gd + untyped := inference); fixed in QA private script before executing the single ON/OFF shore-triage pair."
+    }
+  ],
+  "runs": {
+    "g34c-off": {
+      "tmpDir": "/tmp/oa01-r01-qa-g34c-off.aqtSOPjH",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "manifestErrors": [
+        "G34C_CANDIDATE_MISMATCH"
+      ],
+      "checks": {},
+      "supervisor": {
+        "gamePid": 78162,
+        "gameBirth": "Thu Dec 17 01:55:34 2026",
+        "gameExit": 2,
+        "loggerPid": 78164,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "originalSHA256": {
+        "host": "5731d0852afe62f3501e4d94cb3b7ddad2c7d96c160fc7c13fc322e0b8f7c69d",
+        "supervisor": "d6baaf90bc6daa737e4e6c3b60fbb8375dda391cb90fd07a21fbf1efee2e10bf",
+        "run": "72399c230f4a04387d389f276d65aed835b073a23151e28e9fb2734847656b3f"
+      },
+      "gzBytes": {
+        "host": 762,
+        "supervisor": 113,
+        "run": 1428
+      }
+    },
+    "shore-on": {
+      "tmpDir": "/tmp/oa01-r01-qa-shore-on.uwtOH7ft",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "manifestErrors": [],
+      "checks": {
+        "dryStart": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreLoop": false
+      },
+      "supervisor": {
+        "gamePid": 78286,
+        "gameBirth": "Thu Dec 17 01:57:43 2026",
+        "gameExit": 1,
+        "loggerPid": 78288,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "originalSHA256": {
+        "host": "a8d5db037447fbb66dc67daec95ee4043df3c575a1c20f4fccfda2268e0deb89",
+        "supervisor": "514442e5399ad1714c2c66c0fc7f3f97b53bed2a9180a8b576814d1328d47c0e",
+        "run": "a7eff61fdf3de5424b2c7460285d4d1a2829675148f92fe98055860a3e737a03"
+      },
+      "gzBytes": {
+        "host": 1123,
+        "supervisor": 114,
+        "run": 5700
+      }
+    },
+    "shore-off": {
+      "tmpDir": "/tmp/oa01-r01-qa-shore-off.yo2TdhWy",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "manifestErrors": [],
+      "checks": {
+        "dryStart": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreLoop": false
+      },
+      "supervisor": {
+        "gamePid": 78414,
+        "gameBirth": "Thu Dec 17 01:59:00 2026",
+        "gameExit": 1,
+        "loggerPid": 78416,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "originalSHA256": {
+        "host": "de316387b99f47b775c19c5c0aad6b0d19ea6e10c1c35e1c4422675c77c31524",
+        "supervisor": "e1b1c04096543d2f5655b7368b06886710732d6237157e218c9725cb28677882",
+        "run": "78c7ae7e89626a65f255a3c63427b5e3af979bcbac3b2630709923453a0bf46b"
+      },
+      "gzBytes": {
+        "host": 1140,
+        "supervisor": 114,
+        "run": 5707
+      }
+    },
+    "aba": {
+      "tmpDir": "/tmp/oa01-r01-qa-aba.gK1SZX6T",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "manifestErrors": [],
+      "checks": {
+        "allBindingsVerified": true,
+        "allWindowsRecorded": true,
+        "entryCamera": true,
+        "focusAndCameraStable": true,
+        "nominalEntry": true
+      },
+      "supervisor": {
+        "gamePid": 78533,
+        "gameBirth": "Thu Dec 17 02:01:31 2026",
+        "gameExit": 0,
+        "loggerPid": 78535,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "originalSHA256": {
+        "host": "9f63ee65db436b7a856129b7cee682e7eaed0133f64c44f607a88e29da18ba77",
+        "supervisor": "8eaa5150f64e03d84b38fa791e0ef2c802168708558bd2728e5f2daae4070d0c",
+        "run": "14d396222353ab1660014063f0c1ea67aa77e046dc9f7a9c7c9861ad91593016"
+      },
+      "gzBytes": {
+        "host": 1240,
+        "supervisor": 111,
+        "run": 16847
+      }
+    }
+  },
+  "failuresAndNonZeroExits": [
+    {
+      "run": "g34c-off",
+      "type": "INHERITED_GUARD_CASE_TAG_EXIT",
+      "detail": "gameExit=2, loggerExit=0, hasConflictingG34cFlags=false; inherited g34c/independent_performance.gd:5 requires --g34c-case outer-off; live cascade bindings verified; 0 retries."
+    },
+    {
+      "run": "shore-on",
+      "type": "SHORE_LOOP_FAIL",
+      "detail": "gameExit=1, loggerExit=0, shoreLoop=false (downReached=false at CoastalTerrainCollider y=-0.915m; backReached=false at A02RockCollider_berm_anchor_n1 dist=0.9362m > 0.65m, finalMode=LAND)."
+    },
+    {
+      "run": "shore-off",
+      "type": "SHORE_LOOP_FAIL",
+      "detail": "gameExit=1, loggerExit=0, shoreLoop=false (downReached=false at CoastalTerrainCollider y=-0.911m; backReached=false at A02RockCollider_berm_anchor_n1 dist=0.9359m > 0.65m, finalMode=LAND)."
+    }
+  ]
+}
