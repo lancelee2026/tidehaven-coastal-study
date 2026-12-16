@@ -70,6 +70,7 @@ var home_life_enabled := false
 var core_cat_bowls: Dictionary = {}
 var ocean_s2b_enabled := false
 var ocean_s2b_256 := false
+var ocean_art_01_enabled := false
 var ocean_s2b: Node = null
 var ocean_mesh: MeshInstance3D = null
 var is_cottage_active: bool = false
@@ -788,6 +789,7 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	sm.set_shader_parameter("survey", Vector4(xmin, ymin, xmax, ymax))
 	sm.set_shader_parameter("waterline_y", wl)
 	sm.set_shader_parameter("s2b_optics_weight", 1.0 if ocean_s2b_enabled else 0.0)
+	sm.set_shader_parameter("oa01_optics_weight", 1.0 if (ocean_s2b_enabled and ocean_art_01_enabled) else 0.0)
 	if reef_water != null:
 		sm.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 

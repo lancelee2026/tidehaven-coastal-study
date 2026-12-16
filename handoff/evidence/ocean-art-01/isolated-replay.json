@@ -1,0 +1,303 @@
+{
+  "lockedProductionSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "sourceRun": "/tmp/te-ocean-art-01-formal-reef-on.WbGJCGAE",
+  "isolated": {
+    "afterF9": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "b434d8b079f236eea40726fe9fce35238962108f9c45c5dd5d0bd5c2e2144c8e"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "2c23750fde8733d9d7106883efcb8684a56bb6f4bb16997df91cf6248681323d"
+      }
+    },
+    "afterSecondF9": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "b434d8b079f236eea40726fe9fce35238962108f9c45c5dd5d0bd5c2e2144c8e"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "2c23750fde8733d9d7106883efcb8684a56bb6f4bb16997df91cf6248681323d"
+      }
+    },
+    "checks": {
+      "bytesStable": true,
+      "payloadOk": true,
+      "rotationOk": true,
+      "schemaOk": true,
+      "secondF9Ok": true,
+      "surfaceMoveOk": true,
+      "surfaceOk": true
+    },
+    "first": {
+      ".bak": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "b434d8b079f236eea40726fe9fce35238962108f9c45c5dd5d0bd5c2e2144c8e"
+      }
+    },
+    "inventory": {
+      "reef_abalone": 1,
+      "reef_conch": 1
+    },
+    "moveBeforeF9": {
+      "arrived": true,
+      "elapsedS": 1.168,
+      "end": [
+        39.167,
+        -2.639,
+        11.679
+      ],
+      "from": [
+        39.749,
+        -2.639,
+        12.04
+      ],
+      "residualM": 0.0338485538959503,
+      "to": [
+        39.199,
+        -2.639,
+        11.69
+      ]
+    },
+    "moveBetweenF5": {
+      "arrived": true,
+      "elapsedS": 1.26,
+      "end": [
+        39.613,
+        -2.638,
+        11.954
+      ],
+      "from": [
+        39.055,
+        -2.638,
+        11.606
+      ],
+      "residualM": 0.00821919366717339,
+      "to": [
+        39.605,
+        -2.638,
+        11.956
+      ]
+    },
+    "observed": [
+      "blue_tang",
+      "butterfly",
+      "turtle"
+    ],
+    "recoveredFeet": [
+      39.613,
+      -0.524,
+      11.954
+    ],
+    "savedFeet": [
+      39.613,
+      -2.638,
+      11.954
+    ],
+    "schema": "2.1.0",
+    "second": {
+      ".bak": {
+        "dir": false,
+        "file": true,
+        "sha256": "b434d8b079f236eea40726fe9fce35238962108f9c45c5dd5d0bd5c2e2144c8e"
+      },
+      ".bak.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-previous.tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/backup": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".g34c-transaction/intent": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      ".tmp": {
+        "dir": false,
+        "file": false,
+        "sha256": null
+      },
+      "main": {
+        "dir": false,
+        "file": true,
+        "sha256": "2c23750fde8733d9d7106883efcb8684a56bb6f4bb16997df91cf6248681323d"
+      }
+    },
+    "secondF9Feet": [
+      39.613,
+      -0.405,
+      11.954
+    ],
+    "story": "g33b",
+    "surfaceEnd": [
+      43.005,
+      -0.412,
+      12.207
+    ],
+    "surfaceMoveM": 3.402,
+    "surfaceOrigin": [
+      39.613,
+      -0.446,
+      11.954
+    ],
+    "toast": "已在存档海域上浮。背包物品已保留。"
+  },
+  "boatSaveProtection": {
+    "after": {
+      "cargo": {},
+      "id": "east_wharf_dinghy",
+      "xz": [
+        17.2600002288818,
+        -23.7999992370605
+      ],
+      "yaw": 1.570796327
+    },
+    "before": {
+      "cargo": {},
+      "id": "east_wharf_dinghy",
+      "xz": [
+        17.2600002288818,
+        -23.7999992370605
+      ],
+      "yaw": 1.570796327
+    },
+    "preserved": true
+  },
+  "passed": true
+}

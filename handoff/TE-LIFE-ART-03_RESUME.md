@@ -151,3 +151,10 @@ bash tools/godot/life_art_03/run.sh "$(mktemp -d /tmp/la03-dropoff-off.XXXXXXXX)
 - **`LICENSES.md` 已补正**：GLB `266,408 B / 260.16 KiB`（SHA-256 `36978ab73db4039d18cfa7f76dd8f9e01431eca500abf5016565c730a6d5a5d3`）；生成器 `29,980 B`（SHA-256 `e1ed6d864c34a8b89c5286017084aadd2e665f1a295f9c218fbea06bd0c2ead6`）。
 - **总控四项勘误（保留原件）**：(1) 独立草甸 ON 原始 `checks` 为 `15/15`（植物查询零增量由 `groundingQueryDelta=0` 另证）；(2) 流式升级累计 `25→30` 但逐分块检测计数均为 `0`，完整重挂证据降为 `PARTIAL`；(3) 珊瑚 AABB 重叠与外围地形高差为几何风险指标，不等同于实际网格穿刺或悬空；(4) 固定机位资源成本结论仅限受测范围。 [元数据补正勘误](evidence/life-art-03/qa/metadata-closure-errata.json)
 - **停机声明**：发布单次元数据补正快照并匿名校验后立即停止，等待总控核验与 Lance 最终审批；未启动 OCEAN-ART 或其他阶段。`PRODUCT_GATE/PRODUCTION_GATE=HOLD`。
+
+---
+
+## 7. 研发总控正式技术收口同步（2026-12-16）
+
+- 研发总控已核验通过 `TE-LIFE-ART-03-METADATA-CLOSURE`（本地 `8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf` / 公开快照 `0296d6c20f1ddc6149a0e090f701776409ab3262`），正式裁决 **TE-LIFE-ART-03 技术 `APPROVED_PARTIAL` 收口**，`LICENSE_METADATA_GATE=PASS`、`ENGINEERING_GATE=READY_TO_ADVANCE`，不启动 `LA03-R01`。
+- 保留全部历史开发/独立 QA 原始门禁、四项总控勘误、非阻断 P2 风险指标、及既有质量债与商业发行阻断；Lance 已批准推进下一阶段 **TE-OCEAN-ART-01**（详见 [TE-OCEAN-ART-01_RESUME.md](TE-OCEAN-ART-01_RESUME.md)）。

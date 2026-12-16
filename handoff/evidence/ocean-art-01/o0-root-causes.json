@@ -1,0 +1,113 @@
+{
+  "task": "TE-OCEAN-ART-01",
+  "baselineSourceSha": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+  "lockedProductionSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "singleVariableFsr2VsNative10": {
+    "fsr2Run": "/tmp/te-ocean-art-01-o0-fsr2.PsYNiVVg",
+    "native10Run": "/tmp/te-ocean-art-01-o0-native.aVlMPZEp",
+    "fsr2InternalResolution": [
+      1478,
+      832
+    ],
+    "native10InternalResolution": [
+      1920,
+      1080
+    ],
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "conclusion": "CONFIRMED: All major surface & underwater upward visual defects (V01 cow-print cloud blotches & rock refraction halo, V02 milky shallow veil & 4:1 parallel stripes, V05 smeared white ceiling streaks & un-refracted sky leak) are 100% identical at native 1.0 (1920x1080) and FSR2 0.77 (1478x832). FSR2 0.77 is NOT the root cause; root causes are in coastal_ocean.gdshader."
+  },
+  "o1InScopeRootCausesFixed": [
+    {
+      "id": "RC-OA01-01",
+      "views": [
+        "V01_day",
+        "V02_day",
+        "V09_day"
+      ],
+      "status": "CONFIRMED_AND_FIXED_IN_O1",
+      "cause": "eval_s2b_sky_reflection() used 2-octave sharp-threshold noise (0.61->0.79) with >1.0 white (1.12,1.09,1.03) at 0.74 opacity, stamping giant white cow-print cloud spots across grazing sea; inflated s2b_fresnel (0.032 + 0.968*(1-NoV)^4.6, remapped 0.08..0.86) placed a milky plastic veil over oblique V02 shallows.",
+      "fix": "Gated OA01 fast 2-octave rotated atmospheric sky dome + true dielectric Schlick Fresnel (F0=0.02, roughness-damped, depth-aware shallow cap) + physical GGX microfacet sun specular + richer emerald-to-cobalt 3D wave-trough & crest subsurface volume."
+    },
+    {
+      "id": "RC-OA01-02",
+      "views": [
+        "V01_day",
+        "V01_night",
+        "V02_day",
+        "V09_day"
+      ],
+      "status": "CONFIRMED_AND_FIXED_IN_O1",
+      "cause": "Un-mipped 128x128 FFT cascades c0=88m and c1=22m share an exact 4:1 axis-aligned harmonic ratio producing parallel stripes; 8-bit wind-waves.png ripple normals amplified by (1+0.64*storm) produced glaring cellular contour rings at night; binary ref_valid snap created foreground submerged-rock refraction halos.",
+      "fix": "Rotated golden-ratio cross-sample of existing cascade-1 s2b_fft_normals (zero new textures) + anisotropic minor/major screen-footprint anti-aliasing & Toksvig roughness transfer + smooth analytical dual-octave value-noise wind chop + depth-delta-tapered screen refraction."
+    },
+    {
+      "id": "RC-OA01-03",
+      "views": [
+        "V05_day",
+        "V05_night",
+        "V03_day"
+      ],
+      "status": "CONFIRMED_AND_FIXED_IN_O1",
+      "cause": "Underwater ceiling sampled blocky eval_s2b_sky_reflection(inward, 0.08) smearing white cloud streaks across the skylight, inflated tir_alpha leak (0.84 -> 16% un-refracted sky bleed), lacked true internal dielectric Fresnel horizon attenuation, and crushed rain-night underwater optics into flat black-teal camo.",
+      "fix": "True internal dielectric Fresnel (n=1.333->1.0, cos_c=0.661) with grazing exit-ray horizon attenuation (zero contour-ring outlines), crisp analytical liquid-chop & live FFT underside normals, sculpted emerald-indigo TIR wave troughs, solid submerged tir_alpha (0.985..0.996), and fine organic raindrop dimples during rain-night."
+    }
+  ],
+  "diagnoseOnlyOutOfScopeCoCauses": {
+    "v07ShoreFoamRockSplashWhitecaps": {
+      "status": "DIAGNOSED_ONLY_FROZEN_IN_O1",
+      "recommendation": "Independent OCEAN-ART-02 candidate (requires dedicated approval)",
+      "observedRuntime": {
+        "rockSplashMode": "S2B_BALLISTIC_DROPLETS",
+        "rockSplashCount": null,
+        "a03SurfWeight": 1.0,
+        "g24SurfEnabled": true
+      },
+      "coCauses": [
+        "Shoreline lace samples wind-waves.png at p*2.15 (0.46 m repeat), reading soft/blurry near wet sand.",
+        "Ballistic droplet curtains (126 quads across 7 rocks, 0.24-0.42 m soft radial falloff) read as faint mist puffs in daytime stills.",
+        "Open-sea daytime whitecaps are tightly gated by v_fft_height > 0.14 and fft_jacobian_foam > 0.26 at wind_speed=11.2."
+      ]
+    },
+    "v03V04WaterColumnAndPaleSpecimens": {
+      "status": "DIAGNOSED_ONLY_FROZEN_IN_O1",
+      "recommendation": "Independent water-column optics proposal (requires touching frozen reef_water.gd / reef_optics.gdshaderinc / StandardMaterial3D species)",
+      "observedRuntime": {
+        "v03UnderwaterEnv": {
+          "ambientColor": [
+            0.16,
+            0.44,
+            0.54
+          ],
+          "ambientEnergy": 0.96,
+          "ambientSkyContrib": 0.42,
+          "ambientSource": 2,
+          "fogDensity": 0.0428,
+          "fogEnabled": true,
+          "fogLightColor": [
+            0.061,
+            0.317,
+            0.394
+          ],
+          "fogLightEnergy": 0.876,
+          "present": true,
+          "tonemapExposure": 1.0,
+          "tonemapMode": 3,
+          "waterBlend": 1.0
+        },
+        "ecologyVisibleShaderCounts": {
+          "StandardMaterial3D": 20,
+          "res://shaders/reef_brain_coral_a02.gdshader": 17,
+          "res://shaders/reef_foliage.gdshader": 30
+        }
+      },
+      "coCauses": [
+        "High daytime underwater_env ambient (ambientEnergy=0.96, ambientSkyContrib=0.42, ambientColor=[0.16,0.44,0.54]) lifts shallow shadows and washes specimen saturation.",
+        "20 visible StandardMaterial3D branching coral nodes in reef_water.ecology bypass reef_optics.gdshaderinc distance attenuation.",
+        "reef_s2b_view_attenuation / reef_s2b_column_inscatter are not uniformly wired across every historical marine species shader."
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "task": "TE-OCEAN-ART-01",
+  "stage": "DEV_HANDOFF_1ST_FILTERED_SNAPSHOT",
+  "lockedProductionSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "priorRuntimeProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "priorMetadataHead": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+  "priorQaHead": "7fecd86bb5134cbe73a44bad737a8fa8b38c4494",
+  "parentPublicSnapshot": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+  "verdicts": {
+    "OA01-A01_O0FullStackDiagnosisAndFsr2Ablation": "PASS_SCOPED",
+    "OA01-A02_SurfaceHorizonAndShallowOpticsV01V02": "PASS_SCOPED",
+    "OA01-A03_UnderwaterSnellAndTirOpticsV05DayNight": "PASS_SCOPED",
+    "OA01-A04_FourSegmentNativePerfAndFixedVantageBudget": "PASS_SCOPED",
+    "OA01-A05_CrossSystemProtectionV06V08V09AndFftLifecycle": "PASS_SCOPED",
+    "OA01-A06_NativeGameplayIsolatedSaveAnd19RealSaves": "PASS_SCOPED",
+    "OA01-A07_IndependentToggleAndFlagIsolationMatrix": "PASS_SCOPED",
+    "OA01-A08_FrozenContractsAndPriorLA01LA02LA03Protection": "PASS_SCOPED"
+  },
+  "gates": {
+    "ENGINEERING_GATE": "READY_FOR_EXTERNAL_REVIEW",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "NOT_RUN",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD"
+  },
+  "assertions": {
+    "allFormalRunsExitZero": true,
+    "allFourPerfWindowsEquivalentNominalAcFull": true,
+    "v06ThreeWaterlineCyclesPassed": true,
+    "v08BoatSailDismountReboardPassed": true,
+    "v09RainNightProtectionPassed": true,
+    "fftPauseResumePassed": true,
+    "isolatedF5F9AndBoatSavePassed": true,
+    "la03TwoTypeLifecycleConserved": true,
+    "realSaves19Unchanged": true,
+    "zeroNewOceanNodesOrResourcesOnV05": true
+  }
+}

@@ -1,12 +1,12 @@
 {
-  "task": "TE-LIFE-ART-03-METADATA-CLOSURE",
-  "revision": "CONTROLLED_METADATA_CLOSURE",
-  "status": "APPROVE_PARTIAL_CONDITIONAL_REMEDIATED",
-  "role": "metadata_closure_only",
+  "task": "TE-OCEAN-ART-01",
+  "revision": "DEV_HANDOFF_L2",
+  "status": "READY_FOR_EXTERNAL_REVIEW",
+  "role": "development_handoff",
   "branch": "te-g31/home-life",
-  "sourceCommit": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
-  "testedProductionSourceCommit": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
-  "metadataClosureOnly": true,
+  "sourceCommit": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "testedProductionSourceCommit": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "metadataClosureOnly": false,
   "srcDiffLines": 0,
   "devLocalHead": "138021a510a48e00c7cdbe65910be0743f2eba55",
   "devPublicSnapshot": "e3b15ecc077a677201f3468a72c9097ed81d8a4f",
@@ -16,17 +16,17 @@
   "priorLockedProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
   "baselineLocal": "037c8cebe716ea1459cbb123a38ffa288483d37b",
   "baselineProductionSource": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
-  "baselinePublicSnapshot": "89f61c96396f7a2d465279b16cde277e511ecd5f",
-  "resume": "handoff/TE-LIFE-ART-03_RESUME.md",
+  "baselinePublicSnapshot": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+  "resume": "handoff/TE-OCEAN-ART-01_RESUME.md",
   "qaReport": "handoff/evidence/life-art-03/qa/REVIEW.md",
   "qaGates": "handoff/evidence/life-art-03/qa/gates.json",
   "qaIndex": "handoff/evidence/life-art-03/qa/index.json",
   "productionGate": "HOLD",
   "qaLevel": "L2",
-  "qaStatus": "PARTIAL",
+  "qaStatus": "NOT_RUN",
   "artSampleGate": "PARTIAL",
   "resourceResidenceGate": "PARTIAL",
-  "engineeringGate": "READY_TO_ADVANCE_RECOMMENDED",
+  "engineeringGate": "READY_FOR_EXTERNAL_REVIEW",
   "productGate": "HOLD",
   "workspaceGate": "PASS",
   "lanceArtSignoff": "NOT_RUN",
@@ -40,7 +40,10 @@
     "performanceSpikes": "handoff/evidence/life-art-03/qa/performance-spikes.json",
     "protectionRollback": "handoff/evidence/life-art-03/qa/protection-rollback.json",
     "licensesMdErrataLogged": true,
-    "fixedCamDcDeltaRange": [-2, 0],
+    "fixedCamDcDeltaRange": [
+      -2,
+      0
+    ],
     "streamedTilesRemounted": "+5 (25->30)",
     "periodic460FrameSpikesOnQaAsymmetricRoute": false,
     "perfWindowsAllNominalAcFullExit0": {
@@ -5129,5 +5132,54 @@
       "isolatedReplay": "handoff/evidence/life-art-03/isolated-replay.json",
       "realSaveFingerprints": "handoff/evidence/life-art-03/real-save-fingerprints.json"
     }
+  },
+  "priorRuntimeProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
+  "priorMetadataHead": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+  "priorQaHead": "7fecd86bb5134cbe73a44bad737a8fa8b38c4494",
+  "teLifeArt03FormalCloseout": {
+    "controllerVerdict": "APPROVED_PARTIAL",
+    "licenseMetadataGate": "PASS",
+    "engineeringGate": "READY_TO_ADVANCE",
+    "la03R01Started": false,
+    "metadataHead": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+    "publicSnapshot": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+    "runtimeTestedProductionSource": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2"
+  },
+  "teOceanArt01Dev": {
+    "lockedProductionSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+    "changedProductionFiles": [
+      "godot/scripts/main.gd",
+      "godot/scripts/world_loader.gd",
+      "godot/shaders/coastal_ocean.gdshader"
+    ],
+    "toggleFlag": "--no-ocean-art-01",
+    "realSave19PathsUnchanged": true,
+    "newFullWorktrees": 0,
+    "gates": {
+      "OA01-A01_O0FullStackDiagnosisAndFsr2Ablation": "PASS_SCOPED",
+      "OA01-A02_SurfaceHorizonAndShallowOpticsV01V02": "PASS_SCOPED",
+      "OA01-A03_UnderwaterSnellAndTirOpticsV05DayNight": "PASS_SCOPED",
+      "OA01-A04_FourSegmentNativePerfAndFixedVantageBudget": "PASS_SCOPED",
+      "OA01-A05_CrossSystemProtectionV06V08V09AndFftLifecycle": "PASS_SCOPED",
+      "OA01-A06_NativeGameplayIsolatedSaveAnd19RealSaves": "PASS_SCOPED",
+      "OA01-A07_IndependentToggleAndFlagIsolationMatrix": "PASS_SCOPED",
+      "OA01-A08_FrozenContractsAndPriorLA01LA02LA03Protection": "PASS_SCOPED"
+    },
+    "evidenceIndex": "handoff/evidence/ocean-art-01/index.json",
+    "evidenceGates": "handoff/evidence/ocean-art-01/gates.json",
+    "evidencePerformance": "handoff/evidence/ocean-art-01/performance.json",
+    "evidenceProtection": "handoff/evidence/ocean-art-01/protection.json",
+    "perfWindowsAllNominalEntryAcFullExit0": {
+      "surface45sOn": "51.81 FPS / P95 25.028 ms / P99 29.548 ms / Max 148.889 ms",
+      "surface45sOff": "51.35 FPS / P95 25.050 ms / P99 27.963 ms / Max 131.671 ms",
+      "reef30sOn": "59.96 FPS / P95 21.159 ms / P99 22.839 ms / Max 32.237 ms",
+      "reef30sOff": "59.96 FPS / P95 21.161 ms / P99 23.161 ms / Max 35.991 ms"
+    },
+    "v06CrossingsAllOk": true,
+    "v08BoatSailDistanceM": 13.9,
+    "v08BoatReboardedSameHull": true,
+    "fftPauseDispatchDelta": 0,
+    "fftResumeDispatchDelta": 50,
+    "isolatedF5F9AndBoatSavePassed": true
   }
 }

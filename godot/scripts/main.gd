@@ -68,6 +68,7 @@ var g33b_import_path := ""
 var g34c_enabled := false
 var life_art_02_enabled := false
 var life_art_03_enabled := false
+var ocean_art_01_enabled := false
 var g34c_import_path := ""
 var _g34c_imported := false
 var marine_journal: RefCounted
@@ -271,6 +272,9 @@ func _ready() -> void:
 	worlds.life_art_03_enabled = life_art_03_enabled
 	worlds.life_art_03_flora_enabled = life_art_03_enabled and not args.has("--no-la03-flora")
 	worlds.life_art_03_coral_enabled = life_art_03_enabled and not args.has("--no-la03-coral")
+	ocean_art_01_enabled = g34c_enabled and worlds.ocean_s2b_enabled and worlds.sea_art_a03_enabled \
+		and not args.has("--no-ocean-art-01")
+	worlds.ocean_art_01_enabled = ocean_art_01_enabled
 	if g34c_enabled:
 		marine_journal = DiveJournalC.new()
 		if session_path == DiveJournalC.B_SLOT:

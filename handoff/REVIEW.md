@@ -1,3 +1,17 @@
+# TE-OCEAN-ART-01 · 海面与水下仰视光学品质生产 L2 开发交接
+
+**DEV_GATE=PASS_SCOPED · QA_LEVEL=L2 · QA_STATUS=NOT_RUN · ENGINEERING_GATE=READY_FOR_EXTERNAL_REVIEW · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · WORKSPACE_GATE=PASS · LANCE_ART_SIGNOFF=NOT_RUN**
+
+2026-12-16 · 同步 **TE-LIFE-ART-03 技术 `APPROVED_PARTIAL` 正式收口**（`LICENSE_METADATA_GATE=PASS`、`ENGINEERING_GATE=READY_TO_ADVANCE`、不启 LA03-R01，保留 `8848c1f2` 许可补正、四项总控勘误与全部历史债）。
+
+本轮锁定生产源码 `11f9ac060c4beb33ad23804d4b56cabf2d2fdda9`（相对 `8848c1f2` 仅改 3 文件：`main.gd +4`、`world_loader.gd +2`、`coastal_ocean.gdshader +345/-28`，新增默认 `0.0` 双门控 `oa01_optics_weight` 与独立回退开关 `--no-ocean-art-01`；零改动 FFT 契约、海面网格/顶点位移、浪花泡沫、`reef_optics.gdshaderinc`、`reef_water.gd`、地形、存档、猫咪与 LA01/02/03）。O0 单变量 FSR2 `0.77`（`1478×832`）vs Native `1.0`（`1920×1080`）消融证实 FSR2 非根因，缺陷全部在 `coastal_ocean.gdshader`。(1) **V01/V02/V09 海面光学**：替换 2 阶白斑云反射为 2 阶旋转平滑大气天光+真水介质 Schlick 菲涅尔（`F0=0.02`）+物理 GGX 太阳高光+浪谷/浪冠次表面立体感；复用既有 `s2b_fft_normals` 级联 1 黄金比例旋转采样与各向异性足迹/解析风浪消除 4:1 平行条纹、夜间 8-bit 量化环与近岩折射鬼影；(2) **V05 水下仰视（日/夜）**：精确内部介质菲涅尔（`cos_c=0.661`）+出射余弦衰减消除白边轮廓与云条涂抹，雕刻立体 TIR 浪底，锁定 `tir_alpha 0.985..0.996` 杜绝天空直漏，雨夜补克制稀疏雨滴凹痕；(3) **V07 岸浪/飞溅与 V03/V04 水柱/泛白**：仅完成共因诊断不擅改冻结范围，分别归独立 `OCEAN-ART-02` 与水柱提案。
+
+四段同源码原画质正式实游（M4 Metal `1920×1080` FSR2 `0.77`，全 `exit=0 / entry=nominal / AC_FULL`，持续负载均等价 `nominal→fair`）全部无退化过线：海面 45 s ON **`51.81 FPS / P95 25.028 ms`**（OFF `51.35 / 25.050`，`ΔFPS +0.46 / ΔP95 -0.022 ms`），浅礁 30 s ON **`59.96 FPS / P95 21.159 ms / P99 22.839 ms / 0 帧 >33.333 ms`**（OFF `59.96 / 21.161 / 23.161`）；V09 雨夜 15 s 保护窗 `39.65 FPS / P95 27.548 ms`（无猫），V05 固定机位 ON−OFF 资源增量 `DC +0 / Nodes +0 / Res +0 / Tris +0`。V06 3/3 跨水线、V08 泊位登艇驶出 `13.90 m` 下水复登同艇、FFT 远镇暂停（`Δ=0`）与返海恢复（`Δ=50`）、6 组开关隔离、17/17 浅礁原生玩法+隔离 `F5/F9`+船档保护+LA03 离返及 19 真实档指纹全通；全部摘要数值与 21 条中间/失败记录均经脚本复算核验。等待研发总控实际外审，已立即停止。
+
+[RESUME](TE-OCEAN-ART-01_RESUME.md) · [原始证据索引](evidence/ocean-art-01/index.json) · [门禁](evidence/ocean-art-01/gates.json) · [性能](evidence/ocean-art-01/performance.json)
+
+---
+
 # TE-LIFE-ART-03 · 受控元数据补正（`TE-LIFE-ART-03-METADATA-CLOSURE`）
 
 **CONTROLLER_VERDICT=APPROVE_PARTIAL_CONDITIONAL · TESTED_PROD_SHA=473df382 · PRODUCT_GATE=HOLD · PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN**

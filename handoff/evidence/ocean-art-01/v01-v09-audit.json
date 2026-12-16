@@ -1,0 +1,559 @@
+{
+  "lockedProductionSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+  "afterRun": "/tmp/te-ocean-art-01-final-after.wNUor5Wc",
+  "beforeRun": "/tmp/te-ocean-art-01-final-before.w1106ZLM",
+  "oceanMeshAfter": {
+    "name": "CoastalOceanA7",
+    "renderPriority": -3,
+    "triangles": 48772,
+    "vertices": 24702,
+    "visible": true
+  },
+  "oceanMeshBefore": {
+    "name": "CoastalOceanA7",
+    "renderPriority": -3,
+    "triangles": 48772,
+    "vertices": 24702,
+    "visible": true
+  },
+  "oceanS2BAfter": {
+    "cascades": 2,
+    "contract": {
+      "fftActive": true,
+      "fftCascades": 2,
+      "fftMapSize": 128,
+      "fftUpdateHz": 30.0,
+      "storm": 0.0,
+      "surfaceClock": 3.744,
+      "swell": 0.92,
+      "waterlineY": 0.034,
+      "wind": [
+        -0.55,
+        0.22
+      ]
+    },
+    "dispatchCount": 177,
+    "fftEnabled": true,
+    "mapSize": 128,
+    "pausedByVisibility": false,
+    "updateHz": 30.0,
+    "weather": "day"
+  },
+  "oceanS2BBefore": {
+    "cascades": 2,
+    "contract": {
+      "fftActive": true,
+      "fftCascades": 2,
+      "fftMapSize": 128,
+      "fftUpdateHz": 30.0,
+      "storm": 0.0,
+      "surfaceClock": 3.731,
+      "swell": 0.92,
+      "waterlineY": 0.034,
+      "wind": [
+        -0.55,
+        0.22
+      ]
+    },
+    "dispatchCount": 170,
+    "fftEnabled": true,
+    "mapSize": 128,
+    "pausedByVisibility": false,
+    "updateHz": 30.0,
+    "weather": "day"
+  },
+  "vantages": {
+    "V01_surface_day": {
+      "weather": "day",
+      "eye": [
+        24.0,
+        0.55,
+        4.0
+      ],
+      "look": [
+        0.959,
+        -0.01,
+        -0.282
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 489,
+        "nodeCount": 4003,
+        "resourceCount": 2256,
+        "triangles": 1339988,
+        "vramMiB": 2953.71875
+      },
+      "afterCounters": {
+        "drawCalls": 492,
+        "nodeCount": 4015,
+        "resourceCount": 2256,
+        "triangles": 1348180,
+        "vramMiB": 2922.34375
+      },
+      "counterDelta": {
+        "drawCalls": 3,
+        "nodeCount": 12,
+        "resourceCount": 0,
+        "triangles": 8192,
+        "vramMiB": -31.375
+      },
+      "clipFramesBefore": 129,
+      "clipFramesAfter": 125
+    },
+    "V01_surface_night": {
+      "weather": "night",
+      "eye": [
+        24.0,
+        0.55,
+        4.0
+      ],
+      "look": [
+        0.959,
+        -0.01,
+        -0.282
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 397,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 1205552,
+        "vramMiB": 3000.546875
+      },
+      "afterCounters": {
+        "drawCalls": 398,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 1205552,
+        "vramMiB": 2969.046875
+      },
+      "counterDelta": {
+        "drawCalls": 1,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -31.5
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V02_shallow_day": {
+      "weather": "day",
+      "eye": [
+        5.5,
+        4.2,
+        8.5
+      ],
+      "look": [
+        0.81,
+        -0.339,
+        -0.479
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 164,
+        "nodeCount": 4031,
+        "resourceCount": 2256,
+        "triangles": 281159,
+        "vramMiB": 2955.9375
+      },
+      "afterCounters": {
+        "drawCalls": 164,
+        "nodeCount": 4031,
+        "resourceCount": 2256,
+        "triangles": 281159,
+        "vramMiB": 2923.9375
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 135,
+      "clipFramesAfter": 127
+    },
+    "V03_seabed_level_day": {
+      "weather": "day",
+      "eye": [
+        38.0,
+        -1.65,
+        9.2
+      ],
+      "look": [
+        0.988,
+        -0.056,
+        -0.141
+      ],
+      "depth": 1.684,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 337,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 979192,
+        "vramMiB": 2956.0625
+      },
+      "afterCounters": {
+        "drawCalls": 343,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 979192,
+        "vramMiB": 2924.0625
+      },
+      "counterDelta": {
+        "drawCalls": 6,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V04_seabed_down_day": {
+      "weather": "day",
+      "eye": [
+        38.5,
+        -1.6,
+        8.8
+      ],
+      "look": [
+        0.662,
+        -0.53,
+        -0.53
+      ],
+      "depth": 1.634,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 287,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 794837,
+        "vramMiB": 2956.1875
+      },
+      "afterCounters": {
+        "drawCalls": 280,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 795091,
+        "vramMiB": 2924.1875
+      },
+      "counterDelta": {
+        "drawCalls": -7,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 254,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V05_seabed_up_day": {
+      "weather": "day",
+      "eye": [
+        34.0,
+        -2.35,
+        7.5
+      ],
+      "look": [
+        0.737,
+        0.567,
+        -0.369
+      ],
+      "depth": 2.384,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 72,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 575937,
+        "vramMiB": 2956.1875
+      },
+      "afterCounters": {
+        "drawCalls": 72,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 575937,
+        "vramMiB": 2924.1875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 135,
+      "clipFramesAfter": 137
+    },
+    "V05_seabed_up_night": {
+      "weather": "night",
+      "eye": [
+        34.0,
+        -2.35,
+        7.5
+      ],
+      "look": [
+        0.737,
+        0.567,
+        -0.369
+      ],
+      "depth": 2.384,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 92,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 571351,
+        "vramMiB": 3000.546875
+      },
+      "afterCounters": {
+        "drawCalls": 92,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 571351,
+        "vramMiB": 2969.046875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -31.5
+      },
+      "clipFramesBefore": 113,
+      "clipFramesAfter": 115
+    },
+    "V06_waterline_day": {
+      "weather": "day",
+      "eye": [
+        22.0,
+        0.04,
+        4.0
+      ],
+      "look": [
+        0.94,
+        -0.001,
+        -0.342
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 466,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 1284874,
+        "vramMiB": 2956.1875
+      },
+      "afterCounters": {
+        "drawCalls": 470,
+        "nodeCount": 4046,
+        "resourceCount": 2256,
+        "triangles": 1285352,
+        "vramMiB": 2924.1875
+      },
+      "counterDelta": {
+        "drawCalls": 4,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 478,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V07_shore_rocks_day": {
+      "weather": "day",
+      "eye": [
+        6.2,
+        2.2,
+        3.8
+      ],
+      "look": [
+        0.562,
+        -0.196,
+        -0.803
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 605,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 476192,
+        "vramMiB": 2956.546875
+      },
+      "afterCounters": {
+        "drawCalls": 605,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 476192,
+        "vramMiB": 2924.546875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 113,
+      "clipFramesAfter": 113
+    },
+    "V08_boat_waterline_day": {
+      "weather": "day",
+      "eye": [
+        14.66,
+        1.588,
+        -21.2
+      ],
+      "look": [
+        0.707,
+        -0.353,
+        -0.613
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 107,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 296805,
+        "vramMiB": 2956.546875
+      },
+      "afterCounters": {
+        "drawCalls": 107,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 296805,
+        "vramMiB": 2924.546875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V09_cottage_window_day": {
+      "weather": "day",
+      "eye": [
+        -1.45,
+        4.25,
+        -2.85
+      ],
+      "look": [
+        0.988,
+        -0.155,
+        0.018
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 270,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 555452,
+        "vramMiB": 2956.546875
+      },
+      "afterCounters": {
+        "drawCalls": 270,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 555452,
+        "vramMiB": 2924.546875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -32.0
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    },
+    "V09_cottage_window_night": {
+      "weather": "night",
+      "eye": [
+        -1.45,
+        4.25,
+        -2.85
+      ],
+      "look": [
+        0.988,
+        -0.155,
+        0.018
+      ],
+      "depth": 0.0,
+      "actualPlayerCamera": true,
+      "cameraInsideCollider": false,
+      "beforeOa01Weight": 0.0,
+      "afterOa01Weight": 1.0,
+      "beforeCounters": {
+        "drawCalls": 387,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 924272,
+        "vramMiB": 3000.546875
+      },
+      "afterCounters": {
+        "drawCalls": 387,
+        "nodeCount": 4032,
+        "resourceCount": 2256,
+        "triangles": 924272,
+        "vramMiB": 2969.046875
+      },
+      "counterDelta": {
+        "drawCalls": 0,
+        "nodeCount": 0,
+        "resourceCount": 0,
+        "triangles": 0,
+        "vramMiB": -31.5
+      },
+      "clipFramesBefore": 0,
+      "clipFramesAfter": 0
+    }
+  }
+}
