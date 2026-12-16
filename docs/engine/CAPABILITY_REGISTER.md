@@ -525,3 +525,8 @@ Lance 已批准 **TE-LIFE-ART-02 技术 `APPROVED_PARTIAL` 收口**（`3215def3`
 ### OA01 独立 L2 · 2026-12-17 · 修订开发结论
 
 11f9ac06 全栈实跑，FFT 128²/2C/目标 30 Hz、网格、vertex、LA 绑定、G20 深块显隐、FSR2 .77 与 S2-A 路径仍在，远镇暂停和返海恢复有实证。开关 OFF 仍有浪谷与颜色公式变更，回退等价性 FAIL。海面双窗 P95 超线，转身重复卡顿与持续负载分列。V09 短窗有相对风险。原生三次水线、同艇、隔离 C 档受测通过，连续返岸目标失败。观察与计数不足以证明 GPU 增量为零、历史等价、油膜消除或超越蓝时。工程 HOLD。[技术诊断](../../handoff/evidence/ocean-art-01-qa/diagnosis.md)
+
+### TE-OCEAN-ART-01-R01 / R01 独立 QA 与 TE-OCEAN-ART-01-R02 · 海洋着色器编译期专门化（2026-12-17）
+
+- **R01 回退契约补正与独立定向 QA（`26b08b63`）**：R01 回退子项获批 `APPROVED_SCOPED`（22/22 端点误差 `0.0`），OA01 整体维持 `QA_STATUS=FAIL` / `ENGINEERING_GATE=HOLD`；R01 独立 QA 单进程 V01 A/B/A 证实合并着色器 OFF 较历史 `8848c1f2` 存在约 `+2.0 ms` 均值 / `+2.3 ms` P95 可逆开销，并定位既有返岸失败为旧路线落入 `A02RockCollider_berm_anchor_n1` 及浅床 `-0.915 m`。
+- **R02 编译期端点专门化（锁定受测源码 `1f0ebac9226e87ed2738f9582195a9c8bff5e37c`，L2 开发第一阶段）**：以 `coastal_ocean_common.gdshaderinc` 单源 `#include` + `coastal_ocean.gdshader`（OFF，与 `8848c1f2` 归一化等价）与 `coastal_ocean_oa01.gdshader`（ON，精简 `-26.7%`）替换单着色器运行时大分支，经 `world_loader.gd`（`+3/-2`）一次性按既有开关绑定；`vertex()`、FFT `128²/2C/30 Hz`、浮力、`dry_hull`、公共光学、地形碰撞与生态全部冻结零改动。V01 五短窗实证 OFF 追平历史（`O−H: -0.203/-0.471 ms`）、ON 净降 `-0.716 mean / -0.843(fl)/-0.841(nr) ms P95`；7 机位视觉对照、2 短片、V06/V08/FFT/LA/隔离 F5-F9（`reef-on` 窗后 16/16）、19 真实档保护、私用无岩沙滩 `(3.0, 9.5)` ON/OFF 返岸与干净 G34-C OFF 短探针均 PASS。正式 45 s 海面 ON `53.058 FPS / P95 24.455 ms`（较 R01 ON `-0.803 ms`）、OFF `55.550 / 23.375 ms`（较 R01 合并 OFF `-1.686 ms` 且紧贴历史 `23.300 ms`）仍双超 `23.012 ms` 绝对门槛且共现第 5 航腿 `>100 ms` 公共尖峰（浅礁 ON/OFF `19.913/19.864 ms` PASS，V09 15 s 筛查 `20.677 ms` 仅诊断，Metal GPU 分通道 `UNKNOWN`）。维持 `ENGINEERING_GATE=HOLD`、`R02 QA_STATUS=NOT_RUN`（原 OA01 `FAIL` 保留），等待总控外审。[R02 交接与证据](../../handoff/TE-OCEAN-ART-01-R02_RESUME.md)

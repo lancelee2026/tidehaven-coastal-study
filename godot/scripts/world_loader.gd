@@ -781,7 +781,8 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	var am = ArrayMesh.new()
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
-	var sh: Shader = load("res://shaders/coastal_ocean.gdshader")
+	var use_oa01_variant: bool = ocean_s2b_enabled and ocean_art_01_enabled
+	var sh: Shader = load("res://shaders/coastal_ocean_oa01.gdshader" if use_oa01_variant else "res://shaders/coastal_ocean.gdshader")
 	var sm = ShaderMaterial.new()
 	sm.shader = sh
 	if ocean_s2b_enabled:
@@ -789,7 +790,7 @@ func _build_cottage_ocean(bld_root: Node3D, def: Dictionary) -> void:
 	sm.set_shader_parameter("survey", Vector4(xmin, ymin, xmax, ymax))
 	sm.set_shader_parameter("waterline_y", wl)
 	sm.set_shader_parameter("s2b_optics_weight", 1.0 if ocean_s2b_enabled else 0.0)
-	sm.set_shader_parameter("oa01_optics_weight", 1.0 if (ocean_s2b_enabled and ocean_art_01_enabled) else 0.0)
+	sm.set_shader_parameter("oa01_optics_weight", 1.0 if use_oa01_variant else 0.0)
 	if reef_water != null:
 		sm.set_shader_parameter("reef_seam_x", float(reef_water.survey["seamX"]))
 

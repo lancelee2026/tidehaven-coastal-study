@@ -1,0 +1,178 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "productionCollisionOrTerrainModified": false,
+  "acceptanceCriteriaRelaxed": false,
+  "historicalLegacyShoreLoopStatus": "FAIL (preserved unchanged; legacy target (4.5, 2.2) sits inside A02RockCollider_berm_anchor_n1 and 5s entry seabed is at -0.915m above -1.35m)",
+  "r02PrivateShoreFixture": {
+    "startXZ": [
+      3.0,
+      9.5
+    ],
+    "walkInSec": 8.5,
+    "diveTargetY": -1.35,
+    "returnRadiusM": 0.65,
+    "returnTimeoutSec": 14.0,
+    "midRouteTeleport": false,
+    "precheck": {
+      "bedAtX31Y": -3.137,
+      "bedStartY": 0.195,
+      "capsuleOverlapColliders": [],
+      "capsuleOverlapCount": 0,
+      "diveTargetY": -1.35,
+      "dryClearanceAboveWaterM": 0.161,
+      "precheckOk": true,
+      "seabedClearanceBelowDiveTargetAtX31M": 1.787,
+      "startXZ": [
+        3.0,
+        9.5
+      ],
+      "verticalRayCollider": "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider",
+      "verticalRayHitY": 0.195,
+      "waterlineY": 0.034
+    },
+    "onResult": {
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "loggerExit": 0,
+      "precheckPass": true,
+      "dryStart": true,
+      "sea": true,
+      "diveDownPass": true,
+      "returnBackPass": true,
+      "shoreLoopPass": true,
+      "detail": {
+        "afterDownFeet": [
+          32.265,
+          -1.635,
+          9.5
+        ],
+        "afterDownMode": 0,
+        "afterRiseFeet": [
+          32.266,
+          -0.503,
+          9.5
+        ],
+        "afterRiseMode": 0,
+        "afterWalkInBedY": -3.035,
+        "afterWalkInFeet": [
+          31.822,
+          -0.318,
+          9.5
+        ],
+        "backReached": true,
+        "diveTargetY": -1.35,
+        "downReached": true,
+        "finalDistXZ": 0.5487,
+        "finalFeet": [
+          3.548,
+          0.093,
+          9.528
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "returnTimeoutSec": 14.0,
+        "settleDispXZ": 0.0,
+        "settledFeet": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "walkInSec": 8.5
+      }
+    },
+    "offResult": {
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "gameExit": 0,
+      "loggerExit": 0,
+      "precheckPass": true,
+      "dryStart": true,
+      "sea": true,
+      "diveDownPass": true,
+      "returnBackPass": true,
+      "shoreLoopPass": true,
+      "detail": {
+        "afterDownFeet": [
+          32.324,
+          -1.627,
+          9.5
+        ],
+        "afterDownMode": 0,
+        "afterRiseFeet": [
+          32.325,
+          -0.495,
+          9.5
+        ],
+        "afterRiseMode": 0,
+        "afterWalkInBedY": -3.027,
+        "afterWalkInFeet": [
+          31.881,
+          -0.301,
+          9.5
+        ],
+        "backReached": true,
+        "diveTargetY": -1.35,
+        "downReached": true,
+        "finalDistXZ": 0.5486,
+        "finalFeet": [
+          3.548,
+          0.093,
+          9.528
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "returnTimeoutSec": 14.0,
+        "settleDispXZ": 0.0,
+        "settledFeet": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "walkInSec": 8.5
+      }
+    }
+  },
+  "r3CleanG34cOffProbe": {
+    "flags": [
+      "--no-g34c-dive-journal",
+      "--g34c-case",
+      "outer-off"
+    ],
+    "hasConflictingG34cFlags": false,
+    "gameExit": 0,
+    "loggerExit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "g34cOffCleanCascade": true
+    },
+    "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+    "g34cEnabled": false,
+    "oceanS2bEnabled": true,
+    "oceanArt01Enabled": false,
+    "lifeArt02Enabled": false,
+    "lifeArt03Enabled": false,
+    "s2bOpticsWeight": 1.0,
+    "oa01OpticsWeight": 0.0,
+    "host": {
+      "sampleCount": 3,
+      "thermalTimeline": [
+        "nominal",
+        "nominal",
+        "nominal"
+      ],
+      "allNominal": true,
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "anyThermWarn": false,
+      "smcWallWRange": null,
+      "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+    }
+  }
+}

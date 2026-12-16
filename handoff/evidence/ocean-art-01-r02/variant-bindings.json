@@ -1,0 +1,106 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorR01ProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "historicalBaselineSha": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+  "architecture": {
+    "strategy": "single_source_gdshaderinc_compile_time_variant_specialization",
+    "sharedInclude": "res://shaders/coastal_ocean_common.gdshaderinc",
+    "offVariant": "res://shaders/coastal_ocean.gdshader",
+    "onVariant": "res://shaders/coastal_ocean_oa01.gdshader",
+    "selector": "godot/scripts/world_loader.gd (selects coastal_ocean_oa01.gdshader when ocean_s2b_enabled and ocean_art_01_enabled, else coastal_ocean.gdshader)",
+    "mainGdModified": false,
+    "frozenSystemsModified": false,
+    "nonBinaryUniformAudit": {
+      "oa01_optics_weight": "Binary 0.0/1.0 only (single setter world_loader.gd:792); unreferenced uniform preserved in OFF wrapper for introspection compatibility.",
+      "s2b_optics_weight": "Binary 0.0/1.0 (world_loader.gd:791, ocean_s2b.gd:42); retained as runtime uniform.",
+      "a01_art_weight": "Non-binary runtime states (1.0/0.30/0.0 in lighting_env.gd); kept as runtime uniform and NOT specialized.",
+      "g24_surf_enabled_and_s2b_fft": "Retained as runtime uniforms; vertex() 100% unchanged."
+    }
+  },
+  "productionFiles": {
+    "godot/shaders/coastal_ocean_common.gdshaderinc": {
+      "bytes": 67149,
+      "sha256": "bca434980a19953a97a1b919535f038bed029db621ac1016db3d2296343dc186"
+    },
+    "godot/shaders/coastal_ocean.gdshader": {
+      "bytes": 327,
+      "sha256": "7d42ed016597d0e4671155da292398a2ddd46b1236eb14ccae0e8ef33a0a4ecd"
+    },
+    "godot/shaders/coastal_ocean_oa01.gdshader": {
+      "bytes": 388,
+      "sha256": "f786178467485cfb0c33599a17ecf9216585ff15c744e9af4318890d5f3ef846"
+    },
+    "godot/scripts/world_loader.gd": {
+      "bytes": 88282,
+      "sha256": "107431c49ac73d6a0da4555b2dfe0c978b76c9482becf3d32336fc7bdbc00c00"
+    }
+  },
+  "staticVerification": {
+    "files": {
+      "coastal_ocean_common.gdshaderinc": {
+        "sha256": "bca434980a19953a97a1b919535f038bed029db621ac1016db3d2296343dc186",
+        "bytes": 67149
+      },
+      "coastal_ocean.gdshader": {
+        "sha256": "7d42ed016597d0e4671155da292398a2ddd46b1236eb14ccae0e8ef33a0a4ecd",
+        "bytes": 327,
+        "preprocessedBytes": 35072
+      },
+      "coastal_ocean_oa01.gdshader": {
+        "sha256": "f786178467485cfb0c33599a17ecf9216585ff15c744e9af4318890d5f3ef846",
+        "bytes": 388,
+        "preprocessedBytes": 40988
+      },
+      "r01_combined_bytes": 55933,
+      "hist_8848c1f2_bytes": 37644
+    },
+    "vertexBlockSha256": {
+      "hist": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r01": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r02Off": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r02On": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "allIdentical": true
+    },
+    "offFragmentCodeIdenticalTo8848c1f2": true,
+    "deadCrossVariantSymbolsAbsent": {
+      "offHits": [],
+      "onHits": []
+    },
+    "endpointVerification22Cases": {
+      "casesTested": 22,
+      "r02OffMaxAbsErrVs8848c1f2": 0.0,
+      "r02OnMaxAbsErrVs26b08b63On": 0.0,
+      "allWithinFloat64Precision": true
+    }
+  },
+  "liveRuntimeBindings": {
+    "surfaceOn": {
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "oceanS2bEnabled": true,
+      "oceanArt01Enabled": true,
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "waveWeight": 1.0,
+      "fftMode": "MIT_FFT_128x128_2C_30HZ"
+    },
+    "surfaceOff": {
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "oceanS2bEnabled": true,
+      "oceanArt01Enabled": false,
+      "s2bWeight": 1.0,
+      "oaWeight": 0.0,
+      "waveWeight": 1.0
+    },
+    "g34cOff": {
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "g34cEnabled": false,
+      "oceanS2bEnabled": true,
+      "oceanArt01Enabled": false,
+      "lifeArt02Enabled": false,
+      "lifeArt03Enabled": false,
+      "s2bOpticsWeight": 1.0,
+      "oa01OpticsWeight": 0.0
+    }
+  }
+}

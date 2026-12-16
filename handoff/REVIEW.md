@@ -1,3 +1,17 @@
+# TE-OCEAN-ART-01-R02 · 海洋着色器执行效率定向攻坚（L2 开发第一阶段）· 2026-12-17
+
+**VARIANT_SPECIALIZATION_GATE=PASS_SCOPED · ROLLBACK_EQUIVALENCE=PASS_SCOPED · R1_SHORT_ATTRIBUTION_GATE=PASS · R2_VISUAL_AND_PROTECTION_GATE=PASS_SCOPED · R3_FIXED_FIXTURE_SHORE_LOOP_GATE=PASS_SCOPED · R3_G34C_OFF_PROBE_GATE=PASS · LEGACY_SHORE_LOOP_GATE=FAIL（历史保留）· SURFACE_PERFORMANCE_GATE=FAIL · REEF_PERFORMANCE_GATE=PASS · V09_RISK_SCREEN_15S=PASS_DIAGNOSTIC_ONLY · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_STATUS=NOT_RUN（R02；原 OA01 FAIL 保留，R01 回退子项 APPROVED_SCOPED）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+锁定受测生产源码 `1f0ebac9226e87ed2738f9582195a9c8bff5e37c`（相对 R01 `26b08b63` 仅改 `godot/` 下 4 文件：`coastal_ocean_common.gdshaderinc`、`coastal_ocean.gdshader`、`coastal_ocean_oa01.gdshader`、`world_loader.gd` `+3/-2`，`main.gd`、`vertex()` 及全部冻结系统零改动；本地交接 HEAD 相对受测源码 `godot/` 零差异）。采用单源 `#include` + `#define OCEAN_OA01_VARIANT` 编译期端点专门化：OFF 预处理 `35,072 B`（片元归一化代码与历史 `8848c1f2` 100% 一致），ON 预处理 `40,988 B`（较 R01 合并版 `-26.7%`），22/22 端点数学误差 `0.0`。
+
+R1 同机位 V01 五短窗（全 `nominal + AC_FULL`、`exit=0/0`）全过提前停止门槛：`O − H = -0.203 ms` 均值 / `-0.471 ms` P95（`+0.643 FPS`）；`N vs avg(C1, C2) = -0.716 ms` 均值 / **`-0.843(fl)/-0.841(nr) ms` P95（`+1.874 FPS`）**，`C1↔C2` 漂移 `0.076/0.287 ms <= 0.5 ms`。R2 7 机位 `O vs H` 与 `N vs C` 对照、2 段 720p 短片（零试用猫，诚实披露实机海钟未冻结）、V06 3/3、V08 `13.86 m` 复登同艇与 `dry_hull`、FFT 暂停 `0` / 恢复 `+63`、LA01/02/03、隔离非空档 F5/F9（于 `reef-on` 窗后 16/16 全通）及 19/19 真实存档指纹未变全部通过。R3 仅改私有诊断夹具（零改生产碰撞/地形、保留 `-1.35 m / 0.65 m / 14.0 s` 判据）：无岩开阔沙滩 `(3.0, 9.5)` 预检与 ON/OFF 返岸均 PASS（`0.5487 / 0.5486 m`，`LAND`），干净 G34-C OFF 短探针（`--no-g34c-dive-journal --g34c-case outer-off`）`gameExit=0, loggerExit=0` PASS。
+
+R4 四段独立进程正式窗 + 可选 V09 15 s 筛查全 `nominal + AC_FULL`、`exit=0/0`（GPU 分通道 `UNKNOWN`）：**Surface ON `53.058 FPS / P95 24.455 ms / max 139.758 ms`（FAIL，较 R01 ON `-0.803 ms`）**、**Surface OFF `55.550 FPS / P95 23.375 ms / max 129.105 ms`（FAIL，较 R01 合并 OFF `-1.686 ms` 且紧贴历史 `8848c1f2` `23.300 ms`）**、Reef ON `59.837 FPS / P95 19.913 ms`（PASS）、Reef OFF `59.999 FPS / P95 19.864 ms`（PASS）、V09 ON 15 s 筛查 `51.873 FPS / P95 20.677 ms`（仅诊断，不替代 E01 10 min）。两段 45 s 海面仍超 `23.012 ms` 绝对门槛并复现公共第 5 航腿 `>100 ms` 尖峰，按硬门槛维持 `ENGINEERING_GATE=HOLD`，保留 `RENDER-JITTER-01` P0、猫商业许可 P0 及全部历史债务。使用 1/1 次解析无效重试（已留档），0 次性能重试。立即停机，等待研发总控实际 GitHub 外审。
+
+[R02 接力](TE-OCEAN-ART-01-R02_RESUME.md) · [门禁](evidence/ocean-art-01-r02/gates.json) · [变体绑定](evidence/ocean-art-01-r02/variant-bindings.json) · [五短窗归因](evidence/ocean-art-01-r02/short-attribution.json) · [正式性能](evidence/ocean-art-01-r02/performance.json) · [夹具分诊](evidence/ocean-art-01-r02/fixture-triage.json) · [索引](evidence/ocean-art-01-r02/index.json)
+
+---
+
 # TE-OCEAN-ART-01-R01 · HOLD 状态独立定向 QA（L2）· 2026-12-17
 
 **ROLLBACK_EQUIVALENCE=PASS_SCOPED · SURFACE_PERFORMANCE_GATE=FAIL · SHORE_LOOP=FAIL · V06_V08_PROTECTION=PASS_SCOPED · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_LEVEL=L2 · QA_STATUS=FAIL（原 OA01 FAIL 保留）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

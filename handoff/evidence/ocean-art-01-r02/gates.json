@@ -1,0 +1,35 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "stage": "DEV_PHASE_1",
+  "qaLevel": "L2",
+  "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorR01ProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "priorLocalQaHead": "2f08d0c6a45f97add122410841cf549e20be742f",
+  "priorPublicParentSnapshot": "27aaccfdc82ae13ac45baffdbac698270d8caa24",
+  "gates": {
+    "VARIANT_SPECIALIZATION_GATE": "PASS_SCOPED",
+    "ROLLBACK_EQUIVALENCE": "PASS_SCOPED",
+    "R1_SHORT_ATTRIBUTION_GATE": "PASS",
+    "R2_VISUAL_AND_PROTECTION_GATE": "PASS_SCOPED",
+    "R3_FIXED_FIXTURE_SHORE_LOOP_GATE": "PASS_SCOPED",
+    "R3_G34C_OFF_PROBE_GATE": "PASS",
+    "LEGACY_SHORE_LOOP_GATE": "FAIL",
+    "SURFACE_PERFORMANCE_GATE": "FAIL",
+    "REEF_PERFORMANCE_GATE": "PASS",
+    "V09_RISK_SCREEN_15S": "PASS_DIAGNOSTIC_ONLY",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+    "WORKSPACE_GATE": "PASS",
+    "R02_QA_STATUS": "NOT_RUN",
+    "PRIOR_OA01_QA_STATUS": "FAIL",
+    "R01_ROLLBACK_SUBITEM_STATUS": "APPROVED_SCOPED",
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN"
+  },
+  "holdReasons": [
+    "Formal 45s surface_on (P95 24.455 ms) and surface_off (P95 23.375 ms) both exceed absolute P95 <= 23.012 ms gate and exhibit shared >100 ms Leg-5 turn spikes (RENDER-JITTER-01 P0).",
+    "R02 independent QA not yet run (QA_STATUS=NOT_RUN); prior OA01 QA FAIL preserved.",
+    "Commercial cat asset license P0 blocker (G30-GTM-COMMERCIAL-CAT-LICENSE) and historical quality/perf debt remain open."
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "absoluteGate": {
+    "fpsMin": 45.0,
+    "p95MaxMs": 23.012,
+    "bothFloorAndNearestRankReported": true
+  },
+  "formalWindows": {
+    "surface_on": {
+      "label": "R02 Surface 45s ON (coastal_ocean_oa01.gdshader)",
+      "case": "surface",
+      "tag": "on",
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "display": {
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "quality": "medium",
+        "upsamplingScale": 0.77,
+        "vsync": 1,
+        "cap": 60,
+        "driver": "metal",
+        "adapter": "Apple M4 (Apple9)"
+      },
+      "gameExit": 0,
+      "loggerExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "host": {
+        "sampleCount": 14,
+        "thermalTimeline": [
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "metrics": {
+        "frames": 2422,
+        "measuredSecs": 45.648,
+        "fps": 53.058,
+        "meanMs": 18.847,
+        "p50Ms": 18.406,
+        "p95FloorMs": 24.455,
+        "p95NearestRankMs": 24.455,
+        "p99FloorMs": 28.709,
+        "p99NearestRankMs": 28.709,
+        "maxMs": 139.758,
+        "over23_012Ms": 206,
+        "over33_333Ms": 12,
+        "over50Ms": 3,
+        "over100Ms": 1,
+        "passFps45": true,
+        "passP95Floor": false,
+        "passP95NearestRank": false,
+        "passAbsoluteGate": false
+      },
+      "cpuRenderP95Ms": 1.444,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 158.01,
+      "legCount": 16
+    },
+    "surface_off": {
+      "label": "R02 Surface 45s OFF (coastal_ocean.gdshader)",
+      "case": "surface",
+      "tag": "off",
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "display": {
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "quality": "medium",
+        "upsamplingScale": 0.77,
+        "vsync": 1,
+        "cap": 60,
+        "driver": "metal",
+        "adapter": "Apple M4 (Apple9)"
+      },
+      "gameExit": 0,
+      "loggerExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "host": {
+        "sampleCount": 14,
+        "thermalTimeline": [
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "metrics": {
+        "frames": 2534,
+        "measuredSecs": 45.617,
+        "fps": 55.55,
+        "meanMs": 18.002,
+        "p50Ms": 17.399,
+        "p95FloorMs": 23.375,
+        "p95NearestRankMs": 23.375,
+        "p99FloorMs": 26.055,
+        "p99NearestRankMs": 26.055,
+        "maxMs": 129.105,
+        "over23_012Ms": 159,
+        "over33_333Ms": 9,
+        "over50Ms": 5,
+        "over100Ms": 2,
+        "passFps45": true,
+        "passP95Floor": false,
+        "passP95NearestRank": false,
+        "passAbsoluteGate": false
+      },
+      "cpuRenderP95Ms": 1.416,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 157.15,
+      "legCount": 16
+    },
+    "reef_on": {
+      "label": "R02 Reef 30s ON (coastal_ocean_oa01.gdshader)",
+      "case": "reef",
+      "tag": "on",
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "display": {
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "quality": "medium",
+        "upsamplingScale": 0.77,
+        "vsync": 1,
+        "cap": 60,
+        "driver": "metal",
+        "adapter": "Apple M4 (Apple9)"
+      },
+      "gameExit": 0,
+      "loggerExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "boatPreserved": true,
+        "entryCamera": true,
+        "focus": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDive": true,
+        "nativeIsolatedF5F9": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalEntry": true,
+        "observedButterfly": true,
+        "recorded": true,
+        "reefReady": true,
+        "torch": true,
+        "validReef": true
+      },
+      "host": {
+        "sampleCount": 16,
+        "thermalTimeline": [
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "metrics": {
+        "frames": 1843,
+        "measuredSecs": 30.8,
+        "fps": 59.837,
+        "meanMs": 16.712,
+        "p50Ms": 16.681,
+        "p95FloorMs": 19.913,
+        "p95NearestRankMs": 19.913,
+        "p99FloorMs": 21.53,
+        "p99NearestRankMs": 21.53,
+        "maxMs": 55.439,
+        "over23_012Ms": 6,
+        "over33_333Ms": 2,
+        "over50Ms": 1,
+        "over100Ms": 0,
+        "passFps45": true,
+        "passP95Floor": true,
+        "passP95NearestRank": true,
+        "passAbsoluteGate": true
+      },
+      "cpuRenderP95Ms": 0.849,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 67.92,
+      "legCount": 12
+    },
+    "reef_off": {
+      "label": "R02 Reef 30s OFF (coastal_ocean.gdshader)",
+      "case": "reef",
+      "tag": "off",
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "display": {
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "quality": "medium",
+        "upsamplingScale": 0.77,
+        "vsync": 1,
+        "cap": 60,
+        "driver": "metal",
+        "adapter": "Apple M4 (Apple9)"
+      },
+      "gameExit": 0,
+      "loggerExit": 0,
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nativeDive": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "reefReady": true,
+        "validReef": true
+      },
+      "host": {
+        "sampleCount": 12,
+        "thermalTimeline": [
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal",
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "metrics": {
+        "frames": 1847,
+        "measuredSecs": 30.784,
+        "fps": 59.999,
+        "meanMs": 16.667,
+        "p50Ms": 16.613,
+        "p95FloorMs": 19.864,
+        "p95NearestRankMs": 19.864,
+        "p99FloorMs": 21.378,
+        "p99NearestRankMs": 21.378,
+        "maxMs": 29.085,
+        "over23_012Ms": 2,
+        "over33_333Ms": 0,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "passFps45": true,
+        "passP95Floor": true,
+        "passP95NearestRank": true,
+        "passAbsoluteGate": true
+      },
+      "cpuRenderP95Ms": 0.867,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 67.96,
+      "legCount": 12
+    }
+  },
+  "optionalV09RiskScreen15s": {
+    "label": "R02 V09 Rain-Night 15s ON Risk Screen (Diagnostic Only)",
+    "case": "v09",
+    "tag": "on",
+    "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+    "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "display": {
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "quality": "medium",
+      "upsamplingScale": 0.77,
+      "vsync": 1,
+      "cap": 60,
+      "driver": "metal",
+      "adapter": "Apple M4 (Apple9)"
+    },
+    "gameExit": 0,
+    "loggerExit": 0,
+    "manifestErrors": [],
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "rainNight": true,
+      "recorded": true
+    },
+    "host": {
+      "sampleCount": 10,
+      "thermalTimeline": [
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal",
+        "nominal"
+      ],
+      "allNominal": true,
+      "powerModes": [
+        "AC_FULL"
+      ],
+      "anyThermWarn": false,
+      "smcWallWRange": null,
+      "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+    },
+    "metrics": {
+      "frames": 807,
+      "measuredSecs": 15.557,
+      "fps": 51.873,
+      "meanMs": 19.278,
+      "p50Ms": 19.142,
+      "p95FloorMs": 20.677,
+      "p95NearestRankMs": 20.677,
+      "p99FloorMs": 21.41,
+      "p99NearestRankMs": 21.41,
+      "maxMs": 25.49,
+      "over23_012Ms": 1,
+      "over33_333Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "passFps45": true,
+      "passP95Floor": true,
+      "passP95NearestRank": true,
+      "passAbsoluteGate": true
+    },
+    "cpuRenderP95Ms": 2.08,
+    "gpuPassTiming": "UNKNOWN",
+    "motionDistanceM": null,
+    "legCount": null,
+    "substitutesForE01TenMinuteSoak": false,
+    "inheritedLongSoakRisk": "OPEN (PERF-THERMAL-01 / V09 sustained soak not run in R02)"
+  },
+  "comparisons": {
+    "surface_R02_OFF_vs_R01_merged_OFF": {
+      "r01MergedOff": {
+        "fps": 52.199,
+        "p95Ms": 25.061
+      },
+      "r02Off": {
+        "fps": 55.55,
+        "p95Ms": 23.375
+      },
+      "deltaFps": 3.351,
+      "deltaP95Ms": -1.686
+    },
+    "surface_R02_OFF_vs_R01_hist_8848": {
+      "r01Hist8848": {
+        "fps": 56.092,
+        "p95Ms": 23.3
+      },
+      "r02Off": {
+        "fps": 55.55,
+        "p95Ms": 23.375
+      },
+      "deltaFps": -0.542,
+      "deltaP95Ms": 0.075
+    },
+    "surface_R02_ON_vs_R01_ON": {
+      "r01On": {
+        "fps": 52.213,
+        "p95Ms": 25.258
+      },
+      "r02On": {
+        "fps": 53.058,
+        "p95Ms": 24.455
+      },
+      "deltaFps": 0.845,
+      "deltaP95Ms": -0.803
+    },
+    "surface_R02_ON_minus_R02_OFF": {
+      "deltaFps": -2.492,
+      "deltaMeanMs": 0.845,
+      "deltaP95Ms": 1.08
+    },
+    "reef_R02_ON_minus_R02_OFF": {
+      "deltaFps": -0.162,
+      "deltaMeanMs": 0.045,
+      "deltaP95Ms": 0.049
+    }
+  },
+  "verdict": {
+    "surfaceOnGate": "FAIL",
+    "surfaceOffGate": "FAIL",
+    "reefOnGate": "PASS",
+    "reefOffGate": "PASS",
+    "overallFormalPerformanceGate": "FAIL",
+    "reason": "Both surface_on (P95 24.455 ms, max 139.758 ms) and surface_off (P95 23.375 ms, max 129.105 ms) exceed absolute P95 <= 23.012 ms gate and reproduce the shared pre-existing Leg-5 turn >100 ms spike (RENDER-JITTER-01 P0). Relative gains from shader specialization do NOT override absolute gates; ENGINEERING_GATE remains HOLD."
+  }
+}

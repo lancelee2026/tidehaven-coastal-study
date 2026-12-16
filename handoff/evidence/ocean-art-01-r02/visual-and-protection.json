@@ -1,0 +1,536 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "visualPairs": {
+    "offVsHistorical8848": {
+      "gameExit": 0,
+      "loggerExit": 0,
+      "allPhotosSaved": true,
+      "manifestErrors": [],
+      "vantages": {
+        "V01_surface_day": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 4.768,
+          "refClock": 4.912,
+          "deltaClockSec": 0.144,
+          "madRgb255": 9.065,
+          "p95AbsDiff255": 43.0,
+          "candDrawCalls": 481,
+          "refDrawCalls": 485,
+          "candTriangles": 1334357,
+          "refTriangles": 1339378,
+          "cameraInsideCollider": false
+        },
+        "V02_shallow_day": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 6.549,
+          "refClock": 6.668,
+          "deltaClockSec": 0.119,
+          "madRgb255": 8.543,
+          "p95AbsDiff255": 31.0,
+          "candDrawCalls": 164,
+          "refDrawCalls": 164,
+          "candTriangles": 281159,
+          "refTriangles": 281159,
+          "cameraInsideCollider": false
+        },
+        "V05_seabed_up_day": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 8.281,
+          "refClock": 8.389,
+          "deltaClockSec": 0.108,
+          "madRgb255": 24.624,
+          "p95AbsDiff255": 114.0,
+          "candDrawCalls": 130,
+          "refDrawCalls": 130,
+          "candTriangles": 567667,
+          "refTriangles": 567667,
+          "cameraInsideCollider": false
+        },
+        "V05_seabed_up_night": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 16.348,
+          "refClock": 16.453,
+          "deltaClockSec": 0.105,
+          "madRgb255": 9.786,
+          "p95AbsDiff255": 51.0,
+          "candDrawCalls": 79,
+          "refDrawCalls": 77,
+          "candTriangles": 557479,
+          "refTriangles": 557225,
+          "cameraInsideCollider": false
+        },
+        "V07_shore_rocks_day": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 10.031,
+          "refClock": 10.132,
+          "deltaClockSec": 0.101,
+          "madRgb255": 4.448,
+          "p95AbsDiff255": 19.0,
+          "candDrawCalls": 645,
+          "refDrawCalls": 645,
+          "candTriangles": 476878,
+          "refTriangles": 476878,
+          "cameraInsideCollider": false
+        },
+        "V09_cottage_window_day": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 11.791,
+          "refClock": 11.908,
+          "deltaClockSec": 0.117,
+          "madRgb255": 3.437,
+          "p95AbsDiff255": 17.0,
+          "candDrawCalls": 284,
+          "refDrawCalls": 284,
+          "candTriangles": 556096,
+          "refTriangles": 556096,
+          "cameraInsideCollider": false
+        },
+        "V09_cottage_window_night": {
+          "candShader": "res://shaders/coastal_ocean.gdshader",
+          "refSide": "hist_8848",
+          "candClock": 14.593,
+          "refClock": 14.712,
+          "deltaClockSec": 0.119,
+          "madRgb255": 3.04,
+          "p95AbsDiff255": 15.0,
+          "candDrawCalls": 387,
+          "refDrawCalls": 387,
+          "candTriangles": 924272,
+          "refTriangles": 924272,
+          "cameraInsideCollider": false
+        }
+      }
+    },
+    "onVsR01_26b08b63": {
+      "gameExit": 0,
+      "loggerExit": 0,
+      "allPhotosSaved": true,
+      "manifestErrors": [],
+      "clipsRecorded": {
+        "v01_day_r02_on": {
+          "frames": 85,
+          "shaderPath": "res://shaders/coastal_ocean_oa01.gdshader",
+          "vantage": "V01_surface_day"
+        },
+        "v05_day_r02_on": {
+          "frames": 95,
+          "shaderPath": "res://shaders/coastal_ocean_oa01.gdshader",
+          "vantage": "V05_seabed_up_day"
+        }
+      },
+      "vantages": {
+        "V01_surface_day": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 4.857,
+          "refClock": 13.206,
+          "deltaClockSec": 8.349,
+          "madRgb255": 19.052,
+          "p95AbsDiff255": 68.0,
+          "candDrawCalls": 475,
+          "refDrawCalls": 473,
+          "candTriangles": 1322994,
+          "refTriangles": 1364432,
+          "cameraInsideCollider": false
+        },
+        "V02_shallow_day": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 14.901,
+          "refClock": 15.032,
+          "deltaClockSec": 0.131,
+          "madRgb255": 8.273,
+          "p95AbsDiff255": 32.0,
+          "candDrawCalls": 164,
+          "refDrawCalls": 164,
+          "candTriangles": 281159,
+          "refTriangles": 281159,
+          "cameraInsideCollider": false
+        },
+        "V05_seabed_up_day": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 16.653,
+          "refClock": 24.937,
+          "deltaClockSec": 8.284,
+          "madRgb255": 39.524,
+          "p95AbsDiff255": 92.0,
+          "candDrawCalls": 90,
+          "refDrawCalls": 118,
+          "candTriangles": 578731,
+          "refTriangles": 578301,
+          "cameraInsideCollider": false
+        },
+        "V05_seabed_up_night": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 33.037,
+          "refClock": 33.14,
+          "deltaClockSec": 0.103,
+          "madRgb255": 3.483,
+          "p95AbsDiff255": 15.0,
+          "candDrawCalls": 88,
+          "refDrawCalls": 88,
+          "candTriangles": 572781,
+          "refTriangles": 572781,
+          "cameraInsideCollider": false
+        },
+        "V07_shore_rocks_day": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 26.632,
+          "refClock": 26.738,
+          "deltaClockSec": 0.106,
+          "madRgb255": 5.966,
+          "p95AbsDiff255": 27.0,
+          "candDrawCalls": 605,
+          "refDrawCalls": 605,
+          "candTriangles": 476192,
+          "refTriangles": 476192,
+          "cameraInsideCollider": false
+        },
+        "V09_cottage_window_day": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 28.404,
+          "refClock": 28.533,
+          "deltaClockSec": 0.129,
+          "madRgb255": 3.407,
+          "p95AbsDiff255": 17.0,
+          "candDrawCalls": 272,
+          "refDrawCalls": 272,
+          "candTriangles": 556330,
+          "refTriangles": 556330,
+          "cameraInsideCollider": false
+        },
+        "V09_cottage_window_night": {
+          "candShader": "res://shaders/coastal_ocean_oa01.gdshader",
+          "refSide": "r01_on",
+          "candClock": 31.271,
+          "refClock": 31.41,
+          "deltaClockSec": 0.139,
+          "madRgb255": 3.037,
+          "p95AbsDiff255": 14.0,
+          "candDrawCalls": 387,
+          "refDrawCalls": 387,
+          "candTriangles": 924272,
+          "refTriangles": 924272,
+          "cameraInsideCollider": false
+        }
+      }
+    },
+    "phaseDisclosure": "Live sea clock, FFT wave phase, clouds, birds, and fish are NOT frozen across sequential captures (deltaClockSec 0.10-0.14s for stills, ~8.3s on V01/V05 ON due to interleaved 8.2s clip capture). Pixel identity is NOT claimed from live frames; mathematical equivalence is established analytically in variant-bindings.json (0.0 max error across 22 cases) and visually verified free of wave/optical regressions.",
+    "trialCatInPublicMedia": false,
+    "media": {
+      "on_V01_surface_day": {
+        "file": "media/V01_surface_day_r02_on_vs_r01_on.jpg",
+        "bytes": 49313,
+        "sha256": "dbdbb87ac9e4741f620a337a6b273b346de8410d1105839e370297daafbb33dd"
+      },
+      "on_V02_shallow_day": {
+        "file": "media/V02_shallow_day_r02_on_vs_r01_on.jpg",
+        "bytes": 82109,
+        "sha256": "deed3079c4dd4a53da9108bf7c5dd253225067d21044b2e166742ffddbb0d89a"
+      },
+      "on_V05_seabed_up_day": {
+        "file": "media/V05_seabed_up_day_r02_on_vs_r01_on.jpg",
+        "bytes": 57369,
+        "sha256": "279f125ed04f3e864a068044118d3f49ad39040b71adcee88a7e2c9503887ec9"
+      },
+      "on_V05_seabed_up_night": {
+        "file": "media/V05_seabed_up_night_r02_on_vs_r01_on.jpg",
+        "bytes": 25845,
+        "sha256": "26eda17f3b0dffcb6541a1b322aafafe0c7d59ec1f9548809f54a1620813523d"
+      },
+      "on_V07_shore_rocks_day": {
+        "file": "media/V07_shore_rocks_day_r02_on_vs_r01_on.jpg",
+        "bytes": 89152,
+        "sha256": "3556f363e08c277d9c2956d72b90b68203a86209da60c03520e3406984c5902d"
+      },
+      "on_V09_cottage_window_day": {
+        "file": "media/V09_cottage_window_day_r02_on_vs_r01_on.jpg",
+        "bytes": 71016,
+        "sha256": "a728c51451b7bc5e07177f68488da3da973572b87b2787c314aa8f36bca54ff5"
+      },
+      "on_V09_cottage_window_night": {
+        "file": "media/V09_cottage_window_night_r02_on_vs_r01_on.jpg",
+        "bytes": 51642,
+        "sha256": "c7dfcf8e1fa53ddb3d211daf37b26ecba7581232a8bdc5904ba4d84595ff9581"
+      },
+      "off_V01_surface_day": {
+        "file": "media/V01_surface_day_r02_off_vs_hist.jpg",
+        "bytes": 49616,
+        "sha256": "df7c656681eb0da1bdd1e3acc827bf65402229edd02dcf013fa066c5a40473e7"
+      },
+      "off_V05_seabed_up_day": {
+        "file": "media/V05_seabed_up_day_r02_off_vs_hist.jpg",
+        "bytes": 97944,
+        "sha256": "c750b9b05e7edd502b7b47cdcbfe179f5df78242ef81dda1462035a9d44876b1"
+      },
+      "off_V09_cottage_window_day": {
+        "file": "media/V09_cottage_window_day_r02_off_vs_hist.jpg",
+        "bytes": 69472,
+        "sha256": "a91b8e12078829ff96b24003e68fd48c2c5c594fa93f3b7ce072551b9bf04d7e"
+      },
+      "clip_v01_day_r02_on": {
+        "file": "media/v01_day_r02_on.mp4",
+        "bytes": 865054,
+        "sha256": "ff5590fe203324866a37868e2d596441bf891e5388f341f773202c55fdfa9103"
+      },
+      "clip_v05_day_r02_on": {
+        "file": "media/v05_day_r02_on.mp4",
+        "bytes": 1241570,
+        "sha256": "d84a99c7d3eda9a06c3826ac37b1a4b1ac2d6177c683b922453c8c5dbbb7091c"
+      }
+    }
+  },
+  "protection": {
+    "protectOnRun": {
+      "gameExit": 1,
+      "loggerExit": 0,
+      "noteOnExit1": "All ocean protection checks (shoreLoopR02Fixture, v06WaterlineCrossings 3/3, v08BoatLifecycle, fftPauseResume, boatPreservedAcrossSave) PASSED. Exit 1 came solely from invoking _controls_and_save() at beach surface instead of underwater reef; non-empty F5/F9 + abalone/conch/butterflyfish + torch + boat preservation was cleanly executed and PASSED 16/16 inside reef-on post-window (matching paired.gd).",
+      "v06WaterlineCrossings": {
+        "allOk": true,
+        "cycles": [
+          {
+            "cycle": 1,
+            "dived": true,
+            "ok": true,
+            "subBlend": 1.0,
+            "subUnderwaterEnv": true,
+            "surfBlend": 0.0,
+            "surfRestoredEnv": true
+          },
+          {
+            "cycle": 2,
+            "dived": true,
+            "ok": true,
+            "subBlend": 1.0,
+            "subUnderwaterEnv": true,
+            "surfBlend": 0.0,
+            "surfRestoredEnv": true
+          },
+          {
+            "cycle": 3,
+            "dived": true,
+            "ok": true,
+            "subBlend": 1.0,
+            "subUnderwaterEnv": true,
+            "surfBlend": 0.0,
+            "surfRestoredEnv": true
+          }
+        ]
+      },
+      "v08BoatLifecycle": {
+        "boardedFirst": true,
+        "boatHeaveY": 0.064,
+        "canBoardInitial": true,
+        "canReboardFromWater": true,
+        "dismounted": true,
+        "dryHullActive": true,
+        "dryHullVec": [
+          17.26,
+          -23.8,
+          1.57,
+          1.0
+        ],
+        "ok": true,
+        "present": true,
+        "reboardedSameHull": true,
+        "sailDistanceM": 13.86,
+        "sailNotice": "",
+        "snapAfter": {
+          "cargo": {},
+          "id": "east_wharf_dinghy",
+          "xz": [
+            31.113208770752,
+            -23.7999992370605
+          ],
+          "yaw": 1.570796327
+        },
+        "snapBefore": {
+          "cargo": {},
+          "id": "east_wharf_dinghy",
+          "xz": [
+            17.2600002288818,
+            -23.7999992370605
+          ],
+          "yaw": 1.570796327
+        },
+        "swamBack": true
+      },
+      "fftPauseResume": {
+        "awayDiag0": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 84.126,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 4375,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": true,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "awayDiag1": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 85.643,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 4375,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": true,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "awayDispatchDelta": 0,
+        "awayPos": [
+          -18.0,
+          5.2,
+          -92.0
+        ],
+        "backDiag0": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 87.473,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 4467,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "backDiag1": {
+          "cascades": 2,
+          "contract": {
+            "fftActive": true,
+            "fftCascades": 2,
+            "fftMapSize": 128,
+            "fftUpdateHz": 30.0,
+            "storm": 0.0,
+            "surfaceClock": 88.678,
+            "swell": 0.92,
+            "waterlineY": 0.034,
+            "wind": [
+              -0.55,
+              0.22
+            ]
+          },
+          "dispatchCount": 4530,
+          "fftEnabled": true,
+          "mapSize": 128,
+          "pausedByVisibility": false,
+          "updateHz": 30.0,
+          "weather": "day"
+        },
+        "backDispatchDelta": 63,
+        "backPos": [
+          24.0,
+          0.55,
+          4.0
+        ],
+        "ok": true,
+        "pausedOk": true,
+        "present": true,
+        "resumedOk": true
+      },
+      "laProtection": {
+        "catClips": 51,
+        "catG30Active": true,
+        "lifeArt02Enabled": true,
+        "lifeArt03Enabled": true
+      },
+      "boatPreservedAcrossSave": true
+    },
+    "protectOffRun": {
+      "gameExit": 0,
+      "loggerExit": 0,
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "checks": {
+        "dryStart": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreDiveDown": true,
+        "shoreFixturePrecheck": true,
+        "shoreLoopR02Fixture": true,
+        "shoreReturnBack": true
+      },
+      "laProtection": {
+        "catClips": 51,
+        "catG30Active": true,
+        "lifeArt02Enabled": true,
+        "lifeArt03Enabled": true
+      }
+    },
+    "reefOnPostWindowGameplayAndIsolatedSave": {
+      "sourceRun": "r4_reef_on (post-window outside 30.6s measured interval)",
+      "torch": true,
+      "nativeAbalone": true,
+      "nativeConch": true,
+      "observedButterfly": true,
+      "nativeJournal": true,
+      "nativeIsolatedF5F9": true,
+      "boatPreserved": true,
+      "isolatedChecks": {
+        "bytesStable": true,
+        "payloadOk": true,
+        "rotationOk": true,
+        "schemaOk": true,
+        "secondF9Ok": true,
+        "surfaceMoveOk": true,
+        "surfaceOk": true
+      },
+      "isolatedSchema": "2.1.0",
+      "isolatedStory": "g33b"
+    },
+    "realSaves19Paths": {
+      "pathCount": 19,
+      "presentCount": 1,
+      "absentCount": 18,
+      "byteIdenticalBeforeAfter": true,
+      "aggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "perFileHashesOrContentsPublished": false
+    }
+  }
+}
