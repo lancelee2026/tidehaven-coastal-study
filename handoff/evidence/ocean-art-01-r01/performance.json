@@ -1,0 +1,1082 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "historicalShaderRef": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf / 0296d6c20f1ddc6149a0e090f701776409ab3262",
+  "threshold": {
+    "fpsMin": 45.0,
+    "p95MaxMs": 23.012,
+    "windowMinSec": 45.0
+  },
+  "caveats": [
+    "A (surface-hist) is a controlled in-memory historical shader diagnostic on the same production scene, NOT an official acceptance run of the full historical 8848c1f2 codebase.",
+    "B (surface-off) and C (surface-on) are formal windows on locked production source 26b08b63a9db1f0c3e27241d77d334912c94aa9d.",
+    "Single-pair deltas are for controlled-condition attribution only and do not establish long-term thermal/performance equivalence.",
+    "GPU per-pass timing is UNKNOWN on Godot 4.7.2 Metal (viewport_get_measured_render_time_gpu returns 0.0).",
+    "Formal gate FAIL on A/B does NOT grant a pass to C; all three independently FAIL P95 <= 23.012 ms."
+  ],
+  "comparisons": {
+    "B_minus_A_r01Off_vs_hist": {
+      "fps": -3.8929,
+      "meanMs": 1.32958,
+      "maxMs": -1.996,
+      "deltaFloorMs": {
+        "50": 1.404,
+        "95": 1.761,
+        "99": 1.462
+      },
+      "deltaNRms": {
+        "50": 1.396,
+        "95": 1.761,
+        "99": 1.462
+      },
+      "over23_012Delta": 69,
+      "powerMeanW": -15.0961,
+      "rssPeakMiB": -67.3,
+      "fftDispatchDeltaDiff": -79
+    },
+    "C_minus_B_r01On_vs_r01Off": {
+      "fps": 0.0143,
+      "meanMs": -0.00524,
+      "maxMs": 16.414,
+      "deltaFloorMs": {
+        "50": 0.034,
+        "95": 0.197,
+        "99": 0.149
+      },
+      "deltaNRms": {
+        "50": 0.044,
+        "95": 0.197,
+        "99": 0.149
+      },
+      "over23_012Delta": -5,
+      "powerMeanW": 19.9274,
+      "rssPeakMiB": 44.2,
+      "fftDispatchDeltaDiff": -1
+    },
+    "C_minus_A_r01On_vs_hist": {
+      "fps": -3.8786,
+      "meanMs": 1.32434,
+      "maxMs": 14.418,
+      "deltaFloorMs": {
+        "50": 1.438,
+        "95": 1.958,
+        "99": 1.611
+      },
+      "deltaNRms": {
+        "50": 1.44,
+        "95": 1.958,
+        "99": 1.611
+      },
+      "over23_012Delta": 64,
+      "powerMeanW": 4.8313,
+      "rssPeakMiB": -23.1,
+      "fftDispatchDeltaDiff": -80
+    },
+    "allThreeNominalFullWindow": true,
+    "allThreeAcFull": true,
+    "allThreeNumericPass": false
+  },
+  "runs": {
+    "surface-hist": {
+      "supervisor": {
+        "gamePid": 76297,
+        "gameBirth": "Thu Dec 17 01:06:57 2026",
+        "gameExit": 0,
+        "loggerPid": 76299,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797440817.92,
+        1797440878.025
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "r01_surface",
+          "unix": [
+            1797440831.25612,
+            1797440876.97673
+          ],
+          "warmFromFirstSample": 13.336,
+          "n": 2564,
+          "seconds": 45.710988,
+          "wallSeconds": 45.72061,
+          "fps": 56.09155,
+          "meanMs": 17.828,
+          "quantiles": {
+            "floor": {
+              "50": 17.348,
+              "95": 23.3,
+              "99": 25.327
+            },
+            "nr": {
+              "50": 17.346,
+              "95": 23.3,
+              "99": 25.327
+            }
+          },
+          "maxMs": 103.933,
+          "overIndices0": {
+            "33.333": [
+              500,
+              508,
+              512,
+              633
+            ],
+            "50": [
+              633
+            ],
+            "100": [
+              633
+            ]
+          },
+          "tail": {
+            "500": {
+              "endSec": 8.7799,
+              "ms": 41.304,
+              "leg": 4,
+              "offsetMs": 189.87
+            },
+            "508": {
+              "endSec": 8.939,
+              "ms": 35.028,
+              "leg": 4,
+              "offsetMs": 348.95
+            },
+            "512": {
+              "endSec": 9.044,
+              "ms": 47.982,
+              "leg": 4,
+              "offsetMs": 454.03
+            },
+            "633": {
+              "endSec": 11.4168,
+              "ms": 103.933,
+              "leg": 5,
+              "offsetMs": 216.84
+            }
+          },
+          "absoluteNumbers": "FAIL",
+          "screenOnly": false,
+          "entry": [
+            -3.312,
+            "nominal",
+            "AC_FULL"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              1.71,
+              "nominal",
+              6.474
+            ],
+            [
+              6.719,
+              "nominal",
+              25.152
+            ],
+            [
+              11.714,
+              "nominal",
+              25.152
+            ],
+            [
+              16.732,
+              "nominal",
+              25.152
+            ],
+            [
+              21.743,
+              "nominal",
+              25.152
+            ],
+            [
+              26.738,
+              "nominal",
+              25.152
+            ],
+            [
+              31.748,
+              "nominal",
+              25.152
+            ],
+            [
+              36.758,
+              "nominal",
+              25.152
+            ],
+            [
+              41.765,
+              "nominal",
+              25.152
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 45.7206
+          },
+          "postSec": 1.048,
+          "maxGap": 5.022,
+          "power": [
+            "AC_FULL"
+          ],
+          "powerMeanW": 23.0767,
+          "gpuBusy": 98.5556,
+          "rssPeakMiB": 1041.5,
+          "cpuMeanPct": 47.5111,
+          "cpuRender": {
+            "max": 6.428,
+            "mean": 0.957,
+            "n": 2565,
+            "p50": 0.875,
+            "p95": 1.438,
+            "p99": 1.665
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 2418,
+          "pairRateProxy": 26.443,
+          "final": {
+            "drawCalls": 1580,
+            "nodeCount": 4125,
+            "resourceCount": 2261,
+            "triangles": 1767047,
+            "vramMiB": 2927.359375
+          },
+          "legStats": {
+            "1": {
+              "frames": 594,
+              "p95": 22.898,
+              "over100": 1
+            },
+            "2": {
+              "frames": 542,
+              "p95": 23.546,
+              "over100": 0
+            },
+            "3": {
+              "frames": 926,
+              "p95": 22.595,
+              "over100": 0
+            },
+            "4": {
+              "frames": 502,
+              "p95": 24.185,
+              "over100": 0
+            }
+          },
+          "alerts": [],
+          "over23_012Count": 161,
+          "allowedOver23_012ForNR": 128,
+          "distanceM": 157.473607212305,
+          "entryTicksMs": 13257,
+          "catSequence": [
+            "sit",
+            "lie_down",
+            "rest",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                19.5,
+                0.424392342567444,
+                6.19999980926514
+              ],
+              "direction": [
+                0.958432495594025,
+                -0.0111157922074199,
+                -0.285102933645248
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 289,
+              "chunkLoads": 289,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                22.9299392700195,
+                0.420085072517395,
+                8.34420108795166
+              ],
+              "direction": [
+                -0.967878460884094,
+                -0.0608718693256378,
+                -0.243938460946083
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 297,
+              "chunkLoads": 297,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              289,
+              297
+            ],
+            "visible": [
+              289,
+              297
+            ],
+            "loaded": [
+              289,
+              297
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": [
+            {
+              "aboveFar": false,
+              "active": 294,
+              "cat": "rest",
+              "counters": {
+                "drawCalls": 2127,
+                "nodeCount": 4122,
+                "resourceCount": 2261,
+                "triangles": 2020875,
+                "vramMiB": 2927.265625
+              },
+              "eye": [
+                18.975,
+                0.15,
+                7.207
+              ],
+              "feet": [
+                18.975,
+                -0.51,
+                7.207
+              ],
+              "fft": 916,
+              "focused": true,
+              "frameEnd": 633,
+              "lastCommitUs": 205,
+              "loaded": 294,
+              "look": [
+                -0.702,
+                -0.089,
+                -0.706
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 11423,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 294
+            }
+          ],
+          "gpuPassTimingStatus": "UNKNOWN (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+          "classification": "HISTORICAL_SHADER_DIAGNOSTIC"
+        }
+      ],
+      "histShaderDiagnostic": {
+        "bound": true,
+        "byteLength": 37644,
+        "diagnosticMode": "HISTORICAL_SHADER_DIAGNOSTIC",
+        "fileExists": true,
+        "hasOa01Uniform": false,
+        "missingUniforms": [],
+        "reboundParamCount": 34,
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderSha256": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+        "shaderUniformCount": 34,
+        "sourceRef": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf / 0296d6c20f1ddc6149a0e090f701776409ab3262",
+        "texturesBound": true,
+        "uniformsVerified": true
+      }
+    },
+    "surface-off": {
+      "supervisor": {
+        "gamePid": 76408,
+        "gameBirth": "Thu Dec 17 01:08:23 2026",
+        "gameExit": 0,
+        "loggerPid": 76410,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797440903.487,
+        1797440968.623
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "r01_surface",
+          "unix": [
+            1797440917.34518,
+            1797440962.95191
+          ],
+          "warmFromFirstSample": 13.858,
+          "n": 2380,
+          "seconds": 45.595049,
+          "wallSeconds": 45.60673,
+          "fps": 52.19865,
+          "meanMs": 19.15758,
+          "quantiles": {
+            "floor": {
+              "50": 18.752,
+              "95": 25.061,
+              "99": 26.789
+            },
+            "nr": {
+              "50": 18.742,
+              "95": 25.061,
+              "99": 26.789
+            }
+          },
+          "maxMs": 101.937,
+          "overIndices0": {
+            "33.333": [
+              460,
+              468,
+              590,
+              927,
+              1216,
+              1833
+            ],
+            "50": [
+              590
+            ],
+            "100": [
+              590
+            ]
+          },
+          "tail": {
+            "460": {
+              "endSec": 8.7722,
+              "ms": 41.151,
+              "leg": 4,
+              "offsetMs": 179.24
+            },
+            "468": {
+              "endSec": 8.9335,
+              "ms": 35.918,
+              "leg": 4,
+              "offsetMs": 340.51
+            },
+            "590": {
+              "endSec": 11.3867,
+              "ms": 101.937,
+              "leg": 5,
+              "offsetMs": 214.74
+            },
+            "927": {
+              "endSec": 18.1606,
+              "ms": 34.543,
+              "leg": 7,
+              "offsetMs": 1512.64
+            },
+            "1216": {
+              "endSec": 23.3869,
+              "ms": 42.596,
+              "leg": 9,
+              "offsetMs": 154.92
+            },
+            "1833": {
+              "endSec": 35.2507,
+              "ms": 38.798,
+              "leg": 13,
+              "offsetMs": 151.7
+            }
+          },
+          "absoluteNumbers": "FAIL",
+          "screenOnly": false,
+          "entry": [
+            -3.826,
+            "nominal",
+            "AC_FULL"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              1.181,
+              "nominal",
+              5.718
+            ],
+            [
+              6.186,
+              "nominal",
+              5.718
+            ],
+            [
+              11.189,
+              "nominal",
+              5.718
+            ],
+            [
+              16.208,
+              "nominal",
+              5.718
+            ],
+            [
+              21.211,
+              "nominal",
+              5.718
+            ],
+            [
+              26.226,
+              "nominal",
+              5.718
+            ],
+            [
+              31.232,
+              "nominal",
+              5.718
+            ],
+            [
+              36.242,
+              "nominal",
+              5.718
+            ],
+            [
+              41.254,
+              "nominal",
+              26.081
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 45.6067
+          },
+          "postSec": 0.651,
+          "maxGap": 5.019,
+          "power": [
+            "AC_FULL"
+          ],
+          "powerMeanW": 7.9806,
+          "gpuBusy": 99,
+          "rssPeakMiB": 974.2,
+          "cpuMeanPct": 45.2667,
+          "cpuRender": {
+            "max": 5.594,
+            "mean": 0.996,
+            "n": 2381,
+            "p50": 0.902,
+            "p95": 1.481,
+            "p99": 1.645
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 2339,
+          "pairRateProxy": 25.643,
+          "final": {
+            "drawCalls": 1571,
+            "nodeCount": 4045,
+            "resourceCount": 2262,
+            "triangles": 1767918,
+            "vramMiB": 2958.984375
+          },
+          "legStats": {
+            "1": {
+              "frames": 528,
+              "p95": 25.509,
+              "over100": 1
+            },
+            "2": {
+              "frames": 476,
+              "p95": 25.914,
+              "over100": 0
+            },
+            "3": {
+              "frames": 905,
+              "p95": 22.776,
+              "over100": 0
+            },
+            "4": {
+              "frames": 471,
+              "p95": 24.638,
+              "over100": 0
+            }
+          },
+          "alerts": [],
+          "over23_012Count": 230,
+          "allowedOver23_012ForNR": 119,
+          "distanceM": 157.859420895576,
+          "entryTicksMs": 13768,
+          "catSequence": [
+            "sit",
+            "lie_down",
+            "rest",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                19.5,
+                0.425383776426315,
+                6.19999980926514
+              ],
+              "direction": [
+                0.958436727523804,
+                -0.0107086151838303,
+                -0.285104185342789
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 282,
+              "chunkLoads": 282,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                24.3279762268066,
+                0.433660387992859,
+                8.66499614715576
+              ],
+              "direction": [
+                -0.971640229225159,
+                -0.046252503991127,
+                -0.231896430253983
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 289,
+              "chunkLoads": 289,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              282,
+              289
+            ],
+            "visible": [
+              282,
+              289
+            ],
+            "loaded": [
+              282,
+              289
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": [
+            {
+              "aboveFar": false,
+              "active": 289,
+              "cat": "rest",
+              "counters": {
+                "drawCalls": 2119,
+                "nodeCount": 4045,
+                "resourceCount": 2262,
+                "triangles": 2020627,
+                "vramMiB": 2958.984375
+              },
+              "eye": [
+                19.049,
+                0.156,
+                7.224
+              ],
+              "feet": [
+                19.049,
+                -0.504,
+                7.224
+              ],
+              "fft": 876,
+              "focused": true,
+              "frameEnd": 590,
+              "lastCommitUs": 183,
+              "loaded": 289,
+              "look": [
+                -0.706,
+                -0.085,
+                -0.703
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 11397,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 289
+            }
+          ],
+          "gpuPassTimingStatus": "UNKNOWN (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+          "classification": "FINAL_SOURCE_FORMAL_WINDOW"
+        }
+      ]
+    },
+    "surface-on": {
+      "supervisor": {
+        "gamePid": 76576,
+        "gameBirth": "Thu Dec 17 01:09:51 2026",
+        "gameExit": 0,
+        "loggerPid": 76578,
+        "loggerExit": -15,
+        "stop": null
+      },
+      "runtimeErrors": [],
+      "checks": 5,
+      "failed": [],
+      "observedProcessUnix": [
+        1797440991.314,
+        1797441056.435
+      ],
+      "processNominalStart": true,
+      "windows": [
+        {
+          "label": "r01_surface",
+          "unix": [
+            1797441005.29751,
+            1797441051.0262
+          ],
+          "warmFromFirstSample": 13.984,
+          "n": 2387,
+          "seconds": 45.716631,
+          "wallSeconds": 45.72869,
+          "fps": 52.21295,
+          "meanMs": 19.15234,
+          "quantiles": {
+            "floor": {
+              "50": 18.786,
+              "95": 25.258,
+              "99": 26.938
+            },
+            "nr": {
+              "50": 18.786,
+              "95": 25.258,
+              "99": 26.938
+            }
+          },
+          "maxMs": 118.351,
+          "overIndices0": {
+            "33.333": [
+              462,
+              470,
+              592,
+              594,
+              1835
+            ],
+            "50": [
+              592
+            ],
+            "100": [
+              592
+            ]
+          },
+          "tail": {
+            "462": {
+              "endSec": 8.821,
+              "ms": 41.132,
+              "leg": 4,
+              "offsetMs": 184.02
+            },
+            "470": {
+              "endSec": 8.981,
+              "ms": 34.64,
+              "leg": 4,
+              "offsetMs": 344.02
+            },
+            "592": {
+              "endSec": 11.4516,
+              "ms": 118.351,
+              "leg": 5,
+              "offsetMs": 230.63
+            },
+            "594": {
+              "endSec": 11.5112,
+              "ms": 34.303,
+              "leg": 5,
+              "offsetMs": 290.17
+            },
+            "1835": {
+              "endSec": 35.3005,
+              "ms": 42.451,
+              "leg": 13,
+              "offsetMs": 154.52
+            }
+          },
+          "absoluteNumbers": "FAIL",
+          "screenOnly": false,
+          "entry": [
+            -3.96,
+            "nominal",
+            "AC_FULL"
+          ],
+          "sampleOffsetsStateLoadW": [
+            [
+              1.058,
+              "nominal",
+              26.081
+            ],
+            [
+              6.064,
+              "nominal",
+              26.081
+            ],
+            [
+              11.069,
+              "nominal",
+              28.43
+            ],
+            [
+              16.086,
+              "nominal",
+              28.43
+            ],
+            [
+              21.085,
+              "nominal",
+              28.43
+            ],
+            [
+              26.101,
+              "nominal",
+              28.43
+            ],
+            [
+              31.109,
+              "nominal",
+              28.43
+            ],
+            [
+              36.123,
+              "nominal",
+              28.43
+            ],
+            [
+              41.128,
+              "nominal",
+              28.43
+            ]
+          ],
+          "firstFairSec": null,
+          "holdLastStateSeconds": {
+            "nominal": 45.7287
+          },
+          "postSec": 0.407,
+          "maxGap": 5.018,
+          "power": [
+            "AC_FULL"
+          ],
+          "powerMeanW": 27.908,
+          "gpuBusy": 99,
+          "rssPeakMiB": 1018.4,
+          "cpuMeanPct": 45.7111,
+          "cpuRender": {
+            "max": 4.398,
+            "mean": 1.002,
+            "n": 2388,
+            "p50": 0.903,
+            "p95": 1.514,
+            "p99": 1.674
+          },
+          "gpuRender": null,
+          "fftDispatchDelta": 2338,
+          "pairRateProxy": 25.564,
+          "final": {
+            "drawCalls": 1563,
+            "nodeCount": 4045,
+            "resourceCount": 2262,
+            "triangles": 1764748,
+            "vramMiB": 2926.984375
+          },
+          "legStats": {
+            "1": {
+              "frames": 529,
+              "p95": 25.589,
+              "over100": 1
+            },
+            "2": {
+              "frames": 474,
+              "p95": 26.051,
+              "over100": 0
+            },
+            "3": {
+              "frames": 912,
+              "p95": 22.468,
+              "over100": 0
+            },
+            "4": {
+              "frames": 472,
+              "p95": 24.458,
+              "over100": 0
+            }
+          },
+          "alerts": [],
+          "over23_012Count": 225,
+          "allowedOver23_012ForNR": 119,
+          "distanceM": 158.449974477291,
+          "entryTicksMs": 13893,
+          "catSequence": [
+            "sit",
+            "lie_down",
+            "rest",
+            "lie_down",
+            "sleep"
+          ],
+          "scene": {
+            "before": {
+              "eye": [
+                19.5,
+                0.42355152964592,
+                6.19999980926514
+              ],
+              "direction": [
+                0.958428859710693,
+                -0.0114503130316734,
+                -0.28510183095932
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 283,
+              "chunkLoads": 283,
+              "chunkReleases": 0,
+              "catState": "sit",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            },
+            "after": {
+              "eye": [
+                24.2665576934814,
+                0.399005830287933,
+                8.6698055267334
+              ],
+              "direction": [
+                -0.97091543674469,
+                -0.0461668446660042,
+                -0.234929412603378
+              ],
+              "weather": "day",
+              "hearth": false,
+              "fixtures": true,
+              "visibleLightsCount": 1,
+              "activeShadowLightsCount": 1,
+              "chunkActive": 289,
+              "chunkLoads": 289,
+              "chunkReleases": 0,
+              "catState": "sleep",
+              "waterMode": 1,
+              "cameraUsesOverrideEnvironment": false
+            }
+          },
+          "tileRanges": {
+            "active": [
+              283,
+              289
+            ],
+            "visible": [
+              283,
+              289
+            ],
+            "loaded": [
+              283,
+              289
+            ],
+            "released": [
+              0,
+              0
+            ],
+            "aboveFar": [
+              false,
+              false
+            ],
+            "outcropShadows": [
+              true,
+              true
+            ]
+          },
+          "lateFrames": [
+            {
+              "aboveFar": false,
+              "active": 289,
+              "cat": "rest",
+              "counters": {
+                "drawCalls": 2123,
+                "nodeCount": 4045,
+                "resourceCount": 2262,
+                "triangles": 2021322,
+                "vramMiB": 2926.984375
+              },
+              "eye": [
+                18.939,
+                0.126,
+                7.175
+              ],
+              "feet": [
+                18.939,
+                -0.534,
+                7.175
+              ],
+              "fft": 884,
+              "focused": true,
+              "frameEnd": 592,
+              "lastCommitUs": 184,
+              "loaded": 289,
+              "look": [
+                -0.704,
+                -0.088,
+                -0.705
+              ],
+              "menu": false,
+              "mode": 1,
+              "ms": 11462,
+              "outcropShadows": true,
+              "released": 0,
+              "visible": 289
+            }
+          ],
+          "gpuPassTimingStatus": "UNKNOWN (Godot 4.7 Metal viewport_get_measured_render_time_gpu returns 0.0)",
+          "classification": "FINAL_SOURCE_FORMAL_WINDOW"
+        }
+      ]
+    }
+  }
+}

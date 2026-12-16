@@ -1,3 +1,15 @@
+# TE-OCEAN-ART-01-R01 · 回退契约定向补正 L2 开发交接 · 2026-12-17
+
+**ROLLBACK_EQUIVALENCE=PASS_SCOPED · SURFACE_PERFORMANCE_GATE=FAIL · SHORE_LOOP=FAIL · V06_V08_PROTECTION=PASS_SCOPED · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_STATUS=NOT_RUN（原 OA01 FAIL 保留）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+锁定生产源码 `26b08b63a9db1f0c3e27241d77d334912c94aa9d`（相对 `11f9ac06` 仅改 `godot/shaders/coastal_ocean.gdshader` `+9/-7` 行，`vertex()` 与其余冻结生产文件零改动）。R0 将 18 项未门控浪谷/浪冠/混色/雨夜底色参数收口至 `oa01_w`，12 组晴雨与边界反例证明 `R01 OFF == 8848c1f2` 且 `R01 ON == 11f9ac06`（误差 `0.0`），V01/V02/V05/V07/V09 视觉三方对照与 S2-B/G34-C 级联实测通过。
+
+M4 Metal 1080p Medium FSR2 `0.77` 全程 `nominal + AC_FULL` 三方 45 s 海面实测全部 **FAIL** `P95 ≤ 23.012 ms`：A（历史 `8848c1f2` 诊断绑定）`56.092 FPS / P95 23.300 ms / max 103.933 ms`；B（R01 OFF）`52.199 FPS / P95 25.061 ms / max 101.937 ms`；C（R01 ON）`52.213 FPS / P95 25.258 ms / max 118.351 ms`。三方均复现第 5 腿转向 `>100 ms` 尖峰，且合并着色器 B/C 较独立历史着色器 A 额外慢 `+1.76–1.96 ms` P95（GPU 分通道计时 `UNKNOWN`，本轮不做性能优化）。独立保护 V06 3/3、V08 同艇复登 `13.86 m`、FFT 远镇暂停 `0` / 恢复 `+62` 及 19 项真实存档未变通过；`shoreLoop` 复现 `0.9356 m > 0.65 m`（`LAND, gameExit=1`）原样保留。立即停机，等待研发总控实际 GitHub 外审。
+
+[R01 接力](TE-OCEAN-ART-01-R01_RESUME.md) · [R01 门禁](evidence/ocean-art-01-r01/gates.json) · [R01 性能](evidence/ocean-art-01-r01/performance.json) · [R0 等价证明](evidence/ocean-art-01-r01/r0-equivalence.json) · [R01 索引](evidence/ocean-art-01-r01/index.json)
+
+---
+
 # TE-OCEAN-ART-01 · 独立 L2 复验 · 2026-12-17
 
 **QA_STATUS=FAIL，PERFORMANCE_GATE=FAIL，ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD。** 开发外审 ACCEPTED_PARTIAL。WORKSPACE_GATE=PASS，Lance 美术 NOT_RUN。

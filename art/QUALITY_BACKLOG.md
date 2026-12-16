@@ -554,3 +554,8 @@ P2 OPEN，归 ENG / 存档。独立 QA 在 `04234fb5` 的 B 隔离槽，仅保�
 
 - **OP-11 / OUT-05 / REEF-OPTICS** 保留候选、继续 OPEN。11f9ac06 的 OA01 OFF 在近远浪谷与颜色项不等价于前序 S2-B，回退契约 FAIL，建议仅申请局部补正。V02 更透，V01 柔滑、V05 大块亮暗、V07 白浪与飞溅、V06 水下沙色横带待审。返岸实际 LAND，未到目标 .65 m。未定为新增生产故障。
 - **OP-25 / RENDER-JITTER-01** 维持既有严重度，当前性能阻断。海面 ON/OFF 原画质 P95 25.671/25.832 ms，开发与复验共十次 >100 ms 均在同类转身，未证归属于历史抖动。V09 独立短窗 P95 +.150 ms，请求后续 E01 审批。ENG-12、SEA-01-LIFECYCLE-EQUIV、LA03 同块重挂 PARTIAL、OP-14/16/17、章鱼、沉船及全部历史债不变。G30-GTM-COMMERCIAL-CAT-LICENSE 仍为 P0 发行阻断。工程、产品、生产 HOLD。[独立报告](../handoff/evidence/ocean-art-01-qa/REVIEW.md)
+
+### 2026-12-17 · TE-OCEAN-ART-01-R01 回退契约定向补正（L2 开发）
+
+- **OA01 回退契约（`ROLLBACK_EQUIVALENCE=PASS_SCOPED`）**：锁定生产源码 `26b08b63a9db1f0c3e27241d77d334912c94aa9d`，仅改 `godot/shaders/coastal_ocean.gdshader`（`+9/-7` 行）将 18 项未门控浪谷/浪冠/混色/雨夜底色参数收口至 `oa01_w`，12 组确定性边界反例证 `R01 OFF == 8848c1f2` 且 `R01 ON == 11f9ac06`（误差 `0.0`），`vertex()` 及 10 项冻结文件零改动；V01/V02/V05/V07/V09 三方视觉对照与 S2-B/G34-C 级联实测通过。仍待总控外审与后续独立定向 QA。
+- **OP-25 / RENDER-JITTER-01 / 海面性能（`SURFACE_PERFORMANCE_GATE=FAIL`，维持 `ENGINEERING_GATE=HOLD`）**：M4 Metal 1080p Medium FSR2 `0.77` 全程 `nominal + AC_FULL` 三方 45 s 海面实测全部未达 `P95 ≤ 23.012 ms`：A（历史 `8848c1f2` 受控诊断绑定）`56.092 FPS / P95 23.300 ms / max 103.933 ms`；B（R01 OFF）`52.199 FPS / P95 25.061 ms / max 101.937 ms`；C（R01 ON）`52.213 FPS / P95 25.258 ms / max 118.351 ms`。三方均复现第 5 腿转向 `>100 ms` 尖峰，且合并着色器 B/C 较独立历史着色器 A 额外慢 `+1.76–1.96 ms` P95（GPU 分通道计时 `UNKNOWN`）。V06 3/3、V08 同艇复登 `13.86 m`、FFT 暂停 `0` / 恢复 `+62` 与 19 项真实存档保护通过；`shoreLoop` 复现 `0.9356 m > 0.65 m`（`LAND, gameExit=1`）原样保留。**不关闭** `RENDER-JITTER-01`、`ENG-12`、`SEA-01-LIFECYCLE-EQUIV`、`REEF-OPTICS`、`OUT-05`、`OP-*`、`G30-GTM-COMMERCIAL-CAT-LICENSE`（P0）及原 OA01 QA FAIL。[R01 交接与证据](../handoff/TE-OCEAN-ART-01-R01_RESUME.md)

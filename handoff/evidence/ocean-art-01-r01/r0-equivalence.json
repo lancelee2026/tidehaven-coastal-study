@@ -1,0 +1,686 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "phase": "R0_STATIC_MATHEMATICAL_EQUIVALENCE",
+  "shaderSha256": {
+    "historical_8848c1f2": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+    "preFix_11f9ac06": "f07bd59304176f2b5613dde817bdf57c729a0005f610719c39b3b94c5d990307",
+    "postFix_r01": "4f4a35b4630d2b5df46cc2fc76a5f59b8bf958de62c0a75deec84f7a848beb35"
+  },
+  "vertexBlockSha256": {
+    "historical_8848c1f2": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+    "preFix_11f9ac06": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+    "postFix_r01": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+    "allIdentical": true
+  },
+  "frozenFiles": {
+    "godot/scripts/main.gd": {
+      "sha256": "2a2756578e2729cab5b53ab16dda517b53ede38effcd490ecd3f3d21fa70050d",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/world_loader.gd": {
+      "sha256": "54d134a778bba8f999b59910e37ec8a59d51835db82c1102f0259e66ba4ad128",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/ocean_s2b.gd": {
+      "sha256": "2091641d80b60b61f5d1667415aee362b5432b9fb88e957df116c8b9f87118de",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/ocean_wave_contract.gd": {
+      "sha256": "c454048b0923d8adba810d3f887ca7b9a99f51e6a96743a6df7e40ed0c61789f",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/ocean_fft/wave_generator.gd": {
+      "sha256": "266b79ca6ed5328b474c70ef3b79ed080cc8fc29195e11341aa8ba7d2d07cda4",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/reef_water.gd": {
+      "sha256": "63eb54b2e09a39b13c49931699db4cba1a62903e3d70afdaaa47d126b0a0d570",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/shaders/reef_optics.gdshaderinc": {
+      "sha256": "77877f0459747041b2e4a1d66468a6d39d7750538ae5068bf484e6d4581babf2",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/coast_world_stream.gd": {
+      "sha256": "6b2c323a5dd11c82cb766ace1ef7ff29002732469b401ee900466d8a697c989f",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/lighting_env.gd": {
+      "sha256": "5b01c33a51cb9611a7b7fd8ecbf44040f6d0bc4cb51b9a5774f40b84c19c943a",
+      "unchangedVs11f9ac06": true
+    },
+    "godot/scripts/sea_art_a03.gd": {
+      "sha256": "4133f2b447858cfd82d85578c1ff4cf1833cd1d5735633d39e638c6d1bda0a28",
+      "unchangedVs11f9ac06": true
+    }
+  },
+  "summary": {
+    "casesTested": 12,
+    "pre11f9OffMaxBodyErrVsHist": 0.019716381,
+    "r01OffMaxErrVsHist": 0.0,
+    "r01OnMaxErrVs11f9ac06": 0.0,
+    "offEquivalentToHist": true,
+    "onPreservedVs11f9ac06": true,
+    "gpuBitwiseCaveat": "Static IEEE-754 algebraic equivalence proven at oa01_w=0 and oa01_w=1; GPU shader compilation/FMA/instruction scheduling is not claimed to be bit-for-bit identical."
+  },
+  "cascadeAudit": {
+    "oa01_off_flag": "--no-ocean-art-01 => oa01_optics_weight=0.0, s2b_optics_weight=1.0 => oa01_w=0.0; LA01/LA02/LA03 unchanged; fft_slope equals historical S2-B",
+    "oa01_on_default": "default => oa01_optics_weight=1.0, s2b_optics_weight=1.0 => oa01_w=1.0; matches 11f9ac06 ON; foam whitecaps line 776 reads decorrelated fft_slope as in 11f9ac06",
+    "s2b_off_flag": "--no-ocean-s2b => s2b_optics_weight=0.0, oa01_optics_weight=0.0 => oa01_w=0.0; skips entire S2-B optics & FFT block; cascades off LA02/LA03 as documented",
+    "g34c_off_flag": "--no-g34c-dive-journal => g34c_enabled=false => ocean_art_01_enabled=false => oa01_optics_weight=0.0 while s2b_optics_weight=1.0 => oa01_w=0.0; cascades off LA02/LA03"
+  },
+  "cases": [
+    {
+      "case": "qa_counterexample_near_trough_010",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 4.5,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          0.0,
+          0.0
+        ],
+        "v_fft_height": 0.1,
+        "wy_rel": 0.06,
+        "bands_b": 0.5
+      },
+      "histTrough": 1.042,
+      "pre11f9OffTrough": 1.048,
+      "r01OffTrough": 1.042,
+      "pre11f9OnTrough": 1.048,
+      "r01OnTrough": 1.048,
+      "histBody": [
+        0.063094,
+        0.358016,
+        0.377492
+      ],
+      "pre11f9OffBody": [
+        0.061219,
+        0.361374,
+        0.377343
+      ],
+      "r01OffBody": [
+        0.063094,
+        0.358016,
+        0.377492
+      ],
+      "pre11f9OnBody": [
+        0.062797,
+        0.389344,
+        0.401683
+      ],
+      "r01OnBody": [
+        0.062797,
+        0.389344,
+        0.401683
+      ],
+      "pre11f9OffMaxAbsErr": 0.00335771,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_day_neg_trough_clamp_lo",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 6.0,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          -0.8,
+          -0.9
+        ],
+        "v_fft_height": -0.5,
+        "wy_rel": -0.05,
+        "bands_b": 0.35
+      },
+      "histTrough": 0.7,
+      "pre11f9OffTrough": 0.7,
+      "r01OffTrough": 0.7,
+      "pre11f9OnTrough": 0.6,
+      "r01OnTrough": 0.6,
+      "histBody": [
+        0.022843,
+        0.159374,
+        0.184596
+      ],
+      "pre11f9OffBody": [
+        0.022843,
+        0.159374,
+        0.184596
+      ],
+      "r01OffBody": [
+        0.022843,
+        0.159374,
+        0.184596
+      ],
+      "pre11f9OnBody": [
+        0.017914,
+        0.131087,
+        0.152347
+      ],
+      "r01OnBody": [
+        0.017914,
+        0.131087,
+        0.152347
+      ],
+      "pre11f9OffMaxAbsErr": 0.0,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_day_pos_crest_clamp_hi",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 2.2,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          0.2,
+          0.1
+        ],
+        "v_fft_height": 0.45,
+        "wy_rel": 0.15,
+        "bands_b": 0.8
+      },
+      "histTrough": 1.12,
+      "pre11f9OffTrough": 1.15,
+      "r01OffTrough": 1.12,
+      "pre11f9OnTrough": 1.15,
+      "r01OnTrough": 1.15,
+      "histBody": [
+        0.142819,
+        0.45242,
+        0.443345
+      ],
+      "pre11f9OffBody": [
+        0.143621,
+        0.463773,
+        0.45006
+      ],
+      "r01OffBody": [
+        0.142819,
+        0.45242,
+        0.443345
+      ],
+      "pre11f9OnBody": [
+        0.149211,
+        0.503878,
+        0.485817
+      ],
+      "r01OnBody": [
+        0.149211,
+        0.503878,
+        0.485817
+      ],
+      "pre11f9OffMaxAbsErr": 0.011352366,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_rain_night_trough",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 8.0,
+        "storm": 1.0,
+        "sunlight": 0.0,
+        "slope": [
+          -0.3,
+          -0.4
+        ],
+        "v_fft_height": -0.25,
+        "wy_rel": -0.02,
+        "bands_b": 0.6
+      },
+      "histTrough": 0.785017,
+      "pre11f9OffTrough": 0.770017,
+      "r01OffTrough": 0.785017,
+      "pre11f9OnTrough": 0.730024,
+      "r01OnTrough": 0.730024,
+      "histBody": [
+        0.004101,
+        0.02694,
+        0.04754
+      ],
+      "pre11f9OffBody": [
+        0.004023,
+        0.026426,
+        0.046632
+      ],
+      "r01OffBody": [
+        0.004101,
+        0.02694,
+        0.04754
+      ],
+      "pre11f9OnBody": [
+        0.00366,
+        0.024669,
+        0.043765
+      ],
+      "r01OnBody": [
+        0.00366,
+        0.024669,
+        0.043765
+      ],
+      "pre11f9OffMaxAbsErr": 0.000908396,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_sunlight_edge_inactive",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 3.0,
+        "storm": 0.0,
+        "sunlight": 0.05,
+        "slope": [
+          0.0,
+          0.0
+        ],
+        "v_fft_height": 0.12,
+        "wy_rel": 0.1,
+        "bands_b": 0.4
+      },
+      "histTrough": 1.0504,
+      "pre11f9OffTrough": 1.0576,
+      "r01OffTrough": 1.0504,
+      "pre11f9OnTrough": 1.0576,
+      "r01OnTrough": 1.0576,
+      "histBody": [
+        0.09008,
+        0.297047,
+        0.303724
+      ],
+      "pre11f9OffBody": [
+        0.090698,
+        0.299083,
+        0.305806
+      ],
+      "r01OffBody": [
+        0.09008,
+        0.297047,
+        0.303724
+      ],
+      "pre11f9OnBody": [
+        0.092216,
+        0.295888,
+        0.301208
+      ],
+      "r01OnBody": [
+        0.092216,
+        0.295888,
+        0.301208
+      ],
+      "pre11f9OffMaxAbsErr": 0.002081884,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "near_sunlight_edge_active",
+      "branch": "near",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 3.0,
+        "storm": 0.0,
+        "sunlight": 0.06,
+        "slope": [
+          0.0,
+          0.0
+        ],
+        "v_fft_height": 0.12,
+        "wy_rel": 0.1,
+        "bands_b": 0.4
+      },
+      "histTrough": 1.0504,
+      "pre11f9OffTrough": 1.0576,
+      "r01OffTrough": 1.0504,
+      "pre11f9OnTrough": 1.0576,
+      "r01OnTrough": 1.0576,
+      "histBody": [
+        0.090784,
+        0.303818,
+        0.310224
+      ],
+      "pre11f9OffBody": [
+        0.091239,
+        0.30599,
+        0.312171
+      ],
+      "r01OffBody": [
+        0.090784,
+        0.303818,
+        0.310224
+      ],
+      "pre11f9OnBody": [
+        0.092986,
+        0.305708,
+        0.310258
+      ],
+      "r01OnBody": [
+        0.092986,
+        0.305708,
+        0.310258
+      ],
+      "pre11f9OffMaxAbsErr": 0.002171544,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "qa_counterexample_far_rain_base",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": true,
+        "water_ray_len": 40.0,
+        "storm": 1.0,
+        "sunlight": 0.0,
+        "slope": [
+          0.0,
+          0.0
+        ],
+        "v_fft_height": 0.0,
+        "wy_rel": 0.0,
+        "bands_b": 0.5
+      },
+      "histTrough": 1.0,
+      "pre11f9OffTrough": 1.0,
+      "r01OffTrough": 1.0,
+      "pre11f9OnTrough": 1.0,
+      "r01OnTrough": 1.0,
+      "histBody": [
+        0.003,
+        0.009,
+        0.016
+      ],
+      "pre11f9OffBody": [
+        0.002,
+        0.008,
+        0.015
+      ],
+      "r01OffBody": [
+        0.003,
+        0.009,
+        0.016
+      ],
+      "pre11f9OnBody": [
+        0.002,
+        0.008,
+        0.015
+      ],
+      "r01OnBody": [
+        0.002,
+        0.008,
+        0.015
+      ],
+      "pre11f9OffMaxAbsErr": 0.001,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_crest_threshold_0035",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": true,
+        "water_ray_len": 50.0,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          0.1,
+          0.1
+        ],
+        "v_fft_height": 0.035,
+        "wy_rel": 0.0,
+        "bands_b": 0.5
+      },
+      "histTrough": 1.0168,
+      "pre11f9OffTrough": 1.0189,
+      "r01OffTrough": 1.0168,
+      "pre11f9OnTrough": 1.0189,
+      "r01OnTrough": 1.0189,
+      "histBody": [
+        0.011652,
+        0.13177,
+        0.198321
+      ],
+      "pre11f9OffBody": [
+        0.01181,
+        0.133415,
+        0.199989
+      ],
+      "r01OffBody": [
+        0.011652,
+        0.13177,
+        0.198321
+      ],
+      "pre11f9OnBody": [
+        0.008281,
+        0.099772,
+        0.16945
+      ],
+      "r01OnBody": [
+        0.008281,
+        0.099772,
+        0.16945
+      ],
+      "pre11f9OffMaxAbsErr": 0.00166821,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_high_crest_clamp_hi",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": false,
+        "water_ray_len": 36.0,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          0.3,
+          0.2
+        ],
+        "v_fft_height": 0.45,
+        "wy_rel": 0.22,
+        "bands_b": 0.75
+      },
+      "histTrough": 1.14,
+      "pre11f9OffTrough": 1.18,
+      "r01OffTrough": 1.14,
+      "pre11f9OnTrough": 1.18,
+      "r01OnTrough": 1.18,
+      "histBody": [
+        0.028641,
+        0.330582,
+        0.39447
+      ],
+      "pre11f9OffBody": [
+        0.02909,
+        0.350298,
+        0.411286
+      ],
+      "r01OffBody": [
+        0.028641,
+        0.330582,
+        0.39447
+      ],
+      "pre11f9OnBody": [
+        0.025788,
+        0.324814,
+        0.395829
+      ],
+      "r01OnBody": [
+        0.025788,
+        0.324814,
+        0.395829
+      ],
+      "pre11f9OffMaxAbsErr": 0.019716381,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_day_deep_trough_clamp_lo",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": true,
+        "water_ray_len": 60.0,
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "slope": [
+          -0.9,
+          -0.8
+        ],
+        "v_fft_height": -0.55,
+        "wy_rel": -0.12,
+        "bands_b": 0.2
+      },
+      "histTrough": 0.64,
+      "pre11f9OffTrough": 0.64,
+      "r01OffTrough": 0.64,
+      "pre11f9OnTrough": 0.54,
+      "r01OnTrough": 0.54,
+      "histBody": [
+        0.00384,
+        0.048,
+        0.0928
+      ],
+      "pre11f9OffBody": [
+        0.00384,
+        0.048,
+        0.0928
+      ],
+      "r01OffBody": [
+        0.00384,
+        0.048,
+        0.0928
+      ],
+      "pre11f9OnBody": [
+        0.00162,
+        0.02592,
+        0.0621
+      ],
+      "r01OnBody": [
+        0.00162,
+        0.02592,
+        0.0621
+      ],
+      "pre11f9OffMaxAbsErr": 0.0,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_rain_night_trough",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": true,
+        "water_ray_len": 45.0,
+        "storm": 1.0,
+        "sunlight": 0.0,
+        "slope": [
+          -0.5,
+          -0.5
+        ],
+        "v_fft_height": -0.3,
+        "wy_rel": -0.08,
+        "bands_b": 0.65
+      },
+      "histTrough": 0.673567,
+      "pre11f9OffTrough": 0.655567,
+      "r01OffTrough": 0.673567,
+      "pre11f9OnTrough": 0.599434,
+      "r01OnTrough": 0.599434,
+      "histBody": [
+        0.002021,
+        0.006062,
+        0.010777
+      ],
+      "pre11f9OffBody": [
+        0.001311,
+        0.005245,
+        0.009834
+      ],
+      "r01OffBody": [
+        0.002021,
+        0.006062,
+        0.010777
+      ],
+      "pre11f9OnBody": [
+        0.001199,
+        0.004795,
+        0.008992
+      ],
+      "r01OnBody": [
+        0.001199,
+        0.004795,
+        0.008992
+      ],
+      "pre11f9OffMaxAbsErr": 0.000943567,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    },
+    {
+      "case": "far_twilight_storm_05",
+      "branch": "far",
+      "inputs": {
+        "hit_sky": true,
+        "water_ray_len": 42.0,
+        "storm": 0.5,
+        "sunlight": 0.4,
+        "slope": [
+          -0.2,
+          0.1
+        ],
+        "v_fft_height": 0.18,
+        "wy_rel": 0.09,
+        "bands_b": 0.3
+      },
+      "histTrough": 1.074986,
+      "pre11f9OffTrough": 1.085786,
+      "r01OffTrough": 1.074986,
+      "pre11f9OnTrough": 1.082274,
+      "r01OnTrough": 1.082274,
+      "histBody": [
+        0.008055,
+        0.079148,
+        0.118005
+      ],
+      "pre11f9OffBody": [
+        0.008598,
+        0.090941,
+        0.128937
+      ],
+      "r01OffBody": [
+        0.008055,
+        0.079148,
+        0.118005
+      ],
+      "pre11f9OnBody": [
+        0.006877,
+        0.075655,
+        0.115533
+      ],
+      "r01OnBody": [
+        0.006877,
+        0.075655,
+        0.115533
+      ],
+      "pre11f9OffMaxAbsErr": 0.01179371,
+      "r01OffMaxAbsErr": 0.0,
+      "r01OnMaxAbsErr": 0.0,
+      "s2bOffMaxAbsErr": 0.0
+    }
+  ]
+}

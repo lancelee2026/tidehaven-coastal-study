@@ -1,0 +1,477 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "cameraClassification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+  "phaseLockNote": "Independent processes do not lock ocean surfaceClock (spread 0.05-0.13s across A/B/C); pixel-wise equality is NOT claimed. V05 captures are short diagnostic vantages and do NOT substitute for sustained upward-look performance.",
+  "vantages": {
+    "V01_surface_day": {
+      "weather": "day",
+      "eye": [
+        24.0,
+        0.55,
+        4.0
+      ],
+      "look": [
+        0.959,
+        -0.01,
+        -0.282
+      ],
+      "clocksSec": {
+        "hist": 5.638,
+        "off": 5.573,
+        "on": 5.505
+      },
+      "maxClockSpreadSec": 0.133,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 497,
+        "off": 496,
+        "on": 493
+      },
+      "primitives": {
+        "hist": 1354324,
+        "off": 1352276,
+        "on": 1350228
+      },
+      "vramMiB": {
+        "hist": 2922.6875,
+        "off": 2922.4375,
+        "on": 2922.40625
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    },
+    "V01_surface_night": {
+      "weather": "night",
+      "eye": [
+        24.0,
+        0.55,
+        4.0
+      ],
+      "look": [
+        0.959,
+        -0.01,
+        -0.282
+      ],
+      "clocksSec": {
+        "hist": 18.008,
+        "off": 18.111,
+        "on": 18.071
+      },
+      "maxClockSpreadSec": 0.103,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 392,
+        "off": 391,
+        "on": 390
+      },
+      "primitives": {
+        "hist": 1198567,
+        "off": 1198567,
+        "on": 1197159
+      },
+      "vramMiB": {
+        "hist": 2970.890625,
+        "off": 2971.015625,
+        "on": 2971.015625
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    },
+    "V02_shallow_day": {
+      "weather": "day",
+      "eye": [
+        5.5,
+        4.2,
+        8.5
+      ],
+      "look": [
+        0.81,
+        -0.339,
+        -0.479
+      ],
+      "clocksSec": {
+        "hist": 7.491,
+        "off": 7.459,
+        "on": 7.396
+      },
+      "maxClockSpreadSec": 0.095,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 164,
+        "off": 164,
+        "on": 164
+      },
+      "primitives": {
+        "hist": 281159,
+        "off": 281159,
+        "on": 281159
+      },
+      "vramMiB": {
+        "hist": 2922.75,
+        "off": 2922.625,
+        "on": 2922.46875
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    },
+    "V05_seabed_up_day": {
+      "weather": "day",
+      "eye": [
+        34.0,
+        -2.35,
+        7.5
+      ],
+      "look": [
+        0.737,
+        0.567,
+        -0.369
+      ],
+      "clocksSec": {
+        "hist": 9.343,
+        "off": 9.314,
+        "on": 9.266
+      },
+      "maxClockSpreadSec": 0.077,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 129,
+        "off": 128,
+        "on": 129
+      },
+      "primitives": {
+        "hist": 567159,
+        "off": 567159,
+        "on": 567159
+      },
+      "vramMiB": {
+        "hist": 2924.0625,
+        "off": 2924.0625,
+        "on": 2924.0625
+      },
+      "underwaterEnvStrict": {
+        "hist": true,
+        "off": true,
+        "on": true
+      }
+    },
+    "V05_seabed_up_night": {
+      "weather": "night",
+      "eye": [
+        34.0,
+        -2.35,
+        7.5
+      ],
+      "look": [
+        0.737,
+        0.567,
+        -0.369
+      ],
+      "clocksSec": {
+        "hist": 19.855,
+        "off": 19.943,
+        "on": 19.907
+      },
+      "maxClockSpreadSec": 0.088,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 80,
+        "off": 78,
+        "on": 78
+      },
+      "primitives": {
+        "hist": 557733,
+        "off": 557479,
+        "on": 557479
+      },
+      "vramMiB": {
+        "hist": 2970.890625,
+        "off": 2971.015625,
+        "on": 2971.015625
+      },
+      "underwaterEnvStrict": {
+        "hist": true,
+        "off": true,
+        "on": true
+      }
+    },
+    "V07_shore_rocks_day": {
+      "weather": "day",
+      "eye": [
+        6.2,
+        2.2,
+        3.8
+      ],
+      "look": [
+        0.562,
+        -0.196,
+        -0.803
+      ],
+      "clocksSec": {
+        "hist": 11.24,
+        "off": 11.212,
+        "on": 11.168
+      },
+      "maxClockSpreadSec": 0.072,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 645,
+        "off": 645,
+        "on": 645
+      },
+      "primitives": {
+        "hist": 476918,
+        "off": 476918,
+        "on": 476918
+      },
+      "vramMiB": {
+        "hist": 2926.390625,
+        "off": 2926.390625,
+        "on": 2926.390625
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    },
+    "V09_cottage_window_day": {
+      "weather": "day",
+      "eye": [
+        -1.45,
+        4.25,
+        -2.85
+      ],
+      "look": [
+        0.988,
+        -0.155,
+        0.018
+      ],
+      "clocksSec": {
+        "hist": 13.124,
+        "off": 13.114,
+        "on": 13.062
+      },
+      "maxClockSpreadSec": 0.062,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 280,
+        "off": 282,
+        "on": 282
+      },
+      "primitives": {
+        "hist": 556096,
+        "off": 556122,
+        "on": 556122
+      },
+      "vramMiB": {
+        "hist": 2926.890625,
+        "off": 2926.515625,
+        "on": 2927.015625
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    },
+    "V09_cottage_window_night": {
+      "weather": "night",
+      "eye": [
+        -1.45,
+        4.25,
+        -2.85
+      ],
+      "look": [
+        0.988,
+        -0.155,
+        0.018
+      ],
+      "clocksSec": {
+        "hist": 16.138,
+        "off": 16.172,
+        "on": 16.122
+      },
+      "maxClockSpreadSec": 0.05,
+      "phaseLocked": false,
+      "drawCalls": {
+        "hist": 387,
+        "off": 387,
+        "on": 387
+      },
+      "primitives": {
+        "hist": 924272,
+        "off": 924272,
+        "on": 924272
+      },
+      "vramMiB": {
+        "hist": 2970.890625,
+        "off": 2971.015625,
+        "on": 2971.015625
+      },
+      "underwaterEnvStrict": {
+        "hist": false,
+        "off": false,
+        "on": false
+      }
+    }
+  },
+  "media": [
+    {
+      "file": "media/V01_surface_day_abc.jpg",
+      "bytes": 100353,
+      "sha256": "09ae6abff2220d91c481def6aa07f4b2e805234d9c0ccc8fbaa413554319de5e",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V01_surface_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V01_surface_night_abc.jpg",
+      "bytes": 86504,
+      "sha256": "0181740ba16f4fbfa548e78f27cf47a93383b20016c4496c7af8a3ea9f6f5615",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V01_surface_night",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V02_shallow_day_abc.jpg",
+      "bytes": 143614,
+      "sha256": "eea2464a20d453e1ca729b35a694c7469f30a9de44ec6f528d7cf07209591d96",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V02_shallow_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V05_seabed_up_day_abc.jpg",
+      "bytes": 162177,
+      "sha256": "57783a4187d7c99bd5aed6098b4a35151d440f790fc2d1f4d259f0c7e6701277",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V05_seabed_up_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V05_seabed_up_night_abc.jpg",
+      "bytes": 97575,
+      "sha256": "36e1167508d2c3a45d25bf993610dfeae27de5ff218d56044c860672a980bd0b",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V05_seabed_up_night",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V07_shore_rocks_day_abc.jpg",
+      "bytes": 146879,
+      "sha256": "2947649c0b1eb28c216b9dd62915357866fc632e15c90e91923ec35637824372",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V07_shore_rocks_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V09_cottage_window_night_abc.jpg",
+      "bytes": 91265,
+      "sha256": "40a9255f455a5d1a81c4bca64316ae6037e2d9d5c0fc4a94da60e669155bb50e",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V09_cottage_window_night",
+      "trialCatPresent": false
+    }
+  ],
+  "liveBindings": {
+    "hist_diagnostic": {
+      "s2bWeight": 1.0,
+      "waveWeight": 1.0,
+      "oaWeight": null,
+      "histShaderDiagnostic": {
+        "bound": true,
+        "byteLength": 37644,
+        "diagnosticMode": "HISTORICAL_SHADER_DIAGNOSTIC",
+        "fileExists": true,
+        "hasOa01Uniform": false,
+        "missingUniforms": [],
+        "reboundParamCount": 34,
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderSha256": "13e3d80cc226f8df37a460fa23968620fe9533bb2b5fd4df9c59d347360b7e5f",
+        "shaderUniformCount": 34,
+        "sourceRef": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf / 0296d6c20f1ddc6149a0e090f701776409ab3262",
+        "texturesBound": true,
+        "uniformsVerified": true
+      },
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "manifestErrors": []
+    },
+    "r01_off": {
+      "s2bWeight": 1.0,
+      "waveWeight": 1.0,
+      "oaWeight": 0.0,
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "manifestErrors": []
+    },
+    "r01_on": {
+      "s2bWeight": 1.0,
+      "waveWeight": 1.0,
+      "oaWeight": 1.0,
+      "la02Enabled": true,
+      "la03Enabled": true,
+      "manifestErrors": []
+    },
+    "s2b_off_live_probe": {
+      "s2bWeight": 0.0,
+      "oaWeight": 0.0,
+      "oceanS2bEnabled": false,
+      "oceanArt01Enabled": false,
+      "la02Enabled": false,
+      "la03Enabled": false,
+      "manifestErrors": []
+    },
+    "g34c_off_live_probe": {
+      "g34cEnabled": false,
+      "s2bWeight": 1.0,
+      "oaWeight": 0.0,
+      "oceanS2bEnabled": true,
+      "oceanArt01Enabled": false,
+      "la02Enabled": false,
+      "la03Enabled": false,
+      "manifestErrors": [
+        "G34C_CANDIDATE_MISMATCH"
+      ],
+      "note": "Inherited o0_audit.gd emitted G34C_CANDIDATE_MISMATCH (gameExit=2) because --g34c-dive-journal and --no-g34c-dive-journal were both passed; live uniform bindings were captured accurately and preserved verbatim."
+    }
+  },
+  "staticCascadeVerification": {
+    "mainGdUnchangedVs11f9ac06": true,
+    "worldLoaderGdUnchangedVs11f9ac06": true,
+    "la01_02_03IsolationInherited": "Confirmed unchanged from 11f9ac06 (main.gd & world_loader.gd byte-identical; LA01/02/03 production files untouched; views-off/on both confirm la02Enabled=true, la03Enabled=true, la01Bound intact)."
+  }
+}

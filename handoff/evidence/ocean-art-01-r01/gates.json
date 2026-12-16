@@ -1,0 +1,40 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "anchors": {
+    "latestPublicParentSnapshot": "2280303277ab9939915e20ce63b50418ee947ebd",
+    "priorLockedProductionSha": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
+    "priorLocalHead": "e38167169ae05ad9bd917a95a6c5749fb671de04",
+    "historicalPublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262",
+    "historicalLocalMetadataBaseline": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+    "r01LockedProductionSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d"
+  },
+  "gates": {
+    "ROLLBACK_EQUIVALENCE": "PASS_SCOPED",
+    "SURFACE_PERFORMANCE_GATE": "FAIL",
+    "V06_V08_PROTECTION": "PASS_SCOPED",
+    "SHORE_LOOP": "FAIL",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+    "WORKSPACE_GATE": "PASS",
+    "SUPERVISION_EXIT_STATUS": "PARTIAL",
+    "DEV_GATE": "PARTIAL",
+    "QA_LEVEL": "L2",
+    "QA_STATUS": "NOT_RUN",
+    "PRIOR_OA01_QA_STATUS": "FAIL",
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "GITHUB_EXTERNAL_REVIEW": "NOT_RUN"
+  },
+  "reasons": {
+    "ROLLBACK_EQUIVALENCE": "All 18 ungated constants in coastal_ocean.gdshader L543-570 gated under oa01_w; 12/12 deterministic boundary/counterexample cases give 0.0 error for R01 OFF vs 8848c1f2 and 0.0 error for R01 ON vs 11f9ac06; vertex() and 10 frozen prod files unchanged. Does NOT claim GPU bitwise identity or compiled-shader runtime performance parity.",
+    "SURFACE_PERFORMANCE_GATE": "All three 45s nominal AC_FULL windows fail P95 <= 23.012 ms: A (hist 8848c1f2 diag) 56.092 FPS / P95 23.300 ms (161 >23.012 ms, 1x 103.933 ms turn spike); B (R01 OFF) 52.199 FPS / P95 25.061 ms (230 >23.012 ms, 1x 101.937 ms turn spike); C (R01 ON) 52.213 FPS / P95 25.258 ms (225 >23.012 ms, 1x 118.351 ms turn spike). Compiled combined shader (B/C) is also ~1.76-1.96 ms slower in P95 than standalone historical shader A despite algebraic equivalence.",
+    "V06_V08_PROTECTION": "V06 3/3 waterline crossings PASS, V08 boat boarding/13.86m sail/dismount/reboard same hull PASS, FFT far-town pause (delta=0) and sea resume (delta=62) PASS, 19/19 real saves unchanged.",
+    "SHORE_LOOP": "Reproduced prior QA failure under unmodified (4.5, 2.2) <= 0.65 m criterion: reached LAND at (5.414, 0.39, 2.001), finalDistXZ=0.9356 m > 0.65 m, downReached=false, backReached=false, gameExit=1.",
+    "RESOURCE_RESIDENCE_GATE": "Inherited ENG-12 7 Texture RID / ObjectDB exit warnings and partial residence status remain open; no long-term thermal or release equivalence run authorized.",
+    "SUPERVISION_EXIT_STATUS": "All 3 surface runs gameExit=0 with full nominal host coverage, but loggerExit=-15 occurred on surface-off, surface-on, views-hist, flags-s2b-off (thermal_supervisor 2s wait vs 5s logger sleep); protect-on gameExit=1 (shoreLoop=false); flags-g34c-off gameExit=2 (inherited G34C_CANDIDATE_MISMATCH).",
+    "ENGINEERING_GATE": "HOLD retained strictly per R01 directive because formal surface performance is FAIL on all three windows."
+  },
+  "authorizedNextStage": false,
+  "retriesUsed": 0
+}

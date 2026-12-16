@@ -541,31 +541,33 @@ void fragment() {
 			vol_scatter *= mix(0.88, 1.10, bands.b);
 			// Wave-face trough self-shading (bluetime surface-view.ts 1 - 0.18*face + 3D FFT trough depth)
 			float trough_k = mix(0.22, 0.30, oa01_w);
-			float trough_shade = clamp(1.0 - trough_k * max(-dot(slope, normalize(sdir.xz + vec2(0.001))), 0.0) + clamp(v_fft_height * 0.48, -0.20, 0.18), mix(0.70, 0.60, oa01_w), 1.15);
+			float trough_fft = clamp(v_fft_height * mix(0.42, 0.48, oa01_w), mix(-0.16, -0.20, oa01_w), mix(0.16, 0.18, oa01_w));
+			float trough_shade = clamp(1.0 - trough_k * max(-dot(slope, normalize(sdir.xz + vec2(0.001))), 0.0) + trough_fft, mix(0.70, 0.60, oa01_w), mix(1.12, 1.15, oa01_w));
 			vec3 s2b_body = (seabed_rgb * trans + vol_scatter * (1.0 - trans)) * trough_shade;
 			if (sunlight > 0.05) {
 				float crest_h = smoothstep(-0.015, 0.18, (v_world.y - waterline_y) + v_fft_height * 0.65);
 				float back_lit = pow(max(dot(view_dir, -sdir), 0.0), 3.0);
 				float forward_sun = max(dot(nrm, sdir), 0.0);
 				float sss_energy = crest_h * (mix(0.38, 0.44, oa01_w) + 0.68 * back_lit) + oa01_w * smoothstep(0.02, 0.22, v_fft_height + (v_world.y - waterline_y) * 0.5) * forward_sun * 0.26;
-				s2b_body += vec3(0.020, 0.255, 0.235) * sss_energy * sunlight * (1.0 - storm);
+				s2b_body += mix(vec3(0.026, 0.25, 0.24), vec3(0.020, 0.255, 0.235), oa01_w) * sss_energy * sunlight * (1.0 - storm);
 			}
 			body = mix(body, s2b_body, s2b_optics_weight);
 			s2b_used_refraction = true;
 		} else {
 			// Open-sea far horizon: rich 3D FFT deep-water volume, dark wave troughs & sunlit emerald crests
 			float trough_k = mix(0.26, 0.34, oa01_w);
-			float trough_shade = clamp(1.0 - trough_k * max(-dot(slope, normalize(sdir.xz + vec2(0.001))), 0.0) + clamp(v_fft_height * 0.54, -0.26, 0.22), mix(0.64, 0.54, oa01_w), 1.18);
+			float trough_fft = clamp(v_fft_height * mix(0.48, 0.54, oa01_w), mix(-0.22, -0.26, oa01_w), mix(0.20, 0.22, oa01_w));
+			float trough_shade = clamp(1.0 - trough_k * max(-dot(slope, normalize(sdir.xz + vec2(0.001))), 0.0) + trough_fft, mix(0.64, 0.54, oa01_w), mix(1.14, 1.18, oa01_w));
 			vec3 open_deep = mix(vec3(0.006, 0.075, 0.145), vec3(0.003, 0.048, 0.115), oa01_w);
 			vec3 open_lit = mix(vec3(0.018, 0.195, 0.255), vec3(0.014, 0.155, 0.225), oa01_w);
-			vec3 open_body = mix(open_deep, open_lit, smoothstep(0.18, 0.86, bands.b * 0.45 + clamp(v_fft_height * 1.65 + 0.45, 0.0, 1.0) * 0.55));
+			vec3 open_body = mix(open_deep, open_lit, smoothstep(0.18, 0.86, bands.b * mix(0.55, 0.45, oa01_w) + clamp(v_fft_height * mix(1.4, 1.65, oa01_w) + 0.45, 0.0, 1.0) * mix(0.45, 0.55, oa01_w)));
 			if (sunlight > 0.05) {
-				float open_crest = smoothstep(0.03, 0.30, v_fft_height + (v_world.y - waterline_y) * 0.65);
+				float open_crest = smoothstep(mix(0.04, 0.03, oa01_w), mix(0.34, 0.30, oa01_w), v_fft_height + (v_world.y - waterline_y) * mix(0.6, 0.65, oa01_w));
 				float open_back = pow(max(dot(view_dir, -sdir), 0.0), 3.0);
 				float sun_face = max(dot(nrm, sdir), 0.0);
-				open_body += vec3(0.016, 0.245, 0.225) * open_crest * (0.34 + 0.72 * open_back + 0.25 * sun_face * oa01_w) * sunlight * (1.0 - storm);
+				open_body += mix(vec3(0.018, 0.24, 0.23), vec3(0.016, 0.245, 0.225), oa01_w) * open_crest * (mix(0.32, 0.34, oa01_w) + 0.72 * open_back + 0.25 * sun_face * oa01_w) * sunlight * (1.0 - storm);
 			}
-			open_body = mix(open_body, vec3(0.002, 0.008, 0.015), storm) * trough_shade;
+			open_body = mix(open_body, mix(vec3(0.003, 0.009, 0.016), vec3(0.002, 0.008, 0.015), oa01_w), storm) * trough_shade;
 			body = mix(body, open_body, s2b_optics_weight);
 			s2b_used_refraction = true;
 		}

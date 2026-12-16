@@ -1,0 +1,313 @@
+{
+  "task": "TE-OCEAN-ART-01-R01",
+  "date": "2026-12-17",
+  "lockedProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "files": {
+    "r0Equivalence": "r0-equivalence.json",
+    "performance": "performance.json",
+    "turns": "turns.json",
+    "protection": "protection.json",
+    "visualAndFlags": "visual-and-flags.json",
+    "gates": "gates.json"
+  },
+  "retriesUsed": 0,
+  "failuresAndNonZeroExits": [
+    {
+      "run": "surface-hist",
+      "type": "PERFORMANCE_P95_FAIL",
+      "detail": "P95 23.300 ms > 23.012 ms (161 frames >23.012 ms; 1x 103.933 ms leg-5 turn spike); gameExit=0, loggerExit=0"
+    },
+    {
+      "run": "surface-off",
+      "type": "PERFORMANCE_P95_FAIL_AND_LOGGER_TERM",
+      "detail": "P95 25.061 ms > 23.012 ms (230 frames >23.012 ms; 1x 101.937 ms leg-5 turn spike); gameExit=0, loggerExit=-15"
+    },
+    {
+      "run": "surface-on",
+      "type": "PERFORMANCE_P95_FAIL_AND_LOGGER_TERM",
+      "detail": "P95 25.258 ms > 23.012 ms (225 frames >23.012 ms; 1x 118.351 ms leg-5 turn spike); gameExit=0, loggerExit=-15"
+    },
+    {
+      "run": "protect-on",
+      "type": "SHORE_LOOP_FAIL",
+      "detail": "shoreLoop=false (finalDistXZ=0.9356 m > 0.65 m, downReached=false, backReached=false, finalMode=LAND); gameExit=1, loggerExit=0"
+    },
+    {
+      "run": "views-hist",
+      "type": "LOGGER_TERM_ONLY",
+      "detail": "gameExit=0, manifestErrors=[], loggerExit=-15"
+    },
+    {
+      "run": "flags-s2b-off",
+      "type": "LOGGER_TERM_ONLY",
+      "detail": "gameExit=0, manifestErrors=[], loggerExit=-15"
+    },
+    {
+      "run": "flags-g34c-off",
+      "type": "INHERITED_GUARD_EXIT",
+      "detail": "gameExit=2, loggerExit=0, manifestErrors=['G34C_CANDIDATE_MISMATCH'] from inherited o0_audit.gd; live uniform bindings g34c=false, s2bW=1.0, oaW=0.0, la02=false, la03=false captured"
+    }
+  ],
+  "runs": {
+    "surface-hist": {
+      "tmpDir": "/tmp/oa01-r01-surface-hist.seSyLzDd",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "hist",
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "originalSHA256": {
+        "host": "6f14cc1ef1719d6f4fcbf57af656e8aaee608725f0635319f790fae9c7a0b3a1",
+        "supervisor": "f0725deeea807fe54c98c378b0a27a4780571c91554394e66dea3b54aa10f558",
+        "run": "64d5e3a5ef645a9d6b256b576e74ccd2b6a8376aeb1c40d09f30afb0dc2943e3"
+      },
+      "gzBytes": {
+        "host": 1250,
+        "supervisor": 111,
+        "run": 36556
+      }
+    },
+    "surface-off": {
+      "tmpDir": "/tmp/oa01-r01-surface-off.bhcm40sW",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "off",
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "originalSHA256": {
+        "host": "b1da6a6653ecf2b68ee6ac0bfb18bca459c875987482696c1a70101c9d93e25a",
+        "supervisor": "9b3e9239f198d64c6833f41ee6d9c4547a2896d76de25254d640827460f2bfe0",
+        "run": "9f742e7f3ad4bce49f29481c14c3bf326a09404a0d0abf03f8c9491fcab5e97d"
+      },
+      "gzBytes": {
+        "host": 1290,
+        "supervisor": 116,
+        "run": 35261
+      }
+    },
+    "surface-on": {
+      "tmpDir": "/tmp/oa01-r01-surface-on.j8doM1hJ",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "on",
+      "manifestErrors": [],
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "originalSHA256": {
+        "host": "6e6576676478d7c44fecdd03da132ab7e627d1b93b40eb6c0e7d1a3f726af343",
+        "supervisor": "7ca40248fe1800f50fb392a8345a0d844661f31c26ad34c1d03b9c3d927cd207",
+        "run": "de11f043831f7d289ec737a9deff233ef3c6ddfd334f3b7f57578e913af21cd8"
+      },
+      "gzBytes": {
+        "host": 1290,
+        "supervisor": 116,
+        "run": 35092
+      }
+    },
+    "protect-on": {
+      "tmpDir": "/tmp/oa01-r01-protect-on.JLgBMOce",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "on",
+      "manifestErrors": [],
+      "checks": {
+        "dryStart": true,
+        "fftPauseResume": true,
+        "nativeSurface": true,
+        "sea": true,
+        "shoreLoop": false,
+        "v06WaterlineCrossings": true,
+        "v08BoatLifecycle": true
+      },
+      "originalSHA256": {
+        "host": "0ef3b935f04dc664efab8fb61798f9eab5e155f7969c55e3a635ef71a6df1838",
+        "supervisor": "1afe3fa4419b2fa5ea56c1408ff48aa233a69bd1f10ab44d0e668dbe708c9961",
+        "run": "5d9e6425440daa3485ad743d76e04a2873f679b2b10297cb838ece819040d133"
+      },
+      "gzBytes": {
+        "host": 1749,
+        "supervisor": 113,
+        "run": 11616
+      }
+    },
+    "views-hist": {
+      "tmpDir": "/tmp/oa01-r01-views-hist.vsEMnN6h",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "hist",
+      "manifestErrors": [],
+      "checks": {},
+      "originalSHA256": {
+        "host": "7b8b882ee759b61922803bdb6bc0454ddc19e90a4ac6c67af04ce0a5b9bc43ef",
+        "supervisor": "3b5c950775ba36a7db32d542b968e3cef7a50cb8949fbae66f367fd1964180be",
+        "run": "daf3bc5d7406d75d0134284c5305f933e56ed6b953f87273154e66829fcdb02a"
+      },
+      "gzBytes": {
+        "host": 1048,
+        "supervisor": 114,
+        "run": 3451
+      }
+    },
+    "views-off": {
+      "tmpDir": "/tmp/oa01-r01-views-off.itSHqwus",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "off",
+      "manifestErrors": [],
+      "checks": {},
+      "originalSHA256": {
+        "host": "5f338c1fb8055a0e5fa5ffe6f7fa26e73892518447c295c219f7ce0708079142",
+        "supervisor": "574c9e7d12d24557b79864c596b6140b43b58116a81dd5dc6a18957d0333bd94",
+        "run": "be08d8ac5fe4953e4c9591c4eaecf27cb98a95af52e9140b68d0312811e5953c"
+      },
+      "gzBytes": {
+        "host": 964,
+        "supervisor": 111,
+        "run": 3154
+      }
+    },
+    "views-on": {
+      "tmpDir": "/tmp/oa01-r01-views-on.uaquNLR7",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "on",
+      "manifestErrors": [],
+      "checks": {},
+      "originalSHA256": {
+        "host": "40791c35244ba182db839ead98cbe453de4d02837a951918853129bb677f2c3d",
+        "supervisor": "f4cafce9b19c7f98de5a13b2988825683ffddad2f9addbaca1c130eb191dcce2",
+        "run": "e9304ac23f00b44a77f68570917d868eaf44ad50ba369f365b72dc69d0ded0b3"
+      },
+      "gzBytes": {
+        "host": 963,
+        "supervisor": 111,
+        "run": 3120
+      }
+    },
+    "flags-s2b-off": {
+      "tmpDir": "/tmp/oa01-r01-flags-s2b-off.kfCixXwo",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": "s2b-off",
+      "manifestErrors": [],
+      "checks": {},
+      "originalSHA256": {
+        "host": "ec83bc879872594a5b181527f0d17dcaca6b6aa5095c353b422b87d9636b1b18",
+        "supervisor": "7708ca67f447287c6a27c2150892e7a86cea0833c105edd948be9a9cea96e030",
+        "run": "ead78dd5ef6e86469bec188ab408c7ffdbd500cba9d371c82519a9599019b734"
+      },
+      "gzBytes": {
+        "host": 781,
+        "supervisor": 117,
+        "run": 2078
+      }
+    },
+    "flags-g34c-off": {
+      "tmpDir": "/tmp/oa01-r01-flags-g34c-off.vuVewnVF",
+      "productionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+      "mode": null,
+      "manifestErrors": [
+        "G34C_CANDIDATE_MISMATCH"
+      ],
+      "checks": {},
+      "originalSHA256": {
+        "host": "1cadd005b4958f3b04fa178158620b7a3f72ccaefb7b8ce8fe3d1508eddeddfe",
+        "supervisor": "1c36b9dcff9b199d8513d8897b797306d29b53f9d85a667350bc9343a416321b",
+        "run": "2a90a6e4d69088c94cacb4491bd47ccfd692246f86ce5ee36e0a6be581648bd5"
+      },
+      "gzBytes": {
+        "host": 702,
+        "supervisor": 114,
+        "run": 1389
+      }
+    }
+  },
+  "media": [
+    {
+      "file": "media/V01_surface_day_abc.jpg",
+      "bytes": 100353,
+      "sha256": "09ae6abff2220d91c481def6aa07f4b2e805234d9c0ccc8fbaa413554319de5e",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V01_surface_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V01_surface_night_abc.jpg",
+      "bytes": 86504,
+      "sha256": "0181740ba16f4fbfa548e78f27cf47a93383b20016c4496c7af8a3ea9f6f5615",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V01_surface_night",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V02_shallow_day_abc.jpg",
+      "bytes": 143614,
+      "sha256": "eea2464a20d453e1ca729b35a694c7469f30a9de44ec6f528d7cf07209591d96",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V02_shallow_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V05_seabed_up_day_abc.jpg",
+      "bytes": 162177,
+      "sha256": "57783a4187d7c99bd5aed6098b4a35151d440f790fc2d1f4d259f0c7e6701277",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V05_seabed_up_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V05_seabed_up_night_abc.jpg",
+      "bytes": 97575,
+      "sha256": "36e1167508d2c3a45d25bf993610dfeae27de5ff218d56044c860672a980bd0b",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V05_seabed_up_night",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V07_shore_rocks_day_abc.jpg",
+      "bytes": 146879,
+      "sha256": "2947649c0b1eb28c216b9dd62915357866fc632e15c90e91923ec35637824372",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V07_shore_rocks_day",
+      "trialCatPresent": false
+    },
+    {
+      "file": "media/V09_cottage_window_night_abc.jpg",
+      "bytes": 91265,
+      "sha256": "40a9255f455a5d1a81c4bca64316ae6037e2d9d5c0fc4a94da60e669155bb50e",
+      "size": [
+        1920,
+        386
+      ],
+      "vantage": "V09_cottage_window_night",
+      "trialCatPresent": false
+    }
+  ]
+}
