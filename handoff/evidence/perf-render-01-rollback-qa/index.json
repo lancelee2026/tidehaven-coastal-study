@@ -1,0 +1,98 @@
+{
+  "stage": "TE-PERF-RENDER-01-ROLLBACK",
+  "role": "independent_l2_targeted_qa",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "publicDevParentSnapshotSha": "2f49614e27ed38beb903cc3289bda7ac6a4bbc77",
+  "totalEvidenceBytes": 1039978,
+  "totalEvidenceMiB": 0.992,
+  "within5MiBTarget": true,
+  "media": [
+    {
+      "file": "media/qa_rb_offshore_town.jpg",
+      "description": "QA-A offshore (55, 1.85, -14) -> Saltwind Town, NorthHeadlandUpland & olive groves restored",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 230647,
+      "sha256": "92a286a1054c95f45dce30b76151c89c239a01af4d79f2a311528597d9f71925",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_rb_shallow_g21.jpg",
+      "description": "QA-B clean floating surface (39.5, 0.44, 11, water_blend<=0.01) -> live crabs, G21Life & Near outcrop shadows restored without lens-cut",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 176382,
+      "sha256": "e545db3b327a8f42c425e032be2538ff513b5964cdc2eb1a81b577c713663e29",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_rb_indoor_hearth_day.jpg",
+      "description": "QA-C true indoor day hearth/dining (100 settle frames) -> SDFGI occlusion restored, matches prior QA GI OFF baseline",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 263243,
+      "sha256": "d28135f098814ad7c880273393b56d9464163516b9e5cbf815afc20aa0cd2ce5",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_rb_indoor_hearth_rain_night.jpg",
+      "description": "QA-C true indoor rain-night hearth/dining (130 settle frames) -> SDFGI occlusion restored, matches prior QA GI OFF baseline",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 231761,
+      "sha256": "3eece382f9a9efa048ad26c99bfa992fb1c395aeaea6f863ed4881a348045667",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    }
+  ],
+  "files": [
+    {
+      "path": "gates.json",
+      "bytes": 2395,
+      "sha256": "8eab31f95758127ef560446ad639a7dee134364debe9b4fcc9ac410d191752bb"
+    },
+    {
+      "path": "qa0-static-and-gi-reference.json",
+      "bytes": 105815,
+      "sha256": "baa66bd3c9c609f6d109097fbdccd45e78c386ae86aed386df8f377860e5d9f2"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 12817,
+      "sha256": "d8622ae905a31b41c1aa20c15fab251de390fc6df7426753a8e26f229b69ebf1"
+    },
+    {
+      "path": "report.md",
+      "bytes": 9642,
+      "sha256": "5dfe54ca4a4e4821199f576d7df354d045fb67ef442f6cd4a2b31a5faffe0332"
+    },
+    {
+      "path": "raw/qa_rb_verify.json.gz",
+      "bytes": 7276,
+      "sha256": "d411219b601178111465a1df199eaa1d08addac6cf5d2ac2314f6be330654266"
+    },
+    {
+      "path": "media/qa_rb_offshore_town.jpg",
+      "bytes": 230647,
+      "sha256": "92a286a1054c95f45dce30b76151c89c239a01af4d79f2a311528597d9f71925"
+    },
+    {
+      "path": "media/qa_rb_shallow_g21.jpg",
+      "bytes": 176382,
+      "sha256": "e545db3b327a8f42c425e032be2538ff513b5964cdc2eb1a81b577c713663e29"
+    },
+    {
+      "path": "media/qa_rb_indoor_hearth_day.jpg",
+      "bytes": 263243,
+      "sha256": "d28135f098814ad7c880273393b56d9464163516b9e5cbf815afc20aa0cd2ce5"
+    },
+    {
+      "path": "media/qa_rb_indoor_hearth_rain_night.jpg",
+      "bytes": 231761,
+      "sha256": "3eece382f9a9efa048ad26c99bfa992fb1c395aeaea6f863ed4881a348045667"
+    }
+  ]
+}

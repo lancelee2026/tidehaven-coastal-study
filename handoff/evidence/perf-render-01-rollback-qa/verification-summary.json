@@ -1,0 +1,386 @@
+{
+  "stage": "TE-PERF-RENDER-01-ROLLBACK",
+  "role": "independent_l2_targeted_qa",
+  "modelFamilyDisclosure": "Clean independent Antigravity Gemini 4 Neon (Medium) session; same model family as dev session (Gemini 4 Neon High) is explicitly disclosed per engineering order Section 0.",
+  "anchors": {
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "localDevHandoffHead": "fd3e50dc9dd57b11831b35b402b938d5da8b57f3",
+    "r02ProductionReferenceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "revertedFailedCandidateSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+    "priorLocalQaHead": "c8783b50b4f9e25a5fccd815c2530376c560c602",
+    "publicDevSnapshotSha": "2f49614e27ed38beb903cc3289bda7ac6a4bbc77",
+    "publicPriorQaSnapshotSha": "b56e98ed5bc7052f19cadb045b648e7ea64cc8ea",
+    "publicR02QaSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb"
+  },
+  "executionBudget": {
+    "effectiveGameProcesses": 1,
+    "technicalRetriesUsed": 0,
+    "formalPerfWindowsRerun": 0,
+    "tenMinThermalRuns": 0,
+    "sdfgiDisabledRuns": 0,
+    "l3SamplingRuns": 0,
+    "perfOffFlagsPassed": false,
+    "fullShoreLoopRepeated": false
+  },
+  "thermalAndProcessSupervision": {
+    "gamePid": 93132,
+    "gameBirth": "Thu Dec 17 18:47:25 2026",
+    "gameExitRaw": 1,
+    "loggerPid": 93134,
+    "loggerExit": 0,
+    "supervisorStop": null,
+    "hostSamples": 6,
+    "thermalStates": [
+      "nominal"
+    ],
+    "powerMode": "AC_FULL",
+    "pmsetThermWarnAny": false,
+    "godotRssMiBMax": 967.5,
+    "godotCpuPctMean": 45.9,
+    "runtimeManifestErrors": [],
+    "rawChecksPreserved": {
+      "entryCamera": true,
+      "nominalEntry": true,
+      "qaATownIntact": true,
+      "qaBShallowRestored": true,
+      "qaCGiIdentityAndLightingPass": false,
+      "qaDF5F9StateRecoveryPass": false,
+      "qaDR02ContractIntact": true
+    },
+    "rawGameExitDisclosure": "Raw gameExit=1 came solely from Godot's GLTF importer sanitizing '.' to '_' in 104 Blender-suffixed node names (e.g. 'Burner base.001' -> 'Burner base_001'), so qa_rollback_runner.gd exact-string lookup matched 333/333 non-dotted nodes with 0 mismatches and placed 104 dotted nodes in unrecognizedNodes. All 104 missingFromLive GLB keys contain '.' (verified offline: missingAllDotted=true). Combined live counts match 437/437 = 328 STATIC / 105 DYNAMIC / 4 DISABLED (433 cottage_glb_root + 4 reparented cottage_front_door_Hinge), 21/21 critical occluders STATIC, 12/12 OutdoorsA8 STATIC, and F5->mutate->F9 restored position/yaw with 0.0 m / 0.0 deg error. Raw run.json & gameExit=1 are preserved unmodified; no second game process was spent."
+  },
+  "qa0_SourceEquivalenceAndErrata": {
+    "verdict": "PASS_SCOPED",
+    "localFullGodotTree": {
+      "r02TreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+      "lockedProdTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+      "devHeadTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+      "trackedBlobCount": 474,
+      "exactMatch": true
+    },
+    "publicFilteredGodotTree": {
+      "r02PublicTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+      "devPublicTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+      "trackedBlobCount": 467,
+      "exactMatch": true
+    },
+    "residualCandidateSymbolsInGodot": [],
+    "historicalToolsAndEvidenceIntact": true,
+    "devErrataCount": 4
+  },
+  "qaA_TownAndHeadland": {
+    "defectId": "PERF-VIS-CULL-01",
+    "verdict": "PASS_SCOPED",
+    "recommendation": "CLOSED_VERIFIED_SCOPED_RECOMMENDED",
+    "allOffshoreTownIntact": true,
+    "offshoreBuildingsInFrustum": true,
+    "offshoreTownProdBuildingsVisible": 23,
+    "offshoreTownProdBuildingsInFrustum": 23,
+    "offshoreTownUplandVisible": true,
+    "boundaryCrossingPoints": 5,
+    "s2aIndoorBudgetPreserved": true
+  },
+  "qaB_ShallowWaterG21": {
+    "defectId": "PERF-VIS-G21-01",
+    "verdict": "PASS_SCOPED",
+    "recommendation": "CLOSED_VERIFIED_SCOPED_RECOMMENDED",
+    "shallowRestored": true,
+    "highAboveWaterBudgetPreserved": true,
+    "swimDiveRiseConsistent": true,
+    "shallowShotEye": [
+      39.5,
+      0.44,
+      11.0
+    ],
+    "shallowShotWaterline": 0.034,
+    "shallowShotWaterBlend": 0.0,
+    "shallowShotSurfaceClock": 5.299,
+    "shallowShotAboveWaterFar": false,
+    "shallowShotNearMeshShadowOn": 28,
+    "shallowShotNearG21Visible": 35,
+    "shallowTile01": {
+      "crabsCount": 5,
+      "crabsInCameraFrustum": 3,
+      "crabsVisibleInTree": 5,
+      "g21NodeExists": true,
+      "g21NodeVisible": true,
+      "jelliesCount": 4,
+      "nearMeshShadowOff": 0,
+      "nearMeshShadowOn": 0,
+      "seagrassPresent": true,
+      "seagrassVisibleInTree": false,
+      "tileId": "0:1",
+      "tileMaxY": -0.234,
+      "tileVisible": true
+    },
+    "seagrassScopeNote": "tile (0,1) g21_tile_life seagrassVisibleInTree=false is reported honestly as-is (G19 MultiMesh seagrass/kelp is visible on screen); QA-B certifies the original failure sub-items G21Life, live crabs (tree + camera frustum + visual), Near outcrop shadows, aboveWaterFar=false, and wl+1.80 high-above-water deep-cull budget."
+  },
+  "qaC_GiOcclusionAndLighting": {
+    "defectId": "PERF-GI-OCCLUSION-01",
+    "verdict": "PASS_SCOPED",
+    "recommendation": "CLOSED_VERIFIED_SCOPED_RECOMMENDED",
+    "cottageGlbRootCounts": {
+      "DISABLED": 4,
+      "DYNAMIC": 105,
+      "STATIC": 324,
+      "total": 433
+    },
+    "frontDoorHingeCounts": {
+      "DISABLED": 0,
+      "DYNAMIC": 0,
+      "STATIC": 4,
+      "total": 4
+    },
+    "combinedCottageCounts": {
+      "DISABLED": 4,
+      "DYNAMIC": 105,
+      "STATIC": 328,
+      "total": 437
+    },
+    "exactMatchedNonDottedNodes": 333,
+    "exactMatchedMismatches": 0,
+    "gltfDotToUnderscoreSanitizedNodes": 104,
+    "missingFromLiveAllDotted": true,
+    "criticalOccludersCount": 21,
+    "criticalOccludersAllStatic": true,
+    "outdoorsMultiMeshCount": 12,
+    "outdoorsStaticCount": 12,
+    "outdoorsTotalInstances": 1587,
+    "outdoorsRockStepStaticInstances": 153,
+    "sdfgiContract": {
+      "giMode": "sdfgi",
+      "sdfgiBounceFeedback": 0.66,
+      "sdfgiCascades": 3,
+      "sdfgiEnabled": true,
+      "sdfgiEnergy": 1.65,
+      "sdfgiMinCellSize": 0.14,
+      "sdfgiReadSkyLight": true,
+      "sdfgiUseOcclusion": true
+    },
+    "indoorHearthDay": {
+      "isPlayerIndoors": true,
+      "settleFrames": 100,
+      "vsPriorQaGiOff": {
+        "madRgb255": 2.793,
+        "p99MaxCh255": 19.0,
+        "maxCh255": 141.0,
+        "pctOver5_255": 22.85,
+        "pctOver15_255": 2.14,
+        "meanLumBase": 67.14,
+        "meanLumTest": 66.87,
+        "deltaLumTestMinusBase": -0.28,
+        "relLumChangePct": -0.4
+      },
+      "vsPriorQaGiOnFailed": {
+        "madRgb255": 21.284,
+        "p99MaxCh255": 76.0,
+        "maxCh255": 155.0,
+        "pctOver5_255": 94.65,
+        "pctOver15_255": 85.35,
+        "meanLumBase": 87.72,
+        "meanLumTest": 66.87,
+        "deltaLumTestMinusBase": -20.85,
+        "relLumChangePct": -23.8
+      }
+    },
+    "indoorHearthRainNight": {
+      "isPlayerIndoors": true,
+      "settleFrames": 130,
+      "vsPriorQaGiOff": {
+        "madRgb255": 1.411,
+        "p99MaxCh255": 11.0,
+        "maxCh255": 224.0,
+        "pctOver5_255": 6.75,
+        "pctOver15_255": 0.34,
+        "meanLumBase": 26.2,
+        "meanLumTest": 26.26,
+        "deltaLumTestMinusBase": 0.05,
+        "relLumChangePct": 0.2
+      },
+      "vsPriorQaGiOnFailed": {
+        "madRgb255": 31.421,
+        "p99MaxCh255": 120.0,
+        "maxCh255": 230.0,
+        "pctOver5_255": 93.25,
+        "pctOver15_255": 87.4,
+        "meanLumBase": 58.64,
+        "meanLumTest": 26.26,
+        "deltaLumTestMinusBase": -32.39,
+        "relLumChangePct": -55.2
+      }
+    },
+    "untestedRoomsScopeNote": "Only true indoor hearth/dining vantage (day + rain-night) was re-shot in this targeted QA; other rooms were not re-shot and full-house art sign-off is NOT claimed."
+  },
+  "qaD_F5F9AndProtection": {
+    "verdict": "PASS_SCOPED",
+    "realSaves19Paths": {
+      "canonicalAggregateSha256Before": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "canonicalAggregateSha256After": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "unchanged": true,
+      "presentCount": 1,
+      "absentCount": 18,
+      "singleFileHashesAndContentRedacted": true
+    },
+    "isolatedCSlotRealF5MutateF9": {
+      "slotInTmp": true,
+      "f5Exists": true,
+      "f5Toast": "已安全保存进度（含备份校验、背包、布置与猫咪状态）",
+      "f5Meta": {
+        "bytes": 8362,
+        "schemaVersion": "2.1.0",
+        "townStory": "g33b",
+        "world": "town"
+      },
+      "preF5State": {
+        "pos": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "yawRad": 0.0
+      },
+      "mutatedState": {
+        "deltaPosFromSavedM": 4.037,
+        "deltaYawFromSavedDeg": 35.29,
+        "pos": [
+          4.593,
+          0.041,
+          5.794
+        ],
+        "yawRad": -0.616
+      },
+      "f9Toast": "已恢复存档进度",
+      "f9Sha256Stable": true,
+      "postF9State": {
+        "pos": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "recoveryErrorPosM": 0.0,
+        "recoveryErrorYawDeg": 0.0,
+        "yawRad": 0.0
+      },
+      "giBeforeF5Combined": {
+        "DISABLED": 4,
+        "DYNAMIC": 105,
+        "STATIC": 328,
+        "total": 437
+      },
+      "giAfterF9Combined": {
+        "DISABLED": 4,
+        "DYNAMIC": 105,
+        "STATIC": 328,
+        "total": 437
+      },
+      "giBeforeF5CriticalAllStatic": true,
+      "giAfterF9CriticalAllStatic": true,
+      "giBeforeF5OutdoorsStatic": 12,
+      "giAfterF9OutdoorsStatic": 12,
+      "realStateRecoveryVerified": true
+    },
+    "r02OceanContract": {
+      "energyOptEnabled": true,
+      "oa01OpticsWeight": 1.0,
+      "oceanArt01Enabled": true,
+      "oceanS2bActive": true,
+      "quality": "medium",
+      "s2bDiagnostics": {
+        "cascades": 2,
+        "contract": {
+          "fftActive": true,
+          "fftCascades": 2,
+          "fftMapSize": 128,
+          "fftUpdateHz": 30.0,
+          "storm": 0.0,
+          "surfaceClock": 16.028,
+          "swell": 0.92,
+          "waterlineY": 0.034,
+          "wind": [
+            -0.55,
+            0.22
+          ]
+        },
+        "dispatchCount": 817,
+        "fftEnabled": true,
+        "mapSize": 128,
+        "pausedByVisibility": false,
+        "updateHz": 30.0,
+        "weather": "day"
+      },
+      "s2bFftWeight": 1.0,
+      "s2bOpticsWeight": 1.0,
+      "sdfgiEnabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader"
+    },
+    "inheritedShoreLoopEvidence": "Inherited from dev rollback run on identical locked source b58ff448 (finalDistXZ=0.5542m <= 0.65m, LAND->SURFACE_SWIM->SUBMERGED->SURFACE_SWIM->LAND) and R02 QA (0.5493/0.5551m); not repeated per Section 1."
+  },
+  "visualComparisons": {
+    "qaIndoorHearthDay_vs_PriorQaGiOff": {
+      "madRgb255": 2.793,
+      "p99MaxCh255": 19.0,
+      "maxCh255": 141.0,
+      "pctOver5_255": 22.85,
+      "pctOver15_255": 2.14,
+      "meanLumBase": 67.14,
+      "meanLumTest": 66.87,
+      "deltaLumTestMinusBase": -0.28,
+      "relLumChangePct": -0.4
+    },
+    "qaIndoorHearthDay_vs_PriorQaGiOnFailed": {
+      "madRgb255": 21.284,
+      "p99MaxCh255": 76.0,
+      "maxCh255": 155.0,
+      "pctOver5_255": 94.65,
+      "pctOver15_255": 85.35,
+      "meanLumBase": 87.72,
+      "meanLumTest": 66.87,
+      "deltaLumTestMinusBase": -20.85,
+      "relLumChangePct": -23.8
+    },
+    "qaIndoorHearthDay_vs_DevRollbackDay": {
+      "madRgb255": 2.094,
+      "p99MaxCh255": 15.0,
+      "maxCh255": 171.0,
+      "pctOver5_255": 12.17,
+      "pctOver15_255": 0.79,
+      "meanLumBase": 66.94,
+      "meanLumTest": 66.87,
+      "deltaLumTestMinusBase": -0.07,
+      "relLumChangePct": -0.1
+    },
+    "qaIndoorHearthRainNight_vs_PriorQaGiOff": {
+      "madRgb255": 1.411,
+      "p99MaxCh255": 11.0,
+      "maxCh255": 224.0,
+      "pctOver5_255": 6.75,
+      "pctOver15_255": 0.34,
+      "meanLumBase": 26.2,
+      "meanLumTest": 26.26,
+      "deltaLumTestMinusBase": 0.05,
+      "relLumChangePct": 0.2
+    },
+    "qaIndoorHearthRainNight_vs_PriorQaGiOnFailed": {
+      "madRgb255": 31.421,
+      "p99MaxCh255": 120.0,
+      "maxCh255": 230.0,
+      "pctOver5_255": 93.25,
+      "pctOver15_255": 87.4,
+      "meanLumBase": 58.64,
+      "meanLumTest": 26.26,
+      "deltaLumTestMinusBase": -32.39,
+      "relLumChangePct": -55.2
+    },
+    "qaIndoorHearthRainNight_vs_DevRollbackRainNight": {
+      "madRgb255": 1.399,
+      "p99MaxCh255": 11.0,
+      "maxCh255": 226.0,
+      "pctOver5_255": 6.73,
+      "pctOver15_255": 0.37,
+      "meanLumBase": 26.29,
+      "meanLumTest": 26.26,
+      "deltaLumTestMinusBase": -0.04,
+      "relLumChangePct": -0.1
+    }
+  }
+}

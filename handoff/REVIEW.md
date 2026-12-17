@@ -1,3 +1,13 @@
+# TE-PERF-RENDER-01-ROLLBACK · 独立 L2 定向 QA 复验 · 2026-12-17
+
+**ROLLBACK_SOURCE_EQUIVALENCE_QA_GATE=PASS_SCOPED · ROLLBACK_VIS_TOWN_QA_GATE=PASS_SCOPED · ROLLBACK_VIS_G21_QA_GATE=PASS_SCOPED · ROLLBACK_GI_LIGHTING_QA_GATE=PASS_SCOPED · ROLLBACK_F5_F9_PROTECTION_QA_GATE=PASS_SCOPED · ROLLBACK_INDEPENDENT_QA_STATUS=PASS_SCOPED · WORKSPACE_GATE=PASS · HISTORICAL_PERF_RENDER_01_QA_STATUS=FAIL · POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE=NOT_RUN_INHERITED_FAIL · TURN_SPIKE_SUBGATE=FAIL · LEGACY_SHORE_LOOP_GATE=FAIL · LONG_THERMAL_E01_10MIN_GATE=NOT_RUN · RESOURCE_RESIDENCE_GATE=PARTIAL · ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN · L3_AUTHORIZED=false。**
+
+零生产改动独立复验锁定源码 **`b58ff448c307ac7fa614f312c768b80d82def9f4`**（Antigravity Gemini 4 Neon Medium 独立会话，已披露同模型家族局限；`1/1` 受监督默认生产进程、`0/1` 补跑、`0` 正式窗重跑、`nominal+AC_FULL`、`loggerExit=0`，诚实保留原始 `gameExit=1` 源于 Godot GLTF 导入器将 104 个含 `.` 节点名规范化为 `_`，333/333 非点号节点 `0` 失配）。**QA-0**：本地 `godot/` 474/474 Blob 与 R02 一致、公开 `godot/` 467/467 Blob 与 R02 一致；保留开发原始两项 `false`/`gameExit=1` 并追加 4 项勘误（纠正开发 GI 分类与 `cottage_glb_root` 少 4 网格归因——实为 `_setup_cottage_doors` reparent 4 个前门视觉网格至 `cottage_front_door_Hinge`；说明开发 `RESUME` 与 `verification-summary.json` 的 quality=92 vs 84 重编码 MAD 差异）。**QA-A/B/C**：远景盐风镇 `23/23`、浅水 `G21Life`/活体螃蟹/Near 阴影（无镜头水线分割）、合并 `437/437 (328/105/4)` + 21/21 关键遮挡件（含全部 5 个 `A85 retained Sash`）+ 12/12 `OutdoorsA8` 与真实室内日间 (`66.87 vs 67.14, -0.4%`) / 雨夜 (`26.26 vs 26.20, +0.2%`) 均恢复；三个新增 P1 分别建议 `CLOSED_VERIFIED_SCOPED_RECOMMENDED` 但不自行关闭。**QA-D**：19 真实档指纹不变（`1cef8283...`），隔离 C 槽真实 `F5`→原生移动转向 `4.037 m / 35.29°`→`F9` 恢复误差 `0.0 m / 0.0°`，前后实采 GI 不变。4 张零试用猫实拍与证据共 `0.992 MiB`。保留全部历史 FAIL/债，维持 HOLD，立即停机等待总控最终外审。
+
+[独立 QA 报告](evidence/perf-render-01-rollback-qa/report.md) · [门禁](evidence/perf-render-01-rollback-qa/gates.json) · [QA-0 静态对照](evidence/perf-render-01-rollback-qa/qa0-static-and-gi-reference.json) · [实机汇总](evidence/perf-render-01-rollback-qa/verification-summary.json) · [索引](evidence/perf-render-01-rollback-qa/index.json)
+
+---
+
 # TE-PERF-RENDER-01-ROLLBACK · VIS / GI 双项受控撤回（L2 开发第一阶段）· 2026-12-17
 
 **ROLLBACK_SOURCE_EQUIVALENCE_GATE=PASS_SCOPED · ROLLBACK_VIS_TOWN_GATE=PASS_SCOPED · ROLLBACK_VIS_G21_GATE=PASS_SCOPED · ROLLBACK_GI_LIGHTING_GATE=PASS_SCOPED · ROLLBACK_PROTECTION_GATE=PASS_SCOPED · WORKSPACE_GATE=PASS · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · ROLLBACK_INDEPENDENT_QA_STATUS=NOT_RUN · HISTORICAL_PERF_RENDER_01_QA_STATUS=FAIL（永久留档，撤回后正式性能未重测继承阻断）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN · L3_AUTHORIZED=false。**
