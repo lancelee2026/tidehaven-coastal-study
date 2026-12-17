@@ -1,3 +1,15 @@
+# TE-OCEAN-ART-01-R02 · HOLD 状态独立定向 QA（L2）· 2026-12-17
+
+**VARIANT_SPECIALIZATION_QA=PASS_SCOPED · ROLLBACK_EQUIVALENCE_QA=PASS_SCOPED · ON_OPTICAL_BOUNDARY_QA=PASS_SCOPED · CNC_SHORT_ATTRIBUTION_QA=PASS_SCOPED_DIAGNOSTIC_ONLY · VISUAL_BOUNDARY_QA=PASS_SCOPED · FIXED_FIXTURE_SHORE_LOOP_QA=PASS_SCOPED · CROSS_VARIANT_ISOLATED_SAVE_QA=PASS_SCOPED · G34C_OFF_CASCADE_QA=PASS_SCOPED · LEGACY_SHORE_LOOP_GATE=FAIL · SURFACE_PERFORMANCE_GATE=FAIL · REEF_PERFORMANCE_GATE=PASS_SCOPED（继承）· RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_LEVEL=L2 · R02_VARIANT_SUBITEM_QA_STATUS=PASS_SCOPED · QA_STATUS=FAIL（整体，原 OA01 FAIL 保留）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+零生产改动复验锁定源码 `1f0ebac9226e87ed2738f9582195a9c8bff5e37c`（本地开发 HEAD `8d008215`，第一阶段公开快照 `2d45f4b4`；干净独立 Antigravity Neon 会话，已披露同模型家族边界；0 次正式 45/30 s 窗重跑，0 次补跑）。独立展开两变体验证 `vertex()` 逐字节一致、OFF 全 9 函数归一化源码与 `8848c1f2` 100% 一致（零 OA01 符号）、`oa01_optics_weight/s2b_optics_weight` 零加载后非端点写入、`a01_art_weight` 三天气非二值（实测 `1.0/0.30/0.0`）、`town` 仅 1 个海面材质 `CoastalOceanA7`。修正开发口径：22 组转译仅覆局部 `body`，ON `full_submerged` / `sky_storm_w`（含 `==0.999` 边界 `0.000793` 线性差）/ `detail>0.0001` 属窄过渡近似截断（`<=0.001`）非全局严格恒等，非一致分支 `ripples` 隐式导数已单列风险；`-26.7%` 仅源码字节而非 GPU 指令数（分通道 `UNKNOWN`）；拆清开发 `protect_on`（`12/16`, `4 false`, `exit=1`）与 `reef_on`（顶层 `16/16` + 嵌套 `7/7`, `exit=0`）。
+
+同进程固定 V01 `C1/N/C2`（`gameExit=0, loggerExit=0`，14/14 `nominal / AC_FULL`，漂移 `-0.028/-0.241 ms`）复验 ON 收益 **`-0.862 ms` 均值 / `-1.178 ms` P95（fl/NR 同值）/ `+2.017 FPS`**；近相位 `0.059–0.092 s` 视觉对消除开发 `V05` 8.28 s 失同步疑点（`MAD 39.524 → 8.577/255`，2 张新代表图零试用猫）；`(3.0, 9.5)` ON/OFF 返岸 PASS（`0.5493/0.5551 m`, `LAND`，保留历史 `(4.5, 2.2)` FAIL）；ON 写 → OFF 读非空隔离档（`schemaVersion=2.1.0, townStory=g33b`）与 19 真实档指纹（`1cef8283...`）全通（保留 `qa_c_off` 键名笔误致 `exit=1, loggerExit=0`）。继承 45 s 海面 ON `24.455 ms` / OFF `23.375 ms` FAIL 与 `RENDER-JITTER-01` P0、猫商业许可 P0 等全部既有债务，维持 HOLD，建议保留 `1f0ebac9` 待审批转入有界公共性能治理。立即停止。
+
+[独立 QA 报告](evidence/ocean-art-01-r02-qa/report.md) · [门禁](evidence/ocean-art-01-r02-qa/gates.json) · [静态与光学边界](evidence/ocean-art-01-r02-qa/static-and-optical-audit.json) · [C1/N/C2 复验](evidence/ocean-art-01-r02-qa/cnc-attribution.json) · [视觉/夹具/存档](evidence/ocean-art-01-r02-qa/visual-fixture-save.json) · [索引](evidence/ocean-art-01-r02-qa/index.json)
+
+---
+
 # TE-OCEAN-ART-01-R02 · 海洋着色器执行效率定向攻坚（L2 开发第一阶段）· 2026-12-17
 
 **VARIANT_SPECIALIZATION_GATE=PASS_SCOPED · ROLLBACK_EQUIVALENCE=PASS_SCOPED · R1_SHORT_ATTRIBUTION_GATE=PASS · R2_VISUAL_AND_PROTECTION_GATE=PASS_SCOPED · R3_FIXED_FIXTURE_SHORE_LOOP_GATE=PASS_SCOPED · R3_G34C_OFF_PROBE_GATE=PASS · LEGACY_SHORE_LOOP_GATE=FAIL（历史保留）· SURFACE_PERFORMANCE_GATE=FAIL · REEF_PERFORMANCE_GATE=PASS · V09_RISK_SCREEN_15S=PASS_DIAGNOSTIC_ONLY · RESOURCE_RESIDENCE_GATE=PARTIAL · WORKSPACE_GATE=PASS · QA_STATUS=NOT_RUN（R02；原 OA01 FAIL 保留，R01 回退子项 APPROVED_SCOPED）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

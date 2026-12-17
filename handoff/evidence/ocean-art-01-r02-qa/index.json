@@ -1,0 +1,184 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "devLocalHead": "8d008215177f723fa3d00924835a9e2dfc57459b",
+  "firstPublicDevSnapshot": "2d45f4b4ee10abee29304116a13648866d8b7f4f",
+  "parentPublicSnapshot": "27aaccfdc82ae13ac45baffdbac698270d8caa24",
+  "formalWindowsRerun": 0,
+  "technicalInvalidRetriesUsed": 0,
+  "performanceRetriesUsed": 0,
+  "runs": [
+    {
+      "id": "qa_b_cnc",
+      "tmpDir": "/tmp/oa01-r02-qa-b-cnc.U8lMwRio",
+      "gamePid": 83312,
+      "gameBirth": "Thu Dec 17 14:14:38 2026",
+      "gameExit": 0,
+      "loggerPid": 83314,
+      "loggerExit": 0,
+      "stop": null,
+      "windows": 3,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "note": "Clean exit=0, loggerExit=0, all checks true."
+    },
+    {
+      "id": "qa_c_on",
+      "tmpDir": "/tmp/oa01-r02-qa-c-on.YuotAxTA",
+      "gamePid": 83491,
+      "gameBirth": "Thu Dec 17 14:16:20 2026",
+      "gameExit": 0,
+      "loggerPid": 83493,
+      "loggerExit": 0,
+      "stop": null,
+      "windows": 0,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "note": "Clean exit=0, loggerExit=0, all checks true."
+    },
+    {
+      "id": "qa_c_off",
+      "tmpDir": "/tmp/oa01-r02-qa-c-off.dMEDCtcQ",
+      "gamePid": 83641,
+      "gameBirth": "Thu Dec 17 14:17:50 2026",
+      "gameExit": 1,
+      "loggerPid": 83643,
+      "loggerExit": 0,
+      "stop": null,
+      "windows": 0,
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "note": "Functional OFF binding, cross-variant ON->OFF isolated save F9/F5/F9, and (3.0,9.5) shore-loop ALL verified; gameExit=1 arose solely from QA script checking schema/story keys instead of slot.json's actual schemaVersion/townStory keys (verified offline as schemaVersion=2.1.0, townStory=g33b). Original exit=1 retained honestly with zero rerun."
+    }
+  ],
+  "rawGzipArchives": {
+    "qa_b_cnc_run": {
+      "file": "raw/qa_b_cnc_run.json.gz",
+      "rawBytes": 76337,
+      "gzBytes": 16137,
+      "rawSha256": "d66014d7a193087ad07a46388234cc759e89f8495ba8c097e01bd58da6f7cb53",
+      "gzSha256": "183585af153dcdd5da615446f6701d29b15bd74cf13b816b5b8a51942d67c3fe"
+    },
+    "qa_b_cnc_host": {
+      "file": "raw/qa_b_cnc_host.json.gz",
+      "rawBytes": 15079,
+      "gzBytes": 1313,
+      "rawSha256": "04b870bf71c5560e0b68cea05c7e1f097c9af91c01d075f527de578fe7c8c9bc",
+      "gzSha256": "a3d0b4ecb68e1f8740de5edaf9068f72775655c2cea1f8510eb6890e6cc2d102"
+    },
+    "qa_b_cnc_supervisor": {
+      "file": "raw/qa_b_cnc_supervisor.json.gz",
+      "rawBytes": 139,
+      "gzBytes": 110,
+      "rawSha256": "8f07a3938ad82beb5b76f10c5c031fcc4559501bf87573200f0aadae77c96786",
+      "gzSha256": "fcc05add5f74947d5194c8f74c94b10b5008f5ef095aa7c5bd399f7dd6f4dde8"
+    },
+    "qa_c_on_run": {
+      "file": "raw/qa_c_on_run.json.gz",
+      "rawBytes": 16197,
+      "gzBytes": 4021,
+      "rawSha256": "30c5e2355bdbeb36df0971866b0d77a546e65fd42f7e1adb9d299399bcc3b506",
+      "gzSha256": "ff693c9b69b0adbb808b49ac719382fec4e6dce1e4aeb66e5243643d2752ba76"
+    },
+    "qa_c_on_host": {
+      "file": "raw/qa_c_on_host.json.gz",
+      "rawBytes": 13043,
+      "gzBytes": 1291,
+      "rawSha256": "375863855c69a02fbf6321206923d25e4352e84e3fd919f1ee934ab256e05170",
+      "gzSha256": "4c6a988f1bb099afa26ec6c8a26ed02b9996052527d0bd23494bf3ac658036fc"
+    },
+    "qa_c_on_supervisor": {
+      "file": "raw/qa_c_on_supervisor.json.gz",
+      "rawBytes": 139,
+      "gzBytes": 111,
+      "rawSha256": "c98615664a10e224ab638faba2a121664af82072175ac038aee898b8ab2891e3",
+      "gzSha256": "3e48cbd5a0f2052b36e4e9f6f164b5b3ad8e9001bb2a2a0880b7e4fbfba1ad62"
+    },
+    "qa_c_off_run": {
+      "file": "raw/qa_c_off_run.json.gz",
+      "rawBytes": 6466,
+      "gzBytes": 2389,
+      "rawSha256": "c53c133b123e930a3d48151d7df00aac8a1428bd35957d5f29d402e41e4917a0",
+      "gzSha256": "e6555b517f04314d71c7b7427dc18df1ffe38b8ccfef803b56f6e491d5d34b89"
+    },
+    "qa_c_off_host": {
+      "file": "raw/qa_c_off_host.json.gz",
+      "rawBytes": 7660,
+      "gzBytes": 1026,
+      "rawSha256": "f2c9e673ba4cbe041cee598d1d52c63b278c500c430eeea77e5bc9846e790a5a",
+      "gzSha256": "d3587397b7403eaf782170c52bcf8602778a0c93bfa290f3e996ee2d2aff3df9"
+    },
+    "qa_c_off_supervisor": {
+      "file": "raw/qa_c_off_supervisor.json.gz",
+      "rawBytes": 139,
+      "gzBytes": 113,
+      "rawSha256": "1e12353e5ecf8e160153d3ede874b524293583533f14b0fd985a76e8bd8a9c9a",
+      "gzSha256": "7c812476f55e24f8198500ba3de57d4521a25f69aaf642636eec23398ea3e48b"
+    }
+  },
+  "files": {
+    "cnc-attribution.json": {
+      "bytes": 10699,
+      "sha256": "6b9479536cb9ea6d196aedb08452567699610a53c271935a48d17b95232f419b"
+    },
+    "gates.json": {
+      "bytes": 3691,
+      "sha256": "704f188eaada38fe38578d66923e7a4f4acc30d68b13532a5f76d8ea46056794"
+    },
+    "media/V01_surface_day_qa_r02_vs_r01_on.jpg": {
+      "bytes": 63288,
+      "sha256": "0af5f2410f08744259cac6b04a44ace5965f3b5c3b04606845c500bf515c4d4b"
+    },
+    "media/V05_seabed_up_day_qa_r02_vs_r01_on.jpg": {
+      "bytes": 90597,
+      "sha256": "f9cc8f83a24d23204d7de576d2e962bb7af544fe4577134f5a90719566f8dca2"
+    },
+    "raw/qa_b_cnc_host.json.gz": {
+      "bytes": 1313,
+      "sha256": "a3d0b4ecb68e1f8740de5edaf9068f72775655c2cea1f8510eb6890e6cc2d102"
+    },
+    "raw/qa_b_cnc_run.json.gz": {
+      "bytes": 16137,
+      "sha256": "183585af153dcdd5da615446f6701d29b15bd74cf13b816b5b8a51942d67c3fe"
+    },
+    "raw/qa_b_cnc_supervisor.json.gz": {
+      "bytes": 110,
+      "sha256": "fcc05add5f74947d5194c8f74c94b10b5008f5ef095aa7c5bd399f7dd6f4dde8"
+    },
+    "raw/qa_c_off_host.json.gz": {
+      "bytes": 1026,
+      "sha256": "d3587397b7403eaf782170c52bcf8602778a0c93bfa290f3e996ee2d2aff3df9"
+    },
+    "raw/qa_c_off_run.json.gz": {
+      "bytes": 2389,
+      "sha256": "e6555b517f04314d71c7b7427dc18df1ffe38b8ccfef803b56f6e491d5d34b89"
+    },
+    "raw/qa_c_off_supervisor.json.gz": {
+      "bytes": 113,
+      "sha256": "7c812476f55e24f8198500ba3de57d4521a25f69aaf642636eec23398ea3e48b"
+    },
+    "raw/qa_c_on_host.json.gz": {
+      "bytes": 1291,
+      "sha256": "4c6a988f1bb099afa26ec6c8a26ed02b9996052527d0bd23494bf3ac658036fc"
+    },
+    "raw/qa_c_on_run.json.gz": {
+      "bytes": 4021,
+      "sha256": "ff693c9b69b0adbb808b49ac719382fec4e6dce1e4aeb66e5243643d2752ba76"
+    },
+    "raw/qa_c_on_supervisor.json.gz": {
+      "bytes": 111,
+      "sha256": "3e48cbd5a0f2052b36e4e9f6f164b5b3ad8e9001bb2a2a0880b7e4fbfba1ad62"
+    },
+    "report.md": {
+      "bytes": 20042,
+      "sha256": "c892c079cce4c9cf76259d856c5358d176ab81866b93da568b4e33a557ce600d"
+    },
+    "static-and-optical-audit.json": {
+      "bytes": 27136,
+      "sha256": "29d63126e2941bc6cb01ce8414769577352dbafb378a18a0ba113cac1a478589"
+    },
+    "visual-fixture-save.json": {
+      "bytes": 14463,
+      "sha256": "ccd97b369e20fe3bea9cd2ce8cbead24f239f041194b824bff914d676b0ef14b"
+    }
+  },
+  "totalEvidenceBytes": 256427
+}

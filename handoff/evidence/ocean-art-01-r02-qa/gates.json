@@ -1,0 +1,65 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "date": "2026-12-17",
+  "independenceDisclosure": {
+    "sessionType": "Clean independent Antigravity Gemini 4 Neon (High) session with zero prior development context; no Astra High or extra high-reasoning subagents invoked.",
+    "modelIndependenceBoundary": "Codex Medium was not used; same-vendor model family boundary explicitly disclosed per Section 0.",
+    "productionCodeDiffLines": 0,
+    "formalWindowsRerun": 0,
+    "technicalRetriesUsed": 0,
+    "performanceRetriesUsed": 0
+  },
+  "anchors": {
+    "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "devLocalHead": "8d008215177f723fa3d00924835a9e2dfc57459b",
+    "firstPublicDevSnapshot": "2d45f4b4ee10abee29304116a13648866d8b7f4f",
+    "parentPublicSnapshot": "27aaccfdc82ae13ac45baffdbac698270d8caa24",
+    "priorR01ProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+    "historicalLocalBaseline": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+    "historicalPublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262"
+  },
+  "gates": {
+    "VARIANT_SPECIALIZATION_QA": "PASS_SCOPED",
+    "ROLLBACK_EQUIVALENCE_QA": "PASS_SCOPED",
+    "ON_OPTICAL_BOUNDARY_QA": "PASS_SCOPED",
+    "CNC_SHORT_ATTRIBUTION_QA": "PASS_SCOPED_DIAGNOSTIC_ONLY",
+    "VISUAL_BOUNDARY_QA": "PASS_SCOPED",
+    "FIXED_FIXTURE_SHORE_LOOP_QA": "PASS_SCOPED",
+    "CROSS_VARIANT_ISOLATED_SAVE_QA": "PASS_SCOPED",
+    "G34C_OFF_CASCADE_QA": "PASS_SCOPED",
+    "LEGACY_SHORE_LOOP_GATE": "FAIL",
+    "SURFACE_PERFORMANCE_GATE": "FAIL",
+    "REEF_PERFORMANCE_GATE": "PASS_SCOPED",
+    "V09_RISK_SCREEN_15S": "PASS_DIAGNOSTIC_ONLY",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL",
+    "WORKSPACE_GATE": "PASS",
+    "QA_LEVEL": "L2",
+    "R02_VARIANT_SUBITEM_QA_STATUS": "PASS_SCOPED",
+    "QA_STATUS": "FAIL",
+    "PRIOR_OA01_QA_STATUS": "FAIL",
+    "R01_ROLLBACK_SUBITEM_STATUS": "APPROVED_SCOPED",
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN"
+  },
+  "holdReasons": [
+    "Absolute 45s formal surface performance remains FAIL for both R02 ON (53.058 FPS / P95 24.455 ms, +1.443 ms over 23.012 ms, 206 frames over budget) and R02 OFF (55.550 FPS / P95 23.375 ms, +0.363 ms over 23.012 ms, 159 frames over budget), with shared >100 ms Leg-5 turn spikes (RENDER-JITTER-01 P0).",
+    "Short C1/N/C2 ON diagnostic gain (-0.862 ms mean / -1.178 ms P95 in QA; -0.716 / -0.841 ms in dev) confirms real variant efficiency improvement but NEVER substitutes for formal absolute gates or lifts HOLD.",
+    "Prior OA01 QA_STATUS=FAIL, LEGACY_SHORE_LOOP_GATE=FAIL, commercial cat asset license P0 (G30-GTM-COMMERCIAL-CAT-LICENSE), and all historical technical/art/thermal/resource debts remain open."
+  ],
+  "retainedDebtAndBlockers": [
+    "PRIOR_OA01_QA_STATUS=FAIL",
+    "LEGACY_SHORE_LOOP_GATE=FAIL",
+    "SURFACE_PERFORMANCE_GATE=FAIL",
+    "RENDER-JITTER-01 (P0, OPEN)",
+    "PERF-THERMAL-01 (OPEN)",
+    "ENG-12 (Texture RID / ObjectDB exit warnings, OPEN; observed 7 Texture RIDs / 5 ObjectDB instances in QA runs)",
+    "SEA-01-LIFECYCLE-EQUIV (OPEN)",
+    "OUT-05 / REEF-OPTICS / OP-11 / OP-14 / OP-16 / OP-17 / OP-25 (OPEN)",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE (P0 commercial release blocker, OPEN)"
+  ],
+  "recommendation": "Retain 1f0ebac9 compile-time variant specialization as a verified scoped optimization under HOLD, and transition to bounded public surface performance governance (RENDER-JITTER-01 P0 & shared surface frame budget) upon R&D control review and Lance approval. Do NOT auto-start R03, PERF, OA02, or CAT-ART.",
+  "authorizedNextStage": false
+}

@@ -1,0 +1,434 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "tightPhaseVisualVerification": {
+    "sourceRun": "qa_c_on",
+    "cameraClassification": "REAL_PLAYER_CAMERA_DIAGNOSTIC_VANTAGE",
+    "phaseDisclosure": "Live sea clock, FFT wave phase, clouds, and fish are NOT frozen; switching interval reduced from dev's ~8.3s (interleaved clip) to 0.059-0.092s. Pixel identity is NOT claimed; visual structure equivalence across V01/V05 and boundary vantages (V06 waterline, overcast transition, V07 shore foam, V08 hull collar) is verified without visible shader regression. Overall art sign-off remains LANCE_ART_SIGNOFF=NOT_RUN.",
+    "v05DevDiscrepancyResolved": {
+      "devV05DeltaClockSec": 8.284,
+      "devV05MadRgb255": 39.524,
+      "qaV05DeltaClockSec": 0.059,
+      "qaV05MadRgb255": 8.577,
+      "conclusion": "Dev's 39.524/255 V05 color/brightness disparity was caused by the 8.284s interleaved clip changing overhead FFT wave/Snell's window phase, NOT an R02 ON shader defect."
+    },
+    "trialCatInPublicMedia": false,
+    "publicRepresentativeMediaMax2": {
+      "V01_surface_day_qa_r02_vs_r01_on.jpg": {
+        "file": "media/V01_surface_day_qa_r02_vs_r01_on.jpg",
+        "bytes": 63288,
+        "sha256": "0af5f2410f08744259cac6b04a44ace5965f3b5c3b04606845c500bf515c4d4b"
+      },
+      "V05_seabed_up_day_qa_r02_vs_r01_on.jpg": {
+        "file": "media/V05_seabed_up_day_qa_r02_vs_r01_on.jpg",
+        "bytes": 90597,
+        "sha256": "f9cc8f83a24d23204d7de576d2e962bb7af544fe4577134f5a90719566f8dca2"
+      }
+    },
+    "vantages": {
+      "V01_overcast_transition": {
+        "weather": "overcast",
+        "r02Clock": 6.492,
+        "r01Clock": 6.577,
+        "deltaClockSec": 0.085,
+        "madRgb255": 7.762,
+        "p95AbsDiff255": 34.0,
+        "r02DrawCalls": 445,
+        "r01DrawCalls": 444,
+        "r02WaterBlend": 0.0,
+        "r01WaterBlend": 0.0,
+        "r02UnderwaterEnvStrict": false,
+        "r01UnderwaterEnvStrict": false,
+        "r02A01ArtWeight": 0.3,
+        "r02Storm": 0.48,
+        "r02Sunlight": 0.22,
+        "actualPlayerCamera": true
+      },
+      "V01_surface_day": {
+        "weather": "day",
+        "r02Clock": 2.391,
+        "r01Clock": 2.483,
+        "deltaClockSec": 0.092,
+        "madRgb255": 7.985,
+        "p95AbsDiff255": 38.0,
+        "r02DrawCalls": 389,
+        "r01DrawCalls": 390,
+        "r02WaterBlend": 0.0,
+        "r01WaterBlend": 0.0,
+        "r02UnderwaterEnvStrict": false,
+        "r01UnderwaterEnvStrict": false,
+        "r02A01ArtWeight": 1.0,
+        "r02Storm": 0.0,
+        "r02Sunlight": 1.0,
+        "actualPlayerCamera": true
+      },
+      "V05_seabed_up_day": {
+        "weather": "day",
+        "r02Clock": 3.096,
+        "r01Clock": 3.155,
+        "deltaClockSec": 0.059,
+        "madRgb255": 8.577,
+        "p95AbsDiff255": 52.0,
+        "r02DrawCalls": 135,
+        "r01DrawCalls": 135,
+        "r02WaterBlend": 0.996,
+        "r01WaterBlend": 0.998,
+        "r02UnderwaterEnvStrict": true,
+        "r01UnderwaterEnvStrict": true,
+        "r02A01ArtWeight": 1.0,
+        "r02Storm": 0.0,
+        "r02Sunlight": 1.0,
+        "actualPlayerCamera": true
+      },
+      "V06_waterline_meniscus": {
+        "weather": "day",
+        "r02Clock": 3.745,
+        "r01Clock": 3.824,
+        "deltaClockSec": 0.079,
+        "madRgb255": 5.44,
+        "p95AbsDiff255": 25.0,
+        "r02DrawCalls": 428,
+        "r01DrawCalls": 432,
+        "r02WaterBlend": 0.0,
+        "r01WaterBlend": 0.0,
+        "r02UnderwaterEnvStrict": false,
+        "r01UnderwaterEnvStrict": false,
+        "r02A01ArtWeight": 1.0,
+        "r02Storm": 0.0,
+        "r02Sunlight": 1.0,
+        "actualPlayerCamera": true
+      },
+      "V07_shore_foam_day": {
+        "weather": "day",
+        "r02Clock": 4.491,
+        "r01Clock": 4.574,
+        "deltaClockSec": 0.083,
+        "madRgb255": 4.248,
+        "p95AbsDiff255": 18.0,
+        "r02DrawCalls": 645,
+        "r01DrawCalls": 645,
+        "r02WaterBlend": 0.0,
+        "r01WaterBlend": 0.0,
+        "r02UnderwaterEnvStrict": false,
+        "r01UnderwaterEnvStrict": false,
+        "r02A01ArtWeight": 1.0,
+        "r02Storm": 0.0,
+        "r02Sunlight": 1.0,
+        "actualPlayerCamera": true
+      },
+      "V08_hull_collar_day": {
+        "weather": "day",
+        "r02Clock": 5.197,
+        "r01Clock": 5.279,
+        "deltaClockSec": 0.082,
+        "madRgb255": 5.32,
+        "p95AbsDiff255": 23.0,
+        "r02DrawCalls": 107,
+        "r01DrawCalls": 107,
+        "r02WaterBlend": 0.0,
+        "r01WaterBlend": 0.0,
+        "r02UnderwaterEnvStrict": false,
+        "r01UnderwaterEnvStrict": false,
+        "r02A01ArtWeight": 1.0,
+        "r02Storm": 0.0,
+        "r02Sunlight": 1.0,
+        "actualPlayerCamera": true
+      }
+    }
+  },
+  "fixedFixtureShoreLoop": {
+    "legacyShoreLoopStatus": "FAIL (preserved unchanged; (4.5, 2.2) rock/shallow mismatch retained)",
+    "routeScopeNote": "R02 private fixture (3.0, 9.5) uses walkInSec=8.5s (vs legacy 5.0s) as geometry adaptation; keeps original -1.35m dive target, 0.65m return radius, 14.0s timeout, native input, and zero mid-route teleport. Evaluated as scoped fixture verification, NOT equivalence proof for legacy route.",
+    "afterDownModeTimingArtifactNote": "In both dev r2_r3_protect.gd and qa_c_on/off.gd, afterDownMode/afterRiseMode in shoreLoopResult read pilot.water_mode at dict construction time (after return to LAND=0); actual submerged/surface states were enforced live inside _descend() (WaterMode.SUBMERGED=2, y<=-1.35) and _rise() (checks.nativeSurface=true, WaterMode.SURFACE_SWIM=1).",
+    "on": {
+      "supervisor": {
+        "gamePid": 83491,
+        "gameBirth": "Thu Dec 17 14:16:20 2026",
+        "gameExit": 0,
+        "loggerPid": 83493,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "host": {
+        "sampleCount": 12,
+        "thermalStates": [
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "precheck": {
+        "bedAtX31Y": -3.137,
+        "bedStartY": 0.195,
+        "capsuleOverlapColliders": [],
+        "capsuleOverlapCount": 0,
+        "diveTargetY": -1.35,
+        "dryClearanceAboveWaterM": 0.161,
+        "precheckOk": true,
+        "seabedClearanceBelowDiveTargetAtX31M": 1.787,
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "verticalRayCollider": "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider",
+        "verticalRayHitY": 0.195,
+        "waterlineY": 0.034
+      },
+      "result": {
+        "afterDownFeet": [
+          32.267,
+          -1.652,
+          9.5
+        ],
+        "afterDownMode": 0,
+        "afterRiseFeet": [
+          32.27,
+          -0.42,
+          9.5
+        ],
+        "afterRiseMode": 0,
+        "afterWalkInBedY": -3.034,
+        "afterWalkInFeet": [
+          31.825,
+          -0.5,
+          9.5
+        ],
+        "backReached": true,
+        "diveTargetY": -1.35,
+        "downReached": true,
+        "finalDistXZ": 0.5493,
+        "finalFeet": [
+          3.549,
+          0.092,
+          9.528
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "returnTimeoutSec": 14.0,
+        "settleDispXZ": 0.0,
+        "settledFeet": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "walkInSec": 8.5
+      },
+      "pass": true
+    },
+    "off": {
+      "supervisor": {
+        "gamePid": 83641,
+        "gameBirth": "Thu Dec 17 14:17:50 2026",
+        "gameExit": 1,
+        "loggerPid": 83643,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "host": {
+        "sampleCount": 7,
+        "thermalStates": [
+          "nominal"
+        ],
+        "allNominal": true,
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "anyThermWarn": false,
+        "smcWallWRange": null,
+        "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+      },
+      "liveStartupBindingOff": {
+        "catClips": 51,
+        "catG30Active": true,
+        "lifeArt02Enabled": true,
+        "lifeArt03Enabled": true,
+        "oaWeight": 0.0,
+        "oceanArt01Enabled": false,
+        "oceanS2bEnabled": true,
+        "s2bWeight": 1.0,
+        "sceneMaterials": {
+          "coastalOceanMeshCount": 1,
+          "coastalOceanMeshInstances": [
+            "/root/Main/WorldLoader/cottage_a87_phase1/CoastalOceanA7::res://shaders/coastal_ocean.gdshader"
+          ],
+          "coastalOceanPlaneCount": 0,
+          "coastalOceanPlaneNodes": [],
+          "lightingOceanMatIsSame": true
+        },
+        "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+        "waveWeight": 1.0
+      },
+      "precheck": {
+        "bedAtX31Y": -3.137,
+        "bedStartY": 0.195,
+        "capsuleOverlapColliders": [],
+        "capsuleOverlapCount": 0,
+        "diveTargetY": -1.35,
+        "dryClearanceAboveWaterM": 0.161,
+        "precheckOk": true,
+        "seabedClearanceBelowDiveTargetAtX31M": 1.787,
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "verticalRayCollider": "/root/Main/WorldLoader/cottage_a87_phase1/CoastalTerrainCollider",
+        "verticalRayHitY": 0.195,
+        "waterlineY": 0.034
+      },
+      "result": {
+        "afterDownFeet": [
+          32.209,
+          -1.636,
+          9.5
+        ],
+        "afterDownMode": 0,
+        "afterRiseFeet": [
+          32.212,
+          -0.324,
+          9.5
+        ],
+        "afterRiseMode": 0,
+        "afterWalkInBedY": -3.041,
+        "afterWalkInFeet": [
+          31.768,
+          -0.518,
+          9.5
+        ],
+        "backReached": true,
+        "diveTargetY": -1.35,
+        "downReached": true,
+        "finalDistXZ": 0.5551,
+        "finalFeet": [
+          3.554,
+          0.091,
+          9.529
+        ],
+        "finalMode": 0,
+        "radiusM": 0.65,
+        "returnTimeoutSec": 14.0,
+        "settleDispXZ": 0.0,
+        "settledFeet": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "startXZ": [
+          3.0,
+          9.5
+        ],
+        "walkInSec": 8.5
+      },
+      "pass": true
+    }
+  },
+  "isolatedSaveAndCrossVariantCompatibility": {
+    "onNativeReefAndSave": {
+      "sourceRun": "qa_c_on",
+      "gameExit": 0,
+      "loggerExit": 0,
+      "checks": {
+        "nativeDiveReef": true,
+        "reefReady": true,
+        "torch": true,
+        "observedButterfly": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeJournal": true,
+        "nativeIsolatedF5F9": true,
+        "boatPreserved": true
+      },
+      "isolatedNestedChecks": {
+        "bytesStable": true,
+        "payloadOk": true,
+        "rotationOk": true,
+        "schemaOk": true,
+        "secondF9Ok": true,
+        "surfaceMoveOk": true,
+        "surfaceOk": true
+      },
+      "inventory": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "observed": [
+        "blue_tang",
+        "butterfly"
+      ],
+      "slotSchemaVersion": "2.1.0",
+      "slotTownStory": "g33b",
+      "slotDiveJournal": "g34c",
+      "slotTopLevelKeyCount": 23
+    },
+    "offLoadOfOnWrittenSlot": {
+      "sourceRun": "qa_c_off",
+      "gameExit": 1,
+      "loggerExit": 0,
+      "exit1CauseDisclosure": "qa_c_off.gd checked staged_state.get('schema') and .get('story') instead of the actual JSON keys 'schemaVersion' and 'townStory', causing two QA boolean assertions to evaluate false (gameExit=1). All functional runtime assertions passed live, and offline inspection of both isolated slot.json files verified schemaVersion='2.1.0', townStory='g33b', diveJournal='g34c'. Original exit=1 retained without rerun.",
+      "liveCrossSaveTelemetry": {
+        "afterF9Abalone": 1,
+        "afterF9BoatPreserved": true,
+        "afterF9Conch": 1,
+        "afterF9Feet": [
+          39.624,
+          -0.413,
+          11.959
+        ],
+        "afterF9Observed": [
+          "blue_tang",
+          "butterfly"
+        ],
+        "afterF9ShaderStillOff": true,
+        "afterF9SlotBytesUnchanged": true,
+        "afterF9WaterMode": 1,
+        "offRoundtripAbalone": 1,
+        "offRoundtripConch": 1,
+        "offRoundtripF5Sha256": "3301c41031c8c07a819ce61b64cb941a6772e280e5415ad9301b8bc29b83351f",
+        "offRoundtripF9BytesStable": true,
+        "offRoundtripObserved": [
+          "blue_tang",
+          "butterfly"
+        ],
+        "offRoundtripSchema": "",
+        "slotPath": "/tmp/oa01-r02-qa-c-off.dMEDCtcQ/slot.json",
+        "stagedDiveJournal": "g34c",
+        "stagedExists": true,
+        "stagedSchema": "",
+        "stagedSha256": "2d4bfc06b1691bc3a9a55013c74abd38d278d941d967e5d0fdb389d379bc2f5d",
+        "stagedStory": ""
+      },
+      "offlineVerifiedOffRoundtripSlotMeta": {
+        "schemaVersion": "2.1.0",
+        "townStory": "g33b",
+        "diveJournal": "g34c",
+        "topLevelKeyCount": 23,
+        "topLevelKeysIdenticalToOnSlot": true
+      },
+      "functionalVerdict": "PASS_SCOPED"
+    },
+    "realSaves19Paths": {
+      "pathCount": 19,
+      "presentCount": 1,
+      "absentCount": 18,
+      "beforeAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "afterAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "byteIdenticalBeforeAfter": true,
+      "perFileHashesOrContentsPublished": false
+    }
+  },
+  "inheritedProtectionNotRerunInQa": {
+    "g34cOffCleanProbe": "Inherited PASS from dev g34c_off (outer-off, gameExit=0, loggerExit=0, coastal_ocean.gdshader, s2b=1, oa01=0, la02/03=false) + static main.gd/world_loader.gd audit.",
+    "v06WaterlineCrossings3of3": "Inherited PASS_SCOPED from dev protect_on (3/3 subBlend=1.0 -> surfBlend=0.0).",
+    "v08BoatLifecycle1386m": "Inherited PASS_SCOPED from dev protect_on (13.86m sail, dryHullActive=true, reboardedSameHull=true); QA independently verified V08 hull collar visuals and boat snapshot preservation across ON->OFF save/load.",
+    "fftPauseResume": "Inherited PASS_SCOPED from dev protect_on (away delta=0, sea resume delta=+63, 128x128 2 cascades 30Hz).",
+    "la01La02La03AndCat": "QA independently confirmed liveStartupBindingOff (lifeArt02=true, lifeArt03=true, catG30Active=true, catClips=51) and native reef abalone/conch/butterfly under ON."
+  }
+}

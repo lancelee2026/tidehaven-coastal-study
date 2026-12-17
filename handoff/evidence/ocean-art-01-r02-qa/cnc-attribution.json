@@ -1,0 +1,423 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "referenceR01SourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "vantage": {
+    "eye": [
+      24.0,
+      0.55,
+      4.0
+    ],
+    "id": "V01_surface_day",
+    "lookTarget": [
+      58.0,
+      0.2,
+      -6.0
+    ],
+    "weather": "day"
+  },
+  "renderConfig": {
+    "hardware": "Apple M4 (Apple9), Metal 4.0 Forward+",
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "quality": "medium",
+    "upsampling": "fsr2-77",
+    "vsyncCap60": true
+  },
+  "supervisor": {
+    "gamePid": 83312,
+    "gameBirth": "Thu Dec 17 14:14:38 2026",
+    "gameExit": 0,
+    "loggerPid": 83314,
+    "loggerExit": 0,
+    "stop": null
+  },
+  "host": {
+    "sampleCount": 14,
+    "thermalStates": [
+      "nominal"
+    ],
+    "allNominal": true,
+    "powerModes": [
+      "AC_FULL"
+    ],
+    "anyThermWarn": false,
+    "smcWallWRange": null,
+    "smcWallWNote": "Whole-system SMC wall power, NOT game-exclusive wattage."
+  },
+  "liveStartupBindingOn": {
+    "oaWeight": 1.0,
+    "oceanArt01Enabled": true,
+    "oceanS2bEnabled": true,
+    "s2bWeight": 1.0,
+    "sceneMaterials": {
+      "coastalOceanMeshCount": 1,
+      "coastalOceanMeshInstances": [
+        "/root/Main/WorldLoader/cottage_a87_phase1/CoastalOceanA7::res://shaders/coastal_ocean_oa01.gdshader"
+      ],
+      "coastalOceanPlaneCount": 0,
+      "coastalOceanPlaneNodes": [],
+      "lightingOceanMatIsSame": true
+    },
+    "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+    "waveWeight": 1.0
+  },
+  "postWindowWeatherUniformAudit": {
+    "day": {
+      "a01ArtWeight": 1.0,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "storm": 0.0,
+      "sunlight": 1.0
+    },
+    "night": {
+      "a01ArtWeight": 0.0,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "storm": 1.0,
+      "sunlight": 0.14
+    },
+    "overcast": {
+      "a01ArtWeight": 0.3,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "storm": 0.48,
+      "sunlight": 0.22
+    }
+  },
+  "checks": {
+    "a01ArtWeightNonBinary": true,
+    "allBindingsVerified": true,
+    "allWindowsRecorded": true,
+    "entryCamera": true,
+    "focusAndCameraStable": true,
+    "nominalEntry": true,
+    "singleOceanMaterial": true
+  },
+  "segments": [
+    {
+      "label": "qa_C1_r01_on",
+      "frames": 579,
+      "measuredSecs": 12.227,
+      "fps": 47.353,
+      "meanMs": 21.118,
+      "p50Ms": 21.054,
+      "p95FloorMs": 23.103,
+      "p95NearestRankMs": 23.103,
+      "p99FloorMs": 24.325,
+      "p99NearestRankMs": 24.325,
+      "maxMs": 35.761,
+      "over23_012Ms": 35,
+      "over33_333Ms": 1,
+      "over50Ms": 0,
+      "over100Ms": 0
+    },
+    {
+      "label": "qa_N_r02_on",
+      "frames": 610,
+      "measuredSecs": 12.348,
+      "fps": 49.402,
+      "meanMs": 20.242,
+      "p50Ms": 20.339,
+      "p95FloorMs": 21.805,
+      "p95NearestRankMs": 21.805,
+      "p99FloorMs": 22.543,
+      "p99NearestRankMs": 22.543,
+      "maxMs": 23.427,
+      "over23_012Ms": 3,
+      "over33_333Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0
+    },
+    {
+      "label": "qa_C2_r01_on",
+      "frames": 588,
+      "measuredSecs": 12.401,
+      "fps": 47.416,
+      "meanMs": 21.09,
+      "p50Ms": 21.185,
+      "p95FloorMs": 22.862,
+      "p95NearestRankMs": 22.862,
+      "p99FloorMs": 23.75,
+      "p99NearestRankMs": 23.75,
+      "maxMs": 24.927,
+      "over23_012Ms": 24,
+      "over33_333Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0
+    }
+  ],
+  "segmentRuntimeMetadata": [
+    {
+      "label": "qa_C1_r01_on",
+      "tag": "C",
+      "binding": {
+        "assignUs": 33399,
+        "hasOa01Uniform": true,
+        "oa01OpticsWeight": 1.0,
+        "reboundParamCount": 34,
+        "refSha256": "4f4a35b4630d2b5df46cc2fc76a5f59b8bf958de62c0a75deec84f7a848beb35",
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "",
+        "shaderUniformCount": 35,
+        "tag": "C",
+        "texturesBound": true,
+        "verified": true
+      },
+      "warmup": {
+        "targetSec": 3.0,
+        "frameCount": 144,
+        "maxMs": 23.301
+      },
+      "before": {
+        "eye": [
+          24.0,
+          0.55,
+          4.0
+        ],
+        "look": [
+          0.959,
+          -0.01,
+          -0.282
+        ],
+        "weather": "day",
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 7.43,
+        "counters": {
+          "drawCalls": 487,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1362518,
+          "vramMiB": 2955.9375
+        }
+      },
+      "after": {
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 19.68,
+        "counters": {
+          "drawCalls": 461,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1359917,
+          "vramMiB": 2955.9375
+        }
+      },
+      "fftDelta": 580,
+      "cpuTimerP95Ms": 1.654,
+      "gpuTimerMaxMs": 0.0
+    },
+    {
+      "label": "qa_N_r02_on",
+      "tag": "N",
+      "binding": {
+        "assignUs": 46,
+        "hasOa01Uniform": true,
+        "oa01OpticsWeight": 1.0,
+        "reboundParamCount": 34,
+        "refSha256": "",
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "shaderUniformCount": 35,
+        "tag": "N",
+        "texturesBound": true,
+        "verified": true
+      },
+      "warmup": {
+        "targetSec": 3.0,
+        "frameCount": 150,
+        "maxMs": 23.304
+      },
+      "before": {
+        "eye": [
+          24.0,
+          0.55,
+          4.0
+        ],
+        "look": [
+          0.959,
+          -0.01,
+          -0.282
+        ],
+        "weather": "day",
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 22.699,
+        "counters": {
+          "drawCalls": 461,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1359951,
+          "vramMiB": 2955.9375
+        }
+      },
+      "after": {
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 35.077,
+        "counters": {
+          "drawCalls": 454,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1360320,
+          "vramMiB": 2955.9375
+        }
+      },
+      "fftDelta": 611,
+      "cpuTimerP95Ms": 1.557,
+      "gpuTimerMaxMs": 0.0
+    },
+    {
+      "label": "qa_C2_r01_on",
+      "tag": "C",
+      "binding": {
+        "assignUs": 80,
+        "hasOa01Uniform": true,
+        "oa01OpticsWeight": 1.0,
+        "reboundParamCount": 34,
+        "refSha256": "4f4a35b4630d2b5df46cc2fc76a5f59b8bf958de62c0a75deec84f7a848beb35",
+        "s2bFftCascades": 2,
+        "s2bFftWeight": 1.0,
+        "s2bOpticsWeight": 1.0,
+        "shaderResourcePath": "",
+        "shaderUniformCount": 35,
+        "tag": "C",
+        "texturesBound": true,
+        "verified": true
+      },
+      "warmup": {
+        "targetSec": 3.0,
+        "frameCount": 144,
+        "maxMs": 23.276
+      },
+      "before": {
+        "eye": [
+          24.0,
+          0.55,
+          4.0
+        ],
+        "look": [
+          0.959,
+          -0.01,
+          -0.282
+        ],
+        "weather": "day",
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 38.09,
+        "counters": {
+          "drawCalls": 452,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1364312,
+          "vramMiB": 2955.9375
+        }
+      },
+      "after": {
+        "chunkActive": 289,
+        "chunkVisible": 289,
+        "chunkLoads": 289,
+        "chunkReleases": 0,
+        "surfaceClock": 50.525,
+        "counters": {
+          "drawCalls": 502,
+          "nodeCount": 4024,
+          "resourceCount": 2261,
+          "triangles": 1401048,
+          "vramMiB": 2955.9375
+        }
+      },
+      "fftDelta": 589,
+      "cpuTimerP95Ms": 1.773,
+      "gpuTimerMaxMs": 0.0
+    }
+  ],
+  "attribution": {
+    "driftC2MinusC1": {
+      "meanMs": -0.028,
+      "p95FloorMs": -0.241,
+      "p95NearestRankMs": -0.241,
+      "within0500MsThreshold": true
+    },
+    "nMinusAvgC1C2": {
+      "fpsDelta": 2.017,
+      "meanMs": -0.862,
+      "p95FloorMs": -1.178,
+      "p95NearestRankMs": -1.178,
+      "meetsGainThreshold0800Ms": true,
+      "bothMeanAndP95Exceed0800Ms": true
+    },
+    "devR1Comparison": {
+      "devC1MeanMs": 19.873,
+      "devNMeanMs": 19.195,
+      "devC2MeanMs": 19.949,
+      "devDeltaMeanMs": -0.716,
+      "devDeltaP95FloorMs": -0.843,
+      "devDeltaP95NrMs": -0.841,
+      "sessionBaselineShiftNote": "Absolute V01 frame time in this QA session (~21.10 ms C1/C2, ~20.24 ms N) is ~1.1 ms higher than dev R1 (~19.91 ms C1/C2, ~19.20 ms N), reflecting cross-session host/sea-clock/wildlife variance and confirming why short windows cannot replace formal absolute gates."
+    }
+  },
+  "honestDisclosures": {
+    "seaClockAndWildlifeFrozen": false,
+    "metalPassGpuTiming": "UNKNOWN (Godot 4.7.2 Metal viewport_get_measured_render_time_gpu returns 0.0 across all segments)",
+    "replacesFormal45sGate": false,
+    "liftsHold": false
+  },
+  "inheritedFormalPerformanceFromDev": {
+    "sourceEvidence": "handoff/evidence/ocean-art-01-r02/performance.json (recomputed independently from raw/*.json.gz in static-and-optical-audit.json)",
+    "surfaceOn45s": {
+      "fps": 53.058,
+      "p95Ms": 24.455,
+      "over23_012": 206,
+      "maxMs": 139.758,
+      "gate": "FAIL",
+      "shortfallMs": 1.443
+    },
+    "surfaceOff45s": {
+      "fps": 55.55,
+      "p95Ms": 23.375,
+      "over23_012": 159,
+      "maxMs": 129.105,
+      "gate": "FAIL",
+      "shortfallMs": 0.363
+    },
+    "reefOn30s": {
+      "fps": 59.837,
+      "p95Ms": 19.913,
+      "over23_012": 6,
+      "maxMs": 55.439,
+      "gate": "PASS_SCOPED_DEV_INHERITED"
+    },
+    "reefOff30s": {
+      "fps": 59.999,
+      "p95Ms": 19.864,
+      "over23_012": 2,
+      "maxMs": 29.085,
+      "gate": "PASS_SCOPED_DEV_INHERITED"
+    },
+    "v09On15sDiagnostic": {
+      "fps": 51.873,
+      "p95Ms": 20.677,
+      "gate": "PASS_DIAGNOSTIC_ONLY_NOT_E01"
+    }
+  }
+}

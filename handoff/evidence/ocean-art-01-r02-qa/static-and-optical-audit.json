@@ -1,0 +1,781 @@
+{
+  "task": "TE-OCEAN-ART-01-R02",
+  "phase": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "lockedProductionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorR01ProductionSourceSha": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
+  "historicalBaselineSha": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
+  "devLocalHead": "8d008215177f723fa3d00924835a9e2dfc57459b",
+  "productionScopeAudit": {
+    "godotFilesChangedVsR01": [
+      "godot/scripts/world_loader.gd",
+      "godot/shaders/coastal_ocean.gdshader",
+      "godot/shaders/coastal_ocean_common.gdshaderinc",
+      "godot/shaders/coastal_ocean_oa01.gdshader"
+    ],
+    "godotDirtyVsLockedProd": [],
+    "onlyAuthorizedFourFilesChanged": true,
+    "productionFileSha256": {
+      "godot/scripts/world_loader.gd": {
+        "bytes": 88282,
+        "sha256": "107431c49ac73d6a0da4555b2dfe0c978b76c9482becf3d32336fc7bdbc00c00"
+      },
+      "godot/shaders/coastal_ocean.gdshader": {
+        "bytes": 327,
+        "sha256": "7d42ed016597d0e4671155da292398a2ddd46b1236eb14ccae0e8ef33a0a4ecd"
+      },
+      "godot/shaders/coastal_ocean_common.gdshaderinc": {
+        "bytes": 67149,
+        "sha256": "bca434980a19953a97a1b919535f038bed029db621ac1016db3d2296343dc186"
+      },
+      "godot/shaders/coastal_ocean_oa01.gdshader": {
+        "bytes": 388,
+        "sha256": "f786178467485cfb0c33599a17ecf9216585ff15c744e9af4318890d5f3ef846"
+      }
+    }
+  },
+  "preprocessorAndHistoricalOffAudit": {
+    "sourceTextSizesBytes": {
+      "hist_8848c1f2": 37644,
+      "r01_26b08b63_combined": 55933,
+      "r02_off_preprocessed": 35072,
+      "r02_on_preprocessed": 40988,
+      "sourceLengthVsGpuInstructionNote": "Preprocessed byte length (-26.7% ON vs R01) is text size only; Metal GPU instruction count, register pressure, and occupancy are NOT measured and remain UNKNOWN."
+    },
+    "vertexBlockSha256": {
+      "hist_8848c1f2": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r01_26b08b63": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r02_off": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22",
+      "r02_on": "18e1d5b3a12e9631b8aa0ceae9d1ed1825964447bbf8e5b77f0c39f832551c22"
+    },
+    "vertexAllByteIdentical": true,
+    "offAllFunctionsNormalizedIdenticalTo8848c1f2": {
+      "vec3 ocean_shape(": true,
+      "float bed_height(": true,
+      "float _s2b_hash21(": true,
+      "float _s2b_noise2(": true,
+      "vec3 eval_s2b_water_light(": true,
+      "vec3 eval_sky_radiance(": true,
+      "vec3 eval_s2b_sky_reflection(": true,
+      "void vertex()": true,
+      "void fragment()": true
+    },
+    "offUniformAudit": {
+      "histUniformCount": 36,
+      "offUniformCount": 37,
+      "onUniformCount": 37,
+      "extraOffUniforms": [
+        "uniform float oa01_optics_weight = 0.0;"
+      ],
+      "missingOffUniforms": [],
+      "oa01OpticsWeightReferencedInOffBody": false
+    },
+    "deadCrossVariantSymbolAudit": {
+      "offForbiddenHits": [],
+      "onForbiddenHits": []
+    }
+  },
+  "selectorAndUniformWriterAudit": {
+    "oa01OpticsWeightScriptRefs": [
+      "godot/scripts/world_loader.gd:793:\tsm.set_shader_parameter(\"oa01_optics_weight\", 1.0 if use_oa01_variant else 0.0)"
+    ],
+    "s2bOpticsWeightScriptRefs": [
+      "godot/scripts/ocean_s2b.gd:42:\t\tocean_mat.set_shader_parameter(\"s2b_optics_weight\", 1.0)",
+      "godot/scripts/world_loader.gd:792:\tsm.set_shader_parameter(\"s2b_optics_weight\", 1.0 if ocean_s2b_enabled else 0.0)"
+    ],
+    "a01ArtWeightLightingRefs": [
+      "godot/scripts/reef_marine_g34b.gd:96:\t\tmat.set_shader_parameter(\"a01_art_weight\", 0.0 if kind==\"whale\" else 1.0)",
+      "godot/scripts/sea_art_a01.gd:70:\t\tsm.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a01.gd:109:\t_herring_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a01.gd:187:\t\tsg_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a01.gd:574:\t\t\t\tm.set_shader_parameter(\"a01_art_weight\", uw_w)",
+      "godot/scripts/sea_art_a02.gd:758:\t\t_seagrass_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a02.gd:772:\t\t_kelp_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a02.gd:795:\t\t_brain_coral_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a02.gd:807:\t\t_plate_coral_mat.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/sea_art_a02.gd:1349:\t\t\t\tm.set_shader_parameter(\"a01_art_weight\", uw_w)",
+      "godot/scripts/sea_art_a03.gd:684:\toptical.set_shader_parameter(\"a01_art_weight\", shallow)",
+      "godot/scripts/lighting_env.gd:449:\t\t\t\tsm.set_shader_parameter(\"a01_art_weight\", 1.0)",
+      "godot/scripts/lighting_env.gd:457:\t\t\t\tsm.set_shader_parameter(\"a01_art_weight\", 0.0)",
+      "godot/scripts/lighting_env.gd:546:\t\t\t\tsm.set_shader_parameter(\"a01_art_weight\", 1.0 if sea_art_a01_enabled else 0.0)",
+      "godot/scripts/lighting_env.gd:558:\t\t\t\tsm.set_shader_parameter(\"a01_art_weight\", 0.30 if sea_art_a01_enabled else 0.0)",
+      "godot/scripts/lighting_env.gd:570:\t\t\t\tsm.set_shader_parameter(\"a01_art_weight\", 0.0)",
+      "godot/scripts/lighting_env.gd:586:\t\t\tmaterial.set_shader_parameter(\"a01_art_weight\", a01_terrain_w)"
+    ],
+    "addOceanPlaneRefs": [
+      "godot/scripts/main.gd:554:\t\tworlds.add_ocean_plane(-0.28, -110.0)",
+      "godot/scripts/main.gd:559:\t\tworlds.add_ocean_plane(-0.28, -110.0)",
+      "godot/scripts/main.gd:565:\t\tworlds.add_ocean_plane(-0.28, -110.0)",
+      "godot/scripts/main.gd:570:\t\tworlds.add_ocean_plane(-0.28, -110.0)",
+      "godot/scripts/world_loader.gd:1667:func add_ocean_plane(y_level: float = -0.28, z_center: float = -110.0) -> MeshInstance3D:"
+    ],
+    "coastalOceanShaderLoadRefs": [
+      "godot/scripts/coast_life.gd:7:## - S3: Bounded nearshore surf/swash modulation on coastal_ocean.gdshader + bluetime@72c124f6 CC0 coastal swell 3D audio.",
+      "godot/scripts/ocean_wave_contract.gd:5:## GPU (coastal_ocean.gdshader low-frequency base wave).",
+      "godot/scripts/ocean_wave_contract.gd:56:\t## Deterministic CPU evaluation matching coastal_ocean.gdshader sample_wave() 1:1.",
+      "godot/scripts/coast_world_stream.gd:299:\t## Uploads the EXACT same authoritative coastal heightfield directly to coastal_ocean.gdshader!",
+      "godot/scripts/coast_world_stream.gd:300:\t## coastal_ocean.gdshader samples point = vec2(world_xz.x, -world_xz.y) inside survey = vec4(xmin, by_min, xmax, by_max).",
+      "godot/scripts/sea_art_a03.gd:20:##     coupled with localized hull meniscus lap-foam collar in coastal_ocean.gdshader.",
+      "godot/scripts/sea_art_a03.gd:806:\t# Keep wave-synced rock spray matched to coastal_ocean.gdshader clock & storm factor",
+      "godot/scripts/world_loader.gd:785:\tvar sh: Shader = load(\"res://shaders/coastal_ocean_oa01.gdshader\" if use_oa01_variant else \"res://shaders/coastal_ocean.gdshader\")"
+    ],
+    "findings": {
+      "oa01OpticsWeightPostLoadNonEndpointWrites": false,
+      "s2bOpticsWeightPostLoadNonEndpointWrites": false,
+      "a01ArtWeightNonBinaryRuntimePreserved": true,
+      "townWorldSingleOceanShaderMaterial": true,
+      "perFrameShaderSwitchingInProduction": false,
+      "addOceanPlaneUsedInTownWorld": false
+    }
+  },
+  "localBody22CaseTranspilation": {
+    "scopeLimitation": "Transpiled block covers ONLY the local near/far trough-crest-color body section inside if (below < 0.95). It does NOT prove full-fragment or GPU pixel identity.",
+    "casesTested": 22,
+    "r02OffMaxAbsErrVs8848c1f2": 0.0,
+    "r02OnMaxAbsErrVs26b08b63On": 0.0
+  },
+  "onOpticalBoundaryAudit": {
+    "skyStormWeightSweep": [
+      {
+        "storm": 0.0,
+        "sunlight": 1.0,
+        "sky_storm_w": 0.0,
+        "r01_rgb": [
+          0.265595,
+          0.533164,
+          0.793132
+        ],
+        "r02_rgb": [
+          0.265595,
+          0.533164,
+          0.793132
+        ],
+        "maxAbsDiffLinearRgb": 0.0,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 0.0005,
+        "sunlight": 1.0,
+        "sky_storm_w": 0.00048,
+        "r01_rgb": [
+          0.265566,
+          0.533043,
+          0.792925
+        ],
+        "r02_rgb": [
+          0.265595,
+          0.533164,
+          0.793132
+        ],
+        "maxAbsDiffLinearRgb": 0.00020729,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 0.001,
+        "sunlight": 1.0,
+        "sky_storm_w": 0.00096,
+        "r01_rgb": [
+          0.265537,
+          0.532923,
+          0.792718
+        ],
+        "r02_rgb": [
+          0.265595,
+          0.533164,
+          0.793132
+        ],
+        "maxAbsDiffLinearRgb": 0.00041459,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 0.5,
+        "sunlight": 0.5,
+        "sky_storm_w": 0.74,
+        "r01_rgb": [
+          0.220697,
+          0.347369,
+          0.473556
+        ],
+        "r02_rgb": [
+          0.220697,
+          0.347369,
+          0.473556
+        ],
+        "maxAbsDiffLinearRgb": 0.0,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 0.498,
+        "sunlight": 0.0,
+        "sky_storm_w": 0.99808,
+        "r01_rgb": [
+          0.205038,
+          0.282572,
+          0.362101
+        ],
+        "r02_rgb": [
+          0.205038,
+          0.282572,
+          0.362101
+        ],
+        "maxAbsDiffLinearRgb": 0.0,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 0.49895833333333334,
+        "sunlight": 0.0,
+        "sky_storm_w": 0.999,
+        "r01_rgb": [
+          0.204982,
+          0.282341,
+          0.361704
+        ],
+        "r02_rgb": [
+          0.204717,
+          0.281808,
+          0.360911
+        ],
+        "maxAbsDiffLinearRgb": 0.00079313,
+        "exactBoundaryZeroBugTriggered": true
+      },
+      {
+        "storm": 0.4995,
+        "sunlight": 0.0,
+        "sky_storm_w": 0.99952,
+        "r01_rgb": [
+          0.204951,
+          0.28221,
+          0.361479
+        ],
+        "r02_rgb": [
+          0.204922,
+          0.28209,
+          0.361272
+        ],
+        "maxAbsDiffLinearRgb": 0.00020729,
+        "exactBoundaryZeroBugTriggered": false
+      },
+      {
+        "storm": 1.0,
+        "sunlight": 0.0,
+        "sky_storm_w": 1.0,
+        "r01_rgb": [
+          0.204922,
+          0.28209,
+          0.361272
+        ],
+        "r02_rgb": [
+          0.204922,
+          0.28209,
+          0.361272
+        ],
+        "maxAbsDiffLinearRgb": 0.0,
+        "exactBoundaryZeroBugTriggered": false
+      }
+    ],
+    "ggxAndPrecomputedConstants": {
+      "sunGgxMaxAbsDiff": 1.7763568394002505e-15,
+      "moonGgxPrecomputedDirMaxAbsDiff": 0.00013804196304290084,
+      "capillaryD0InvLenDiff": 4.480607351808885e-08,
+      "capillaryD1InvLenDiff": 1.632868307233082e-08
+    },
+    "detailAndWaterlineSweeps": {
+      "detailThresholdCases": [
+        {
+          "distM": 74.0,
+          "detail": 0.01123047,
+          "r02SkipsRiffleLaceAndNearFoam": false,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        },
+        {
+          "distM": 75.0,
+          "detail": 0.0063858,
+          "r02SkipsRiffleLaceAndNearFoam": false,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        },
+        {
+          "distM": 77.0,
+          "detail": 0.00072479,
+          "r02SkipsRiffleLaceAndNearFoam": false,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        },
+        {
+          "distM": 77.6,
+          "detail": 0.0001167,
+          "r02SkipsRiffleLaceAndNearFoam": false,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        },
+        {
+          "distM": 77.65,
+          "detail": 8.939e-05,
+          "r02SkipsRiffleLaceAndNearFoam": true,
+          "maxRippleSlopeDelta": 1.68e-06,
+          "maxFoamDeltaBound": 8.939e-05
+        },
+        {
+          "distM": 77.7,
+          "detail": 6.571e-05,
+          "r02SkipsRiffleLaceAndNearFoam": true,
+          "maxRippleSlopeDelta": 1.23e-06,
+          "maxFoamDeltaBound": 6.571e-05
+        },
+        {
+          "distM": 77.9,
+          "detail": 7.32e-06,
+          "r02SkipsRiffleLaceAndNearFoam": true,
+          "maxRippleSlopeDelta": 1.4e-07,
+          "maxFoamDeltaBound": 7.32e-06
+        },
+        {
+          "distM": 78.0,
+          "detail": 0.0,
+          "r02SkipsRiffleLaceAndNearFoam": true,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        },
+        {
+          "distM": 85.0,
+          "detail": 0.0,
+          "r02SkipsRiffleLaceAndNearFoam": true,
+          "maxRippleSlopeDelta": 0.0,
+          "maxFoamDeltaBound": 0.0
+        }
+      ],
+      "waterlineMeniscusCases": [
+        {
+          "vWorldMinusCamY": -0.03,
+          "uwMask": 0.0,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.0,
+          "uwMask": 0.061914,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.05,
+          "uwMask": 0.432006,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.125,
+          "uwMask": 0.976709,
+          "belowGe095MeniscusFallback": true,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.13,
+          "uwMask": 0.989426,
+          "belowGe095MeniscusFallback": true,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.134,
+          "uwMask": 0.996129,
+          "belowGe095MeniscusFallback": true,
+          "r02FullSubmergedSkip": false,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.137,
+          "uwMask": 0.99902,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": true,
+          "maxColorDeltaLinearRgb": 0.00049965,
+          "alphaDelta": 3.527e-05
+        },
+        {
+          "vWorldMinusCamY": 0.139,
+          "uwMask": 0.99989,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": true,
+          "maxColorDeltaLinearRgb": 5.597e-05,
+          "alphaDelta": 3.95e-06
+        },
+        {
+          "vWorldMinusCamY": 0.14,
+          "uwMask": 1.0,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": true,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        },
+        {
+          "vWorldMinusCamY": 0.2,
+          "uwMask": 1.0,
+          "belowGe095MeniscusFallback": false,
+          "r02FullSubmergedSkip": true,
+          "maxColorDeltaLinearRgb": 0.0,
+          "alphaDelta": 0.0
+        }
+      ]
+    },
+    "classification": {
+      "provenMathematicalDifferencesVsR01On": [
+        "full_submerged = (uw_mask >= 0.999): skips surface path in [0.999, 1.0) waterline sliver (~7 mm vertical band when cam_w.x >= 5.0); bounded error <= 0.001 * |surface - under| (~<= 0.001 linear RGB / <= 0.001 alpha).",
+        "eval_oa01_sky_reflection sky_storm_w < 0.999 / > 0.001 / > 0.999: exact 0.0 at pure day (0.0) and pure rain-night (1.0), but NOT exact identity during weather transitions; error <= 0.001 * |day_sky - storm_sky| in (0, 0.001] and (0.999, 1.0); exact boundary sky_storm_w == 0.999 misses both <0.999 and >0.999 so evaluates mix(vec3(0), storm_sky, 0.999) (still <= ~0.001 diff, minor non-exhaustive partition bug).",
+        "detail > 0.0001 skip (dist in [77.63m, 78.0m)): zeroes riffle/lace slope (<= 1.9e-6) and nearshore foam (<= 1e-4); exact 0.0 for dist >= 78.0m; a03_hull_collar > 0.001 preserves riffle/lace sampling beyond 78m.",
+        "foam > 0.0001 skip: skips foam mix for foam <= 1e-4 (error <= 1e-4 linear RGB).",
+        "sunlight > 0.05 && storm < 0.999 and sunlight > 0.001 && dist < 320.0: exact 0.0 at endpoints (storm==1.0, sunlight==0.0, dist>=320m); skips tiny transitional slivers (0.999 <= storm < 1.0 or 0 < sunlight <= 0.001).",
+        "Precomputed direction constants (capillary 1.0007508 / 1.0023583, moon_dir) and algebraic pow/division rewrites: float32 ULP-level differences (~1e-7 to 1e-6).",
+        "Hardcoded s2b_optics_weight=1 / oa01_optics_weight=1 inside ON fragment(): safe under world_loader.gd:784 invariant, but would silently ignore non-1 weights if ever bound outside that contract."
+      ],
+      "potentiallyVisibleOrDerivativeRisks": [
+        "Implicit-LOD texture(ripples, uv_b/uv_r/uv_l) (declared filter_linear_mipmap) moved into non-uniform branches if (!full_submerged) (L813) and if (detail > 0.0001 || a03_hull_collar > 0.001) (L820). Boundary 2x2 quads straddling the waterline or 78m/hull-collar edge have partially inactive lanes, making implicit mip derivatives technically undefined per GLSL/MSL spec (visually mitigated because weights at both seams are <= 0.001, but real spec-level divergence from R01 where ripples was sampled unconditionally).",
+        "Positive fix in R02 ON: uw_mip now reuses hoisted uniform-flow dpx/dpy (abs(dpx)+abs(dpy)) instead of calling fwidth(p) inside non-uniform if (below > 0.001)."
+      ],
+      "unknownGpuMicroarchitecture": [
+        "Godot 4.7.2 Metal viewport_get_measured_render_time_gpu returns 0.0 (pass-level GPU timing UNKNOWN).",
+        "No Metal shader ISA / VGPR / occupancy dump available; cannot attribute ~0.8ms delta specifically to register count vs dead branch elimination vs ALU vs texture fetch skipping."
+      ]
+    }
+  },
+  "devEvidenceIndependentAudit": {
+    "recomputedTenWindows": {
+      "r1_ho": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+        "windows": [
+          {
+            "label": "r1_H_hist",
+            "frames": 684,
+            "measuredSecs": 12.225,
+            "fps": 55.953,
+            "meanMs": 17.872,
+            "p50Ms": 17.761,
+            "p95FloorMs": 19.307,
+            "p95NearestRankMs": 19.307,
+            "p99FloorMs": 20.172,
+            "p99NearestRankMs": 20.172,
+            "maxMs": 23.074,
+            "over23_012Ms": 1,
+            "over100Ms": 0
+          },
+          {
+            "label": "r1_O_cand_off",
+            "frames": 691,
+            "measuredSecs": 12.209,
+            "fps": 56.596,
+            "meanMs": 17.669,
+            "p50Ms": 17.582,
+            "p95FloorMs": 18.836,
+            "p95NearestRankMs": 18.836,
+            "p99FloorMs": 20.499,
+            "p99NearestRankMs": 20.499,
+            "maxMs": 21.153,
+            "over23_012Ms": 0,
+            "over100Ms": 0
+          }
+        ]
+      },
+      "r1_cnc": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "windows": [
+          {
+            "label": "r1_C1_r01_on",
+            "frames": 623,
+            "measuredSecs": 12.381,
+            "fps": 50.319,
+            "meanMs": 19.873,
+            "p50Ms": 19.768,
+            "p95FloorMs": 21.015,
+            "p95NearestRankMs": 21.015,
+            "p99FloorMs": 22.195,
+            "p99NearestRankMs": 22.195,
+            "maxMs": 27.483,
+            "over23_012Ms": 5,
+            "over100Ms": 0
+          },
+          {
+            "label": "r1_N_cand_on",
+            "frames": 639,
+            "measuredSecs": 12.266,
+            "fps": 52.097,
+            "meanMs": 19.195,
+            "p50Ms": 19.17,
+            "p95FloorMs": 20.316,
+            "p95NearestRankMs": 20.316,
+            "p99FloorMs": 20.902,
+            "p99NearestRankMs": 20.902,
+            "maxMs": 21.367,
+            "over23_012Ms": 0,
+            "over100Ms": 0
+          },
+          {
+            "label": "r1_C2_r01_on",
+            "frames": 620,
+            "measuredSecs": 12.369,
+            "fps": 50.127,
+            "meanMs": 19.949,
+            "p50Ms": 19.814,
+            "p95FloorMs": 21.302,
+            "p95NearestRankMs": 21.299,
+            "p99FloorMs": 23.107,
+            "p99NearestRankMs": 23.107,
+            "maxMs": 30.994,
+            "over23_012Ms": 9,
+            "over100Ms": 0
+          }
+        ]
+      },
+      "surface_on": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "windows": [
+          {
+            "label": "r02_surface",
+            "frames": 2422,
+            "measuredSecs": 45.648,
+            "fps": 53.058,
+            "meanMs": 18.847,
+            "p50Ms": 18.406,
+            "p95FloorMs": 24.455,
+            "p95NearestRankMs": 24.455,
+            "p99FloorMs": 28.709,
+            "p99NearestRankMs": 28.709,
+            "maxMs": 139.758,
+            "over23_012Ms": 206,
+            "over100Ms": 1
+          }
+        ]
+      },
+      "surface_off": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+        "windows": [
+          {
+            "label": "r02_surface",
+            "frames": 2534,
+            "measuredSecs": 45.617,
+            "fps": 55.55,
+            "meanMs": 18.002,
+            "p50Ms": 17.399,
+            "p95FloorMs": 23.375,
+            "p95NearestRankMs": 23.375,
+            "p99FloorMs": 26.055,
+            "p99NearestRankMs": 26.055,
+            "maxMs": 129.105,
+            "over23_012Ms": 159,
+            "over100Ms": 2
+          }
+        ]
+      },
+      "reef_on": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "windows": [
+          {
+            "label": "r02_reef",
+            "frames": 1843,
+            "measuredSecs": 30.8,
+            "fps": 59.837,
+            "meanMs": 16.712,
+            "p50Ms": 16.681,
+            "p95FloorMs": 19.913,
+            "p95NearestRankMs": 19.913,
+            "p99FloorMs": 21.53,
+            "p99NearestRankMs": 21.53,
+            "maxMs": 55.439,
+            "over23_012Ms": 6,
+            "over100Ms": 0
+          }
+        ]
+      },
+      "reef_off": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+        "windows": [
+          {
+            "label": "r02_reef",
+            "frames": 1847,
+            "measuredSecs": 30.784,
+            "fps": 59.999,
+            "meanMs": 16.667,
+            "p50Ms": 16.613,
+            "p95FloorMs": 19.864,
+            "p95NearestRankMs": 19.864,
+            "p99FloorMs": 21.378,
+            "p99NearestRankMs": 21.378,
+            "maxMs": 29.085,
+            "over23_012Ms": 2,
+            "over100Ms": 0
+          }
+        ]
+      },
+      "v09_on": {
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerModes": [
+          "AC_FULL"
+        ],
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "windows": [
+          {
+            "label": "r02_v09",
+            "frames": 807,
+            "measuredSecs": 15.557,
+            "fps": 51.873,
+            "meanMs": 19.278,
+            "p50Ms": 19.142,
+            "p95FloorMs": 20.677,
+            "p95NearestRankMs": 20.677,
+            "p99FloorMs": 21.41,
+            "p99NearestRankMs": 21.41,
+            "maxMs": 25.49,
+            "over23_012Ms": 1,
+            "over100Ms": 0
+          }
+        ]
+      }
+    },
+    "devCncRecomputed": {
+      "c1MeanMs": 19.873,
+      "nMeanMs": 19.195,
+      "c2MeanMs": 19.949,
+      "driftMeanMs": 0.076,
+      "driftP95FloorMs": 0.287,
+      "driftP95NrMs": 0.284,
+      "deltaMeanVsAvgC": -0.716,
+      "deltaP95FloorVsAvgC": -0.843,
+      "deltaP95NrVsAvgC": -0.841,
+      "marginBeyond0800MsP95Nr": 0.041
+    },
+    "protectOnAudit": {
+      "gameExit": 1,
+      "loggerExit": 0,
+      "topLevelTotal": 16,
+      "topLevelTrue": 12,
+      "topLevelFalseKeys": [
+        "nativeAbalone",
+        "nativeConch",
+        "nativeIsolatedF5F9",
+        "observedButterfly"
+      ],
+      "isolatedChecks": {
+        "bytesStable": true,
+        "payloadOk": false,
+        "rotationOk": true,
+        "schemaOk": true,
+        "secondF9Ok": false,
+        "surfaceMoveOk": false,
+        "surfaceOk": false
+      }
+    },
+    "reefOnPostWindowAudit": {
+      "gameExit": 0,
+      "loggerExit": 0,
+      "topLevelTotal": 16,
+      "topLevelTrue": 16,
+      "topLevelFalseKeys": [],
+      "nestedIsolatedChecksCount": 7,
+      "nestedIsolatedChecks": {
+        "bytesStable": true,
+        "payloadOk": true,
+        "rotationOk": true,
+        "schemaOk": true,
+        "secondF9Ok": true,
+        "surfaceMoveOk": true,
+        "surfaceOk": true
+      },
+      "isolatedInventory": {
+        "reef_abalone": 1,
+        "reef_conch": 1
+      },
+      "isolatedObserved": [
+        "blue_tang",
+        "butterfly",
+        "turtle"
+      ],
+      "isolatedSchema": "2.1.0",
+      "isolatedStory": "g33b",
+      "note": "protect_on (12/16, 4 false, exit=1) and reef_on (16/16 top-level + 7/7 nested isolated.checks, exit=0) are two separate processes covering disjoint scopes (protect_on covers V06/V08/FFT/shoreLoop; reef_on covers reef perf + native abalone/conch/butterfly/isolated F5-F9/boatPreserved)."
+    },
+    "g34cOffDevEvidenceAudit": {
+      "gameExit": 0,
+      "loggerExit": 0,
+      "manifestErrors": [],
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "g34cEnabled": false,
+      "oceanS2bEnabled": true,
+      "oceanArt01Enabled": false,
+      "lifeArt02Enabled": false,
+      "lifeArt03Enabled": false,
+      "s2bWeight": 1.0,
+      "oaWeight": 0.0,
+      "checks": {
+        "g34cOffCleanCascade": true
+      },
+      "reusedClean": true
+    }
+  }
+}
