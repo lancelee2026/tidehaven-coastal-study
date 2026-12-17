@@ -1,0 +1,335 @@
+{
+  "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "realSaves19Paths": {
+    "pathsChecked": 19,
+    "presentCount": 1,
+    "absentCount": 18,
+    "aggregateSha256Before": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "aggregateSha256After": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "unchanged": true,
+    "perFileHashesRedacted": true
+  },
+  "shoreLoopR02Fixture": {
+    "afterDownAboveFar": false,
+    "afterDownFeet": [
+      32.382,
+      -1.637,
+      9.5
+    ],
+    "afterDownMode": 2,
+    "afterDownVisibleTiles": 306,
+    "afterRiseFeet": [
+      32.384,
+      -0.432,
+      9.5
+    ],
+    "afterRiseMode": 1,
+    "afterWalkInAboveFar": true,
+    "afterWalkInFeet": [
+      31.939,
+      -0.326,
+      9.5
+    ],
+    "afterWalkInMode": 1,
+    "afterWalkInOffshoreTownCull": true,
+    "backReached": true,
+    "downReached": true,
+    "finalDistXZ": 0.5475,
+    "finalFeet": [
+      3.547,
+      0.093,
+      9.528
+    ],
+    "finalMode": 0,
+    "finalOffshoreTownCull": false,
+    "passed": true,
+    "settledFeet": [
+      3.0,
+      0.201,
+      9.5
+    ],
+    "startMode": 0,
+    "startOffshoreTownCull": false,
+    "startXZ": [
+      3.0,
+      9.5
+    ]
+  },
+  "boatLifecycleAndDryHull": {
+    "boardedFirst": true,
+    "boatHeaveY": 0.08,
+    "canBoardInitial": true,
+    "canReboardFromWater": true,
+    "dismounted": true,
+    "dryHullActive": true,
+    "dryHullVec": [
+      17.26,
+      -23.8,
+      1.57,
+      1.0
+    ],
+    "ok": true,
+    "present": true,
+    "reboardedSameHull": true,
+    "sailDistanceM": 13.86,
+    "sailNotice": "",
+    "snapAfter": {
+      "cargo": {},
+      "id": "east_wharf_dinghy",
+      "xz": [
+        31.113208770752,
+        -23.7999992370605
+      ],
+      "yaw": 1.570796327
+    },
+    "snapBefore": {
+      "cargo": {},
+      "id": "east_wharf_dinghy",
+      "xz": [
+        17.2600002288818,
+        -23.7999992370605
+      ],
+      "yaw": 1.570796327
+    },
+    "swamBack": true
+  },
+  "fftPauseResumeLifecycle": {
+    "awayDiag0": {
+      "cascades": 2,
+      "contract": {
+        "fftActive": true,
+        "fftCascades": 2,
+        "fftMapSize": 128,
+        "fftUpdateHz": 30.0,
+        "storm": 0.0,
+        "surfaceClock": 91.395,
+        "swell": 0.92,
+        "waterlineY": 0.034,
+        "wind": [
+          -0.55,
+          0.22
+        ]
+      },
+      "dispatchCount": 4881,
+      "fftEnabled": true,
+      "mapSize": 128,
+      "pausedByVisibility": true,
+      "updateHz": 30.0,
+      "weather": "day"
+    },
+    "awayDiag1": {
+      "cascades": 2,
+      "contract": {
+        "fftActive": true,
+        "fftCascades": 2,
+        "fftMapSize": 128,
+        "fftUpdateHz": 30.0,
+        "storm": 0.0,
+        "surfaceClock": 92.912,
+        "swell": 0.92,
+        "waterlineY": 0.034,
+        "wind": [
+          -0.55,
+          0.22
+        ]
+      },
+      "dispatchCount": 4881,
+      "fftEnabled": true,
+      "mapSize": 128,
+      "pausedByVisibility": true,
+      "updateHz": 30.0,
+      "weather": "day"
+    },
+    "awayDispatchDelta": 0,
+    "awayPos": [
+      -18.0,
+      5.2,
+      -92.0
+    ],
+    "backDiag0": {
+      "cascades": 2,
+      "contract": {
+        "fftActive": true,
+        "fftCascades": 2,
+        "fftMapSize": 128,
+        "fftUpdateHz": 30.0,
+        "storm": 0.0,
+        "surfaceClock": 94.712,
+        "swell": 0.92,
+        "waterlineY": 0.034,
+        "wind": [
+          -0.55,
+          0.22
+        ]
+      },
+      "dispatchCount": 4977,
+      "fftEnabled": true,
+      "mapSize": 128,
+      "pausedByVisibility": false,
+      "updateHz": 30.0,
+      "weather": "day"
+    },
+    "backDiag1": {
+      "cascades": 2,
+      "contract": {
+        "fftActive": true,
+        "fftCascades": 2,
+        "fftMapSize": 128,
+        "fftUpdateHz": 30.0,
+        "storm": 0.0,
+        "surfaceClock": 95.925,
+        "swell": 0.92,
+        "waterlineY": 0.034,
+        "wind": [
+          -0.55,
+          0.22
+        ]
+      },
+      "dispatchCount": 5044,
+      "fftEnabled": true,
+      "mapSize": 128,
+      "pausedByVisibility": false,
+      "updateHz": 30.0,
+      "weather": "day"
+    },
+    "backDispatchDelta": 67,
+    "backPos": [
+      24.0,
+      0.55,
+      4.0
+    ],
+    "ok": true,
+    "pausedOk": true,
+    "present": true,
+    "resumedOk": true
+  },
+  "reefNativeProtection": {
+    "checks": {
+      "boatPreserved": true,
+      "entryCamera": true,
+      "focus": true,
+      "isolatedSaveSchema": true,
+      "nativeAbalone": true,
+      "nativeConch": true,
+      "nativeDive": true,
+      "nativeIsolatedF5F9": true,
+      "nativeJournal": true,
+      "nativeN": true,
+      "nativeY": true,
+      "nominalEntry": true,
+      "observedButterfly": true,
+      "recorded": true,
+      "reefReady": true,
+      "torch": true,
+      "validReef": true
+    },
+    "floraPreserved": true,
+    "floraSummary": {
+      "a02Mounted": true,
+      "brainBoulders": 8,
+      "branchingCorals": 12,
+      "dropoffKelp": 9,
+      "la03GroundingQueries": 422,
+      "la03ReefGrounded": true,
+      "massiveCorals": 10,
+      "multiMeshNodeCount": 7,
+      "plateShelves": 10,
+      "reefRootVisible": true,
+      "seagrassCore": 72,
+      "seagrassEdge": 56,
+      "seagrassMid": 78,
+      "seagrassTotal": 206,
+      "streamedTilesUpgraded": 25
+    },
+    "boatBeforeAfterEqual": true,
+    "isolatedF5F9Meta": {
+      "nonEmpty": true,
+      "schemaVersion": "2.1.0",
+      "townStory": "g33b",
+      "world": "town"
+    },
+    "isolatedSlotContentsRedacted": true
+  },
+  "rainNightProtection30s": {
+    "scopeNote": "30s cottage rain-night protection only; NOT a 10-minute E01 thermal pass (OP-25 remains OPEN).",
+    "checks": {
+      "entryCamera": true,
+      "focus": true,
+      "nominalEntry": true,
+      "rainNight": true,
+      "recorded": true
+    },
+    "lightingState": {
+      "fixedLights": 18,
+      "fixturesEnabled": true,
+      "giMode": "sdfgi",
+      "lockExposure": false,
+      "qualityTier": "medium",
+      "rainActive": true,
+      "rainWindowCount": 2,
+      "reflectionProbes": 4,
+      "sdfgiBounceFeedback": 0.660000026226044,
+      "sdfgiCascades": 3,
+      "sdfgiEnabled": true,
+      "ssaoEnabled": true,
+      "ssilEnabled": false,
+      "sunEnergy": 0.095,
+      "voxelGis": 3,
+      "weather": "night"
+    },
+    "beforeState": {
+      "weather": "night",
+      "hearth": true,
+      "fixtures": true,
+      "visibleLightsCount": 11,
+      "activeShadowLightsCount": 5,
+      "catState": "lie_down",
+      "sdfgiEnabled": true
+    },
+    "afterState": {
+      "weather": "night",
+      "hearth": true,
+      "fixtures": true,
+      "visibleLightsCount": 11,
+      "activeShadowLightsCount": 5,
+      "catState": "sleep",
+      "sdfgiEnabled": true
+    },
+    "negativeInvalidSamplePreserved": {
+      "tag": "rain_night_on_invalid_neg",
+      "reason": "Pause menu triggered by focus/window event at ms=26404 (checks.focus=False, exitCode=1); preserved as negative sample and replaced by single allowed technical-invalid retry."
+    }
+  },
+  "visualProtectionMedia": {
+    "surface_poseA_on.jpg": {
+      "bytes": 422769,
+      "sha256": "1d32664787fcda7a87c562e6886f74fb119147482f3fe267dfe719406a6cfca8",
+      "trialCatPresent": false
+    },
+    "surface_poseA_off.jpg": {
+      "bytes": 426554,
+      "sha256": "aea06b583ab1f1b6e4318d843a4b5e309d15293b3a7d3718cca1ea8447612e9f",
+      "trialCatPresent": false
+    },
+    "indoor_cottage_day_on.jpg": {
+      "bytes": 434092,
+      "sha256": "1602c4d0c529215a7ffc9b9a86bdf59e1f73c5596109837ca54b43d1071de11e",
+      "trialCatPresent": false
+    },
+    "indoor_cottage_day_off.jpg": {
+      "bytes": 437668,
+      "sha256": "f00ded4df9c6dca5292e434a9c8db984f649d12befa05ed32fcc0dd814f49483",
+      "trialCatPresent": false
+    },
+    "reef_underwater_on.jpg": {
+      "bytes": 238230,
+      "sha256": "7efce23082a19a1d1d903f87042c4d5e4d0e22c3abdbcf188f6bf5fcf0399e6b",
+      "trialCatPresent": false
+    },
+    "rain_night_window_on.jpg": {
+      "bytes": 320981,
+      "sha256": "8a11842e716c71fe459ce03d35137a32c1dc682b07e801801eba18457c2da0b8",
+      "trialCatPresent": false
+    }
+  }
+}

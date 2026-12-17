@@ -1,21 +1,21 @@
 {
-  "task": "TE-OCEAN-ART-01-R02",
-  "revision": "HOLD_INDEPENDENT_TARGETED_QA_L2",
+  "task": "TE-PERF-RENDER-01",
+  "revision": "PUBLIC_RENDER_BUDGET_DEV_STAGE1_L2",
   "status": "HOLD",
-  "role": "independent_targeted_qa_l2",
+  "role": "development_stage1_l2",
   "branch": "te-g31/home-life",
-  "sourceCommit": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
-  "testedProductionSourceCommit": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "sourceCommit": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "testedProductionSourceCommit": "cba49922210124209b7a5b0041650c387b8e87c7",
   "metadataClosureOnly": false,
   "devLocalHeadR02": "8d008215177f723fa3d00924835a9e2dfc57459b",
   "firstPublicDevSnapshotR02": "2d45f4b4ee10abee29304116a13648866d8b7f4f",
   "priorLocalQaHead": "2f08d0c6a45f97add122410841cf549e20be742f",
-  "priorPublicParentSnapshot": "27aaccfdc82ae13ac45baffdbac698270d8caa24",
+  "priorPublicParentSnapshot": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
   "priorR01ProdSource": "26b08b63a9db1f0c3e27241d77d334912c94aa9d",
   "priorOa01ProdSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
   "historicalPreOa01PublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262",
   "baselineLocal": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
-  "resume": "handoff/TE-OCEAN-ART-01-R02_RESUME.md",
+  "resume": "handoff/TE-PERF-RENDER-01_RESUME.md",
   "r02QaReport": "handoff/evidence/ocean-art-01-r02-qa/report.md",
   "r02QaGates": "handoff/evidence/ocean-art-01-r02-qa/gates.json",
   "r02QaStaticAndOpticalAudit": "handoff/evidence/ocean-art-01-r02-qa/static-and-optical-audit.json",
@@ -33,7 +33,7 @@
   "productionGate": "HOLD",
   "qaLevel": "L2",
   "r02VariantSubitemQaStatus": "PASS_SCOPED",
-  "qaStatus": "FAIL",
+  "qaStatus": "NOT_RUN",
   "priorOa01QaStatus": "FAIL",
   "r01RollbackSubitemStatus": "APPROVED_SCOPED",
   "variantSpecializationGate": "PASS_SCOPED",
@@ -44,7 +44,7 @@
   "r3G34cOffProbeGate": "PASS_SCOPED",
   "legacyShoreLoopGate": "FAIL",
   "surfacePerformanceGate": "FAIL",
-  "reefPerformanceGate": "PASS_SCOPED",
+  "reefPerformanceGate": "PASS",
   "v09RiskScreen15s": "PASS_DIAGNOSTIC_ONLY",
   "resourceResidenceGate": "PARTIAL",
   "engineeringGate": "HOLD",
@@ -71,7 +71,12 @@
     "qaCVisualFixtureSave": {
       "v01DayTightPhase": "dt=0.092s / MAD 7.985/255",
       "v05DayTightPhase": "dt=0.059s / MAD 8.577/255 (resolves dev 8.284s / MAD 39.524 non-sync gap)",
-      "boundaryVantagesChecked": ["V06_waterline_meniscus", "V01_overcast_transition", "V07_shore_foam_day", "V08_hull_collar_day"],
+      "boundaryVantagesChecked": [
+        "V06_waterline_meniscus",
+        "V01_overcast_transition",
+        "V07_shore_foam_day",
+        "V08_hull_collar_day"
+      ],
       "trialCatInPublicMedia": false,
       "fixedFixtureOn": "PASS (down -1.652 m, finalDistXZ 0.5493 m, LAND)",
       "fixedFixtureOff": "PASS (down -1.636 m, finalDistXZ 0.5551 m, LAND)",
@@ -5418,5 +5423,145 @@
     "publicMirror": "../.hs09-github-snapshot",
     "archive": "../_ARCHIVE",
     "noNewStages": true
+  },
+  "priorLockedSourceR02": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorLocalQaHeadR02": "3c3c4929468c060b664d24d7cfb92d0fcce1a898",
+  "perfRender01Index": "handoff/evidence/perf-render-01/index.json",
+  "perfRender01Gates": "handoff/evidence/perf-render-01/gates.json",
+  "perfRender01Attribution": "handoff/evidence/perf-render-01/attribution.json",
+  "perfRender01TurnEvents": "handoff/evidence/perf-render-01/turn-events.json",
+  "perfRender01Performance": "handoff/evidence/perf-render-01/performance.json",
+  "perfRender01Protection": "handoff/evidence/perf-render-01/protection.json",
+  "r02VariantSubitemStatus": "APPROVED_SCOPED",
+  "surfacePerformanceGateOa01OffSustained": "PASS",
+  "turnSpikeSubGate": "FAIL",
+  "rainNightProtectionGate30s": "PASS",
+  "crossSystemProtectionGate": "PASS",
+  "tePerfRender01": {
+    "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+    "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "priorLocalQaHead": "3c3c4929468c060b664d24d7cfb92d0fcce1a898",
+    "publicParentSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
+    "godotProdFilesChanged": [
+      "godot/scripts/main.gd",
+      "godot/scripts/asset_library.gd",
+      "godot/scripts/world_loader.gd",
+      "godot/scripts/reef_water.gd",
+      "godot/scripts/coast_world_stream.gd"
+    ],
+    "rollbackFlags": [
+      "--no-perf-render-01",
+      "--no-perf-render-01-vis",
+      "--no-perf-render-01-gi"
+    ],
+    "gates": {
+      "stage": "TE-PERF-RENDER-01",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "priorQaHead": "3c3c4929468c060b664d24d7cfb92d0fcce1a898",
+      "publicParentSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
+      "QA_LEVEL": "L2",
+      "QA_STATUS": "NOT_RUN",
+      "HISTORICAL_OA01_QA_STATUS": "FAIL",
+      "PRIOR_R01_ROLLBACK_CONTRACT": "APPROVED_SCOPED",
+      "PRIOR_R02_SHADER_SPECIALIZATION": "APPROVED_SCOPED",
+      "SHORT_ATTRIBUTION_GATE": "PARTIAL",
+      "SURFACE_PERFORMANCE_GATE_OA01_ON": "FAIL",
+      "SURFACE_PERFORMANCE_GATE_OA01_ON_DETAIL": {
+        "fps": 55.187,
+        "p95FloorMs": 23.037,
+        "p95NearestRankMs": 23.037,
+        "thresholdP95Ms": 23.012,
+        "gapMs": 0.025,
+        "over100MsCount": 3
+      },
+      "SURFACE_PERFORMANCE_GATE_OA01_OFF_SUSTAINED": "PASS",
+      "SURFACE_PERFORMANCE_GATE_OA01_OFF_DETAIL": {
+        "fps": 57.827,
+        "p95FloorMs": 22.137,
+        "p95NearestRankMs": 22.139,
+        "marginMs": -0.875,
+        "over100MsCount": 2,
+        "turnSpikeSubGate": "FAIL"
+      },
+      "TURN_SPIKE_SUBGATE": "FAIL",
+      "REEF_PROTECTION_GATE": "PASS",
+      "RAIN_NIGHT_PROTECTION_GATE_30S": "PASS",
+      "CROSS_SYSTEM_PROTECTION_GATE": "PASS",
+      "REAL_SAVES_19_PATHS_GATE": "PASS",
+      "LEGACY_SHORE_LOOP_GATE": "FAIL",
+      "LONG_THERMAL_E01_10MIN_GATE": "NOT_RUN",
+      "ENGINEERING_GATE": "HOLD",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "LANCE_ART_SIGNOFF": "NOT_RUN",
+      "SCOPE_EXPANSION_PROPOSAL": "REQUIRED_L3_FOR_TURN_SPIKE_AND_REMAINING_SDFGI_BUDGET"
+    },
+    "formalComparisons": {
+      "surfaceOnVsOffDelta": {
+        "fpsDelta": 1.898,
+        "meanMsDelta": -0.646,
+        "p50MsDelta": -0.757,
+        "p95FloorMsDelta": -1.369,
+        "p95NrMsDelta": -1.386,
+        "over23012CountDelta": -87
+      },
+      "surfaceOnVsHistoricalR02OnDelta": {
+        "fpsDelta": 2.129,
+        "p95FloorMsDelta": -1.418
+      },
+      "surfaceOaOffVsHistoricalR02OffDelta": {
+        "fpsDelta": 2.277,
+        "p95FloorMsDelta": -1.238
+      }
+    },
+    "shortAblations": {
+      "class1_vis_budget": {
+        "bracketDriftMeanMs": 0.0,
+        "bracketDriftP95FloorMs": 0.012,
+        "driftWithin05Ms": true,
+        "meanDeltaVsBracketMs": -0.796,
+        "p95FloorDeltaVsBracketMs": -1.324,
+        "p95NrDeltaVsBracketMs": -1.334,
+        "meanDeltaVsC1Ms": -0.796,
+        "p95FloorDeltaVsC1Ms": -1.318,
+        "maxTurnDeltaPctVsBracket": 5.83
+      },
+      "class2_sdfgi_off_diag": {
+        "bracketDriftMeanMs": 0.011,
+        "bracketDriftP95FloorMs": 0.267,
+        "driftWithin05Ms": true,
+        "meanDeltaVsBracketMs": -1.579,
+        "p95FloorDeltaVsBracketMs": -5.496,
+        "p95NrDeltaVsBracketMs": -5.521,
+        "meanDeltaVsC1Ms": -1.573,
+        "p95FloorDeltaVsC1Ms": -5.63,
+        "maxTurnDeltaPctVsBracket": 3.0
+      },
+      "candidate_aba": {
+        "bracketDriftMeanMs": 1.781,
+        "bracketDriftP95FloorMs": 2.689,
+        "driftWithin05Ms": false,
+        "meanDeltaVsBracketMs": -1.294,
+        "p95FloorDeltaVsBracketMs": -2.943,
+        "p95NrDeltaVsBracketMs": -2.887,
+        "meanDeltaVsC1Ms": -0.404,
+        "p95FloorDeltaVsC1Ms": -1.598,
+        "maxTurnDeltaPctVsBracket": -5.47
+      }
+    },
+    "newDefectRegistered": {
+      "id": "RENDER-TURN-SPIKE-01",
+      "severity": "P1_STAGE_BLOCKER",
+      "status": "OPEN",
+      "linkedHistoricalP0": "RENDER-JITTER-01",
+      "sameRootCauseClaimed": false,
+      "scopeExpansionRequired": "L3"
+    },
+    "realSaves19PathsUnchanged": true,
+    "realSaveAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "trialCatInPublicMedia": false,
+    "technicalInvalidRetriesUsed": 1,
+    "performanceRetriesUsed": 0
   }
 }

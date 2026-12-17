@@ -1,0 +1,1080 @@
+{
+  "stage": "TE-PERF-RENDER-01",
+  "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "candidateProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "p0BaselineDiag": {
+    "frameStats": {
+      "n": 2428,
+      "sumMs": 45699.882,
+      "fps": 53.129,
+      "meanMs": 18.822,
+      "p50Ms": 18.361,
+      "p95FloorMs": 24.461,
+      "p95NearestRankMs": 24.464,
+      "p99Ms": 26.762,
+      "maxMs": 117.21,
+      "over23012Count": 213,
+      "over33333Count": 9,
+      "over50Count": 5,
+      "over100Count": 1
+    },
+    "chunkEventsTotal": 23,
+    "host": {
+      "samples": 14,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [
+        "AC_FULL"
+      ],
+      "pmsetThermWarnAny": false,
+      "godotRssMiBMax": 993.3,
+      "godotCpuPctMean": 48.8,
+      "gamePid": 85878,
+      "gameExit": 0,
+      "loggerPid": 85880,
+      "loggerExit": 0,
+      "supervisorStop": null
+    },
+    "postWindowSceneAudits": [
+      {
+        "dc": 2134,
+        "energyFarTownCull": false,
+        "energyOptEnabled": true,
+        "energySubmergedCull": false,
+        "eye": [
+          18.93,
+          0.35,
+          7.16
+        ],
+        "g20AboveWaterFar": false,
+        "g20ActiveTiles": 306,
+        "g20CoastalTiles": 25,
+        "g20OpenSeaTiles": 281,
+        "g20OutcropShadows": true,
+        "g20VisibleTiles": 306,
+        "label": "PoseA_Leg5_NW_Spike",
+        "look": [
+          -0.692,
+          -0.088,
+          -0.716
+        ],
+        "objs": 2617,
+        "rCpuMs": 1.573,
+        "rGpuMs": 0.0,
+        "reefCastingShadows": false,
+        "reefEcologyVisible": true,
+        "reefTerrainVisible": true,
+        "sdfgiCascades": 3,
+        "sdfgiEnabled": true,
+        "spaceBudget": {
+          "active": true,
+          "areaCount": 8,
+          "visibleAreas": 8
+        },
+        "ssaoEnabled": true,
+        "ssilEnabled": false,
+        "tris": 2011867,
+        "useOcclusionCulling": true,
+        "visibleLights": [
+          {
+            "dirShadowMaxDist": 62.0,
+            "dirShadowMode": 2,
+            "distM": 18.1,
+            "energy": 2.034,
+            "fadeEnabled": false,
+            "fadeShadow": 50.0,
+            "path": "/root/Main/LightingEnvironment/WorldSun",
+            "shadow": true,
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "visibleLightsCount": 1,
+        "visibleSubsystems": {
+          "@Node3D@65": {
+            "meshes": 27,
+            "multiMeshes": 0,
+            "shadowOn": 27,
+            "shadowOnly": 0,
+            "surfaces": 27
+          },
+          "CatCompanion_town": {
+            "meshes": 1,
+            "multiMeshes": 0,
+            "shadowOn": 1,
+            "shadowOnly": 0,
+            "surfaces": 1
+          },
+          "LuminaireSystem": {
+            "meshes": 22,
+            "multiMeshes": 0,
+            "shadowOn": 16,
+            "shadowOnly": 0,
+            "surfaces": 22
+          },
+          "ShoreForaging": {
+            "meshes": 24,
+            "multiMeshes": 0,
+            "shadowOn": 12,
+            "shadowOnly": 0,
+            "surfaces": 24
+          },
+          "WL/@Node3D@921": {
+            "meshes": 4,
+            "multiMeshes": 0,
+            "shadowOn": 4,
+            "shadowOnly": 0,
+            "surfaces": 4
+          },
+          "WL/CoastalTown": {
+            "meshes": 193,
+            "multiMeshes": 1,
+            "shadowOn": 139,
+            "shadowOnly": 26,
+            "surfaces": 397
+          },
+          "WL/G24CoastLife": {
+            "meshes": 80,
+            "multiMeshes": 0,
+            "shadowOn": 20,
+            "shadowOnly": 0,
+            "surfaces": 120
+          },
+          "WL/G25SeaLife": {
+            "meshes": 28,
+            "multiMeshes": 1,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 28
+          },
+          "WL/G26ReefHabitat": {
+            "meshes": 36,
+            "multiMeshes": 5,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 36
+          },
+          "WL/G34BMarineEcology": {
+            "meshes": 3,
+            "multiMeshes": 0,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 3
+          },
+          "WL/SeaArtA02": {
+            "meshes": 15,
+            "multiMeshes": 12,
+            "shadowOn": 19,
+            "shadowOnly": 0,
+            "surfaces": 15
+          },
+          "WL/SeaArtA03": {
+            "meshes": 0,
+            "multiMeshes": 1,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 0
+          },
+          "WL/cafe_wharf": {
+            "meshes": 125,
+            "multiMeshes": 0,
+            "shadowOn": 64,
+            "shadowOnly": 0,
+            "surfaces": 125
+          },
+          "WL/cottage_a87_phase1": {
+            "meshes": 988,
+            "multiMeshes": 64,
+            "shadowOn": 481,
+            "shadowOnly": 0,
+            "surfaces": 1035
+          },
+          "WL/grocery_harbor": {
+            "meshes": 311,
+            "multiMeshes": 0,
+            "shadowOn": 245,
+            "shadowOnly": 0,
+            "surfaces": 311
+          }
+        }
+      },
+      {
+        "dc": 239,
+        "energyFarTownCull": false,
+        "energyOptEnabled": true,
+        "energySubmergedCull": false,
+        "eye": [
+          30.5,
+          0.35,
+          0.8
+        ],
+        "g20AboveWaterFar": false,
+        "g20ActiveTiles": 306,
+        "g20CoastalTiles": 25,
+        "g20OpenSeaTiles": 281,
+        "g20OutcropShadows": true,
+        "g20VisibleTiles": 306,
+        "label": "PoseB_Leg2_NE_OpenSea",
+        "look": [
+          0.745,
+          -0.008,
+          -0.668
+        ],
+        "objs": 253,
+        "rCpuMs": 0.677,
+        "rGpuMs": 0.0,
+        "reefCastingShadows": false,
+        "reefEcologyVisible": true,
+        "reefTerrainVisible": true,
+        "sdfgiCascades": 3,
+        "sdfgiEnabled": true,
+        "spaceBudget": {
+          "active": true,
+          "areaCount": 8,
+          "visibleAreas": 8
+        },
+        "ssaoEnabled": true,
+        "ssilEnabled": false,
+        "tris": 754641,
+        "useOcclusionCulling": true,
+        "visibleLights": [
+          {
+            "dirShadowMaxDist": 62.0,
+            "dirShadowMode": 2,
+            "distM": 27.7,
+            "energy": 2.034,
+            "fadeEnabled": false,
+            "fadeShadow": 50.0,
+            "path": "/root/Main/LightingEnvironment/WorldSun",
+            "shadow": true,
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "visibleLightsCount": 1,
+        "visibleSubsystems": {
+          "@Node3D@65": {
+            "meshes": 27,
+            "multiMeshes": 0,
+            "shadowOn": 27,
+            "shadowOnly": 0,
+            "surfaces": 27
+          },
+          "CatCompanion_town": {
+            "meshes": 1,
+            "multiMeshes": 0,
+            "shadowOn": 1,
+            "shadowOnly": 0,
+            "surfaces": 1
+          },
+          "LuminaireSystem": {
+            "meshes": 22,
+            "multiMeshes": 0,
+            "shadowOn": 16,
+            "shadowOnly": 0,
+            "surfaces": 22
+          },
+          "ShoreForaging": {
+            "meshes": 24,
+            "multiMeshes": 0,
+            "shadowOn": 12,
+            "shadowOnly": 0,
+            "surfaces": 24
+          },
+          "WL/@Node3D@921": {
+            "meshes": 4,
+            "multiMeshes": 0,
+            "shadowOn": 4,
+            "shadowOnly": 0,
+            "surfaces": 4
+          },
+          "WL/CoastalTown": {
+            "meshes": 193,
+            "multiMeshes": 1,
+            "shadowOn": 139,
+            "shadowOnly": 26,
+            "surfaces": 397
+          },
+          "WL/G24CoastLife": {
+            "meshes": 80,
+            "multiMeshes": 0,
+            "shadowOn": 20,
+            "shadowOnly": 0,
+            "surfaces": 120
+          },
+          "WL/G25SeaLife": {
+            "meshes": 28,
+            "multiMeshes": 1,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 28
+          },
+          "WL/G26ReefHabitat": {
+            "meshes": 36,
+            "multiMeshes": 5,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 36
+          },
+          "WL/G34BMarineEcology": {
+            "meshes": 5,
+            "multiMeshes": 0,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 5
+          },
+          "WL/SeaArtA02": {
+            "meshes": 15,
+            "multiMeshes": 12,
+            "shadowOn": 19,
+            "shadowOnly": 0,
+            "surfaces": 15
+          },
+          "WL/SeaArtA03": {
+            "meshes": 0,
+            "multiMeshes": 1,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 0
+          },
+          "WL/cafe_wharf": {
+            "meshes": 125,
+            "multiMeshes": 0,
+            "shadowOn": 64,
+            "shadowOnly": 0,
+            "surfaces": 125
+          },
+          "WL/cottage_a87_phase1": {
+            "meshes": 1036,
+            "multiMeshes": 72,
+            "shadowOn": 525,
+            "shadowOnly": 0,
+            "surfaces": 1083
+          },
+          "WL/grocery_harbor": {
+            "meshes": 311,
+            "multiMeshes": 0,
+            "shadowOn": 245,
+            "shadowOnly": 0,
+            "surfaces": 311
+          }
+        }
+      },
+      {
+        "dc": 371,
+        "energyFarTownCull": false,
+        "energyOptEnabled": true,
+        "energySubmergedCull": false,
+        "eye": [
+          30.5,
+          0.35,
+          4.0
+        ],
+        "g20AboveWaterFar": false,
+        "g20ActiveTiles": 306,
+        "g20CoastalTiles": 25,
+        "g20OpenSeaTiles": 281,
+        "g20OutcropShadows": true,
+        "g20VisibleTiles": 306,
+        "label": "PoseC_Leg3_SW_Fast",
+        "look": [
+          -0.569,
+          -0.005,
+          0.822
+        ],
+        "objs": 417,
+        "rCpuMs": 0.685,
+        "rGpuMs": 0.0,
+        "reefCastingShadows": false,
+        "reefEcologyVisible": true,
+        "reefTerrainVisible": true,
+        "sdfgiCascades": 3,
+        "sdfgiEnabled": true,
+        "spaceBudget": {
+          "active": true,
+          "areaCount": 8,
+          "visibleAreas": 8
+        },
+        "ssaoEnabled": true,
+        "ssilEnabled": false,
+        "tris": 976360,
+        "useOcclusionCulling": true,
+        "visibleLights": [
+          {
+            "dirShadowMaxDist": 62.0,
+            "dirShadowMode": 2,
+            "distM": 26.1,
+            "energy": 2.034,
+            "fadeEnabled": false,
+            "fadeShadow": 50.0,
+            "path": "/root/Main/LightingEnvironment/WorldSun",
+            "shadow": true,
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "visibleLightsCount": 1,
+        "visibleSubsystems": {
+          "@Node3D@65": {
+            "meshes": 27,
+            "multiMeshes": 0,
+            "shadowOn": 27,
+            "shadowOnly": 0,
+            "surfaces": 27
+          },
+          "CatCompanion_town": {
+            "meshes": 1,
+            "multiMeshes": 0,
+            "shadowOn": 1,
+            "shadowOnly": 0,
+            "surfaces": 1
+          },
+          "LuminaireSystem": {
+            "meshes": 22,
+            "multiMeshes": 0,
+            "shadowOn": 16,
+            "shadowOnly": 0,
+            "surfaces": 22
+          },
+          "ShoreForaging": {
+            "meshes": 24,
+            "multiMeshes": 0,
+            "shadowOn": 12,
+            "shadowOnly": 0,
+            "surfaces": 24
+          },
+          "WL/@Node3D@921": {
+            "meshes": 4,
+            "multiMeshes": 0,
+            "shadowOn": 4,
+            "shadowOnly": 0,
+            "surfaces": 4
+          },
+          "WL/CoastalTown": {
+            "meshes": 193,
+            "multiMeshes": 1,
+            "shadowOn": 139,
+            "shadowOnly": 26,
+            "surfaces": 397
+          },
+          "WL/G24CoastLife": {
+            "meshes": 80,
+            "multiMeshes": 0,
+            "shadowOn": 20,
+            "shadowOnly": 0,
+            "surfaces": 120
+          },
+          "WL/G25SeaLife": {
+            "meshes": 28,
+            "multiMeshes": 1,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 28
+          },
+          "WL/G26ReefHabitat": {
+            "meshes": 36,
+            "multiMeshes": 5,
+            "shadowOn": 26,
+            "shadowOnly": 0,
+            "surfaces": 36
+          },
+          "WL/G34BMarineEcology": {
+            "meshes": 5,
+            "multiMeshes": 0,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 5
+          },
+          "WL/SeaArtA02": {
+            "meshes": 15,
+            "multiMeshes": 12,
+            "shadowOn": 19,
+            "shadowOnly": 0,
+            "surfaces": 15
+          },
+          "WL/SeaArtA03": {
+            "meshes": 0,
+            "multiMeshes": 1,
+            "shadowOn": 0,
+            "shadowOnly": 0,
+            "surfaces": 0
+          },
+          "WL/cafe_wharf": {
+            "meshes": 125,
+            "multiMeshes": 0,
+            "shadowOn": 64,
+            "shadowOnly": 0,
+            "surfaces": 125
+          },
+          "WL/cottage_a87_phase1": {
+            "meshes": 1036,
+            "multiMeshes": 72,
+            "shadowOn": 525,
+            "shadowOnly": 0,
+            "surfaces": 1083
+          },
+          "WL/grocery_harbor": {
+            "meshes": 311,
+            "multiMeshes": 0,
+            "shadowOn": 245,
+            "shadowOnly": 0,
+            "surfaces": 311
+          }
+        }
+      }
+    ]
+  },
+  "ablationClass1_visBudget": {
+    "tag": "ab_vis_budget",
+    "ablationCase": "vis_budget",
+    "diagnosticOnly": true,
+    "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "perfGiDemotedMeshes": null,
+    "host": {
+      "samples": 14,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [
+        "AC_FULL"
+      ],
+      "pmsetThermWarnAny": false,
+      "godotRssMiBMax": 1135.7,
+      "godotCpuPctMean": 49.4,
+      "gamePid": 86178,
+      "gameExit": 0,
+      "loggerPid": 86180,
+      "loggerExit": 0,
+      "supervisorStop": null
+    },
+    "segments": [
+      {
+        "label": "C1_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 659,
+          "sumMs": 12441.887,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.342,
+          "p95FloorMs": 24.58,
+          "p95NearestRankMs": 24.639,
+          "p99Ms": 26.905,
+          "maxMs": 88.048,
+          "over23012Count": 53,
+          "over33333Count": 3,
+          "over50Count": 1,
+          "over100Count": 0
+        },
+        "gdProcMsMean": 0.021,
+        "gdProcMsMax": 0.085,
+        "drawWaitMsMax": 88.032,
+        "renderCpuMsMean": 0.973,
+        "renderCpuMsMax": 2.494,
+        "drawCallsMin": 211,
+        "drawCallsMean": 665.9,
+        "drawCallsMax": 2177,
+        "visibleTilesMid": 289,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 53,
+          "ms": 1150,
+          "leg": 2,
+          "wallMs": 88.048,
+          "gdProcMs": 0.016,
+          "drawWaitMs": 88.032,
+          "renderCpuMs": 1.712,
+          "dc": 2174,
+          "objs": 2672,
+          "yaw": -140.12,
+          "dyaw": -10.08,
+          "feet": null
+        }
+      },
+      {
+        "label": "T_vis_budget",
+        "testEnabled": true,
+        "frameStats": {
+          "n": 684,
+          "sumMs": 12369.789,
+          "fps": 55.296,
+          "meanMs": 18.084,
+          "p50Ms": 17.542,
+          "p95FloorMs": 23.262,
+          "p95NearestRankMs": 23.291,
+          "p99Ms": 25.044,
+          "maxMs": 100.16,
+          "over23012Count": 41,
+          "over33333Count": 1,
+          "over50Count": 1,
+          "over100Count": 1
+        },
+        "gdProcMsMean": 0.023,
+        "gdProcMsMax": 0.126,
+        "drawWaitMsMax": 100.142,
+        "renderCpuMsMean": 0.94,
+        "renderCpuMsMax": 1.78,
+        "drawCallsMin": 103,
+        "drawCallsMean": 531.6,
+        "drawCallsMax": 1723,
+        "visibleTilesMid": 20,
+        "activeTilesMid": 302,
+        "maxSpikeEvent": {
+          "frameIdx": 57,
+          "ms": 1148,
+          "leg": 2,
+          "wallMs": 100.16,
+          "gdProcMs": 0.018,
+          "drawWaitMs": 100.142,
+          "renderCpuMs": 1.474,
+          "dc": 1675,
+          "objs": 1910,
+          "yaw": -140.03,
+          "dyaw": -10.08,
+          "feet": null
+        }
+      },
+      {
+        "label": "C2_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 658,
+          "sumMs": 12422.965,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.303,
+          "p95FloorMs": 24.592,
+          "p95NearestRankMs": 24.612,
+          "p99Ms": 28.198,
+          "maxMs": 101.236,
+          "over23012Count": 61,
+          "over33333Count": 2,
+          "over50Count": 1,
+          "over100Count": 1
+        },
+        "gdProcMsMean": 0.022,
+        "gdProcMsMax": 0.092,
+        "drawWaitMsMax": 101.219,
+        "renderCpuMsMean": 0.975,
+        "renderCpuMsMax": 1.885,
+        "drawCallsMin": 211,
+        "drawCallsMean": 687.4,
+        "drawCallsMax": 2372,
+        "visibleTilesMid": 302,
+        "activeTilesMid": 302,
+        "maxSpikeEvent": {
+          "frameIdx": 53,
+          "ms": 1104,
+          "leg": 2,
+          "wallMs": 101.236,
+          "gdProcMs": 0.017,
+          "drawWaitMs": 101.219,
+          "renderCpuMs": 1.635,
+          "dc": 2186,
+          "objs": 2687,
+          "yaw": -139.98,
+          "dyaw": -10.08,
+          "feet": null
+        }
+      }
+    ],
+    "abaDelta": {
+      "bracketDriftMeanMs": 0.0,
+      "bracketDriftP95FloorMs": 0.012,
+      "driftWithin05Ms": true,
+      "meanDeltaVsBracketMs": -0.796,
+      "p95FloorDeltaVsBracketMs": -1.324,
+      "p95NrDeltaVsBracketMs": -1.334,
+      "meanDeltaVsC1Ms": -0.796,
+      "p95FloorDeltaVsC1Ms": -1.318,
+      "maxTurnDeltaPctVsBracket": 5.83
+    }
+  },
+  "ablationClass2_sdfgiOffDiag": {
+    "tag": "ab_sdfgi_off_diag",
+    "ablationCase": "sdfgi_off_diag",
+    "diagnosticOnly": true,
+    "productionSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "perfGiDemotedMeshes": null,
+    "host": {
+      "samples": 14,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [
+        "AC_FULL"
+      ],
+      "pmsetThermWarnAny": false,
+      "godotRssMiBMax": 1039.7,
+      "godotCpuPctMean": 43.8,
+      "gamePid": 86371,
+      "gameExit": 0,
+      "loggerPid": 86373,
+      "loggerExit": 0,
+      "supervisorStop": null
+    },
+    "segments": [
+      {
+        "label": "C1_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 659,
+          "sumMs": 12374.581,
+          "fps": 53.254,
+          "meanMs": 18.778,
+          "p50Ms": 18.435,
+          "p95FloorMs": 24.633,
+          "p95NearestRankMs": 24.694,
+          "p99Ms": 25.976,
+          "maxMs": 44.664,
+          "over23012Count": 55,
+          "over33333Count": 1,
+          "over50Count": 0,
+          "over100Count": 0
+        },
+        "gdProcMsMean": 0.024,
+        "gdProcMsMax": 0.415,
+        "drawWaitMsMax": 44.653,
+        "renderCpuMsMean": 0.971,
+        "renderCpuMsMax": 3.422,
+        "drawCallsMin": 209,
+        "drawCallsMean": 681.5,
+        "drawCallsMax": 2182,
+        "visibleTilesMid": 289,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 391,
+          "ms": 7663,
+          "leg": 4,
+          "wallMs": 44.664,
+          "gdProcMs": 0.011,
+          "drawWaitMs": 44.653,
+          "renderCpuMs": 1.161,
+          "dc": 377,
+          "objs": 441,
+          "yaw": -34.98,
+          "dyaw": 0.0,
+          "feet": [
+            33.48,
+            -0.31,
+            1.31
+          ]
+        }
+      },
+      {
+        "label": "T_sdfgi_off_diag",
+        "testEnabled": true,
+        "frameStats": {
+          "n": 711,
+          "sumMs": 12232.902,
+          "fps": 58.122,
+          "meanMs": 17.205,
+          "p50Ms": 16.965,
+          "p95FloorMs": 19.003,
+          "p95NearestRankMs": 19.009,
+          "p99Ms": 19.963,
+          "maxMs": 71.717,
+          "over23012Count": 3,
+          "over33333Count": 1,
+          "over50Count": 1,
+          "over100Count": 0
+        },
+        "gdProcMsMean": 0.023,
+        "gdProcMsMax": 0.108,
+        "drawWaitMsMax": 71.703,
+        "renderCpuMsMean": 0.949,
+        "renderCpuMsMax": 1.72,
+        "drawCallsMin": 208,
+        "drawCallsMean": 692.5,
+        "drawCallsMax": 2211,
+        "visibleTilesMid": 289,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 59,
+          "ms": 1063,
+          "leg": 2,
+          "wallMs": 71.717,
+          "gdProcMs": 0.014,
+          "drawWaitMs": 71.703,
+          "renderCpuMs": 1.604,
+          "dc": 2166,
+          "objs": 2667,
+          "yaw": -139.94,
+          "dyaw": -10.08,
+          "feet": [
+            19.11,
+            -0.5,
+            7.19
+          ]
+        }
+      },
+      {
+        "label": "C2_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 661,
+          "sumMs": 12419.509,
+          "fps": 53.223,
+          "meanMs": 18.789,
+          "p50Ms": 18.271,
+          "p95FloorMs": 24.366,
+          "p95NearestRankMs": 24.366,
+          "p99Ms": 26.337,
+          "maxMs": 94.589,
+          "over23012Count": 58,
+          "over33333Count": 1,
+          "over50Count": 1,
+          "over100Count": 0
+        },
+        "gdProcMsMean": 0.025,
+        "gdProcMsMax": 0.113,
+        "drawWaitMsMax": 94.569,
+        "renderCpuMsMean": 0.965,
+        "renderCpuMsMax": 1.746,
+        "drawCallsMin": 211,
+        "drawCallsMean": 681.8,
+        "drawCallsMax": 2174,
+        "visibleTilesMid": 289,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 53,
+          "ms": 1102,
+          "leg": 2,
+          "wallMs": 94.589,
+          "gdProcMs": 0.02,
+          "drawWaitMs": 94.569,
+          "renderCpuMs": 1.73,
+          "dc": 2167,
+          "objs": 2666,
+          "yaw": -139.96,
+          "dyaw": -10.08,
+          "feet": [
+            19.01,
+            -0.57,
+            7.14
+          ]
+        }
+      }
+    ],
+    "abaDelta": {
+      "bracketDriftMeanMs": 0.011,
+      "bracketDriftP95FloorMs": 0.267,
+      "driftWithin05Ms": true,
+      "meanDeltaVsBracketMs": -1.579,
+      "p95FloorDeltaVsBracketMs": -5.496,
+      "p95NrDeltaVsBracketMs": -5.521,
+      "meanDeltaVsC1Ms": -1.573,
+      "p95FloorDeltaVsC1Ms": -5.63,
+      "maxTurnDeltaPctVsBracket": 3.0
+    }
+  },
+  "candidateShortABA": {
+    "tag": "candidate_aba",
+    "ablationCase": "candidate_aba",
+    "diagnosticOnly": true,
+    "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+    "perfGiDemotedMeshes": 251,
+    "host": {
+      "samples": 14,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [
+        "AC_FULL"
+      ],
+      "pmsetThermWarnAny": false,
+      "godotRssMiBMax": 968.7,
+      "godotCpuPctMean": 47.2,
+      "gamePid": 86856,
+      "gameExit": 0,
+      "loggerPid": 86858,
+      "loggerExit": 0,
+      "supervisorStop": null
+    },
+    "segments": [
+      {
+        "label": "C1_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 659,
+          "sumMs": 12409.582,
+          "fps": 53.104,
+          "meanMs": 18.831,
+          "p50Ms": 18.43,
+          "p95FloorMs": 24.62,
+          "p95NearestRankMs": 24.636,
+          "p99Ms": 28.816,
+          "maxMs": 102.188,
+          "over23012Count": 53,
+          "over33333Count": 2,
+          "over50Count": 1,
+          "over100Count": 1
+        },
+        "gdProcMsMean": 0.025,
+        "gdProcMsMax": 0.094,
+        "drawWaitMsMax": 102.172,
+        "renderCpuMsMean": 0.989,
+        "renderCpuMsMax": 3.463,
+        "drawCallsMin": 211,
+        "drawCallsMean": 674.3,
+        "drawCallsMax": 2209,
+        "visibleTilesMid": 289,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 51,
+          "ms": 1129,
+          "leg": 2,
+          "wallMs": 102.188,
+          "gdProcMs": 0.016,
+          "drawWaitMs": 102.172,
+          "renderCpuMs": 1.604,
+          "dc": 2205,
+          "objs": 2708,
+          "yaw": -140.1,
+          "dyaw": -10.08,
+          "feet": [
+            18.93,
+            -0.44,
+            7.06
+          ]
+        }
+      },
+      {
+        "label": "T_candidate_aba",
+        "testEnabled": true,
+        "frameStats": {
+          "n": 670,
+          "sumMs": 12346.283,
+          "fps": 54.267,
+          "meanMs": 18.427,
+          "p50Ms": 17.801,
+          "p95FloorMs": 23.022,
+          "p95NearestRankMs": 23.117,
+          "p99Ms": 26.015,
+          "maxMs": 97.189,
+          "over23012Count": 35,
+          "over33333Count": 4,
+          "over50Count": 1,
+          "over100Count": 0
+        },
+        "gdProcMsMean": 0.029,
+        "gdProcMsMax": 0.174,
+        "drawWaitMsMax": 97.163,
+        "renderCpuMsMean": 1.024,
+        "renderCpuMsMax": 1.812,
+        "drawCallsMin": 103,
+        "drawCallsMean": 517.8,
+        "drawCallsMax": 1692,
+        "visibleTilesMid": 20,
+        "activeTilesMid": 289,
+        "maxSpikeEvent": {
+          "frameIdx": 57,
+          "ms": 1163,
+          "leg": 2,
+          "wallMs": 97.189,
+          "gdProcMs": 0.026,
+          "drawWaitMs": 97.163,
+          "renderCpuMs": 1.164,
+          "dc": 1649,
+          "objs": 1883,
+          "yaw": -140.06,
+          "dyaw": -10.08,
+          "feet": [
+            18.81,
+            -0.52,
+            7.04
+          ]
+        }
+      },
+      {
+        "label": "C2_baseline",
+        "testEnabled": false,
+        "frameStats": {
+          "n": 596,
+          "sumMs": 12284.974,
+          "fps": 48.515,
+          "meanMs": 20.612,
+          "p50Ms": 19.799,
+          "p95FloorMs": 27.309,
+          "p95NearestRankMs": 27.373,
+          "p99Ms": 30.91,
+          "maxMs": 103.441,
+          "over23012Count": 110,
+          "over33333Count": 2,
+          "over50Count": 1,
+          "over100Count": 1
+        },
+        "gdProcMsMean": 0.028,
+        "gdProcMsMax": 0.111,
+        "drawWaitMsMax": 103.409,
+        "renderCpuMsMean": 1.026,
+        "renderCpuMsMax": 1.921,
+        "drawCallsMin": 208,
+        "drawCallsMean": 677.2,
+        "drawCallsMax": 2387,
+        "visibleTilesMid": 296,
+        "activeTilesMid": 296,
+        "maxSpikeEvent": {
+          "frameIdx": 51,
+          "ms": 1171,
+          "leg": 2,
+          "wallMs": 103.441,
+          "gdProcMs": 0.032,
+          "drawWaitMs": 103.409,
+          "renderCpuMs": 1.921,
+          "dc": 2201,
+          "objs": 2704,
+          "yaw": -140.09,
+          "dyaw": -10.08,
+          "feet": [
+            18.87,
+            -0.51,
+            7.05
+          ]
+        }
+      }
+    ],
+    "abaDelta": {
+      "bracketDriftMeanMs": 1.781,
+      "bracketDriftP95FloorMs": 2.689,
+      "driftWithin05Ms": false,
+      "meanDeltaVsBracketMs": -1.294,
+      "p95FloorDeltaVsBracketMs": -2.943,
+      "p95NrDeltaVsBracketMs": -2.887,
+      "meanDeltaVsC1Ms": -0.404,
+      "p95FloorDeltaVsC1Ms": -1.598,
+      "maxTurnDeltaPctVsBracket": -5.47
+    }
+  },
+  "candidateShortABADriftNote": "Same-process candidate_aba had bracket drift 1.781 ms mean / 2.689 ms P95 (>0.5 ms -> PARTIAL) because runtime gi_mode mutation on 264 meshes dirtied Godot's SDFGI voxelizer queue during C2. Class 1 vis_budget alone had 0.000 ms mean / 0.012 ms P95 drift with -1.324 ms P95 gain, and independent-process formal surface_on vs surface_off (startup-only gi_mode, zero runtime toggle) confirmed -1.369 ms P95 floor / -1.386 ms P95 NR and +1.898 FPS.",
+  "rootCauseTable": [
+    {
+      "id": "RC-01",
+      "symptom": "Sustained surface P95 +1.44 ms over 23.012 ms gate across all 4 headings, including NE open sea (DC 211-480) with periodic +5-8 ms bumps every ~0.56 m",
+      "callChain": "lighting_env.gd(sdfgi_min_cell_size=0.14, 3 cascades) + asset_library.gd::_configure_cottage_subtree(251 non-structural props GI_MODE_STATIC) + world_loader.gd::_mount_outdoors_a8(1585 grass/foliage scatter GI_MODE_STATIC)",
+      "timeCorrelatedEvidence": "P0 Leg 6/7 inter-spike travel distance clusters at ~0.56 m (4*0.14 m Cascade 0 scroll stride); static GLB audit found 858k of 1.08M cottage triangles are indoor decorative props/rugs/botanicals marked GI_MODE_STATIC.",
+      "singleVariableDisproof": "Ablation Class 2 (sdfgi_off_diag, DIAGNOSTIC_ONLY, 0.011 ms drift) dropped surface P95 by -5.497 ms (24.500 -> 19.003 ms) and eliminated periodic open-sea bumps.",
+      "confidence": "CONFIRMED",
+      "fixableScope": "PARTIAL_L2_AND_L3 (L2 demotes non-structural props & OutdoorsA8 scatter to GI_MODE_DYNAMIC without disabling SDFGI; remaining SDFGI cascade scroll overhead requires L3 GI/streaming architecture)",
+      "risk": "Low in L2 (keeps architectural walls/floors/ceilings/cabinets/shutters/terrain GI_MODE_STATIC; verified indoor/outdoor visual equivalence)."
+    },
+    {
+      "id": "RC-02",
+      "symptom": "Unnecessary draw calls & shadow-caster submission on offshore surface swim (500+ occluded far-town DCs looking NW; 281 optically extinct deep seabed tiles + above-water G20 outcrop shadows into 4-split CSM)",
+      "callChain": "world_loader.gd::update_energy_visibility (_energy_far_town_cull=false offshore) + reef_water.gd::update_view (in_water=true at y < wl+0.65) -> coast_world_stream.gd::update_runtime_budget (_above_water_far=false, _daylight_outcrop_shadows=true)",
+      "timeCorrelatedEvidence": "P0 scene audit at PoseA/B/C showed grocery_harbor (311 meshes, 245 shadowOn at z=-219.9 m) & cafe_wharf (125 meshes, 64 shadowOn at z=-224.3 m) fully visible 230 m behind headland, plus 306/306 G20 tiles visible with outcrop shadows ON despite reefCastingShadows=False.",
+      "singleVariableDisproof": "Ablation Class 1 (vis_budget, 0.000 ms mean / 0.012 ms P95 drift) reduced mean -0.796 ms (18.880 -> 18.084 ms) and P95 -1.324 ms (24.586 -> 23.262 ms) with pixel-identical land/cottage/lighthouse/shore/shallow-seabed PoseA render.",
+      "confidence": "CONFIRMED",
+      "fixableScope": "L2 (implemented via --no-perf-render-01-vis with physical hysteresis)",
+      "risk": "Low (hysteresis prevents boundary flicker; all 306 tiles & shadows restore immediately on dive; verified in shore-loop & reef runs)."
+    },
+    {
+      "id": "RC-03",
+      "symptom": "RENDER-TURN-SPIKE-01: Reproducible 80-146 ms single-frame stall at Leg 5 / 9 / 13 NW turn (yaw ≈ -135 deg to -140 deg, feet ≈ [19.0, -0.4, 7.2]) on every lap",
+      "callChain": "RenderingServer::draw() / Metal Forward+ command submission / GPU wait (exact GDScript _process() = 0.01-0.03 ms, physics = 0.46-0.77 ms, rCpu = 1.16-2.08 ms, chunk loads/releases = 0, interior mounts = 0)",
+      "timeCorrelatedEvidence": "Reproduced across P0 (80.7 / 117.2 / 46.0 ms), Class 1 (88.0 / 100.2 / 101.2 ms), Class 2 (71.7 / 94.6 ms), Formal surface_on (135.4 / 145.6 / 115.9 ms), surface_off (119.3 ms), surface_oa_off (130.0 ms). Adjacent frame at identical yaw drops back to 19-24 ms.",
+      "singleVariableDisproof": "Disproved as GDScript (0.02 ms), physics (0.5 ms), chunk streaming (0 mounts), interior mount (0), OA01 shader (still 130.0 ms in OA01 OFF), far-town culling (still 100.2-145.6 ms), or SDFGI alone (still 71.7 ms with SDFGI OFF). Metal GPU timer unavailable (UNKNOWN).",
+      "confidence": "SUSPECTED_ENGINE_GPU_OR_OCCLUSION_STALL",
+      "fixableScope": "SCOPE_EXPANSION_REQUIRED (L3: isolate SpaceBudget Embree occlusion culling, cottage_a87_phase1 1.08M-tri un-LOD'd interior, WorldSun 4-split CSM frustum sweep, and Metal Instruments GPU trace)",
+      "risk": "Blocking P1 for this stage; ENGINEERING_GATE remains HOLD."
+    }
+  ]
+}

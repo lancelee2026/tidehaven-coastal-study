@@ -1,0 +1,1294 @@
+{
+  "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "hardwareAndDisplaySpec": {
+    "device": "Apple M4 (Apple9) Metal 4.0 Forward+",
+    "engine": "Godot 4.7.2-stable",
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "qualityTier": "medium",
+    "scalingMode": "FSR2 0.77",
+    "internalRenderResolution": [
+      1478,
+      832
+    ],
+    "vsync": 1,
+    "capFps": 60,
+    "powerSource": "AC_FULL",
+    "thermalEntryRequirement": "nominal"
+  },
+  "absoluteThresholds": {
+    "minFps": 45.0,
+    "maxP95Ms": 23.012,
+    "maxTurnSpikeMs": 100.0
+  },
+  "historicalR02BaselineRef": {
+    "sourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "surfaceOn": {
+      "fps": 53.058,
+      "p95Ms": 24.455,
+      "maxMs": 139.758
+    },
+    "surfaceOff": {
+      "fps": 55.55,
+      "p95Ms": 23.375,
+      "maxMs": 129.105
+    },
+    "reefOn": {
+      "fps": 59.837,
+      "p95Ms": 19.913
+    }
+  },
+  "formalComparisons": {
+    "surfaceOnVsOffDelta": {
+      "fpsDelta": 1.898,
+      "meanMsDelta": -0.646,
+      "p50MsDelta": -0.757,
+      "p95FloorMsDelta": -1.369,
+      "p95NrMsDelta": -1.386,
+      "over23012CountDelta": -87
+    },
+    "surfaceOnVsHistoricalR02OnDelta": {
+      "fpsDelta": 2.129,
+      "p95FloorMsDelta": -1.418
+    },
+    "surfaceOaOffVsHistoricalR02OffDelta": {
+      "fpsDelta": 2.277,
+      "p95FloorMsDelta": -1.238
+    }
+  },
+  "runs": {
+    "surface_on": {
+      "tag": "surface_on",
+      "valid": true,
+      "note": "Formal 45s surface PERF ON + OA01 ON + post-window protection",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": true,
+      "perfRender01Gi": true,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 45.772,
+      "frameStats": {
+        "n": 2526,
+        "sumMs": 45771.738,
+        "fps": 55.187,
+        "meanMs": 18.12,
+        "p50Ms": 17.603,
+        "p95FloorMs": 23.037,
+        "p95NearestRankMs": 23.037,
+        "p99Ms": 25.881,
+        "maxMs": 145.638,
+        "over23012Count": 128,
+        "over33333Count": 8,
+        "over50Count": 6,
+        "over100Count": 3
+      },
+      "cpuRenderMs": {
+        "max": 7.991,
+        "mean": 1.002,
+        "n": 2527,
+        "p50": 0.964,
+        "p95": 1.447,
+        "p99": 1.658
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 105,
+        "drawCallsMean": 495.9,
+        "drawCallsMax": 1766,
+        "trianglesMean": 943065,
+        "trianglesMax": 1844358,
+        "vramMiBMax": 2959.4,
+        "nodeCountMax": 4134,
+        "resourceCountMax": 2261
+      },
+      "checks": {
+        "entryCamera": true,
+        "fftPauseResume": true,
+        "focus": true,
+        "nativeSurface": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "shoreLoopPassed": true,
+        "v08BoatLifecycle": true,
+        "validSurface": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 22,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 1045.3,
+        "godotCpuPctMean": 49.5,
+        "gamePid": 87095,
+        "gameExit": 0,
+        "loggerPid": 87097,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [
+        {
+          "frameIdx": 493,
+          "wallMs": 51.415,
+          "routeFrameEnd": 493,
+          "ms": 8806,
+          "leg": 4,
+          "yaw": -75.01,
+          "dyaw": -18.42,
+          "feet": [
+            27.884,
+            -0.257,
+            8.982
+          ],
+          "drawCalls": 904,
+          "triangles": 1169756,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 494,
+          "wallMs": 37.641,
+          "routeFrameEnd": 494,
+          "ms": 8844,
+          "leg": 4,
+          "yaw": -75.01,
+          "dyaw": 0.0,
+          "feet": [
+            27.741,
+            -0.267,
+            9.066
+          ],
+          "drawCalls": 1256,
+          "triangles": 1364085,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 502,
+          "wallMs": 63.908,
+          "routeFrameEnd": 502,
+          "ms": 9028,
+          "leg": 4,
+          "yaw": -93.47,
+          "dyaw": -18.46,
+          "feet": [
+            27.15,
+            -0.3,
+            9.233
+          ],
+          "drawCalls": 1337,
+          "triangles": 1399486,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 628,
+          "wallMs": 135.383,
+          "routeFrameEnd": 628,
+          "ms": 11471,
+          "leg": 5,
+          "yaw": -135.61,
+          "dyaw": -20.17,
+          "feet": [
+            18.953,
+            -0.57,
+            7.17
+          ],
+          "drawCalls": 1766,
+          "triangles": 1806340,
+          "activeTiles": 304,
+          "visibleTiles": 304,
+          "aboveFar": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 987,
+          "wallMs": 40.964,
+          "routeFrameEnd": 987,
+          "ms": 18080,
+          "leg": 7,
+          "yaw": -34.23,
+          "dyaw": 0.0,
+          "feet": [
+            33.473,
+            -0.417,
+            1.081
+          ],
+          "drawCalls": 278,
+          "triangles": 797747,
+          "activeTiles": 304,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1152,
+          "wallMs": 81.975,
+          "routeFrameEnd": 1152,
+          "ms": 20888,
+          "leg": 8,
+          "yaw": -75.11,
+          "dyaw": -8.45,
+          "feet": [
+            27.739,
+            -0.404,
+            9.105
+          ],
+          "drawCalls": 875,
+          "triangles": 1151797,
+          "activeTiles": 304,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1286,
+          "wallMs": 145.638,
+          "routeFrameEnd": 1286,
+          "ms": 23506,
+          "leg": 9,
+          "yaw": -136.21,
+          "dyaw": -30.26,
+          "feet": [
+            18.936,
+            -0.256,
+            7.17
+          ],
+          "drawCalls": 1709,
+          "triangles": 1633650,
+          "activeTiles": 306,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1940,
+          "wallMs": 115.914,
+          "routeFrameEnd": 1940,
+          "ms": 35391,
+          "leg": 13,
+          "yaw": -134.76,
+          "dyaw": -20.17,
+          "feet": [
+            19.017,
+            -0.491,
+            7.208
+          ],
+          "drawCalls": 1628,
+          "triangles": 1627484,
+          "activeTiles": 306,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        }
+      ],
+      "beforeState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sit",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    },
+    "surface_off": {
+      "tag": "surface_off",
+      "valid": true,
+      "note": "Formal 45s surface PERF OFF + OA01 ON valid control",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": false,
+      "perfRender01Gi": false,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 45.694,
+      "frameStats": {
+        "n": 2435,
+        "sumMs": 45694.209,
+        "fps": 53.289,
+        "meanMs": 18.766,
+        "p50Ms": 18.36,
+        "p95FloorMs": 24.406,
+        "p95NearestRankMs": 24.423,
+        "p99Ms": 26.227,
+        "maxMs": 119.277,
+        "over23012Count": 215,
+        "over33333Count": 7,
+        "over50Count": 2,
+        "over100Count": 1
+      },
+      "cpuRenderMs": {
+        "max": 5.881,
+        "mean": 0.963,
+        "n": 2436,
+        "p50": 0.875,
+        "p95": 1.432,
+        "p99": 1.625
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 207,
+        "drawCallsMean": 635.2,
+        "drawCallsMax": 2192,
+        "trianglesMean": 1223712,
+        "trianglesMax": 2019020,
+        "vramMiBMax": 2925.6,
+        "nodeCountMax": 4045,
+        "resourceCountMax": 2261
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 14,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 985.4,
+        "godotCpuPctMean": 49.2,
+        "gamePid": 87379,
+        "gameExit": 0,
+        "loggerPid": 87381,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [
+        {
+          "frameIdx": 471,
+          "wallMs": 36.581,
+          "routeFrameEnd": 471,
+          "ms": 8756,
+          "leg": 4,
+          "yaw": -75.25,
+          "dyaw": -38.73,
+          "feet": [
+            27.896,
+            -0.228,
+            8.974
+          ],
+          "drawCalls": 996,
+          "triangles": 1361781,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 480,
+          "wallMs": 34.162,
+          "routeFrameEnd": 480,
+          "ms": 8943,
+          "leg": 4,
+          "yaw": -93.17,
+          "dyaw": -17.92,
+          "feet": [
+            27.438,
+            -0.258,
+            9.16
+          ],
+          "drawCalls": 1439,
+          "triangles": 1646094,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 606,
+          "wallMs": 119.277,
+          "routeFrameEnd": 606,
+          "ms": 11460,
+          "leg": 5,
+          "yaw": -134.85,
+          "dyaw": -30.25,
+          "feet": [
+            18.944,
+            -0.539,
+            7.175
+          ],
+          "drawCalls": 2119,
+          "triangles": 2019020,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 1244,
+          "wallMs": 91.462,
+          "routeFrameEnd": 1244,
+          "ms": 23453,
+          "leg": 9,
+          "yaw": -134.68,
+          "dyaw": -10.08,
+          "feet": [
+            19.03,
+            -0.257,
+            7.231
+          ],
+          "drawCalls": 2188,
+          "triangles": 2018612,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 2213,
+          "wallMs": 41.305,
+          "routeFrameEnd": 2213,
+          "ms": 41821,
+          "leg": 15,
+          "yaw": -34.52,
+          "dyaw": 0.0,
+          "feet": [
+            33.509,
+            -0.45,
+            1.114
+          ],
+          "drawCalls": 384,
+          "triangles": 1130370,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 2339,
+          "wallMs": 38.07,
+          "routeFrameEnd": 2339,
+          "ms": 43962,
+          "leg": 15,
+          "yaw": -35.6,
+          "dyaw": 0.0,
+          "feet": [
+            29.005,
+            -0.418,
+            7.566
+          ],
+          "drawCalls": 301,
+          "triangles": 845779,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 2369,
+          "wallMs": 40.639,
+          "routeFrameEnd": 2369,
+          "ms": 44477,
+          "leg": 16,
+          "yaw": -75.08,
+          "dyaw": -28.43,
+          "feet": [
+            27.902,
+            -0.299,
+            8.96
+          ],
+          "drawCalls": 955,
+          "triangles": 1363269,
+          "activeTiles": 289,
+          "visibleTiles": 289,
+          "aboveFar": false,
+          "offshoreTownCull": false
+        }
+      ],
+      "beforeState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sit",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    },
+    "surface_oa_off": {
+      "tag": "surface_oa_off",
+      "valid": true,
+      "note": "Formal 45s surface PERF ON + OA01 OFF public historical path",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": true,
+      "perfRender01Gi": true,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": false,
+      "shaderResourcePath": "res://shaders/coastal_ocean.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 0.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 45.774,
+      "frameStats": {
+        "n": 2647,
+        "sumMs": 45774.33,
+        "fps": 57.827,
+        "meanMs": 17.293,
+        "p50Ms": 16.75,
+        "p95FloorMs": 22.137,
+        "p95NearestRankMs": 22.139,
+        "p99Ms": 24.322,
+        "maxMs": 129.96,
+        "over23012Count": 65,
+        "over33333Count": 7,
+        "over50Count": 4,
+        "over100Count": 2
+      },
+      "cpuRenderMs": {
+        "max": 5.291,
+        "mean": 0.951,
+        "n": 2648,
+        "p50": 0.855,
+        "p95": 1.449,
+        "p99": 1.633
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 103,
+        "drawCallsMean": 501.8,
+        "drawCallsMax": 1674,
+        "trianglesMean": 940309,
+        "trianglesMax": 1673931,
+        "vramMiBMax": 2927.5,
+        "nodeCountMax": 4127,
+        "resourceCountMax": 2261
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validSurface": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 14,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 946.0,
+        "godotCpuPctMean": 45.9,
+        "gamePid": 87562,
+        "gameExit": 0,
+        "loggerPid": 87564,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [
+        {
+          "frameIdx": 515,
+          "wallMs": 50.284,
+          "routeFrameEnd": 515,
+          "ms": 8748,
+          "leg": 4,
+          "yaw": -74.57,
+          "dyaw": -38.86,
+          "feet": [
+            27.792,
+            -0.208,
+            9.025
+          ],
+          "drawCalls": 1231,
+          "triangles": 1361349,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 523,
+          "wallMs": 37.683,
+          "routeFrameEnd": 523,
+          "ms": 8899,
+          "leg": 4,
+          "yaw": -93.13,
+          "dyaw": -18.57,
+          "feet": [
+            27.266,
+            -0.23,
+            9.198
+          ],
+          "drawCalls": 1334,
+          "triangles": 1351201,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 525,
+          "wallMs": 44.328,
+          "routeFrameEnd": 525,
+          "ms": 8959,
+          "leg": 4,
+          "yaw": -95.49,
+          "dyaw": -2.36,
+          "feet": [
+            27.096,
+            -0.236,
+            9.214
+          ],
+          "drawCalls": 1311,
+          "triangles": 1391507,
+          "activeTiles": 289,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 650,
+          "wallMs": 129.96,
+          "routeFrameEnd": 650,
+          "ms": 11342,
+          "leg": 5,
+          "yaw": -135.32,
+          "dyaw": -30.26,
+          "feet": [
+            19.006,
+            -0.48,
+            7.196
+          ],
+          "drawCalls": 1637,
+          "triangles": 1628136,
+          "activeTiles": 299,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1312,
+          "wallMs": 94.66,
+          "routeFrameEnd": 1312,
+          "ms": 22851,
+          "leg": 8,
+          "yaw": -104.52,
+          "dyaw": -0.04,
+          "feet": [
+            20.068,
+            -0.284,
+            7.607
+          ],
+          "drawCalls": 1502,
+          "triangles": 1440034,
+          "activeTiles": 299,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1324,
+          "wallMs": 100.221,
+          "routeFrameEnd": 1324,
+          "ms": 23166,
+          "leg": 9,
+          "yaw": -134.79,
+          "dyaw": -10.08,
+          "feet": [
+            19.07,
+            -0.274,
+            7.242
+          ],
+          "drawCalls": 1674,
+          "triangles": 1630104,
+          "activeTiles": 299,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 2010,
+          "wallMs": 37.6,
+          "routeFrameEnd": 2010,
+          "ms": 34930,
+          "leg": 13,
+          "yaw": -134.65,
+          "dyaw": -30.25,
+          "feet": [
+            19.328,
+            -0.498,
+            7.373
+          ],
+          "drawCalls": 1657,
+          "triangles": 1631926,
+          "activeTiles": 299,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": true
+        }
+      ],
+      "beforeState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sit",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    },
+    "reef_on": {
+      "tag": "reef_on",
+      "valid": true,
+      "note": "Formal 30s reef PERF ON + OA01 ON + post-window native gameplay & isolated F5/F9",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": true,
+      "perfRender01Gi": true,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 30.82,
+      "frameStats": {
+        "n": 1844,
+        "sumMs": 30819.639,
+        "fps": 59.832,
+        "meanMs": 16.713,
+        "p50Ms": 16.684,
+        "p95FloorMs": 19.786,
+        "p95NearestRankMs": 19.812,
+        "p99Ms": 21.545,
+        "maxMs": 44.444,
+        "over23012Count": 7,
+        "over33333Count": 4,
+        "over50Count": 0,
+        "over100Count": 0
+      },
+      "cpuRenderMs": {
+        "max": 3.982,
+        "mean": 0.692,
+        "n": 1845,
+        "p50": 0.681,
+        "p95": 0.871,
+        "p99": 0.978
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 74,
+        "drawCallsMean": 319.6,
+        "drawCallsMax": 514,
+        "trianglesMean": 856584,
+        "trianglesMax": 964324,
+        "vramMiBMax": 2926.0,
+        "nodeCountMax": 4130,
+        "resourceCountMax": 2265
+      },
+      "checks": {
+        "boatPreserved": true,
+        "entryCamera": true,
+        "focus": true,
+        "isolatedSaveSchema": true,
+        "nativeAbalone": true,
+        "nativeConch": true,
+        "nativeDive": true,
+        "nativeIsolatedF5F9": true,
+        "nativeJournal": true,
+        "nativeN": true,
+        "nativeY": true,
+        "nominalEntry": true,
+        "observedButterfly": true,
+        "recorded": true,
+        "reefReady": true,
+        "torch": true,
+        "validReef": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 17,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 881.8,
+        "godotCpuPctMean": 47.5,
+        "gamePid": 87736,
+        "gameExit": 0,
+        "loggerPid": 87738,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [
+        {
+          "frameIdx": 837,
+          "wallMs": 37.26,
+          "routeFrameEnd": 837,
+          "ms": 13996,
+          "leg": 0,
+          "yaw": -113.43,
+          "dyaw": -11.62,
+          "feet": [
+            43.828,
+            -1.519,
+            12.077
+          ],
+          "drawCalls": 461,
+          "triangles": 861899,
+          "activeTiles": 306,
+          "visibleTiles": 306,
+          "aboveFar": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 841,
+          "wallMs": 43.23,
+          "routeFrameEnd": 841,
+          "ms": 14085,
+          "leg": 0,
+          "yaw": -115.05,
+          "dyaw": -1.62,
+          "feet": [
+            43.826,
+            -1.519,
+            12.081
+          ],
+          "drawCalls": 467,
+          "triangles": 858502,
+          "activeTiles": 306,
+          "visibleTiles": 306,
+          "aboveFar": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 946,
+          "wallMs": 41.412,
+          "routeFrameEnd": 946,
+          "ms": 15851,
+          "leg": 0,
+          "yaw": -117.81,
+          "dyaw": -0.22,
+          "feet": [
+            39.585,
+            -1.472,
+            9.939
+          ],
+          "drawCalls": 384,
+          "triangles": 867256,
+          "activeTiles": 306,
+          "visibleTiles": 306,
+          "aboveFar": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1839,
+          "wallMs": 44.444,
+          "routeFrameEnd": 1839,
+          "ms": 30753,
+          "leg": 0,
+          "yaw": -113.42,
+          "dyaw": -1.22,
+          "feet": [
+            43.829,
+            -1.519,
+            12.076
+          ],
+          "drawCalls": 436,
+          "triangles": 875020,
+          "activeTiles": 306,
+          "visibleTiles": 306,
+          "aboveFar": false,
+          "offshoreTownCull": true
+        }
+      ],
+      "beforeState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sit",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "day",
+        "hearth": false,
+        "fixtures": true,
+        "visibleLightsCount": 1,
+        "activeShadowLightsCount": 1,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    },
+    "rain_night_on": {
+      "tag": "rain_night_on",
+      "valid": true,
+      "note": "Formal 30s rain-night PERF ON + OA01 ON cottage lamps/hearth/cat protection (valid retry)",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": true,
+      "perfRender01Gi": true,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 30.662,
+      "frameStats": {
+        "n": 1607,
+        "sumMs": 30661.657,
+        "fps": 52.411,
+        "meanMs": 19.08,
+        "p50Ms": 18.966,
+        "p95FloorMs": 20.473,
+        "p95NearestRankMs": 20.478,
+        "p99Ms": 21.098,
+        "maxMs": 24.025,
+        "over23012Count": 1,
+        "over33333Count": 0,
+        "over50Count": 0,
+        "over100Count": 0
+      },
+      "cpuRenderMs": {
+        "max": 2.921,
+        "mean": 1.573,
+        "n": 1608,
+        "p50": 1.721,
+        "p95": 2.098,
+        "p99": 2.269
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 470,
+        "drawCallsMean": 470.0,
+        "drawCallsMax": 470,
+        "trianglesMean": 1138803,
+        "trianglesMax": 1138803,
+        "vramMiBMax": 2941.9,
+        "nodeCountMax": 3736,
+        "resourceCountMax": 2261
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "rainNight": true,
+        "recorded": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 13,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 1102.3,
+        "godotCpuPctMean": 47.7,
+        "gamePid": 88211,
+        "gameExit": 0,
+        "loggerPid": 88213,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [],
+      "beforeState": {
+        "weather": "night",
+        "hearth": true,
+        "fixtures": true,
+        "visibleLightsCount": 11,
+        "activeShadowLightsCount": 5,
+        "catState": "lie_down",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "night",
+        "hearth": true,
+        "fixtures": true,
+        "visibleLightsCount": 11,
+        "activeShadowLightsCount": 5,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    },
+    "rain_night_on_invalid_neg": {
+      "tag": "rain_night_on_invalid_neg",
+      "valid": false,
+      "note": "Technical-invalid negative sample preserved: pause menu opened at ms=26404 (focus=False, exitCode=1)",
+      "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+      "perfRender01Vis": true,
+      "perfRender01Gi": true,
+      "perfGiDemotedMeshes": 251,
+      "oceanArt01Enabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+      "s2bWeight": 1.0,
+      "oaWeight": 1.0,
+      "outputResolution": [
+        1920,
+        1080
+      ],
+      "internalRenderResolution": [
+        1478,
+        832
+      ],
+      "vsync": 1,
+      "cap": 60,
+      "quality": "medium",
+      "windowSecs": 30.615,
+      "frameStats": {
+        "n": 1568,
+        "sumMs": 30614.999,
+        "fps": 51.217,
+        "meanMs": 19.525,
+        "p50Ms": 19.356,
+        "p95FloorMs": 21.055,
+        "p95NearestRankMs": 21.06,
+        "p99Ms": 24.015,
+        "maxMs": 63.13,
+        "over23012Count": 22,
+        "over33333Count": 3,
+        "over50Count": 1,
+        "over100Count": 0
+      },
+      "cpuRenderMs": {
+        "max": 4.947,
+        "mean": 1.304,
+        "n": 1569,
+        "p50": 1.184,
+        "p95": 2.032,
+        "p99": 2.306
+      },
+      "gpuTimerStatus": "NOT_AVAILABLE",
+      "gpuTimeNote": "Metal viewport GPU timer returns 0.0 / NOT_AVAILABLE in Godot 4.7.2 Forward+; treated strictly as UNKNOWN.",
+      "countersSummary": {
+        "drawCallsMin": 459,
+        "drawCallsMean": 474.6,
+        "drawCallsMax": 502,
+        "trianglesMean": 1137518,
+        "trianglesMax": 1158017,
+        "vramMiBMax": 2942.3,
+        "nodeCountMax": 3736,
+        "resourceCountMax": 2261
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": false,
+        "nominalEntry": true,
+        "rainNight": true,
+        "recorded": true
+      },
+      "manifestErrors": [],
+      "stop": "",
+      "host": {
+        "samples": 13,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 924.1,
+        "godotCpuPctMean": 45.5,
+        "gamePid": 87955,
+        "gameExit": 1,
+        "loggerPid": 87957,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "spikesOver33Ms": [
+        {
+          "frameIdx": 1351,
+          "wallMs": 63.13,
+          "routeFrameEnd": 1351,
+          "ms": 26404,
+          "leg": 0,
+          "yaw": 94.01,
+          "dyaw": 0.0,
+          "feet": [
+            -1.45,
+            2.68,
+            -2.097
+          ],
+          "drawCalls": 472,
+          "triangles": 1132686,
+          "activeTiles": 63,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 1530,
+          "wallMs": 47.5,
+          "routeFrameEnd": 1530,
+          "ms": 29902,
+          "leg": 0,
+          "yaw": 94.01,
+          "dyaw": 0.0,
+          "feet": [
+            -1.45,
+            2.68,
+            -2.097
+          ],
+          "drawCalls": 502,
+          "triangles": 1134022,
+          "activeTiles": 63,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": false
+        },
+        {
+          "frameIdx": 1538,
+          "wallMs": 45.972,
+          "routeFrameEnd": 1538,
+          "ms": 30083,
+          "leg": 0,
+          "yaw": 94.01,
+          "dyaw": 0.0,
+          "feet": [
+            -1.45,
+            2.68,
+            -2.097
+          ],
+          "drawCalls": 502,
+          "triangles": 1134022,
+          "activeTiles": 63,
+          "visibleTiles": 20,
+          "aboveFar": true,
+          "offshoreTownCull": false
+        }
+      ],
+      "beforeState": {
+        "weather": "night",
+        "hearth": true,
+        "fixtures": true,
+        "visibleLightsCount": 11,
+        "activeShadowLightsCount": 5,
+        "catState": "roam",
+        "sdfgiEnabled": true
+      },
+      "afterState": {
+        "weather": "night",
+        "hearth": true,
+        "fixtures": true,
+        "visibleLightsCount": 11,
+        "activeShadowLightsCount": 5,
+        "catState": "sleep",
+        "sdfgiEnabled": true
+      }
+    }
+  }
+}

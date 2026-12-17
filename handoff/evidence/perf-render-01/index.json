@@ -1,0 +1,123 @@
+{
+  "stage": "TE-PERF-RENDER-01",
+  "productionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorQaHead": "3c3c4929468c060b664d24d7cfb92d0fcce1a898",
+  "publicParentSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
+  "reusedHistoricalEvidence": [
+    "handoff/evidence/ocean-art-01-r02/performance.json",
+    "handoff/evidence/ocean-art-01-r02/turns.json",
+    "handoff/evidence/ocean-art-01-r02/short-attribution.json",
+    "handoff/evidence/ocean-art-01-r02-qa/report.md",
+    "handoff/evidence/ocean-art-01-r02-qa/cnc-attribution.json",
+    "handoff/evidence/ocean-art-01-r02-qa/gates.json",
+    "handoff/evidence/ocean-art-01-r02-qa/static-and-optical-audit.json"
+  ],
+  "files": [
+    {
+      "path": "attribution.json",
+      "bytes": 31932,
+      "sha256": "2d260d998e94084712ab717a2cc530523759995084cc2559eb7b3e284cd21430"
+    },
+    {
+      "path": "gates.json",
+      "bytes": 1532,
+      "sha256": "ad770be797feb5c42a26ea1377a1bf82d16ed740fabb0003098997ffce24530d"
+    },
+    {
+      "path": "media/indoor_cottage_day_off.jpg",
+      "bytes": 437668,
+      "sha256": "f00ded4df9c6dca5292e434a9c8db984f649d12befa05ed32fcc0dd814f49483"
+    },
+    {
+      "path": "media/indoor_cottage_day_on.jpg",
+      "bytes": 434092,
+      "sha256": "1602c4d0c529215a7ffc9b9a86bdf59e1f73c5596109837ca54b43d1071de11e"
+    },
+    {
+      "path": "media/rain_night_window_on.jpg",
+      "bytes": 320981,
+      "sha256": "8a11842e716c71fe459ce03d35137a32c1dc682b07e801801eba18457c2da0b8"
+    },
+    {
+      "path": "media/reef_underwater_on.jpg",
+      "bytes": 238230,
+      "sha256": "7efce23082a19a1d1d903f87042c4d5e4d0e22c3abdbcf188f6bf5fcf0399e6b"
+    },
+    {
+      "path": "media/surface_poseA_off.jpg",
+      "bytes": 426554,
+      "sha256": "aea06b583ab1f1b6e4318d843a4b5e309d15293b3a7d3718cca1ea8447612e9f"
+    },
+    {
+      "path": "media/surface_poseA_on.jpg",
+      "bytes": 422769,
+      "sha256": "1d32664787fcda7a87c562e6886f74fb119147482f3fe267dfe719406a6cfca8"
+    },
+    {
+      "path": "performance.json",
+      "bytes": 32705,
+      "sha256": "1a8d16e9c6f9ebb9b37dae6766f74c0059a99a2fa214dfb0342f360b92975c94"
+    },
+    {
+      "path": "protection.json",
+      "bytes": 8167,
+      "sha256": "3d3352730d7371f9871df16db55888db797a9bd40a68f978e57a6f1314f59f56"
+    },
+    {
+      "path": "raw/ab_sdfgi_off_diag.json.gz",
+      "bytes": 74968,
+      "sha256": "0695de550970a62090e756dee4327913b82bcd95bd9135e5e164638aa5a64a0f"
+    },
+    {
+      "path": "raw/ab_vis_budget.json.gz",
+      "bytes": 60438,
+      "sha256": "e2a0706bd0c649a350a15e34298b9b60538a7704d2372a16065fd8260ce9119c"
+    },
+    {
+      "path": "raw/candidate_aba.json.gz",
+      "bytes": 72434,
+      "sha256": "4f22dd7c7738868667a7f838e91c0b58320667f33a4ca3642df1d4ee61cb7eb5"
+    },
+    {
+      "path": "raw/formal_rain_night_on.json.gz",
+      "bytes": 19744,
+      "sha256": "fbc099e554564af83b8ce7c52a8ef59e912bc173be7fb5fd04c297ee321bed81"
+    },
+    {
+      "path": "raw/formal_rain_night_on_invalid_neg.json.gz",
+      "bytes": 19938,
+      "sha256": "104068aa6a2f5acdbea3db05ebc93a8e0293b7a52fd15cfdcba2fb1269b35004"
+    },
+    {
+      "path": "raw/formal_reef_on.json.gz",
+      "bytes": 37462,
+      "sha256": "3500d320541478782d0afeefaadb047b9c8150a4ea78095d87a87244de3a3561"
+    },
+    {
+      "path": "raw/formal_surface_oa_off.json.gz",
+      "bytes": 41796,
+      "sha256": "fa86d5d62b2b63bb705f452c814c2359d0e8ec4132fc78a66531dfcb4d31e475"
+    },
+    {
+      "path": "raw/formal_surface_off.json.gz",
+      "bytes": 40723,
+      "sha256": "3b29cadac92e235371d0973a7bdf6ace438e1591808e4d0a2ca792d3f6032c78"
+    },
+    {
+      "path": "raw/formal_surface_on.json.gz",
+      "bytes": 43018,
+      "sha256": "658248cd60d581d82cf656af5d73c764bbd5617bc2766691870d1c3960922949"
+    },
+    {
+      "path": "raw/p0_diag.json.gz",
+      "bytes": 85764,
+      "sha256": "2bf5f7397698489f1c4b861840c558206c30b5d4bf49e9aa267247bec4990ad4"
+    },
+    {
+      "path": "turn-events.json",
+      "bytes": 16799,
+      "sha256": "e015adfdfcfaaf3afda4da109e9149deb8fa6c24c17708e65b5e6c20de3fb301"
+    }
+  ]
+}

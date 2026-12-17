@@ -1,0 +1,764 @@
+{
+  "defectId": "RENDER-TURN-SPIKE-01",
+  "severity": "P1_STAGE_BLOCKER",
+  "historicalLink": {
+    "relatedId": "RENDER-JITTER-01",
+    "historicalSeverity": "P0",
+    "historicalStatus": "OPEN_INTERMITTENT",
+    "sameRootCauseClaimed": false,
+    "note": "RENDER-TURN-SPIKE-01 records the reproducible >100 ms Leg-5/9/13 turn-frame stall; it does NOT claim equivalence to or close/downgrade historical RENDER-JITTER-01 (adjacent-frame alternating-view symptom)."
+  },
+  "qaInputOscillationCheck": "VERIFIED_CLEAN (monotone -10.1 deg/physics-step turn across Leg-4->5 corner; zero alternating-frame input oscillation)",
+  "coldStartVsSteadyState": "STEADY_STATE_REPRODUCIBLE (occurs on Lap 1 Leg 5, Lap 2 Leg 9, and Lap 3 Leg 13 with 0 chunk loads and 0 interior mounts)",
+  "p0DiagSpikesOver33Ms": [
+    {
+      "frameIdx": 316,
+      "ms": 6127,
+      "leg": 3,
+      "wallMs": 61.111,
+      "physMs": 1.201,
+      "renderCpuMs": 1.186,
+      "dc": 382,
+      "tris": 1074797,
+      "objs": 481,
+      "yaw": -34.51,
+      "dyaw": 0.0,
+      "feet": [
+        33.47,
+        -0.38,
+        1.18
+      ],
+      "activeTiles": 289,
+      "visibleTiles": 289,
+      "loads": 289,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 442,
+      "ms": 8288,
+      "leg": 3,
+      "wallMs": 41.026,
+      "physMs": 1.243,
+      "renderCpuMs": 1.164,
+      "dc": 295,
+      "tris": 814531,
+      "objs": 330,
+      "yaw": -35.81,
+      "dyaw": -0.22,
+      "feet": [
+        28.99,
+        -0.19,
+        7.58
+      ],
+      "activeTiles": 289,
+      "visibleTiles": 289,
+      "loads": 289,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 471,
+      "ms": 8807,
+      "leg": 4,
+      "wallMs": 51.606,
+      "physMs": 1.067,
+      "renderCpuMs": 7.232,
+      "dc": 970,
+      "tris": 1340916,
+      "objs": 1128,
+      "yaw": -75.11,
+      "dyaw": -8.29,
+      "feet": [
+        27.89,
+        -0.26,
+        8.98
+      ],
+      "activeTiles": 289,
+      "visibleTiles": 289,
+      "loads": 289,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 472,
+      "ms": 8846,
+      "leg": 4,
+      "wallMs": 38.926,
+      "physMs": 1.067,
+      "renderCpuMs": 1.185,
+      "dc": 1349,
+      "tris": 1562201,
+      "objs": 1536,
+      "yaw": -75.11,
+      "dyaw": 0.0,
+      "feet": [
+        27.75,
+        -0.27,
+        9.06
+      ],
+      "activeTiles": 289,
+      "visibleTiles": 289,
+      "loads": 289,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 480,
+      "ms": 9032,
+      "leg": 4,
+      "wallMs": 60.776,
+      "physMs": 1.067,
+      "renderCpuMs": 1.037,
+      "dc": 1445,
+      "tris": 1651132,
+      "objs": 1685,
+      "yaw": -93.48,
+      "dyaw": 0.0,
+      "feet": [
+        27.27,
+        -0.3,
+        9.21
+      ],
+      "activeTiles": 289,
+      "visibleTiles": 289,
+      "loads": 289,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 604,
+      "ms": 11475,
+      "leg": 5,
+      "wallMs": 80.71,
+      "physMs": 0.765,
+      "renderCpuMs": 2.081,
+      "dc": 2147,
+      "tris": 2027670,
+      "objs": 2631,
+      "yaw": -135.36,
+      "dyaw": -10.08,
+      "feet": [
+        18.99,
+        -0.57,
+        7.23
+      ],
+      "activeTiles": 304,
+      "visibleTiles": 304,
+      "loads": 304,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 1236,
+      "ms": 23411,
+      "leg": 9,
+      "wallMs": 117.21,
+      "physMs": 0.528,
+      "renderCpuMs": 1.687,
+      "dc": 2189,
+      "tris": 2025462,
+      "objs": 2637,
+      "yaw": -134.84,
+      "dyaw": -10.08,
+      "feet": [
+        19.0,
+        -0.26,
+        7.19
+      ],
+      "activeTiles": 304,
+      "visibleTiles": 304,
+      "loads": 304,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 1238,
+      "ms": 23465,
+      "leg": 9,
+      "wallMs": 34.186,
+      "physMs": 0.528,
+      "renderCpuMs": 2.191,
+      "dc": 2253,
+      "tris": 2030022,
+      "objs": 2758,
+      "yaw": -144.92,
+      "dyaw": -10.08,
+      "feet": [
+        18.82,
+        -0.26,
+        7.04
+      ],
+      "activeTiles": 304,
+      "visibleTiles": 304,
+      "loads": 304,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    },
+    {
+      "frameIdx": 1869,
+      "ms": 35309,
+      "leg": 13,
+      "wallMs": 46.031,
+      "physMs": 0.517,
+      "renderCpuMs": 1.684,
+      "dc": 2116,
+      "tris": 2019105,
+      "objs": 2556,
+      "yaw": -134.79,
+      "dyaw": -10.08,
+      "feet": [
+        19.21,
+        -0.5,
+        7.33
+      ],
+      "activeTiles": 304,
+      "visibleTiles": 304,
+      "loads": 304,
+      "releases": 0,
+      "interiorMounts": 0,
+      "interiorReleases": 0
+    }
+  ],
+  "formalSpikesOver33Ms": {
+    "surface_on": [
+      {
+        "frameIdx": 493,
+        "wallMs": 51.415,
+        "routeFrameEnd": 493,
+        "ms": 8806,
+        "leg": 4,
+        "yaw": -75.01,
+        "dyaw": -18.42,
+        "feet": [
+          27.884,
+          -0.257,
+          8.982
+        ],
+        "drawCalls": 904,
+        "triangles": 1169756,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 494,
+        "wallMs": 37.641,
+        "routeFrameEnd": 494,
+        "ms": 8844,
+        "leg": 4,
+        "yaw": -75.01,
+        "dyaw": 0.0,
+        "feet": [
+          27.741,
+          -0.267,
+          9.066
+        ],
+        "drawCalls": 1256,
+        "triangles": 1364085,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 502,
+        "wallMs": 63.908,
+        "routeFrameEnd": 502,
+        "ms": 9028,
+        "leg": 4,
+        "yaw": -93.47,
+        "dyaw": -18.46,
+        "feet": [
+          27.15,
+          -0.3,
+          9.233
+        ],
+        "drawCalls": 1337,
+        "triangles": 1399486,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 628,
+        "wallMs": 135.383,
+        "routeFrameEnd": 628,
+        "ms": 11471,
+        "leg": 5,
+        "yaw": -135.61,
+        "dyaw": -20.17,
+        "feet": [
+          18.953,
+          -0.57,
+          7.17
+        ],
+        "drawCalls": 1766,
+        "triangles": 1806340,
+        "activeTiles": 304,
+        "visibleTiles": 304,
+        "aboveFar": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 987,
+        "wallMs": 40.964,
+        "routeFrameEnd": 987,
+        "ms": 18080,
+        "leg": 7,
+        "yaw": -34.23,
+        "dyaw": 0.0,
+        "feet": [
+          33.473,
+          -0.417,
+          1.081
+        ],
+        "drawCalls": 278,
+        "triangles": 797747,
+        "activeTiles": 304,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1152,
+        "wallMs": 81.975,
+        "routeFrameEnd": 1152,
+        "ms": 20888,
+        "leg": 8,
+        "yaw": -75.11,
+        "dyaw": -8.45,
+        "feet": [
+          27.739,
+          -0.404,
+          9.105
+        ],
+        "drawCalls": 875,
+        "triangles": 1151797,
+        "activeTiles": 304,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1286,
+        "wallMs": 145.638,
+        "routeFrameEnd": 1286,
+        "ms": 23506,
+        "leg": 9,
+        "yaw": -136.21,
+        "dyaw": -30.26,
+        "feet": [
+          18.936,
+          -0.256,
+          7.17
+        ],
+        "drawCalls": 1709,
+        "triangles": 1633650,
+        "activeTiles": 306,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1940,
+        "wallMs": 115.914,
+        "routeFrameEnd": 1940,
+        "ms": 35391,
+        "leg": 13,
+        "yaw": -134.76,
+        "dyaw": -20.17,
+        "feet": [
+          19.017,
+          -0.491,
+          7.208
+        ],
+        "drawCalls": 1628,
+        "triangles": 1627484,
+        "activeTiles": 306,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      }
+    ],
+    "surface_off": [
+      {
+        "frameIdx": 471,
+        "wallMs": 36.581,
+        "routeFrameEnd": 471,
+        "ms": 8756,
+        "leg": 4,
+        "yaw": -75.25,
+        "dyaw": -38.73,
+        "feet": [
+          27.896,
+          -0.228,
+          8.974
+        ],
+        "drawCalls": 996,
+        "triangles": 1361781,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 480,
+        "wallMs": 34.162,
+        "routeFrameEnd": 480,
+        "ms": 8943,
+        "leg": 4,
+        "yaw": -93.17,
+        "dyaw": -17.92,
+        "feet": [
+          27.438,
+          -0.258,
+          9.16
+        ],
+        "drawCalls": 1439,
+        "triangles": 1646094,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 606,
+        "wallMs": 119.277,
+        "routeFrameEnd": 606,
+        "ms": 11460,
+        "leg": 5,
+        "yaw": -134.85,
+        "dyaw": -30.25,
+        "feet": [
+          18.944,
+          -0.539,
+          7.175
+        ],
+        "drawCalls": 2119,
+        "triangles": 2019020,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 1244,
+        "wallMs": 91.462,
+        "routeFrameEnd": 1244,
+        "ms": 23453,
+        "leg": 9,
+        "yaw": -134.68,
+        "dyaw": -10.08,
+        "feet": [
+          19.03,
+          -0.257,
+          7.231
+        ],
+        "drawCalls": 2188,
+        "triangles": 2018612,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 2213,
+        "wallMs": 41.305,
+        "routeFrameEnd": 2213,
+        "ms": 41821,
+        "leg": 15,
+        "yaw": -34.52,
+        "dyaw": 0.0,
+        "feet": [
+          33.509,
+          -0.45,
+          1.114
+        ],
+        "drawCalls": 384,
+        "triangles": 1130370,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 2339,
+        "wallMs": 38.07,
+        "routeFrameEnd": 2339,
+        "ms": 43962,
+        "leg": 15,
+        "yaw": -35.6,
+        "dyaw": 0.0,
+        "feet": [
+          29.005,
+          -0.418,
+          7.566
+        ],
+        "drawCalls": 301,
+        "triangles": 845779,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      },
+      {
+        "frameIdx": 2369,
+        "wallMs": 40.639,
+        "routeFrameEnd": 2369,
+        "ms": 44477,
+        "leg": 16,
+        "yaw": -75.08,
+        "dyaw": -28.43,
+        "feet": [
+          27.902,
+          -0.299,
+          8.96
+        ],
+        "drawCalls": 955,
+        "triangles": 1363269,
+        "activeTiles": 289,
+        "visibleTiles": 289,
+        "aboveFar": false,
+        "offshoreTownCull": false
+      }
+    ],
+    "surface_oa_off": [
+      {
+        "frameIdx": 515,
+        "wallMs": 50.284,
+        "routeFrameEnd": 515,
+        "ms": 8748,
+        "leg": 4,
+        "yaw": -74.57,
+        "dyaw": -38.86,
+        "feet": [
+          27.792,
+          -0.208,
+          9.025
+        ],
+        "drawCalls": 1231,
+        "triangles": 1361349,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 523,
+        "wallMs": 37.683,
+        "routeFrameEnd": 523,
+        "ms": 8899,
+        "leg": 4,
+        "yaw": -93.13,
+        "dyaw": -18.57,
+        "feet": [
+          27.266,
+          -0.23,
+          9.198
+        ],
+        "drawCalls": 1334,
+        "triangles": 1351201,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 525,
+        "wallMs": 44.328,
+        "routeFrameEnd": 525,
+        "ms": 8959,
+        "leg": 4,
+        "yaw": -95.49,
+        "dyaw": -2.36,
+        "feet": [
+          27.096,
+          -0.236,
+          9.214
+        ],
+        "drawCalls": 1311,
+        "triangles": 1391507,
+        "activeTiles": 289,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 650,
+        "wallMs": 129.96,
+        "routeFrameEnd": 650,
+        "ms": 11342,
+        "leg": 5,
+        "yaw": -135.32,
+        "dyaw": -30.26,
+        "feet": [
+          19.006,
+          -0.48,
+          7.196
+        ],
+        "drawCalls": 1637,
+        "triangles": 1628136,
+        "activeTiles": 299,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1312,
+        "wallMs": 94.66,
+        "routeFrameEnd": 1312,
+        "ms": 22851,
+        "leg": 8,
+        "yaw": -104.52,
+        "dyaw": -0.04,
+        "feet": [
+          20.068,
+          -0.284,
+          7.607
+        ],
+        "drawCalls": 1502,
+        "triangles": 1440034,
+        "activeTiles": 299,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1324,
+        "wallMs": 100.221,
+        "routeFrameEnd": 1324,
+        "ms": 23166,
+        "leg": 9,
+        "yaw": -134.79,
+        "dyaw": -10.08,
+        "feet": [
+          19.07,
+          -0.274,
+          7.242
+        ],
+        "drawCalls": 1674,
+        "triangles": 1630104,
+        "activeTiles": 299,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 2010,
+        "wallMs": 37.6,
+        "routeFrameEnd": 2010,
+        "ms": 34930,
+        "leg": 13,
+        "yaw": -134.65,
+        "dyaw": -30.25,
+        "feet": [
+          19.328,
+          -0.498,
+          7.373
+        ],
+        "drawCalls": 1657,
+        "triangles": 1631926,
+        "activeTiles": 299,
+        "visibleTiles": 20,
+        "aboveFar": true,
+        "offshoreTownCull": true
+      }
+    ],
+    "reef_on": [
+      {
+        "frameIdx": 837,
+        "wallMs": 37.26,
+        "routeFrameEnd": 837,
+        "ms": 13996,
+        "leg": 0,
+        "yaw": -113.43,
+        "dyaw": -11.62,
+        "feet": [
+          43.828,
+          -1.519,
+          12.077
+        ],
+        "drawCalls": 461,
+        "triangles": 861899,
+        "activeTiles": 306,
+        "visibleTiles": 306,
+        "aboveFar": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 841,
+        "wallMs": 43.23,
+        "routeFrameEnd": 841,
+        "ms": 14085,
+        "leg": 0,
+        "yaw": -115.05,
+        "dyaw": -1.62,
+        "feet": [
+          43.826,
+          -1.519,
+          12.081
+        ],
+        "drawCalls": 467,
+        "triangles": 858502,
+        "activeTiles": 306,
+        "visibleTiles": 306,
+        "aboveFar": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 946,
+        "wallMs": 41.412,
+        "routeFrameEnd": 946,
+        "ms": 15851,
+        "leg": 0,
+        "yaw": -117.81,
+        "dyaw": -0.22,
+        "feet": [
+          39.585,
+          -1.472,
+          9.939
+        ],
+        "drawCalls": 384,
+        "triangles": 867256,
+        "activeTiles": 306,
+        "visibleTiles": 306,
+        "aboveFar": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1839,
+        "wallMs": 44.444,
+        "routeFrameEnd": 1839,
+        "ms": 30753,
+        "leg": 0,
+        "yaw": -113.42,
+        "dyaw": -1.22,
+        "feet": [
+          43.829,
+          -1.519,
+          12.076
+        ],
+        "drawCalls": 436,
+        "triangles": 875020,
+        "activeTiles": 306,
+        "visibleTiles": 306,
+        "aboveFar": false,
+        "offshoreTownCull": true
+      }
+    ],
+    "rain_night_on": []
+  },
+  "subGateVerdict": "FAIL",
+  "subGateReason": "Formal surface_on (PERF ON + OA01 ON) still reproduced 3 turn frames >100 ms (135.383 ms Leg 5, 145.638 ms Leg 9, 115.914 ms Leg 13 at yaw -135 deg); surface_oa_off also reproduced 2 frames >100 ms (max 129.960 ms)."
+}

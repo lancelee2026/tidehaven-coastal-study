@@ -15,6 +15,8 @@ var templates: Dictionary = {} # assetId -> Node3D
 var import_errors: Array = []
 var glass_override_mat: StandardMaterial3D
 var modular_glazing: ShaderMaterial
+var perf_render_01_gi_enabled: bool = true
+var _perf_gi_demoted_meshes: Array[MeshInstance3D] = []
 
 # The cottage shell and outdoor kit mount together. Retain two imported packs
 # across shop visits while releasing their instance trees and physics.
@@ -244,6 +246,12 @@ func _configure_cottage_subtree(node: Node, fixture_emissive_out: Array) -> void
 		var is_curtain = false
 		var is_ground = ("ground" in nm or "far meadow" in nm or "cove and intertidal" in nm)
 		var is_door_or_prop = ("door" in nm or "pocket" in nm or "chair" in nm or "cup" in nm or "book" in nm or "kettle" in nm or "aspidistra" in nm)
+		var toks := nm.replace("|", " ").replace("_", " ").strip_edges().split(" ", false)
+		var cat_tok: String = toks[0] if toks.size() > 0 else ""
+		var is_non_structural_prop := (
+			cat_tok in ["furniture", "collected", "botanical", "a3", "a5", "a6", "a87"]
+			or (cat_tok == "a85" and not ("shutter" in nm or "masonry" in nm or "chimney" in nm or "wall" in nm or "mantel" in nm))
+		)
 		if mi.mesh:
 			for s in range(mi.mesh.get_surface_count()):
 				var mat = mi.get_active_material(s)
@@ -287,11 +295,25 @@ func _configure_cottage_subtree(node: Node, fixture_emissive_out: Array) -> void
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		else:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if is_ground else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-			mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if is_door_or_prop else GeometryInstance3D.GI_MODE_STATIC
+			if is_door_or_prop:
+				mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+			elif is_non_structural_prop:
+				_perf_gi_demoted_meshes.append(mi)
+				mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if perf_render_01_gi_enabled else GeometryInstance3D.GI_MODE_STATIC
+			else:
+				mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	for child in node.get_children():
 		_configure_cottage_subtree(child, fixture_emissive_out)
 
+func set_perf_render_01_gi_runtime(enabled: bool) -> void:
+	perf_render_01_gi_enabled = enabled
+	var target_mode := GeometryInstance3D.GI_MODE_DYNAMIC if enabled else GeometryInstance3D.GI_MODE_STATIC
+	for mi in _perf_gi_demoted_meshes:
+		if is_instance_valid(mi):
+			mi.gi_mode = target_mode
+
 func dispose() -> void:
+	_perf_gi_demoted_meshes.clear()
 	_monolithic_packs.clear()
 	templates.clear()
 	for r in _pack_roots:
