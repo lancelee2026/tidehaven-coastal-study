@@ -1,0 +1,177 @@
+{
+  "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "turnSpikeSubGate": "FAIL",
+  "turnTarget25PctImprovementMet": false,
+  "l3Authorized": false,
+  "l3Executed": false,
+  "inheritedTurnEvidenceSummary": {
+    "surfaceOn45s": [
+      {
+        "frameIdx": 628,
+        "wallMs": 135.383,
+        "leg": 5,
+        "yaw": -135.61,
+        "dyaw": -20.17,
+        "feet": [
+          18.953,
+          -0.57,
+          7.17
+        ],
+        "dc": 1766,
+        "tris": 1806340,
+        "active": 304,
+        "visible": 304,
+        "loaded": 304,
+        "released": 0,
+        "aboveFar": false,
+        "outcropShadows": true,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1286,
+        "wallMs": 145.638,
+        "leg": 9,
+        "yaw": -136.21,
+        "dyaw": -30.26,
+        "feet": [
+          18.936,
+          -0.256,
+          7.17
+        ],
+        "dc": 1709,
+        "tris": 1633650,
+        "active": 306,
+        "visible": 20,
+        "loaded": 306,
+        "released": 0,
+        "aboveFar": true,
+        "outcropShadows": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1940,
+        "wallMs": 115.914,
+        "leg": 13,
+        "yaw": -134.76,
+        "dyaw": -20.17,
+        "feet": [
+          19.017,
+          -0.491,
+          7.208
+        ],
+        "dc": 1628,
+        "tris": 1627484,
+        "active": 306,
+        "visible": 20,
+        "loaded": 306,
+        "released": 0,
+        "aboveFar": true,
+        "outcropShadows": false,
+        "offshoreTownCull": true
+      }
+    ],
+    "surfaceOff45s": [
+      {
+        "frameIdx": 606,
+        "wallMs": 119.277,
+        "leg": 5,
+        "yaw": -134.85,
+        "dyaw": -30.25,
+        "feet": [
+          18.944,
+          -0.539,
+          7.175
+        ],
+        "dc": 2119,
+        "tris": 2019020,
+        "active": 289,
+        "visible": 289,
+        "loaded": 289,
+        "released": 0,
+        "aboveFar": false,
+        "outcropShadows": true,
+        "offshoreTownCull": false
+      }
+    ],
+    "surfaceOaOff45s": [
+      {
+        "frameIdx": 650,
+        "wallMs": 129.96,
+        "leg": 5,
+        "yaw": -135.32,
+        "dyaw": -30.26,
+        "feet": [
+          19.006,
+          -0.48,
+          7.196
+        ],
+        "dc": 1637,
+        "tris": 1628136,
+        "active": 299,
+        "visible": 20,
+        "loaded": 299,
+        "released": 0,
+        "aboveFar": true,
+        "outcropShadows": false,
+        "offshoreTownCull": true
+      },
+      {
+        "frameIdx": 1324,
+        "wallMs": 100.221,
+        "leg": 9,
+        "yaw": -134.79,
+        "dyaw": -10.08,
+        "feet": [
+          19.07,
+          -0.274,
+          7.242
+        ],
+        "dc": 1674,
+        "tris": 1630104,
+        "active": 299,
+        "visible": 20,
+        "loaded": 299,
+        "released": 0,
+        "aboveFar": true,
+        "outcropShadows": false,
+        "offshoreTownCull": true
+      }
+    ],
+    "comparisonNote": "PERF ON had 3x >100 ms (max 145.638 ms) vs OFF 1x >100 ms (max 119.277 ms); single batch cannot prove causal regression, but clearly FAILs TURN_SPIKE_SUBGATE.",
+    "rootCauseStatus": "UNKNOWN_SUSPECTED",
+    "defectSeparation": "RENDER-TURN-SPIKE-01 (P1 frame-time spike >100 ms on Leg 5/9/13 yaw~-135 deg) is tracked separately from historical RENDER-JITTER-01 (P0 alternating camera jitter); neither closed nor equated."
+  },
+  "platformProfilerAvailabilityChecked": {
+    "xcodeAppInstalled": false,
+    "xctraceExitCode": 1,
+    "xctraceStderr": "xcode-select: error: tool 'xctrace' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance",
+    "samplePath": "/usr/bin/sample"
+  },
+  "l3MinimalProposalReview": {
+    "devProposalCritique": "Dev L3 proposal item 1 assumes Xcode Metal System Trace / Instruments is immediately runnable, but platform check proves /Applications/Xcode.app is NOT installed (xctrace fails under CommandLineTools). Additionally, L3 must NOT rely on unverified assumptions that CPU/render-thread/submission/sync paths are excluded.",
+    "recommendedMinimalL3NextStep": {
+      "priority1Trace": "Install/authorize full Xcode for a single supervised xctrace Metal System Trace + Time Profiler run on the exact Leg 4->5 yaw~-135 deg route; OR, if Xcode is not installed, run a single supervised user-space /usr/bin/sample CPU+render-thread stack capture across the yaw~-135 deg spike to separate main-thread/render-thread/driver-submission stalls from GPU stalls (never fabricating GPU pass timings).",
+      "priority2FallbackSingleVariableDiagnostics": [
+        {
+          "option": "A: SpaceBudget software occlusion culling isolation (occlusion_off_diag)",
+          "variable": "Toggle ONLY viewport.use_occlusion_culling in a single 12.2s A/B/A diagnostic on the Leg 4->5 route (zero production default change).",
+          "protection": "Restore occlusion immediately; drift <= 0.5 ms; nominal + AC_FULL.",
+          "stopCondition": "Stop after 1 run; if >100 ms spike disappears, isolate Embree occluder geometry/visibility rebuild."
+        },
+        {
+          "option": "B: Sun CSM frustum / high-poly cottage geometry submission isolation (choose one, not combined)",
+          "variable": "Toggle ONLY WorldSun CSM split mode OR single high-poly interior submission group in a single 12.2s A/B/A diagnostic.",
+          "protection": "Never ship reduced shadows, disabled SDFGI, lower resolution, reduced ecology, lower FPS cap, or altered test route.",
+          "stopCondition": "Stop after 1 run; report exact delta and request L3 implementation approval before editing production."
+        }
+      ],
+      "prohibitedShortcuts": [
+        "Disabling SDFGI",
+        "Disabling or degrading production shadows",
+        "Lowering render/output resolution",
+        "Hiding visible ecology or visible world geometry",
+        "Lowering FPS cap or changing the formal test route"
+      ]
+    }
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "giContributionQaVerdict": "FAIL",
+  "giIncrementalCostQaVerdict": "PASS_SCOPED_DIAGNOSTIC_ONLY",
+  "giRecommendation": "REVERT_RECOMMENDED",
+  "godotOfficialContract": {
+    "reference": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_sdfgi.html",
+    "sdfgiStaticVsDynamic": "GI_MODE_STATIC meshes contribute to SDFGI voxel occupancy, occlusion, and indirect bounce; GI_MODE_DYNAMIC meshes receive SDFGI indirect light but DO NOT contribute to SDFGI generation/occlusion. Not mathematically equivalent."
+  },
+  "liveLightingGiScope": {
+    "giMode": "sdfgi",
+    "reflectionProbeCount": 4,
+    "reflectionProbes": [
+      {
+        "ambientMode": 0,
+        "interior": false,
+        "name": "cottage_a87_phase1_living_kitchen_dining_ReflProbe",
+        "size": [
+          9.32,
+          3.42,
+          7.55
+        ],
+        "updateMode": 0,
+        "visible": true
+      },
+      {
+        "ambientMode": 0,
+        "interior": false,
+        "name": "cottage_a87_phase1_bedroom_ReflProbe",
+        "size": [
+          3.93,
+          2.77,
+          5.39
+        ],
+        "updateMode": 0,
+        "visible": true
+      },
+      {
+        "ambientMode": 0,
+        "interior": false,
+        "name": "coastal_cafe_01_ReflProbe",
+        "size": [
+          7.35,
+          4.21,
+          4.95
+        ],
+        "updateMode": 0,
+        "visible": true
+      },
+      {
+        "ambientMode": 0,
+        "interior": false,
+        "name": "coastal_grocery_01_ReflProbe",
+        "size": [
+          7.35,
+          4.21,
+          4.95
+        ],
+        "updateMode": 0,
+        "visible": true
+      }
+    ],
+    "sdfgiBounceFeedback": 0.66,
+    "sdfgiCascades": 3,
+    "sdfgiEnabled": true,
+    "sdfgiEnergy": 1.65,
+    "sdfgiMinCellSize": 0.14,
+    "sdfgiReadSkyLight": true,
+    "sdfgiUseOcclusion": true,
+    "ssaoEnabled": true,
+    "ssilEnabled": false,
+    "voxelGiCount": 3,
+    "voxelGis": [
+      {
+        "hasData": false,
+        "name": "cottage_a87_phase1_VoxelGI",
+        "size": [
+          14.05,
+          4.37,
+          8.55
+        ],
+        "visible": false
+      },
+      {
+        "hasData": false,
+        "name": "coastal_cafe_01_VoxelGI",
+        "size": [
+          8.0,
+          4.96,
+          5.6
+        ],
+        "visible": false
+      },
+      {
+        "hasData": false,
+        "name": "coastal_grocery_01_VoxelGI",
+        "size": [
+          8.0,
+          4.96,
+          5.6
+        ],
+        "visible": false
+      }
+    ]
+  },
+  "staticAndLiveMeshAudit": {
+    "cottageGlb": {
+      "totalMeshNodes": 437,
+      "totalTriangles": 1079567,
+      "countsByBucket": {
+        "LEGACY_DOOR_OR_PROP_DYNAMIC": 89,
+        "PERF_RENDER_01_DEMOTED": 251,
+        "EMISSIVE_OR_CURTAIN_DYNAMIC": 16,
+        "RETAINED_STATIC": 77,
+        "GLASS_DISABLED": 4
+      },
+      "trianglesByBucket": {
+        "LEGACY_DOOR_OR_PROP_DYNAMIC": 157736,
+        "PERF_RENDER_01_DEMOTED": 616975,
+        "EMISSIVE_OR_CURTAIN_DYNAMIC": 27224,
+        "RETAINED_STATIC": 277344,
+        "GLASS_DISABLED": 288
+      },
+      "demotedCount": 251,
+      "demotedTriangles": 616975,
+      "demotedByCatTok": {
+        "a3": 34,
+        "a5": 14,
+        "a6": 15,
+        "a85": 53,
+        "a87": 12,
+        "botanical": 50,
+        "collected": 20,
+        "furniture": 53
+      },
+      "demotedInCottageCount": 191,
+      "demotedOutsideCottageCount": 60,
+      "misclassifiedStructuralAndOccluderExamples": [
+        "A85 | retained Sash | Garden/Kitchen/Porch(x2)/Sea elevation (5 window sashes)",
+        "A85 | continuous hearth lintel · Footing",
+        "A85 | fireplace dressing · Footing",
+        "A85 | hearth flag · Footing",
+        "A85 | firebrick returns (x2), charcoal cavity back/ceiling, cast entrance trim, individual coals/embers",
+        "A5 | worktop sink cut (3.19m) & A5 | worktop range end (1.23m)",
+        "A5 | dining pendant | mesh_1 & porch pendant",
+        "Major interior bounce furniture: library braided dining rug (100,320 tris), library indigo kilim (54,784 tris), A5 bed, coastal-sofa.001, south window settle, 10x A6 cotton curtains"
+      ],
+      "fullListFile": "gi-demoted-meshes-full.json"
+    },
+    "outdoorsA8MultiMesh": {
+      "sourceJson": "godot/assets/data/cottage_outdoors_a8.json",
+      "glbResPath": "res://assets/glb/outdoors_a8.glb",
+      "multiMeshCount": 12,
+      "totalInstances": 1587,
+      "vegetationInstances": 1435,
+      "rockInstancesDemoted": 152,
+      "categories": [
+        {
+          "category": "steps",
+          "nodeName": "A8_MM_steps",
+          "protoTarget": "A8 steps",
+          "count": 1,
+          "castShadow": "ON",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "ledge",
+          "nodeName": "A8_MM_ledge",
+          "protoTarget": "A8 ledge",
+          "count": 31,
+          "castShadow": "ON",
+          "semanticKind": "coastal_rock_scan",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "weathered",
+          "nodeName": "A8_MM_weathered",
+          "protoTarget": "A8 weathered",
+          "count": 121,
+          "castShadow": "ON",
+          "semanticKind": "coastal_rock_scan",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "low-shrub",
+          "nodeName": "A8_MM_low-shrub",
+          "protoTarget": "A8 low-shrub",
+          "count": 25,
+          "castShadow": "ON",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "hydrangea",
+          "nodeName": "A8_MM_hydrangea",
+          "protoTarget": "A8 hydrangea",
+          "count": 6,
+          "castShadow": "ON",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "lavender",
+          "nodeName": "A8_MM_lavender",
+          "protoTarget": "A8 lavender",
+          "count": 6,
+          "castShadow": "ON",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "daisies",
+          "nodeName": "A8_MM_daisies",
+          "protoTarget": "A8 daisies",
+          "count": 13,
+          "castShadow": "OFF",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "ivy",
+          "nodeName": "A8_MM_ivy",
+          "protoTarget": "A8 ivy",
+          "count": 19,
+          "castShadow": "OFF",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "grass-a",
+          "nodeName": "A8_MM_grass-a",
+          "protoTarget": "A8 grass-a",
+          "count": 445,
+          "castShadow": "OFF",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "grass-b",
+          "nodeName": "A8_MM_grass-b",
+          "protoTarget": "A8 grass-b",
+          "count": 268,
+          "castShadow": "OFF",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "grass-mat",
+          "nodeName": "A8_MM_grass-mat",
+          "protoTarget": "A8 grass-mat",
+          "count": 650,
+          "castShadow": "OFF",
+          "semanticKind": "vegetation_or_scatter",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        },
+        {
+          "category": "olives",
+          "nodeName": "A8_MM_olives",
+          "protoTarget": "A8 olive-near",
+          "count": 2,
+          "castShadow": "ON",
+          "semanticKind": "olive_tree",
+          "giOff": "STATIC",
+          "giOn": "DYNAMIC"
+        }
+      ]
+    },
+    "protoGlbSideEffectCheck": {
+      "outdoors_a8_glb": {
+        "totalMeshNodes": 16,
+        "demotedMatchesAppendedBeforeFree": 0,
+        "demotedNames": []
+      },
+      "g11a_coast_scans_glb": {
+        "totalMeshNodes": 2,
+        "demotedMatchesAppendedBeforeFree": 0,
+        "demotedNames": []
+      }
+    },
+    "liveStartupCountsP1GiOff": {
+      "demotedArrayLen": 251,
+      "demotedValid": 251,
+      "demotedStatic": 251,
+      "demotedDynamic": 0,
+      "outdoorsMultiMeshCount": 12,
+      "outdoorsTotalInstances": 1587,
+      "outdoorsStaticCount": 12,
+      "outdoorsDynamicCount": 0
+    },
+    "liveStartupCountsP2GiOn": {
+      "demotedArrayLen": 251,
+      "demotedValid": 251,
+      "demotedStatic": 0,
+      "demotedDynamic": 251,
+      "outdoorsMultiMeshCount": 12,
+      "outdoorsTotalInstances": 1587,
+      "outdoorsStaticCount": 0,
+      "outdoorsDynamicCount": 12
+    },
+    "isolatedSaveReloadCheck": {
+      "demotedArrayGrewOnReload": false,
+      "f5Exists": true,
+      "f5Meta": {
+        "bytes": 8365,
+        "schemaVersion": "2.1.0",
+        "townStory": "g33b",
+        "world": "town"
+      },
+      "f5Sha256": "a95239ce07d78d7140ad6f51e39138d3470174a1b49275eafd586b7a78ce3363",
+      "f9Sha256Stable": true,
+      "freedDanglingRefsAccumulated": false,
+      "giAfterReload": {
+        "demotedArrayLen": 251,
+        "demotedDynamic": 251,
+        "demotedInvalidFreed": 0,
+        "demotedValid": 251,
+        "outdoorsDynamicCount": 12,
+        "outdoorsMultiMeshCount": 12
+      },
+      "giBeforeReload": {
+        "demotedArrayLen": 251,
+        "demotedDynamic": 251,
+        "demotedInvalidFreed": 0,
+        "demotedValid": 251,
+        "outdoorsDynamicCount": 12,
+        "outdoorsMultiMeshCount": 12
+      },
+      "slotPathRedacted": "<ISOLATED_TMP_SLOT>"
+    },
+    "staticLifecycleDefectNote": "world_loader.clear_world() does not clear library._perf_gi_demoted_meshes (cleared only in library.dispose()); in-town same-world F9 reload did not re-invoke load_world() so live F5/F9 stayed 251/251 valid, but cross-world remounts would accumulate freed references."
+  },
+  "independentThreeProcessGiBracket": {
+    "fixedVisEnabled": true,
+    "hotSwitchingDuringTimedWindow": false,
+    "crossProcessCaveat": "Independent-process ~12.2s short diagnostic only; cannot replace 45s formal acceptance or waive formal P95/turn-spike FAIL.",
+    "p1_gi_off_1": {
+      "qaPhase": "p1_gi_off_1",
+      "startupFlags": {
+        "perfRender01Vis": true,
+        "perfRender01Gi": false,
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader"
+      },
+      "host": {
+        "samples": 10,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 1066.3,
+        "godotCpuPctMean": 48.5,
+        "gamePid": 90275,
+        "gameExit": 0,
+        "loggerPid": 90277,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validShortLap": true
+      },
+      "stats": {
+        "n": 686,
+        "sumMs": 12345.644,
+        "fps": 55.566,
+        "meanMs": 17.997,
+        "p50Ms": 17.575,
+        "p95FloorMs": 23.255,
+        "p95NearestRankMs": 23.256,
+        "p99Ms": 25.12,
+        "maxMs": 96.673,
+        "over23012Count": 40,
+        "over33333Count": 2,
+        "over50Count": 1,
+        "over100Count": 0
+      },
+      "dcMean": 546.9,
+      "dcMax": 1664,
+      "gpuTimerAllZero": true,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 41.76,
+      "legsCount": 5
+    },
+    "p2_gi_on": {
+      "qaPhase": "p2_gi_on",
+      "startupFlags": {
+        "perfRender01Vis": true,
+        "perfRender01Gi": true,
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader"
+      },
+      "host": {
+        "samples": 15,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 1032.1,
+        "godotCpuPctMean": 45.0,
+        "gamePid": 90462,
+        "gameExit": 0,
+        "loggerPid": 90464,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nativeSurface": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "shoreLoopR02QaPassed": true,
+        "validShortLap": true
+      },
+      "stats": {
+        "n": 693,
+        "sumMs": 12368.073,
+        "fps": 56.031,
+        "meanMs": 17.847,
+        "p50Ms": 17.524,
+        "p95FloorMs": 22.814,
+        "p95NearestRankMs": 22.814,
+        "p99Ms": 24.264,
+        "maxMs": 45.148,
+        "over23012Count": 29,
+        "over33333Count": 1,
+        "over50Count": 0,
+        "over100Count": 0
+      },
+      "dcMean": 556.5,
+      "dcMax": 1644,
+      "gpuTimerAllZero": true,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 41.91,
+      "legsCount": 5
+    },
+    "p3_gi_off_2": {
+      "qaPhase": "p3_gi_off_2",
+      "startupFlags": {
+        "perfRender01Vis": true,
+        "perfRender01Gi": false,
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader"
+      },
+      "host": {
+        "samples": 8,
+        "thermalStates": [
+          "nominal"
+        ],
+        "powerSources": [
+          "AC_FULL"
+        ],
+        "pmsetThermWarnAny": false,
+        "godotRssMiBMax": 1003.7,
+        "godotCpuPctMean": 41.5,
+        "gamePid": 90594,
+        "gameExit": 0,
+        "loggerPid": 90596,
+        "loggerExit": 0,
+        "supervisorStop": null
+      },
+      "checks": {
+        "entryCamera": true,
+        "focus": true,
+        "nominalEntry": true,
+        "recorded": true,
+        "validShortLap": true
+      },
+      "stats": {
+        "n": 693,
+        "sumMs": 12378.74,
+        "fps": 55.983,
+        "meanMs": 17.863,
+        "p50Ms": 17.488,
+        "p95FloorMs": 23.179,
+        "p95NearestRankMs": 23.199,
+        "p99Ms": 24.997,
+        "maxMs": 54.087,
+        "over23012Count": 38,
+        "over33333Count": 1,
+        "over50Count": 1,
+        "over100Count": 0
+      },
+      "dcMean": 545.9,
+      "dcMax": 1675,
+      "gpuTimerAllZero": true,
+      "gpuPassTiming": "UNKNOWN",
+      "motionDistanceM": 41.92,
+      "legsCount": 5
+    },
+    "crossProcessDriftP3MinusP1": {
+      "meanMs": -0.134,
+      "p95FloorMs": -0.076,
+      "p95NrMs": -0.057,
+      "within05MsValidityBand": true
+    },
+    "isolatedGiDeltaP2MinusAvgOff": {
+      "avgOffFps": 55.775,
+      "avgOffMeanMs": 17.93,
+      "avgOffP95FloorMs": 23.217,
+      "avgOffP95NrMs": 23.227,
+      "deltaFps": 0.256,
+      "deltaMeanMs": -0.083,
+      "deltaP95FloorMs": -0.403,
+      "deltaP95NrMs": -0.413,
+      "gpuPassTiming": "UNKNOWN"
+    },
+    "technicalRetryPreserved": {
+      "retriesUsed": 1,
+      "retriesMax": 1,
+      "negativeSample": "raw/p1_parse_err_neg.json.gz (GDScript type-inference parse error in qa_runner.gd prior to game boot, exit=1, 0 timed frames)"
+    }
+  },
+  "realIndoorAndOutdoorVisualDiffs": {
+    "indoor_hearth_day": {
+      "publishedInPublicMedia": true,
+      "localOnlyExclusionReason": null,
+      "isPlayerIndoors": true,
+      "weather": "day",
+      "hearthEnabled": false,
+      "eye": [
+        -4.5,
+        4.3,
+        -2.2
+      ],
+      "look": [
+        -0.777,
+        -0.136,
+        -0.615
+      ],
+      "settleFrames": 95,
+      "activeRegisteredLights": 0,
+      "shadowRegisteredLights": 0,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 20.512,
+        "p99MaxCh255": 73.0,
+        "maxCh255": 139.0,
+        "pctOver5_255": 92.98,
+        "pctOver15_255": 81.9,
+        "meanLumBase": 67.15,
+        "meanLumTest": 87.73,
+        "deltaLumTestMinusBase": 20.57,
+        "relLumChangePct": 30.6
+      }
+    },
+    "indoor_living_day": {
+      "publishedInPublicMedia": false,
+      "localOnlyExclusionReason": "Bottom-edge trial cat ear tip detected during manual visual review",
+      "isPlayerIndoors": true,
+      "weather": "day",
+      "hearthEnabled": false,
+      "eye": [
+        -7.2,
+        4.3,
+        -2.5
+      ],
+      "look": [
+        0.976,
+        -0.122,
+        -0.179
+      ],
+      "settleFrames": 65,
+      "activeRegisteredLights": 0,
+      "shadowRegisteredLights": 0,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 13.4,
+        "p99MaxCh255": 71.0,
+        "maxCh255": 244.0,
+        "pctOver5_255": 94.1,
+        "pctOver15_255": 50.53,
+        "meanLumBase": 100.84,
+        "meanLumTest": 110.65,
+        "deltaLumTestMinusBase": 9.81,
+        "relLumChangePct": 9.7
+      }
+    },
+    "indoor_bedroom_day": {
+      "publishedInPublicMedia": false,
+      "localOnlyExclusionReason": "Auxiliary verification view (summary metrics reported)",
+      "isPlayerIndoors": true,
+      "weather": "day",
+      "hearthEnabled": false,
+      "eye": [
+        -9.4,
+        4.3,
+        -2.6
+      ],
+      "look": [
+        -0.538,
+        -0.242,
+        -0.807
+      ],
+      "settleFrames": 65,
+      "activeRegisteredLights": 0,
+      "shadowRegisteredLights": 0,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 14.626,
+        "p99MaxCh255": 45.0,
+        "maxCh255": 131.0,
+        "pctOver5_255": 93.65,
+        "pctOver15_255": 67.44,
+        "meanLumBase": 26.25,
+        "meanLumTest": 41.12,
+        "deltaLumTestMinusBase": 14.88,
+        "relLumChangePct": 56.7
+      }
+    },
+    "indoor_hearth_rain_night": {
+      "publishedInPublicMedia": true,
+      "localOnlyExclusionReason": null,
+      "isPlayerIndoors": true,
+      "weather": "night",
+      "hearthEnabled": true,
+      "eye": [
+        -4.5,
+        4.3,
+        -2.2
+      ],
+      "look": [
+        -0.777,
+        -0.136,
+        -0.615
+      ],
+      "settleFrames": 130,
+      "activeRegisteredLights": 9,
+      "shadowRegisteredLights": 3,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 31.362,
+        "p99MaxCh255": 120.0,
+        "maxCh255": 219.0,
+        "pctOver5_255": 92.97,
+        "pctOver15_255": 87.48,
+        "meanLumBase": 26.18,
+        "meanLumTest": 58.63,
+        "deltaLumTestMinusBase": 32.45,
+        "relLumChangePct": 123.9
+      }
+    },
+    "indoor_living_rain_night": {
+      "publishedInPublicMedia": false,
+      "localOnlyExclusionReason": "Bottom-edge trial cat ear tip detected during manual visual review",
+      "isPlayerIndoors": true,
+      "weather": "night",
+      "hearthEnabled": true,
+      "eye": [
+        -7.2,
+        4.3,
+        -2.5
+      ],
+      "look": [
+        0.976,
+        -0.122,
+        -0.179
+      ],
+      "settleFrames": 70,
+      "activeRegisteredLights": 9,
+      "shadowRegisteredLights": 3,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 21.747,
+        "p99MaxCh255": 83.0,
+        "maxCh255": 210.0,
+        "pctOver5_255": 92.47,
+        "pctOver15_255": 82.59,
+        "meanLumBase": 41.97,
+        "meanLumTest": 63.99,
+        "deltaLumTestMinusBase": 22.02,
+        "relLumChangePct": 52.5
+      }
+    },
+    "outdoor_veg_rock_day": {
+      "publishedInPublicMedia": false,
+      "localOnlyExclusionReason": "Auxiliary verification view (summary metrics reported)",
+      "isPlayerIndoors": false,
+      "weather": "day",
+      "hearthEnabled": false,
+      "eye": [
+        4.5,
+        2.35,
+        4.2
+      ],
+      "look": [
+        -0.906,
+        0.057,
+        -0.419
+      ],
+      "settleFrames": 110,
+      "activeRegisteredLights": 0,
+      "shadowRegisteredLights": 0,
+      "pixelDiffGiOnVsGiOff": {
+        "madRgb255": 7.449,
+        "p99MaxCh255": 151.0,
+        "maxCh255": 237.0,
+        "pctOver5_255": 30.41,
+        "pctOver15_255": 13.3,
+        "meanLumBase": 149.35,
+        "meanLumTest": 151.07,
+        "deltaLumTestMinusBase": 1.71,
+        "relLumChangePct": 1.1
+      }
+    }
+  }
+}

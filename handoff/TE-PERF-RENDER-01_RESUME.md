@@ -94,3 +94,19 @@
 - 视觉对照（6 张公开许可安全 JPEG，全部经人工目视复核零试用猫）：`media/{surface_poseA_on,surface_poseA_off,indoor_cottage_day_on,indoor_cottage_day_off,reef_underwater_on,rain_night_window_on}.jpg`
 - 原始遥测压缩包（10 组，含全部 P0/消融/候选短窗/正式窗与保留负样本）：`raw/*.json.gz`
 - 工具脚本：`tools/godot/perf_render_01/{p0_diag.gd,ablation.gd,formal_perf.gd,run_perf.sh,build_evidence.py}`
+
+---
+
+## 7. HOLD 状态独立 L2 定向 QA 复验与勘误（2026-12-17 · 零生产改动复验 `cba49922`）
+
+- **独立性披露**：干净独立 Antigravity Gemini 4 Neon (High) 会话（零前序开发上下文、未用 Astra High 或额外高推理子 Agent；披露同模型家族限制，未用 Codex Medium）。严格零改动生产源码（`cba49922`）、资产、场景、着色器、历史工具、历史证据及真实存档。
+- **预算执行**：`3/3` 独立进程、`3/3` 约 `12.2 s` 短性能段、`0` 次正式 `45/30 s` 重跑、`0` 次 10 min 长测、`0` 次关 SDFGI、`1/1` 技术性启动补跑（`p1_parse_err_neg`，`qa_runner.gd` 类型推断语法错于启动前退出 `1`，零计时帧，原件保留）。
+- **新增分项门禁与处置建议**：
+  - `VISIBILITY_QA = FAIL` → **VIS 分项建议 `REVERT_RECOMMENDED`**：实机近相位第一人称对照（`dt = 0.183–0.193 s`）证实两项直接可见 P1 回归：(1) **P1-VIS-01** 离岸船高 `(55.0, 1.85, -14.0)` 与近边界 `(28.0, 1.85, -15.5)`（均在 `x>=11.5, z>=-16.0` 内）将地平线清晰可见的盐风镇屋顶群（`23` 座建筑 + 咖啡馆/杂货铺）、整个 `NorthHeadlandUpland` 山体与岬角橄榄树整片裁除，留空中悬空道路线并在跨 `z=-22` 时整片弹出；(2) **P1-VIS-02** `_above_water_far` 下调至 `wl+0.12`（`0.154 m`）在正常海面浮游（`y=0.177–0.384 m`）时无差别隐藏全部 `35–36` 块 `G21Life` 与 `28–33` 露头投影，浅水实拍 `(39.5, 0.35, 11.0)` 证实 2 只活体浅滩招潮蟹（`tile (0,1)`）在清澈浅水中凭空消失，且 `wl+0.05..0.12` 滞回带落入波浪起伏区。
+  - `GI_CONTRIBUTION_QA = FAIL` → **GI 分项建议 `REVERT_RECOMMENDED`**：全量 GLB 与运行期核验查出 `251` 降级网格（实际 `616,975` 面，非 `858,353`）误筛 `5` 个 `A85 | retained Sash` 窗框、整套壁炉火膛/过梁/石饰/炉膛砖与两段厨房台面，`OutdoorsA8` 实为 `12` MultiMesh / `1,587` 实例（非 `13` / `1,585`）且误含 `153` 个岩块/石阶实例（`steps=1, ledge=31, weathered=121`）。独立启动级真实室内（`is_player_indoors=true`，95–130 帧等待）对照证实 SDFGI 遮挡丢失致雨夜壁炉亮度 `+124%`（`meanLum 26.18→58.63`, `MAD 31.36/255`, `87.5%` 像素偏差 `>15/255`）、日间 `+31%`、卧室 `+57%`（开发原 `indoor_cottage_day` 机位在南墙外且仅等 16 帧，不能证明室内等价）。
+  - `GI_INCREMENTAL_COST_QA = PASS_SCOPED_DIAGNOSTIC_ONLY`：固定 `VIS=ON` 三独立进程启动级括号（`P1 GI_OFF_1: 55.566 / 17.997 / P95 23.255(fl) 23.256(nr)` → `P2 GI_ON: 56.031 / 17.847 / P95 22.814(fl&nr)` → `P3 GI_OFF_2: 55.983 / 17.863 / P95 23.179(fl) 23.199(nr)`，跨进程漂移 `-0.134 / -0.076 ms <= 0.5 ms`，全 `nominal + AC_FULL / exit=0,0`）测得 GI 单项净变化仅 **`-0.083 ms` mean / `-0.403(fl) -0.413(nr) ms` P95（`+0.257 FPS`）**，短诊断不代正式门禁，GPU 计时 `UNKNOWN`。
+  - `PERF_ROLLBACK_QA = PASS_SCOPED`：静态核验全部开关及 R02 着色器/画质不变，实机核验 `--no-perf-render-01-gi` 与运行期全 OFF 完整恢复；披露 `--no-s2a-energy-opt` 仅阻断远镇 VIS 半段而不阻断水线 VIS 半段。
+  - `PROTECTION_QA = PASS_SCOPED`：19 路径真实存档指纹前后一致（`1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412`）；R02 `(3.0, 9.5)` 返岸 PASS（`0.5576 m`）；隔离 `F5/F9`（`schemaVersion=2.1.0, townStory=g33b`）保持 `251/251` 有效引用（静态指出 `clear_world()` 未清空 `_perf_gi_demoted_meshes`）。
+- **QA-0 勘误与 L3 审查**：修正 `drawWaitMs` 为残差而非 GPU 实测、`RENDER-TURN-SPIKE-01` 根因仍 `UNKNOWN/SUSPECTED`；核验本机未安装 `/Applications/Xcode.app`（`xctrace` 退出码 `1`，`/usr/bin/sample` 可用），L3 提案须先补齐平台 Trace 条件或改走单变量可逆诊断（`occlusion` 或 `CSM/几何提交` 择一）。**L3 未获授权、未执行。**
+- **整体门禁维持**：`PERF_RENDER_01_INDEPENDENT_QA_STATUS=FAIL`、`QA_STATUS=FAIL`、`SURFACE_PERFORMANCE_GATE_OA01_ON=FAIL`、`TURN_SPIKE_SUBGATE=FAIL`、`ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD`、`LANCE_ART_SIGNOFF=NOT_RUN`、`WORKSPACE_GATE=PASS`（根占 `14 GiB` / 可用 `37 GiB` / `0` 临时树）。
+- **独立 QA 证据**：[独立报告](evidence/perf-render-01-qa/report.md) · [门禁](evidence/perf-render-01-qa/gates.json) · [QA-0 勘误](evidence/perf-render-01-qa/errata-and-qa0.json) · [VIS 与回退](evidence/perf-render-01-qa/visibility-and-rollback.json) · [GI 审计与三进程归因](evidence/perf-render-01-qa/gi-audit-and-attribution.json) · [251 降级全名单](evidence/perf-render-01-qa/gi-demoted-meshes-full.json) · [L3 审查](evidence/perf-render-01-qa/turn-and-l3-review.json) · [索引](evidence/perf-render-01-qa/index.json)

@@ -1,0 +1,737 @@
+{
+  "stage": "TE-PERF-RENDER-01",
+  "role": "independent_l2_targeted_qa",
+  "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "devLocalHead": "47796fc33dd4897b00b54f90b0fb4d8582e37ed8",
+  "devPublicSnapshotSha": "20c390969d2ba5e833ad8a2a828b637016621c8c",
+  "parentPublicSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
+  "independenceDisclosure": "Clean independent Antigravity Gemini 4 Neon (High) session with zero prior dev context, no Astra High and no extra high-reasoning subagents; same-vendor model family limitation disclosed (Codex Medium not used). Zero edits to production code, assets, scenes, shaders, saves, or historical evidence.",
+  "inheritedFormalWindowsReverified": {
+    "p0_diag.json.gz": {
+      "gamePid": 85878,
+      "gameExit": 0,
+      "loggerPid": 85880,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": []
+    },
+    "ab_vis_budget.json.gz": {
+      "gamePid": 86178,
+      "gameExit": 0,
+      "loggerPid": 86180,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.342,
+          "p95FloorMs": 24.58,
+          "p95NrMs": 24.639,
+          "p99Ms": 26.905,
+          "maxMs": 88.048,
+          "over23012": 53,
+          "over33333": 3,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 88.048,
+            "gdProcMs": 0.016,
+            "drawWaitMs": 88.032,
+            "physMs": 2.432,
+            "rCpuMs": 1.712,
+            "dc": 2174,
+            "yaw": -140.12,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_vis_budget": {
+          "n": 684,
+          "fps": 55.296,
+          "meanMs": 18.084,
+          "p50Ms": 17.542,
+          "p95FloorMs": 23.262,
+          "p95NrMs": 23.291,
+          "p99Ms": 25.044,
+          "maxMs": 100.16,
+          "over23012": 41,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 100.16,
+            "gdProcMs": 0.018,
+            "drawWaitMs": 100.142,
+            "physMs": 0.555,
+            "rCpuMs": 1.474,
+            "dc": 1675,
+            "yaw": -140.03,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 302,
+            "vis": 20
+          }
+        },
+        "C2_baseline": {
+          "n": 658,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.303,
+          "p95FloorMs": 24.592,
+          "p95NrMs": 24.612,
+          "p99Ms": 28.198,
+          "maxMs": 101.236,
+          "over23012": 61,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 101.236,
+            "gdProcMs": 0.017,
+            "drawWaitMs": 101.219,
+            "physMs": 0.457,
+            "rCpuMs": 1.635,
+            "dc": 2186,
+            "yaw": -139.98,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 302,
+            "vis": 302
+          }
+        }
+      }
+    },
+    "ab_sdfgi_off_diag.json.gz": {
+      "gamePid": 86371,
+      "gameExit": 0,
+      "loggerPid": 86373,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 53.254,
+          "meanMs": 18.778,
+          "p50Ms": 18.435,
+          "p95FloorMs": 24.633,
+          "p95NrMs": 24.694,
+          "p99Ms": 25.976,
+          "maxMs": 44.664,
+          "over23012": 55,
+          "over33333": 1,
+          "over50": 0,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 44.664,
+            "gdProcMs": 0.011,
+            "drawWaitMs": 44.653,
+            "physMs": 0.98,
+            "rCpuMs": 1.161,
+            "dc": 377,
+            "yaw": -34.98,
+            "dyaw": 0.0,
+            "feet": [
+              33.48,
+              -0.31,
+              1.31
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_sdfgi_off_diag": {
+          "n": 711,
+          "fps": 58.122,
+          "meanMs": 17.205,
+          "p50Ms": 16.965,
+          "p95FloorMs": 19.003,
+          "p95NrMs": 19.009,
+          "p99Ms": 19.963,
+          "maxMs": 71.717,
+          "over23012": 3,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 71.717,
+            "gdProcMs": 0.014,
+            "drawWaitMs": 71.703,
+            "physMs": 0.538,
+            "rCpuMs": 1.604,
+            "dc": 2166,
+            "yaw": -139.94,
+            "dyaw": -10.08,
+            "feet": [
+              19.11,
+              -0.5,
+              7.19
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "C2_baseline": {
+          "n": 661,
+          "fps": 53.223,
+          "meanMs": 18.789,
+          "p50Ms": 18.271,
+          "p95FloorMs": 24.366,
+          "p95NrMs": 24.366,
+          "p99Ms": 26.337,
+          "maxMs": 94.589,
+          "over23012": 58,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 94.589,
+            "gdProcMs": 0.02,
+            "drawWaitMs": 94.569,
+            "physMs": 0.617,
+            "rCpuMs": 1.73,
+            "dc": 2167,
+            "yaw": -139.96,
+            "dyaw": -10.08,
+            "feet": [
+              19.01,
+              -0.57,
+              7.14
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        }
+      }
+    },
+    "candidate_aba.json.gz": {
+      "gamePid": 86856,
+      "gameExit": 0,
+      "loggerPid": 86858,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 53.104,
+          "meanMs": 18.831,
+          "p50Ms": 18.43,
+          "p95FloorMs": 24.62,
+          "p95NrMs": 24.636,
+          "p99Ms": 28.816,
+          "maxMs": 102.188,
+          "over23012": 53,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 102.188,
+            "gdProcMs": 0.016,
+            "drawWaitMs": 102.172,
+            "physMs": 0.48,
+            "rCpuMs": 1.604,
+            "dc": 2205,
+            "yaw": -140.1,
+            "dyaw": -10.08,
+            "feet": [
+              18.93,
+              -0.44,
+              7.06
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_candidate_aba": {
+          "n": 670,
+          "fps": 54.267,
+          "meanMs": 18.427,
+          "p50Ms": 17.801,
+          "p95FloorMs": 23.022,
+          "p95NrMs": 23.117,
+          "p99Ms": 26.015,
+          "maxMs": 97.189,
+          "over23012": 35,
+          "over33333": 4,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 97.189,
+            "gdProcMs": 0.026,
+            "drawWaitMs": 97.163,
+            "physMs": 0.567,
+            "rCpuMs": 1.164,
+            "dc": 1649,
+            "yaw": -140.06,
+            "dyaw": -10.08,
+            "feet": [
+              18.81,
+              -0.52,
+              7.04
+            ],
+            "act": 289,
+            "vis": 20
+          }
+        },
+        "C2_baseline": {
+          "n": 596,
+          "fps": 48.515,
+          "meanMs": 20.612,
+          "p50Ms": 19.799,
+          "p95FloorMs": 27.309,
+          "p95NrMs": 27.373,
+          "p99Ms": 30.91,
+          "maxMs": 103.441,
+          "over23012": 110,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 103.441,
+            "gdProcMs": 0.032,
+            "drawWaitMs": 103.409,
+            "physMs": 0.649,
+            "rCpuMs": 1.921,
+            "dc": 2201,
+            "yaw": -140.09,
+            "dyaw": -10.08,
+            "feet": [
+              18.87,
+              -0.51,
+              7.05
+            ],
+            "act": 296,
+            "vis": 296
+          }
+        }
+      }
+    },
+    "formal_surface_on.json.gz": {
+      "gamePid": 87095,
+      "gameExit": 0,
+      "loggerPid": 87097,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2526,
+        "fps": 55.187,
+        "meanMs": 18.12,
+        "p50Ms": 17.603,
+        "p95FloorMs": 23.037,
+        "p95NrMs": 23.037,
+        "p99Ms": 25.881,
+        "maxMs": 145.638,
+        "over23012": 128,
+        "over33333": 8,
+        "over50": 6,
+        "over100": 3
+      },
+      "allowedOverP95BudgetN": 126,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2527,
+      "over100Spikes": [
+        {
+          "frameIdx": 628,
+          "wallMs": 135.383,
+          "leg": 5,
+          "yaw": -135.61,
+          "dyaw": -20.17,
+          "feet": [
+            18.953,
+            -0.57,
+            7.17
+          ],
+          "dc": 1766,
+          "tris": 1806340,
+          "active": 304,
+          "visible": 304,
+          "loaded": 304,
+          "released": 0,
+          "aboveFar": false,
+          "outcropShadows": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1286,
+          "wallMs": 145.638,
+          "leg": 9,
+          "yaw": -136.21,
+          "dyaw": -30.26,
+          "feet": [
+            18.936,
+            -0.256,
+            7.17
+          ],
+          "dc": 1709,
+          "tris": 1633650,
+          "active": 306,
+          "visible": 20,
+          "loaded": 306,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1940,
+          "wallMs": 115.914,
+          "leg": 13,
+          "yaw": -134.76,
+          "dyaw": -20.17,
+          "feet": [
+            19.017,
+            -0.491,
+            7.208
+          ],
+          "dc": 1628,
+          "tris": 1627484,
+          "active": 306,
+          "visible": 20,
+          "loaded": 306,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        }
+      ]
+    },
+    "formal_surface_off.json.gz": {
+      "gamePid": 87379,
+      "gameExit": 0,
+      "loggerPid": 87381,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2435,
+        "fps": 53.289,
+        "meanMs": 18.766,
+        "p50Ms": 18.36,
+        "p95FloorMs": 24.406,
+        "p95NrMs": 24.423,
+        "p99Ms": 26.227,
+        "maxMs": 119.277,
+        "over23012": 215,
+        "over33333": 7,
+        "over50": 2,
+        "over100": 1
+      },
+      "allowedOverP95BudgetN": 121,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2436,
+      "over100Spikes": [
+        {
+          "frameIdx": 606,
+          "wallMs": 119.277,
+          "leg": 5,
+          "yaw": -134.85,
+          "dyaw": -30.25,
+          "feet": [
+            18.944,
+            -0.539,
+            7.175
+          ],
+          "dc": 2119,
+          "tris": 2019020,
+          "active": 289,
+          "visible": 289,
+          "loaded": 289,
+          "released": 0,
+          "aboveFar": false,
+          "outcropShadows": true,
+          "offshoreTownCull": false
+        }
+      ]
+    },
+    "formal_surface_oa_off.json.gz": {
+      "gamePid": 87562,
+      "gameExit": 0,
+      "loggerPid": 87564,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2647,
+        "fps": 57.827,
+        "meanMs": 17.293,
+        "p50Ms": 16.75,
+        "p95FloorMs": 22.137,
+        "p95NrMs": 22.139,
+        "p99Ms": 24.322,
+        "maxMs": 129.96,
+        "over23012": 65,
+        "over33333": 7,
+        "over50": 4,
+        "over100": 2
+      },
+      "allowedOverP95BudgetN": 132,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2648,
+      "over100Spikes": [
+        {
+          "frameIdx": 650,
+          "wallMs": 129.96,
+          "leg": 5,
+          "yaw": -135.32,
+          "dyaw": -30.26,
+          "feet": [
+            19.006,
+            -0.48,
+            7.196
+          ],
+          "dc": 1637,
+          "tris": 1628136,
+          "active": 299,
+          "visible": 20,
+          "loaded": 299,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1324,
+          "wallMs": 100.221,
+          "leg": 9,
+          "yaw": -134.79,
+          "dyaw": -10.08,
+          "feet": [
+            19.07,
+            -0.274,
+            7.242
+          ],
+          "dc": 1674,
+          "tris": 1630104,
+          "active": 299,
+          "visible": 20,
+          "loaded": 299,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        }
+      ]
+    },
+    "formal_reef_on.json.gz": {
+      "gamePid": 87736,
+      "gameExit": 0,
+      "loggerPid": 87738,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1844,
+        "fps": 59.832,
+        "meanMs": 16.713,
+        "p50Ms": 16.684,
+        "p95FloorMs": 19.786,
+        "p95NrMs": 19.812,
+        "p99Ms": 21.545,
+        "maxMs": 44.444,
+        "over23012": 7,
+        "over33333": 4,
+        "over50": 0,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 92,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1845,
+      "over100Spikes": []
+    },
+    "formal_rain_night_on.json.gz": {
+      "gamePid": 88211,
+      "gameExit": 0,
+      "loggerPid": 88213,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1607,
+        "fps": 52.411,
+        "meanMs": 19.08,
+        "p50Ms": 18.966,
+        "p95FloorMs": 20.473,
+        "p95NrMs": 20.478,
+        "p99Ms": 21.098,
+        "maxMs": 24.025,
+        "over23012": 1,
+        "over33333": 0,
+        "over50": 0,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 80,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1608,
+      "over100Spikes": []
+    },
+    "formal_rain_night_on_invalid_neg.json.gz": {
+      "gamePid": 87955,
+      "gameExit": 1,
+      "loggerPid": 87957,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1568,
+        "fps": 51.217,
+        "meanMs": 19.525,
+        "p50Ms": 19.356,
+        "p95FloorMs": 21.055,
+        "p95NrMs": 21.06,
+        "p99Ms": 24.015,
+        "maxMs": 63.13,
+        "over23012": 22,
+        "over33333": 3,
+        "over50": 1,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 78,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1569,
+      "over100Spikes": []
+    }
+  },
+  "formalGatePreservation": {
+    "thresholds": {
+      "fpsMin": 45.0,
+      "p95MaxMs": 23.012,
+      "over100MsTurnSpikesAllowed": 0
+    },
+    "formalWindowsRerun": 0,
+    "surfaceOa01On": {
+      "verdict": "FAIL",
+      "fps": 55.187,
+      "meanMs": 18.12,
+      "p95FloorMs": 23.037,
+      "p95NrMs": 23.037,
+      "maxMs": 145.638,
+      "over23012Count": 128,
+      "allowedOver23012Budget": 126,
+      "over100Count": 3,
+      "gapMs": 0.025,
+      "note": "Absolute FAIL retained; 0.025ms overrun and 3x >100ms spikes cannot be waived."
+    },
+    "surfaceOa01Off": {
+      "sustainedVerdict": "PASS",
+      "turnSpikeVerdict": "FAIL",
+      "fps": 57.827,
+      "p95FloorMs": 22.137,
+      "p95NrMs": 22.139,
+      "maxMs": 129.96,
+      "over100Count": 2
+    },
+    "surfacePerfOffControl": {
+      "fps": 53.289,
+      "p95FloorMs": 24.406,
+      "p95NrMs": 24.423,
+      "maxMs": 119.277,
+      "over23012Count": 215,
+      "over100Count": 1,
+      "sameBatchOnDeltaP95Ms": {
+        "floor": -1.369,
+        "nr": -1.386
+      }
+    },
+    "reefOn30s": {
+      "verdict": "PASS",
+      "fps": 59.832,
+      "p95FloorMs": 19.786,
+      "p95NrMs": 19.812,
+      "maxMs": 44.444
+    },
+    "rainNightOn30s": {
+      "verdict": "PASS",
+      "fps": 52.411,
+      "p95FloorMs": 20.473,
+      "p95NrMs": 20.478,
+      "maxMs": 24.025,
+      "scopeNote": "30s protection only; does NOT substitute for E01 10-minute thermal soak (OP-25 remains OPEN)."
+    },
+    "negativeSamplesPreserved": [
+      "dev: formal_rain_night_on_invalid_neg (pause menu focus=false, exit=1)",
+      "qa: p1_parse_err_neg (1/1 technical invalid startup retry: GDScript type-inference parse error in qa_runner.gd before game boot, exit=1, 0 timed frames)"
+    ]
+  },
+  "diagnosticErrata": [
+    {
+      "id": "ERRATA-01",
+      "topic": "drawWaitMs and gdProcMs in ablation.gd::_on_ab_frame",
+      "devClaim": "Asserted 100.14 ms was entirely RenderingServer::draw() / GPU-side time while GDScript was 0.02 ms.",
+      "correctedFact": "ablation.gd:44-75 computes gdProcMs as the interval from process_frame signal to call_deferred, not total script execution time across all nodes/physics/callbacks; drawWaitMs = max(0, wallMs - prev_gd) is an unattributed wall-time residual that conflates CPU/render-thread/driver submission, sync, VSync wait, and GPU time. Metal GPU timer (viewport_get_measured_render_time_gpu) returns 0.0 (NOT_AVAILABLE) -> strictly UNKNOWN."
+    },
+    {
+      "id": "ERRATA-02",
+      "topic": "Class 1 vis_budget & candidate_aba attribution boundaries",
+      "devClaim": "Used vis_budget (-1.324 ms P95) and candidate_aba to summarize VIS/GI savings.",
+      "correctedFact": "Class 1 ab_vis_budget simultaneously hid far town, mounted buildings, space_budget, deep seabed, Near shadows, and G21Life, so savings cannot be attributed to a single district/seabed/shadow group. candidate_aba hot-switched 264 meshes in-process and drifted +1.781 ms mean / +2.689 ms P95 (PARTIAL); its average cannot represent steady-state GI savings."
+    },
+    {
+      "id": "ERRATA-03",
+      "topic": "Dev indoor_cottage_day visual check invalid for indoor GI equivalence",
+      "devClaim": "Claimed zero indoor SDFGI degradation based on indoor_cottage_day_on/off.jpg.",
+      "correctedFact": "Dev placed camera at (-2.6, 4.15, 1.2) which is OUTSIDE the south cottage wall (interior Z in [-7.45, 0.08]) and waited only 16 frames. Independent true-interior startup-level shots (is_player_indoors=true, 95-130 settle frames) prove massive luminance/occlusion shifts (+31% day, +57% bedroom, +124% rain-night, MAD up to 31.36/255)."
+    },
+    {
+      "id": "ERRATA-04",
+      "topic": "Exact GI demoted mesh, triangle, and OutdoorsA8 MultiMesh counts & misclassifications",
+      "devClaim": "Claimed 858,353 tris (79.5%) non-structural decor, 13 MultiMeshes / 1,585 grass/foliage instances, and Sash/structural 100% STATIC.",
+      "correctedFact": "Exact GLB & live runtime audit shows 251 newly demoted cottage meshes totaling 616,975 tris (57.15%; 157,736 tris of doors/props and 27,224 tris of emissive/curtains were already DYNAMIC), including 5 misclassified 'A85 | retained Sash' window sashes, entire A85 fireplace firebox/lintel/dressing/flagstone, and 2 A5 kitchen worktops. OutdoorsA8 mounts 12 MultiMeshes with 1,587 instances, of which 153 are non-vegetation rock/step instances (A8_MM_steps=1, A8_MM_ledge=31, A8_MM_weathered=121)."
+    },
+    {
+      "id": "ERRATA-05",
+      "topic": "Turn spike root cause and target gap",
+      "devClaim": "Attributed turn spikes to RenderingServer::draw()/GPU side; excluded script/CPU/streaming.",
+      "correctedFact": "Specific render-pass root cause of >100 ms turn spikes remains UNKNOWN/SUSPECTED (CPU/render-thread/submission/sync paths not excluded). PERF ON had 3x >100 ms (max 145.638 ms) vs OFF 1x >100 ms (max 119.277 ms); single batch does not prove causal regression, turn spike 25% improvement goal was NOT met, TURN_SPIKE_SUBGATE remains FAIL."
+    }
+  ]
+}

@@ -1,3 +1,17 @@
+# TE-PERF-RENDER-01 · HOLD 状态独立定向 QA（L2）· 2026-12-17
+
+**VISIBILITY_QA=FAIL · GI_CONTRIBUTION_QA=FAIL · GI_INCREMENTAL_COST_QA=PASS_SCOPED_DIAGNOSTIC_ONLY · PERF_ROLLBACK_QA=PASS_SCOPED · PROTECTION_QA=PASS_SCOPED · VIS_RECOMMENDATION=REVERT_RECOMMENDED · GI_RECOMMENDATION=REVERT_RECOMMENDED · SURFACE_PERFORMANCE_GATE_OA01_ON=FAIL（继承 `23.037 ms > 23.012 ms`, 3 帧 `>100 ms`）· TURN_SPIKE_SUBGATE=FAIL · LEGACY_SHORE_LOOP_GATE=FAIL（历史保留）· RESOURCE_RESIDENCE_GATE=PARTIAL · LONG_THERMAL_E01_10MIN_GATE=NOT_RUN · WORKSPACE_GATE=PASS · QA_LEVEL=L2 · PERF_RENDER_01_INDEPENDENT_QA_STATUS=FAIL · QA_STATUS=FAIL · ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+零生产改动复验锁定源码 `cba49922210124209b7a5b0041650c387b8e87c7`（本地开发 HEAD `47796fc3`，第一阶段公开快照 `20c39096`，前序 R02 源码 `1f0ebac9`；干净独立 Antigravity Neon 会话，已披露同模型家族限制；`3/3` 独立进程、`3/3` 12.2 s 短窗、`0` 正式窗重跑、`1/1` 解析启动负样本保留）。修正开发口径：`ablation.gd` 的 `drawWaitMs` 是残差非 GPU 独占实测、Metal GPU 计时 `UNKNOWN`、转向尖峰根因仍 `UNKNOWN/SUSPECTED`；开发 `indoor_cottage_day` 机位在小屋南墙外（`z=1.2`）仅等 16 帧；实际降级为 `251` 网格/`616,975` 面（非 `858,353`）与 `OutdoorsA8` `12` MultiMesh/`1,587` 实例（非 `13`/`1,585`）。
+
+**QA-A（`VISIBILITY_QA=FAIL`，建议 `REVERT_RECOMMENDED`）**：近相位第一人称对照（`dt=0.183–0.193 s`）证实两项直接可见 P1 回归：(1) 离岸船高 `(55.0, 1.85, -14.0)` 与近边界 `(28.0, 1.85, -15.5)`（`x>=11.5, z>=-16.0`）整片裁除可见盐风镇屋顶群、`NorthHeadlandUpland` 山体与岬角橄榄树，留悬空道路细线；(2) `_above_water_far` 下调至 `wl+0.12` 在海面浮游时无差别隐藏全部 `35–36` 块 `G21Life` 与 `28–33` 露头阴影，实拍浅水 `(39.5, 0.35, 11.0)` 两只活体招潮蟹凭空消失。R02 `(3.0, 9.5)` 返岸 PASS（`0.5576 m`），`--no-s2a-energy-opt` 仅旁路远镇 VIS 半段。
+
+**QA-B（`GI_CONTRIBUTION_QA=FAIL` · `GI_INCREMENTAL_COST_QA=PASS_SCOPED_DIAGNOSTIC_ONLY`，建议 `REVERT_RECOMMENDED`）**：`cat_tok` 误筛 `5` 个 `A85 | retained Sash` 窗框、壁炉火膛/过梁/石饰、2 段厨房台面及 `153` 个 `OutdoorsA8` 岩块/石阶；独立启动级真实室内（`is_player_indoors=true`，95–130 帧稳定）实拍证实 SDFGI 遮挡丢失致雨夜壁炉亮度 `+124%`（`MAD 31.36/255`）、日间 `+31%`、卧室 `+57%`。固定 `VIS=ON` 三进程启动级括号（全 `nominal + AC_FULL / exit=0,0`，漂移 `-0.134/-0.076 ms`）测得 GI 单项仅 **`-0.083 ms` mean / `-0.403(fl) -0.413(nr) ms` P95（`+0.257 FPS`）**。19 真实档指纹（`1cef8283...`）与隔离 `F5/F9` 全通（8 张公开对照图均零试用猫）。核实本机未装 Xcode（`xctrace` 不可用，`/usr/bin/sample` 可用），已审查 L3 最小诊断提案（未授权、未执行），维持 HOLD 并立即停止。
+
+[独立 QA 报告](evidence/perf-render-01-qa/report.md) · [门禁](evidence/perf-render-01-qa/gates.json) · [QA-0 勘误](evidence/perf-render-01-qa/errata-and-qa0.json) · [VIS 与回退](evidence/perf-render-01-qa/visibility-and-rollback.json) · [GI 审计与三进程归因](evidence/perf-render-01-qa/gi-audit-and-attribution.json) · [L3 审查](evidence/perf-render-01-qa/turn-and-l3-review.json) · [索引](evidence/perf-render-01-qa/index.json)
+
+---
+
 # TE-PERF-RENDER-01 · 公共渲染预算与转向卡顿集中治理（L2 开发第一阶段）· 2026-12-17
 
 **SHORT_ATTRIBUTION_GATE=PARTIAL · SURFACE_PERFORMANCE_GATE_OA01_ON=FAIL · SURFACE_PERFORMANCE_GATE_OA01_OFF_SUSTAINED=PASS（转向 FAIL）· TURN_SPIKE_SUBGATE=FAIL（`RENDER-TURN-SPIKE-01` P1）· REEF_PROTECTION_GATE=PASS · RAIN_NIGHT_PROTECTION_GATE_30S=PASS · CROSS_SYSTEM_PROTECTION_GATE=PASS · REAL_SAVES_19_PATHS_GATE=PASS · LEGACY_SHORE_LOOP_GATE=FAIL（历史保留）· QA_LEVEL=L2 · QA_STATUS=NOT_RUN（本轮；原 OA01 FAIL 保留，R01 回退与 R02 着色器子项均已 APPROVED_SCOPED 收口）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

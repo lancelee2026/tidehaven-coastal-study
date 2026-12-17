@@ -1,0 +1,2752 @@
+{
+  "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "visibilityQaVerdict": "FAIL",
+  "visRecommendation": "REVERT_RECOMMENDED",
+  "confirmedP1Regressions": [
+    {
+      "id": "P1-VIS-01",
+      "title": "Visible Saltwind Town skyline, NorthHeadlandUpland hillside, and headland olive groves culled from offshore/boat inside x>=11.5, z>=-16.0",
+      "evidence": [
+        "media/qa_vis_offshore_to_town_vis_off.jpg vs media/qa_vis_offshore_to_town_vis_on.jpg (eye=(55.0, 1.85, -14.0), dt=0.185s)",
+        "qa_vis_z_boundary_town (eye=(28.0, 1.85, -15.5), dt=0.193s, upland & lighthouse-adjacent olive grove vanish)"
+      ],
+      "mechanism": "world_loader.gd:1837-1881 triggers _energy_far_town_cull across the entire x>=11.5, z>=-16.0 half-plane without altitude or line-of-sight checks, hiding all 23 town production_buildings, NorthHeadlandUpland, mounted cafe/grocery, and 7 SpaceBudget areas, leaving a floating gravel road ribbon in sky and causing whole-district pop-in across z=-22."
+    },
+    {
+      "id": "P1-VIS-02",
+      "title": "Visible shallow-water G21Life (crabs, shallow seagrass, moon jellies) and Near outcrop shadows culled during normal SURFACE_SWIM",
+      "evidence": [
+        "media/qa_vis_shallow_refract_vis_off.jpg vs media/qa_vis_shallow_refract_vis_on.jpg (eye=(39.5, 0.35, 11.0), dt=0.183s, MAD=20.165/255)",
+        "visHysteresisMatrix.waterlineHysteresis & shoreLoopR02Qa.snapshots.surfaceSwim (y=0.177..0.384 -> g21Vis 0/35..36, shOn=0)"
+      ],
+      "mechanism": "coast_world_stream.gd:356-360 lowered _above_water_far threshold from wl+1.15 to wl+0.12 (0.154m), and _apply_tile_visibility:390 hides G21Life for ALL tiles (not just deep tiles max_y<=-4.5) when _above_water_far=true. Two live sunlit shallow mudflat crabs in tile (0,1) vanish directly beneath the surface swimmer; additionally the wl+0.05..0.12 band intersects surface wave bobbing."
+    }
+  ],
+  "tightPhaseVisPairs": {
+    "vis_shallow_refract": {
+      "eye": [
+        39.5,
+        0.35,
+        11.0
+      ],
+      "look": [
+        0.552,
+        -0.778,
+        0.301
+      ],
+      "actualPlayerCamera": true,
+      "surfaceClockDeltaS": 0.183,
+      "pixelDiffOnVsOff": {
+        "madRgb255": 20.165,
+        "p99MaxCh255": 188.0,
+        "maxCh255": 247.0,
+        "pctOver5_255": 92.08,
+        "pctOver15_255": 55.14,
+        "meanLumBase": 128.47,
+        "meanLumTest": 117.24,
+        "deltaLumTestMinusBase": -11.24,
+        "relLumChangePct": -8.7
+      },
+      "visOnState": {
+        "offshoreTownCull": true,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 301,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 141
+      },
+      "visOffState": {
+        "offshoreTownCull": false,
+        "farTownCull": false,
+        "townUplandVisible": true,
+        "townProdBuildingsVisible": 23,
+        "mountedBuildingsHiddenIds": [],
+        "spaceBudgetCulledAreas": [],
+        "aboveWaterFar": false,
+        "visibleTiles": 306,
+        "activeTiles": 306,
+        "nearMeshShadowOn": 28,
+        "nearG21Visible": 35,
+        "nearG21Hidden": 0,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 247
+      }
+    },
+    "vis_offshore_to_town": {
+      "eye": [
+        55.0,
+        1.85,
+        -14.0
+      ],
+      "look": [
+        -0.424,
+        0.017,
+        -0.906
+      ],
+      "actualPlayerCamera": true,
+      "surfaceClockDeltaS": 0.185,
+      "pixelDiffOnVsOff": {
+        "madRgb255": 8.114,
+        "p99MaxCh255": 90.0,
+        "maxCh255": 163.0,
+        "pctOver5_255": 38.0,
+        "pctOver15_255": 22.53,
+        "meanLumBase": 162.71,
+        "meanLumTest": 162.88,
+        "deltaLumTestMinusBase": 0.18,
+        "relLumChangePct": 0.1
+      },
+      "visOnState": {
+        "offshoreTownCull": true,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 318,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 267
+      },
+      "visOffState": {
+        "offshoreTownCull": false,
+        "farTownCull": false,
+        "townUplandVisible": true,
+        "townProdBuildingsVisible": 23,
+        "mountedBuildingsHiddenIds": [],
+        "spaceBudgetCulledAreas": [],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 323,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 690
+      }
+    },
+    "vis_z_boundary_town": {
+      "eye": [
+        28.0,
+        1.85,
+        -15.5
+      ],
+      "look": [
+        -0.265,
+        0.023,
+        -0.964
+      ],
+      "actualPlayerCamera": true,
+      "surfaceClockDeltaS": 0.193,
+      "pixelDiffOnVsOff": {
+        "madRgb255": 6.129,
+        "p99MaxCh255": 72.0,
+        "maxCh255": 156.0,
+        "pctOver5_255": 36.99,
+        "pctOver15_255": 17.39,
+        "meanLumBase": 164.77,
+        "meanLumTest": 165.68,
+        "deltaLumTestMinusBase": 0.91,
+        "relLumChangePct": 0.6
+      },
+      "visOnState": {
+        "offshoreTownCull": true,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 323,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 285
+      },
+      "visOffState": {
+        "offshoreTownCull": false,
+        "farTownCull": false,
+        "townUplandVisible": true,
+        "townProdBuildingsVisible": 23,
+        "mountedBuildingsHiddenIds": [],
+        "spaceBudgetCulledAreas": [],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 323,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 742
+      }
+    },
+    "vis_boat_to_shore": {
+      "eye": [
+        32.0,
+        1.85,
+        6.0
+      ],
+      "look": [
+        -0.959,
+        0.032,
+        -0.282
+      ],
+      "actualPlayerCamera": true,
+      "surfaceClockDeltaS": 0.217,
+      "pixelDiffOnVsOff": {
+        "madRgb255": 7.695,
+        "p99MaxCh255": 74.0,
+        "maxCh255": 157.0,
+        "pctOver5_255": 39.82,
+        "pctOver15_255": 23.93,
+        "meanLumBase": 173.04,
+        "meanLumTest": 172.97,
+        "deltaLumTestMinusBase": -0.07,
+        "relLumChangePct": -0.0
+      },
+      "visOnState": {
+        "offshoreTownCull": true,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 323,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 1266
+      },
+      "visOffState": {
+        "offshoreTownCull": false,
+        "farTownCull": false,
+        "townUplandVisible": true,
+        "townProdBuildingsVisible": 23,
+        "mountedBuildingsHiddenIds": [],
+        "spaceBudgetCulledAreas": [],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 323,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 1296
+      }
+    },
+    "vis_cottage_window": {
+      "eye": [
+        -1.45,
+        4.25,
+        -2.85
+      ],
+      "look": [
+        0.988,
+        -0.151,
+        0.013
+      ],
+      "actualPlayerCamera": true,
+      "surfaceClockDeltaS": 0.198,
+      "pixelDiffOnVsOff": {
+        "madRgb255": 8.829,
+        "p99MaxCh255": 52.0,
+        "maxCh255": 157.0,
+        "pctOver5_255": 64.86,
+        "pctOver15_255": 30.51,
+        "meanLumBase": 142.83,
+        "meanLumTest": 147.48,
+        "deltaLumTestMinusBase": 4.65,
+        "relLumChangePct": 3.3
+      },
+      "visOnState": {
+        "offshoreTownCull": false,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 306,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 275
+      },
+      "visOffState": {
+        "offshoreTownCull": false,
+        "farTownCull": true,
+        "townUplandVisible": false,
+        "townProdBuildingsVisible": 0,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "aboveWaterFar": true,
+        "visibleTiles": 20,
+        "activeTiles": 306,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "drawCalls": 271
+      }
+    }
+  },
+  "hysteresisLiveMatrix": {
+    "waterlineHysteresis": [
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 52,
+          "nodeCount": 4134,
+          "resourceCount": 2261,
+          "triangles": 239568,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          39.5,
+          1.834,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          1.174,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 35,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 28,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_boat_1.80",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 139,
+          "nodeCount": 4134,
+          "resourceCount": 2261,
+          "triangles": 788748,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          39.5,
+          0.384,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.276,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 35,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 28,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_surface_0.35",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 146,
+          "nodeCount": 4134,
+          "resourceCount": 2261,
+          "triangles": 822376,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          39.5,
+          0.174,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.486,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 35,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 28,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_just_above_0.14",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": false,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 263,
+          "nodeCount": 4134,
+          "resourceCount": 2261,
+          "triangles": 1004652,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": true,
+        "deepHiddenTiles": 0,
+        "eye": [
+          39.5,
+          0.094,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.566,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": false,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 0,
+        "nearG21Visible": 35,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 28,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 306,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_crest_0.06",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 306,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": false,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 328,
+          "nodeCount": 4135,
+          "resourceCount": 2261,
+          "triangles": 1089115,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": true,
+        "deepHiddenTiles": 0,
+        "eye": [
+          39.5,
+          -0.316,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.976,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": false,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 0,
+        "nearG21Visible": 35,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 28,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 306,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_submerged_-0.35",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 306,
+        "waterBlend": 1.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": false,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 265,
+          "nodeCount": 4135,
+          "resourceCount": 2261,
+          "triangles": 995421,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": true,
+        "deepHiddenTiles": 0,
+        "eye": [
+          39.5,
+          0.124,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.536,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": false,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 0,
+        "nearG21Visible": 35,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 28,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 306,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_rise_0.09_hyst",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 306,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 149,
+          "nodeCount": 4135,
+          "resourceCount": 2261,
+          "triangles": 793041,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          39.5,
+          0.184,
+          11.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          39.5,
+          -0.476,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 35,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 28,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 35,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "y_rise_0.15_above",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      }
+    ],
+    "xHysteresis": [
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 83,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 235031,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          9.0,
+          1.5,
+          2.0
+        ],
+        "farTownCull": false,
+        "feet": [
+          9.0,
+          -0.12,
+          2.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "x_9.0_in",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 77,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 232854,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          10.5,
+          1.5,
+          2.0
+        ],
+        "farTownCull": false,
+        "feet": [
+          10.5,
+          -0.12,
+          2.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "x_10.5_hyst_keep_false",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 76,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 232124,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          11.6,
+          1.5,
+          2.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          11.6,
+          -0.12,
+          2.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "x_11.6_enter_true",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 77,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 232854,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          10.5,
+          1.5,
+          2.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          10.5,
+          -0.12,
+          2.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "x_10.5_hyst_keep_true",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 83,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 235031,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          9.4,
+          1.5,
+          2.0
+        ],
+        "farTownCull": false,
+        "feet": [
+          9.4,
+          -0.12,
+          2.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "x_9.4_exit_false",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      }
+    ],
+    "zHysteresis": [
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 419,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 685889,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          15.0,
+          0.35,
+          -15.5
+        ],
+        "farTownCull": true,
+        "feet": [
+          15.0,
+          -0.31,
+          -15.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "z_-15.5_enter_true",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 363,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 701041,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          15.0,
+          0.35,
+          -18.0
+        ],
+        "farTownCull": true,
+        "feet": [
+          15.0,
+          -0.31,
+          -18.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "z_-18.0_hyst_keep_true",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 722,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 755869,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          15.0,
+          0.35,
+          -22.5
+        ],
+        "farTownCull": false,
+        "feet": [
+          15.0,
+          -0.31,
+          -22.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "z_-22.5_exit_false",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 822,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 939362,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          15.0,
+          0.35,
+          -18.0
+        ],
+        "farTownCull": false,
+        "feet": [
+          15.0,
+          -0.31,
+          -18.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "z_-18.0_hyst_keep_false",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      {
+        "aboveWaterFar": true,
+        "activeTiles": 289,
+        "counters": {
+          "drawCalls": 419,
+          "nodeCount": 4031,
+          "resourceCount": 2261,
+          "triangles": 685889,
+          "vramMiB": 2970.84375
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 269,
+        "eye": [
+          15.0,
+          0.35,
+          -15.5
+        ],
+        "farTownCull": true,
+        "feet": [
+          15.0,
+          -0.31,
+          -15.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 7,
+          "jelliesMounted": 41,
+          "jelliesVisible": 38,
+          "tiles": 30
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 30,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 22,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 30,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 30,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "z_-15.5_reenter_true",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      }
+    ]
+  },
+  "shoreLoopR02Qa": {
+    "backReached": true,
+    "downMode": 2,
+    "downReached": true,
+    "finalDistXZ": 0.5576,
+    "finalMode": 0,
+    "passed": true,
+    "riseMode": 1,
+    "seaMode": 1,
+    "snapshots": {
+      "returned": {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 582,
+          "nodeCount": 4142,
+          "resourceCount": 2261,
+          "triangles": 976936,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          3.557,
+          1.691,
+          9.529
+        ],
+        "farTownCull": false,
+        "feet": [
+          3.557,
+          0.091,
+          9.529
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 36
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 36,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 33,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 36,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 36,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "shore_returned",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      "risen": {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 228,
+          "nodeCount": 4156,
+          "resourceCount": 2261,
+          "triangles": 945613,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          32.214,
+          0.335,
+          9.5
+        ],
+        "farTownCull": true,
+        "feet": [
+          32.214,
+          -0.325,
+          9.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 36
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 36,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 33,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 36,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 36,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "shore_risen",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      "start": {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 113,
+          "nodeCount": 4142,
+          "resourceCount": 2261,
+          "triangles": 284701,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          3.0,
+          1.801,
+          9.5
+        ],
+        "farTownCull": false,
+        "feet": [
+          3.0,
+          0.201,
+          9.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 36
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 36,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 33,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 36,
+        "offshoreTownCull": false,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 36,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "shore_start",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      },
+      "submerged": {
+        "aboveWaterFar": false,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 389,
+          "nodeCount": 4156,
+          "resourceCount": 2261,
+          "triangles": 1060541,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": true,
+        "deepHiddenTiles": 0,
+        "eye": [
+          32.21,
+          -0.969,
+          9.5
+        ],
+        "farTownCull": true,
+        "feet": [
+          32.21,
+          -1.629,
+          9.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": false,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 36
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 0,
+        "nearG21Visible": 36,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 33,
+        "nearTilesCount": 36,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 36,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 306,
+        "spaceBudgetCulledAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [],
+        "submergedCull": true,
+        "tag": "shore_submerged",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 306,
+        "waterBlend": 0.961,
+        "waterline": 0.034
+      },
+      "surfaceSwim": {
+        "aboveWaterFar": true,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 227,
+          "nodeCount": 4156,
+          "resourceCount": 2261,
+          "triangles": 978687,
+          "vramMiB": 2971.75
+        },
+        "daylightOutcropShadows": false,
+        "deepHiddenTiles": 286,
+        "eye": [
+          31.77,
+          0.177,
+          9.5
+        ],
+        "farTownCull": true,
+        "feet": [
+          31.77,
+          -0.483,
+          9.5
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": true,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 36
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [
+          "coastal_cafe_01",
+          "coastal_grocery_01"
+        ],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": false,
+          "coastal_grocery_01": false,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 36,
+        "nearG21Visible": 0,
+        "nearMeshShadowOff": 33,
+        "nearMeshShadowOn": 0,
+        "nearTilesCount": 36,
+        "offshoreTownCull": true,
+        "perfVisEnabled": true,
+        "readyAtFeet": true,
+        "readyTilesCount": 36,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": false,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 20,
+        "spaceBudgetCulledAreas": [
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "spaceBudgetVisibleAreas": [
+          "cottage"
+        ],
+        "submergedCull": false,
+        "tag": "shore_surface_swim",
+        "townProdBuildingsHidden": 23,
+        "townProdBuildingsVisible": 0,
+        "townUplandVisible": false,
+        "visibleTiles": 20,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      }
+    },
+    "startMode": 0,
+    "startXZ": [
+      3.0,
+      9.5
+    ]
+  },
+  "rollbackContractAudit": {
+    "verdict": "PASS_SCOPED",
+    "cliBindingsStaticVerified": {
+      "default": {
+        "vis": true,
+        "gi": true,
+        "oceanShader": "coastal_ocean_oa01.gdshader"
+      },
+      "--no-perf-render-01": {
+        "vis": false,
+        "gi": false,
+        "matchesPrior1f0ebac9": true
+      },
+      "--no-perf-render-01-vis": {
+        "vis": false,
+        "gi": true
+      },
+      "--no-perf-render-01-gi": {
+        "vis": true,
+        "gi": false,
+        "liveVerifiedIn": [
+          "p1_gi_off_1",
+          "p3_gi_off_2"
+        ]
+      },
+      "--no-s2a-energy-opt": {
+        "couplingNote": "world_loader.gd:1826 gates update_energy_visibility (far-town VIS half) behind energy_opt_enabled, while reef_water.gd/coast_world_stream.gd (waterline VIS half) is NOT gated by energy_opt_enabled."
+      }
+    },
+    "runtimeRollbackAllOffLiveVerified": {
+      "gi": {
+        "demotedArrayLen": 251,
+        "demotedDisabled": 0,
+        "demotedDynamic": 0,
+        "demotedInvalidFreed": 0,
+        "demotedStatic": 251,
+        "demotedValid": 251,
+        "libraryPerfGiEnabled": false,
+        "lightingGiScope": {
+          "giMode": "sdfgi",
+          "reflectionProbeCount": 4,
+          "reflectionProbes": [
+            {
+              "ambientMode": 0,
+              "interior": false,
+              "name": "cottage_a87_phase1_living_kitchen_dining_ReflProbe",
+              "size": [
+                9.32,
+                3.42,
+                7.55
+              ],
+              "updateMode": 0,
+              "visible": true
+            },
+            {
+              "ambientMode": 0,
+              "interior": false,
+              "name": "cottage_a87_phase1_bedroom_ReflProbe",
+              "size": [
+                3.93,
+                2.77,
+                5.39
+              ],
+              "updateMode": 0,
+              "visible": true
+            },
+            {
+              "ambientMode": 0,
+              "interior": false,
+              "name": "coastal_cafe_01_ReflProbe",
+              "size": [
+                7.35,
+                4.21,
+                4.95
+              ],
+              "updateMode": 0,
+              "visible": true
+            },
+            {
+              "ambientMode": 0,
+              "interior": false,
+              "name": "coastal_grocery_01_ReflProbe",
+              "size": [
+                7.35,
+                4.21,
+                4.95
+              ],
+              "updateMode": 0,
+              "visible": true
+            }
+          ],
+          "sdfgiBounceFeedback": 0.66,
+          "sdfgiCascades": 3,
+          "sdfgiEnabled": true,
+          "sdfgiEnergy": 1.65,
+          "sdfgiMinCellSize": 0.14,
+          "sdfgiReadSkyLight": true,
+          "sdfgiUseOcclusion": true,
+          "ssaoEnabled": true,
+          "ssilEnabled": false,
+          "voxelGiCount": 3,
+          "voxelGis": [
+            {
+              "hasData": false,
+              "name": "cottage_a87_phase1_VoxelGI",
+              "size": [
+                14.05,
+                4.37,
+                8.55
+              ],
+              "visible": false
+            },
+            {
+              "hasData": false,
+              "name": "coastal_cafe_01_VoxelGI",
+              "size": [
+                8.0,
+                4.96,
+                5.6
+              ],
+              "visible": false
+            },
+            {
+              "hasData": false,
+              "name": "coastal_grocery_01_VoxelGI",
+              "size": [
+                8.0,
+                4.96,
+                5.6
+              ],
+              "visible": false
+            }
+          ]
+        },
+        "outdoorsDynamicCount": 0,
+        "outdoorsMultiMeshCount": 12,
+        "outdoorsMultiMeshes": [
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 1,
+            "name": "A8_MM_steps",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 31,
+            "name": "A8_MM_ledge",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 121,
+            "name": "A8_MM_weathered",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 25,
+            "name": "A8_MM_low-shrub",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 6,
+            "name": "A8_MM_hydrangea",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 6,
+            "name": "A8_MM_lavender",
+            "visible": true
+          },
+          {
+            "castShadow": 0,
+            "giMode": "STATIC",
+            "instances": 13,
+            "name": "A8_MM_daisies",
+            "visible": true
+          },
+          {
+            "castShadow": 0,
+            "giMode": "STATIC",
+            "instances": 19,
+            "name": "A8_MM_ivy",
+            "visible": true
+          },
+          {
+            "castShadow": 0,
+            "giMode": "STATIC",
+            "instances": 445,
+            "name": "A8_MM_grass-a",
+            "visible": true
+          },
+          {
+            "castShadow": 0,
+            "giMode": "STATIC",
+            "instances": 268,
+            "name": "A8_MM_grass-b",
+            "visible": true
+          },
+          {
+            "castShadow": 0,
+            "giMode": "STATIC",
+            "instances": 650,
+            "name": "A8_MM_grass-mat",
+            "visible": true
+          },
+          {
+            "castShadow": 1,
+            "giMode": "STATIC",
+            "instances": 2,
+            "name": "A8_MM_olives",
+            "visible": true
+          }
+        ],
+        "outdoorsStaticCount": 12,
+        "outdoorsTotalInstances": 1587,
+        "perfRender01GiEnabled": false
+      },
+      "vis": {
+        "aboveWaterFar": false,
+        "activeTiles": 306,
+        "counters": {
+          "drawCalls": 248,
+          "nodeCount": 4134,
+          "resourceCount": 2261,
+          "triangles": 959536,
+          "vramMiB": 2926.140625
+        },
+        "daylightOutcropShadows": true,
+        "deepHiddenTiles": 0,
+        "eye": [
+          39.5,
+          0.35,
+          11.0
+        ],
+        "farTownCull": false,
+        "feet": [
+          39.5,
+          -0.31,
+          11.0
+        ],
+        "g21LifeStats": {
+          "aboveWaterFar": false,
+          "crabBlockedRoutes": 0,
+          "crabEscapeRoutes": 0,
+          "crabEscapes": 0,
+          "crabsMounted": 15,
+          "crabsVisible": 6,
+          "jelliesMounted": 49,
+          "jelliesVisible": 46,
+          "tiles": 35
+        },
+        "indoors": false,
+        "mountedBuildingsHiddenIds": [],
+        "mountedBuildingsVisible": {
+          "coastal_cafe_01": true,
+          "coastal_grocery_01": true,
+          "cottage_a87_phase1": true
+        },
+        "nearG21Hidden": 0,
+        "nearG21Visible": 35,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 28,
+        "nearTilesCount": 35,
+        "offshoreTownCull": false,
+        "perfVisEnabled": false,
+        "readyAtFeet": true,
+        "readyTilesCount": 35,
+        "shallowTile01": {
+          "crabsCount": 5,
+          "g21NodeExists": true,
+          "g21NodeVisible": true,
+          "jelliesCount": 4,
+          "nearMeshShadowOff": 0,
+          "nearMeshShadowOn": 0,
+          "seagrassPresent": true,
+          "seagrassVisibleInTree": false,
+          "tileId": "0:1",
+          "tileMaxY": -0.234,
+          "tileVisible": true
+        },
+        "shallowVisibleTiles": 306,
+        "spaceBudgetCulledAreas": [],
+        "spaceBudgetVisibleAreas": [
+          "cottage",
+          "cafe_wharf",
+          "grocery_harbor",
+          "harbor_reading_room",
+          "saltwind_fish_shop",
+          "saltwind_tide_hall",
+          "stone_steps_repair",
+          "sea_glass_studio"
+        ],
+        "submergedCull": false,
+        "tag": "rollback_all_off",
+        "townProdBuildingsHidden": 0,
+        "townProdBuildingsVisible": 23,
+        "townUplandVisible": true,
+        "visibleTiles": 306,
+        "waterBlend": 0.0,
+        "waterline": 0.034
+      }
+    },
+    "scopedLimitation": "Standalone launches for --no-perf-render-01-vis, --no-perf-render-01, and --no-s2a-energy-opt were verified statically within the 3-process QA budget; --no-perf-render-01-gi and full runtime rollback restoration were verified live."
+  },
+  "realSaves19Paths": {
+    "pathsChecked": 19,
+    "presentCount": 1,
+    "absentCount": 18,
+    "aggregateSha256Before": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "aggregateSha256After": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "unchanged": true,
+    "perFileHashesAndContentsRedacted": true
+  }
+}

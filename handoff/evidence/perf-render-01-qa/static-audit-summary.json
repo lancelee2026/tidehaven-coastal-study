@@ -1,0 +1,4265 @@
+{
+  "qa0InheritedReverify": {
+    "p0_diag.json.gz": {
+      "gamePid": 85878,
+      "gameExit": 0,
+      "loggerPid": 85880,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": []
+    },
+    "ab_vis_budget.json.gz": {
+      "gamePid": 86178,
+      "gameExit": 0,
+      "loggerPid": 86180,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.342,
+          "p95FloorMs": 24.58,
+          "p95NrMs": 24.639,
+          "p99Ms": 26.905,
+          "maxMs": 88.048,
+          "over23012": 53,
+          "over33333": 3,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 88.048,
+            "gdProcMs": 0.016,
+            "drawWaitMs": 88.032,
+            "physMs": 2.432,
+            "rCpuMs": 1.712,
+            "dc": 2174,
+            "yaw": -140.12,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_vis_budget": {
+          "n": 684,
+          "fps": 55.296,
+          "meanMs": 18.084,
+          "p50Ms": 17.542,
+          "p95FloorMs": 23.262,
+          "p95NrMs": 23.291,
+          "p99Ms": 25.044,
+          "maxMs": 100.16,
+          "over23012": 41,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 100.16,
+            "gdProcMs": 0.018,
+            "drawWaitMs": 100.142,
+            "physMs": 0.555,
+            "rCpuMs": 1.474,
+            "dc": 1675,
+            "yaw": -140.03,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 302,
+            "vis": 20
+          }
+        },
+        "C2_baseline": {
+          "n": 658,
+          "fps": 52.966,
+          "meanMs": 18.88,
+          "p50Ms": 18.303,
+          "p95FloorMs": 24.592,
+          "p95NrMs": 24.612,
+          "p99Ms": 28.198,
+          "maxMs": 101.236,
+          "over23012": 61,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 101.236,
+            "gdProcMs": 0.017,
+            "drawWaitMs": 101.219,
+            "physMs": 0.457,
+            "rCpuMs": 1.635,
+            "dc": 2186,
+            "yaw": -139.98,
+            "dyaw": -10.08,
+            "feet": null,
+            "act": 302,
+            "vis": 302
+          }
+        }
+      }
+    },
+    "ab_sdfgi_off_diag.json.gz": {
+      "gamePid": 86371,
+      "gameExit": 0,
+      "loggerPid": 86373,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 53.254,
+          "meanMs": 18.778,
+          "p50Ms": 18.435,
+          "p95FloorMs": 24.633,
+          "p95NrMs": 24.694,
+          "p99Ms": 25.976,
+          "maxMs": 44.664,
+          "over23012": 55,
+          "over33333": 1,
+          "over50": 0,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 44.664,
+            "gdProcMs": 0.011,
+            "drawWaitMs": 44.653,
+            "physMs": 0.98,
+            "rCpuMs": 1.161,
+            "dc": 377,
+            "yaw": -34.98,
+            "dyaw": 0.0,
+            "feet": [
+              33.48,
+              -0.31,
+              1.31
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_sdfgi_off_diag": {
+          "n": 711,
+          "fps": 58.122,
+          "meanMs": 17.205,
+          "p50Ms": 16.965,
+          "p95FloorMs": 19.003,
+          "p95NrMs": 19.009,
+          "p99Ms": 19.963,
+          "maxMs": 71.717,
+          "over23012": 3,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 71.717,
+            "gdProcMs": 0.014,
+            "drawWaitMs": 71.703,
+            "physMs": 0.538,
+            "rCpuMs": 1.604,
+            "dc": 2166,
+            "yaw": -139.94,
+            "dyaw": -10.08,
+            "feet": [
+              19.11,
+              -0.5,
+              7.19
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "C2_baseline": {
+          "n": 661,
+          "fps": 53.223,
+          "meanMs": 18.789,
+          "p50Ms": 18.271,
+          "p95FloorMs": 24.366,
+          "p95NrMs": 24.366,
+          "p99Ms": 26.337,
+          "maxMs": 94.589,
+          "over23012": 58,
+          "over33333": 1,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 94.589,
+            "gdProcMs": 0.02,
+            "drawWaitMs": 94.569,
+            "physMs": 0.617,
+            "rCpuMs": 1.73,
+            "dc": 2167,
+            "yaw": -139.96,
+            "dyaw": -10.08,
+            "feet": [
+              19.01,
+              -0.57,
+              7.14
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        }
+      }
+    },
+    "candidate_aba.json.gz": {
+      "gamePid": 86856,
+      "gameExit": 0,
+      "loggerPid": 86858,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 0,
+      "over100Spikes": [],
+      "segments": {
+        "C1_baseline": {
+          "n": 659,
+          "fps": 53.104,
+          "meanMs": 18.831,
+          "p50Ms": 18.43,
+          "p95FloorMs": 24.62,
+          "p95NrMs": 24.636,
+          "p99Ms": 28.816,
+          "maxMs": 102.188,
+          "over23012": 53,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 102.188,
+            "gdProcMs": 0.016,
+            "drawWaitMs": 102.172,
+            "physMs": 0.48,
+            "rCpuMs": 1.604,
+            "dc": 2205,
+            "yaw": -140.1,
+            "dyaw": -10.08,
+            "feet": [
+              18.93,
+              -0.44,
+              7.06
+            ],
+            "act": 289,
+            "vis": 289
+          }
+        },
+        "T_candidate_aba": {
+          "n": 670,
+          "fps": 54.267,
+          "meanMs": 18.427,
+          "p50Ms": 17.801,
+          "p95FloorMs": 23.022,
+          "p95NrMs": 23.117,
+          "p99Ms": 26.015,
+          "maxMs": 97.189,
+          "over23012": 35,
+          "over33333": 4,
+          "over50": 1,
+          "over100": 0,
+          "maxFrameDetail": {
+            "wallMs": 97.189,
+            "gdProcMs": 0.026,
+            "drawWaitMs": 97.163,
+            "physMs": 0.567,
+            "rCpuMs": 1.164,
+            "dc": 1649,
+            "yaw": -140.06,
+            "dyaw": -10.08,
+            "feet": [
+              18.81,
+              -0.52,
+              7.04
+            ],
+            "act": 289,
+            "vis": 20
+          }
+        },
+        "C2_baseline": {
+          "n": 596,
+          "fps": 48.515,
+          "meanMs": 20.612,
+          "p50Ms": 19.799,
+          "p95FloorMs": 27.309,
+          "p95NrMs": 27.373,
+          "p99Ms": 30.91,
+          "maxMs": 103.441,
+          "over23012": 110,
+          "over33333": 2,
+          "over50": 1,
+          "over100": 1,
+          "maxFrameDetail": {
+            "wallMs": 103.441,
+            "gdProcMs": 0.032,
+            "drawWaitMs": 103.409,
+            "physMs": 0.649,
+            "rCpuMs": 1.921,
+            "dc": 2201,
+            "yaw": -140.09,
+            "dyaw": -10.08,
+            "feet": [
+              18.87,
+              -0.51,
+              7.05
+            ],
+            "act": 296,
+            "vis": 296
+          }
+        }
+      }
+    },
+    "formal_surface_on.json.gz": {
+      "gamePid": 87095,
+      "gameExit": 0,
+      "loggerPid": 87097,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2526,
+        "fps": 55.187,
+        "meanMs": 18.12,
+        "p50Ms": 17.603,
+        "p95FloorMs": 23.037,
+        "p95NrMs": 23.037,
+        "p99Ms": 25.881,
+        "maxMs": 145.638,
+        "over23012": 128,
+        "over33333": 8,
+        "over50": 6,
+        "over100": 3
+      },
+      "allowedOverP95BudgetN": 126,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2527,
+      "over100Spikes": [
+        {
+          "frameIdx": 628,
+          "wallMs": 135.383,
+          "leg": 5,
+          "yaw": -135.61,
+          "dyaw": -20.17,
+          "feet": [
+            18.953,
+            -0.57,
+            7.17
+          ],
+          "dc": 1766,
+          "tris": 1806340,
+          "active": 304,
+          "visible": 304,
+          "loaded": 304,
+          "released": 0,
+          "aboveFar": false,
+          "outcropShadows": true,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1286,
+          "wallMs": 145.638,
+          "leg": 9,
+          "yaw": -136.21,
+          "dyaw": -30.26,
+          "feet": [
+            18.936,
+            -0.256,
+            7.17
+          ],
+          "dc": 1709,
+          "tris": 1633650,
+          "active": 306,
+          "visible": 20,
+          "loaded": 306,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1940,
+          "wallMs": 115.914,
+          "leg": 13,
+          "yaw": -134.76,
+          "dyaw": -20.17,
+          "feet": [
+            19.017,
+            -0.491,
+            7.208
+          ],
+          "dc": 1628,
+          "tris": 1627484,
+          "active": 306,
+          "visible": 20,
+          "loaded": 306,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        }
+      ]
+    },
+    "formal_surface_off.json.gz": {
+      "gamePid": 87379,
+      "gameExit": 0,
+      "loggerPid": 87381,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2435,
+        "fps": 53.289,
+        "meanMs": 18.766,
+        "p50Ms": 18.36,
+        "p95FloorMs": 24.406,
+        "p95NrMs": 24.423,
+        "p99Ms": 26.227,
+        "maxMs": 119.277,
+        "over23012": 215,
+        "over33333": 7,
+        "over50": 2,
+        "over100": 1
+      },
+      "allowedOverP95BudgetN": 121,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2436,
+      "over100Spikes": [
+        {
+          "frameIdx": 606,
+          "wallMs": 119.277,
+          "leg": 5,
+          "yaw": -134.85,
+          "dyaw": -30.25,
+          "feet": [
+            18.944,
+            -0.539,
+            7.175
+          ],
+          "dc": 2119,
+          "tris": 2019020,
+          "active": 289,
+          "visible": 289,
+          "loaded": 289,
+          "released": 0,
+          "aboveFar": false,
+          "outcropShadows": true,
+          "offshoreTownCull": false
+        }
+      ]
+    },
+    "formal_surface_oa_off.json.gz": {
+      "gamePid": 87562,
+      "gameExit": 0,
+      "loggerPid": 87564,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 2647,
+        "fps": 57.827,
+        "meanMs": 17.293,
+        "p50Ms": 16.75,
+        "p95FloorMs": 22.137,
+        "p95NrMs": 22.139,
+        "p99Ms": 24.322,
+        "maxMs": 129.96,
+        "over23012": 65,
+        "over33333": 7,
+        "over50": 4,
+        "over100": 2
+      },
+      "allowedOverP95BudgetN": 132,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 2648,
+      "over100Spikes": [
+        {
+          "frameIdx": 650,
+          "wallMs": 129.96,
+          "leg": 5,
+          "yaw": -135.32,
+          "dyaw": -30.26,
+          "feet": [
+            19.006,
+            -0.48,
+            7.196
+          ],
+          "dc": 1637,
+          "tris": 1628136,
+          "active": 299,
+          "visible": 20,
+          "loaded": 299,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        },
+        {
+          "frameIdx": 1324,
+          "wallMs": 100.221,
+          "leg": 9,
+          "yaw": -134.79,
+          "dyaw": -10.08,
+          "feet": [
+            19.07,
+            -0.274,
+            7.242
+          ],
+          "dc": 1674,
+          "tris": 1630104,
+          "active": 299,
+          "visible": 20,
+          "loaded": 299,
+          "released": 0,
+          "aboveFar": true,
+          "outcropShadows": false,
+          "offshoreTownCull": true
+        }
+      ]
+    },
+    "formal_reef_on.json.gz": {
+      "gamePid": 87736,
+      "gameExit": 0,
+      "loggerPid": 87738,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1844,
+        "fps": 59.832,
+        "meanMs": 16.713,
+        "p50Ms": 16.684,
+        "p95FloorMs": 19.786,
+        "p95NrMs": 19.812,
+        "p99Ms": 21.545,
+        "maxMs": 44.444,
+        "over23012": 7,
+        "over33333": 4,
+        "over50": 0,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 92,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1845,
+      "over100Spikes": []
+    },
+    "formal_rain_night_on.json.gz": {
+      "gamePid": 88211,
+      "gameExit": 0,
+      "loggerPid": 88213,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1607,
+        "fps": 52.411,
+        "meanMs": 19.08,
+        "p50Ms": 18.966,
+        "p95FloorMs": 20.473,
+        "p95NrMs": 20.478,
+        "p99Ms": 21.098,
+        "maxMs": 24.025,
+        "over23012": 1,
+        "over33333": 0,
+        "over50": 0,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 80,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1608,
+      "over100Spikes": []
+    },
+    "formal_rain_night_on_invalid_neg.json.gz": {
+      "gamePid": 87955,
+      "gameExit": 1,
+      "loggerPid": 87957,
+      "loggerExit": 0,
+      "thermalStates": [
+        "nominal"
+      ],
+      "powerSources": [],
+      "pmsetThermWarnAny": false,
+      "window0": {
+        "n": 1568,
+        "fps": 51.217,
+        "meanMs": 19.525,
+        "p50Ms": 19.356,
+        "p95FloorMs": 21.055,
+        "p95NrMs": 21.06,
+        "p99Ms": 24.015,
+        "maxMs": 63.13,
+        "over23012": 22,
+        "over33333": 3,
+        "over50": 1,
+        "over100": 0
+      },
+      "allowedOverP95BudgetN": 78,
+      "timerGpuMsAllZeroOrEmpty": true,
+      "timerGpuMsSamples": 1569,
+      "over100Spikes": []
+    }
+  },
+  "qaATownAndLosStatic": {
+    "terrainGridBounds": {
+      "xmin": -34.0,
+      "xmax": 70.0,
+      "zmin": -38.0,
+      "zmax": 71.0,
+      "nx": 239,
+      "nz": 211
+    },
+    "buildingsInventoryCount": 26,
+    "buildings": [
+      {
+        "id": "cottage",
+        "role": "residence",
+        "source": "mounted_buildings+coastal_town_01",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "roofEstY": 8.96,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "cafe_wharf",
+        "role": "cafe",
+        "source": "mounted_buildings+coastal_town_01",
+        "at": [
+          -33.9,
+          0,
+          -224.3
+        ],
+        "roofEstY": 11.37,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "grocery_harbor",
+        "role": "grocery",
+        "source": "mounted_buildings+coastal_town_01",
+        "at": [
+          -23.0,
+          0,
+          -219.9
+        ],
+        "roofEstY": 11.62,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "terrace_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -48.7,
+          0,
+          -215.4
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "garden_duplex",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -42.7,
+          0,
+          -221.6
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "hill_cottage",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -15.8,
+          0,
+          -216
+        ],
+        "roofEstY": 13.32,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "lane_bakery",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -10.1,
+          0,
+          -173.8
+        ],
+        "roofEstY": 11.68,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "market_weaver",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -10.1,
+          0,
+          -181.2
+        ],
+        "roofEstY": 11.68,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "market_storehouse",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -25.6,
+          0,
+          -161.8
+        ],
+        "roofEstY": 12.61,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "harbor_reading_room",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -22.6,
+          0,
+          -204.1
+        ],
+        "roofEstY": 12.66,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "coast_workshop",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -35.9,
+          0,
+          -201.0
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "saltwind_fish_shop",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -24,
+          0,
+          -169
+        ],
+        "roofEstY": 12.57,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "saltwind_tide_hall",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -24,
+          0,
+          -187
+        ],
+        "roofEstY": 12.57,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "stone_steps_repair",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -36,
+          0,
+          -172
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "sea_glass_studio",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -19,
+          0,
+          -182.2
+        ],
+        "roofEstY": 13.38,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "harbor_noodle_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -40.0,
+          0,
+          -160.7
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "post_lane_provisions",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -36,
+          0,
+          -191
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "shore_rest_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -18.5,
+          0,
+          -193.2
+        ],
+        "roofEstY": 13.47,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "saltstone_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -50.0,
+          0,
+          -166.1
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "lantern_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -42,
+          0,
+          -175
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "two_courts_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -53,
+          0,
+          -174
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "rain_chain_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -53,
+          0,
+          -183
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "olive_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -43,
+          0,
+          -187
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "net_mender_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -52,
+          0,
+          -193
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "porch_corner_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -42,
+          0,
+          -202
+        ],
+        "roofEstY": 12.39,
+        "culledByOffshoreVis": true
+      },
+      {
+        "id": "shore_house",
+        "role": "production",
+        "source": "coastal_town.production_buildings",
+        "at": [
+          -18.7,
+          0,
+          -173.8
+        ],
+        "roofEstY": 13.44,
+        "culledByOffshoreVis": true
+      }
+    ],
+    "uplandKeys": [
+      "bounds",
+      "sections"
+    ],
+    "losStaticGeometryScreen": [
+      {
+        "vantage": "PoseA_surface_NW",
+        "eye": [
+          18.93,
+          0.35,
+          7.16
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 20.2,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -1.17,
+            "maxBlockPoint": [
+              18.0,
+              -0.39,
+              6.8,
+              0.78
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 174.7,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -1.0,
+            "maxBlockPoint": [
+              18.2,
+              -0.44,
+              4.2,
+              0.56
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 177.9,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -0.98,
+            "maxBlockPoint": [
+              17.9,
+              -0.42,
+              4.3,
+              0.55
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 181.3,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -1.0,
+            "maxBlockPoint": [
+              18.2,
+              -0.44,
+              4.2,
+              0.55
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 183.3,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -0.99,
+            "maxBlockPoint": [
+              18.5,
+              -0.46,
+              4.2,
+              0.54
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 184.8,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -1.01,
+            "maxBlockPoint": [
+              18.3,
+              -0.45,
+              4.2,
+              0.56
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltstone_house",
+            "distM": 186.5,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -0.87,
+            "maxBlockPoint": [
+              1.7,
+              2.49,
+              -36.2,
+              3.36
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 187.4,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -0.98,
+            "maxBlockPoint": [
+              18.0,
+              -0.43,
+              4.3,
+              0.54
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "SurfLeg_NE_turn_corner",
+        "eye": [
+          34.0,
+          0.35,
+          -2.2
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 34.1,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -2.31,
+            "maxBlockPoint": [
+              32.3,
+              -1.53,
+              -2.1,
+              0.78
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 170.4,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -2.24,
+            "maxBlockPoint": [
+              32.9,
+              -1.67,
+              -5.0,
+              0.57
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 174.9,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.22,
+            "maxBlockPoint": [
+              32.7,
+              -1.66,
+              -4.9,
+              0.56
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 176.6,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -2.24,
+            "maxBlockPoint": [
+              33.0,
+              -1.68,
+              -5.1,
+              0.56
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 177.2,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -2.24,
+            "maxBlockPoint": [
+              33.3,
+              -1.7,
+              -5.1,
+              0.54
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 179.5,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -2.26,
+            "maxBlockPoint": [
+              33.1,
+              -1.69,
+              -5.1,
+              0.57
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 183.7,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.22,
+            "maxBlockPoint": [
+              32.9,
+              -1.67,
+              -5.0,
+              0.55
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltstone_house",
+            "distM": 184.2,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.2,
+            "maxBlockPoint": [
+              32.6,
+              -1.65,
+              -4.9,
+              0.55
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "Near_Z_boundary_surf",
+        "eye": [
+          22.0,
+          0.35,
+          -15.5
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 26.9,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -1.7,
+            "maxBlockPoint": [
+              20.9,
+              -0.92,
+              -14.7,
+              0.78
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 153.8,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -1.41,
+            "maxBlockPoint": [
+              21.1,
+              -0.82,
+              -18.4,
+              0.59
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 157.9,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -1.38,
+            "maxBlockPoint": [
+              20.8,
+              -0.81,
+              -18.3,
+              0.58
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 160.2,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -1.4,
+            "maxBlockPoint": [
+              21.1,
+              -0.82,
+              -18.4,
+              0.58
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 161.5,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -1.4,
+            "maxBlockPoint": [
+              21.4,
+              -0.84,
+              -18.5,
+              0.56
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 163.4,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -1.42,
+            "maxBlockPoint": [
+              21.2,
+              -0.83,
+              -18.4,
+              0.59
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 166.9,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -1.38,
+            "maxBlockPoint": [
+              21.0,
+              -0.81,
+              -18.3,
+              0.57
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltstone_house",
+            "distM": 166.9,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -1.37,
+            "maxBlockPoint": [
+              20.7,
+              -0.8,
+              -18.2,
+              0.57
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "Near_Z_boundary_boat_eye",
+        "eye": [
+          26.0,
+          1.8,
+          -15.5
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 30.3,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -3.3,
+            "maxBlockPoint": [
+              24.7,
+              -1.14,
+              -14.7,
+              2.16
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 155.1,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -3.06,
+            "maxBlockPoint": [
+              25.0,
+              -1.05,
+              -18.3,
+              2.01
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 159.5,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -3.04,
+            "maxBlockPoint": [
+              24.8,
+              -1.04,
+              -18.2,
+              2.0
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 161.4,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -3.06,
+            "maxBlockPoint": [
+              25.1,
+              -1.06,
+              -18.4,
+              2.0
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 162.4,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -3.05,
+            "maxBlockPoint": [
+              25.3,
+              -1.07,
+              -18.4,
+              1.98
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 164.5,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -3.08,
+            "maxBlockPoint": [
+              25.2,
+              -1.06,
+              -18.4,
+              2.01
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 168.3,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -3.04,
+            "maxBlockPoint": [
+              24.9,
+              -1.05,
+              -18.3,
+              1.99
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltstone_house",
+            "distM": 168.7,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -3.03,
+            "maxBlockPoint": [
+              24.6,
+              -1.04,
+              -18.2,
+              1.99
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "Offshore_east_boat_eye",
+        "eye": [
+          55.0,
+          1.8,
+          -12.0
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 56.3,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -5.04,
+            "maxBlockPoint": [
+              52.2,
+              -2.88,
+              -11.4,
+              2.16
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 170.1,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -4.87,
+            "maxBlockPoint": [
+              53.6,
+              -2.88,
+              -14.7,
+              1.99
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 174.4,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -4.86,
+            "maxBlockPoint": [
+              53.9,
+              -2.89,
+              -14.8,
+              1.97
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 175.8,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -4.87,
+            "maxBlockPoint": [
+              53.6,
+              -2.88,
+              -14.7,
+              1.98
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 176.5,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -4.85,
+            "maxBlockPoint": [
+              53.4,
+              -2.87,
+              -14.5,
+              1.98
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 177.8,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -4.88,
+            "maxBlockPoint": [
+              53.8,
+              -2.89,
+              -14.7,
+              2.0
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_weaver",
+            "distM": 181.3,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -4.86,
+            "maxBlockPoint": [
+              53.9,
+              -2.89,
+              -14.8,
+              1.96
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 184.1,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -4.85,
+            "maxBlockPoint": [
+              53.5,
+              -2.88,
+              -14.6,
+              1.97
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "Far_open_sea_boat_eye",
+        "eye": [
+          80.0,
+          1.8,
+          0.0
+        ],
+        "inOffshoreZone": true,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 80.0,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -6.41,
+            "maxBlockPoint": [
+              69.4,
+              -3.66,
+              0.0,
+              2.75
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 193.2,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -6.66,
+            "maxBlockPoint": [
+              68.5,
+              -3.68,
+              -17.7,
+              2.98
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 195.8,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -6.63,
+            "maxBlockPoint": [
+              69.6,
+              -3.69,
+              -20.1,
+              2.94
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 198.4,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -6.65,
+            "maxBlockPoint": [
+              69.0,
+              -3.7,
+              -17.9,
+              2.94
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 199.9,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -6.76,
+            "maxBlockPoint": [
+              69.6,
+              -3.73,
+              -18.3,
+              3.03
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 200.6,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -6.54,
+            "maxBlockPoint": [
+              65.6,
+              -3.46,
+              -19.3,
+              3.07
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_weaver",
+            "distM": 202.4,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -6.61,
+            "maxBlockPoint": [
+              69.9,
+              -3.7,
+              -20.3,
+              2.91
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "sea_glass_studio",
+            "distM": 207.4,
+            "targetRoofY": 13.38,
+            "maxTerrainAboveRayM": -6.72,
+            "maxBlockPoint": [
+              70.0,
+              -3.75,
+              -18.5,
+              2.97
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      },
+      {
+        "vantage": "Boat_berth_just_north_exit",
+        "eye": [
+          17.26,
+          1.8,
+          -23.8
+        ],
+        "inOffshoreZone": false,
+        "terrainClearTargetsCount": 26,
+        "terrainClearTargetsSample": [
+          {
+            "target": "cottage",
+            "distM": 29.4,
+            "targetRoofY": 8.96,
+            "maxTerrainAboveRayM": -2.62,
+            "maxBlockPoint": [
+              16.4,
+              -0.46,
+              -22.6,
+              2.16
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "market_storehouse",
+            "distM": 144.5,
+            "targetRoofY": 12.61,
+            "maxTerrainAboveRayM": -2.48,
+            "maxBlockPoint": [
+              16.4,
+              -0.46,
+              -26.7,
+              2.03
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "harbor_noodle_house",
+            "distM": 148.4,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.46,
+            "maxBlockPoint": [
+              16.1,
+              -0.44,
+              -26.6,
+              2.02
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltwind_fish_shop",
+            "distM": 150.9,
+            "targetRoofY": 12.57,
+            "maxTerrainAboveRayM": -2.48,
+            "maxBlockPoint": [
+              16.4,
+              -0.46,
+              -26.7,
+              2.02
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "lane_bakery",
+            "distM": 152.5,
+            "targetRoofY": 11.68,
+            "maxTerrainAboveRayM": -2.47,
+            "maxBlockPoint": [
+              16.7,
+              -0.48,
+              -26.8,
+              2.0
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "shore_house",
+            "distM": 154.3,
+            "targetRoofY": 13.44,
+            "maxTerrainAboveRayM": -2.5,
+            "maxBlockPoint": [
+              16.6,
+              -0.47,
+              -26.7,
+              2.03
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "saltstone_house",
+            "distM": 157.4,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.44,
+            "maxBlockPoint": [
+              16.0,
+              -0.43,
+              -26.5,
+              2.0
+            ],
+            "terrainClearsRay": true
+          },
+          {
+            "target": "stone_steps_repair",
+            "distM": 157.5,
+            "targetRoofY": 12.39,
+            "maxTerrainAboveRayM": -2.45,
+            "maxBlockPoint": [
+              16.2,
+              -0.45,
+              -26.7,
+              2.0
+            ],
+            "terrainClearsRay": true
+          }
+        ],
+        "terrainOccludedCount": 0
+      }
+    ],
+    "note": "Static terrain-grid LOS only screens terrain occlusion inside ground-height.bin bounds (no trees/upland mesh/rocks); live first-person camera screenshots at these vantages are required for definitive proof."
+  },
+  "qaBCottageGlbGiAudit": {
+    "totalMeshNodes": 437,
+    "totalTriangles": 1079567,
+    "countsByBucket": {
+      "LEGACY_DOOR_OR_PROP_DYNAMIC": 89,
+      "PERF_RENDER_01_DEMOTED": 251,
+      "EMISSIVE_OR_CURTAIN_DYNAMIC": 16,
+      "RETAINED_STATIC": 77,
+      "GLASS_DISABLED": 4
+    },
+    "trianglesByBucket": {
+      "LEGACY_DOOR_OR_PROP_DYNAMIC": 157736,
+      "PERF_RENDER_01_DEMOTED": 616975,
+      "EMISSIVE_OR_CURTAIN_DYNAMIC": 27224,
+      "RETAINED_STATIC": 277344,
+      "GLASS_DISABLED": 288
+    },
+    "demotedCount": 251,
+    "demotedTriangles": 616975,
+    "demotedByCatTok": {
+      "a3": 34,
+      "a5": 14,
+      "a6": 15,
+      "a85": 53,
+      "a87": 12,
+      "botanical": 50,
+      "collected": 20,
+      "furniture": 53
+    },
+    "demotedTrianglesByCatTok": {
+      "a3": 26888,
+      "a5": 69499,
+      "a6": 23324,
+      "a85": 26622,
+      "a87": 8611,
+      "botanical": 119711,
+      "collected": 93903,
+      "furniture": 248417
+    },
+    "demotedInCottageCount": 191,
+    "demotedOutsideCottageCount": 60,
+    "demotedLargeOrBounceRelevantCount": 144,
+    "demotedLargeOrBounceRelevantTop30": [
+      {
+        "name": "A85 | retained Sash | Porch elevation · Blue paint",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Blue paint"
+        ],
+        "tris": 96,
+        "aabbMin": [
+          -11.91,
+          3.47,
+          -0.065
+        ],
+        "aabbMax": [
+          -1.34,
+          5.27,
+          0.065
+        ],
+        "size": [
+          10.57,
+          1.8,
+          0.13
+        ],
+        "center": [
+          -6.625,
+          4.37,
+          0.0
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A87 | pergola pot soil · A85 soil and dried mulch",
+        "catTok": "a87",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "A87 soil and dried mulch"
+        ],
+        "tris": 512,
+        "aabbMin": [
+          -8.046,
+          2.789,
+          -0.616
+        ],
+        "aabbMax": [
+          0.616,
+          2.815,
+          3.236
+        ],
+        "size": [
+          8.662,
+          0.026,
+          3.852
+        ],
+        "center": [
+          -3.715,
+          2.802,
+          1.31
+        ],
+        "inCottageBox": false,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A85 | retained Sash | Kitchen elevation · Blue paint",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Blue paint"
+        ],
+        "tris": 96,
+        "aabbMin": [
+          -11.9,
+          3.87,
+          -7.415
+        ],
+        "aabbMax": [
+          -3.92,
+          5.17,
+          -7.285
+        ],
+        "size": [
+          7.98,
+          1.3,
+          0.13
+        ],
+        "center": [
+          -7.91,
+          4.52,
+          -7.35
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | reading wall marine prints · Warm oak",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Warm oak"
+        ],
+        "tris": 216,
+        "aabbMin": [
+          -0.188,
+          4.685,
+          -6.965
+        ],
+        "aabbMax": [
+          -0.141,
+          5.95,
+          -0.315
+        ],
+        "size": [
+          0.047,
+          1.265,
+          6.65
+        ],
+        "center": [
+          -0.164,
+          5.317,
+          -3.64
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | reading wall marine prints · Porcelain",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Porcelain"
+        ],
+        "tris": 216,
+        "aabbMin": [
+          -0.2,
+          4.708,
+          -6.94
+        ],
+        "aabbMax": [
+          -0.186,
+          5.926,
+          -0.34
+        ],
+        "size": [
+          0.014,
+          1.218,
+          6.6
+        ],
+        "center": [
+          -0.193,
+          5.317,
+          -3.64
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | reading wall marine prints · Marine print",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Marine print"
+        ],
+        "tris": 24,
+        "aabbMin": [
+          -0.207,
+          4.739,
+          -6.915
+        ],
+        "aabbMax": [
+          -0.198,
+          5.895,
+          -0.365
+        ],
+        "size": [
+          0.009,
+          1.156,
+          6.55
+        ],
+        "center": [
+          -0.203,
+          5.317,
+          -3.64
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | hearth and framed seascape · Oak",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Oak"
+        ],
+        "tris": 216,
+        "aabbMin": [
+          -12.745,
+          3.91,
+          -6.725
+        ],
+        "aabbMax": [
+          -8.435,
+          5.045,
+          -0.535
+        ],
+        "size": [
+          4.31,
+          1.135,
+          6.19
+        ],
+        "center": [
+          -10.59,
+          4.478,
+          -3.63
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A85 | retained Sash | Sea elevation · Blue paint",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Blue paint"
+        ],
+        "tris": 48,
+        "aabbMin": [
+          -0.065,
+          3.44,
+          -5.98
+        ],
+        "aabbMax": [
+          0.065,
+          5.32,
+          -1.34
+        ],
+        "size": [
+          0.13,
+          1.88,
+          4.64
+        ],
+        "center": [
+          0.0,
+          4.38,
+          -3.66
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | sea sill objects · Warm oak",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Warm oak"
+        ],
+        "tris": 108,
+        "aabbMin": [
+          -0.293,
+          3.371,
+          -5.98
+        ],
+        "aabbMax": [
+          -0.105,
+          3.417,
+          -1.34
+        ],
+        "size": [
+          0.188,
+          0.046,
+          4.64
+        ],
+        "center": [
+          -0.199,
+          3.394,
+          -3.66
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | library indigo kilim",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "kilim_0"
+        ],
+        "tris": 54784,
+        "aabbMin": [
+          -4.295,
+          2.684,
+          -5.445
+        ],
+        "aabbMax": [
+          -1.425,
+          2.706,
+          -1.875
+        ],
+        "size": [
+          2.87,
+          0.022,
+          3.57
+        ],
+        "center": [
+          -2.86,
+          2.695,
+          -3.66
+        ],
+        "inCottageBox": true,
+        "keywordFlag": false,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A5 | worktop sink cut",
+        "catTok": "a5",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "A5 continuous oiled oak"
+        ],
+        "tris": 224,
+        "aabbMin": [
+          -6.485,
+          3.549,
+          -7.32
+        ],
+        "aabbMax": [
+          -3.297,
+          3.649,
+          -6.46
+        ],
+        "size": [
+          3.188,
+          0.1,
+          0.86
+        ],
+        "center": [
+          -4.891,
+          3.599,
+          -6.89
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A85 | retained Furniture | hearth and framed seascape · Iron",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Iron"
+        ],
+        "tris": 32,
+        "aabbMin": [
+          -8.985,
+          4.05,
+          -5.933
+        ],
+        "aabbMax": [
+          -8.762,
+          6.86,
+          -5.707
+        ],
+        "size": [
+          0.223,
+          2.81,
+          0.226
+        ],
+        "center": [
+          -8.873,
+          5.455,
+          -5.82
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Collected | coastal-sofa.001",
+        "catTok": "collected",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "sofa_fabric"
+        ],
+        "tris": 7200,
+        "aabbMin": [
+          -2.384,
+          2.819,
+          -5.103
+        ],
+        "aabbMax": [
+          -0.416,
+          3.547,
+          -2.337
+        ],
+        "size": [
+          1.968,
+          0.728,
+          2.766
+        ],
+        "center": [
+          -1.4,
+          3.183,
+          -3.72
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Collected | coastal-sofa.002",
+        "catTok": "collected",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "sofa_dust_cover"
+        ],
+        "tris": 6284,
+        "aabbMin": [
+          -2.363,
+          2.814,
+          -5.081
+        ],
+        "aabbMax": [
+          -0.438,
+          2.838,
+          -2.36
+        ],
+        "size": [
+          1.925,
+          0.024,
+          2.721
+        ],
+        "center": [
+          -1.401,
+          2.826,
+          -3.721
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | library braided dining rug",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "braided_0"
+        ],
+        "tris": 100320,
+        "aabbMin": [
+          -7.66,
+          2.683,
+          -5.645
+        ],
+        "aabbMax": [
+          -4.94,
+          2.699,
+          -3.635
+        ],
+        "size": [
+          2.72,
+          0.016,
+          2.01
+        ],
+        "center": [
+          -6.3,
+          2.691,
+          -4.64
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Collected | coastal-sofa",
+        "catTok": "collected",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "sofa_oak"
+        ],
+        "tris": 3840,
+        "aabbMin": [
+          -2.336,
+          2.68,
+          -5.055
+        ],
+        "aabbMax": [
+          -0.464,
+          2.811,
+          -2.387
+        ],
+        "size": [
+          1.872,
+          0.131,
+          2.668
+        ],
+        "center": [
+          -1.4,
+          2.745,
+          -3.721
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | south window settle · Cabinet oak",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Cabinet oak"
+        ],
+        "tris": 108,
+        "aabbMin": [
+          -4.135,
+          3.111,
+          -0.74
+        ],
+        "aabbMax": [
+          -1.625,
+          3.165,
+          -0.12
+        ],
+        "size": [
+          2.51,
+          0.054,
+          0.62
+        ],
+        "center": [
+          -2.88,
+          3.138,
+          -0.43
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | front reading table · Tapestry",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Tapestry"
+        ],
+        "tris": 12,
+        "aabbMin": [
+          -12.465,
+          2.685,
+          -1.825
+        ],
+        "aabbMax": [
+          -10.015,
+          2.703,
+          -0.375
+        ],
+        "size": [
+          2.45,
+          0.018,
+          1.45
+        ],
+        "center": [
+          -11.24,
+          2.694,
+          -1.1
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | south window settle · Blue paint",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Blue paint"
+        ],
+        "tris": 108,
+        "aabbMin": [
+          -4.095,
+          2.693,
+          -0.71
+        ],
+        "aabbMax": [
+          -1.665,
+          3.125,
+          -0.15
+        ],
+        "size": [
+          2.43,
+          0.432,
+          0.56
+        ],
+        "center": [
+          -2.88,
+          2.909,
+          -0.43
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Collected | coastal-sofa.005",
+        "catTok": "collected",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "sofa_zip"
+        ],
+        "tris": 818,
+        "aabbMin": [
+          -2.159,
+          3.023,
+          -4.908
+        ],
+        "aabbMax": [
+          -0.61,
+          3.108,
+          -2.541
+        ],
+        "size": [
+          1.549,
+          0.085,
+          2.367
+        ],
+        "center": [
+          -1.384,
+          3.066,
+          -3.724
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | south window settle · Linen",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Linen.001"
+        ],
+        "tris": 768,
+        "aabbMin": [
+          -4.06,
+          3.157,
+          -0.71
+        ],
+        "aabbMax": [
+          -1.7,
+          3.267,
+          -0.15
+        ],
+        "size": [
+          2.36,
+          0.11,
+          0.56
+        ],
+        "center": [
+          -2.88,
+          3.212,
+          -0.43
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Botanical | fern_02",
+        "catTok": "botanical",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "fern_02"
+        ],
+        "tris": 2384,
+        "aabbMin": [
+          -10.927,
+          2.434,
+          1.587
+        ],
+        "aabbMax": [
+          -8.722,
+          3.175,
+          3.85
+        ],
+        "size": [
+          2.205,
+          0.741,
+          2.263
+        ],
+        "center": [
+          -9.825,
+          2.804,
+          2.719
+        ],
+        "inCottageBox": false,
+        "keywordFlag": false,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | south window settle · Sea green",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Sea green"
+        ],
+        "tris": 324,
+        "aabbMin": [
+          -4.0,
+          2.785,
+          -0.732
+        ],
+        "aabbMax": [
+          -1.76,
+          3.075,
+          -0.708
+        ],
+        "size": [
+          2.24,
+          0.29,
+          0.024
+        ],
+        "center": [
+          -2.88,
+          2.93,
+          -0.72
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A5 | bed | frame",
+        "catTok": "a5",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "frame.001"
+        ],
+        "tris": 3304,
+        "aabbMin": [
+          -11.894,
+          2.68,
+          -6.768
+        ],
+        "aabbMax": [
+          -10.186,
+          3.72,
+          -4.632
+        ],
+        "size": [
+          1.708,
+          1.04,
+          2.136
+        ],
+        "center": [
+          -11.04,
+          3.2,
+          -5.7
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A85 | retained Sash | Porch elevation · Sea green",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Sea green"
+        ],
+        "tris": 12,
+        "aabbMin": [
+          -7.007,
+          2.698,
+          -0.99
+        ],
+        "aabbMax": [
+          -6.934,
+          4.832,
+          -0.01
+        ],
+        "size": [
+          0.073,
+          2.134,
+          0.98
+        ],
+        "center": [
+          -6.97,
+          3.765,
+          -0.5
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A5 | bed | sheet",
+        "catTok": "a5",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "sheet.001"
+        ],
+        "tris": 20482,
+        "aabbMin": [
+          -11.9,
+          3.036,
+          -6.743
+        ],
+        "aabbMax": [
+          -10.183,
+          3.236,
+          -4.66
+        ],
+        "size": [
+          1.717,
+          0.2,
+          2.083
+        ],
+        "center": [
+          -11.041,
+          3.136,
+          -5.702
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "A85 | retained Sash | Garden elevation · Blue paint",
+        "catTok": "a85",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Blue paint"
+        ],
+        "tris": 48,
+        "aabbMin": [
+          -12.915,
+          3.58,
+          -5.5
+        ],
+        "aabbMax": [
+          -12.785,
+          5.16,
+          -3.44
+        ],
+        "size": [
+          0.13,
+          1.58,
+          2.06
+        ],
+        "center": [
+          -12.85,
+          4.37,
+          -4.47
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Furniture | south window settle · Patterned linen",
+        "catTok": "furniture",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "Patterned linen"
+        ],
+        "tris": 1536,
+        "aabbMin": [
+          -3.886,
+          3.22,
+          -0.407
+        ],
+        "aabbMax": [
+          -1.854,
+          3.62,
+          -0.193
+        ],
+        "size": [
+          2.032,
+          0.4,
+          0.214
+        ],
+        "center": [
+          -2.87,
+          3.42,
+          -0.3
+        ],
+        "inCottageBox": true,
+        "keywordFlag": true,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Botanical | fern_02.002",
+        "catTok": "botanical",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "fern_02"
+        ],
+        "tris": 2384,
+        "aabbMin": [
+          -6.345,
+          2.266,
+          6.02
+        ],
+        "aabbMax": [
+          -4.348,
+          2.916,
+          8.042
+        ],
+        "size": [
+          1.997,
+          0.65,
+          2.022
+        ],
+        "center": [
+          -5.346,
+          2.591,
+          7.031
+        ],
+        "inCottageBox": false,
+        "keywordFlag": false,
+        "castShadow": "ON"
+      },
+      {
+        "name": "Botanical | fern_02.012",
+        "catTok": "botanical",
+        "bucket": "PERF_RENDER_01_DEMOTED",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC",
+        "surfaces": 1,
+        "materials": [
+          "fern_02"
+        ],
+        "tris": 2384,
+        "aabbMin": [
+          -10.512,
+          2.435,
+          1.572
+        ],
+        "aabbMax": [
+          -8.573,
+          3.118,
+          3.59
+        ],
+        "size": [
+          1.939,
+          0.683,
+          2.018
+        ],
+        "center": [
+          -9.543,
+          2.776,
+          2.581
+        ],
+        "inCottageBox": false,
+        "keywordFlag": false,
+        "castShadow": "ON"
+      }
+    ],
+    "retainedStaticCount": 77,
+    "retainedStaticList": [
+      {
+        "name": "A85 | chimney backing · A85 masonry lime joints",
+        "catTok": "a85",
+        "tris": 12,
+        "size": [
+          0.642,
+          1.55,
+          0.604
+        ],
+        "center": [
+          -8.87,
+          7.03,
+          -5.82
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "A85 | chimney cap · A85 flue cap cement",
+        "catTok": "a85",
+        "tris": 108,
+        "size": [
+          0.818,
+          0.051,
+          0.774
+        ],
+        "center": [
+          -8.87,
+          7.917,
+          -5.82
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "A85 | chimney courses · Footing",
+        "catTok": "a85",
+        "tris": 1584,
+        "size": [
+          0.688,
+          1.558,
+          0.66
+        ],
+        "center": [
+          -8.87,
+          7.055,
+          -5.82
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "A85 | chimney drip course · A85 flue cap cement",
+        "catTok": "a85",
+        "tris": 108,
+        "size": [
+          0.77,
+          0.096,
+          0.73
+        ],
+        "center": [
+          -8.87,
+          7.854,
+          -5.82
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "A85 | reading wall plate · A85 aged reading lamp brass",
+        "catTok": "a85",
+        "tris": 178,
+        "size": [
+          0.178,
+          0.178,
+          0.033
+        ],
+        "center": [
+          -1.176,
+          4.21,
+          -0.151
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "A85 | shutter hinge · A85 blackened shutter hardware",
+        "catTok": "a85",
+        "tris": 672,
+        "size": [
+          13.324,
+          1.543,
+          7.822
+        ],
+        "center": [
+          -6.425,
+          4.38,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "A85 | shutters · A85 blackened shutter hardware",
+        "catTok": "a85",
+        "tris": 3888,
+        "size": [
+          13.326,
+          1.541,
+          7.826
+        ],
+        "center": [
+          -6.425,
+          4.359,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "A85 | shutters · A85 coastal shutter enamel",
+        "catTok": "a85",
+        "tris": 5184,
+        "size": [
+          13.272,
+          2.01,
+          7.771
+        ],
+        "center": [
+          -6.425,
+          4.38,
+          -3.674
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "A85 | shutters · A85 shutter slats",
+        "catTok": "a85",
+        "tris": 30240,
+        "size": [
+          13.26,
+          1.86,
+          7.76
+        ],
+        "center": [
+          -6.425,
+          4.38,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | blue inset fronts · Blue paint",
+        "catTok": "cabinet",
+        "tris": 648,
+        "size": [
+          4.684,
+          0.527,
+          0.018
+        ],
+        "center": [
+          -3.97,
+          3.125,
+          -6.501
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | blue inset fronts · Cabinet recess",
+        "catTok": "cabinet",
+        "tris": 120,
+        "size": [
+          4.942,
+          0.774,
+          0.127
+        ],
+        "center": [
+          -3.97,
+          3.067,
+          -6.599
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | blue inset fronts · Painted dresser",
+        "catTok": "cabinet",
+        "tris": 1944,
+        "size": [
+          4.936,
+          0.802,
+          0.764
+        ],
+        "center": [
+          -3.97,
+          3.154,
+          -6.878
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | blue inset fronts · Weathered brass",
+        "catTok": "cabinet",
+        "tris": 792,
+        "size": [
+          4.09,
+          0.363,
+          0.051
+        ],
+        "center": [
+          -3.97,
+          3.168,
+          -6.463
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | hall library · Brass",
+        "catTok": "cabinet",
+        "tris": 648,
+        "size": [
+          0.242,
+          1.117,
+          0.582
+        ],
+        "center": [
+          -8.93,
+          3.724,
+          -2.62
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | hall library · Cabinet oak",
+        "catTok": "cabinet",
+        "tris": 324,
+        "size": [
+          0.33,
+          1.0,
+          0.76
+        ],
+        "center": [
+          -8.92,
+          3.82,
+          -2.62
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | kitchen work wall · Brass",
+        "catTok": "cabinet",
+        "tris": 108,
+        "size": [
+          1.1,
+          0.02,
+          0.02
+        ],
+        "center": [
+          -3.31,
+          4.5,
+          -7.115
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | kitchen work wall · Cabinet oak",
+        "catTok": "cabinet",
+        "tris": 4048,
+        "size": [
+          2.52,
+          0.711,
+          0.107
+        ],
+        "center": [
+          -4.44,
+          4.016,
+          -7.115
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | kitchen work wall · Cabinet tile",
+        "catTok": "cabinet",
+        "tris": 36,
+        "size": [
+          2.335,
+          0.174,
+          0.027
+        ],
+        "center": [
+          -2.362,
+          3.97,
+          -7.207
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | kitchen work wall · Ivory",
+        "catTok": "cabinet",
+        "tris": 3564,
+        "size": [
+          2.804,
+          0.534,
+          0.027
+        ],
+        "center": [
+          -2.363,
+          3.97,
+          -7.207
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | kitchen work wall · Weathered brass",
+        "catTok": "cabinet",
+        "tris": 96,
+        "size": [
+          0.491,
+          0.182,
+          0.036
+        ],
+        "center": [
+          -3.444,
+          4.43,
+          -7.112
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | open racks and brackets · Warm oak",
+        "catTok": "cabinet",
+        "tris": 324,
+        "size": [
+          2.11,
+          1.026,
+          0.38
+        ],
+        "center": [
+          -1.485,
+          4.625,
+          -7.05
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Cabinet | open racks and brackets · Worn oak",
+        "catTok": "cabinet",
+        "tris": 648,
+        "size": [
+          1.856,
+          1.19,
+          0.29
+        ],
+        "center": [
+          -1.485,
+          4.503,
+          -7.045
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Garden pots · Earthenware",
+        "catTok": "garden",
+        "tris": 1520,
+        "size": [
+          8.9,
+          0.377,
+          4.09
+        ],
+        "center": [
+          -3.715,
+          2.639,
+          1.31
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Joinery | bedroom painted panelling · Cabinet oak",
+        "catTok": "joinery",
+        "tris": 216,
+        "size": [
+          3.24,
+          0.73,
+          0.05
+        ],
+        "center": [
+          -10.985,
+          4.42,
+          -7.17
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | bedroom painted panelling · Cabinet tile",
+        "catTok": "joinery",
+        "tris": 24,
+        "size": [
+          3.12,
+          0.6,
+          0.012
+        ],
+        "center": [
+          -10.985,
+          4.42,
+          -7.126
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | bedroom painted panelling · Ivory",
+        "catTok": "joinery",
+        "tris": 432,
+        "size": [
+          3.48,
+          1.258,
+          4.96
+        ],
+        "center": [
+          -10.985,
+          4.132,
+          -4.755
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | bedroom painted panelling · Milk paint",
+        "catTok": "joinery",
+        "tris": 444,
+        "size": [
+          3.561,
+          0.8,
+          4.994
+        ],
+        "center": [
+          -10.957,
+          3.11,
+          -4.75
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | folded ridge flashing · Slate",
+        "catTok": "joinery",
+        "tris": 24,
+        "size": [
+          13.8,
+          0.114,
+          0.362
+        ],
+        "center": [
+          -6.425,
+          7.532,
+          -3.675
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Joinery | limewashed corner stones · Footing",
+        "catTok": "joinery",
+        "tris": 576,
+        "size": [
+          13.16,
+          2.964,
+          7.654
+        ],
+        "center": [
+          -6.425,
+          4.225,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | roof beams · Oak",
+        "catTok": "joinery",
+        "tris": 972,
+        "size": [
+          13.22,
+          1.803,
+          7.56
+        ],
+        "center": [
+          -6.425,
+          6.402,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | seaward skirting · Ivory",
+        "catTok": "joinery",
+        "tris": 540,
+        "size": [
+          12.612,
+          0.16,
+          7.11
+        ],
+        "center": [
+          -6.425,
+          2.76,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Joinery | window seat and ledge · Oak",
+        "catTok": "joinery",
+        "tris": 324,
+        "size": [
+          3.32,
+          0.482,
+          0.64
+        ],
+        "center": [
+          -2.93,
+          3.179,
+          0.27
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Land | cove and intertidal shelf · Ground",
+        "catTok": "land",
+        "tris": 99960,
+        "size": [
+          104.0,
+          11.727,
+          109.0
+        ],
+        "center": [
+          18.0,
+          1.899,
+          -16.5
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Land | distant bluffs · Far meadow",
+        "catTok": "land",
+        "tris": 95508,
+        "size": [
+          260.0,
+          11.901,
+          520.0
+        ],
+        "center": [
+          -60.0,
+          1.982,
+          5.0
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | gaff cutter · Blue paint",
+        "catTok": "landmark",
+        "tris": 8,
+        "size": [
+          5.3,
+          0.5,
+          1.42
+        ],
+        "center": [
+          49.05,
+          0.37,
+          -18.4
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | gaff cutter · Ivory",
+        "catTok": "landmark",
+        "tris": 2,
+        "size": [
+          4.27,
+          4.97,
+          0.21
+        ],
+        "center": [
+          48.815,
+          3.395,
+          -18.505
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | gaff cutter · Oak",
+        "catTok": "landmark",
+        "tris": 32,
+        "size": [
+          0.13,
+          5.7,
+          0.132
+        ],
+        "center": [
+          48.998,
+          3.25,
+          -18.4
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | gaff cutter · Warm wood",
+        "catTok": "landmark",
+        "tris": 92,
+        "size": [
+          1.44,
+          0.34,
+          1.44
+        ],
+        "center": [
+          49.0,
+          0.27,
+          -18.4
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | Pelican Light · Blue paint",
+        "catTok": "landmark",
+        "tris": 48,
+        "size": [
+          3.24,
+          0.662,
+          0.751
+        ],
+        "center": [
+          45.685,
+          3.443,
+          -44.267
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | Pelican Light · Iron",
+        "catTok": "landmark",
+        "tris": 256,
+        "size": [
+          0.954,
+          0.84,
+          0.956
+        ],
+        "center": [
+          49.599,
+          8.754,
+          -43.139
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | Pelican Light · Ivory",
+        "catTok": "landmark",
+        "tris": 260,
+        "size": [
+          6.65,
+          5.532,
+          3.898
+        ],
+        "center": [
+          47.225,
+          5.468,
+          -44.138
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Landmark | Pelican Light · Window light",
+        "catTok": "landmark",
+        "tris": 92,
+        "size": [
+          0.86,
+          0.77,
+          0.86
+        ],
+        "center": [
+          49.6,
+          8.759,
+          -43.139
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Pergola | garden porch · Floor",
+        "catTok": "pergola",
+        "tris": 108,
+        "size": [
+          4.17,
+          0.07,
+          2.957
+        ],
+        "center": [
+          -6.05,
+          2.645,
+          1.577
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Pergola | garden porch · Footing",
+        "catTok": "pergola",
+        "tris": 96,
+        "size": [
+          4.21,
+          0.555,
+          3.735
+        ],
+        "center": [
+          -6.05,
+          2.623,
+          1.827
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Pergola | garden porch · Oak",
+        "catTok": "pergola",
+        "tris": 2700,
+        "size": [
+          4.38,
+          2.808,
+          3.41
+        ],
+        "center": [
+          -6.05,
+          4.199,
+          1.58
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Pergola | garden porch · Wood pegs",
+        "catTok": "pergola",
+        "tris": 352,
+        "size": [
+          3.934,
+          0.434,
+          2.79
+        ],
+        "center": [
+          -6.05,
+          5.08,
+          1.64
+        ],
+        "inCottageBox": false
+      },
+      {
+        "name": "Sash | fitted brass lever set",
+        "catTok": "sash",
+        "tris": 1900,
+        "size": [
+          0.106,
+          0.25,
+          0.113
+        ],
+        "center": [
+          -6.97,
+          3.62,
+          -0.946
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | fitted brass lever set.001",
+        "catTok": "sash",
+        "tris": 2560,
+        "size": [
+          0.216,
+          0.026,
+          0.16
+        ],
+        "center": [
+          -6.97,
+          3.678,
+          -0.844
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Garden elevation · Brass",
+        "catTok": "sash",
+        "tris": 216,
+        "size": [
+          0.185,
+          0.022,
+          2.372
+        ],
+        "center": [
+          -12.628,
+          5.35,
+          -4.47
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Garden elevation · Sash oak",
+        "catTok": "sash",
+        "tris": 540,
+        "size": [
+          0.525,
+          1.762,
+          2.38
+        ],
+        "center": [
+          -12.942,
+          4.339,
+          -4.47
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Kitchen elevation · Brass",
+        "catTok": "sash",
+        "tris": 432,
+        "size": [
+          8.292,
+          0.042,
+          0.185
+        ],
+        "center": [
+          -7.91,
+          5.35,
+          -7.127
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Kitchen elevation · Sash oak",
+        "catTok": "sash",
+        "tris": 1080,
+        "size": [
+          8.3,
+          1.482,
+          0.525
+        ],
+        "center": [
+          -7.91,
+          4.489,
+          -7.442
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Porch elevation · Brass",
+        "catTok": "sash",
+        "tris": 432,
+        "size": [
+          10.882,
+          0.162,
+          0.185
+        ],
+        "center": [
+          -6.625,
+          5.39,
+          -0.223
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Porch elevation · Sash oak",
+        "catTok": "sash",
+        "tris": 1404,
+        "size": [
+          10.89,
+          2.71,
+          0.525
+        ],
+        "center": [
+          -6.625,
+          3.975,
+          0.092
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Porch elevation · Warm wood",
+        "catTok": "sash",
+        "tris": 324,
+        "size": [
+          0.024,
+          1.621,
+          0.87
+        ],
+        "center": [
+          -6.904,
+          3.765,
+          -0.5
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Sea elevation · Brass",
+        "catTok": "sash",
+        "tris": 216,
+        "size": [
+          0.185,
+          0.022,
+          4.952
+        ],
+        "center": [
+          -0.223,
+          5.51,
+          -3.66
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Sash | Sea elevation · Sash oak",
+        "catTok": "sash",
+        "tris": 540,
+        "size": [
+          0.525,
+          2.062,
+          4.96
+        ],
+        "center": [
+          0.092,
+          4.349,
+          -3.66
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Garden elevation · Interior lime",
+        "catTok": "structure",
+        "tris": 48,
+        "size": [
+          0.014,
+          3.038,
+          7.577
+        ],
+        "center": [
+          -12.729,
+          4.2,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Garden elevation · Limewash",
+        "catTok": "structure",
+        "tris": 48,
+        "size": [
+          0.23,
+          3.04,
+          7.58
+        ],
+        "center": [
+          -12.85,
+          4.2,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Kitchen elevation · Interior lime",
+        "catTok": "structure",
+        "tris": 84,
+        "size": [
+          12.618,
+          3.038,
+          0.014
+        ],
+        "center": [
+          -6.425,
+          4.2,
+          -7.229
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Kitchen elevation · Limewash",
+        "catTok": "structure",
+        "tris": 84,
+        "size": [
+          12.62,
+          3.04,
+          0.23
+        ],
+        "center": [
+          -6.425,
+          4.2,
+          -7.35
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | plinth and floor · Floor",
+        "catTok": "structure",
+        "tris": 108,
+        "size": [
+          13.04,
+          0.09,
+          7.54
+        ],
+        "center": [
+          -6.425,
+          2.635,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | plinth and floor · Footing",
+        "catTok": "structure",
+        "tris": 12,
+        "size": [
+          13.08,
+          0.48,
+          7.58
+        ],
+        "center": [
+          -6.425,
+          2.4,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Porch elevation · Interior lime",
+        "catTok": "structure",
+        "tris": 108,
+        "size": [
+          12.618,
+          3.038,
+          0.014
+        ],
+        "center": [
+          -6.425,
+          4.2,
+          -0.121
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Porch elevation · Limewash",
+        "catTok": "structure",
+        "tris": 108,
+        "size": [
+          12.62,
+          3.04,
+          0.23
+        ],
+        "center": [
+          -6.425,
+          4.2,
+          0.0
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Limewash",
+        "catTok": "structure",
+        "tris": 16,
+        "size": [
+          13.08,
+          1.59,
+          7.58
+        ],
+        "center": [
+          -6.425,
+          6.515,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Oak",
+        "catTok": "structure",
+        "tris": 2376,
+        "size": [
+          13.56,
+          1.922,
+          8.268
+        ],
+        "center": [
+          -6.425,
+          6.36,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Roof lining",
+        "catTok": "structure",
+        "tris": 24,
+        "size": [
+          13.7,
+          1.89,
+          8.26
+        ],
+        "center": [
+          -6.425,
+          6.49,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Sea green",
+        "catTok": "structure",
+        "tris": 216,
+        "size": [
+          13.79,
+          0.19,
+          8.326
+        ],
+        "center": [
+          -6.425,
+          5.602,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Slate",
+        "catTok": "structure",
+        "tris": 24,
+        "size": [
+          13.77,
+          1.896,
+          8.3
+        ],
+        "center": [
+          -6.425,
+          6.615,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | roof and gables · Warm wood",
+        "catTok": "structure",
+        "tris": 3888,
+        "size": [
+          12.63,
+          1.438,
+          6.978
+        ],
+        "center": [
+          -6.425,
+          6.514,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Sea elevation · Interior lime",
+        "catTok": "structure",
+        "tris": 48,
+        "size": [
+          0.014,
+          3.038,
+          7.577
+        ],
+        "center": [
+          -0.121,
+          4.2,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | Sea elevation · Limewash",
+        "catTok": "structure",
+        "tris": 48,
+        "size": [
+          0.23,
+          3.04,
+          7.58
+        ],
+        "center": [
+          0.0,
+          4.2,
+          -3.675
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | sleeping room · Interior lime",
+        "catTok": "structure",
+        "tris": 48,
+        "size": [
+          3.695,
+          2.76,
+          5.14
+        ],
+        "center": [
+          -10.893,
+          4.06,
+          -4.66
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | sleeping room · Ivory",
+        "catTok": "structure",
+        "tris": 216,
+        "size": [
+          3.45,
+          0.64,
+          0.054
+        ],
+        "center": [
+          -10.985,
+          3.15,
+          -2.243
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | sleeping room · Roof lining",
+        "catTok": "structure",
+        "tris": 12,
+        "size": [
+          3.61,
+          0.11,
+          5.09
+        ],
+        "center": [
+          -10.985,
+          5.494,
+          -4.755
+        ],
+        "inCottageBox": true
+      },
+      {
+        "name": "Structure | sleeping room · Sash oak",
+        "catTok": "structure",
+        "tris": 324,
+        "size": [
+          0.2,
+          2.2,
+          1.27
+        ],
+        "center": [
+          -9.12,
+          3.78,
+          -3.73
+        ],
+        "inCottageBox": true
+      }
+    ]
+  },
+  "qaBProtoGlbSideEffectCheck": {
+    "outdoors_a8_glb": {
+      "totalMeshNodes": 16,
+      "demotedMatchesAppendedBeforeFree": 0,
+      "demotedNames": []
+    },
+    "g11a_coast_scans_glb": {
+      "totalMeshNodes": 2,
+      "demotedMatchesAppendedBeforeFree": 0,
+      "demotedNames": []
+    }
+  },
+  "qaBOutdoorsA8MultiMeshAudit": {
+    "sourceJson": "godot/assets/data/cottage_outdoors_a8.json",
+    "glbResPath": "res://assets/glb/outdoors_a8.glb",
+    "multiMeshCount": 12,
+    "totalInstances": 1587,
+    "vegetationInstances": 1435,
+    "rockInstancesDemoted": 152,
+    "categories": [
+      {
+        "category": "steps",
+        "nodeName": "A8_MM_steps",
+        "protoTarget": "A8 steps",
+        "count": 1,
+        "castShadow": "ON",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "ledge",
+        "nodeName": "A8_MM_ledge",
+        "protoTarget": "A8 ledge",
+        "count": 31,
+        "castShadow": "ON",
+        "semanticKind": "coastal_rock_scan",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "weathered",
+        "nodeName": "A8_MM_weathered",
+        "protoTarget": "A8 weathered",
+        "count": 121,
+        "castShadow": "ON",
+        "semanticKind": "coastal_rock_scan",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "low-shrub",
+        "nodeName": "A8_MM_low-shrub",
+        "protoTarget": "A8 low-shrub",
+        "count": 25,
+        "castShadow": "ON",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "hydrangea",
+        "nodeName": "A8_MM_hydrangea",
+        "protoTarget": "A8 hydrangea",
+        "count": 6,
+        "castShadow": "ON",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "lavender",
+        "nodeName": "A8_MM_lavender",
+        "protoTarget": "A8 lavender",
+        "count": 6,
+        "castShadow": "ON",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "daisies",
+        "nodeName": "A8_MM_daisies",
+        "protoTarget": "A8 daisies",
+        "count": 13,
+        "castShadow": "OFF",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "ivy",
+        "nodeName": "A8_MM_ivy",
+        "protoTarget": "A8 ivy",
+        "count": 19,
+        "castShadow": "OFF",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "grass-a",
+        "nodeName": "A8_MM_grass-a",
+        "protoTarget": "A8 grass-a",
+        "count": 445,
+        "castShadow": "OFF",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "grass-b",
+        "nodeName": "A8_MM_grass-b",
+        "protoTarget": "A8 grass-b",
+        "count": 268,
+        "castShadow": "OFF",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "grass-mat",
+        "nodeName": "A8_MM_grass-mat",
+        "protoTarget": "A8 grass-mat",
+        "count": 650,
+        "castShadow": "OFF",
+        "semanticKind": "vegetation_or_scatter",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      },
+      {
+        "category": "olives",
+        "nodeName": "A8_MM_olives",
+        "protoTarget": "A8 olive-near",
+        "count": 2,
+        "castShadow": "ON",
+        "semanticKind": "olive_tree",
+        "giOff": "STATIC",
+        "giOn": "DYNAMIC"
+      }
+    ]
+  },
+  "qaCPlatformProfilerAvailability": {
+    "xcodeAppInstalled": false,
+    "xctraceExitCode": 1,
+    "xctraceStderr": "xcode-select: error: tool 'xctrace' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance",
+    "samplePath": "/usr/bin/sample"
+  }
+}

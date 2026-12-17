@@ -1,0 +1,180 @@
+{
+  "stage": "TE-PERF-RENDER-01",
+  "role": "independent_l2_targeted_qa",
+  "lockedProductionSourceSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "priorLockedSourceSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "devLocalHead": "47796fc33dd4897b00b54f90b0fb4d8582e37ed8",
+  "devPublicSnapshotSha": "20c390969d2ba5e833ad8a2a828b637016621c8c",
+  "parentPublicSnapshotSha": "a2ade2b9332ee59d159a8e49c04b0dcd6a17a7eb",
+  "totalFiles": 20,
+  "totalBytes": 2675230,
+  "totalMiB": 2.551,
+  "mediaVerifiedZeroTrialCat": [
+    {
+      "file": "media/qa_vis_offshore_to_town_vis_off.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 237541,
+      "sha256": "8bb162ceb7f79a16ee45d84fc3336852b2732e3fe6fad2834ff4839e8c0df504",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_vis_offshore_to_town_vis_on.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 234375,
+      "sha256": "d6383abc8afc91072fa63a875b541ba434e1b7d7677f99be21fd9c4f1410cb14",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_vis_shallow_refract_vis_off.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 353489,
+      "sha256": "2233a77fffeadca0a08c341b0cf6ac266590dd9f7a2f94b4612092964014dd50",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_vis_shallow_refract_vis_on.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 335028,
+      "sha256": "fcb2e86907cdd1af20ce780396d01ba22339afedf7f5d23665483644b992634f",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_indoor_hearth_rain_night_gi_off.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 232723,
+      "sha256": "d8f1ba5ebf3849ab4e33ffbfb33510aa09f00236988bdd93bb284e87d4fc32ed",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_indoor_hearth_rain_night_gi_on.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 304733,
+      "sha256": "ddf76558f9af4314dfb7c5a80506c6394ab01939ae63c9bd1a089fe8f6bcba7a",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_indoor_hearth_day_gi_off.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 252231,
+      "sha256": "b07d4bff5cd845f078636a5f2ec799e149a587eb4e53800d3afc59ba6862f3b7",
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/qa_indoor_hearth_day_gi_on.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 294114,
+      "sha256": "c55688a3bda9b8f980d93f1a95b22efc31f9be9c98ee063732d2d8c7f25ae5ba",
+      "trialCatVerifiedAbsent": true
+    }
+  ],
+  "files": [
+    {
+      "path": "errata-and-qa0.json",
+      "bytes": 21160,
+      "sha256": "939679ac90f4f5b2e84dfd0ccdd828a3682988d46a72e2b3344f258916917eb6"
+    },
+    {
+      "path": "gates.json",
+      "bytes": 1668,
+      "sha256": "cfb0e5372832cb1f2bd9c173afee9bb6ccae998a86ce133ccbac8074599bdf6f"
+    },
+    {
+      "path": "gi-audit-and-attribution.json",
+      "bytes": 20075,
+      "sha256": "6e10edc1d4078b0f4a9a86d372c399063600af3d52f33e05f5a66f433062be15"
+    },
+    {
+      "path": "gi-demoted-meshes-full.json",
+      "bytes": 147272,
+      "sha256": "564edb03a2651c3146b4f239206d825cb6f8a3b782b32ec4f9886cee48398df5"
+    },
+    {
+      "path": "media/qa_indoor_hearth_day_gi_off.jpg",
+      "bytes": 252231,
+      "sha256": "b07d4bff5cd845f078636a5f2ec799e149a587eb4e53800d3afc59ba6862f3b7"
+    },
+    {
+      "path": "media/qa_indoor_hearth_day_gi_on.jpg",
+      "bytes": 294114,
+      "sha256": "c55688a3bda9b8f980d93f1a95b22efc31f9be9c98ee063732d2d8c7f25ae5ba"
+    },
+    {
+      "path": "media/qa_indoor_hearth_rain_night_gi_off.jpg",
+      "bytes": 232723,
+      "sha256": "d8f1ba5ebf3849ab4e33ffbfb33510aa09f00236988bdd93bb284e87d4fc32ed"
+    },
+    {
+      "path": "media/qa_indoor_hearth_rain_night_gi_on.jpg",
+      "bytes": 304733,
+      "sha256": "ddf76558f9af4314dfb7c5a80506c6394ab01939ae63c9bd1a089fe8f6bcba7a"
+    },
+    {
+      "path": "media/qa_vis_offshore_to_town_vis_off.jpg",
+      "bytes": 237541,
+      "sha256": "8bb162ceb7f79a16ee45d84fc3336852b2732e3fe6fad2834ff4839e8c0df504"
+    },
+    {
+      "path": "media/qa_vis_offshore_to_town_vis_on.jpg",
+      "bytes": 234375,
+      "sha256": "d6383abc8afc91072fa63a875b541ba434e1b7d7677f99be21fd9c4f1410cb14"
+    },
+    {
+      "path": "media/qa_vis_shallow_refract_vis_off.jpg",
+      "bytes": 353489,
+      "sha256": "2233a77fffeadca0a08c341b0cf6ac266590dd9f7a2f94b4612092964014dd50"
+    },
+    {
+      "path": "media/qa_vis_shallow_refract_vis_on.jpg",
+      "bytes": 335028,
+      "sha256": "fcb2e86907cdd1af20ce780396d01ba22339afedf7f5d23665483644b992634f"
+    },
+    {
+      "path": "raw/p1_gi_off_1.json.gz",
+      "bytes": 15619,
+      "sha256": "6d65821762d14b974da338b9695a2e3464a57dc355708d4239a86a9e872690b4"
+    },
+    {
+      "path": "raw/p1_parse_err_neg.json.gz",
+      "bytes": 681,
+      "sha256": "ca0c581d38070ccc52a6cd336d5eab4cb60acc354c44246d93ab4e8fe4281c64"
+    },
+    {
+      "path": "raw/p2_gi_on.json.gz",
+      "bytes": 17121,
+      "sha256": "a5dd6b26ca06fd704c8fa9e1d0429b46c90bdbbb613db3a1145620cc3e2c1017"
+    },
+    {
+      "path": "raw/p3_gi_off_2.json.gz",
+      "bytes": 15681,
+      "sha256": "c71c688971145fc4c681d94b00a9fb2069c2fb76f9e715667deca6d13cdfd130"
+    },
+    {
+      "path": "report.md",
+      "bytes": 14058,
+      "sha256": "af6e10c25a1c870420c592337c43784d114be0c79459690e972eb8b453b03585"
+    },
+    {
+      "path": "static-audit-summary.json",
+      "bytes": 94597,
+      "sha256": "5c3a413a78a67bb514ae2584c5b3a98e6f37b94ec83985ba21737a5599bc26c7"
+    },
+    {
+      "path": "turn-and-l3-review.json",
+      "bytes": 6028,
+      "sha256": "04e7a0bf30a472dc85a4b7076e0cf86243527b16c23ed0e1248cddf13095b5f9"
+    },
+    {
+      "path": "visibility-and-rollback.json",
+      "bytes": 77036,
+      "sha256": "32efe00d7a1b2762e485a0f7b217f0b1004e191f7bacebf7554b05dcd49aed3b"
+    }
+  ]
+}
