@@ -1,0 +1,136 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "date": "2026-12-17",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+  "priorPublicQaParentSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+  "publicEvidenceTotalBytes": 275123,
+  "publicEvidenceTotalMiB": 0.2624,
+  "within5MiBBudget": true,
+  "publicFiles": [
+    {
+      "file": "d0-capability-and-plan.json",
+      "bytes": 9451,
+      "sha256": "a7ed78a783744c2709fa50f2f247273a8216d8f99d281cd0d074a162558ec865"
+    },
+    {
+      "file": "d1-sample-analysis.json",
+      "bytes": 12872,
+      "sha256": "d6d0701255457a3c04b1ef6666c4c864459bff3ff5b11e31f9a1c6506a0df983"
+    },
+    {
+      "file": "d1-summary-and-clock-alignment.json",
+      "bytes": 64218,
+      "sha256": "de719a7092e151a63c857e31b9e9a0852557ff7a567e10f7b469cf99478acea6"
+    },
+    {
+      "file": "d2-verdict-and-proposal.json",
+      "bytes": 12744,
+      "sha256": "509a0f37c305394be92ab6a1ccd4e9374565d719e9df2f68c3f2f3a110e762ec"
+    },
+    {
+      "file": "gates.json",
+      "bytes": 3053,
+      "sha256": "5408e3351fcf47ba1da48cbd1ac51c1cf2745c1938d1fca5e3fecde54f02d036"
+    },
+    {
+      "file": "raw/d1_frames_and_telemetry.json.gz",
+      "bytes": 71975,
+      "sha256": "8863cf681560045f13cb5ab108f37936c37893ace36b9e97425a424ce31680c0"
+    },
+    {
+      "file": "raw/d1_sample_filtered.txt.gz",
+      "bytes": 86841,
+      "sha256": "9bbe2f94fb0304e2a3dd6a57275858a50a65678272fe406cabe9452d4c99ceb1"
+    },
+    {
+      "file": "report.md",
+      "bytes": 13969,
+      "sha256": "d20596fcd9ee68e96233fab850968d589667603206136aaca0a6cd02028714f0"
+    }
+  ],
+  "localFullRawArchivePreserved": {
+    "location": ".cache/perf-render-02-diagnostic-local-raw (gitignored, local-only, never pushed to public GitHub)",
+    "fileCount": 13,
+    "files": [
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_run/run.json",
+        "bytes": 655274,
+        "sha256": "4ee7c5e81304b30d69e23d469d3abf98c803ffca932e2bf53fc3029889e416c9"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_run/host.json",
+        "bytes": 8753,
+        "sha256": "96b4995941e9554be9cb83946c7a2e94c769665532c92e4accdb9a3f93656fdc"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_run/supervisor.json",
+        "bytes": 139,
+        "sha256": "ba9500330dbae8bd83491c4a970356da6a62b209b4dcdd0abcb4081238661bb2"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_run/phase",
+        "bytes": 4,
+        "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/sample_raw.txt",
+        "bytes": 440902,
+        "sha256": "f94f0e666d0fc275da0ac21f23c6843c24538efe0d21b4c2ca354397589c49f8"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/sampler_meta.json",
+        "bytes": 1922,
+        "sha256": "fe2f18d3f6592a76b32ef9300430614a29d61c821fd85acd2b5f19f3572853eb"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/sample_trigger.json",
+        "bytes": 161,
+        "sha256": "a65968ff6d73ea8b753247fadb92a8bbf9855b9b1b041a8d55451473e0fa98b2"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/saves_before.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/saves_after.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/neg_parse_err_run/supervisor.json",
+        "bytes": 141,
+        "sha256": "3676e447a8bb30366638229de8507d3628dcd6254ac6a6cc500c2485aeb18a9b"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/neg_parse_err_aux/sampler_meta.json",
+        "bytes": 184,
+        "sha256": "1321e2669c177dba9ec05e46ff0543b7d3c6fab4f33ffc58a14f6cd948924372"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/neg_parse_err_aux/saves_before.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-02-diagnostic-local-raw/neg_parse_err_aux/saves_after.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      }
+    ]
+  },
+  "licenseAndPrivacyFilterBoundary": {
+    "excludedFromPublic": [
+      "Absolute local user home/workspace paths and OS usernames (replaced with <REPO_ROOT>/<USER_HOME>/<RUN_DIR>/<AUX_DIR>)",
+      "Real 19-path save file contents, individual paths, and per-file SHA-256 hashes (only aggregate canonical SHA-256 and counts published)",
+      "Private/restricted assets, trial cat models/media (0 new media captured in this round)",
+      "Credentials or tokens (0 present)"
+    ],
+    "preservedInPublic": [
+      "All 844 diagnostic frame records, 4-timestamp decomposition, clock bridge, host telemetry, supervisor records, and preserved parse-error retry record (d1_frames_and_telemetry.json.gz)",
+      "All 2,932 lines of /usr/bin/sample thread stacks, macOS framework/Metal/AGX/IOGPU symbols, load addresses, counts, and timestamps (d1_sample_filtered.txt.gz)"
+    ]
+  }
+}

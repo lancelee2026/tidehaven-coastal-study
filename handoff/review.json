@@ -1,8 +1,8 @@
 {
-  "task": "TE-PERF-RENDER-01-ROLLBACK",
-  "revision": "INDEPENDENT_L2_TARGETED_QA_SECOND_SNAPSHOT",
+  "task": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "revision": "BOUNDED_L3_DIAGNOSTIC_FIRST_SNAPSHOT",
   "status": "HOLD",
-  "role": "independent_l2_targeted_qa",
+  "role": "bounded_l3_diagnostic",
   "branch": "te-g31/home-life",
   "sourceCommit": "b58ff448c307ac7fa614f312c768b80d82def9f4",
   "testedProductionSourceCommit": "b58ff448c307ac7fa614f312c768b80d82def9f4",
@@ -10,8 +10,8 @@
   "publicDevParentSnapshot": "2f49614e27ed38beb903cc3289bda7ac6a4bbc77",
   "targetBehaviorReferenceR02SourceCommit": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
   "revertedFailedCandidateSourceCommit": "cba49922210124209b7a5b0041650c387b8e87c7",
-  "priorLocalIndependentQaHead": "c8783b50b4f9e25a5fccd815c2530376c560c602",
-  "priorPublicIndependentQaSnapshot": "b56e98ed5bc7052f19cadb045b648e7ea64cc8ea",
+  "priorLocalIndependentQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+  "priorPublicIndependentQaSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
   "priorDevPublicSnapshot": "20c390969d2ba5e833ad8a2a828b637016621c8c",
   "metadataClosureOnly": false,
   "devLocalHeadR02": "8d008215177f723fa3d00924835a9e2dfc57459b",
@@ -22,7 +22,7 @@
   "priorOa01ProdSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
   "historicalPreOa01PublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262",
   "baselineLocal": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
-  "resume": "handoff/TE-PERF-RENDER-01-ROLLBACK_RESUME.md",
+  "resume": "handoff/TE-PERF-RENDER-02-DIAGNOSTIC_RESUME.md",
   "rollbackGates": "handoff/evidence/perf-render-01-rollback/gates.json",
   "rollbackSourceEquivalence": "handoff/evidence/perf-render-01-rollback/source-equivalence.json",
   "rollbackVerificationSummary": "handoff/evidence/perf-render-01-rollback/verification-summary.json",
@@ -5399,7 +5399,6 @@
   "parentPublicSnapshot": "2fe860220ee97c1820c37d8f71b960329be0a370",
   "devGates": "handoff/evidence/ocean-art-01/gates.json",
   "devIndex": "handoff/evidence/ocean-art-01/index.json",
-  "devGate": "ACCEPTED_PARTIAL",
   "teLifeArt03Dev": {
     "productionSourceSha": "473df3822a494d2b8b3e25f64319b7d0c3b7fdf2",
     "priorProductionSourceSha": "3215def3b1618ddf51c46ace694d0d3e1b63c24a",
@@ -5809,6 +5808,123 @@
       "temporaryWorktrees": 0,
       "rootDiskGiB": 14,
       "macAvailGiB": 37,
+      "publicSnapshotMirror": "../.hs09-github-snapshot",
+      "archiveDir": "../_ARCHIVE"
+    }
+  },
+  "diagnosticReport": "handoff/evidence/perf-render-02-diagnostic/report.md",
+  "diagnosticGates": "handoff/evidence/perf-render-02-diagnostic/gates.json",
+  "diagnosticD0Plan": "handoff/evidence/perf-render-02-diagnostic/d0-capability-and-plan.json",
+  "diagnosticD1Summary": "handoff/evidence/perf-render-02-diagnostic/d1-summary-and-clock-alignment.json",
+  "diagnosticD1SampleAnalysis": "handoff/evidence/perf-render-02-diagnostic/d1-sample-analysis.json",
+  "diagnosticD2Verdict": "handoff/evidence/perf-render-02-diagnostic/d2-verdict-and-proposal.json",
+  "diagnosticIndex": "handoff/evidence/perf-render-02-diagnostic/index.json",
+  "rollbackExternalAuditVerdict": "APPROVED_SCOPED",
+  "rollbackLanceApproved": true,
+  "rollbackR01Triggered": false,
+  "tePerfRender01RollbackApprovalSync": {
+    "externalAuditVerdict": "APPROVED_SCOPED",
+    "lanceApproved": true,
+    "rollbackR01Triggered": false,
+    "closedP1Scoped": {
+      "PERF-VIS-CULL-01": "CLOSED_VERIFIED_SCOPED",
+      "PERF-VIS-G21-01": "CLOSED_VERIFIED_SCOPED",
+      "PERF-GI-OCCLUSION-01": "CLOSED_VERIFIED_SCOPED"
+    },
+    "preservedRawLimitations": [
+      "Dev rollback raw gameExit=1 and 2 hardcoded false assertions retained",
+      "QA rollback raw gameExit=1 (333/437 exact node-identity match, 104 '.'->'_' normalized nodes unmatched) retained",
+      "Scoped approval does NOT rewrite raw runs as full PASS and does NOT lift overall HOLD"
+    ],
+    "qaToolNormErrata": "Future GLTF name normalization checks must detect collisions, verify parent ownership, and validate load-time material semantics rather than relying on total count or dynamic runtime emission constants."
+  },
+  "tePerfRender02Diagnostic": {
+    "date": "2026-12-17",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+    "priorPublicQaSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+    "godotDiffVsLockedSource": 0,
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "localFullGodotBlobs": 474,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "publicFilteredGodotBlobs": 467,
+    "sessionDisclosure": "Antigravity Gemini 4 Neon (High); no Astra High or extra high-reasoning subagents.",
+    "budgetAccounting": {
+      "validSupervisedGameProcesses": 1,
+      "technicalRetriesUsed": 1,
+      "technicalRetryCause": "Pre-launch GDScript parse error (physics_process_priority -> process_physics_priority), 0 frames, preserved.",
+      "sampleCaptures": 1,
+      "sampleDurationSec": 3,
+      "sampleIntervalMs": 1,
+      "windowDurationSec": 16.504,
+      "formalPerfWindowsRerun": 0,
+      "thermal10MinRuns": 0,
+      "systemAblationToggles": 0,
+      "xcodeInstalled": false,
+      "strayBackgroundProcesses": 0
+    },
+    "verdicts": {
+      "DIAGNOSTIC_EXECUTION": "PASS_SCOPED",
+      "TURN_REPRODUCTION": "OBSERVED",
+      "CPU_STACK_EVIDENCE": "SCOPED",
+      "GPU_CHANNEL_TIMING": "UNKNOWN",
+      "ROOT_CAUSE_STATUS": "SUSPECTED"
+    },
+    "authorizationLocks": {
+      "L3_AUTHORIZED": true,
+      "L3_AUTHORIZATION_SCOPE": "BOUNDED_D0_D1_D2_DIAGNOSTIC_ONLY",
+      "PRODUCTION_CODE_CHANGE_AUTHORIZED": false,
+      "FORMAL_PERF_RERUN_AUTHORIZED": false,
+      "XCODE_INSTALL_AUTHORIZED": false,
+      "FOLLOWUP_ABLATION_AUTHORIZED": false
+    },
+    "d1KeyFindings": {
+      "supervisor": {
+        "gamePid": 94464,
+        "loggerPid": 94466,
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "hostTelemetry": "8/8 nominal + AC_FULL, pmsetThermWarn=false",
+      "diagnosticWindowStats": "844 frames / 16.504 s / 51.140 FPS / mean 19.554 / P50 19.076 / P95(fl/NR) 25.226/25.227 (DIAGNOSTIC_ONLY) / max 108.871 ms / >50ms=4 / >100ms=1",
+      "leg5SpikeFrame594": "wallMs=108.871 ms at yaw=-135.43 deg, feet=[18.956,-0.517,7.183] right after f=593 dc surged 1,735->2,447; sceneProcSpanMs=1.088 ms, physSpanSumMs=1.092 ms (7 ticks), procEndToPfMs=107.754 ms (99.0%), rCpuMs=4.810 ms (3.9x), chunk/interior mounts=0; f=595 recovered to 28.161 ms",
+      "clockBridgeDriftMs": {
+        "atTrigger": -0.011,
+        "atWindowEnd": 0.005
+      },
+      "sampleCoverageWindowMs": [
+        10408.2,
+        13408.2
+      ],
+      "contaminationDeltaLeg4StraightMs": 0.172,
+      "contaminationSuspected": false,
+      "sampleMainThreadDistribution": "Single-threaded rendering on com.apple.main-thread (1,123/1,295 = 86.7%, 0 dedicated RenderThread): IOSurfaceSharedEvent waitUntilSignaledValue 662 (51.1%), CAMetalLayer nextDrawable 276 (21.3%), _MTLCommandBuffer waitUntilCompleted 58 (4.5%), scene prep 59 (4.6%), AGXMetal encoding 40 (3.1%); SceneTree::process 134 (10.3%), physics 31 (2.4%). Driver CommandQueueDispatch 71 samples in IOGPUCommandQueueSubmitCommandBuffers. WorkerThread 0..9 99.63% idle (37/12,950 active). MTLCompiler 0 hits. Metal GPU timer 0.0 (UNKNOWN)."
+    },
+    "singlePrioritizedFollowupCandidate": "DIAG-CAND-01_WORLDSUN_CSM_ISOLATION (1-proc diagnostic-only WorldSun 4-split CSM A/B/A, ~60 s, 0 GiB disk, NOT executed, awaiting approval)",
+    "xcodeAlternativeDiskCost": "35-36 GiB free vs 15-30 GiB Xcode transient / 12-20 GiB installed (breaches WSL-05 30 GiB warning, risks 15 GiB pause-expansion)",
+    "realSaves19PathsCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "realSavesUnchanged": true,
+    "publicEvidenceTotalMiB": 0.2624,
+    "gates": {
+      "ENGINEERING_GATE": "HOLD",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "LANCE_ART_SIGNOFF": "NOT_RUN",
+      "WORKSPACE_GATE": "PASS",
+      "POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE": "NOT_RUN_INHERITED_FAIL",
+      "HISTORICAL_PERF_RENDER_01_QA_STATUS": "FAIL",
+      "TURN_SPIKE_SUBGATE": "FAIL",
+      "RENDER_TURN_SPIKE_01": "P1_OPEN_SUSPECTED",
+      "RENDER_JITTER_01": "P0_OPEN_INTERMITTENT_SEPARATED"
+    },
+    "workspaceGovernance": {
+      "productionPath": "HS09-TE-G20",
+      "sharedGitCommonDir": "HS09-T01.6/.git",
+      "registeredWorktrees": 3,
+      "temporaryWorktrees": 0,
+      "macAvailGiB": 35,
       "publicSnapshotMirror": "../.hs09-github-snapshot",
       "archiveDir": "../_ARCHIVE"
     }

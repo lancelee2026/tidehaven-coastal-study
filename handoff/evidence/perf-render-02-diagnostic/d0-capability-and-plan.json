@@ -1,0 +1,147 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "phase": "D0_OFFLINE_PREPARATION",
+  "date": "2026-12-17",
+  "godotProcessesRunInD0": 0,
+  "anchorsVerified": {
+    "productionTree": "HS09-TE-G20",
+    "branch": "te-g31/home-life",
+    "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+    "priorPublicQaSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "rejectedCandidateHistoricalSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+    "localFullGodotBlobs": 474,
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "publicFilteredGodotBlobs": 467,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "godotDiffVsLockedSource": 0,
+    "productionRemotes": 0,
+    "registeredWorktrees": 3,
+    "temporaryWorktrees": 0,
+    "macAvailGiB": 36,
+    "realSaves19PathsPreCheckCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+  },
+  "historicalEvidenceAudit": {
+    "sourcesRead": [
+      "handoff/TE-PERF-RENDER-01_RESUME.md",
+      "handoff/TE-PERF-RENDER-01-ROLLBACK_RESUME.md",
+      "handoff/evidence/perf-render-01/turn-events.json",
+      "handoff/evidence/perf-render-01/raw/p0_diag.json.gz",
+      "handoff/evidence/perf-render-01/raw/ab_vis_budget.json.gz",
+      "handoff/evidence/perf-render-01/raw/formal_surface_off.json.gz",
+      "handoff/evidence/perf-render-01-qa/turn-and-l3-review.json"
+    ],
+    "originalSurfaceRoute": {
+      "entryFixture": [19.5, 6.2],
+      "initialAim": [36.0, 0.2, 1.5],
+      "warmupSettleSec": 3.0,
+      "waypointsXZ": [[27.5, 3.8], [34.0, -2.2], [27.5, 9.6], [18.5, 7.2]],
+      "weather": "day",
+      "hearthEnabled": false,
+      "historicalLegTransitionsP0Diag": {
+        "leg1StartMs": 15,
+        "leg2StartMs": 2199,
+        "leg3StartMs": 4697,
+        "leg4StartMs": 8628,
+        "leg5StartMs": 11271,
+        "leg5YawMinus135SpikeMs": 11475,
+        "leg5SpikeWallMs": 80.71,
+        "leg9YawMinus135SpikeMs": 23411,
+        "leg9SpikeWallMs": 117.21
+      },
+      "historicalFormalSurfaceOffR02Equiv": {
+        "leg4StartMs": 8588,
+        "leg5StartMs": 11219,
+        "leg5YawMinus135SpikeMs": 11460,
+        "leg5SpikeWallMs": 119.277,
+        "leg5SpikeFeet": [18.944, -0.539, 7.175],
+        "leg5SpikeYaw": -134.85
+      }
+    },
+    "criticalOfflineDiscovery": {
+      "ablationGdProcMsCaveat": "In historical tools/godot/perf_render_01/ablation.gd, gdProcMs measured only the tiny gap between SceneTree.process_frame and call_deferred (~0.016 ms), NOT Node._process() or RenderingServer::draw(). Consequently drawWaitMs = max(0, wallMs - gdProcMs) was merely a full-frame wall-clock residual, NOT GPU-exclusive time.",
+      "perfTimeProcessObservationInP0Diag": "In p0_diag.json.gz (1f0ebac9), Godot's ~1 Hz Performance.TIME_PROCESS monitor jumped to 79.546 ms right after the 80.710 ms Leg 5 spike (f=604->608) and 115.781 ms right after the 117.210 ms Leg 9 spike (f=1236->1243), tracking wallMs within 0.4-1.5 ms. D1 will directly separate Node._process(), Node._physics_process(), and post-process/RenderingServer::draw()/VSync wall time via exact 4-timestamp bracketing."
+    },
+    "historicalAblationsNotRepeated": [
+      "Disabling SDFGI (historical sdfgi_off_diag still exhibited 71.72 ms Leg 5 spike)",
+      "Far-town visibility culling (historical vis_budget still exhibited 100.16 ms Leg 5 spike)",
+      "OA01 shader OFF (historical surface_oa_off still exhibited 129.96 ms Leg 5 spike)"
+    ]
+  },
+  "hostAndToolCapabilityMatrix": {
+    "os": "macOS 27.2.1 (26B131)",
+    "hardware": "Apple M4, 10 CPU cores, 16 GiB RAM",
+    "powerAndThermalBaseline": "AC_FULL (100%), thermalState=nominal (0), pmsetThermWarn=false",
+    "godotBinary": {
+      "path": "/Applications/Godot.app/Contents/MacOS/Godot",
+      "arch": "Mach-O universal (arm64 active on Apple M4)",
+      "codesignFlags": "0x10000(runtime) Hardened Runtime, notarized Developer ID (no get-task-allow)",
+      "symbolTableStaticAudit": "LC_SYMTAB nsyms=17937 (13837 defined text symbols, mostly C/third-party/ObjC exports), NO DWARF debug sections, __unwind_info/__eh_frame present. Internal Godot C++ functions are expected to appear unsymbolized (load address + offset), while macOS frameworks (Metal, AGXMetal*, QuartzCore, AppKit, libsystem_kernel, libsystem_pthread, libdispatch) will be fully symbolized."
+    },
+    "usrBinSample": {
+      "exists": true,
+      "path": "/usr/bin/sample",
+      "entitlements": ["com.apple.system-task-ports.read", "com.apple.system-task-ports.read.safe"],
+      "supportedArgs": "sample <pid> [duration_sec [samplingInterval_ms]] [-mayDie] [-file <filename>]",
+      "selfTestOnBenignPythonAndSleep": "exit 0 without sudo; 1 ms interval; outputs millisecond-precision Date/Time and Launch Time headers plus aggregated per-thread call graphs",
+      "plannedInvocation": "/usr/bin/sample <GODOT_PID> 3 1 -mayDie -file <aux>/sample_raw.txt",
+      "limitations": [
+        "Aggregated per-thread call graph across the full 3 s window — NOT per-frame stack trace and NOT GPU pass trace",
+        "Cannot attribute a single 100 ms frame exclusively to one stack without temporal disambiguation",
+        "Godot internal C++ symbols are mostly stripped (only system/Metal/driver/kernel/ObjC/exported symbols resolve by name)",
+        "1 ms sampling periodically suspends threads and can perturb frame times; unsampled Legs 1-3, early Leg 4, and late Leg 5-6 in the same 16.5 s window serve as an internal contamination check"
+      ]
+    },
+    "xcodeAndXctrace": {
+      "xcodeInstalled": false,
+      "activeDeveloperDir": "/Library/Developer/CommandLineTools",
+      "xctraceExitCode": 1,
+      "xctraceStderr": "tool 'xctrace' requires Xcode",
+      "metalSystemTraceAvailable": false,
+      "willInstallXcode": false
+    },
+    "godotViewportTimers": {
+      "cpuTimer": "RenderingServer.viewport_get_measured_render_time_cpu(vp_rid) -> ms (available; measures viewport render CPU recording portion)",
+      "gpuTimer": "RenderingServer.viewport_get_measured_render_time_gpu(vp_rid) -> 0.0 on macOS Metal Forward+ (NOT_AVAILABLE -> strictly reported as UNKNOWN; never converted from GPU busy%)"
+    },
+    "observableInD1": [
+      "Whether >50 ms / >100 ms Leg 4->5 turn spike reproduces on locked b58ff448 in the exact original route",
+      "Exact per-frame wallMs decomposed into sceneProcSpanMs (all Node._process), physSpanSumMs (all Node._physics_process), procEndToPfMs, and drawSyncOtherResidualMs (post-process / RenderingServer::draw / Metal commit / VSync / OS)",
+      "Exact per-frame draw calls, primitives, render objects, camera yaw/dyaw/pitch, feet/eye, chunk active/visible/loads/releases, interior mounts/releases, FFT dispatches, focus/menu/waterMode",
+      "3-second aggregated CPU thread & macOS framework/Metal/AGX/kernel/pthread call-graph distribution across Leg 4->5 via /usr/bin/sample",
+      "Millisecond-precision wall-clock bridge aligning Godot monotonic ticksUsec to /usr/bin/sample Date/Time header and sampler start/end timestamps",
+      "Direct measurement of any frame-time perturbation during the 3 s sampled interval vs adjacent unsampled legs"
+    ],
+    "unobservableInD1": [
+      "True Metal GPU pass execution timeline or per-pass GPU duration (Metal System Trace unavailable; Godot Metal GPU timer = 0.0 -> UNKNOWN)",
+      "Per-frame isolated CPU stack trace restricted strictly to one 100 ms frame (sample aggregates across the entire 3 s duration)",
+      "Stripped internal Godot C++ method names inside unlabeled Mach-O text offsets",
+      "Causal confirmation of any single subsystem (requires a subsequent controlled single-variable experiment under new approval)"
+    ]
+  },
+  "d1ExecutionPlan": {
+    "feasible": true,
+    "rationale": "Exact original Leg 1->5 route reaches Leg 4->5 turn at ~11.47 s (well inside the 20 s limit), /usr/bin/sample is available non-root with system-task-ports.read entitlement, and 4-timestamp in-process bracketing cleanly separates Node._process / Node._physics_process from post-process/RenderingServer::draw/sync paths with zero production edits.",
+    "budget": {
+      "maxValidGodotProcesses": 1,
+      "maxTechnicalRetries": 1,
+      "windowDurationSec": 16.5,
+      "windowHardLimitSec": 20.0,
+      "sampleDurationSec": 3,
+      "sampleHardLimitSec": 5,
+      "sampleIntervalMs": 1,
+      "sampleTriggerCondition": "leg == 4 and feet.x <= 22.8 (~1.1 s before Leg 4->5 yaw ~ -135 deg turn, bracketing t_spike - 1.1 s to t_spike + 1.9 s)",
+      "productionCodeEdits": 0,
+      "formalPerfReruns": 0,
+      "thermal10MinRuns": 0,
+      "systemAblationToggles": 0
+    },
+    "supervisionAndProtection": {
+      "canonicalLauncher": "tools/godot/ocean_energy_s1/run_fullstack.sh --thermal-run <empty_run_dir>",
+      "auxiliaryPrivateDir": "/tmp/perf-render-02-diag-aux.XXXXXXXX (keeps supervisor RUN_DIR strictly empty prior to launch)",
+      "realSavesProtection": "Read-only 19-path canonical SHA-256 verification before and after launch; isolated /tmp slot.json inside RUN_DIR",
+      "thermalStopLoss": "Immediate abort on non-nominal thermalState, pmsetThermWarn!=false, externalConnected!=true, or supervisor/telemetry failure; sampler_arm.py terminated and reaped in shell EXIT trap"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "date": "2026-12-17",
+  "role": "bounded_l3_diagnostic_first_snapshot",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+  "priorPublicQaParentSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+  "rollbackClosureSynced": {
+    "ROLLBACK_EXTERNAL_AUDIT_VERDICT": "APPROVED_SCOPED",
+    "lanceApproved": true,
+    "PERF-VIS-CULL-01": "CLOSED_VERIFIED_SCOPED",
+    "PERF-VIS-G21-01": "CLOSED_VERIFIED_SCOPED",
+    "PERF-GI-OCCLUSION-01": "CLOSED_VERIFIED_SCOPED",
+    "rollbackR01Triggered": false,
+    "preservedLimitations": [
+      "Dev rollback raw gameExit=1 and 2 hardcoded false assertions preserved",
+      "QA rollback raw gameExit=1 (Godot GLTF '.'->'_' name normalization: 333/437 exact match, 104 unmatched) preserved",
+      "Scoped closure applies ONLY within verified rollback scope; does NOT rewrite raw runs as full PASS"
+    ]
+  },
+  "diagnosticVerdicts": {
+    "DIAGNOSTIC_EXECUTION": "PASS_SCOPED",
+    "TURN_REPRODUCTION": "OBSERVED",
+    "CPU_STACK_EVIDENCE": "SCOPED",
+    "GPU_CHANNEL_TIMING": "UNKNOWN",
+    "ROOT_CAUSE_STATUS": "SUSPECTED"
+  },
+  "authorizationLocks": {
+    "L3_AUTHORIZED": true,
+    "L3_AUTHORIZATION_SCOPE": "BOUNDED_D0_D1_D2_DIAGNOSTIC_ONLY (NOT L3 production coding or full integration QA)",
+    "PRODUCTION_CODE_CHANGE_AUTHORIZED": false,
+    "FORMAL_PERF_RERUN_AUTHORIZED": false,
+    "XCODE_INSTALL_AUTHORIZED": false,
+    "FOLLOWUP_ABLATION_AUTHORIZED": false
+  },
+  "overallAndInheritedGates": {
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "WORKSPACE_GATE": "PASS",
+    "DIAGNOSTIC_INDEPENDENT_QA_STATUS": "NOT_RUN",
+    "POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE": "NOT_RUN_INHERITED_FAIL",
+    "HISTORICAL_PERF_RENDER_01_QA_STATUS": "FAIL",
+    "HISTORICAL_PERF_RENDER_01_CANDIDATE_OA01_ON_45S": "P95 23.037 ms > 23.012 ms, max 145.638 ms, 3 frames > 100 ms (FAIL, historical cba49922)",
+    "HISTORICAL_PERF_RENDER_01_SAME_BATCH_PERF_OFF_REF": "P95 24.406 ms (historical reference only, NOT a new b58ff448 formal measurement)",
+    "FORMAL_THRESHOLD_UNCHANGED": "FPS >= 45 and P95 <= 23.012 ms",
+    "TURN_SPIKE_SUBGATE": "FAIL",
+    "OA01_HISTORICAL_QA_STATUS": "FAIL",
+    "LEGACY_SHORE_LOOP_GATE": "FAIL",
+    "R01_R02_SUBITEMS": "APPROVED_SCOPED",
+    "LONG_THERMAL_E01_10MIN_GATE": "NOT_RUN",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL"
+  },
+  "defectLedgerStatus": {
+    "RENDER-TURN-SPIKE-01": "P1 OPEN (ROOT_CAUSE_STATUS=SUSPECTED, TURN_REPRODUCTION=OBSERVED on b58ff448)",
+    "RENDER-JITTER-01": "P0 OPEN / INTERMITTENT (strictly separated; never equated, downgraded, or closed)",
+    "ENG-12": "P1 OPEN (exit 7 Texture RID / 5 ObjectDB observed again in D1)",
+    "OP-01..25": "HISTORICAL_STATUS_PRESERVED",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0 COMMERCIAL_RELEASE_BLOCKER OPEN"
+  }
+}

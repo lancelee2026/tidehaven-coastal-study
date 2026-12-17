@@ -1,0 +1,118 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "phase": "D2_EVIDENCE_VERDICT_AND_PROPOSAL",
+  "date": "2026-12-17",
+  "verdicts": {
+    "DIAGNOSTIC_EXECUTION": "PASS_SCOPED",
+    "TURN_REPRODUCTION": "OBSERVED",
+    "CPU_STACK_EVIDENCE": "SCOPED",
+    "GPU_CHANNEL_TIMING": "UNKNOWN",
+    "ROOT_CAUSE_STATUS": "SUSPECTED"
+  },
+  "rootCauseSummary": "Reproduced on locked b58ff448 (f=594, wallMs=108.871 ms at Leg 5 yaw=-135.43 deg, feet=[18.956,-0.517,7.183], immediately after f=593 draw calls surged 1,735 -> 2,447). Direct 4-timestamp bracketing proves 107.754 ms (99.0%) occurred outside Node._process() (1.088 ms) and Node._physics_process() (1.092 ms across 7 ticks), with 0 chunk/interior mounts and renderCpuMs jumping 3.9x (1.220 -> 4.810 ms). /usr/bin/sample (strictly bracketing f=594 with negligible +0.172 ms straight-frame overhead) proves Godot runs single-threaded rendering on com.apple.main-thread (86.7% of main thread), with 0 shader/PSO compilation hits, WorkerThread 0..9 99.63% idle (37/12,950 active samples), and 76.9% of main-thread samples blocked in three GPU/display sync waits: IOSurfaceSharedEvent waitUntilSignaledValue (662/1,295 = 51.1%), CAMetalLayer nextDrawable (276/1,295 = 21.3%), and synchronous _MTLCommandBuffer waitUntilCompleted (58/1,295 = 4.5%, ~134 ms wall-equiv), alongside 71 driver submission samples in IOGPUCommandQueueSubmitCommandBuffers. Causal GPU pass attribution remains SUSPECTED (not CONFIRMED) and Metal GPU hardware timing remains UNKNOWN.",
+  "evidenceMatrix": [
+    {
+      "path": "Main Thread: Production GDScript Node._process()",
+      "classification": "OBSERVED",
+      "finding": "On f=594 (108.871 ms), sceneProcSpanMs = 1.088 ms; across 3 s sample, SceneTree::process (0x771ea4) = 134/1,295 (10.3%). Positive control: f=477 (pre-chunk-mount) measured sceneProcSpanMs = 36.391 ms, proving the probe catches real _process stalls.",
+      "counterEvidenceOrLimitation": "Rules out Node._process() as the 108.871 ms Leg 5 stall; does not rule out secondary Leg 4 chunk-queue _process spikes like f=477 (41.07 ms)."
+    },
+    {
+      "path": "Main Thread: Node._physics_process() & Input",
+      "classification": "OBSERVED",
+      "finding": "On f=594, physSpanSumMs = 1.092 ms across 7 catch-up physics ticks (consequence of long frame, not cause); dyaw = -10.08 deg monotone, focused=true, menu=false, waterMode=SURFACE_SWIM; 31/1,295 (2.4%) in 0x771cd8.",
+      "counterEvidenceOrLimitation": "Rules out physics and QA input oscillation as the cause of the 108.871 ms stall."
+    },
+    {
+      "path": "Streaming / Chunk Mounts / Interior Mounts / FFT",
+      "classification": "OBSERVED",
+      "finding": "0 chunk mounts/releases during Leg 4->5 (all 10 Leg 4 mounts finished by f=487 at wMs=9231 ms, 2.24 s earlier), 0 interior mounts/releases, FFT dispatch_count incremented normally 882->883.",
+      "counterEvidenceOrLimitation": "Rules out chunk/interior mount events on the Leg 5 spike frame."
+    },
+    {
+      "path": "Dedicated Render Thread",
+      "classification": "OBSERVED",
+      "finding": "No dedicated RenderThread exists in the process; 1,123/1,295 (86.7%) of com.apple.main-thread executes inside Godot's single-threaded rendering loop (0x771fc0).",
+      "counterEvidenceOrLimitation": "Confirms main thread directly pays both CPU command encoding and synchronous GPU/swapchain waits."
+    },
+    {
+      "path": "Main Thread: GPU Fence & Synchronous CommandBuffer Wait (IOSurfaceSharedEvent / _MTLCommandBuffer waitUntilCompleted)",
+      "classification": "OBSERVED",
+      "finding": "IOSurfaceSharedEvent waitUntilSignaledValue = 662/1,295 (51.1%, ~1,534 ms/3 s) and _MTLCommandBuffer waitUntilCompleted = 58/1,295 (4.5%, ~134 ms/3 s) on com.apple.main-thread; plus CAMetalLayer nextDrawable = 276/1,295 (21.3%, ~639 ms/3 s).",
+      "counterEvidenceOrLimitation": "3-second aggregate cannot prove whether f=594's 107.754 ms sat inside waitUntilSignaledValue, waitUntilCompleted, or nextDrawable, nor whether waitUntilCompleted is per-frame or bursty. Stripped Godot caller offsets (0x1d64448 / 0x1d5dc14) cannot be named directly from binary symbols."
+    },
+    {
+      "path": "Main Thread: CPU Metal Command Encoding & Scene/Draw-List Prep",
+      "classification": "OBSERVED",
+      "finding": "AGXMetalG16G_B0 encoding = 40/1,295 (3.1%); scene prep/cull/buffer setup (0x3fbdb04, incl. 3 IOGPUResourceCreate) = 59/1,295 (4.6%); renderCpuMs jumped 3.9x on f=594 (1.220 -> 4.810 ms) and 6.0x on f=467 (1.367 -> 7.183 ms) right as draw calls jumped (+712 on f=593 to 2,447).",
+      "counterEvidenceOrLimitation": "CPU render recording alone (4.810 ms) is <5% of the 108.871 ms wall spike, but the 4x rCpuMs jump + +712 DC surge strongly correlates with the sudden GPU/driver workload spike."
+    },
+    {
+      "path": "Metal Driver Submission Queue (com.Metal.CommandQueueDispatch)",
+      "classification": "OBSERVED",
+      "finding": "71 samples (69 DQ_265 + 2 DQ_278) in -[_MTLCommandQueue _submitAvailableCommandBuffers] -> IOGPUCommandQueueSubmitCommandBuffers (36 IOConnectCallMethod/mach_msg2_trap + 35 iokit_user_client_trap).",
+      "counterEvidenceOrLimitation": "Shows significant kernel GPU submission activity during the 3 s window; aggregated samples cannot isolate per-frame driver lockup vs normal multi-command-buffer submission."
+    },
+    {
+      "path": "WorkerThread 0..9 (including Embree Software Occlusion / Parallel Culling)",
+      "classification": "OBSERVED",
+      "finding": "12,902/12,950 (99.63%) idle in std::condition_variable::wait; only 37/12,950 (0.29%) active task samples across all 10 workers; main-thread worker join (0x3fa91d8) = 10/1,295 (0.77%); SpaceBudget totals only 2,493 occluder triangles across 8 buildings.",
+      "counterEvidenceOrLimitation": "Strongly argues against sustained multi-thread Embree saturation as the 108.87 ms bottleneck, though a sub-5 ms burst inside f=594's rCpuMs=4.81 ms is still possible."
+    },
+    {
+      "path": "Metal Runtime Shader / PSO Compilation",
+      "classification": "OBSERVED",
+      "finding": "0 samples in MTLCompiler, newRenderPipelineState*, or newComputePipelineState* across all 28 threads.",
+      "counterEvidenceOrLimitation": "Rules out sustained runtime Metal shader/pipeline compilation during the 3 s Leg 4->5 turn window."
+    },
+    {
+      "path": "Suspected Mechanism: Frustum-Entry Shadow (4-Split CSM) / High-Poly Cottage Geometry Surge Causing GPU/Driver Sync Stall",
+      "classification": "INFERRED",
+      "finding": "At Leg 4->5 (yaw -105 -> -125 -> -135 deg, ~18 m from cottage_a87_phase1), visible DC surges +712 to 2,447 and tris to 2.03M under the sole active light WorldSun (4-split 2048^2 CSM, 62 m range, 481 cottage shadow casters + 59,815 SpaceBudget shadow tris), coinciding with a 3.9x rCpuMs jump and 107.75 ms main-thread GPU/driver wait.",
+      "counterEvidenceOrLimitation": "INFERRED only — NOT causally proven without a controlled single-variable isolation test or Metal System Trace."
+    },
+    {
+      "path": "True Metal GPU Pass Execution Breakdown (CSM vs Opaque vs SDFGI vs Ocean)",
+      "classification": "UNKNOWN",
+      "finding": "Godot Metal viewport_get_measured_render_time_gpu returned 0.0 on 844/844 frames; Xcode/xctrace Metal System Trace is not installed.",
+      "counterEvidenceOrLimitation": "Cannot assign exact ms to GPU render/compute passes without Metal System Trace or controlled single-variable isolation."
+    }
+  ],
+  "singlePrioritizedFollowupCandidate": {
+    "id": "DIAG-CAND-01_WORLDSUN_CSM_ISOLATION",
+    "title": "Single-Variable Diagnostic Isolation of WorldSun 4-Split CSM Shadow Pass (sun_csm_diag)",
+    "status": "PROPOSED_NOT_EXECUTED_AWAITING_APPROVAL",
+    "whyPrioritized": "D1 evidence eliminated GDScript _process (1.088 ms), physics (1.092 ms), streaming (0 mounts), shader compilation (0 hits), and sustained Embree/WorkerThread saturation (99.63% idle, 2,493 occluder tris), while pinpointing a main-thread GPU/driver sync stall (76.9% of main thread in waitUntilSignaledValue/nextDrawable/waitUntilCompleted) triggered right as yaw=-125..-135 deg brings cottage_a87_phase1 (~18 m away, 481 shadow casters, 1.08M tris) + SpaceBudget shadow batches into the frustum of the sole active light WorldSun (4-split 2048^2 CSM, 62 m). Historical ablations already ruled out OA01 shader, far-town culling, and SDFGI alone.",
+    "minimalReversibleMethod": "In ONE supervised non-production diagnostic run (0 production edits, 0 shipped shadow disabling), run a same-process A/B/A bracket (C1 default -> T WorldSun.shadow_enabled=false [or SHADOW_ORTHOGONAL diagnostic toggle] -> C2 default restored) across the exact Leg 4->5 turn segment (3 x ~14 s, no profiler attached, strict drift <= 0.5 ms).",
+    "protectionGates": [
+      "Zero production code/scene/lighting/quality edits (diagnostic-only toggle in tools/godot/, NEVER shipped as disabled shadows)",
+      "1080p Medium FSR2 0.77, VSync/60 cap, SDFGI ON, OA01 ON, R02 variant, nominal + AC_FULL, 19-path real-save SHA unchanged",
+      "Hard cap: 1 supervised Godot process, 0 formal 45/30 s reruns, 0 10-min thermal runs"
+    ],
+    "budget": "1 supervised Godot process (~60 s wall time), 0 GiB extra disk, < 0.5 MiB evidence.",
+    "falsifiableCriteria": {
+      "supportsCsmHypothesis": "If C1 and C2 both reproduce >80-100 ms Leg 4->5 turn spikes (with straight-frame drift <= 0.5 ms) while T (WorldSun CSM off) eliminates the >50 ms spike (or cuts spike duration by >= 50%), then WorldSun 4-split CSM shadow submission/GPU work is causally implicated — directing L3 production work toward shadow-caster LOD / proxy culling without disabling shadows.",
+      "falsifiesCsmHypothesis": "If T still reproduces a >80-100 ms Leg 4->5 spike with WorldSun CSM off, directional shadow passes are cleanly falsified, narrowing the stall to main opaque/depth cottage geometry submission or Metal driver/swapchain synchronization (making full Xcode Metal System Trace the justified next step)."
+    }
+  },
+  "alternativeXcodeInstrumentsCostAssessment": {
+    "installed": false,
+    "willInstallInThisRound": false,
+    "currentMacFreeDiskGiB": 36,
+    "wsl05WarningThresholdGiB": 30,
+    "wsl05PauseExpansionThresholdGiB": 15,
+    "estimatedXcodeDownloadAndUnpackTransientGiB": "15-30 GiB transient during .xip extraction; ~12-20 GiB installed (macOS + Metal SDKs)",
+    "diskRiskAssessment": "Installing full Xcode on 36 GiB free space will immediately breach the WSL-05 30 GiB warning line and risks breaching the 15 GiB pause-expansion threshold during extraction unless >= 20 GiB of unrelated user disk space is freed first.",
+    "timeAndWorkflowCost": "20-45 min download/install/first-launch + 1 supervised xctrace Metal System Trace capture (~50-200 MiB local .trace archive, summarized to <2 MiB JSON/PNG for public handoff).",
+    "uniqueValue": "Only tool capable of true per-pass Apple M4 Metal GPU timeline (exact ms for CSM cascades, opaque depth/color, SDFGI compute, ocean fragment, IOGPU scheduling, and CAMetalDrawable present) despite stripped Godot C++ symbols."
+  },
+  "costBenefitRecommendation": {
+    "recommendedPath": "Option 1 (Lowest Cost, Highest Information Gain): Approve ONE 1-process diagnostic-only WorldSun CSM A/B/A isolation run (~1 min, 0 GiB disk) BEFORE deciding whether to invest disk/time into full Xcode installation or L3 shadow/geometry remediation.",
+    "alternativeFreezeOption": "Option 2 (Temporary Freeze with Scoped Exception): If Lance prioritizes core Cat/Ocean visual quality over immediate P1 spike remediation, temporarily freeze RENDER-TURN-SPIKE-01 / POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE without closing them, keep overall ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE = HOLD, and issue an explicit Lance-approved scoped exception for unaffected quality slices.",
+    "unaffectedCatOrOceanSlicesCandidate": [
+      "Cat animation / gait / true-sleep commercial asset evaluation or audio polish (CAT-GAIT-01 / TE-G04-CAT / G30-GTM-COMMERCIAL-CAT-LICENSE): orthogonal to offshore Leg 4->5 frustum turn spike (still cannot clear PRODUCTION_GATE or commercial license P0).",
+      "Underwater reef optics / water-column depth / coral & species lighting (REEF-OPTICS / OP-14): reef 30 s performance already passed at 59.8-60.0 FPS / P95 19.8 ms and does not trigger the surface Leg 4->5 turn spike (still subject to L2/L3 perf regression guard and overall HOLD)."
+    ],
+    "governanceConstraint": "This round is the final broad-positioning diagnostic pass. No further sampling, single-variable experiment, Xcode install, or scoped exception may start without explicit new approval from R&D General Control and Lance."
+  }
+}

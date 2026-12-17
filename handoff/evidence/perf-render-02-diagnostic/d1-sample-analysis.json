@@ -1,0 +1,456 @@
+{
+  "headers": {
+    "Process": "Godot [94464]",
+    "Path": "/Applications/Godot.app/Contents/MacOS/Godot",
+    "Load Address": "0x102a78000",
+    "Identifier": "org.godotengine.godot",
+    "Version": "4.7.2 (4.7.2)",
+    "Code Type": "ARM64",
+    "Platform": "macOS",
+    "Target Type": "live task (Roots Present)",
+    "Date/Time": "2026-12-17 19:44:43.006 +0800",
+    "Launch Time": "2026-12-17 19:44:17.594 +0800",
+    "OS Version": "macOS 27.2.1 (26B131)",
+    "Report Version": "7",
+    "Analysis Tool": "/usr/bin/sample",
+    "Physical footprint": "4.0G",
+    "Physical footprint (peak)": "4.0G"
+  },
+  "totalLines": 2932,
+  "threadCount": 35,
+  "dedicatedRenderThreadPresent": false,
+  "mainThreadSamples": 1295,
+  "approxWallMsPerSample": 2.317,
+  "mainThreadKeyBranches": {
+    "cfRunLoopGodotMainIteration_0x6e9eec": 1293,
+    "renderingLoop_0x771fc0": {
+      "samples": 1123,
+      "pctOfMainThread": 86.72,
+      "subBranches": {
+        "swapAndFenceWait_0x417a72c": {
+          "samples": 768,
+          "pctOfMainThread": 59.31,
+          "IOSurfaceSharedEvent_waitUntilSignaledValue": {
+            "samples": 662,
+            "pctOfMainThread": 51.12,
+            "approxWallEquivMsOver3s": 1533.6,
+            "leaf": "iokit_user_client_trap (IOKit)",
+            "godotCallerOffsets": [
+              "0x3ff6630",
+              "0x3ff745c",
+              "0x1d64448"
+            ]
+          },
+          "MTLCommandBuffer_waitUntilCompleted": {
+            "samples": 58,
+            "pctOfMainThread": 4.48,
+            "approxWallEquivMsOver3s": 134.4,
+            "leaf": "_pthread_cond_wait -> __psynch_cvwait",
+            "godotCallerOffsets": [
+              "0x3ff61bc",
+              "0x3ff645c",
+              "0x1d5dc14"
+            ]
+          },
+          "metalCommandEncoding_AGXMetalG16G_B0": {
+            "samples": 40,
+            "pctOfMainThread": 3.09,
+            "approxWallEquivMsOver3s": 92.7,
+            "symbolsObserved": [
+              "-[AGXG16GFamilyRenderContext drawIndexedPrimitives:...]",
+              "-[AGXG16GFamilyCommandBuffer renderCommandEncoderWithDescriptor:]",
+              "-[AGXG16GFamilyCommandBuffer blitCommandEncoderCommon:]",
+              "-[AGXG16GFamilyComputeContext useResources:count:usage:]"
+            ]
+          },
+          "bufferDealloc_IOGPUMetalSuballocatorFree": {
+            "samples": 6,
+            "pctOfMainThread": 0.46
+          }
+        },
+        "drawableAndScenePrep_0x417a704": {
+          "samples": 336,
+          "pctOfMainThread": 25.95,
+          "CAMetalLayer_nextDrawable": {
+            "samples": 276,
+            "pctOfMainThread": 21.31,
+            "approxWallEquivMsOver3s": 639.4,
+            "leaf": "CAMetalLayerPrivateNextDrawableLocked -> semaphore_timedwait_trap"
+          },
+          "scenePrepCullAndBufferSetup_0x3fbdb04": {
+            "samples": 59,
+            "pctOfMainThread": 4.56,
+            "approxWallEquivMsOver3s": 136.7,
+            "notes": "Includes 36 samples in 0x61c8804->0x426a83c (3 IOGPUResourceCreate), 10 samples in 0x3fa91d8->0x16e45e0 (worker dispatch/join), 6 samples in 0x61c35f8->_pthread_cond_wait."
+          }
+        },
+        "preDrawUpdate_0x417a698": {
+          "samples": 19,
+          "pctOfMainThread": 1.47
+        }
+      }
+    },
+    "sceneTreeProcess_0x771ea4": {
+      "samples": 134,
+      "pctOfMainThread": 10.35
+    },
+    "sceneTreePhysicsProcess_0x771cd8": {
+      "samples": 31,
+      "pctOfMainThread": 2.39
+    }
+  },
+  "metalDriverSubmissionQueues": {
+    "DispatchQueue_265_com_Metal_CommandQueueDispatch": {
+      "samples": 70,
+      "submitCommandBuffers": 69,
+      "IOConnectCallMethod_mach_msg2_trap": 36,
+      "iokit_user_client_trap": 33
+    },
+    "DispatchQueue_278_com_Metal_CommandQueueDispatch": {
+      "samples": 2,
+      "submitCommandBuffers": 2
+    },
+    "DispatchQueue_270_281_com_Metal_CompletionQueueDispatch": {
+      "samples": 8
+    },
+    "FramePacing_and_CAMetalLayerEventListener": {
+      "samples": 10
+    }
+  },
+  "workerThreadPool10Threads": {
+    "threadCount": 10,
+    "totalSamples": 12950,
+    "idleConditionWaitSamples": 12902,
+    "idlePct": 99.63,
+    "activeTaskSamples": 37,
+    "activePct": 0.29,
+    "mutexWaitOnWakeSamples": 118
+  },
+  "shaderOrPipelineCompilationHits": 0,
+  "topOfStackCollapsed": [
+    {
+      "symbol": "__psynch_cvwait  (in libsystem_kernel.dylib)",
+      "samples": 24510
+    },
+    {
+      "symbol": "__workq_kernreturn  (in libsystem_kernel.dylib)",
+      "samples": 6174
+    },
+    {
+      "symbol": "mach_msg2_trap  (in libsystem_kernel.dylib)",
+      "samples": 1335
+    },
+    {
+      "symbol": "semaphore_wait_signal_trap  (in libsystem_kernel.dylib)",
+      "samples": 1267
+    },
+    {
+      "symbol": "iokit_user_client_trap  (in IOKit)",
+      "samples": 697
+    },
+    {
+      "symbol": "semaphore_timedwait_trap  (in libsystem_kernel.dylib)",
+      "samples": 273
+    },
+    {
+      "symbol": "start_wqthread  (in libsystem_pthread.dylib)",
+      "samples": 210
+    },
+    {
+      "symbol": "__psynch_mutexwait  (in libsystem_kernel.dylib)",
+      "samples": 120
+    },
+    {
+      "symbol": "__psynch_mutexdrop  (in libsystem_kernel.dylib)",
+      "samples": 16
+    },
+    {
+      "symbol": "_platform_memmove  (in libsystem_platform.dylib)",
+      "samples": 10
+    },
+    {
+      "symbol": "__psynch_cvsignal  (in libsystem_kernel.dylib)",
+      "samples": 6
+    },
+    {
+      "symbol": "???  (in Godot)  load address 0x102a78000 + 0x3903108  [0x10637b108]",
+      "samples": 5
+    },
+    {
+      "symbol": "IOGPUMetalSuballocatorFree  (in IOGPU)",
+      "samples": 5
+    },
+    {
+      "symbol": "kevent_id  (in libsystem_kernel.dylib)",
+      "samples": 5
+    }
+  ],
+  "threadSummaries": [
+    {
+      "thread": "Thread_13271722   DispatchQueue_1: com.apple.main-thread  (serial)",
+      "samples": 1295,
+      "waitLeaves": {
+        "iokit_user_client_trap": 662,
+        "__psynch_cvwait": 69,
+        "semaphore_timedwait_trap": 273,
+        "mach_msg2_trap": 4,
+        "kevent_id": 1,
+        "__psynch_mutexwait": 2
+      }
+    },
+    {
+      "thread": "Thread_13271876: com.apple.NSEventThread",
+      "samples": 1295,
+      "waitLeaves": {
+        "mach_msg2_trap": 1295
+      }
+    },
+    {
+      "thread": "Thread_13271893",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13271894: WorkerThread 0",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1283,
+        "__psynch_mutexwait": 9
+      }
+    },
+    {
+      "thread": "Thread_13271895: WorkerThread 1",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1287,
+        "__psynch_mutexwait": 6,
+        "__ulock_wait2": 1
+      }
+    },
+    {
+      "thread": "Thread_13271896: WorkerThread 2",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1280,
+        "__psynch_mutexwait": 12
+      }
+    },
+    {
+      "thread": "Thread_13271897: WorkerThread 3",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1280,
+        "__psynch_mutexwait": 12
+      }
+    },
+    {
+      "thread": "Thread_13271898: WorkerThread 4",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1284,
+        "__psynch_mutexwait": 2
+      }
+    },
+    {
+      "thread": "Thread_13271899: WorkerThread 5",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1275,
+        "__psynch_mutexwait": 8
+      }
+    },
+    {
+      "thread": "Thread_13271900: WorkerThread 6",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1275,
+        "__psynch_mutexwait": 17
+      }
+    },
+    {
+      "thread": "Thread_13271901: WorkerThread 7",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1267,
+        "__psynch_mutexwait": 24
+      }
+    },
+    {
+      "thread": "Thread_13271902: WorkerThread 8",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1278,
+        "__psynch_mutexwait": 15
+      }
+    },
+    {
+      "thread": "Thread_13271903: WorkerThread 9",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1277,
+        "__psynch_mutexwait": 13
+      }
+    },
+    {
+      "thread": "Thread_13271948: com.apple.audio.IOThread.client",
+      "samples": 1295,
+      "waitLeaves": {
+        "semaphore_wait_signal_trap": 1267
+      }
+    },
+    {
+      "thread": "Thread_13271970",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272141",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272142",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272143",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272144",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272145",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272146",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272147",
+      "samples": 1295,
+      "waitLeaves": {
+        "__psynch_cvwait": 1295
+      }
+    },
+    {
+      "thread": "Thread_13272169",
+      "samples": 1294,
+      "waitLeaves": {
+        "__workq_kernreturn": 1294
+      }
+    },
+    {
+      "thread": "Thread_13271801",
+      "samples": 1279,
+      "waitLeaves": {
+        "__workq_kernreturn": 1248
+      }
+    },
+    {
+      "thread": "Thread_13271974",
+      "samples": 1276,
+      "waitLeaves": {
+        "__workq_kernreturn": 1202
+      }
+    },
+    {
+      "thread": "Thread_13272236",
+      "samples": 1268,
+      "waitLeaves": {
+        "__workq_kernreturn": 1193
+      }
+    },
+    {
+      "thread": "Thread_13271800",
+      "samples": 1267,
+      "waitLeaves": {
+        "__workq_kernreturn": 1237
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_265: com.Metal.CommandQueueDispatch  (serial)",
+      "samples": 70,
+      "waitLeaves": {
+        "mach_msg2_trap": 36,
+        "iokit_user_client_trap": 33
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_270: com.Metal.CompletionQueueDispatch  (serial)",
+      "samples": 6,
+      "waitLeaves": {
+        "kevent_id": 1
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_254: com.apple.FramePacing.LayerStateSyncQueue  (serial)",
+      "samples": 5,
+      "waitLeaves": {
+        "kevent_id": 1
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_914: com.apple.coreanimation.CAMachPortUtilReplyQueue  (serial)",
+      "samples": 3,
+      "waitLeaves": {
+        "kevent_id": 1
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_278: com.Metal.CommandQueueDispatch  (serial)",
+      "samples": 2,
+      "waitLeaves": {
+        "iokit_user_client_trap": 2
+      }
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_251: com.apple.coreanimation.CAMetalLayerEventListenerQueue  (serial)",
+      "samples": 2,
+      "waitLeaves": {}
+    },
+    {
+      "thread": "Thread_<multiple>   DispatchQueue_281: com.Metal.CompletionQueueDispatch  (serial)",
+      "samples": 2,
+      "waitLeaves": {
+        "kevent_id": 1
+      }
+    },
+    {
+      "thread": "Thread_13272236   DispatchQueue_248: CA::Context  (serial)",
+      "samples": 1,
+      "waitLeaves": {}
+    }
+  ],
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC",
+  "redactionAndLimitationDisclosure": {
+    "localFullUnmodifiedArchive": ".cache/perf-render-02-diagnostic-local-raw/valid_aux/sample_raw.txt",
+    "publicFilteredCopy": "handoff/evidence/perf-render-02-diagnostic/raw/d1_sample_filtered.txt.gz",
+    "redactionsApplied": "Scrubbed any user home/workspace/<AUX_DIR>/<RUN_DIR> absolute paths (0 user paths were present inside sample_raw.txt itself; only system/Godot paths appeared). All 2,932 lines, thread names, symbol names, load addresses, counts, and timestamps are preserved verbatim.",
+    "symbolizationLimitation": "Official Godot 4.7.2 binary is stripped of internal C++ DWARF symbols (internal frames appear as load address + offset). All macOS frameworks (IOSurface, IOKit, Metal, AGXMetalG16G_B0, IOGPU, QuartzCore, FramePacing, CoreFoundation, AppKit, libsystem_kernel, libsystem_pthread, libdispatch) are fully symbolized.",
+    "temporalAggregationLimitation": "3-second aggregated call graph (~145 frames). Cannot prove which specific wait call absorbed the single 108.871 ms frame f=594 vs baseline frames, and cannot substitute for a Metal System Trace."
+  }
+}

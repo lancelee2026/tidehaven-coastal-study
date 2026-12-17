@@ -77,3 +77,12 @@
   - **QA-D (F5/F9 与保护)**：`PASS_SCOPED`。19 路径真实档聚合 SHA-256 前后不变（`1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412`）；隔离 `/tmp` C 槽真实 `F5` → 原生移动/转向改变玩家状态 **`4.037 m / 35.29°`** → 真实 `F9` 恢复误差 **`0.0 m / 0.0°`**（原生提示 `已恢复存档进度`，`f9Sha256Stable=true`），紧邻 F5 前/F9 后实采 GI 均为 `437 (328/105/4)` + `21/21` + `12/12`；R02 默认 ON 着色器/FFT 完好，旧 `(3.0, 9.5)` 返岸 `0.5542 m` 继承。
 - **独立 QA 门禁与停机**：`ROLLBACK_INDEPENDENT_QA_STATUS=PASS_SCOPED`；三个新增 P1 保持 `FIXED_PENDING_INDEPENDENT_QA` 不自行关闭；`POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE=NOT_RUN_INHERITED_FAIL`、`RENDER-TURN-SPIKE-01` P1、`RENDER-JITTER-01` P0、`ENG-12`、猫商业许可 P0 及全部历史债保留；**`ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD` · `LANCE_ART_SIGNOFF=NOT_RUN` · `L3_AUTHORIZED=false`**。
 - **独立 QA 证据（总计 `0.992 MiB <= 5 MiB`，4 张零试用猫实拍）**：[报告](evidence/perf-render-01-rollback-qa/report.md) · [门禁](evidence/perf-render-01-rollback-qa/gates.json) · [QA-0 静态与 GI 对照](evidence/perf-render-01-rollback-qa/qa0-static-and-gi-reference.json) · [实机汇总](evidence/perf-render-01-rollback-qa/verification-summary.json) · [索引](evidence/perf-render-01-rollback-qa/index.json) · [原始遥测](evidence/perf-render-01-rollback-qa/raw/qa_rb_verify.json.gz) · 工具 `tools/godot/perf_render_01_rollback_qa/`。立即停机等待总控最终外审。
+
+---
+
+## 6. 研发总控二次外审与 Lance 正式批准收口同步（2026-12-17）
+
+- **最终技术裁决**：研发总控已完成 ROLLBACK 第二次实际 GitHub 外审，技术裁决 **`APPROVED_SCOPED`**，Lance 已正式批准；不启动 `ROLLBACK-R01`，不进行第三次复验。本同步随 `TE-PERF-RENDER-02-DIAGNOSTIC` 第一次诊断快照一并发布（未额外创建过渡公开快照）。
+- **三项新增 P1 正式收口（仅限已证范围）**：`PERF-VIS-CULL-01`、`PERF-VIS-G21-01`、`PERF-GI-OCCLUSION-01` 均由 `FIXED_PENDING_INDEPENDENT_QA` 正式更新为 **`CLOSED_VERIFIED_SCOPED`**。
+- **永久保留限制（不改写为原始运行全 PASS）**：保留开发原始两项 `false`/`gameExit=1`、启动前拒收记录、独立 QA 原始 `gameExit=1` 与 333/437 精确节点身份匹配及 104 个含 `.` 节点名经 Godot GLTF 导入器规范化为 `_` 未逐项匹配的限制；保留全部历史 FAIL、`POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE=NOT_RUN_INHERITED_FAIL`、`RENDER-TURN-SPIKE-01` P1、`RENDER-JITTER-01` P0、猫商用许可 P0 及整体 `ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE = HOLD`。
+- **新增 QA 工具规范勘误（不改历史脚本）**：后续 GLTF 名称规范化校验必须检测命名冲突、验证父节点归属与加载时材质语义，不得仅靠总数或动态发光常量证明节点身份。
