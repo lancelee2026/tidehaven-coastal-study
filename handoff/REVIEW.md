@@ -1,3 +1,15 @@
+# TE-PERF-RENDER-01-ROLLBACK · VIS / GI 双项受控撤回（L2 开发第一阶段）· 2026-12-17
+
+**ROLLBACK_SOURCE_EQUIVALENCE_GATE=PASS_SCOPED · ROLLBACK_VIS_TOWN_GATE=PASS_SCOPED · ROLLBACK_VIS_G21_GATE=PASS_SCOPED · ROLLBACK_GI_LIGHTING_GATE=PASS_SCOPED · ROLLBACK_PROTECTION_GATE=PASS_SCOPED · WORKSPACE_GATE=PASS · DEV_GATE=READY_FOR_REVIEW · QA_LEVEL=L2 · ROLLBACK_INDEPENDENT_QA_STATUS=NOT_RUN · HISTORICAL_PERF_RENDER_01_QA_STATUS=FAIL（永久留档，撤回后正式性能未重测继承阻断）· ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN · L3_AUTHORIZED=false。**
+
+仅针对失败候选 `cba49922` 的 5 个生产脚本（`asset_library/coast_world_stream/main/reef_water/world_loader.gd`，`+10/-87`）执行安全反向补丁，锁定新受测生产源码 **`b58ff448c307ac7fa614f312c768b80d82def9f4`**（与前序 R02 `1f0ebac9` 的 `godot/` 树哈希 `dd938212d912b6078f36865830dc282142431ffd` 及 474/474 Blob 逐字节一致，0 残留 `perf_render_01` 符号，同时移除 `_perf_gi_demoted_meshes` 生命周期风险与 S2-A 非对称 VIS 耦合）。不回退仓库/台账/历史工具与证据，不重跑五段正式性能，不试探新 VIS/GI，不启 L3。
+
+单进程受监督默认生产自测（1/1 有效进程、0 补跑、10/10 `nominal + AC_FULL`、`loggerExit=0`，另保留 1 次启动前监督拒收记录；诚实披露 `gameExit=1` 源于脚本两项硬编码常量并已离线复算）：**RB-A** 离岸 `(55,1.85,-14)` / `(28,1.85,-15.5)` 与跨原 `z=-22` 盐风镇 `23/23` 建筑、`NorthHeadlandUpland`、橄榄树及道路完整恢复（保留小屋室内 S2-A 预算）；**RB-B** 浅水 `(39.5,0.35,11)` 恢复 `aboveWaterFar=false`、`nearMeshShadowOn=28`、`nearG21Visible=35/35`、活体招潮蟹 `5/5`（保留高空 `wl+1.80` G20.1 预算）；**RB-C** SDFGI 启用、20/20 误筛遮挡件与 12/12 `OutdoorsA8`（153 岩块/石阶）恢复 `STATIC`（保留 105 处合法 `DYNAMIC`），真实室内日间 100 帧 `meanLum 66.94 vs QA GI_OFF 67.14 (-0.3%)`、雨夜 130 帧 `26.27 vs 26.20 (+0.3%)`；**RB-D** 19 真实档指纹不变（`1cef8283...`）、隔离 C 槽 `F5/F9` 稳定、R02 `(3.0,9.5)` 返岸 `0.5542 m <= 0.65 m` 及 R02 默认 ON 着色器/FFT 完好。新增三项 P1（`PERF-VIS-CULL-01`/`PERF-VIS-G21-01`/`PERF-GI-OCCLUSION-01`）仅标修复待独立复验不自行关闭；`RENDER-TURN-SPIKE-01` P1、`RENDER-JITTER-01` P0、猫商业许可 P0、原 OA01/PERF-RENDER-01 FAIL 等全部保留。5 张零试用猫实拍与证据包总计 `1.371 MiB`。立即停机，等待研发总控实际 GitHub 外审。
+
+[撤回接力](TE-PERF-RENDER-01-ROLLBACK_RESUME.md) · [门禁](evidence/perf-render-01-rollback/gates.json) · [源码等价性](evidence/perf-render-01-rollback/source-equivalence.json) · [自测汇总](evidence/perf-render-01-rollback/verification-summary.json) · [索引](evidence/perf-render-01-rollback/index.json)
+
+---
+
 # TE-PERF-RENDER-01 · HOLD 状态独立定向 QA（L2）· 2026-12-17
 
 **VISIBILITY_QA=FAIL · GI_CONTRIBUTION_QA=FAIL · GI_INCREMENTAL_COST_QA=PASS_SCOPED_DIAGNOSTIC_ONLY · PERF_ROLLBACK_QA=PASS_SCOPED · PROTECTION_QA=PASS_SCOPED · VIS_RECOMMENDATION=REVERT_RECOMMENDED · GI_RECOMMENDATION=REVERT_RECOMMENDED · SURFACE_PERFORMANCE_GATE_OA01_ON=FAIL（继承 `23.037 ms > 23.012 ms`, 3 帧 `>100 ms`）· TURN_SPIKE_SUBGATE=FAIL · LEGACY_SHORE_LOOP_GATE=FAIL（历史保留）· RESOURCE_RESIDENCE_GATE=PARTIAL · LONG_THERMAL_E01_10MIN_GATE=NOT_RUN · WORKSPACE_GATE=PASS · QA_LEVEL=L2 · PERF_RENDER_01_INDEPENDENT_QA_STATUS=FAIL · QA_STATUS=FAIL · ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

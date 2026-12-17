@@ -29,7 +29,6 @@ var shadow_casters: Array[MeshInstance3D] = []
 var _casting_shadows := false
 var marine_life: Node3D
 var g34b_crab_burrow := false
-var perf_render_01_vis_enabled := true
 var water_blend: float = 0.0
 var underwater_env: Environment
 var sea_art_a01_enabled := false
@@ -141,7 +140,6 @@ func setup(lighting_env = null) -> bool:
 		g20_stream = CoastWorldStreamScript.new()
 		g20_stream.name = "G20CoastWorldStream"
 		g20_stream.g34b_crab_burrow = g34b_crab_burrow
-		g20_stream.perf_render_01_vis_enabled = perf_render_01_vis_enabled
 		add_child(g20_stream)
 		if not g20_stream.setup(lighting_env, true):
 			push_error("TE-G20 CoastWorldStream failed to initialize")
@@ -367,20 +365,11 @@ func sample_surface_y(x: float, z: float, depth_m: float = 3.0) -> float:
 	return waterline()
 
 
-func set_perf_render_01_vis_runtime(enabled: bool) -> void:
-	perf_render_01_vis_enabled = enabled
-	if g20_stream != null and is_instance_valid(g20_stream):
-		g20_stream.perf_render_01_vis_enabled = enabled
-
 func update_view(delta: float, camera: Camera3D, lighting) -> void:
 	var weather: String = lighting.current_weather
 	var active: bool = contains(camera.global_position)
 	if g20_coast_mode and g20_stream != null:
-		var in_water: bool
-		if perf_render_01_vis_enabled:
-			in_water = water_blend > 0.15 or camera.global_position.y < waterline() + 0.08
-		else:
-			in_water = water_blend > 0.05 or camera.global_position.y < waterline() + 0.65
+		var in_water := water_blend > 0.05 or camera.global_position.y < waterline() + 0.65
 		g20_stream.update_runtime_budget(camera.global_position, weather, in_water)
 		g20_stream.follow(camera.global_position)
 		g20_stream.update_g21_life(delta, camera.global_position, water_blend > 0.35 or camera.global_position.y < waterline() - 0.12)

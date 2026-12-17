@@ -67,7 +67,6 @@ var _frame_tick := 0
 var visible_tiles_count := 0
 var coastal_tiles_count := 0
 var open_sea_tiles_count := 0
-var perf_render_01_vis_enabled := true
 
 # TE-G21 modular marine life bound to Near tile lifecycle
 var g21_tile_life: Dictionary = {} # Vector2i -> {crabs: Array, jellies: Array, seagrass: Node3D}
@@ -353,16 +352,10 @@ func update_runtime_budget(camera_pos: Vector3, weather: String, in_water: bool)
 	## Above-water & shallow-visible tiles (max_y > -4.5m) ALWAYS stay visible (zero window/reflection/shore loss!).
 	var wl := Coords.PRODUCTION_WATERLINE
 	var next_above_far := _above_water_far
-	if perf_render_01_vis_enabled:
-		if in_water or camera_pos.y <= wl + 0.05:
-			next_above_far = false
-		elif camera_pos.y >= wl + 0.12:
-			next_above_far = true
-	else:
-		if in_water or camera_pos.y <= wl + 0.65:
-			next_above_far = false
-		elif camera_pos.y >= wl + 1.15:
-			next_above_far = true
+	if in_water or camera_pos.y <= wl + 0.65:
+		next_above_far = false
+	elif camera_pos.y >= wl + 1.15:
+		next_above_far = true
 
 	var next_dry_inland := next_above_far and exclude_cottage_box and camera_pos.x < Coords.COTTAGE_SEAM_X - 4.0 and camera_pos.z > Coords.COTTAGE_Z_MIN + 4.0 and camera_pos.z < Coords.COTTAGE_Z_MAX - 4.0
 	var next_outcrop_shadows := (not next_above_far) and weather != "night" and (in_water or camera_pos.y < wl + 0.25)

@@ -1,0 +1,31 @@
+{
+  "stage": "TE-PERF-RENDER-01-ROLLBACK",
+  "role": "dev_l2_rollback",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "targetBehaviorReferenceR02Sha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "revertedFailedCandidateSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "priorLocalQaHead": "c8783b50b4f9e25a5fccd815c2530376c560c602",
+  "publicParentSnapshotSha": "b56e98ed5bc7052f19cadb045b648e7ea64cc8ea",
+  "godotTreeShaR02": "dd938212d912b6078f36865830dc282142431ffd",
+  "godotTreeShaLockedRollback": "dd938212d912b6078f36865830dc282142431ffd",
+  "godotTreeExactMatch": true,
+  "godotDiffVsR02ExitZero": true,
+  "godotUntrackedCount": 0,
+  "godotTrackedBlobCount": 474,
+  "reverseDeltaFilesVsFailedCandidate": [
+    "M\tgodot/scripts/asset_library.gd",
+    "M\tgodot/scripts/coast_world_stream.gd",
+    "M\tgodot/scripts/main.gd",
+    "M\tgodot/scripts/reef_water.gd",
+    "M\tgodot/scripts/world_loader.gd"
+  ],
+  "reverseDeltaShortstatVsFailedCandidate": "5 files changed, 10 insertions(+), 87 deletions(-)",
+  "residualCandidateSymbolsInGodot": [],
+  "lifecycleAndCouplingRemovedByReversePatch": {
+    "perfGiDemotedMeshesArrayRemoved": true,
+    "s2aAsymmetricVisCouplingRemoved": true,
+    "otherResourceResidencyClaimedResolved": false
+  },
+  "r02ShadersAndFrozenAssetsUnchanged": true,
+  "verdict": "PASS_SCOPED"
+}

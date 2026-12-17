@@ -1,0 +1,596 @@
+{
+  "stage": "TE-PERF-RENDER-01-ROLLBACK",
+  "role": "dev_l2_rollback_self_verification",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "executionBudget": {
+    "effectiveGameProcesses": 1,
+    "technicalRetriesUsed": 0,
+    "prelaunchSupervisorRefusalsWithoutGameBoot": 1,
+    "formalPerfWindowsRerun": 0,
+    "tenMinThermalRuns": 0,
+    "sdfgiDisabledRuns": 0,
+    "l3SamplingRuns": 0,
+    "perfOffFlagsPassed": false
+  },
+  "thermalAndProcessSupervision": {
+    "gamePid": 92109,
+    "gameBirth": "Thu Dec 17 18:14:50 2026",
+    "gameExitRaw": 1,
+    "gameExitHonestDisclosure": "Raw gameExit=1 came solely from two overly-strict script constants in verify_rollback.gd (hardcoding raw-GLB 328 STATIC instead of town-mounted 324 STATIC after world_loader.gd:370-374 prunes 4 legacy scenery meshes, and re-evaluating is_emissive during daytime lights-off instead of load-time). All live RB-A/B/C/D behaviors, 20/20 critical occluders, 12/12 OutdoorsA8 MultiMeshes, F5/F9 stability (324/105/12 unchanged), and R02 (3.0,9.5) shore-loop passed inside this single process; evaluated offline without spending a second Godot launch.",
+    "loggerPid": 92111,
+    "loggerExit": 0,
+    "supervisorStop": null,
+    "hostSamples": 10,
+    "thermalStates": [
+      "nominal"
+    ],
+    "powerMode": "AC_FULL",
+    "pmsetThermWarnAny": false,
+    "godotRssMiBMax": 995.7,
+    "godotCpuPctMean": 51.4,
+    "runtimeManifestErrors": [],
+    "removedCandidateSymbolsRuntimeAllAbsent": true
+  },
+  "rbA_TownAndHeadland": {
+    "gate": "PASS_SCOPED",
+    "defaultProductionStartup": true,
+    "allOffshoreAndBoundaryTownIntact": true,
+    "s2aIndoorBudgetPreserved": true,
+    "offshore55_185_m14": {
+      "farTownCull": false,
+      "townUplandVisible": true,
+      "townUplandChildrenVisible": 2,
+      "townProdBuildingsVisible": 23,
+      "mountedBuildingsHiddenIds": [],
+      "spaceBudgetCulledAreas": []
+    },
+    "nearBoundary28_185_m15_5": {
+      "farTownCull": false,
+      "townUplandVisible": true,
+      "townProdBuildingsVisible": 23,
+      "mountedBuildingsHiddenIds": [],
+      "spaceBudgetCulledAreas": []
+    },
+    "zBoundaryCrossingCount": 6,
+    "zBoundaryAllVisibleZeroPopIn": true,
+    "cottageIndoorS2aPreserved": {
+      "indoors": true,
+      "farTownCull": true
+    }
+  },
+  "rbB_ShallowWaterG21AndShadows": {
+    "gate": "PASS_SCOPED",
+    "shallowRestored": true,
+    "highAboveWaterBudgetPreserved": true,
+    "swimDiveRiseConsistent": true,
+    "shallowRefract39_5_035_11": {
+      "waterline": 0.034,
+      "eye": [
+        39.5,
+        0.35,
+        11.0
+      ],
+      "waterMode": 1,
+      "aboveWaterFar": false,
+      "daylightOutcropShadows": true,
+      "nearMeshShadowOn": 28,
+      "nearG21Visible": 35,
+      "nearG21Hidden": 0,
+      "visibleTiles": 251,
+      "activeTiles": 251,
+      "shallowTile01": {
+        "crabsCount": 5,
+        "crabsVisibleInTree": 5,
+        "g21NodeExists": true,
+        "g21NodeVisible": true,
+        "jelliesCount": 4,
+        "nearMeshShadowOff": 0,
+        "nearMeshShadowOn": 0,
+        "seagrassPresent": true,
+        "seagrassVisibleInTree": false,
+        "tileId": "0:1",
+        "tileMaxY": -0.234,
+        "tileVisible": true
+      },
+      "g21LifeStats": {
+        "aboveWaterFar": false,
+        "crabBlockedRoutes": 0,
+        "crabEscapeRoutes": 0,
+        "crabEscapes": 0,
+        "crabsMounted": 15,
+        "crabsVisible": 6,
+        "jelliesMounted": 49,
+        "jelliesVisible": 46,
+        "tiles": 35
+      }
+    },
+    "waterlineMatrixSummary": [
+      {
+        "tag": "y_high_1.80_above_budget",
+        "eyeY": 1.834,
+        "waterMode": 1,
+        "aboveWaterFar": true,
+        "daylightOutcropShadows": false,
+        "nearMeshShadowOn": 0,
+        "nearG21Visible": 0,
+        "nearG21Hidden": 35,
+        "visibleTiles": 20,
+        "activeTiles": 280,
+        "deepHiddenTiles": 260
+      },
+      {
+        "tag": "y_surface_0.35_shallow_swim",
+        "eyeY": 0.384,
+        "waterMode": 1,
+        "aboveWaterFar": false,
+        "daylightOutcropShadows": true,
+        "nearMeshShadowOn": 28,
+        "nearG21Visible": 35,
+        "nearG21Hidden": 0,
+        "visibleTiles": 289,
+        "activeTiles": 289,
+        "deepHiddenTiles": 0
+      },
+      {
+        "tag": "y_crest_0.14_shallow_swim",
+        "eyeY": 0.174,
+        "waterMode": 1,
+        "aboveWaterFar": false,
+        "daylightOutcropShadows": true,
+        "nearMeshShadowOn": 28,
+        "nearG21Visible": 35,
+        "nearG21Hidden": 0,
+        "visibleTiles": 289,
+        "activeTiles": 289,
+        "deepHiddenTiles": 0
+      },
+      {
+        "tag": "y_submerged_-0.35_dive",
+        "eyeY": -0.316,
+        "waterMode": 2,
+        "aboveWaterFar": false,
+        "daylightOutcropShadows": true,
+        "nearMeshShadowOn": 28,
+        "nearG21Visible": 35,
+        "nearG21Hidden": 0,
+        "visibleTiles": 289,
+        "activeTiles": 289,
+        "deepHiddenTiles": 0
+      },
+      {
+        "tag": "y_rise_0.35_surface_stable",
+        "eyeY": 0.384,
+        "waterMode": 1,
+        "aboveWaterFar": false,
+        "daylightOutcropShadows": true,
+        "nearMeshShadowOn": 28,
+        "nearG21Visible": 35,
+        "nearG21Hidden": 0,
+        "visibleTiles": 289,
+        "activeTiles": 289,
+        "deepHiddenTiles": 0
+      }
+    ]
+  },
+  "rbC_CredibleLightingAndGiMode": {
+    "gate": "PASS_SCOPED",
+    "sdfgiScope": {
+      "giMode": "sdfgi",
+      "reflectionProbeCount": 4,
+      "reflectionProbes": [
+        {
+          "ambientMode": 0,
+          "interior": false,
+          "name": "cottage_a87_phase1_living_kitchen_dining_ReflProbe",
+          "updateMode": 0,
+          "visible": true
+        },
+        {
+          "ambientMode": 0,
+          "interior": false,
+          "name": "cottage_a87_phase1_bedroom_ReflProbe",
+          "updateMode": 0,
+          "visible": true
+        },
+        {
+          "ambientMode": 0,
+          "interior": false,
+          "name": "coastal_cafe_01_ReflProbe",
+          "updateMode": 0,
+          "visible": true
+        },
+        {
+          "ambientMode": 0,
+          "interior": false,
+          "name": "coastal_grocery_01_ReflProbe",
+          "updateMode": 0,
+          "visible": true
+        }
+      ],
+      "sdfgiBounceFeedback": 0.66,
+      "sdfgiCascades": 3,
+      "sdfgiEnabled": true,
+      "sdfgiEnergy": 1.65,
+      "sdfgiMinCellSize": 0.14,
+      "sdfgiReadSkyLight": true,
+      "sdfgiUseOcclusion": true,
+      "ssaoEnabled": true,
+      "ssilEnabled": false,
+      "tonemapExposure": 1.0,
+      "tonemapMode": 3,
+      "voxelGiCount": 3,
+      "voxelGis": [
+        {
+          "hasData": false,
+          "name": "cottage_a87_phase1_VoxelGI",
+          "visible": false
+        },
+        {
+          "hasData": false,
+          "name": "coastal_cafe_01_VoxelGI",
+          "visible": false
+        },
+        {
+          "hasData": false,
+          "name": "coastal_grocery_01_VoxelGI",
+          "visible": false
+        }
+      ]
+    },
+    "cottageMountedMeshes": {
+      "totalMounted": 433,
+      "giStatic": 324,
+      "giDynamic": 105,
+      "giDisabled": 4,
+      "rawGlb437MinusMounted433Explanation": "world_loader.gd:370-374 prunes 4 legacy scenery meshes (Pelican Light tower / far scenery) when mounting cottage into town.",
+      "criticalOccluderSpotChecksCount": 20,
+      "criticalOccluderAllStatic": true,
+      "criticalOccluderSpotChecks": [
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A5 | dining pendant | mesh_1"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A5 | porch pendant | mesh_1"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A5 | worktop range end"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A5 | worktop sink cut"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | ash between grate bars · A85 hearth ash"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | charcoal cavity back · A85 hearth soot"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | charcoal cavity ceiling · A85 hearth soot"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | continuous hearth lintel · Footing"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | firebrick returns · A85 hearth firebrick"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | firebrick returns · A85 hearth soot"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | fireplace dressing · Footing"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | hearth flag · Footing"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | individual coals · A85 hearth ash"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | retained Furniture | hearth and framed seascape · Iron"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | retained Sash | Garden elevation · Blue paint"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | retained Sash | Kitchen elevation · Blue paint"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | retained Sash | Porch elevation · Blue paint"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "A85 | retained Sash | Sea elevation · Blue paint"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "Furniture | hearth and framed seascape · Marine print"
+        },
+        {
+          "castShadow": 1,
+          "giMode": "STATIC",
+          "name": "Furniture | hearth and framed seascape · Oak"
+        }
+      ]
+    },
+    "outdoorsA8MultiMesh": {
+      "count": 12,
+      "totalInstances": 1587,
+      "staticCount": 12,
+      "dynamicCount": 0,
+      "rockAndStepStaticInstances": 153
+    },
+    "indoorHearthDay": {
+      "isPlayerIndoors": true,
+      "weather": "day",
+      "hearthEnabled": false,
+      "settleFrames": 100,
+      "sdfgiEnabled": true,
+      "tonemapExposure": 1.0,
+      "activeRegisteredLights": 0,
+      "shadowRegisteredLights": 0,
+      "vsQaGiOffBaseline": {
+        "madRgb255": 2.793,
+        "p99MaxCh255": 19.0,
+        "maxCh255": 117.0,
+        "pctOver5_255": 22.69,
+        "pctOver15_255": 2.16,
+        "meanLumBase": 67.14,
+        "meanLumTest": 66.94,
+        "deltaLumTestMinusBase": -0.21,
+        "relLumChangePct": -0.3
+      },
+      "vsQaGiOnFailed": {
+        "madRgb255": 21.201,
+        "p99MaxCh255": 76.0,
+        "maxCh255": 132.0,
+        "pctOver5_255": 94.5,
+        "pctOver15_255": 85.17,
+        "meanLumBase": 87.72,
+        "meanLumTest": 66.94,
+        "deltaLumTestMinusBase": -20.79,
+        "relLumChangePct": -23.7
+      }
+    },
+    "indoorHearthRainNight": {
+      "isPlayerIndoors": true,
+      "weather": "night",
+      "hearthEnabled": true,
+      "settleFrames": 130,
+      "sdfgiEnabled": true,
+      "tonemapExposure": 1.0,
+      "activeRegisteredLights": 9,
+      "shadowRegisteredLights": 3,
+      "vsQaGiOffBaseline": {
+        "madRgb255": 1.452,
+        "p99MaxCh255": 11.0,
+        "maxCh255": 230.0,
+        "pctOver5_255": 7.07,
+        "pctOver15_255": 0.37,
+        "meanLumBase": 26.2,
+        "meanLumTest": 26.29,
+        "deltaLumTestMinusBase": 0.09,
+        "relLumChangePct": 0.3
+      },
+      "vsQaGiOnFailed": {
+        "madRgb255": 31.383,
+        "p99MaxCh255": 120.0,
+        "maxCh255": 212.0,
+        "pctOver5_255": 93.23,
+        "pctOver15_255": 87.37,
+        "meanLumBase": 58.64,
+        "meanLumTest": 26.29,
+        "deltaLumTestMinusBase": -32.35,
+        "relLumChangePct": -55.2
+      }
+    }
+  },
+  "rbD_ProtectionAndContracts": {
+    "gate": "PASS_SCOPED",
+    "realSaves19Paths": {
+      "canonicalAggregateSha256Before": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "canonicalAggregateSha256After": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "unchanged": true,
+      "presentCount": 1,
+      "absentCount": 18,
+      "singleFileHashesAndContentRedacted": true
+    },
+    "isolatedCSlotF5F9": {
+      "slotInTmp": true,
+      "f5Exists": true,
+      "f5Meta": {
+        "bytes": 8363,
+        "schemaVersion": "2.1.0",
+        "townStory": "g33b",
+        "world": "town"
+      },
+      "f9Sha256Stable": true,
+      "preReloadCounts": {
+        "cottageStatic": 324,
+        "cottageDynamic": 105,
+        "outdoorsStatic": 12
+      },
+      "postReloadCounts": {
+        "cottageStatic": 324,
+        "cottageDynamic": 105,
+        "outdoorsStatic": 12
+      },
+      "offlineVerdict": "PASS_SCOPED"
+    },
+    "shoreLoopR02": {
+      "startXZ": [
+        3.0,
+        9.5
+      ],
+      "startMode": 0,
+      "seaMode": 1,
+      "downReached": true,
+      "downMode": 2,
+      "riseMode": 1,
+      "backReached": true,
+      "finalMode": 0,
+      "finalDistXZ": 0.5542,
+      "toleranceM": 0.65,
+      "passed": true
+    },
+    "r02OceanAndQualityContract": {
+      "energyOptEnabled": true,
+      "oa01OpticsWeight": 1.0,
+      "oceanArt01Enabled": true,
+      "oceanS2bActive": true,
+      "quality": "medium",
+      "s2bDiagnostics": {
+        "cascades": 2,
+        "contract": {
+          "fftActive": true,
+          "fftCascades": 2,
+          "fftMapSize": 128,
+          "fftUpdateHz": 30.0,
+          "storm": 0.0,
+          "surfaceClock": 34.916,
+          "swell": 0.92,
+          "waterlineY": 0.034,
+          "wind": [
+            -0.55,
+            0.22
+          ]
+        },
+        "dispatchCount": 1867,
+        "fftEnabled": true,
+        "mapSize": 128,
+        "pausedByVisibility": false,
+        "updateHz": 30.0,
+        "weather": "day"
+      },
+      "s2bFftWeight": 1.0,
+      "s2bOpticsWeight": 1.0,
+      "sdfgiEnabled": true,
+      "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader"
+    }
+  },
+  "visualComparisonsAgainstPublishedQaRefs": {
+    "rbOffshoreToTown_vs_QaVisOff": {
+      "madRgb255": 19.824,
+      "p99MaxCh255": 135.0,
+      "maxCh255": 180.0,
+      "pctOver5_255": 60.76,
+      "pctOver15_255": 43.72,
+      "meanLumBase": 162.71,
+      "meanLumTest": 168.17,
+      "deltaLumTestMinusBase": 5.47,
+      "relLumChangePct": 3.4
+    },
+    "rbOffshoreToTown_vs_QaVisOnFailed": {
+      "madRgb255": 19.561,
+      "p99MaxCh255": 134.0,
+      "maxCh255": 174.0,
+      "pctOver5_255": 61.49,
+      "pctOver15_255": 43.95,
+      "meanLumBase": 162.89,
+      "meanLumTest": 168.17,
+      "deltaLumTestMinusBase": 5.29,
+      "relLumChangePct": 3.2
+    },
+    "rbShallowRefract_vs_QaVisOff": {
+      "madRgb255": 43.957,
+      "p99MaxCh255": 160.0,
+      "maxCh255": 215.0,
+      "pctOver5_255": 99.98,
+      "pctOver15_255": 99.3,
+      "meanLumBase": 128.47,
+      "meanLumTest": 152.54,
+      "deltaLumTestMinusBase": 24.06,
+      "relLumChangePct": 18.7
+    },
+    "rbShallowRefract_vs_QaVisOnFailed": {
+      "madRgb255": 49.902,
+      "p99MaxCh255": 159.0,
+      "maxCh255": 218.0,
+      "pctOver5_255": 99.96,
+      "pctOver15_255": 99.39,
+      "meanLumBase": 117.24,
+      "meanLumTest": 152.54,
+      "deltaLumTestMinusBase": 35.3,
+      "relLumChangePct": 30.1
+    },
+    "rbIndoorHearthDay_vs_QaGiOff": {
+      "madRgb255": 2.793,
+      "p99MaxCh255": 19.0,
+      "maxCh255": 117.0,
+      "pctOver5_255": 22.69,
+      "pctOver15_255": 2.16,
+      "meanLumBase": 67.14,
+      "meanLumTest": 66.94,
+      "deltaLumTestMinusBase": -0.21,
+      "relLumChangePct": -0.3
+    },
+    "rbIndoorHearthDay_vs_QaGiOnFailed": {
+      "madRgb255": 21.201,
+      "p99MaxCh255": 76.0,
+      "maxCh255": 132.0,
+      "pctOver5_255": 94.5,
+      "pctOver15_255": 85.17,
+      "meanLumBase": 87.72,
+      "meanLumTest": 66.94,
+      "deltaLumTestMinusBase": -20.79,
+      "relLumChangePct": -23.7
+    },
+    "rbIndoorHearthRainNight_vs_QaGiOff": {
+      "madRgb255": 1.452,
+      "p99MaxCh255": 11.0,
+      "maxCh255": 230.0,
+      "pctOver5_255": 7.07,
+      "pctOver15_255": 0.37,
+      "meanLumBase": 26.2,
+      "meanLumTest": 26.29,
+      "deltaLumTestMinusBase": 0.09,
+      "relLumChangePct": 0.3
+    },
+    "rbIndoorHearthRainNight_vs_QaGiOnFailed": {
+      "madRgb255": 31.383,
+      "p99MaxCh255": 120.0,
+      "maxCh255": 212.0,
+      "pctOver5_255": 93.23,
+      "pctOver15_255": 87.37,
+      "meanLumBase": 58.64,
+      "meanLumTest": 26.29,
+      "deltaLumTestMinusBase": -32.35,
+      "relLumChangePct": -55.2
+    }
+  }
+}

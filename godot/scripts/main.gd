@@ -106,14 +106,9 @@ func _ready() -> void:
 	var t0 = Time.get_ticks_msec()
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
-	var user_args := OS.get_cmdline_user_args()
-	var perf_render_01_off := "--no-perf-render-01" in user_args
-	var perf_render_01_vis := (not perf_render_01_off) and (not ("--no-perf-render-01-vis" in user_args))
-	var perf_render_01_gi := (not perf_render_01_off) and (not ("--no-perf-render-01-gi" in user_args))
-
 	library = AssetLibraryScript.new()
-	library.perf_render_01_gi_enabled = perf_render_01_gi
 	library.initialize()
+	var user_args := OS.get_cmdline_user_args()
 	if "--g31-home-life" in user_args and "--no-g31-home-life" not in user_args:
 		home_life = preload("res://scripts/home_life.gd").new(self)
 		library.register_home_items()
@@ -126,8 +121,6 @@ func _ready() -> void:
 
 	worlds = WorldLoaderScript.new()
 	worlds.name = "WorldLoader"
-	worlds.perf_render_01_vis_enabled = perf_render_01_vis
-	worlds.perf_render_01_gi_enabled = perf_render_01_gi
 	add_child(worlds)
 	worlds.setup(library, lighting)
 	worlds.home_life_enabled = home_life != null

@@ -1,0 +1,121 @@
+{
+  "stage": "TE-PERF-RENDER-01-ROLLBACK",
+  "role": "dev_l2_rollback",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "targetBehaviorReferenceR02Sha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "revertedFailedCandidateSha": "cba49922210124209b7a5b0041650c387b8e87c7",
+  "priorLocalQaHead": "c8783b50b4f9e25a5fccd815c2530376c560c602",
+  "publicParentSnapshotSha": "b56e98ed5bc7052f19cadb045b648e7ea64cc8ea",
+  "totalEvidenceBytes": 1437305,
+  "totalEvidenceMiB": 1.371,
+  "within5MiBTarget": true,
+  "media": [
+    {
+      "file": "media/rb_offshore_to_town.jpg",
+      "description": "RB-A offshore (55, 1.85, -14) -> Saltwind Town & NorthHeadlandUpland restored",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 231513,
+      "sha256": "5dc414a884fddc1aecde38ac0fdeb9d5f0a39e100967e356ea6f0b5e7ed188b8",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/rb_z_boundary_town.jpg",
+      "description": "RB-A near-boundary (28, 1.85, -15.5) -> NorthHeadlandUpland & olive groves restored",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 261816,
+      "sha256": "5f0356bdfdf86615830c6f853e775bae0166d0b53c60b20f67c2462d07b3b38c",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/rb_shallow_refract.jpg",
+      "description": "RB-B shallow surface swim (39.5, 0.35, 11) -> crabs, G21Life, seagrass & Near shadows restored",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 419281,
+      "sha256": "938b0c67b3a3367a8dda03b2e70dcdbf0b224f0a334180b4eea67e7dbbad693e",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/rb_indoor_hearth_day.jpg",
+      "description": "RB-C true indoor day hearth/dining (100 settle frames) -> matches QA GI OFF baseline (-0.3% lum)",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 263753,
+      "sha256": "1c1f22ecddc9b3f06d40b2c83a83cd6db49b27cb190406fe9b2a0ffa0bdc1582",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    },
+    {
+      "file": "media/rb_indoor_hearth_rain_night.jpg",
+      "description": "RB-C true indoor rain-night hearth/dining (130 settle frames) -> matches QA GI OFF baseline (+0.3% lum)",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 232996,
+      "sha256": "b0544613089e82288c5181040f89eb7b81e14013694eee327c28c00443744452",
+      "actualPlayerCamera": true,
+      "trialCatVerifiedAbsent": true
+    }
+  ],
+  "files": [
+    {
+      "file": "gates.json",
+      "bytes": 1809,
+      "sha256": "e46ccb518039714ee281678956d22458d5caabebd6219a08052e62ca77386e87"
+    },
+    {
+      "file": "source-equivalence.json",
+      "bytes": 1359,
+      "sha256": "179f1b5780c2a4507d69c7ccc7639e11d30f405cb341e23844ae2c362c0460a7"
+    },
+    {
+      "file": "verification-summary.json",
+      "bytes": 17032,
+      "sha256": "043e2b7aa8cba810df7b11fa63e90805dac3d67796e36f8de75b213d01644dfa"
+    },
+    {
+      "file": "raw/rb_dev_verify.json.gz",
+      "bytes": 7746,
+      "sha256": "bfbb525c2b232dd40bd78bf21a6504406cc455f480dcd7c88052ec0bc4e874b0"
+    },
+    {
+      "file": "media/rb_offshore_to_town.jpg",
+      "bytes": 231513,
+      "sha256": "5dc414a884fddc1aecde38ac0fdeb9d5f0a39e100967e356ea6f0b5e7ed188b8"
+    },
+    {
+      "file": "media/rb_z_boundary_town.jpg",
+      "bytes": 261816,
+      "sha256": "5f0356bdfdf86615830c6f853e775bae0166d0b53c60b20f67c2462d07b3b38c"
+    },
+    {
+      "file": "media/rb_shallow_refract.jpg",
+      "bytes": 419281,
+      "sha256": "938b0c67b3a3367a8dda03b2e70dcdbf0b224f0a334180b4eea67e7dbbad693e"
+    },
+    {
+      "file": "media/rb_indoor_hearth_day.jpg",
+      "bytes": 263753,
+      "sha256": "1c1f22ecddc9b3f06d40b2c83a83cd6db49b27cb190406fe9b2a0ffa0bdc1582"
+    },
+    {
+      "file": "media/rb_indoor_hearth_rain_night.jpg",
+      "bytes": 232996,
+      "sha256": "b0544613089e82288c5181040f89eb7b81e14013694eee327c28c00443744452"
+    }
+  ],
+  "reusedHistoricalReferences": [
+    "handoff/evidence/perf-render-01-qa/media/qa_vis_offshore_to_town_vis_off.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_vis_offshore_to_town_vis_on.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_vis_shallow_refract_vis_off.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_vis_shallow_refract_vis_on.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_indoor_hearth_day_gi_off.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_indoor_hearth_day_gi_on.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_indoor_hearth_rain_night_gi_off.jpg",
+    "handoff/evidence/perf-render-01-qa/media/qa_indoor_hearth_rain_night_gi_on.jpg"
+  ]
+}

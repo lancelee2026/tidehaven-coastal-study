@@ -91,9 +91,6 @@ var cottage_outdoors_node: Node3D = null
 var energy_opt_enabled: bool = true
 var _energy_submerged_cull: bool = false
 var _energy_far_town_cull: bool = false
-var perf_render_01_vis_enabled: bool = true
-var perf_render_01_gi_enabled: bool = true
-var _perf_offshore_town_cull: bool = false
 
 var hearth_enabled: bool = true
 var hearth_fire_mesh: MeshInstance3D = null
@@ -450,7 +447,6 @@ func _mount_monolithic_world(world_id: String, def: Dictionary, offset: Vector3,
 		var reef_candidate = ReefWaterScript.new()
 		reef_candidate.g20_coast_mode = g20_coast_enabled
 		reef_candidate.g34b_crab_burrow = g34b_marine_ecology_enabled
-		reef_candidate.perf_render_01_vis_enabled = perf_render_01_vis_enabled
 		bld_root.add_child(reef_candidate)
 		if reef_candidate.setup(lighting):
 			reef_water = reef_candidate
@@ -993,7 +989,7 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		mmi.name = "A8_MM_" + str(cat)
 		mmi.multimesh = mm
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if (cat in no_shadow_cats) else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		mmi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if perf_render_01_gi_enabled else GeometryInstance3D.GI_MODE_STATIC
+		mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		out_container.add_child(mmi)
 		total_instances += mats.size()
 		categories_mounted += 1
@@ -1019,7 +1015,7 @@ func _mount_outdoors_a8(bld_root: Node3D, def: Dictionary) -> void:
 		ommi.name = "A8_MM_olives"
 		ommi.multimesh = omm
 		ommi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		ommi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if perf_render_01_gi_enabled else GeometryInstance3D.GI_MODE_STATIC
+		ommi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		out_container.add_child(ommi)
 		total_instances += olives.size()
 		categories_mounted += 1
@@ -1833,18 +1829,7 @@ func update_energy_visibility(camera_pos: Vector3, water_blend: float, indoors: 
 		next_sub = false
 
 	var in_private_cottage := indoors and is_cottage_active and camera_pos.z >= -12.0 and camera_pos.x >= -15.0 and camera_pos.x <= 5.0
-	var offshore_far_town := false
-	if perf_render_01_vis_enabled and is_cottage_active:
-		var next_offshore := _perf_offshore_town_cull
-		if (not indoors) and camera_pos.x >= 11.5 and camera_pos.z >= -16.0:
-			next_offshore = true
-		elif indoors or camera_pos.x <= 9.5 or camera_pos.z <= -22.0:
-			next_offshore = false
-		_perf_offshore_town_cull = next_offshore
-		offshore_far_town = next_offshore
-	else:
-		_perf_offshore_town_cull = false
-	var next_far_town := next_sub or in_private_cottage or offshore_far_town
+	var next_far_town := next_sub or in_private_cottage
 
 	if next_sub != _energy_submerged_cull:
 		_energy_submerged_cull = next_sub
@@ -1879,21 +1864,6 @@ func update_energy_visibility(camera_pos: Vector3, water_blend: float, indoors: 
 			var is_cottage_area := (area_id == "cottage" or area_id == "cottage_a87_phase1")
 			var cull_area := _energy_submerged_cull if is_cottage_area else _energy_far_town_cull
 			space_budget.set_area_culled(area_id, cull_area)
-
-func set_perf_render_01_runtime(vis_enabled: bool, gi_enabled: bool) -> void:
-	perf_render_01_vis_enabled = vis_enabled
-	perf_render_01_gi_enabled = gi_enabled
-	if not vis_enabled:
-		_perf_offshore_town_cull = false
-	if reef_water != null and is_instance_valid(reef_water):
-		reef_water.set_perf_render_01_vis_runtime(vis_enabled)
-	if library != null:
-		library.set_perf_render_01_gi_runtime(gi_enabled)
-	if cottage_outdoors_node != null and is_instance_valid(cottage_outdoors_node):
-		var target_gi := GeometryInstance3D.GI_MODE_DYNAMIC if gi_enabled else GeometryInstance3D.GI_MODE_STATIC
-		for ch in cottage_outdoors_node.get_children():
-			if ch is MultiMeshInstance3D:
-				ch.gi_mode = target_gi
 
 func update_ocean_s2b(dt: float, camera_pos: Vector3, indoors: bool) -> void:
 	if ocean_s2b == null or not is_instance_valid(ocean_s2b):
