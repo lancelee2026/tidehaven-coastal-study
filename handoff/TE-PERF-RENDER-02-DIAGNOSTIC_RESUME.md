@@ -64,3 +64,11 @@
   4. **QA-D `DIAG-CAND-01` 唯一候选审查（仅审查不执行）**：锁定唯一变量 `WorldSun.shadow_enabled`（去备用 `SHADOW_ORTHOGONAL`）、完整 16.5 s 原路线、无 profiler、排除切换转换期、双控制段 `>=80 ms` 且 `T<50 ms` 并相对两控制段均降 `>=50%` 方为支持、`T>=80 ms` 仅表明不足以消除尖峰、其余一律 `INCONCLUSIVE` 且禁止补刷；Xcode 成本标粗估、磁盘读数（`36 / 35 / 37.65 GiB`）分时点记账并保留 WSL-05 警戒线；猫/海范围例外须 Lance 单独审批且不解除整体 `HOLD`。
 - **独立 QA 证据与工具（新增证据 `0.0779 MiB <= 1 MiB`，不复制旧大包）**：[独立 QA 报告](evidence/perf-render-02-diagnostic-qa/report.md) · [独立门禁](evidence/perf-render-02-diagnostic-qa/gates.json) · [QA-A 原始帧复算](evidence/perf-render-02-diagnostic-qa/frame-recompute.json) · [QA-B 探针与时钟勘误](evidence/perf-render-02-diagnostic-qa/probe-and-clock-audit.json) · [QA-C 采样栈与资产核查](evidence/perf-render-02-diagnostic-qa/sample-and-asset-audit.json) · [QA-D CSM 提案审查](evidence/perf-render-02-diagnostic-qa/csm-proposal-review.json) · [独立索引](evidence/perf-render-02-diagnostic-qa/index.json) · 离线复核脚本 `tools/godot/perf_render_02_diagnostic_qa/offline_qa_audit.py`。
 - **维持全部门禁与停机**：ROLLBACK 三项 P1 保持 `CLOSED_VERIFIED_SCOPED` 不重启；全部历史 FAIL/债、`RENDER-TURN-SPIKE-01` P1、`RENDER-JITTER-01` P0、`ENG-12`、猫商用许可 P0 及 **`ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE = HOLD`** 不变；D0/D1/D2 授权已耗尽，禁止启动后续单变量实验或任何施工。完成第二次许可过滤快照发布与匿名核验后立即停机，等待研发总控实际最终外审及 Lance 审批。
+
+---
+
+## 6. 研发总控终审与 Lance 正式批准收口同步（2026-12-18）
+
+- **最终技术裁决**：`TE-PERF-RENDER-02-DIAGNOSTIC = APPROVED_PARTIAL`（研发总控实际 GitHub 外审通过、Lance 正式批准技术收口）。
+- **永久保留与不改写**：原独立离线 QA 裁决 **`PARTIAL`**、全部四项 QA-A/B/C/D 技术勘误及 D0/D1/D2 原授权 **`EXHAUSTED`** 原样保留；`TURN_REPRODUCTION=OBSERVED`、`CPU_STACK_EVIDENCE=SCOPED`、`GPU_CHANNEL_TIMING=UNKNOWN`、`ROOT_CAUSE_STATUS=SUSPECTED` 不升级为根因已确认或已修复。
+- **不重启项**：不启动 `DIAGNOSTIC-R01`、`ROLLBACK-R01`，不重复 `sample` 采样；唯一新批准的后续隔离实验为 `TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC`（见 [TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC_RESUME.md](TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC_RESUME.md)）。

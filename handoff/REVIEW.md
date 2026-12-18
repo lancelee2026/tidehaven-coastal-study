@@ -1,3 +1,13 @@
+# TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC · WorldSun 方向光阴影单变量有界 L3 诊断（同步 DIAGNOSTIC 批准收口）· 2026-12-18
+
+**PRIOR_DIAGNOSTIC=APPROVED_PARTIAL（保留独立离线 QA PARTIAL 与 D0/D1/D2 授权 EXHAUSTED，无 R01）· SUN_SHADOW_DIAGNOSTIC_EXECUTION=PASS_SCOPED · ABA_PROTOCOL_VALIDITY=PARTIAL · ABA_CONTROL_REPRODUCTION=PARTIAL · TOGGLE_INTEGRITY=PASS · DIRECTIONAL_SHADOW_HYPOTHESIS=INCONCLUSIVE · SHADOW_RESTORATION_GATE=PASS · PROTECTION_GATE=PASS · GPU_CHANNEL_TIMING=UNKNOWN · ROOT_CAUSE_STATUS=SUSPECTED · DIAGNOSTIC_INDEPENDENT_QA_STATUS=NOT_RUN · WORKSPACE_GATE=PASS · ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**
+
+零生产改动、零 profiler/`sample`/`xctrace` 单进程受监督完成 `WorldSun.shadow_enabled` `C1 ON → T OFF → C2 ON`（各完整 `16.5 s` 原路线，锁定源码 `b58ff448`，`1/1` 进程 `gameExit=0 / loggerExit=0 / 21/21 nominal+AC_FULL / 105 s <= 180 s`，`0/1` 补跑，19 路径真实档 SHA 不变 `1cef8283...`，预注册协议 SHA `583aca26...`）。逐帧校验阴影切换 100% 准确、退出 100% 恢复，`C1↔C2` Leg 4 直行漂移 `0.402 ms <= 0.5 ms`。主事件窗 `[tTurn, tTurn+800 ms]` 峰值：**`C1=126.229 ms`**（`dc=2,171`）、**`T=123.048 ms`**（`yaw=-134.82°`, `dc=1,075` 降 `-50.5%`, `306/306` 分块零挂载）、**`C2=57.407 ms`**（`yaw=-134.70°`, `dc=2,112`）。因 `C2<80 ms` 且 `C1` 在 `wMs=8946..9126 ms` 挂载 11 块远端分块，严格按预注册规则判 `INCONCLUSIVE`（禁止补刷）；同时实测 `T` 关阴影后仍于同折返点触发 `123.048 ms` 长帧，表明关方向光阴影不足以消除尖峰（且永不作生产修复）。本轮授权已耗尽，建议冻结公共性能专项、保留全部历史 FAIL/债与整体 `HOLD`，呈报 Lance 裁决猫/海品质范围例外。新增公开证据 `0.2515 MiB <= 1 MiB`，立即停机等待总控实际 GitHub 外审。
+
+[诊断接力](TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC_RESUME.md) · [预注册协议](evidence/perf-render-03-sun-csm-diagnostic/preregistered-protocol.json) · [A/B/A 分析](evidence/perf-render-03-sun-csm-diagnostic/aba-analysis.json) · [门禁](evidence/perf-render-03-sun-csm-diagnostic/gates.json) · [报告](evidence/perf-render-03-sun-csm-diagnostic/report.md) · [总索引](evidence/perf-render-03-sun-csm-diagnostic/index.json)
+
+---
+
 # TE-PERF-RENDER-02-DIAGNOSTIC · 独立离线证据 QA 复核与勘误 · 2026-12-18
 
 **SOURCE_PROTECTION_QA=PASS_SCOPED · FRAME_RECOMPUTE_QA=PASS_SCOPED · CLOCK_ALIGNMENT_QA=PARTIAL · PROBE_SEMANTICS_QA=PARTIAL · STACK_EVIDENCE_QA=PARTIAL · CSM_PROPOSAL_REVIEW=PARTIAL · DIAGNOSTIC_INDEPENDENT_QA_STATUS=PARTIAL · TURN_REPRODUCTION=OBSERVED（既有 D1 原始帧，非新实机复现）· GPU_CHANNEL_TIMING=UNKNOWN · ROOT_CAUSE_STATUS=SUSPECTED · ROLLBACK=APPROVED_SCOPED（三项 P1 保持 CLOSED_VERIFIED_SCOPED 不重启）· POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE=NOT_RUN_INHERITED_FAIL · TURN_SPIKE_SUBGATE=FAIL · WORKSPACE_GATE=PASS · ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE=HOLD · LANCE_ART_SIGNOFF=NOT_RUN。**

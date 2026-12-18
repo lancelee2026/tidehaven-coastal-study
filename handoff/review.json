@@ -1,8 +1,8 @@
 {
-  "task": "TE-PERF-RENDER-02-DIAGNOSTIC",
-  "revision": "BOUNDED_L3_DIAGNOSTIC_INDEPENDENT_OFFLINE_QA_SECOND_SNAPSHOT",
+  "task": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC",
+  "revision": "SINGLE_VARIABLE_L3_DIAGNOSTIC_FIRST_SNAPSHOT",
   "status": "HOLD",
-  "role": "independent_offline_evidence_qa",
+  "role": "bounded_l3_single_variable_diagnostic",
   "branch": "te-g31/home-life",
   "sourceCommit": "b58ff448c307ac7fa614f312c768b80d82def9f4",
   "testedProductionSourceCommit": "b58ff448c307ac7fa614f312c768b80d82def9f4",
@@ -10,8 +10,8 @@
   "publicDevParentSnapshot": "2f49614e27ed38beb903cc3289bda7ac6a4bbc77",
   "targetBehaviorReferenceR02SourceCommit": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
   "revertedFailedCandidateSourceCommit": "cba49922210124209b7a5b0041650c387b8e87c7",
-  "priorLocalIndependentQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
-  "priorPublicIndependentQaSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+  "priorLocalIndependentQaHead": "93d3b3b8e643c65a7abd9f74c23f29e72a5cffa7",
+  "priorPublicIndependentQaSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
   "priorDevPublicSnapshot": "20c390969d2ba5e833ad8a2a828b637016621c8c",
   "metadataClosureOnly": false,
   "devLocalHeadR02": "8d008215177f723fa3d00924835a9e2dfc57459b",
@@ -22,7 +22,7 @@
   "priorOa01ProdSource": "11f9ac060c4beb33ad23804d4b56cabf2d2fdda9",
   "historicalPreOa01PublicBaseline": "0296d6c20f1ddc6149a0e090f701776409ab3262",
   "baselineLocal": "8848c1f22a7bd1fa1d2f4b584a629fd587a4a5cf",
-  "resume": "handoff/TE-PERF-RENDER-02-DIAGNOSTIC_RESUME.md",
+  "resume": "handoff/TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC_RESUME.md",
   "rollbackGates": "handoff/evidence/perf-render-01-rollback/gates.json",
   "rollbackSourceEquivalence": "handoff/evidence/perf-render-01-rollback/source-equivalence.json",
   "rollbackVerificationSummary": "handoff/evidence/perf-render-01-rollback/verification-summary.json",
@@ -6020,6 +6020,123 @@
       "registeredWorktrees": 3,
       "temporaryWorktrees": 0,
       "macAvailGiB": 37.65,
+      "publicSnapshotMirror": "../.hs09-github-snapshot",
+      "archiveDir": "../_ARCHIVE"
+    }
+  },
+  "sunCsmPreregisteredProtocol": "handoff/evidence/perf-render-03-sun-csm-diagnostic/preregistered-protocol.json",
+  "sunCsmAbaAnalysis": "handoff/evidence/perf-render-03-sun-csm-diagnostic/aba-analysis.json",
+  "sunCsmGates": "handoff/evidence/perf-render-03-sun-csm-diagnostic/gates.json",
+  "sunCsmReport": "handoff/evidence/perf-render-03-sun-csm-diagnostic/report.md",
+  "sunCsmIndex": "handoff/evidence/perf-render-03-sun-csm-diagnostic/index.json",
+  "tePerfRender02DiagnosticApprovalSync": {
+    "externalAuditVerdict": "APPROVED_PARTIAL",
+    "lanceApproved": true,
+    "independentOfflineQaOriginalStatus": "PARTIAL",
+    "d0D1D2AuthorizationStatus": "EXHAUSTED",
+    "diagnosticR01Triggered": false,
+    "allQaErrataInherited": true
+  },
+  "tePerfRender03SunCsmDiagnostic": {
+    "date": "2026-12-18",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "priorLocalQaHead": "93d3b3b8e643c65a7abd9f74c23f29e72a5cffa7",
+    "priorPublicQaSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+    "preregisteredProtocolSha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a",
+    "singleAuthorizedVariable": "WorldSun.shadow_enabled (C1 ON -> T OFF -> C2 ON)",
+    "godotDiffVsLockedSource": 0,
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "localFullGodotBlobs": 474,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "publicFilteredGodotBlobs": 467,
+    "sessionDisclosure": "Antigravity Gemini 4 Neon (High); no Astra High or extra high-reasoning subagents.",
+    "budgetAccounting": {
+      "validSupervisedGameProcesses": 1,
+      "technicalPreStartRetriesUsed": 0,
+      "totalProcessWallDurationSec": 105,
+      "processSafetyTimeoutSec": 180,
+      "plannedTimedWindowsSec": [
+        16.5,
+        16.5,
+        16.5
+      ],
+      "actualCompleteTimedSec": [
+        16.739404,
+        16.583956,
+        16.511385
+      ],
+      "profilersOrSampleOrXctrace": 0,
+      "formalPerfOrThermal10Min": 0,
+      "productionEdits": 0,
+      "strayBackgroundProcesses": 0
+    },
+    "gates": {
+      "SUN_SHADOW_DIAGNOSTIC_EXECUTION": "PASS_SCOPED",
+      "ABA_PROTOCOL_VALIDITY": "PARTIAL",
+      "ABA_CONTROL_REPRODUCTION": "PARTIAL",
+      "TOGGLE_INTEGRITY": "PASS",
+      "DIRECTIONAL_SHADOW_HYPOTHESIS": "INCONCLUSIVE",
+      "SHADOW_RESTORATION_GATE": "PASS",
+      "PROTECTION_GATE": "PASS",
+      "DIAGNOSTIC_INDEPENDENT_QA_STATUS": "NOT_RUN",
+      "GPU_CHANNEL_TIMING": "UNKNOWN",
+      "ROOT_CAUSE_STATUS": "SUSPECTED",
+      "WORKSPACE_GATE": "PASS",
+      "ENGINEERING_GATE": "HOLD",
+      "PRODUCT_GATE": "HOLD",
+      "PRODUCTION_GATE": "HOLD",
+      "LANCE_ART_SIGNOFF": "NOT_RUN"
+    },
+    "keyMeasurements": {
+      "supervisor": {
+        "gamePid": 99768,
+        "loggerPid": 99770,
+        "gameExit": 0,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "hostTelemetry": "21/21 nominal + AC_FULL, pmsetThermWarn=false",
+      "C1_primaryEventMaxMs": 126.229,
+      "T_shadowOff_primaryEventMaxMs": 123.048,
+      "C2_primaryEventMaxMs": 57.407,
+      "C1_vs_C2_leg4StraightMeanMs": [
+        19.59,
+        19.188
+      ],
+      "C1_vs_C2_leg4StraightDriftMs": 0.402,
+      "T_leg4StraightMeanMs": 17.401,
+      "C1_T_C2_peakDrawCalls": [
+        2171,
+        1075,
+        2112
+      ],
+      "C1_T_C2_peakTriangles": [
+        1996124,
+        918631,
+        1976796
+      ],
+      "C1_T_C2_chunkMountsDuringWindow": [
+        11,
+        0,
+        0
+      ],
+      "inconclusiveTriggers": [
+        "C2 primary event max (57.407 ms) < preregistered >=80.0 ms dual-control floor",
+        "C1 mounted 11 distant tiles (295->306) at wMs=8945.9..9126.3 ms (~2.1 s before tTurn)"
+      ],
+      "directNegativeObservation": "With WorldSun.shadow_enabled=false verified on 900/900 frames, 306/306 tiles, 0 mounts, and DC cut -50.5% (2171->1075), T still hit 123.048 ms at exact Leg 5 yaw=-134.82 deg."
+    },
+    "remainingAuthorization": "EXHAUSTED (recommend freezing public-performance track and presenting Cat/Ocean quality scope-exception decision to Lance under overall HOLD)",
+    "realSaves19PathsCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+    "realSavesUnchanged": true,
+    "publicEvidenceTotalMiB": 0.2515,
+    "workspaceGovernance": {
+      "productionPath": "HS09-TE-G20",
+      "sharedGitCommonDir": "HS09-T01.6/.git",
+      "registeredWorktrees": 3,
+      "temporaryWorktrees": 0,
+      "macAvailGiB": 38,
       "publicSnapshotMirror": "../.hs09-github-snapshot",
       "archiveDir": "../_ARCHIVE"
     }

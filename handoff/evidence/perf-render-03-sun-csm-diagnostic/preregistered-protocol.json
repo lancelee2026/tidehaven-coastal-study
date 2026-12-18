@@ -1,0 +1,158 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC",
+  "phase": "E0_PREREGISTERED_PROTOCOL",
+  "preregisteredAtLocal": "2026-12-18T16:37:00+08:00",
+  "godotProcessesExecutedPriorToLock": 0,
+  "anchors": {
+    "productionTree": "HS09-TE-G20",
+    "branch": "te-g31/home-life",
+    "priorLocalQaHead": "93d3b3b8e643c65a7abd9f74c23f29e72a5cffa7",
+    "priorPublicQaParentSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "localFullGodotBlobs": 474,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "publicFilteredGodotBlobs": 467,
+    "realSaves19PathsPreCheckCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+  },
+  "inheritedPriorQaErrata": [
+    "No legacy drawWaitMs or broken drawSyncOtherResidualMs used as GPU timing; GPU_CHANNEL_TIMING remains UNKNOWN (Metal viewport GPU timer = 0.0).",
+    "First partial frame interval at window start is recorded for transparency and strictly EXCLUDED from complete-interval statistics (n = complete process_frame-to-process_frame intervals).",
+    "Cross-frame pipeline offset of dc and viewport_get_measured_render_time_cpu relative to current pose/yaw is explicitly flagged and never treated as a single synchronous GPU frame.",
+    "WorldSun.shadow_enabled isolates the entire directional-light shadow path and coupled CPU/driver/GPU/shading work, NOT an individual CSM cascade pass.",
+    "Disabling directional shadows is strictly diagnostic-only and NEVER an acceptable production fix or formal performance pass."
+  ],
+  "singleAuthorizedVariable": {
+    "targetNode": "app.lighting.sun_light (WorldSun DirectionalLight3D)",
+    "property": "shadow_enabled",
+    "backupVariablesAllowed": false,
+    "sequence": [
+      {
+        "segment": "C1",
+        "expectedShadowEnabled": true,
+        "mutation": "NONE (native production default ON)",
+        "plannedWindowSec": 16.5
+      },
+      {
+        "segment": "T",
+        "expectedShadowEnabled": false,
+        "mutation": "Single write shadow_enabled = false after set_weather('day') and before fixed 5.0 s settle; never re-written during timed window",
+        "plannedWindowSec": 16.5
+      },
+      {
+        "segment": "C2",
+        "expectedShadowEnabled": true,
+        "mutation": "Single restore write shadow_enabled = true before fixed 5.0 s settle; never re-written during timed window",
+        "plannedWindowSec": 16.5
+      }
+    ],
+    "setWeatherGuard": "lighting_env.gd:489/504/521 resets sun_light.shadow_enabled = true on set_weather(). set_weather('day') is called ONLY during initial world setup and BEFORE segment shadow toggle, NEVER during T timed window. shadow_enabled is read and recorded on EVERY frame without overwriting."
+  },
+  "budgetAndSupervision": {
+    "maxValidSupervisedGodotProcesses": 1,
+    "maxTechnicalPreStartRetries": 1,
+    "retryAllowedOnlyWhen": "Zero timed frames recorded and confirmed pre-start technical error; NEVER allowed for INCONCLUSIVE, negative, or non-comparable results.",
+    "plannedTimedWindowsSec": [16.5, 16.5, 16.5],
+    "plannedTotalTimedSec": 49.5,
+    "processSafetyTimeoutSec": 180,
+    "profilersAllowed": 0,
+    "sampleOrXctraceAllowed": false,
+    "productionEditsAllowed": 0,
+    "formalPerfOrThermal10MinAllowed": 0,
+    "canonicalLauncher": "tools/godot/ocean_energy_s1/run_fullstack.sh --thermal-run <empty_run_dir>",
+    "thermalAndPowerCriteria": "thermalState == 'nominal', powerMode == 'AC_FULL', pmsetThermWarn == false, externalConnected == true across all host telemetry samples; abort immediately on any anomaly."
+  },
+  "routeAndPreparationContract": {
+    "entryFixtureXZ": [19.5, 6.2],
+    "initialAim": [36.0, 0.2, 1.5],
+    "weather": "day",
+    "hearthEnabled": false,
+    "waypointsXZ": [[27.5, 3.8], [34.0, -2.2], [27.5, 9.6], [18.5, 7.2]],
+    "nativeDriverReused": "tools/godot/ocean_art_01/native.gd (_oa01_follow_surface / _oa01_swim_surface_to / _surface_fixture / _aim)",
+    "sharedPreExperimentStreamingWarmup": {
+      "purpose": "Eliminate cold-streaming and first-lap tile-mount confound observed in D1 (where 13 tiles mounted during C1 while later segments would have 0 mounts). Executed ONCE before C1 with native default WorldSun.shadow_enabled == true, outside all three timed windows.",
+      "procedure": "Start at (19.5, 6.2), aim (36.0, 0.2, 1.5), pause 2.0 s, swim ONE complete untimed native lap across the 4 waypoints [(27.5,3.8), (34.0,-2.2), (27.5,9.6), (18.5,7.2)] (bounded max 16.0 s), then stop and release all inputs before C1 preparation."
+    },
+    "identicalPerSegmentPreparation": {
+      "steps": [
+        "1. Ensure movement stopped and KEY_W released.",
+        "2. Verify/apply weather='day' and hearth_enabled=false strictly BEFORE segment shadow toggle.",
+        "3. Apply segment variable state (C1: verify native true; T: single write false; C2: single restore true); verify all other WorldSun properties unchanged.",
+        "4. Reset pose via existing _surface_fixture(19.5, 6.2) (1.25 s) + _aim(Vector3(36.0, 0.2, 1.5)).",
+        "5. Fixed identical settle duration = 5.0 s (3.0 s original baseline settle + 2.0 s fixed post-toggle transition exclusion settle), identical across C1, T, and C2; record all transition-period frames/max/anomalies separately and strictly EXCLUDE from timed windows.",
+        "6. Verify pre-window stability thresholds BEFORE starting 16.5 s timed window."
+      ],
+      "preWindowStabilityThresholds": {
+        "streamPendingCount": 0,
+        "streamActiveEqualsVisible": true,
+        "streamActiveTileDeltaAcrossSegmentsMax": 2,
+        "chunkLoadsDuringTimedWindowMax": 0,
+        "chunkReleasesDuringTimedWindowMax": 0,
+        "interiorMountsOrReleasesDuringTimedWindowMax": 0,
+        "waterMode": "SURFACE_SWIM",
+        "focused": true,
+        "menuOpen": false,
+        "actualPlayerCamera": true,
+        "aboveWaterFar": false,
+        "outcropShadows": true,
+        "farTownCull": false
+      }
+    },
+    "wavePhaseComparability": {
+      "resetPossibleWithoutProductionEdit": false,
+      "policy": "Do NOT modify production ocean clock; record ocean_s2b.get_diagnostics(), waterline, and per-frame feet.y across all 3 segments. Disclose wave phase as non-reset; require 100% SURFACE_SWIM, feet.y inside [-0.95, +0.25] m, and segment mean feet.y pairwise difference <= 0.15 m."
+    }
+  },
+  "primaryEventAndMetricDefinitions": {
+    "firstIncompleteFrameRule": "The first process_frame callback after recording starts initializes prev_pf_us only and is EXCLUDED from complete-interval metrics (stored separately as firstIncompleteFrame for auditability).",
+    "tTurnDefinition": "Monotonic window-relative millisecond offset of the route driver's first Leg 4->5 boundary event (turns[4].atMs - windowStartMsec, i.e., exact entry into legIndex == 5, NOT chosen post-hoc by maximum frame).",
+    "primaryEventWindow": {
+      "startMs": "tTurn",
+      "endMs": "tTurn + 800.0 ms",
+      "frameAttributionRule": "Complete interval [startWindowMs, endWindowMs] belongs to the primary event window iff tTurn <= endWindowMs <= tTurn + 800.0 ms (end-time attribution, fixed prior to execution).",
+      "boundaryCrossingHandling": "Any complete interval whose [startWindowMs, endWindowMs] straddles tTurn or tTurn + 800.0 ms is flagged crossesEventBoundary=true and reported alongside neighbor frames without changing primary end-time attribution."
+    },
+    "adjacentContextWindows": {
+      "preContextMs": "[tTurn - 250.0 ms, tTurn)",
+      "postContextMs": "(tTurn + 800.0 ms, tTurn + 1050.0 ms]",
+      "spikeDelayGuard": "If T exhibits any complete frame >= 50.0 ms inside preContext, postContext, or the broader Leg 4->5 target pose/yaw slice (feet.x <= 20.5 and yaw in [-105, -155] deg), a positive SUPPORTS verdict MUST be downgraded to INCONCLUSIVE."
+    },
+    "poseAndHeadingCoverageRequirement": {
+      "mustCoverFeetXLeq": 20.5,
+      "mustStartYawInRangeDeg": [-115.0, -95.0],
+      "mustSweepThroughYawDeg": -135.0,
+      "mustReachYawLeqDeg": -150.0,
+      "note": "Checked on primary event window (allowing immediate pre-boundary frame for -105 deg start); failure yields INCONCLUSIVE."
+    },
+    "primaryMetric": "Maximum complete wallMs inside the pre-registered primary event window [tTurn, tTurn + 800.0 ms] for each of C1, T, and C2.",
+    "secondaryMetricsReported": [
+      "Target pose/yaw slice (feet.x <= 20.5, yaw in [-105, -155] deg) max/mean/count",
+      "Full 16.5 s window complete-interval count, exact duration (s), FPS (exact duration), mean, true statistical median, floor P95, nearest-rank P95, nearest-rank P99, max, >33.333 ms, >50 ms, >100 ms"
+    ],
+    "leg4StraightDriftDefinition": {
+      "segmentRule": "Complete intervals with leg == 4, 21.0 <= feet.x <= 22.8, abs(dyaw) <= 0.5 deg, 0 chunk loads/releases, pending == 0, outside transition period; ALL qualifying intervals included (zero outlier trimming).",
+      "d1OfflineApplicabilityCheck": "Verified on D1 raw data: n = 27 complete intervals (yaw -105.1..-104.7 deg, loads 299..299, pend 0..0).",
+      "minCompleteIntervalsPerControl": 15,
+      "maxAbsMeanDriftC1VsC2Ms": 0.5,
+      "tStraightReporting": "Reported separately for transparency; T straight mean is NOT required to equal C1/C2."
+    }
+  },
+  "preregisteredVerdictRules": {
+    "prerequisiteValidityChecks": [
+      "All 3 timed segments complete (~16.5 s each, >= 16.0 s complete duration), zero manifest errors, zero thermal/power/supervisor aborts, all host samples nominal + AC_FULL + pmsetThermWarn=false.",
+      "Toggle integrity: 100% of C1 frames have sunShadowEnabled==true, 100% of T frames have sunShadowEnabled==false, 100% of C2 frames have sunShadowEnabled==true; all other WorldSun properties invariant; final restoration verified.",
+      "Transition frames excluded from all 3 timed windows.",
+      "Pre-window stability & streaming comparability met (0 chunk loads/releases, 0 interior mounts/releases during timed windows; active tile delta <= 2; wave-height comparability met).",
+      "Pose/heading coverage satisfied in all 3 primary event windows; 100% focus/no-menu/SURFACE_SWIM.",
+      "Leg 4 straight drift: n_C1 >= 15, n_C2 >= 15, abs(mean(C1_straight) - mean(C2_straight)) <= 0.5 ms.",
+      "Protection checks pass: 0 godot/ diff vs b58ff448, 19-path real-save canonical SHA unchanged."
+    ],
+    "outcomes": {
+      "SUPPORTS_DIRECTIONAL_SHADOW_CONTRIBUTION": "All prerequisite validity checks pass AND C1_primary >= 80.0 ms AND C2_primary >= 80.0 ms AND T_primary < 50.0 ms AND T_primary <= 0.5 * C1_primary AND T_primary <= 0.5 * C2_primary AND no >= 50.0 ms spike in T adjacent context windows or target pose/yaw slice.",
+      "WEAKENS_INSUFFICIENT_TO_ELIMINATE": "All prerequisite validity checks pass AND C1_primary >= 80.0 ms AND C2_primary >= 80.0 ms AND T_primary >= 80.0 ms.",
+      "INCONCLUSIVE": "Any prerequisite validity check fails, OR C1_primary < 80.0 ms, OR C2_primary < 80.0 ms, OR 50.0 ms <= T_primary < 80.0 ms, OR T drop < 50% vs either C1 or C2, OR T spike shifted into adjacent context/target slice.",
+      "NOT_RUN": "E1 could not be executed."
+    }
+  }
+}

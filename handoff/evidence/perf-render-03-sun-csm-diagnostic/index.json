@@ -1,0 +1,87 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC",
+  "date": "2026-12-18",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "priorLocalQaHead": "93d3b3b8e643c65a7abd9f74c23f29e72a5cffa7",
+  "priorPublicQaParentSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+  "preregisteredProtocolSha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a",
+  "publicEvidenceTotalBytes": 263709,
+  "publicEvidenceTotalMiB": 0.2515,
+  "within1MiBTarget": true,
+  "within5MiBHardCap": true,
+  "publicFiles": [
+    {
+      "file": "aba-analysis.json",
+      "bytes": 69032,
+      "sha256": "21d883a7d4efb2b091adc2c864fc5beb14f4bfbdef897026bd16092a70ba48a2"
+    },
+    {
+      "file": "gates.json",
+      "bytes": 3033,
+      "sha256": "3b3102140e9426e7545e077b7f0e8de3a167e81f66815367be8c84d0eff7e1f3"
+    },
+    {
+      "file": "preregistered-protocol.json",
+      "bytes": 11380,
+      "sha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a"
+    },
+    {
+      "file": "raw/e1_sun_csm_aba.json.gz",
+      "bytes": 172163,
+      "sha256": "c3a6055e4d03316f21f6b70e47354ef2a95bcf49847c339df706baffbc4e6bb1"
+    },
+    {
+      "file": "report.md",
+      "bytes": 8101,
+      "sha256": "e2ef2f5d9e0f0825b6d68b01fbfdcb9375251cf673d3836fc5363d0173c9265d"
+    }
+  ],
+  "localFullRawArchivePreserved": {
+    "location": ".cache/perf-render-03-sun-csm-diagnostic-local-raw (gitignored, local-only, never pushed to public GitHub)",
+    "fileCount": 6,
+    "files": [
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/run/run.json",
+        "bytes": 1486958,
+        "sha256": "1c101c2fc5dc5391b7b73652a0d378ddc19de9775c11f0da251803fed9ae440e"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/run/host.json",
+        "bytes": 22438,
+        "sha256": "9408aff1687c5234d17b4f04069d8db2fa163345918d8d98f25eba712410878f"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/run/supervisor.json",
+        "bytes": 139,
+        "sha256": "bf223459069287e94d5c473c6f0dc0f195a81831769214ab1aca1729953834de"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/run/phase",
+        "bytes": 4,
+        "sha256": "e596899f114b5162402325dfb31fdaa792fabed718628336cc7a35a24f38eaa9"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/aux/saves_before.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      },
+      {
+        "relativeLocalArchivePath": ".cache/perf-render-03-sun-csm-diagnostic-local-raw/aux/saves_after.json",
+        "bytes": 1073,
+        "sha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+      }
+    ]
+  },
+  "licenseAndPrivacyFilterBoundary": {
+    "excludedFromPublic": [
+      "Absolute local user home/workspace/tmp paths and OS usernames",
+      "Real 19-path save contents, individual paths, and per-file hashes (only aggregate canonical SHA-256 and counts published)",
+      "Isolated slot.json contents, credentials, private/restricted assets, trial cat media (0 media captured)"
+    ],
+    "preservedInPublic": [
+      "Immutable preregistered-protocol.json (locked before E1 execution)",
+      "All 3 segments' complete raw frame records (C1=871, T=900, C2=867), excluded first incomplete frames, excluded transition frames, turns, legs, chunk events, host telemetry, supervisor, manifest, and restoration audit in raw/e1_sun_csm_aba.json.gz"
+    ]
+  }
+}
