@@ -1,0 +1,293 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC-QA",
+  "section": "QA_B_PROBE_SEMANTICS_AND_CLOCK_ALIGNMENT",
+  "date": "2026-12-18",
+  "verdicts": {
+    "PROBE_SEMANTICS_QA": "PARTIAL",
+    "CLOCK_ALIGNMENT_QA": "PARTIAL"
+  },
+  "probeOrderAndPriorityAudit": {
+    "probePrioritiesInDiagTurnSpikeGd": {
+      "DiagSpanStart": {
+        "process_priority": -100000,
+        "process_physics_priority": -100000
+      },
+      "DiagSpanEnd": {
+        "process_priority": 100000,
+        "process_physics_priority": 100000
+      }
+    },
+    "productionCustomProcessPriorityCount": 0,
+    "productionCustomProcessPriorityNote": "0 production scripts under godot/ set process_priority or process_physics_priority; all production Node._process and Node._physics_process default to 0 and are bracketed by DiagSpanStart..DiagSpanEnd (excluding engine C++ NOTIFICATION_INTERNAL_PROCESS / INTERNAL_PHYSICS_PROCESS outside normal process hooks).",
+    "observedChronologicalOrderPerIteration": [
+      "1. SceneTree.process_frame fires -> _on_diag_frame logs record[i-1] at t_pf[i-1]",
+      "2. ~0.03 ms later (interToProcStartMs), DiagSpanStart._process -> all production Node._process -> DiagSpanEnd._process (sceneProcSpanMs of iteration i-1)",
+      "3. Post-_process engine work: call_deferred, internal process, RenderingServer::draw() of iteration i-1, Metal encode/submit, GPU fence / swapchain / VSync wait, OS scheduling, AND next iteration i's 1..N physics_frame / Node._physics_process ticks (physSpanSumMs) + coroutine _mouse_rel yaw update",
+      "4. Next SceneTree.process_frame fires -> _on_diag_frame logs record[i] at t_pf[i] (procEndToPfMs spans all of step 3)"
+    ],
+    "independentConfirmationEvidence": {
+      "f477PositiveControl": {
+        "wallMs": 41.072,
+        "interToProcStartMs": 0.029,
+        "sceneProcSpanMs": 36.391,
+        "procEndToPfMs": 4.652,
+        "physSpanSumMs": 0.439,
+        "qaCorrectedPostProcNonPhysResidualMs": 4.213,
+        "pendBefore": 0,
+        "pendAtF477": 16,
+        "meaning": "Confirms DiagSpanStart..DiagSpanEnd captures genuine Node._process stalls (36.391 ms chunk-queue preparation) occurring immediately after process_frame[476]."
+      },
+      "lastChunkEventTimingProof": {
+        "lastChunkEvent": {
+          "active": 299,
+          "commitUs": 217,
+          "frameIdx": 487,
+          "genUs": 5167,
+          "tile": [
+            8,
+            -4
+          ],
+          "type": "mount",
+          "windowMs": 9231.284
+        },
+        "f486WindowMs": 9230.745,
+        "f487WindowMs": 9249.515,
+        "note": "Last tile mount occurred at windowMs=9231.284 ms, just 0.539 ms after f=486 (9230.745 ms) inside iteration 486's Node._process and 18.231 ms before f=487 (9249.515 ms). Also corrects dev report shorthand 'f=487 at wMs=9231 ms, 2.24 s earlier' -> exact gap from f=487 (9249.515 ms) to f=594 end (11469.219 ms) is 2.22 s (2.111 s to f=594 start 11360.348 ms)."
+      },
+      "f542TriggerWriteSmokingGun": {
+        "f541WriteDurationUs": 550,
+        "f542InterToProcStartMs": 0.584,
+        "f542PhysSpanSumMs": 0.365,
+        "f542DevDrawSyncOtherResidualMs": 0.219,
+        "meaning": "f=541 wrote sample_trigger.json (0.550 ms) inside _on_diag_frame() AFTER recording now_us, directly inflating f=542's interToProcStartMs to 0.584 ms — proving interToProcStartMs is solely the gap between process_frame[i-1] and DiagSpanStart._process of the same iteration."
+      }
+    }
+  },
+  "residualFormulaAndCrossFrameErrata": {
+    "erratum1_TimingDocContradiction": {
+      "location": "tools/godot/perf_render_02_diagnostic/diag_turn_spike.gd:317-321",
+      "issue": "diagnosticContract.timingFieldDefinitions erroneously described interToProcStartMs as containing call_deferred + RenderingServer::draw + VSync + physics_process, contradicting the actual Godot 4 SceneTree order observed empirically (~0.03 ms interToProcStartMs vs ~18-107 ms procEndToPfMs)."
+    },
+    "erratum2_InvalidDrawSyncOtherResidualFormula": {
+      "location": "tools/godot/perf_render_02_diagnostic/diag_turn_spike.gd:203",
+      "devFormula": "drawSyncOtherResidualMs = max(0.0, interToProcStartMs - physSpanSumMs)",
+      "empiricalFailure": "Produces 0.000 ms on 842/843 frames (f>=1), and >0 ONLY on f=542 (0.219 ms) due to f=541's 0.550 ms trigger file write.",
+      "devPositiveFramesF1Plus": [
+        {
+          "frameIdx": 542,
+          "interToProcStartMs": 0.584,
+          "physSpanSumMs": 0.365,
+          "physTicks": 2,
+          "devDrawSyncOtherResidualMs": 0.219
+        }
+      ],
+      "correctedFormula": "qaCorrectedPostProcNonPhysResidualMs = max(0.0, procEndToPfMs - physSpanSumMs) for f>=1",
+      "f594CorrectedValues": {
+        "wallMs": 108.871,
+        "interToProcStartMs": 0.029,
+        "sceneProcSpanMs_prevIterProcess": 1.088,
+        "procEndToPfMs_drawSyncAndNextPhysics": 107.754,
+        "physSpanSumMs_7CatchupTicks": 1.092,
+        "devDrawSyncOtherResidualMs_INVALID": 0.0,
+        "qaCorrectedPostProcNonPhysResidualMs": 106.662,
+        "qaCorrectedShareOfWallPct": 97.97
+      },
+      "strictScopeLimitation": "Even the corrected residual (106.662 ms on f=594) and procEndToPfMs (107.754 ms) are NOT GPU-exclusive time. They aggregate call_deferred, internal engine post-process, RenderingServer::draw() CPU recording, Metal driver submission, GPU/display/VSync sync waits, OS scheduling, and any physics overhead outside +/-100000 probes. Legacy drawWaitMs attribution must NEVER be reused."
+    },
+    "erratum3_CrossFrameFieldAlignment": {
+      "explanation": "At process_frame[i], record[i] mixes quantities from different pipeline stages: (a) sceneProcSpanMs belongs to iteration i-1's Node._process; (b) physSpanSumMs / physTicks belong to iteration i's physics ticks (after the long draw/wait); (c) yaw / pitch / feet reflect post-physics state at process_frame[i] (after _oa01_swim_surface_to + _aim_player_toward's _mouse_rel step fires following await physics_frame); (d) Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME (dc) reflects the previously rendered frame (e.g., on f=592 yaw already turned to -125.34 deg while dc stayed 1,735; on f=593 yaw stayed -125.34 deg while dc jumped to 2,447); (e) viewport_get_measured_render_time_cpu (renderCpuMs) exhibits 1-frame pipeline lag relative to dc (f=593 dc=2,447 with rCpu=1.220 ms -> f=594 rCpu=4.810 ms; f=590 dc=1,799 with rCpu=1.145 -> f=591 rCpu=1.616 ms).",
+      "consequence": "Record i's current yaw, dc, and viewport CPU render timer MUST NOT be treated as belonging to one synchronous GPU execution frame."
+    }
+  },
+  "clockBridgeAndSamplerBoundaryAudit": {
+    "clockBridgeDriftTriggerMs": -0.011,
+    "clockBridgeDriftWindowEndMs": 0.005,
+    "clockBridgeCaveat": "Sub-millisecond drift (-0.011 / +0.005 ms) checks monotonic-to-UTC alignment at 3 discrete bridge points ONLY; it is NOT per-sample stack timestamp precision.",
+    "pidAndBirthVerification": {
+      "supervisorPid": 94464,
+      "samplerPid": 94464,
+      "sampleHeaderProcess": "Godot [94464]",
+      "supervisorBirth": "Thu Dec 17 19:44:17 2026",
+      "samplerBirthBefore": "Thu Dec 17 19:44:17 2026",
+      "samplerBirthAfter": "Thu Dec 17 19:44:17 2026",
+      "sampleHeaderLaunchTime": "2026-12-17 19:44:17.594 +0800",
+      "allMatch": true
+    },
+    "triggerAndLaunchTimingsMs": {
+      "triggerFrameIdx": 541,
+      "triggerWindowMs": 10326.169,
+      "triggerFileWriteUs": 550,
+      "triggerIpcLatencyMs": 4.975,
+      "samplerVerificationDelayMs": 9.783,
+      "launchToSampleHeaderDateTimeMs": 67.282,
+      "totalTriggerToSampleHeaderMs": 82.04,
+      "sampleWallElapsedIncludingSymbolizationSec": 11.7962
+    },
+    "coverageWindowMs": [
+      10408.22,
+      13408.22
+    ],
+    "f594IntervalWindowMs": [
+      11360.348,
+      11469.219
+    ],
+    "marginsAroundF594Ms": {
+      "afterSampleStart": 952.128,
+      "beforeNominalSampleEnd": 1939.001
+    },
+    "coverageLimitation": "Enclosing f=594 inside the nominal 3 s capture interval (1,295 samples -> ~2.317 ms mean inter-sample wall interval) proves temporal overlap ONLY, NOT per-frame stack attribution."
+  },
+  "contaminationComparabilityAudit": {
+    "devLeg4PreStraight": {
+      "n": 73,
+      "frameIdxRange": [
+        458,
+        545
+      ],
+      "meanWallMs": 19.746,
+      "medianWallMs": 18.854,
+      "maxWallMs": 39.32,
+      "dcRange": [
+        291,
+        1593
+      ],
+      "dcMean": 1449.4,
+      "yawRange": [
+        -104.78,
+        -36.66
+      ],
+      "feetXRange": [
+        22.502,
+        28.272
+      ],
+      "framesGt25Ms": [
+        468,
+        476,
+        490,
+        500,
+        508,
+        516,
+        533
+      ]
+    },
+    "devLeg4InStraight": {
+      "n": 41,
+      "frameIdxRange": [
+        546,
+        586
+      ],
+      "meanWallMs": 19.918,
+      "medianWallMs": 19.197,
+      "maxWallMs": 27.337,
+      "dcRange": [
+        1558,
+        1631
+      ],
+      "dcMean": 1598.3,
+      "yawRange": [
+        -105.18,
+        -104.84
+      ],
+      "feetXRange": [
+        19.702,
+        22.445
+      ],
+      "framesGt25Ms": [
+        566,
+        571,
+        574
+      ]
+    },
+    "qaPostChunkLeg4PreStraight_f488_545": {
+      "n": 57,
+      "frameIdxRange": [
+        488,
+        545
+      ],
+      "meanWallMs": 19.885,
+      "medianWallMs": 19.058,
+      "maxWallMs": 26.699,
+      "dcRange": [
+        1500,
+        1593
+      ],
+      "dcMean": 1558.1,
+      "yawRange": [
+        -104.78,
+        -101.82
+      ],
+      "feetXRange": [
+        22.502,
+        26.354
+      ],
+      "framesGt25Ms": [
+        490,
+        500,
+        508,
+        516,
+        533
+      ]
+    },
+    "devLeg5InStraightExclGt50": {
+      "n": 81,
+      "frameIdxRange": [
+        587,
+        691
+      ],
+      "meanWallMs": 19.886,
+      "medianWallMs": 19.189,
+      "maxWallMs": 28.161,
+      "dcRange": [
+        375,
+        2447
+      ],
+      "dcMean": 639.8,
+      "yawRange": [
+        -175.76,
+        174.15
+      ],
+      "feetXRange": [
+        18.397,
+        23.405
+      ],
+      "framesGt25Ms": [
+        595,
+        603,
+        640
+      ]
+    },
+    "devLeg5PostStraight": {
+      "n": 41,
+      "frameIdxRange": [
+        692,
+        732
+      ],
+      "meanWallMs": 20.204,
+      "medianWallMs": 19.629,
+      "maxWallMs": 25.313,
+      "dcRange": [
+        458,
+        486
+      ],
+      "dcMean": 477.0,
+      "yawRange": [
+        98.82,
+        100.02
+      ],
+      "feetXRange": [
+        23.463,
+        26.262
+      ],
+      "framesGt25Ms": [
+        732
+      ]
+    },
+    "comparabilityFinding": "NOT_STRICTLY_COMPARABLE_SAME_SCENE_STAGE",
+    "reasons": [
+      "devLeg4PreStraight (f=458..545) mixes turn-alternating dyaw=0 frames during the Leg 3->4 turn (f=468 39.320 ms, f=476 35.019 ms) and 10 chunk-mount frames (f=478..487), with yaw -36.66..-104.78 deg and dc 291..1593 (mean 1449.4), whereas devLeg4InStraight (f=546..586) is purely late Leg 4 (yaw -105.18..-104.84 deg, dc 1558..1631 mean 1598.3, 0 chunk mounts).",
+      "Even restricting pre-sample Leg 4 to post-chunk straight frames f=488..545 (n=57, mean 19.885 ms vs in-sample 19.918 ms, delta +0.033 ms), cottage proximity and draw calls still rise monotonically (dc mean 1558.1 -> 1598.3).",
+      "devLeg5InStraight (f=587..691) includes dyaw=0 frames DURING the Leg 4->5 turn (f=593 dc=2447, f=595 28.161 ms, dc mean 639.8) vs devLeg5PostStraight (f=692..732) swimming away toward open sea (yaw ~+99 deg, dc mean 477.0).",
+      "Historical unprofiled spikes on R02/PERF-RENDER-01 (80.71 / 117.21 / 119.277 / 135.383 / 145.638 ms at Leg 5/9/13) confirm the turn spike is a real problem independent of /usr/bin/sample, but this internal comparison CANNOT prove that f=594's exact 108.871 ms duration had zero profiler perturbation."
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC-QA",
+  "section": "QA_C_RAW_SAMPLE_AND_ASSET_AUDIT",
+  "date": "2026-12-18",
+  "rawSource": "handoff/evidence/perf-render-02-diagnostic/raw/d1_sample_filtered.txt.gz",
+  "verdict": "PARTIAL",
+  "sampleFileIntegrity": {
+    "totalLines": 2932,
+    "dedicatedRenderThreadPresent": false
+  },
+  "threadAndDispatchQueueDisambiguation": {
+    "callGraphTopLevelEntries": 35,
+    "distinctNumericOsThreadIds": 27,
+    "nonMultipleEntriesCount": 28,
+    "threadMultipleDispatchQueueBucketsCount": 7,
+    "duplicatedNumericOsThreadIds": {
+      "Thread_13272236": 2
+    },
+    "gcdWorkqueueSampleConservation": {
+      "fiveWorkqueueThreadsExpectedTotal": 6475,
+      "genericWorkqueueSamples": 6384,
+      "dispatchQueueAttributedSamples": 91,
+      "exactConservation": true
+    },
+    "erratumVsDev": "Dev report wrote '28 threads' (counting non-Thread_<multiple> entries while overlooking that Thread_13272236 appears twice: 1268 generic + 1 on DispatchQueue_248), while d1-sample-analysis.json wrote threadCount=35 (all top-level call-graph entries including 7 Thread_<multiple> DispatchQueue buckets). Actual distinct OS thread IDs = 27 (22 dedicated threads + 5 GCD workqueue threads). Neither 35 nor 28 should be cited as physical threads."
+  },
+  "mainThreadIndependentVerification": {
+    "denominatorSamples": 1295,
+    "approxMeanInterSampleWallMs": 2.317,
+    "unsymbolizedGodotLoopOffsetsContextuallyInferred": {
+      "0x771fc0_renderLoopInferred": 1123,
+      "0x771ea4_sceneTreeProcessInferred": 134,
+      "0x771cd8_physicsInferred": 31,
+      "caveat": "Official Godot 4.7.2 binary is stripped of internal C++ symbols; these Godot addresses are contextually inferred from children/callers, NOT symbolized."
+    },
+    "threeGpuDisplaySyncWaits": {
+      "IOSurfaceSharedEvent_waitUntilSignaledValue": 662,
+      "CAMetalLayer_nextDrawable": 276,
+      "MTLCommandBuffer_waitUntilCompleted": 58,
+      "branchesMutuallyExclusive": true,
+      "exactSum": 996,
+      "pctOfMainThread": 76.91,
+      "caveat": "Normal VSync/drawable pacing also produces large IOSurfaceSharedEvent/nextDrawable share. Sample percentages are NOT exact wall-clock or GPU durations, and 3 s aggregate (~145 frames) cannot determine where single frame f=594 (108.871 ms) spent its wait."
+    },
+    "encodingBranchErratum": {
+      "0x3ff6430SubtreeTotal": 40,
+      "directAGXMetalG16G_B0Inside0x3ff6430": 26,
+      "directAGXMetalG16G_B0TotalMainThread": 36,
+      "note": "Dev labeled the full 40-sample 0x3ff6430 subtree as AGXMetalG16G_B0 encoding; directly symbolized AGXMetalG16G_B0 hits are 26 inside 0x3ff6430 (plus 5 in dealloc and 5 under 0x3fbdb04 = 36 total on main thread)."
+    }
+  },
+  "metalDriverSubmissionVerification": {
+    "DQ_265_total": 70,
+    "DQ_265_submitCommandBuffers": 69,
+    "DQ_265_machMsg2Trap": 36,
+    "DQ_265_iokitUserClientTrap": 33,
+    "DQ_278_total": 2,
+    "DQ_278_submitCommandBuffers": 2,
+    "DQ_278_iokitUserClientTrap": 2,
+    "combinedSubmitCommandBuffers": 71,
+    "confirmedMatchesDev71": true
+  },
+  "workerThreadPoolExactPartition": {
+    "threadCount": 10,
+    "totalSamples": 12950,
+    "mutuallyExclusiveBranchPartition": {
+      "idleCondWait_0x66101d8": 12902,
+      "activeTask_0x66101ac": 37,
+      "otherWorkerLoop_0x66101a0_0x66101c0": 11,
+      "exactSumCheck": true
+    },
+    "nestedLeafBreakdownInside0x66101d8": {
+      "psynchCvwaitLeaf": 12786,
+      "psynchMutexwaitInside0x66101d8": 112,
+      "otherLeavesInside0x66101d8": 4,
+      "psynchMutexwaitTotalAcrossWorkers": 118
+    },
+    "nestingErratum": "In d1-sample-analysis.json, idleConditionWaitSamples (12902) and mutexWaitOnWakeSamples (118) are NESTED (112 of 118 __psynch_mutexwait samples occur inside std::condition_variable::wait's mutex re-acquisition under 0x66101d8; plus 4 other leaves inside 0x66101d8) and MUST NOT be added together (12902 + 118 + 37 = 13057 > 12950). Also, 99.63% 3 s aggregate idle does NOT rule out a brief sub-5 ms CPU burst inside f=594."
+  },
+  "compilerAndPsoVerification": {
+    "compilerPatternHitsInCallGraph": {
+      "MTLCompiler": 0,
+      "newRenderPipelineState": 0,
+      "newComputePipelineState": 0,
+      "MTLLibrary": 0,
+      "newFunction": 0,
+      "newLibrary": 0,
+      "SPIRV": 0
+    },
+    "allCompilerHitsZero": true,
+    "benignSetRenderPipelineStateEncodingCallGraphLines": 2,
+    "benignSetRenderPipelineStateEncodingSamples": 1,
+    "negativeExclusionLimitation": "0 observed hits in a 3 s / ~2.32 ms-actual-interval sample does NOT absolutely exclude a very brief (<2 ms) runtime compile or synchronous call falling between samples."
+  },
+  "spaceBudget8AreaArithmeticAudit": {
+    "areasRaw": {
+      "cafe_wharf": {
+        "occluderTriangles": 568,
+        "shadowTriangles": 24424,
+        "sourceSurfaces": 54,
+        "visible": true
+      },
+      "cottage": {
+        "occluderTriangles": 728,
+        "shadowTriangles": 10828,
+        "sourceSurfaces": 26,
+        "visible": true
+      },
+      "grocery_harbor": {
+        "occluderTriangles": 608,
+        "shadowTriangles": 23964,
+        "sourceSurfaces": 59,
+        "visible": true
+      },
+      "harbor_reading_room": {
+        "occluderTriangles": 122,
+        "shadowTriangles": 162,
+        "sourceSurfaces": 6,
+        "visible": true
+      },
+      "saltwind_fish_shop": {
+        "occluderTriangles": 130,
+        "shadowTriangles": 198,
+        "sourceSurfaces": 10,
+        "visible": true
+      },
+      "saltwind_tide_hall": {
+        "occluderTriangles": 122,
+        "shadowTriangles": 186,
+        "sourceSurfaces": 8,
+        "visible": true
+      },
+      "sea_glass_studio": {
+        "occluderTriangles": 119,
+        "shadowTriangles": 191,
+        "sourceSurfaces": 9,
+        "visible": true
+      },
+      "stone_steps_repair": {
+        "occluderTriangles": 106,
+        "shadowTriangles": 162,
+        "sourceSurfaces": 8,
+        "visible": true
+      }
+    },
+    "exactSumAll8Areas": {
+      "sourceSurfaces": 180,
+      "shadowTriangles": 60115,
+      "occluderTriangles": 2503
+    },
+    "cottageOnlyArea": {
+      "occluderTriangles": 728,
+      "shadowTriangles": 10828,
+      "sourceSurfaces": 26,
+      "visible": true
+    },
+    "distant7TownAreas": {
+      "sourceSurfaces": 154,
+      "shadowTriangles": 49287,
+      "occluderTriangles": 1775
+    },
+    "erratumVsDev": {
+      "devReportedOccluderTriangles": 2493,
+      "actualOccluderTriangles": 2503,
+      "occluderDiff": 10,
+      "devReportedShadowTriangles": 59815,
+      "actualShadowTriangles": 60115,
+      "shadowDiff": 300,
+      "note": "Dev undercounted SpaceBudget sums by -10 occluder triangles (2,493 vs 2,503) and -300 shadow triangles (59,815 vs 60,115). Furthermore, 49,287 of the 60,115 SpaceBudget shadow triangles belong to 7 Saltwind Town buildings ~230+ m away (outside WorldSun's 62 m shadow distance); cottage itself has 10,828 batched shadow triangles / 728 occluder triangles."
+    }
+  },
+  "worldSunAndCottageAssetScopeAudit": {
+    "worldSunShadowConfigEvidence": {
+      "resolutionFromProjectGodot": 2048,
+      "resolutionRuntimeQueriedInD1": false,
+      "modeRuntimeManifest": 2,
+      "modeEnumMeaning": "DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS (2), verified statically at lighting_env.gd:167,378,390 and at runtime in validD1Run.run.manifest.sunShadowMode=2",
+      "maxDistanceRuntimeManifestM": 62.0,
+      "maxDistanceStaticSource": "lighting_env.gd:168,376,471 (day preset in environment-presets.json omits directionalShadowDistanceM -> default 62.0 m)",
+      "soleActiveShadowLightBeforeAfter": {
+        "before": [
+          {
+            "distToPlayerM": 19.3,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ],
+        "after": [
+          {
+            "distToPlayerM": 30.3,
+            "energy": 2.03,
+            "name": "WorldSun",
+            "type": "DirectionalLight3D"
+          }
+        ]
+      }
+    },
+    "cottage481And1_08MScopeClarification": {
+      "glbStaticMeshNodes": 437,
+      "glbStaticPrimitives": 500,
+      "glbStaticTotalTriangles": 1079567,
+      "historical481ShadowOnSource": "handoff/evidence/perf-render-01/attribution.json:188 (WL/cottage_a87_phase1 full subtree: 988 meshes, 64 MultiMeshes, 481 shadowOn, 1035 surfaces; NOT directly re-queried in D1)",
+      "criticalScopeBoundary": "Asset/subtree totals (481 shadow-casting nodes, 1,079,567 static GLB triangles) do NOT equal actual per-frame CSM shadow-pass submitted draw calls or triangles (which depend on frustum culling, 4 cascade split bounds, occlusion culling, and engine shadow culling). Actual per-cascade CSM submission and GPU pass ms remain UNKNOWN."
+    }
+  }
+}

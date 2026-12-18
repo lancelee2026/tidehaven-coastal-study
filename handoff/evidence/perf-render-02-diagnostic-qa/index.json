@@ -1,0 +1,57 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC-QA",
+  "date": "2026-12-18",
+  "role": "independent_offline_evidence_qa",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "localDiagHandoffHead": "74f0d8c7a04f9ddef13f44f91edce8ddee2a8842",
+  "firstPublicDiagSnapshot": "66ad4d01fb26373ba02fee7cb8a2b92d79a666d5",
+  "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+  "priorPublicParentSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+  "incrementalEvidenceTotalBytes": 81736,
+  "incrementalEvidenceTotalMiB": 0.0779,
+  "within1MiBTarget": true,
+  "within5MiBHardCap": true,
+  "rawHistoricalArchivesDuplicated": false,
+  "publicFiles": [
+    {
+      "file": "csm-proposal-review.json",
+      "bytes": 6009,
+      "sha256": "76013df7aba9bb1a5226ec8bbb09fe183b44c041b3a66ca3239c071155260cd9"
+    },
+    {
+      "file": "frame-recompute.json",
+      "bytes": 33736,
+      "sha256": "38f231ace1db25e9534ab731ffb1bba25903877a4fb7b462fce48969b6b298f8"
+    },
+    {
+      "file": "gates.json",
+      "bytes": 3889,
+      "sha256": "6a88c758726449b2282458548234c0349d3b66854c1a2b6c51d9f9658687d1e7"
+    },
+    {
+      "file": "probe-and-clock-audit.json",
+      "bytes": 11829,
+      "sha256": "d131068e5618691e030f88a9948dd31d274df82bd6c615c03ba6ae6384ec103e"
+    },
+    {
+      "file": "report.md",
+      "bytes": 17514,
+      "sha256": "274520c6ae6769dbdeb096231acef012b30b3b8c6184833b888e74b029d850e1"
+    },
+    {
+      "file": "sample-and-asset-audit.json",
+      "bytes": 8759,
+      "sha256": "cc2bf674ee573f1f6bcb25ea5db5fca0916879c31d14d74f304fc0fd3e76d31e"
+    }
+  ],
+  "privacyAndLicenseFilterBoundary": {
+    "excludedFromPublic": [
+      "Absolute user home paths or local OS usernames",
+      "Real 19-path save contents, individual paths, and per-file SHA-256 hashes",
+      "Private/restricted assets or trial cat media (0 media captured)",
+      "Duplicated historical large raw gzip archives (referenced in place under handoff/evidence/perf-render-02-diagnostic/raw/)"
+    ],
+    "offlineExecutionVerified": true
+  }
+}

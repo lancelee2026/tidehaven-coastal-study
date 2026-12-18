@@ -1,0 +1,60 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC-QA",
+  "section": "QA_D_WORLDSUN_CSM_PROPOSAL_REVIEW_ONLY",
+  "date": "2026-12-18",
+  "verdict": "PARTIAL",
+  "executedInThisRound": false,
+  "authorizedInThisRound": false,
+  "candidateReviewed": "DIAG-CAND-01_WORLDSUN_CSM_ISOLATION (WorldSun.shadow_enabled A/B/A)",
+  "whyPartialBeforeTightening": [
+    "Dev proposal text ('WorldSun.shadow_enabled=false [or SHADOW_ORTHOGONAL diagnostic toggle]') left a backup variable option; QA strictly locks ONLY ONE variable (WorldSun.shadow_enabled=false) with zero alternate toggles in the same round.",
+    "Dev proposed '3 x ~14 s' truncated segments; QA requires 3 identical full 16.5 s original route windows so Leg 4->5 turn + post-turn recovery match D1/historical geometry without truncation bias.",
+    "Dev falsifiable criteria used a loose disjunction ('eliminates >50 ms OR cuts >=50%') and overstrong negative wording ('cleanly falsifies CSM') without an INCONCLUSIVE branch or transition-frame exclusion.",
+    "Dev Xcode cost numbers (15-30 GiB transient / 12-20 GiB installed / 20-45 min) are rough unverified estimates, and claiming xctrace is the sole possible tool guaranteed to yield exact per-pass ms overstates certainty under stripped Godot Metal encoders."
+  ],
+  "causalScopeBoundary": {
+    "whatToggleActuallyIsolates": "Toggling WorldSun.shadow_enabled isolates the ENTIRE directional-light shadow path and its coupled CPU/driver/GPU/shadow-cascade/shading work, NOT an individual CSM cascade pass.",
+    "whatAbaCanProve": "Can only support or weaken the causal contribution of directional-light shadows to the Leg 4->5 >80-100 ms turn spike.",
+    "whatAbaCannotProve": "Cannot measure exact GPU CSM pass milliseconds, cannot perform per-cascade pass attribution, and a negative result cannot completely exclude partial CSM contribution."
+  },
+  "tightenedProtocolIfSeparatelyApproved": {
+    "singleVariableLock": "ONLY WorldSun.shadow_enabled (C1=true -> T=false -> C2=true); verify lighting_env.set_weather() is NOT called during T (lighting_env.gd:489 resets shadow_enabled=true); log sun_light.shadow_enabled per frame and verify exact restoration in C2.",
+    "noBackupVariable": true,
+    "noProfilerAttached": true,
+    "zeroProductionEdits": true,
+    "neverProductionFix": "Disabling directional shadows is strictly diagnostic-only and NEVER an acceptable production fix or formal performance pass.",
+    "threeIdenticalWindows": {
+      "route": "Exact original 16.5 s surface route (entry (19.5,6.2), aim (36.0,0.2,1.5), waypoints [(27.5,3.8),(34.0,-2.2),(27.5,9.6),(18.5,7.2)]) — NOT truncated to 14 s.",
+      "matchedConditions": "Identical entry pose, swim speed, turn cadence, weather (day, hearth OFF), wave-clock/phase reset or verified equivalence, streaming readiness, 1080p Medium FSR2 0.77, VSync/60 cap, SDFGI ON, OA01 ON, R02 variant, nominal + AC_FULL + pmsetThermWarn=false, 19-path real-save SHA unchanged.",
+      "warmupAndTransitionExclusion": "Identical warmup/settle criteria per segment; explicitly record and EXCLUDE post-toggle transition frames where shadow_enabled toggling may trigger first-time pipeline/shader-variant/shadow-atlas/cache/resource reconfiguration."
+    },
+    "preRegisteredTargetAndComparability": {
+      "targetRegion": "Pre-registered Leg 4->5 position/heading interval (feet.x <= 20.5, yaw sweep -105 -> -155 deg) evaluated alongside full-window frames and a fixed event window.",
+      "straightDriftThresholdMs": "<= 0.5 ms mean drift between C1 and C2 straight frames.",
+      "controlReproductionFloorMs": "Both C1 and C2 must reproduce Leg 4->5 turn spike >= 80 ms."
+    },
+    "tightenedFalsifiableCriteria": {
+      "SUPPORTS_DIRECTIONAL_SHADOW_CONTRIBUTION": "C1 >= 80 ms AND C2 >= 80 ms (with straight drift <= 0.5 ms and consistent thermal/route/streaming/stability) AND T < 50 ms AND T drops by >= 50% relative to BOTH C1 and C2 (conservative conjunctive rule).",
+      "WEAKENS_INSUFFICIENT_TO_ELIMINATE": "C1 >= 80 ms AND C2 >= 80 ms (valid controls) AND T >= 80 ms -> demonstrates only that disabling WorldSun.shadow_enabled is insufficient to eliminate the spike; does NOT completely falsify partial CSM contribution.",
+      "INCONCLUSIVE_NO_REROLL": "Either C1 or C2 < 80 ms, OR thermal/route/streaming/stability differs across segments, OR straight drift > 0.5 ms, OR 50 ms <= T < 80 ms, OR drop < 50% vs either control -> strictly INCONCLUSIVE; zero extra rerolls to chase a cleaner outcome."
+    }
+  },
+  "xcodeCostAndDiskReview": {
+    "devEstimateStatus": "ROUGH_UNVERIFIED_ESTIMATE (no Xcode download, version check, or installation performed).",
+    "overstatementCorrected": "Do NOT claim Xcode/xctrace is the sole possible tool or guaranteed to produce exact per-pass ms without verifying Godot 4.7.2 Metal command-encoder labels.",
+    "diskReadingsReconciled": {
+      "devD0AndReportGiB": 36,
+      "devResumeAndReviewJsonGiB": 35,
+      "qaOfflineReadOnlyDfGiB": 37.64,
+      "explanation": "Point-in-time macOS APFS free-space readings across different timestamps.",
+      "wsl05Guardrails": "Retain warning < 30 GiB and pause-expansion < 15 GiB; zero Xcode install and zero user disk cleanup in this round."
+    }
+  },
+  "freezeAndScopeExceptionRiskAssessment": {
+    "ifDiagCand01DeferredOrFrozen": "Keep RENDER-TURN-SPIKE-01 P1 OPEN, POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE=NOT_RUN_INHERITED_FAIL, TURN_SPIKE_SUBGATE=FAIL, and overall ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE = HOLD.",
+    "scopeExceptionRisks": [
+      "Any Cat or Ocean visual quality slice (e.g., CAT-GAIT-01, G30-GTM-COMMERCIAL-CAT-LICENSE assessment, REEF-OPTICS/OP-14) requires explicit Lance approval as a bounded scope exception and must NEVER auto-advance.",
+      "A scoped exception does NOT clear overall HOLD, does NOT resolve surface performance FAIL or RENDER-TURN-SPIKE-01 / RENDER-JITTER-01, and cannot unblock commercial release while G30-GTM-COMMERCIAL-CAT-LICENSE P0 remains OPEN."
+    ]
+  }
+}

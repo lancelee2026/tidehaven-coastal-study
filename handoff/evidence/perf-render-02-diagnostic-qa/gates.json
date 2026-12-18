@@ -1,0 +1,80 @@
+{
+  "stage": "TE-PERF-RENDER-02-DIAGNOSTIC-QA",
+  "date": "2026-12-18",
+  "role": "independent_offline_evidence_qa_second_snapshot",
+  "sessionAndModelDisclosure": {
+    "model": "Antigravity Gemini 4 Neon (High)",
+    "contextIsolation": "Clean independent session with zero prior dev/diagnostic context; no Astra High or extra high-reasoning subagents.",
+    "sameModelFamilyLimitationDisclosed": "Same model family as the D0/D1/D2 diagnostic session (Codex Medium not available in this session); mitigated by 100% deterministic Python recomputation directly from raw gzip archives, source files, and git trees."
+  },
+  "anchors": {
+    "productionTree": "HS09-TE-G20",
+    "branch": "te-g31/home-life",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "localDiagHandoffHead": "74f0d8c7a04f9ddef13f44f91edce8ddee2a8842",
+    "priorLocalQaHead": "e387faf933c6308f5005c4c98d314c4181a7d30b",
+    "firstPublicDiagSnapshot": "66ad4d01fb26373ba02fee7cb8a2b92d79a666d5",
+    "priorPublicParentSnapshot": "fa192d6b189115425778b6a3b62bff6f0d018a4e",
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "localFullGodotBlobs": 474,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "publicFilteredGodotBlobs": 467
+  },
+  "offlineQaVerdicts": {
+    "SOURCE_PROTECTION_QA": "PASS_SCOPED",
+    "FRAME_RECOMPUTE_QA": "PASS_SCOPED",
+    "CLOCK_ALIGNMENT_QA": "PARTIAL",
+    "PROBE_SEMANTICS_QA": "PARTIAL",
+    "STACK_EVIDENCE_QA": "PARTIAL",
+    "CSM_PROPOSAL_REVIEW": "PARTIAL",
+    "DIAGNOSTIC_INDEPENDENT_QA_STATUS": "PARTIAL"
+  },
+  "diagnosticFindingsSeparatedFromDelivery": {
+    "DIAGNOSTIC_EXECUTION_INHERITED": "PASS_SCOPED",
+    "TURN_REPRODUCTION": "OBSERVED (confirmed from raw b58ff448 D1 frames; offline QA is NOT a new live reproduction)",
+    "CPU_STACK_EVIDENCE": "SCOPED (with QA-C thread/worker/SpaceBudget/scope errata)",
+    "GPU_CHANNEL_TIMING": "UNKNOWN",
+    "ROOT_CAUSE_STATUS": "SUSPECTED (candidate only; CONFIRMED strictly prohibited)"
+  },
+  "rollbackClosurePreserved": {
+    "ROLLBACK_EXTERNAL_AUDIT_VERDICT": "APPROVED_SCOPED",
+    "lanceApproved": true,
+    "PERF-VIS-CULL-01": "CLOSED_VERIFIED_SCOPED",
+    "PERF-VIS-G21-01": "CLOSED_VERIFIED_SCOPED",
+    "PERF-GI-OCCLUSION-01": "CLOSED_VERIFIED_SCOPED",
+    "rollbackReopened": false
+  },
+  "authorizationLocks": {
+    "D0_D1_D2_DIAGNOSTIC_AUTHORIZATION_EXHAUSTED": true,
+    "FOLLOWUP_ABLATION_AUTHORIZED": false,
+    "PRODUCTION_CODE_CHANGE_AUTHORIZED": false,
+    "FORMAL_PERF_RERUN_AUTHORIZED": false,
+    "XCODE_INSTALL_AUTHORIZED": false,
+    "SCOPED_QUALITY_SLICE_AUTHORIZED": false
+  },
+  "overallAndInheritedGates": {
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "WORKSPACE_GATE": "PASS",
+    "POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE": "NOT_RUN_INHERITED_FAIL",
+    "HISTORICAL_PERF_RENDER_01_QA_STATUS": "FAIL",
+    "OA01_HISTORICAL_QA_STATUS": "FAIL",
+    "TURN_SPIKE_SUBGATE": "FAIL",
+    "LEGACY_SHORE_LOOP_GATE": "FAIL",
+    "R01_R02_SUBITEMS": "APPROVED_SCOPED",
+    "LONG_THERMAL_E01_10MIN_GATE": "NOT_RUN",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL"
+  },
+  "defectLedgerPreserved": {
+    "RENDER-TURN-SPIKE-01": "P1 OPEN (ROOT_CAUSE_STATUS=SUSPECTED, TURN_REPRODUCTION=OBSERVED on b58ff448)",
+    "RENDER-JITTER-01": "P0 OPEN / INTERMITTENT (strictly separated; never equated, downgraded, or closed)",
+    "ENG-12": "P1 OPEN (exit 7 Texture RID / 5 ObjectDB preserved)",
+    "OP-01..25": "HISTORICAL_STATUS_PRESERVED",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0 COMMERCIAL_RELEASE_BLOCKER OPEN"
+  },
+  "realSaves19PathsVerifiedUnchanged": true,
+  "realSaves19PathsCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+}
