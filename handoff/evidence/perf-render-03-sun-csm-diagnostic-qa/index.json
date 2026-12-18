@@ -1,0 +1,47 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC-QA",
+  "date": "2026-12-18",
+  "role": "independent_offline_evidence_qa",
+  "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+  "localDevHandoffHead": "127fa327a3eeba5e7596d5c54a3a8508f18fe772",
+  "firstPublicDevSnapshot": "20450936cdab9b96fc8eaa85a2554a2b66820765",
+  "priorPublicParentSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+  "preregisteredProtocolSha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a",
+  "incrementalEvidenceTotalBytes": 49757,
+  "incrementalEvidenceTotalMiB": 0.0475,
+  "within1MiBTarget": true,
+  "within5MiBHardCap": true,
+  "rawHistoricalGzipDuplicated": false,
+  "publicFiles": [
+    {
+      "file": "gates.json",
+      "bytes": 4245,
+      "sha256": "5b733a6e02338a7c66e7333acbfc6a45f607b0835838e9cc17d0172f177830cd"
+    },
+    {
+      "file": "protocol-and-protection-audit.json",
+      "bytes": 8917,
+      "sha256": "caf65e525dc1dfd984332e4a5b4212f4cdeeedee8f28ab2e665eac09e5c2032f"
+    },
+    {
+      "file": "raw-aba-recompute.json",
+      "bytes": 24879,
+      "sha256": "e7394b6dd81732f67b28e17818352532732429014b54f33f15e9ae911af08e3b"
+    },
+    {
+      "file": "report.md",
+      "bytes": 11716,
+      "sha256": "7ed8fb96e3f23a7c0a26b7aec17187dffd124d1c38a62031f1fd9d5838ab2c8b"
+    }
+  ],
+  "privacyAndLicenseFilterBoundary": {
+    "excludedFromPublic": [
+      "Absolute user home paths or local OS usernames",
+      "Real 19-path save contents, individual paths, and per-file SHA-256 hashes",
+      "Isolated slot.json contents, credentials, private/restricted assets, trial cat media (0 media captured)",
+      "Duplicated historical large raw gzip archives (referenced in place under handoff/evidence/perf-render-03-sun-csm-diagnostic/raw/)"
+    ],
+    "offlineExecutionVerified": true
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC-QA",
+  "date": "2026-12-18",
+  "role": "independent_offline_evidence_qa_second_snapshot",
+  "sessionAndModelDisclosure": {
+    "model": "Antigravity Gemini 4 Neon (Medium)",
+    "contextBoundary": "Same conversation thread as prior TE-PERF-RENDER-02-DIAGNOSTIC offline QA; zero dev execution context from TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC; no Astra High or extra high-reasoning subagents.",
+    "sameModelFamilyLimitationDisclosed": "Same model family as dev session (Codex Medium not available); mitigated by 100% deterministic independent Python recomputation directly from raw gzip, source files, and git trees."
+  },
+  "anchors": {
+    "productionTree": "HS09-TE-G20",
+    "branch": "te-g31/home-life",
+    "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+    "localDevHandoffHead": "127fa327a3eeba5e7596d5c54a3a8508f18fe772",
+    "firstPublicDevSnapshot": "20450936cdab9b96fc8eaa85a2554a2b66820765",
+    "priorPublicParentSnapshot": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+    "preregisteredProtocolSha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a",
+    "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+    "localFullGodotBlobs": 474,
+    "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+    "publicFilteredGodotBlobs": 467
+  },
+  "offlineQaVerdicts": {
+    "SUN_SHADOW_DIAGNOSTIC_EXECUTION_QA": "PASS_SCOPED",
+    "RAW_ABA_RECOMPUTE_QA": "PASS_SCOPED",
+    "ABA_PROTOCOL_VALIDITY_QA": "PARTIAL",
+    "ABA_CONTROL_REPRODUCTION_QA": "PARTIAL",
+    "TOGGLE_INTEGRITY_QA": "PASS_SCOPED",
+    "SHADOW_RESTORATION_QA": "PASS_SCOPED",
+    "PROTECTION_QA": "PASS_SCOPED",
+    "ATTRIBUTION_BOUNDARY_QA": "PASS_SCOPED",
+    "DIRECTIONAL_SHADOW_HYPOTHESIS": "INCONCLUSIVE",
+    "DIAGNOSTIC_INDEPENDENT_QA_STATUS": "PARTIAL"
+  },
+  "diagnosticChannelAndRootCauseLocks": {
+    "TURN_REPRODUCTION_INHERITED": "OBSERVED (offline QA does NOT constitute a new live reproduction)",
+    "E1_C1_PRIMARY_MAX_MS": 126.229,
+    "E1_T_SHADOW_OFF_PRIMARY_MAX_MS": 123.048,
+    "E1_C2_PRIMARY_MAX_MS": 57.407,
+    "GPU_CHANNEL_TIMING": "UNKNOWN",
+    "ROOT_CAUSE_STATUS": "SUSPECTED"
+  },
+  "recommendationsNotSelfApproved": {
+    "TE_PERF_RENDER_03_CLOSURE": "APPROVED_PARTIAL_RECOMMENDED",
+    "CONCENTRATED_PERF_GOVERNANCE": "FROZEN_PENDING_LANCE_APPROVAL"
+  },
+  "priorClosuresPreservedNotReopened": {
+    "TE_PERF_RENDER_02_DIAGNOSTIC": "APPROVED_PARTIAL (D0/D1/D2 EXHAUSTED; no DIAGNOSTIC-R01)",
+    "TE_PERF_RENDER_01_ROLLBACK": "APPROVED_SCOPED (PERF-VIS-CULL-01 / PERF-VIS-G21-01 / PERF-GI-OCCLUSION-01 CLOSED_VERIFIED_SCOPED; no ROLLBACK-R01)",
+    "R01_R02_SUBITEMS": "APPROVED_SCOPED"
+  },
+  "authorizationLocks": {
+    "DIAG_CAND_01_AUTHORIZATION": "EXHAUSTED",
+    "PERF_RENDER_04_AUTHORIZED": false,
+    "R01_OR_REROLL_AUTHORIZED": false,
+    "XCODE_INSTALL_AUTHORIZED": false,
+    "PRODUCTION_CODE_CHANGE_AUTHORIZED": false,
+    "CAT_OR_OCEAN_SCOPE_EXCEPTION_AUTHORIZED": false
+  },
+  "overallAndInheritedGates": {
+    "ENGINEERING_GATE": "HOLD",
+    "PRODUCT_GATE": "HOLD",
+    "PRODUCTION_GATE": "HOLD",
+    "LANCE_ART_SIGNOFF": "NOT_RUN",
+    "WORKSPACE_GATE": "PASS",
+    "POST_ROLLBACK_FORMAL_SURFACE_PERFORMANCE_GATE": "NOT_RUN_INHERITED_FAIL",
+    "HISTORICAL_PERF_RENDER_01_QA_STATUS": "FAIL",
+    "OA01_HISTORICAL_QA_STATUS": "FAIL",
+    "TURN_SPIKE_SUBGATE": "FAIL",
+    "LEGACY_SHORE_LOOP_GATE": "FAIL",
+    "LONG_THERMAL_E01_10MIN_GATE": "NOT_RUN",
+    "RESOURCE_RESIDENCE_GATE": "PARTIAL"
+  },
+  "defectLedgerPreserved": {
+    "RENDER-TURN-SPIKE-01": "P1 OPEN (ROOT_CAUSE_STATUS=SUSPECTED; T=123.048 ms direct counterexample; formal A/B/A INCONCLUSIVE)",
+    "RENDER-JITTER-01": "P0 OPEN / INTERMITTENT (strictly separated; never equated, downgraded, or closed)",
+    "ENG-12": "P1 OPEN (exit 7 Texture RID / 5 ObjectDB preserved)",
+    "OP-01..25": "HISTORICAL_STATUS_PRESERVED",
+    "G30-GTM-COMMERCIAL-CAT-LICENSE": "P0 COMMERCIAL_RELEASE_BLOCKER OPEN"
+  },
+  "realSaves19PathsVerifiedUnchanged": true,
+  "realSaves19PathsCanonicalSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412"
+}

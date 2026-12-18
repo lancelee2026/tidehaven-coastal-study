@@ -38,3 +38,19 @@
 - **证据与工具（总公开证据 `0.2515 MiB <= 1 MiB`，完整本地原件保全于 gitignored `.cache/perf-render-03-sun-csm-diagnostic-local-raw/`）**：[预注册协议](evidence/perf-render-03-sun-csm-diagnostic/preregistered-protocol.json) · [A/B/A 分析](evidence/perf-render-03-sun-csm-diagnostic/aba-analysis.json) · [门禁](evidence/perf-render-03-sun-csm-diagnostic/gates.json) · [报告](evidence/perf-render-03-sun-csm-diagnostic/report.md) · [总索引](evidence/perf-render-03-sun-csm-diagnostic/index.json) · [三段原始帧压缩包](evidence/perf-render-03-sun-csm-diagnostic/raw/e1_sun_csm_aba.json.gz) · 工具 `tools/godot/perf_render_03_sun_csm_diagnostic/{sun_csm_aba.gd,run_aba.sh,build_evidence.py}`。
 - **复现命令**：`bash tools/godot/perf_render_03_sun_csm_diagnostic/run_aba.sh`
 - **停机**：完成第一次许可过滤公开快照及匿名核验后**立即停机**，等待研发总控实际 GitHub 外审。
+
+---
+
+## 4. 独立离线证据 QA 复核、勘误与收口建议（2026-12-18 · 零运行 / 零生产改动）
+
+- **研发总控第一次 GitHub 外审裁决**：`ACCEPTED_PARTIAL / READY_FOR_OFFLINE_QA`。
+- **独立会话与离线预算**：Antigravity Gemini 4 Neon (Medium)（与前序 `TE-PERF-RENDER-02-DIAGNOSTIC` 离线 QA 同线程，零本轮开发执行上下文；无 Astra High 或额外高推理子 Agent；已披露同模型家族边界，通过独立 Python 脚本直接从原始 gzip/源码/Git 树确定性复算对冲）。`0` Godot（含 headless）、`0` sample/xctrace、`0` 正式性能/热测/消融、`0` Xcode、`0` 生产与历史工具/证据改动、`0` 新 worktree、`0` 遗留进程。
+- **固定锚点与双口径核验**：本地开发交接 HEAD `127fa327a3eeba5e7596d5c54a3a8508f18fe772` · 公开开发快照 `20450936cdab9b96fc8eaa85a2554a2b66820765` · 锁定生产源码 `b58ff448c307ac7fa614f312c768b80d82def9f4`（本地 `godot/` 474 Blob / `dd938212...`；公开过滤 `godot/` 467 Blob / `096cef77...`）· 预注册协议 SHA-256 `583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a` · 19 路径真实档只读聚合 SHA-256 不变（`1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412`，1 存在 / 18 缺席）。
+- **独立 QA 分项裁决**：`SUN_SHADOW_DIAGNOSTIC_EXECUTION_QA=PASS_SCOPED` · `RAW_ABA_RECOMPUTE_QA=PASS_SCOPED` · `ABA_PROTOCOL_VALIDITY_QA=PARTIAL` · `ABA_CONTROL_REPRODUCTION_QA=PARTIAL` · `TOGGLE_INTEGRITY_QA=PASS_SCOPED` · `SHADOW_RESTORATION_QA=PASS_SCOPED` · `PROTECTION_QA=PASS_SCOPED` · `ATTRIBUTION_BOUNDARY_QA=PASS_SCOPED` · **`DIRECTIONAL_SHADOW_HYPOTHESIS=INCONCLUSIVE`** · **`DIAGNOSTIC_INDEPENDENT_QA_STATUS=PARTIAL`** · `ROOT_CAUSE_STATUS=SUSPECTED` · `GPU_CHANNEL_TIMING=UNKNOWN`（离线 QA 不构成新实机复现）。
+- **关键勘误与边界补充（不修改历史原件）**：
+  1. **计时偏差勘误（`49.834745 s` vs 计划 `49.5 s`，`+0.334745 s`）**：独立复算全 `2,638` 个完整帧间隔（`C1=871/16.739404 s`、`T=900/16.583956 s`、`C2=867/16.511385 s`）确认三段主峰 `126.229 / 123.048 / 57.407 ms`、Leg 4 直行 `27/30/28` 与漂移 `0.402 ms`；定位 `+0.334745 s` 源自继承 `runner.gd:243-250` `_window()` 的 `await _pause(0.23)` 离散轮询，不能称严格未超 `49.5 s`（不重跑、不截断、不追认扩预算）。
+  2. **协议时间证明、流式与波相边界**：`preregistered-protocol.json` SHA 吻合且 `mtime` 早于首条宿主样本 `35.482 s`，但因 `run_aba.sh` 未归档 stdout 且单提交合入，无法单独构成密码学时间预注册证明；`C1` 11 块分块挂载（`295→306`）违反全窗预注册约束不可豁免；波相未重置，`feet.y` 差 `0.021 m` 仅为高度代理；协议 `WEAKENS` 与 `INCONCLUSIVE` 的字面重叠须按优先级解读，本次因两项独立失败唯一判 `INCONCLUSIVE`。
+  3. **恢复断言与硬编码字段勘误**：`sun_csm_aba.gd:469` 的 `restoredExactly` 仅核对 `present` 与 `shadowEnabled`；独立 QA 已确认 `originalWorldSun == finalWorldSun` 全 11 项已采字段相等，但未采属性不在证明范围。另记 `build_evidence.py` 直接赋值的 `protectionGodotAnd19RealSavesPass=True` 及 `totalProcessWallDurationSec=105`（实际 `host.json` 覆盖 `0.040..100.151 s`, `21/21`）均已改由原始证据与 Git 树独立核验。
+  4. **反例边界与收口/冻结建议（仅建议，不自批）**：`T=123.048 ms`（关阴影、零挂卸、`dc`/`tris` 砍半）构成直接工程反例但不能证 CSM 零贡献或锁定他因；建议本阶段以 `APPROVED_PARTIAL` 收口、公共性能集中治理 `FROZEN_PENDING_LANCE_APPROVAL`（不启 `PERF-RENDER-04` / `R01` / Xcode / 生产修复 / 猫海切片；维持全部历史 FAIL/债与整体 `HOLD`）。
+- **独立 QA 证据与工具（新增 `0.0475 MiB <= 1 MiB`，不复制旧 gzip）**：[独立 QA 报告](evidence/perf-render-03-sun-csm-diagnostic-qa/report.md) · [独立门禁](evidence/perf-render-03-sun-csm-diagnostic-qa/gates.json) · [QA-A 原始复算](evidence/perf-render-03-sun-csm-diagnostic-qa/raw-aba-recompute.json) · [QA-0/B/C 协议与恢复审计](evidence/perf-render-03-sun-csm-diagnostic-qa/protocol-and-protection-audit.json) · [独立索引](evidence/perf-render-03-sun-csm-diagnostic-qa/index.json) · 工具 `tools/godot/perf_render_03_sun_csm_diagnostic_qa/offline_qa_audit.py`。
+- **停机**：完成第二次许可过滤快照发布与匿名核验后立即停机，等待研发总控实际最终外审及 Lance 审批。

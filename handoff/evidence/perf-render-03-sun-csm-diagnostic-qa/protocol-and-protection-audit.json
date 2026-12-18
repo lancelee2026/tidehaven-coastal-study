@@ -1,0 +1,169 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC-QA",
+  "section": "QA_0_QA_B_QA_C_PROTOCOL_PROTECTION_RESTORATION_AND_CLOSURE",
+  "date": "2026-12-18",
+  "qa0ProtectionAndProtocol": {
+    "anchors": {
+      "productionTree": "HS09-TE-G20",
+      "branch": "te-g31/home-life",
+      "localDevHeadAnchor": "127fa327a3eeba5e7596d5c54a3a8508f18fe772",
+      "localHeadVerified": true,
+      "publicDevSnapshotAnchor": "20450936cdab9b96fc8eaa85a2554a2b66820765",
+      "publicParentSnapshotAnchor": "0f252b96a41954f37fffd729ff4f44548ed50db6",
+      "publicHeadVerified": true,
+      "lockedProductionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+      "r02EquivalentRefSha": "1f0ebac9226e87ed2738f9582195a9c8bff5e37c",
+      "productionRemotesCount": 0,
+      "registeredWorktreesCount": 3
+    },
+    "dualScopeGodotTrees": {
+      "localFullGodotTreeSha": "dd938212d912b6078f36865830dc282142431ffd",
+      "localFullGodotMatchesLockedAndR02": true,
+      "localFullGodotBlobs": 474,
+      "godotDiffVsLockedRc": 0,
+      "godotDiffVsR02Rc": 0,
+      "publicFilteredGodotTreeSha": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+      "publicFilteredGodotMatchesExpected": true,
+      "publicFilteredGodotBlobs": 467
+    },
+    "historicalToolsAndEvidenceIntegrity": {
+      "historicalDiffRc": 0,
+      "devPublicIndexFilesVerified": true,
+      "devPublicMismatches": [],
+      "localRawArchiveFilesVerified": "6/6",
+      "localRawArchiveMismatches": []
+    },
+    "preregisteredProtocolAudit": {
+      "actualSha256": "583aca26021f1c446f0c7509213abb5979ee70e8bc921c39ffb30d6ad880b78a",
+      "matchesExpectedAnchor": true,
+      "matchesRawBundleField": true,
+      "localFileMtimeUnix": 1797583004.364,
+      "firstHostSampleUnix": 1797583039.846,
+      "firstHostMinusProtoMtimeSec": 35.482,
+      "temporalProofLimitation": "SHA-256 matches expected anchor and local mtime precedes first host sample by 35.482 s. HOWEVER, SHA-256 equality alone cannot cryptographically prove temporal pre-registration: run_aba.sh printed PREREGISTERED_PROTOCOL_SHA256 to stdout without archiving a pre-launch log file in .cache/perf-render-03-sun-csm-diagnostic-local-raw/, and preregistered-protocol.json was committed together with E1/E2 in a single commit (127fa327) rather than a separate pre-E1 commit. Disclosed honestly without fabricating temporal proof."
+    },
+    "e1SupervisionAndBudgetAudit": {
+      "supervisor": {
+        "gamePid": 99768,
+        "gameBirth": "Fri Dec 18 16:37:19 2026",
+        "gameExit": 0,
+        "loggerPid": 99770,
+        "loggerExit": 0,
+        "stop": null
+      },
+      "exitCodesZeroAndNoStop": true,
+      "hostSamplesCount": 21,
+      "hostPidMatchesSupervisor": true,
+      "hostAllNominalAcFullNoThermWarn": true,
+      "hostThermalAbortTriggered": null,
+      "hostTelemetrySpanSec": 100.111,
+      "hostLastSampleTSec": 100.151,
+      "devHardcodedTotalProcessWallSec": 105,
+      "processWallDurationSourceNote": "build_evidence.py:416 hardcoded totalProcessWallDurationSec=105; neither supervisor.json nor host.json stores exact process exit wall time. host.json covers tSec=0.040..100.151 s (21 samples at ~5 s intervals, clean loggerExit=0), confirming total wall time was ~100.2-105.2 s (well under 180 s timeout).",
+      "profilerOrSampleUsed": false,
+      "technicalRetriesObservedInLocalCache": 0,
+      "manifestErrors": []
+    },
+    "realSaves19PathsReadOnlyCheck": {
+      "canonicalAggregateSha256": "1cef82838bff2677de5e894a179a5a27f19f8b21b20f84f4541b0871e4a45412",
+      "matchesExpected": true,
+      "matchesRawBeforeAfter": true,
+      "presentCount": 1,
+      "absentCount": 18,
+      "totalPaths": 19,
+      "disclosure": "Read-only aggregate canonical SHA-256 verified without reading save contents or exposing individual paths/hashes."
+    },
+    "hostSafetyAndOfflineQaBudget": {
+      "macAvailGiB": 36.54,
+      "strayTargetProcessesCount": 0,
+      "offlineQaBudget": {
+        "godotLaunches": 0,
+        "sampleOrXctraceRuns": 0,
+        "formalPerfRuns": 0,
+        "thermalRuns": 0,
+        "ablationRuns": 0,
+        "productionEdits": 0,
+        "historicalEdits": 0,
+        "newWorktrees": 0,
+        "xcodeInstalls": 0
+      }
+    }
+  },
+  "qaBSingleVariableAndRestorationAudit": {
+    "capturedWorldSunFields11": [
+      "directionalShadowMaxDistance",
+      "directionalShadowMode",
+      "forwardDir",
+      "instanceId",
+      "lightAngularDistance",
+      "lightColor",
+      "lightEnergy",
+      "name",
+      "path",
+      "present",
+      "shadowEnabled"
+    ],
+    "originalEqualsFinalAcrossAll11CapturedFields": true,
+    "allNonShadowCapturedFieldsInvariantAcrossAllSegmentSnapshots": true,
+    "perSegmentSnapshotAudit": {
+      "C1": {
+        "nonShadowDiffsAcross4Snapshots": {},
+        "preWindowReadinessAllTrue": true
+      },
+      "T": {
+        "nonShadowDiffsAcross4Snapshots": {},
+        "preWindowReadinessAllTrue": true
+      },
+      "C2": {
+        "nonShadowDiffsAcross4Snapshots": {},
+        "preWindowReadinessAllTrue": true
+      }
+    },
+    "restorationAssertionSemanticsErratum": {
+      "location": "tools/godot/perf_render_03_sun_csm_diagnostic/sun_csm_aba.gd:469",
+      "inEngineCode": "_sun_restored_checked = bool(after.get('present', false)) and bool(after.get('shadowEnabled', false)) == bool(_sun_orig.get('shadowEnabled', true))",
+      "finding": "The in-engine restoredExactly boolean ONLY verifies node presence and shadowEnabled, NOT full-property restoration. Independent QA verified originalWorldSun == finalWorldSun across all 11 captured fields (matching build_evidence.py:358). Unrecorded DirectionalLight3D properties (e.g., shadow_bias, shadow_normal_bias, shadow_blur, light_indirect_energy, position) were not snapshotted and are NOT claimed proven; similarly, per-frame sunShadowEnabled boolean does NOT prove all unrecorded properties were invariant on every frame."
+    },
+    "devBuildScriptDirectAssignedFieldsErratum": {
+      "location": "tools/godot/perf_render_03_sun_csm_diagnostic/build_evidence.py:376,411-419",
+      "finding": "protectionGodotAnd19RealSavesPass=True (line 376) and budgetAccounting fields (including totalProcessWallDurationSec=105, validSupervisedGodotProcesses=1, technicalPreStartRetriesUsed=0, profilersOrSampleOrXctrace=0, strayBackgroundProcessesAfterExit=0) are written as direct literals in aba-analysis.json. Independent QA verified protection directly from git trees & read-only 19-path saves and verified host telemetry span (100.151 s, 21/21 nominal+AC_FULL) directly from raw gzip."
+    },
+    "setWeatherAndDefaultStackVerified": {
+      "setWeatherNotCalledDuringT": "Confirmed by static audit of sun_csm_aba.gd:322-326 (only checked/called before toggle) and 900/900 T frames sunShadowEnabled==false.",
+      "manifestDefaultStackVerified": {
+        "currentWorld": "town",
+        "productionSourceSha": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+        "outputResolution": [
+          1920,
+          1080
+        ],
+        "internalRenderResolution": [
+          1478,
+          832
+        ],
+        "vsync": 1,
+        "cap": 60,
+        "shaderResourcePath": "res://shaders/coastal_ocean_oa01.gdshader",
+        "sdfgiEnabled": true,
+        "sdfgiUseOcclusion": true,
+        "oaWeight": 1.0,
+        "removedRollbackCandidateSymbolsAbsent": {
+          "libraryDemotedArrayAbsent": true,
+          "worldsOffshoreCullPropAbsent": true,
+          "worldsPerfGiPropAbsent": true,
+          "worldsPerfVisPropAbsent": true
+        }
+      }
+    }
+  },
+  "qaCClosureAndFreezeRecommendation": {
+    "recommendedStageClosure": "APPROVED_PARTIAL_RECOMMENDED (recommendation only; awaiting R&D General Control final external audit & Lance approval)",
+    "recommendedPerfGovernance": "FROZEN_PENDING_LANCE_APPROVAL (recommendation only; QA does NOT self-approve freeze or start any new slice)",
+    "stopLossRationale": "DIAG-CAND-01 authorization is exhausted (0 rerolls). Even though strict A/B/A is INCONCLUSIVE, T=123.048 ms with WorldSun.shadow_enabled=false and 0 chunk mounts provides a direct counterexample that simply disabling/trimming directional shadows will not eliminate the >100 ms Leg 4->5 turn spike. Further root-cause isolation requires either installing full Xcode (~37 GiB free disk risks breaching WSL-05 30 GiB warning / 15 GiB pause line) or invasive asset/render-pipeline refactoring — disproportionate to current Cat/Ocean quality priorities.",
+    "strictGovernanceBoundaries": [
+      "Do NOT start PERF-RENDER-04, R01, Xcode install, or any new ablation/production fix.",
+      "Do NOT auto-approve freeze or auto-start Cat/Ocean quality slices; any bounded scope exception requires explicit Lance approval.",
+      "Freezing concentrated perf remediation does NOT lift ENGINEERING_GATE / PRODUCT_GATE / PRODUCTION_GATE = HOLD and does NOT imply product release readiness."
+    ]
+  }
+}

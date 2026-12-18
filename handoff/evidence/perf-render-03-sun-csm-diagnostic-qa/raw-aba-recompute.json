@@ -1,0 +1,861 @@
+{
+  "stage": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC-QA",
+  "section": "QA_A_INDEPENDENT_RAW_ABA_RECOMPUTATION",
+  "date": "2026-12-18",
+  "rawSource": "handoff/evidence/perf-render-03-sun-csm-diagnostic/raw/e1_sun_csm_aba.json.gz",
+  "totalCompleteIntervals": 2638,
+  "totalExactDurationSec": 49.834745,
+  "plannedTotalTimedSec": 49.5,
+  "timingBudgetOverrunErratum": {
+    "totalOverrunSec": 0.334745,
+    "perSegmentOverrunSec": {
+      "C1": 0.239404,
+      "T": 0.083956,
+      "C2": 0.011385
+    },
+    "rootCauseInCode": "Inherited tools/godot/perf_thermal_01/runner.gd:243-250 _window() polls Time.get_ticks_msec() - _window_t0_ms < seconds * 1000 via discrete await _pause(0.23) quanta (~230 ms granularity), producing bounded <=0.24 s per-segment overshoot.",
+    "governanceRule": "Cannot claim timed windows stayed strictly <= 49.5 s; recorded as bounded polling-quantization erratum without rerunning, post-hoc truncating, tampering with originals, or retroactively expanding budget."
+  },
+  "segments": {
+    "C1": {
+      "targetShadowEnabled": true,
+      "writePerformed": false,
+      "continuityAudit": {
+        "intervalIdxContiguous": true,
+        "maxAbsTicksDeltaMinusWallMs": 0.0,
+        "maxInterIntervalGapUs": 0,
+        "gapFromFirstIncompleteUs": 0,
+        "windowEndSpanSec": 16.767192,
+        "tailGapWindowEndMinusLastFrameMs": 14.08,
+        "overrunVsPlanned16_5Sec": 0.239404,
+        "inheritedS2aWindowBuffer": {
+          "n": 871,
+          "secs": 16.739442,
+          "fps": 52.033,
+          "maxMs": 126.285
+        }
+      },
+      "firstIncompleteFrameExcluded": {
+        "excludedFromCompleteIntervals": true,
+        "feet": [
+          19.5,
+          -0.425,
+          6.2
+        ],
+        "sunShadowEnabled": true,
+        "ticksUsec": 33519524,
+        "windowMsSinceT0": 13.708,
+        "yaw": 106.81
+      },
+      "transitionPeriodExcluded": {
+        "frameCount": 281,
+        "maxWallMs": 19.469,
+        "gt50MsCount": 0,
+        "allShadowMatchedTarget": true
+      },
+      "completeIntervalStatsDiagnosticOnly": {
+        "n": 871,
+        "exactDurationSec": 16.739404,
+        "fpsFromExactDuration": 52.033,
+        "meanMs": 19.219,
+        "trueStatisticalMedianMs": 18.755,
+        "p95FloorMs": 24.946,
+        "p95NearestRankMs": 24.947,
+        "p99NearestRankMs": 26.621,
+        "minMs": 14.584,
+        "maxMs": 126.229,
+        "gt33_333Ms": 3,
+        "gt50Ms": 1,
+        "gt100Ms": 1
+      },
+      "primaryEventWindow": {
+        "tTurnMs": 11211.0,
+        "windowRangeMs": [
+          11211.0,
+          12011.0
+        ],
+        "frameCount": 36,
+        "primaryMaxWallMs": 126.229,
+        "peakFrame": {
+          "aboveFar": false,
+          "act": 306,
+          "dc": 2171,
+          "dyaw": -10.08,
+          "endTicksUsec": 44964650,
+          "endWindowMs": 11458.834,
+          "farTownCull": false,
+          "feet": [
+            19.009,
+            -0.363,
+            7.19
+          ],
+          "fft": 1812,
+          "focused": true,
+          "iMnt": 0,
+          "iRel": 0,
+          "inputW": true,
+          "intervalIdx": 605,
+          "leg": 5,
+          "loads": 306,
+          "menu": false,
+          "objs": 2679,
+          "outcropShadows": true,
+          "pend": 0,
+          "pitch": -4.94,
+          "rels": 0,
+          "renderCpuMs": 1.424,
+          "renderGpuMs": 0.0,
+          "segment": "C1",
+          "startTicksUsec": 44838421,
+          "startWindowMs": 11332.605,
+          "sunShadowEnabled": true,
+          "tris": 1996124,
+          "vis": 306,
+          "wallMs": 126.229,
+          "waterMode": 1,
+          "yaw": -135.4
+        },
+        "poseAndHeadingCoverage": {
+          "coversFeetXLeq20_5": true,
+          "startYawInMinus115ToMinus95": true,
+          "sweepsPastMinus135": true,
+          "reachesYawLeqMinus150": true,
+          "allPassed": true
+        },
+        "boundaryCrossingIntervalIndices": {
+          "crossesStart": [
+            598
+          ],
+          "crossesEnd": [
+            634
+          ]
+        },
+        "preContext_minus250To0Ms": {
+          "n": 12,
+          "maxWallMs": 25.044
+        },
+        "postContext_800To1050Ms": {
+          "n": 14,
+          "maxWallMs": 24.394
+        },
+        "targetPoseYawSlice_xLeq20_5_yawMinus105ToMinus155": {
+          "n": 22,
+          "maxWallMs": 126.229,
+          "meanWallMs": 25.314
+        },
+        "peakNeighborsMinus2ToPlus2": [
+          {
+            "intervalIdx": 603,
+            "endWindowMs": 11313.189,
+            "wallMs": 19.396,
+            "sunShadowEnabled": true,
+            "yaw": -125.32,
+            "dyaw": -10.08,
+            "feet": [
+              19.422,
+              -0.37,
+              7.438
+            ],
+            "dc": 1740,
+            "tris": 1920915,
+            "renderCpuMs": 1.922,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 604,
+            "endWindowMs": 11332.605,
+            "wallMs": 19.416,
+            "sunShadowEnabled": true,
+            "yaw": -125.32,
+            "dyaw": 0.0,
+            "feet": [
+              19.327,
+              -0.369,
+              7.396
+            ],
+            "dc": 2171,
+            "tris": 1992246,
+            "renderCpuMs": 1.227,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 605,
+            "endWindowMs": 11458.834,
+            "wallMs": 126.229,
+            "sunShadowEnabled": true,
+            "yaw": -135.4,
+            "dyaw": -10.08,
+            "feet": [
+              19.009,
+              -0.363,
+              7.19
+            ],
+            "dc": 2171,
+            "tris": 1996124,
+            "renderCpuMs": 1.424,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 606,
+            "endWindowMs": 11477.175,
+            "wallMs": 18.341,
+            "sunShadowEnabled": true,
+            "yaw": -135.4,
+            "dyaw": 0.0,
+            "feet": [
+              18.922,
+              -0.361,
+              7.12
+            ],
+            "dc": 2199,
+            "tris": 2004894,
+            "renderCpuMs": 1.427,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 607,
+            "endWindowMs": 11509.129,
+            "wallMs": 31.954,
+            "sunShadowEnabled": true,
+            "yaw": -145.49,
+            "dyaw": -10.08,
+            "feet": [
+              18.838,
+              -0.36,
+              7.044
+            ],
+            "dc": 2196,
+            "tris": 2003562,
+            "renderCpuMs": 2.308,
+            "renderGpuMs": 0.0
+          }
+        ]
+      },
+      "leg4StraightSegment": {
+        "n": 27,
+        "meanWallMsExact": 19.589852,
+        "meanWallMs3dp": 19.59,
+        "dcMean": 1594.9,
+        "loadsRange": [
+          306,
+          306
+        ],
+        "relsRange": [
+          0,
+          0
+        ],
+        "zeroMountsOrReleasesWithinLeg4Straight": true
+      },
+      "streamingAndWaveAudit": {
+        "preActive": 295,
+        "postActive": 306,
+        "preTilesSha256": "ecfaf663ed572dbb966f5e4c086d816ca984e1652f2019ad49736cbfe87be5c7",
+        "postTilesSha256": "8ec9d482014ce86571db3aa39d34c771adfb20232ea75df7cbcb3d8aba067bcf",
+        "chunkMountsDuringWindow": 11,
+        "chunkReleasesDuringWindow": 0,
+        "chunkEventWindowMsRange": [
+          8945.909,
+          9126.288
+        ],
+        "chunkEventTiles": [
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            -3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            -4
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            -5
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            -6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            -7
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "interiorMountsDelta": 0,
+        "interiorReleasesDelta": 0,
+        "feetYMin": -0.518,
+        "feetYMax": -0.269,
+        "feetYMean": -0.407,
+        "oceanSurfaceClockRange": [
+          23.808,
+          40.556
+        ]
+      },
+      "perFrameIntegrity": {
+        "shadowMatchedCompleteCount": 871,
+        "shadowMatchedAllComplete": true,
+        "shadowMatchedFirstIncomplete": true,
+        "allFocusedNoMenuSurfaceSwim": true,
+        "gpuTimerNonZeroCount": 0
+      }
+    },
+    "T": {
+      "targetShadowEnabled": false,
+      "writePerformed": true,
+      "continuityAudit": {
+        "intervalIdxContiguous": true,
+        "maxAbsTicksDeltaMinusWallMs": 0.0,
+        "maxInterIntervalGapUs": 0,
+        "gapFromFirstIncompleteUs": 0,
+        "windowEndSpanSec": 16.605837,
+        "tailGapWindowEndMinusLastFrameMs": 10.368,
+        "overrunVsPlanned16_5Sec": 0.083956,
+        "inheritedS2aWindowBuffer": {
+          "n": 900,
+          "secs": 16.583999,
+          "fps": 54.269,
+          "maxMs": 123.052
+        }
+      },
+      "firstIncompleteFrameExcluded": {
+        "excludedFromCompleteIntervals": true,
+        "feet": [
+          19.555,
+          -0.433,
+          6.177
+        ],
+        "sunShadowEnabled": false,
+        "ticksUsec": 56808059,
+        "windowMsSinceT0": 11.513,
+        "yaw": 106.57
+      },
+      "transitionPeriodExcluded": {
+        "frameCount": 298,
+        "maxWallMs": 20.501,
+        "gt50MsCount": 0,
+        "allShadowMatchedTarget": true
+      },
+      "completeIntervalStatsDiagnosticOnly": {
+        "n": 900,
+        "exactDurationSec": 16.583956,
+        "fpsFromExactDuration": 54.269,
+        "meanMs": 18.427,
+        "trueStatisticalMedianMs": 17.73,
+        "p95FloorMs": 23.979,
+        "p95NearestRankMs": 23.979,
+        "p99NearestRankMs": 26.284,
+        "minMs": 13.87,
+        "maxMs": 123.048,
+        "gt33_333Ms": 3,
+        "gt50Ms": 1,
+        "gt100Ms": 1
+      },
+      "primaryEventWindow": {
+        "tTurnMs": 11133.0,
+        "windowRangeMs": [
+          11133.0,
+          11933.0
+        ],
+        "frameCount": 39,
+        "primaryMaxWallMs": 123.048,
+        "peakFrame": {
+          "aboveFar": false,
+          "act": 306,
+          "dc": 1075,
+          "dyaw": -10.08,
+          "endTicksUsec": 68166538,
+          "endWindowMs": 11369.992,
+          "farTownCull": false,
+          "feet": [
+            19.046,
+            -0.315,
+            7.21
+          ],
+          "fft": 3066,
+          "focused": true,
+          "iMnt": 0,
+          "iRel": 0,
+          "inputW": true,
+          "intervalIdx": 626,
+          "leg": 5,
+          "loads": 306,
+          "menu": false,
+          "objs": 1377,
+          "outcropShadows": true,
+          "pend": 0,
+          "pitch": -4.98,
+          "rels": 0,
+          "renderCpuMs": 1.886,
+          "renderGpuMs": 0.0,
+          "segment": "T",
+          "startTicksUsec": 68043490,
+          "startWindowMs": 11246.944,
+          "sunShadowEnabled": false,
+          "tris": 918631,
+          "vis": 306,
+          "wallMs": 123.048,
+          "waterMode": 1,
+          "yaw": -134.82
+        },
+        "poseAndHeadingCoverage": {
+          "coversFeetXLeq20_5": true,
+          "startYawInMinus115ToMinus95": true,
+          "sweepsPastMinus135": true,
+          "reachesYawLeqMinus150": true,
+          "allPassed": true
+        },
+        "boundaryCrossingIntervalIndices": {
+          "crossesStart": [
+            619
+          ],
+          "crossesEnd": [
+            658
+          ]
+        },
+        "preContext_minus250To0Ms": {
+          "n": 14,
+          "maxWallMs": 23.464
+        },
+        "postContext_800To1050Ms": {
+          "n": 14,
+          "maxWallMs": 24.412
+        },
+        "targetPoseYawSlice_xLeq20_5_yawMinus105ToMinus155": {
+          "n": 11,
+          "maxWallMs": 123.048,
+          "meanWallMs": 29.288
+        },
+        "peakNeighborsMinus2ToPlus2": [
+          {
+            "intervalIdx": 624,
+            "endWindowMs": 11227.777,
+            "wallMs": 19.704,
+            "sunShadowEnabled": false,
+            "yaw": -124.73,
+            "dyaw": -10.08,
+            "feet": [
+              19.43,
+              -0.313,
+              7.43
+            ],
+            "dc": 692,
+            "tris": 870489,
+            "renderCpuMs": 1.22,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 625,
+            "endWindowMs": 11246.944,
+            "wallMs": 19.167,
+            "sunShadowEnabled": false,
+            "yaw": -124.73,
+            "dyaw": 0.0,
+            "feet": [
+              19.379,
+              -0.313,
+              7.409
+            ],
+            "dc": 1079,
+            "tris": 919226,
+            "renderCpuMs": 1.114,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 626,
+            "endWindowMs": 11369.992,
+            "wallMs": 123.048,
+            "sunShadowEnabled": false,
+            "yaw": -134.82,
+            "dyaw": -10.08,
+            "feet": [
+              19.046,
+              -0.315,
+              7.21
+            ],
+            "dc": 1075,
+            "tris": 918631,
+            "renderCpuMs": 1.886,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 627,
+            "endWindowMs": 11388.731,
+            "wallMs": 18.739,
+            "sunShadowEnabled": false,
+            "yaw": -134.82,
+            "dyaw": 0.0,
+            "feet": [
+              18.956,
+              -0.316,
+              7.141
+            ],
+            "dc": 1163,
+            "tris": 932621,
+            "renderCpuMs": 1.423,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 628,
+            "endWindowMs": 11412.835,
+            "wallMs": 24.104,
+            "sunShadowEnabled": false,
+            "yaw": -144.9,
+            "dyaw": -10.08,
+            "feet": [
+              18.87,
+              -0.318,
+              7.067
+            ],
+            "dc": 1161,
+            "tris": 932567,
+            "renderCpuMs": 1.721,
+            "renderGpuMs": 0.0
+          }
+        ]
+      },
+      "leg4StraightSegment": {
+        "n": 30,
+        "meanWallMsExact": 17.400667,
+        "meanWallMs3dp": 17.401,
+        "dcMean": 681.1,
+        "loadsRange": [
+          306,
+          306
+        ],
+        "relsRange": [
+          0,
+          0
+        ],
+        "zeroMountsOrReleasesWithinLeg4Straight": true
+      },
+      "streamingAndWaveAudit": {
+        "preActive": 306,
+        "postActive": 306,
+        "preTilesSha256": "8ec9d482014ce86571db3aa39d34c771adfb20232ea75df7cbcb3d8aba067bcf",
+        "postTilesSha256": "8ec9d482014ce86571db3aa39d34c771adfb20232ea75df7cbcb3d8aba067bcf",
+        "chunkMountsDuringWindow": 0,
+        "chunkReleasesDuringWindow": 0,
+        "chunkEventWindowMsRange": null,
+        "chunkEventTiles": [],
+        "interiorMountsDelta": 0,
+        "interiorReleasesDelta": 0,
+        "feetYMin": -0.533,
+        "feetYMax": -0.242,
+        "feetYMean": -0.392,
+        "oceanSurfaceClockRange": [
+          47.103,
+          63.704
+        ]
+      },
+      "perFrameIntegrity": {
+        "shadowMatchedCompleteCount": 900,
+        "shadowMatchedAllComplete": true,
+        "shadowMatchedFirstIncomplete": true,
+        "allFocusedNoMenuSurfaceSwim": true,
+        "gpuTimerNonZeroCount": 0
+      }
+    },
+    "C2": {
+      "targetShadowEnabled": true,
+      "writePerformed": true,
+      "continuityAudit": {
+        "intervalIdxContiguous": true,
+        "maxAbsTicksDeltaMinusWallMs": 0.0,
+        "maxInterIntervalGapUs": 0,
+        "gapFromFirstIncompleteUs": 0,
+        "windowEndSpanSec": 16.538973,
+        "tailGapWindowEndMinusLastFrameMs": 13.968,
+        "overrunVsPlanned16_5Sec": 0.011385,
+        "inheritedS2aWindowBuffer": {
+          "n": 867,
+          "secs": 16.511442,
+          "fps": 52.509,
+          "maxMs": 57.405
+        }
+      },
+      "firstIncompleteFrameExcluded": {
+        "excludedFromCompleteIntervals": true,
+        "feet": [
+          19.55,
+          -0.513,
+          6.168
+        ],
+        "sunShadowEnabled": true,
+        "ticksUsec": 80074673,
+        "windowMsSinceT0": 13.62,
+        "yaw": 106.56
+      },
+      "transitionPeriodExcluded": {
+        "frameCount": 283,
+        "maxWallMs": 19.912,
+        "gt50MsCount": 0,
+        "allShadowMatchedTarget": true
+      },
+      "completeIntervalStatsDiagnosticOnly": {
+        "n": 867,
+        "exactDurationSec": 16.511385,
+        "fpsFromExactDuration": 52.509,
+        "meanMs": 19.044,
+        "trueStatisticalMedianMs": 18.737,
+        "p95FloorMs": 24.747,
+        "p95NearestRankMs": 24.811,
+        "p99NearestRankMs": 25.902,
+        "minMs": 14.836,
+        "maxMs": 57.407,
+        "gt33_333Ms": 1,
+        "gt50Ms": 1,
+        "gt100Ms": 0
+      },
+      "primaryEventWindow": {
+        "tTurnMs": 11232.0,
+        "windowRangeMs": [
+          11232.0,
+          12032.0
+        ],
+        "frameCount": 41,
+        "primaryMaxWallMs": 57.407,
+        "peakFrame": {
+          "aboveFar": false,
+          "act": 306,
+          "dc": 2112,
+          "dyaw": -10.08,
+          "endTicksUsec": 91472344,
+          "endWindowMs": 11411.291,
+          "farTownCull": false,
+          "feet": [
+            19.129,
+            -0.345,
+            7.282
+          ],
+          "fft": 4317,
+          "focused": true,
+          "iMnt": 0,
+          "iRel": 0,
+          "inputW": true,
+          "intervalIdx": 606,
+          "leg": 5,
+          "loads": 306,
+          "menu": false,
+          "objs": 2544,
+          "outcropShadows": true,
+          "pend": 0,
+          "pitch": -5.02,
+          "rels": 0,
+          "renderCpuMs": 1.457,
+          "renderGpuMs": 0.0,
+          "segment": "C2",
+          "startTicksUsec": 91414937,
+          "startWindowMs": 11353.884,
+          "sunShadowEnabled": true,
+          "tris": 1976796,
+          "vis": 306,
+          "wallMs": 57.407,
+          "waterMode": 1,
+          "yaw": -134.7
+        },
+        "poseAndHeadingCoverage": {
+          "coversFeetXLeq20_5": true,
+          "startYawInMinus115ToMinus95": true,
+          "sweepsPastMinus135": true,
+          "reachesYawLeqMinus150": true,
+          "allPassed": true
+        },
+        "boundaryCrossingIntervalIndices": {
+          "crossesStart": [
+            599
+          ],
+          "crossesEnd": [
+            640
+          ]
+        },
+        "preContext_minus250To0Ms": {
+          "n": 13,
+          "maxWallMs": 25.723
+        },
+        "postContext_800To1050Ms": {
+          "n": 13,
+          "maxWallMs": 23.61
+        },
+        "targetPoseYawSlice_xLeq20_5_yawMinus105ToMinus155": {
+          "n": 11,
+          "maxWallMs": 57.407,
+          "meanWallMs": 24.455
+        },
+        "peakNeighborsMinus2ToPlus2": [
+          {
+            "intervalIdx": 604,
+            "endWindowMs": 11334.401,
+            "wallMs": 20.435,
+            "sunShadowEnabled": true,
+            "yaw": -124.61,
+            "dyaw": -10.08,
+            "feet": [
+              19.375,
+              -0.349,
+              7.409
+            ],
+            "dc": 1711,
+            "tris": 1899463,
+            "renderCpuMs": 1.546,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 605,
+            "endWindowMs": 11353.884,
+            "wallMs": 19.483,
+            "sunShadowEnabled": true,
+            "yaw": -124.61,
+            "dyaw": 0.0,
+            "feet": [
+              19.324,
+              -0.348,
+              7.387
+            ],
+            "dc": 2115,
+            "tris": 1976643,
+            "renderCpuMs": 1.366,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 606,
+            "endWindowMs": 11411.291,
+            "wallMs": 57.407,
+            "sunShadowEnabled": true,
+            "yaw": -134.7,
+            "dyaw": -10.08,
+            "feet": [
+              19.129,
+              -0.345,
+              7.282
+            ],
+            "dc": 2112,
+            "tris": 1976796,
+            "renderCpuMs": 1.457,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 607,
+            "endWindowMs": 11430.547,
+            "wallMs": 19.256,
+            "sunShadowEnabled": true,
+            "yaw": -134.7,
+            "dyaw": 0.0,
+            "feet": [
+              19.036,
+              -0.342,
+              7.219
+            ],
+            "dc": 2179,
+            "tris": 1997168,
+            "renderCpuMs": 1.324,
+            "renderGpuMs": 0.0
+          },
+          {
+            "intervalIdx": 608,
+            "endWindowMs": 11449.613,
+            "wallMs": 19.066,
+            "sunShadowEnabled": true,
+            "yaw": -144.78,
+            "dyaw": -10.08,
+            "feet": [
+              18.991,
+              -0.341,
+              7.185
+            ],
+            "dc": 2179,
+            "tris": 1997360,
+            "renderCpuMs": 1.367,
+            "renderGpuMs": 0.0
+          }
+        ]
+      },
+      "leg4StraightSegment": {
+        "n": 28,
+        "meanWallMsExact": 19.18775,
+        "meanWallMs3dp": 19.188,
+        "dcMean": 1576.1,
+        "loadsRange": [
+          306,
+          306
+        ],
+        "relsRange": [
+          0,
+          0
+        ],
+        "zeroMountsOrReleasesWithinLeg4Straight": true
+      },
+      "streamingAndWaveAudit": {
+        "preActive": 306,
+        "postActive": 306,
+        "preTilesSha256": "8ec9d482014ce86571db3aa39d34c771adfb20232ea75df7cbcb3d8aba067bcf",
+        "postTilesSha256": "8ec9d482014ce86571db3aa39d34c771adfb20232ea75df7cbcb3d8aba067bcf",
+        "chunkMountsDuringWindow": 0,
+        "chunkReleasesDuringWindow": 0,
+        "chunkEventWindowMsRange": null,
+        "chunkEventTiles": [],
+        "interiorMountsDelta": 0,
+        "interiorReleasesDelta": 0,
+        "feetYMin": -0.551,
+        "feetYMax": -0.246,
+        "feetYMean": -0.386,
+        "oceanSurfaceClockRange": [
+          70.363,
+          86.929
+        ]
+      },
+      "perFrameIntegrity": {
+        "shadowMatchedCompleteCount": 867,
+        "shadowMatchedAllComplete": true,
+        "shadowMatchedFirstIncomplete": true,
+        "allFocusedNoMenuSurfaceSwim": true,
+        "gpuTimerNonZeroCount": 0
+      }
+    }
+  },
+  "crossSegmentComparabilityAndVerdict": {
+    "primaryPeaksMs": {
+      "C1": 126.229,
+      "T": 123.048,
+      "C2": 57.407
+    },
+    "c1VsC2Leg4StraightDriftExactMs": 0.402102,
+    "c1VsC2Leg4StraightDrift3dpMs": 0.402,
+    "leg4StraightDriftPassLeq0_5Ms": true,
+    "streamingActiveDelta": 11,
+    "streamingFullWindowConstraintViolated": true,
+    "streamingViolationNote": "C1 entered at active=295 and mounted 11 tiles at wMs=8945.9..9126.3 ms (reaching 306, SHA 8ec9d482...), whereas T/C2 ran 306->306 with 0 mounts. Full-window preregistered constraints (<=2 active delta, 0 timed-window mounts) CANNOT be waived merely because streaming stabilized ~2.1 s before tTurn.",
+    "wavePhaseComparabilityCaveat": "Ocean surface clock was not reset (C1 23.81..40.56 s, T 47.10..63.70 s, C2 70.36..86.93 s); mean feet.y ([-0.407, -0.392, -0.386], max diff 0.021 m <= 0.15 m) is a bounded height proxy only and is NOT equivalent to identical wave phase.",
+    "controlReproductionAudit": {
+      "C1_ge80Ms": true,
+      "C2_ge80Ms": false,
+      "dualControlPassed": false,
+      "note": "C2 primary peak (57.407 ms) is below the preregistered 80.0 ms dual-control floor; threshold must NOT be lowered post-hoc."
+    },
+    "protocolRulePriorityAudit": "In preregistered-protocol.json:152-154, WEAKENS (all_prereq AND C1>=80 AND C2>=80 AND T>=80) overlaps textually with INCONCLUSIVE's generic 'T drop < 50%' clause unless evaluated in priority order (SUPPORTS -> WEAKENS -> INCONCLUSIVE, as implemented in build_evidence.py:391-396). In E1, TWO independent prerequisite/control checks failed (C1 11 chunk mounts & C2=57.407 < 80 ms), so DIRECTIONAL_SHADOW_HYPOTHESIS = INCONCLUSIVE is uniquely determined regardless of rule priority.",
+    "strictFormalVerdict": "INCONCLUSIVE",
+    "directNegativeCounterexampleBounded": "T (shadow_enabled=false verified on 900/900 complete frames, 306/306 tiles, 0 chunk mounts/releases, dc halved 2,171->1,075, tris halved 2.00M->0.92M) still hit 123.048 ms at Leg 5 yaw=-134.82 deg. This is a direct engineering counterexample showing disabling directional shadows did not eliminate the spike in this run; it does NOT prove zero partial CSM contribution, does NOT prove shadow optimization has no value, and does NOT lock another root cause. dc/tris are cross-frame counters, NOT per-cascade CSM pass submissions."
+  },
+  "diagnosticOnlyGateBoundary": "DIAGNOSTIC_ONLY A/B/A windows; strictly prohibited from serving as a formal performance gate."
+}
