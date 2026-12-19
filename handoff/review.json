@@ -1,4 +1,25 @@
 {
+  "latestStaticReview": {
+    "task": "TE-HOME-ART-00",
+    "revision": "STATIC_SURVEY_FILTERED_REVIEW_SNAPSHOT",
+    "sourceCommit": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+    "productionLocalHead": "e6d81aec4fed5495fc1fe0ff56b86daca41e9c2c",
+    "previousPublicSnapshot": "06e706d6ecf9d8a92c17ba495efe7113889e4c51",
+    "gates": {
+      "staticSurvey": "COMPLETE",
+      "externalReview": "READY_FOR_EXTERNAL_REVIEW",
+      "runtime": "NOT_RUN",
+      "independentQa": "NOT_RUN",
+      "engineering": "HOLD",
+      "product": "HOLD",
+      "production": "HOLD",
+      "lanceArtSignoff": "NOT_RUN",
+      "workspaceProtection": "PASS"
+    },
+    "resume": "handoff/TE-HOME-ART-00_RESUME.md",
+    "report": "handoff/evidence/home-art-00/TE-HOME-ART-00-REPORT.md",
+    "index": "handoff/evidence/home-art-00/index.json"
+  },
   "task": "TE-PERF-RENDER-03-SUN-CSM-DIAGNOSTIC",
   "revision": "SINGLE_VARIABLE_SUN_CSM_DIAGNOSTIC_INDEPENDENT_OFFLINE_QA_SECOND_SNAPSHOT",
   "status": "HOLD",

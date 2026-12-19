@@ -1,0 +1,178 @@
+{
+  "task": "TE-HOME-ART-00",
+  "kind": "LICENSE_FILTERED_STATIC_REVIEW",
+  "snapshotOrdinal": 1,
+  "productionBranch": "te-g31/home-life",
+  "previousPublicSnapshot": "06e706d6ecf9d8a92c17ba495efe7113889e4c51",
+  "productionLocalHead": "e6d81aec4fed5495fc1fe0ff56b86daca41e9c2c",
+  "lockedProductionSource": "b58ff448c307ac7fa614f312c768b80d82def9f4",
+  "productionGodotTree": "dd938212d912b6078f36865830dc282142431ffd",
+  "publicGodotTree": "096cef7722a9c4d088953b2dd752ba87fa73b6c6",
+  "gates": {
+    "staticSurvey": "COMPLETE",
+    "externalReview": "READY_FOR_EXTERNAL_REVIEW",
+    "runtime": "NOT_RUN",
+    "independentQa": "NOT_RUN",
+    "engineering": "HOLD",
+    "product": "HOLD",
+    "production": "HOLD",
+    "lanceArtSignoff": "NOT_RUN",
+    "workspaceProtection": "PASS"
+  },
+  "report": "handoff/evidence/home-art-00/TE-HOME-ART-00-REPORT.md",
+  "reportSha256": "207e1aaa5c33ac6604ce8ca4705e9d5f3de47c655890d6418c441960865de4cd",
+  "resume": "handoff/TE-HOME-ART-00_RESUME.md",
+  "coordinates": "Godot world meters, Y up, cottage root identity",
+  "measurements": {
+    "cottageNominalWidthDepthM": [
+      12.85,
+      7.35
+    ],
+    "outerWallMeshWidthDepthM": [
+      13.08,
+      7.58
+    ],
+    "floorY": 2.68,
+    "porchWidthDepthM": [
+      4.17,
+      2.958
+    ],
+    "frontDoorOutwardAxis": "+Z",
+    "mainSeaWindowOutwardAxis": "+X",
+    "frontDoorCollisionGapWidthM": 1.08,
+    "mainSeaWindowLowerGlassAboveFloorM": 0.815,
+    "sofaSitEye": [
+      -2.75,
+      3.86,
+      -2.15
+    ],
+    "sofaLookAt": [
+      -8.4,
+      3.35,
+      -5.6
+    ],
+    "windowBenchSitEye": [
+      -0.58,
+      3.88,
+      -2.55
+    ],
+    "windowBenchLookAt": [
+      8.5,
+      2.4,
+      -2.55
+    ],
+    "staticWaterlineY": 0.034,
+    "stepsToStaticWaterlineObliqueSectionXZLengthM": 12.99,
+    "frontDoorToOriginalBoardingAnchorXZDistanceM": 32.6,
+    "frontDoorToTideHallPlazaXZDistanceM": 188.47,
+    "safeShoreXZ": [
+      3.2,
+      10.4
+    ]
+  },
+  "evidenceScope": {
+    "measurements": "Source parameters and offline derivation. Definitions, mesh-node indices and limitations are in the report.",
+    "historicalMedia": "Existing public images observed for context. No new runtime evidence.",
+    "conceptReferences": "Two embedded images were visually reviewed. Public report records observations. Image originals and attached planning materials remain local.",
+    "formalPerformance": "Inherited historical gates retain their original scopes and statuses."
+  },
+  "sourceFiles": [
+    {
+      "path": "godot/project.godot",
+      "gitBlob": "9956b63c8382485164c6eaaccb7298c991a73d66",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scenes/loading_gate.tscn",
+      "gitBlob": "df5383258f41d79aa05ce2cf7e76001faf68788a",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/loading_gate.gd",
+      "gitBlob": "d7103f3c079a105acb584d995dd29179e28eded7",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "gitBlob": "7d5ddf082b426ef917855f4a7249903cd3526950",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/world_loader.gd",
+      "gitBlob": "38981eafbc636c6ea61cd1c8a6df843f13019320",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/coastal_town.gd",
+      "gitBlob": "01c2e64a25f8ec14cad5b8012ca1d09ede7000a1",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/coastal_bicycle.gd",
+      "gitBlob": "783d96720971e361d30f6e55aa259060f1688338",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/coastal_boat.gd",
+      "gitBlob": "37400ade15b3026ec44f3f693613ed0a6a5d4709",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/player_controller.gd",
+      "gitBlob": "6e16911dea099722a1cff758cb174ce0fd04a799",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/home_life.gd",
+      "gitBlob": "f3bf80c8cc26a6da6ddb6393a50bba725d976d29",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/scripts/audio_environment.gd",
+      "gitBlob": "9733f2d23038c5e6b7aaa4fa85fd5bd734a2cfcb",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/shaders/rain_drops.gdshader",
+      "gitBlob": "4fb70e05af891b91a7cfacbb86b965c78c5e6827",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/data/worlds/cottage_a87_phase1.json",
+      "gitBlob": "283b8e14972acf49291c16655802036f0ebf6ddf",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/data/worlds/coastal_town_01.json",
+      "gitBlob": "ce75b7803bb0f46ac9e4bb0903c7f3a2441c0f6d",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/data/worlds/coastal_town_g23_r01.json",
+      "gitBlob": "6eb64a7be256a7a2b899f2550afe4b6d588ecd8f",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/reef/reef-canyon-waters.json",
+      "gitBlob": "5df25a320a5b124cb1ce0f21acbf8edf348cde95",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/data/ground-height.bin",
+      "gitBlob": "d7e8d8268ab56588cb6436b8f57688fffe515fec",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    },
+    {
+      "path": "godot/assets/glb/cottage_a87_phase1.glb",
+      "gitBlob": "196a68df3dfe19791f12b3ae582ebb62dbe1fe51",
+      "basis": "IDENTICAL_PRODUCTION_AND_PREVIOUS_PUBLIC_SNAPSHOT"
+    }
+  ],
+  "inheritedMedia": [
+    "handoff/evidence/perf-render-01-rollback-qa/media/qa_rb_indoor_hearth_rain_night.jpg",
+    "handoff/evidence/te-g23-r01-s2/home-and-berth.jpg",
+    "handoff/evidence/env-art-00/h01-porch-to-sea.jpg",
+    "handoff/evidence/env-art-00/v01-coast-and-road-shoulder.jpg",
+    "handoff/evidence/g34c/r01/independent/home-to-original-berth.jpg"
+  ]
+}
